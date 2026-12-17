@@ -20,6 +20,8 @@ async function md(source: string, options?: Record<string, unknown>, config?: Pa
 const PNG_BYTES = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_B64 = Buffer.from(PNG_BYTES).toString("base64");
 const REMOTE = "https://img.sciengjs.invalid/a.jpg";
+/** The remote URL as an image destination writes it: the colon after the scheme gets a backslash. */
+const REMOTE_MD = "https\\://img.sciengjs.invalid/a.jpg";
 const SCRIPT_PAGE = '<body><div id="d"></div><script>document.getElementById("d").textContent = "SCRIPT-BUILT";</script></body>';
 
 describe("html to md through render()", () => {
@@ -51,7 +53,7 @@ describe("html to md through render()", () => {
 
   test("a remote image is kept with a warning when the network rule denies it", async () => {
     const out = await md(`<p><img alt="x" src="${REMOTE}"></p>`, { downloadImages: true }, { allowNetwork: "tex-bundles" });
-    expect(out.text).toBe(`![x](${REMOTE})\n`);
+    expect(out.text).toBe(`![x](${REMOTE_MD})\n`);
     expect(out.assets).toEqual([]);
     expect(out.warnings).toHaveLength(1);
     expect(out.warnings[0]).toContain(REMOTE);
@@ -75,7 +77,7 @@ describe("html to md through render()", () => {
 
   test("a remote image is not downloaded without downloadImages", async () => {
     const out = await md(`<p><img alt="x" src="${REMOTE}"></p>`, undefined, { allowNetwork: "tex-bundles,images" });
-    expect(out.text).toBe(`![x](${REMOTE})\n`);
+    expect(out.text).toBe(`![x](${REMOTE_MD})\n`);
     expect(out.warnings).toEqual([]);
   });
 
@@ -120,7 +122,7 @@ describe("convertPage image download rules", () => {
     };
     const out = await convertPage(`<img src="${REMOTE}">`, { downloadImages: true, allowNetwork: "tex-bundles", fetchImage });
     expect(fetched).toEqual([]);
-    expect(out.markdown).toBe(`![](${REMOTE})\n`);
+    expect(out.markdown).toBe(`![](${REMOTE_MD})\n`);
     expect(out.warnings).toHaveLength(1);
   });
 
@@ -129,7 +131,7 @@ describe("convertPage image download rules", () => {
       throw new Error("offline");
     };
     const out = await convertPage(`<img src="${REMOTE}">`, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage });
-    expect(out.markdown).toBe(`![](${REMOTE})\n`);
+    expect(out.markdown).toBe(`![](${REMOTE_MD})\n`);
     expect(out.warnings).toHaveLength(1);
   });
 
@@ -147,5 +149,51 @@ describe("convertPage image download rules", () => {
   test("a downloaded image of an unknown media type is named .bin", async () => {
     const out = await convertPage(`<img src="${REMOTE}">`, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage: ok("application/x-odd") });
     expect(out.assets.map((a) => a.name)).toEqual(["image-1.bin"]);
+  });
+
+  test("the scheme of a data: URL is read in any case", async () => {
+    const page = `<p><img alt="a" src="DATA:image/png;base64,${PNG_B64}"><img alt="b" src="Data:image/png;base64,${PNG_B64}"></p>`;
+    const out = await convertPage(page, { downloadImages: true, allowNetwork: "none" });
+    expect(out.markdown).toBe("![a](image-1.png)![b](image-2.png)\n");
+    expect(out.assets.map((a) => [a.name, Array.from(a.bytes)])).toEqual([
+      ["image-1.png", Array.from(PNG_BYTES)],
+      ["image-2.png", Array.from(PNG_BYTES)],
+    ]);
+    expect(out.warnings).toEqual([]);
+  });
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const svgOk = (text: string): FetchImage => async () => ({ bytes: new TextEncoder().encode(text), mime: "image/svg+xml" });
+
+  test("an SVG image from a data: URL or from the network goes through the SVG sanitiser", async () => {
+    const svg = `<svg xmlns="${SVG_NS}"><g onclick="x"/><rect width="1" height="1"/></svg>`;
+    const page = `<p><img alt="a" src="data:image/svg+xml,${encodeURIComponent(svg)}"><img alt="b" src="${REMOTE}"></p>`;
+    const out = await convertPage(page, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage: svgOk(svg) });
+    expect(out.markdown).toBe("![a](image-1.svg)![b](image-2.svg)\n");
+    const clean = `<svg xmlns="${SVG_NS}"><g/><rect width="1" height="1"/></svg>`;
+    expect(out.assets.map((a) => [a.name, a.mime, decoder.decode(a.bytes)])).toEqual([
+      ["image-1.svg", "image/svg+xml", clean],
+      ["image-2.svg", "image/svg+xml", clean],
+    ]);
+    expect(out.warnings).toEqual(["image-1.svg: an attribute onclick of g was removed", "image-2.svg: an attribute onclick of g was removed"]);
+  });
+
+  test("an SVG image that the SVG sanitiser refuses is not saved, with a warning", async () => {
+    const bad = `<svg xmlns="${SVG_NS}"><g></svg>`;
+    const data = `data:image/svg+xml,${encodeURIComponent(bad)}`;
+    const page = `<p><img alt="a" src="${data}"><img alt="b" src="${REMOTE}"></p>`;
+    const out = await convertPage(page, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage: svgOk(bad) });
+    expect(out.assets).toEqual([]);
+    expect(out.markdown).toBe(`a![b](${REMOTE_MD})\n`);
+    expect(out.warnings.filter((w) => w.includes("is not saved"))).toHaveLength(2);
+    expect(out.warnings[0]?.startsWith(`the image ${data} is not saved: `)).toBe(true);
+    expect(out.warnings[1]?.startsWith(`the image ${REMOTE} is not saved: `)).toBe(true);
+  });
+
+  test("an SVG image that is not UTF-8 text is not saved, with a warning", async () => {
+    const fetchImage: FetchImage = async () => ({ bytes: Uint8Array.from([0x3c, 0x73, 0x76, 0x67, 0xff, 0x3e]), mime: "image/svg+xml" });
+    const out = await convertPage(`<img alt="b" src="${REMOTE}">`, { downloadImages: true, allowNetwork: "tex-bundles,images", fetchImage });
+    expect(out.assets).toEqual([]);
+    expect(out.warnings).toEqual([`the image ${REMOTE} is not saved: the SVG is not UTF-8 text`]);
   });
 });

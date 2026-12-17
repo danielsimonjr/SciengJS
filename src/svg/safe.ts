@@ -77,10 +77,14 @@ export const ANIMATED_ATTRIBUTES: ReadonlySet<string> = new Set([
   "baseline-shift", "letter-spacing", "word-spacing",
 ]);
 
-/** The XHTML elements that the content of a foreignObject may hold. Each other element is removed with its content. */
+/**
+ * The XHTML elements that the content of a foreignObject may hold. Each other element is removed with its content. A
+ * table and its parts are not on the list: an HTML parser in a table of the page reads them by the rules of the table
+ * and closes the svg. An `a` is not on the list: an HTML parser in a link of the page closes that link at an `a`.
+ */
 const XHTML_ELEMENTS: ReadonlySet<string> = new Set([
   "div", "span", "p", "br", "b", "i", "em", "strong", "u", "s", "sub", "sup", "small", "code", "pre", "ul", "ol",
-  "li", "table", "thead", "tbody", "tr", "td", "th", "hr", "a",
+  "li", "hr",
 ]);
 
 /** The attributes of the SVG elements. Each `data-` and `aria-` attribute is also allowed. The tests read this table. */
@@ -120,27 +124,7 @@ const HTML_VOID: ReadonlySet<string> = new Set(["br", "hr"]);
 
 /** The XHTML elements that a p element may hold at any depth. An HTML parser closes the p at each other element. */
 const PHRASING: ReadonlySet<string> = new Set([
-  "span", "br", "b", "i", "em", "strong", "u", "s", "sub", "sup", "small", "code", "a",
-]);
-
-/**
- * The children that each table element may hold. An HTML parser adds an element, closes the table or moves the element
- * out of the table for each other child.
- */
-const TABLE_CHILDREN: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ["table", new Set(["thead", "tbody"])],
-  ["thead", new Set(["tr"])],
-  ["tbody", new Set(["tr"])],
-  ["tr", new Set(["td", "th"])],
-]);
-
-/** The parents that each table part needs. An HTML parser reads a table part in another place by other rules. */
-const TABLE_PARENTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ["thead", new Set(["table"])],
-  ["tbody", new Set(["table"])],
-  ["tr", new Set(["thead", "tbody"])],
-  ["td", new Set(["tr"])],
-  ["th", new Set(["tr"])],
+  "span", "br", "b", "i", "em", "strong", "u", "s", "sub", "sup", "small", "code",
 ]);
 
 /** The longest element or attribute name that a warning or an error message holds. A longer name is cut. */
@@ -192,8 +176,6 @@ interface Open {
   removed: boolean;
   /** The element is an XHTML p, or is in one. It may hold only the phrasing elements. */
   phrasing: boolean;
-  /** The element is an XHTML a, or is in one. */
-  link: boolean;
   start: number;
   /** The text of a style element, for the CSS check at its end tag. */
   css?: string;
@@ -395,17 +377,13 @@ function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | 
 /**
  * The warning of an XHTML element in a foreignObject that an HTML parser puts in another place than an XML reader does,
  * or undefined when both readers put the element in the same place. The HTML parser reads the content of a foreignObject
- * in the insertion mode of the host element of the page. It closes a p, an li, an a or a table part at some start tags,
- * and it adds, moves or ignores a table part outside its place.
+ * in the insertion mode of the host element of the page. It closes a p or an li at some start tags.
  */
 function placeWarning(name: string, parent: Open, attrs: Attr[], selfClose: boolean): string | undefined {
   if (!parent.html && !attrs.some((attr) => attr.name === "xmlns")) return `an element ${name} with no XHTML namespace was removed`;
   if (HTML_VOID.has(name) && !selfClose) return `an element ${name} with an end tag was removed`;
-  if (TABLE_CHILDREN.get(parent.name)?.has(name) === false) return `an element ${name} in ${parent.name} was removed`;
-  if (TABLE_PARENTS.get(name)?.has(parent.name) === false) return `an element ${name} outside its table was removed`;
   if (parent.phrasing && !PHRASING.has(name)) return `an element ${name} in p was removed`;
   if (name === "li" && parent.name !== "ul" && parent.name !== "ol") return "an element li outside a list was removed";
-  if (name === "a" && parent.link) return "an element a in a was removed";
   return undefined;
 }
 
@@ -581,7 +559,6 @@ export function sanitizeSvg(input: string): SanitizeResult {
       html,
       removed,
       phrasing: html && (name[0] === "p" || parent!.phrasing),
-      link: html && (name[0] === "a" || parent!.link),
       start: lt,
     };
     if (name[0] === "style" && !html) {

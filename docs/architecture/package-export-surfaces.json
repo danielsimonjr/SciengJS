@@ -334,6 +334,7 @@
       "MAX_DXF_KINDS",
       "MAX_DXF_LAYERS",
       "MAX_DXF_NAME_CHARS",
+      "MAX_DXF_TEXT_BYTES",
       "MAX_DXF_TEXT_CHARS",
       "MAX_DXF_VERTICES",
       "Matrix",
@@ -623,6 +624,7 @@
       "htmlToMarkdown",
       "inPool",
       "isBlockedAddress",
+      "isDataUrl",
       "isDropped",
       "prescanHtmlDepth",
       "render"

@@ -5003,6 +5003,7 @@
         "exports": [
           "MAX_DXF_DEPTH",
           "MAX_DXF_EXPANSION",
+          "MAX_DXF_TEXT_BYTES",
           "colourOf",
           "checkBlocks",
           "expandDrawing"
@@ -5019,7 +5020,8 @@
         ],
         "constants": [
           "MAX_DXF_DEPTH",
-          "MAX_DXF_EXPANSION"
+          "MAX_DXF_EXPANSION",
+          "MAX_DXF_TEXT_BYTES"
         ]
       },
       "src/dxf/geometry.ts": {
@@ -7732,7 +7734,7 @@
         ]
       },
       "src/html/convert.ts": {
-        "description": "A character of a destination that a Markdown reader decodes: a backslash, which starts an escape, or an ampersand,",
+        "description": "The warning of a footnote whose text starts with a URL that the link rule refuses. A Markdown reader with no footnotes",
         "externalDependencies": [
           {
             "package": "parse5",
@@ -7860,6 +7862,7 @@
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
+          "isDataUrl",
           "decodeDataUrl",
           "extensionForMime"
         ],
@@ -7867,6 +7870,7 @@
           "FetchedImage"
         ],
         "functions": [
+          "isDataUrl",
           "decodeDataUrl",
           "extensionForMime"
         ]
@@ -7893,7 +7897,7 @@
         ]
       },
       "src/html/md.ts": {
-        "description": "Converts one page to Markdown. An image that is a data: URL becomes an asset without a network call. A remote",
+        "description": "The bytes of an SVG image after the SVG sanitiser, with its warnings, or the reason that the image is not saved. An",
         "externalDependencies": [
           {
             "package": "parse5",
@@ -7921,6 +7925,7 @@
             "imports": [
               "decodeDataUrl",
               "extensionForMime",
+              "isDataUrl",
               "FetchImage"
             ]
           },
@@ -7930,6 +7935,18 @@
               "NetworkPolicy"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
           },
           {
             "file": "../types.ts",

@@ -57,10 +57,15 @@ export function warningDiagnostic(text: string): Diagnostic {
 export const MAX_WARNING_CODE_POINTS = 512;
 
 /**
- * The characters of a warning that the engine writes as an escape: each control character (U+0000 to U+001F and U+007F
- * to U+009F), each bidirectional control character and each tag character (U+E0000 to U+E007F).
+ * The characters of a warning that the engine writes as an escape, by Unicode property: each default ignorable code
+ * point, each format character (general category Cf), each control character (U+0000 to U+001F and U+007F to U+009F),
+ * U+2028 and U+2029. A reader does not see these characters, or they change the order or the lines of the text. The
+ * bidirectional controls, the zero width characters, the variation selectors and the tag characters are in the set.
  */
-const ESCAPED = /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]|[\u{e0000}-\u{e007f}]/u;
+const ESCAPED = /[\p{Default_Ignorable_Code_Point}\p{Cf}\u0000-\u001f\u007f-\u009f\u2028\u2029]/u;
+
+/** The code points of the count ` [N more]` other than the digits of N. */
+const COUNT_CODE_POINTS = " [ more]".length;
 
 /** The escape of one code point: `\uXXXX` in the Basic Multilingual Plane, `\u{XXXXX}` outside it. */
 function escapeOf(codePoint: number): string {
@@ -68,27 +73,47 @@ function escapeOf(codePoint: number): string {
   return codePoint > 0xffff ? `\\u{${hex}}` : `\\u${hex.padStart(4, "0")}`;
 }
 
+/** One character of a warning as the engine returns it: the escape of the character, or the character. */
+function pieceOf(char: string): string {
+  return ESCAPED.test(char) ? escapeOf(char.codePointAt(0)!) : char;
+}
+
+/** The count of the code points of a piece. An escape is ASCII, so its length is its count. Any other piece is one. */
+function pieceSize(char: string, piece: string): number {
+  return piece === char ? 1 : piece.length;
+}
+
+/** The escaped start of a text with `room` code points or fewer, and its count. The start ends at the first piece that does not fit. */
+function escapedStart(text: string, room: number): { kept: string; count: number } {
+  let kept = "";
+  let count = 0;
+  for (const char of text) {
+    const piece = pieceOf(char);
+    const size = pieceSize(char, piece);
+    if (count + size > room) break;
+    kept += piece;
+    count += size;
+  }
+  return { kept, count };
+}
+
 /**
  * The text of a warning as the engine returns it. Each warning of a render, of `renderAll` and of `check` goes through
  * this function at the API boundary. Each character of ESCAPED becomes an escape. Then a text of more than
  * MAX_WARNING_CODE_POINTS code points keeps its start and gets ` [N more]`, where N is the count of the code points
- * that were cut. The cut does not divide an escape. A text with no such character and no more code points is returned as it is.
+ * that were cut. The start keeps room for the count, so the text with the count has MAX_WARNING_CODE_POINTS code points
+ * or fewer. The cut does not divide an escape. A text with no such character and no more code points is returned as it
+ * is. The result holds no character of ESCAPED and is not too long, so a second pass does not change it.
  */
 export function returnedWarning(text: string): string {
   if (text.length <= MAX_WARNING_CODE_POINTS && !ESCAPED.test(text)) return text;
-  let kept = "";
-  let keptCount = 0;
   let total = 0;
-  for (const char of text) {
-    const piece = ESCAPED.test(char) ? escapeOf(char.codePointAt(0)!) : char;
-    // An escape is ASCII, so its length is its count of code points. Any other piece is one code point.
-    const size = piece === char ? 1 : piece.length;
-    // Once a piece does not fit, the total is over the limit, so no later piece fits.
-    if (total + size <= MAX_WARNING_CODE_POINTS) {
-      kept += piece;
-      keptCount += size;
-    }
-    total += size;
+  for (const char of text) total += pieceSize(char, pieceOf(char));
+  if (total <= MAX_WARNING_CODE_POINTS) return escapedStart(text, total).kept;
+  // N has at most as many digits as the total. The first count of digits that holds N gives the longest start.
+  for (let digits = 1; ; digits += 1) {
+    const { kept, count } = escapedStart(text, MAX_WARNING_CODE_POINTS - COUNT_CODE_POINTS - digits);
+    const more = total - count;
+    if (String(more).length <= digits) return `${kept} [${more} more]`;
   }
-  return total <= MAX_WARNING_CODE_POINTS ? kept : `${kept} [${total - keptCount} more]`;
 }

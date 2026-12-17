@@ -4,24 +4,24 @@
       "id": "hf-1",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "Math.max(3, longestBacktickRun(content) + 1)",
-      "replacement": "Math.max(3, longestBacktickRun(content))",
+      "original": "Math.max(3, longestBacktickRun(flat) + 1)",
+      "replacement": "Math.max(3, longestBacktickRun(flat))",
       "equivalent": null
     },
     {
       "id": "hf-2",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "Math.max(3, longestBacktickRun(content) + 1)",
-      "replacement": "Math.max(2, longestBacktickRun(content) + 1)",
+      "original": "Math.max(3, longestBacktickRun(flat) + 1)",
+      "replacement": "Math.max(2, longestBacktickRun(flat) + 1)",
       "equivalent": null
     },
     {
       "id": "hf-3",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "Math.max(3, longestBacktickRun(content) + 1)",
-      "replacement": "Math.max(3, longestBacktickRun(content) + 2)",
+      "original": "Math.max(3, longestBacktickRun(flat) + 1)",
+      "replacement": "Math.max(3, longestBacktickRun(flat) + 2)",
       "equivalent": null
     },
     {
@@ -60,32 +60,48 @@
       "id": "hf-8",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "return `${fence}${language}\\n${content}\\n${fence}`;",
-      "replacement": "return `${fence}\\n${content}\\n${fence}`;",
+      "original": "return `${fence}${language}\\n${flat}\\n${fence}`;",
+      "replacement": "return `${fence}\\n${flat}\\n${fence}`;",
       "equivalent": null
     },
     {
       "id": "hf-9",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "return `${fence}${language}\\n${content}\\n${fence}`;",
-      "replacement": "return `${fence}${language}\\n${content}\\n${fence}${fence}`;",
+      "original": "return `${fence}${language}\\n${flat}\\n${fence}`;",
+      "replacement": "return `${fence}${language}\\n${flat}\\n${fence}${fence}`;",
       "equivalent": null
     },
     {
       "id": "hf-10",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const fence = \"`\".repeat(longestBacktickRun(text) + 1);",
-      "replacement": "const fence = \"`\".repeat(longestBacktickRun(text));",
+      "original": "return text.split(\"`\").map(codePiece).join(\"\\\\`\");",
+      "replacement": "return text.split(\"`\").map(codePiece).join(\"`\");",
       "equivalent": null
     },
     {
       "id": "hf-11",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const fence = \"`\".repeat(longestBacktickRun(text) + 1);",
-      "replacement": "const fence = \"`\".repeat(longestBacktickRun(text) + 2);",
+      "original": "return text.split(\"`\").map(codePiece).join(\"\\\\`\");",
+      "replacement": "return codePiece(text);",
+      "equivalent": null
+    },
+    {
+      "id": "hf-12",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const flat = content.replace(/\\r\\n?/g, \"\\n\");",
+      "replacement": "const flat = content;",
+      "equivalent": null
+    },
+    {
+      "id": "hf-13",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const flat = content.replace(/\\r\\n?/g, \"\\n\");",
+      "replacement": "const flat = content.replace(/\\r\\n/g, \"\\n\");",
       "equivalent": null
     }
   ]

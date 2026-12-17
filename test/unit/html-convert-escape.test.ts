@@ -80,16 +80,17 @@ describe("table cells", () => {
 });
 
 describe("links, images and emphasis", () => {
-  test("a destination with a space or a paren is wrapped in angle brackets", () => {
-    expect(htmlToMarkdown('<p><a href="a b(c).html">t</a></p>')).toBe("[t](<a b(c).html>)\n");
-    expect(htmlToMarkdown('<p><img alt="i" src="p q.png"></p>')).toBe("![i](<p q.png>)\n");
+  test("a destination percent-encodes a space, a < and a >, and escapes a paren, a bracket and a backtick", () => {
+    expect(htmlToMarkdown('<p><a href="a b(c)&lt;d&gt;.html">t</a></p>')).toBe("[t](a%20b\\(c\\)%3Cd%3E.html)\n");
+    expect(htmlToMarkdown('<p><img alt="i" src="p q[1]`.png"></p>')).toBe("![i](p%20q\\[1\\]\\`.png)\n");
+    expect(htmlToMarkdown('<p><img alt="i" src=""></p>')).toBe("![i](<>)\n");
   });
   test("a plain destination is not wrapped", () => {
-    expect(htmlToMarkdown('<p><a href="https://x.test/a">t</a></p>')).toBe("[t](https://x.test/a)\n");
+    expect(htmlToMarkdown('<p><a href="https://x.test/a">t</a></p>')).toBe("[t](https\\://x.test/a)\n");
   });
-  test("brackets in link text and alt text are escaped", () => {
-    expect(htmlToMarkdown('<p><a href="u">[x]</a></p>')).toBe("[\\[x\\]](u)\n");
-    expect(htmlToMarkdown('<p><img alt="a]b[c" src="u"></p>')).toBe("![a\\]b\\[c](u)\n");
+  test("brackets in link text and alt text are character references", () => {
+    expect(htmlToMarkdown('<p><a href="u">[x]</a></p>')).toBe("[&#91;x&#93;](u)\n");
+    expect(htmlToMarkdown('<p><img alt="a]b[c" src="u"></p>')).toBe("![a&#93;b&#91;c](u)\n");
   });
   test("the spaces at the edges of emphasis move outside the markers", () => {
     expect(htmlToMarkdown("<p>x<strong> a </strong>b</p>")).toBe("x **a** b\n");
@@ -99,9 +100,10 @@ describe("links, images and emphasis", () => {
     expect(htmlToMarkdown("<p>a<code></code>b</p>")).toBe("ab\n");
     expect(htmlToMarkdown("<p>a<code> </code>b</p>")).toBe("a` `b\n");
   });
-  test("a code span with spaces at both edges gets padding", () => {
+  test("a code span with spaces at both edges or a backslash at the end gets padding", () => {
     expect(htmlToMarkdown("<p><code> a </code></p>")).toBe("`  a  `\n");
-    expect(htmlToMarkdown("<p><code>`a</code></p>")).toBe("`` `a ``\n");
+    expect(htmlToMarkdown("<p><code> a\\</code></p>")).toBe("`  a\\ `\n");
+    expect(htmlToMarkdown("<p><code> a</code><code>b </code></p>")).toBe("` a`&#8203;`b `\n");
   });
   test("a data-scieng-type that is not a plain word falls back to the inferred type", () => {
     const html = '<div data-scieng-type="x\n```y" data-scieng-source="s"><pre class="mermaid"></pre></div>';

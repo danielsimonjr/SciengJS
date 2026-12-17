@@ -1,7 +1,9 @@
 import { parse, serialize, type DefaultTreeAdapterMap } from "parse5";
 import { checkHtmlDepth, convertHtml, prescanHtmlDepth, isDropped, type AssetCounter } from "./convert.ts";
-import { decodeDataUrl, extensionForMime, type FetchImage } from "./images.ts";
+import { decodeDataUrl, extensionForMime, isDataUrl, type FetchImage } from "./images.ts";
 import type { NetworkPolicy } from "../config.ts";
+import { RenderError } from "../errors.ts";
+import { sanitizeSvg } from "../svg/safe.ts";
 import type { RenderAsset } from "../types.ts";
 
 type Element = DefaultTreeAdapterMap["element"];
@@ -59,6 +61,26 @@ function imagesIn(nodes: readonly Node[], out: Element[]): Element[] {
   return out;
 }
 
+/**
+ * The bytes of an SVG image after the SVG sanitiser, with its warnings, or the reason that the image is not saved. An
+ * SVG asset gets the same check as an inline svg, because a reader can open the file and run its script.
+ */
+function cleanSvg(bytes: Uint8Array): { bytes: Uint8Array; warnings: string[] } | { failure: string } {
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return { failure: "the SVG is not UTF-8 text" };
+  }
+  try {
+    const result = sanitizeSvg(text);
+    return { bytes: new TextEncoder().encode(result.svg), warnings: result.warnings };
+  } catch (err) {
+    if (!(err instanceof RenderError)) throw err;
+    return { failure: err.message };
+  }
+}
+
 function srcOf(el: Element): { value: string; index: number } | undefined {
   const index = el.attrs.findIndex((a) => a.name === "src");
   if (index === -1) return undefined;
@@ -68,6 +90,8 @@ function srcOf(el: Element): { value: string; index: number } | undefined {
 /**
  * Converts one page to Markdown. An image that is a data: URL becomes an asset without a network call. A remote
  * image is saved only when downloadImages is set and the network rule allows images. Any other remote image keeps its URL.
+ * An SVG image goes through the SVG sanitiser before it is saved. An SVG that the sanitiser refuses is not saved, and
+ * the image keeps its URL, with a warning.
  */
 export async function convertPage(html: string, options: PageOptions): Promise<PageResult> {
   prescanHtmlDepth(html);
@@ -84,7 +108,7 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
     const src = srcOf(el);
     if (src === undefined) continue;
     const url = src.value;
-    if (url.startsWith("data:")) {
+    if (isDataUrl(url)) {
       if (!options.downloadImages) continue;
       slots.push({ el, index: src.index, outcome: Promise.resolve({ image: decodeDataUrl(url) }) });
     } else if (options.downloadImages) {
@@ -112,9 +136,22 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
     const { image: fetched, failure } = await slot.outcome;
     if (failure !== undefined) warnings.push(`the image ${slot.el.attrs[slot.index]!.value} is not downloaded: ${failure}`);
     if (fetched === undefined) continue;
+    const extension = extensionForMime(fetched.mime);
+    let bytes = fetched.bytes;
+    let svgWarnings: string[] = [];
+    if (extension === "svg") {
+      const clean = cleanSvg(bytes);
+      if ("failure" in clean) {
+        warnings.push(`the image ${slot.el.attrs[slot.index]!.value} is not saved: ${clean.failure}`);
+        continue;
+      }
+      bytes = clean.bytes;
+      svgWarnings = clean.warnings;
+    }
     counter.count += 1;
-    const name = `image-${counter.count}.${extensionForMime(fetched.mime)}`;
-    assets.push({ name, bytes: fetched.bytes, mime: fetched.mime });
+    const name = `image-${counter.count}.${extension}`;
+    for (const warning of svgWarnings) warnings.push(`${name}: ${warning}`);
+    assets.push({ name, bytes, mime: fetched.mime });
     slot.el.attrs[slot.index] = { name: "src", value: name };
   }
   const converted = convertHtml(serialize(document), { counter });

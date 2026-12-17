@@ -1327,6 +1327,54 @@
       "original": "  return { shapes, warnings: otherColours > 0 ? [`a colour index outside 1 to 9 draws black: ${otherColours} entities`] : [] };",
       "replacement": "  return { shapes, warnings: otherColours > 1 ? [`a colour index outside 1 to 9 draws black: ${otherColours} entities`] : [] };",
       "equivalent": null
+    },
+    {
+      "id": "de-167",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "export const MAX_DXF_TEXT_BYTES = 10_485_760;",
+      "replacement": "export const MAX_DXF_TEXT_BYTES = 10_485_759;",
+      "equivalent": null
+    },
+    {
+      "id": "de-168",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    if (textBytes > MAX_DXF_TEXT_BYTES) {",
+      "replacement": "    if (textBytes >= MAX_DXF_TEXT_BYTES) {",
+      "equivalent": null
+    },
+    {
+      "id": "de-169",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "    textBytes += bytes;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "de-170",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        placeText(entity);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "de-171",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "        if (!visible(layer)) continue;\n        placeText(entity);\n",
+      "replacement": "        placeText(entity);\n        if (!visible(layer)) continue;\n",
+      "equivalent": null
+    },
+    {
+      "id": "de-172",
+      "file": "src/dxf/expand.ts",
+      "test": "test/unit/dxf-expand.test.ts",
+      "original": "      bytes = encoder.encode(entity.text).length;",
+      "replacement": "      bytes = entity.text.length;",
+      "equivalent": null
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { colourOf, expandDrawing, MAX_DXF_DEPTH, MAX_DXF_EXPANSION, type DxfShape } from "../../src/dxf/expand.ts";
+import { colourOf, expandDrawing, MAX_DXF_DEPTH, MAX_DXF_EXPANSION, MAX_DXF_TEXT_BYTES, type DxfShape } from "../../src/dxf/expand.ts";
 import { readDxf } from "../../src/dxf/reader.ts";
 import { dxfFile, entities, groups, section } from "../support/dxf.ts";
 import { rejection } from "../support/rejections.ts";
@@ -328,5 +328,29 @@ describe("the expansion of an insert", () => {
   test("the entities of the top level count also", () => {
     const lines = (count: number): string => dxfFile(groups(0, "SECTION", 2, "ENTITIES") + groups(...LINE).repeat(count) + groups(0, "ENDSEC"));
     expect(shapes(lines(50_000)).length).toBe(50_000);
+  });
+
+  test("the limit of the text counts the UTF-8 bytes of each text that the expansion places", () => {
+    expect(MAX_DXF_TEXT_BYTES).toBe(10_485_760);
+    // A text of 4096 bytes: 2560 copies give 10 485 760 bytes, and one more copy is over the limit.
+    const block = (text: string): (number | string)[] => [0, "BLOCK", 2, "t", 0, "TEXT", 8, "words", 10, 0, 20, 0, 40, 1, 1, text, 0, "ENDBLK"];
+    const grid = (text: string, columns: number, rows: number): string =>
+      withBlocks(block(text), 0, "INSERT", 2, "t", 10, 0, 20, 0, 70, columns, 71, rows, 44, 10, 45, 10);
+    for (const text of ["a".repeat(4096), "\u00fc".repeat(2048)]) {
+      expect(shapes(grid(text, 2560, 1)).length).toBe(2560);
+      // The error has the line of the TEXT in the block: the section starts with 4 lines, and the block with 4 lines.
+      expect(fault(grid(text, 2561, 1))).toEqual(["E_LIMIT", "the text of the drawing is over the limit of 10485760 bytes", 9]);
+    }
+    // A text on a layer that does not draw is not placed, so it does not count.
+    expect(expandDrawing(readDxf(grid("a".repeat(4096), 500, 332)), new Set(["other"])).shapes).toEqual([]);
+  });
+
+  test("a small file with many copies of a long text stops at the limit of the text, fast", () => {
+    const block = [0, "BLOCK", 2, "t", 0, "TEXT", 10, 0, 20, 0, 40, 1, 1, "a".repeat(4096), 0, "ENDBLK"];
+    const source = withBlocks(block, 0, "INSERT", 2, "t", 10, 0, 20, 0, 70, 500, 71, 332, 44, 10, 45, 10);
+    expect(source.length).toBeLessThan(4500);
+    const start = performance.now();
+    expect(fault(source)[0]).toBe("E_LIMIT");
+    expect(performance.now() - start).toBeLessThan(2000);
   });
 });

@@ -65,12 +65,47 @@ const HOSTS: Array<[string, string]> = [
   ["td", "<table><tr><td>"],
   ["th", "<table><tr><th>"],
   ["caption", "<table><caption>"],
+  ["table", "<table>"],
+  ["tbody", "<table><tbody>"],
+  ["thead", "<table><thead>"],
+  ["tfoot", "<table><tfoot>"],
+  ["tr", "<table><tr>"],
+  ["colgroup", "<table><colgroup>"],
 ];
+
+/**
+ * The hosts in the table insertion modes. HTML permits no svg there, so the parser moves the svg out of the table, to
+ * the place before it, and it reads the content of a foreignObject by the rules of the table.
+ */
+const TABLE_HOSTS: ReadonlySet<string> = new Set(["table", "tbody", "thead", "tfoot", "tr", "colgroup"]);
 
 /** A page that holds each host element. Each one is the context element of a parse5 fragment. */
 const CONTEXTS = parse(
-  '<!DOCTYPE html><div></div><p></p><ul><li></li></ul><a href="h"></a><b></b><table><caption></caption><tr><td></td><th></th></tr></table>',
+  '<!DOCTYPE html><div></div><p></p><ul><li></li></ul><a href="h"></a><b></b><table><caption></caption><tr><td></td><th></th></tr></table>' +
+    "<table><colgroup></colgroup><thead></thead><tfoot></tfoot></table>",
 );
+
+/**
+ * The nodes of a page reading that must be the one svg: the children of the host, or, for a table host, the children
+ * of the body other than the table. The table then holds only the elements that open the host, and no text.
+ */
+function pageNodes(name: string, open: string, svg: string): HtmlNode[] {
+  const page = parse(`<!DOCTYPE html>${open}${svg}`);
+  if (!TABLE_HOSTS.has(name)) return find(page, name).childNodes;
+  const body = find(page, "body");
+  const table = body.childNodes.find((n): n is HtmlElement => isElement(n) && n.tagName === "table");
+  if (table === undefined) return body.childNodes;
+  const inside: HtmlNode[] = [];
+  const walk = (node: HtmlNode): void => {
+    for (const child of "childNodes" in node ? node.childNodes : []) {
+      inside.push(child);
+      walk(child);
+    }
+  };
+  walk(table);
+  const clean = inside.every((n) => (isElement(n) ? TABLE_HOSTS.has(n.tagName) : !("value" in n) || n.value.trim() === ""));
+  return clean ? body.childNodes.filter((n) => n !== table) : body.childNodes;
+}
 
 /** True when a list of nodes holds one svg element with the element tree of the XML reader, and no other text. */
 function oneSvg(nodes: HtmlNode[], xml: string): boolean {
@@ -87,8 +122,11 @@ function mismatches(svg: string): string[] {
   const xml = xmlTree(svg);
   const out: string[] = [];
   for (const [name, open] of HOSTS) {
-    if (!oneSvg(parseFragment(find(CONTEXTS, name), svg, {}).childNodes, xml)) out.push(`${name} fragment`);
-    if (!oneSvg(find(parse(`<!DOCTYPE html>${open}${svg}`), name).childNodes, xml)) out.push(`${name} page`);
+    const fragment = parseFragment(find(CONTEXTS, name), svg, {}).childNodes;
+    // A fragment parser in a colgroup drops each tag and each text of the svg. Only white space and comments stay.
+    const dropped = fragment.every((n) => !isElement(n) && (!("value" in n) || n.nodeName !== "#text" || n.value.trim() === ""));
+    if (name === "colgroup" ? !dropped : !oneSvg(fragment, xml)) out.push(`${name} fragment`);
+    if (!oneSvg(pageNodes(name, open, svg), xml)) out.push(`${name} page`);
   }
   return out;
 }
@@ -96,10 +134,21 @@ function mismatches(svg: string): string[] {
 describe("sanitizeSvg: the HTML parser finds the elements of the XML reader in each host element", () => {
   test("each page reading opens its host element", () => {
     for (const [name, open] of HOSTS) {
-      const host = find(parse(`<!DOCTYPE html>${open}<span></span>`), name);
-      expect([name, host.childNodes.filter(isElement).map((el) => el.tagName)]).toEqual([name, ["span"]]);
+      const page = parse(`<!DOCTYPE html>${open}<span></span>`);
+      const holder = TABLE_HOSTS.has(name) ? find(page, "body") : find(page, name);
+      expect([name, find(page, name).tagName, holder.childNodes.filter(isElement).map((el) => el.tagName)]).toEqual([
+        name,
+        name,
+        TABLE_HOSTS.has(name) ? ["span", "table"] : ["span"],
+      ]);
       expect([name, find(CONTEXTS, name).tagName]).toEqual([name, name]);
     }
+  });
+
+  test("an svg in a page link keeps the text after it in the link", () => {
+    const { svg } = sanitizeSvg(wrap(`<foreignObject><div${X}><a href="#x">a</a>b</div></foreignObject>`));
+    const link = find(parse(`<!DOCTYPE html><p><a href="h">${svg}after</a></p>`), "p").childNodes.filter(isElement)[0]!;
+    expect(link.childNodes.map((n) => (isElement(n) ? n.tagName : "value" in n ? n.value : ""))).toEqual(["svg", "after"]);
   });
 
   test("an svg in a table cell of a page keeps each element after a tr with no table", () => {

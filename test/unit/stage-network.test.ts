@@ -199,7 +199,7 @@ describe("a stage with allowNetwork none opens no connection", () => {
     const { attempts, output } = await renderGuarded(() => backend.render(jobOf(pair, { downloadImages: true })));
     expect(attempts).toEqual([]);
     const markdown = new TextDecoder().decode(output.bytes);
-    expect(markdown).toContain("http://127.0.0.1:9/image.png");
+    expect(markdown).toContain("http\\://127.0.0.1:9/image.png");
     expect((output.warnings ?? []).some((w) => w.includes("the network rule does not allow images"))).toBe(true);
   });
 });

@@ -123,16 +123,16 @@ describe("data-scieng-source round trip", () => {
     });
   }
 
-  // A code span: the fence is longer than the longest run, and an edge backtick gets one space of padding.
+  // Inline code: each backtick is an escaped backtick between two code spans, and each code span has a fence of one backtick.
   const SPAN_CASES: { name: string; code: string; md: string }[] = [
     { name: "no backtick", code: "a", md: "`a`\n" },
-    { name: "a run of one", code: "a`b", md: "``a`b``\n" },
-    { name: "a run of two", code: "a``b", md: "```a``b```\n" },
-    { name: "a run of two and then a run of one", code: "a``b`c", md: "```a``b`c```\n" },
-    { name: "a backtick at the start", code: "``x", md: "``` ``x ```\n" },
+    { name: "a run of one", code: "a`b", md: "`a`\\``b`\n" },
+    { name: "a run of two", code: "a``b", md: "`a`\\`\\``b`\n" },
+    { name: "a run of two and then a run of one", code: "a``b`c", md: "`a`\\`\\``b`\\``c`\n" },
+    { name: "a backtick at the start", code: "``x", md: "\\`\\``x`\n" },
   ];
   for (const c of SPAN_CASES) {
-    test(`the fence of a code span with ${c.name}`, () => {
+    test(`the code spans of a code with ${c.name}`, () => {
       expect(htmlToMarkdown(`<p><code>${c.code}</code></p>`)).toBe(c.md);
     });
   }
@@ -164,10 +164,10 @@ describe("the fence of a code block and a code span reads a text with many backt
     expect(md.endsWith("`a\n```\n")).toBe(true);
   });
 
-  test("a code span with 1000000 separate runs gets a fence of two backticks", () => {
+  test("a code with 1000000 separate runs gives a code span between each two escaped backticks", () => {
     const md = htmlToMarkdown(`<p><code>${code}</code></p>`);
-    expect(md.startsWith("`` `a`a")).toBe(true);
-    expect(md.endsWith("`a ``\n")).toBe(true);
+    expect(md.startsWith("\\``a`\\``a`")).toBe(true);
+    expect(md.endsWith("\\``a`\n")).toBe(true);
   });
 });
 
@@ -196,8 +196,8 @@ describe("link and image URLs", () => {
     ["#part", "[t](#part)\n"],
     ["page.html", "[t](page.html)\n"],
     ["../a/b?q=1&amp;r=2", "[t](../a/b?q=1&amp;r=2)\n"],
-    ["https://example.org/x", "[t](https://example.org/x)\n"],
-    ["HTTP://EXAMPLE.ORG", "[t](HTTP://EXAMPLE.ORG)\n"],
+    ["https://example.org/x", "[t](https\\://example.org/x)\n"],
+    ["HTTP://EXAMPLE.ORG", "[t](HTTP\\://EXAMPLE.ORG)\n"],
     ["mailto:a@example.org", "[t](mailto:a@example.org)\n"],
   ];
   for (const [href, md] of keptLinks) {
@@ -224,8 +224,8 @@ describe("link and image URLs", () => {
   const keptImages: Array<[string, string]> = [
     ["chart.png", "![c](chart.png)\n"],
     ["#a", "![c](#a)\n"],
-    ["https://example.org/x.png", "![c](https://example.org/x.png)\n"],
-    ["http://example.org/x.png", "![c](http://example.org/x.png)\n"],
+    ["https://example.org/x.png", "![c](https\\://example.org/x.png)\n"],
+    ["http://example.org/x.png", "![c](http\\://example.org/x.png)\n"],
     ["data:image/png;base64,AAAA", "![c](data:image/png;base64,AAAA)\n"],
     ["DATA:image/webp,x", "![c](DATA:image/webp,x)\n"],
   ];
@@ -339,11 +339,14 @@ describe("link and image URLs", () => {
     "https://example.org/a?b=&amp;c#d",
     "mailto:a@example.org?subject=a&amp;amp;b",
     "&amp;",
+    "&#160;javascript:x()",
+    "&#8232;data:text/html,x",
+    "&#65279;javascript:x()&#12288;",
   ];
 
   /**
-   * The verdict of one written element. A kept URL decodes to the URL of the check, with each control character
-   * percent-encoded, and its scheme is allowed. A refused URL gives the text and the warning.
+   * The verdict of one written element. A kept URL decodes to the URL of the check, with each control character, each
+   * white space character, "<" and ">" percent-encoded, and its scheme is allowed. A refused URL gives the text and the warning.
    */
   function verdict(html: string, name: string, open: string, text: string, warning: string, schemes: readonly string[]): string {
     const checked = attributeOf(html, name);
@@ -356,7 +359,7 @@ describe("link and image URLs", () => {
     } catch (err) {
       return (err as Error).message;
     }
-    const expected = checked.replace(/[\u0000-\u001f\u007f]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
+    const expected = checked.replace(/[\s\u0000-\u001f\u007f<>]/g, (c) => encodeURIComponent(c));
     if (decoded !== expected) return `decodes to ${JSON.stringify(decoded)}, not ${JSON.stringify(expected)}`;
     const scheme = browserScheme(decoded);
     return scheme === undefined || schemes.includes(scheme) ? "kept" : `kept with the scheme ${scheme}`;
@@ -388,6 +391,196 @@ describe("link and image URLs", () => {
 
   test("a ( right after an escaped ] gets a backslash too, and a ( in the same text does not", () => {
     expect(htmlToMarkdown("<p>a]<span>(x)</span> c](d) e]<b>(f)</b></p>")).toBe("a\\]\\(x) c\\](d) e\\]**(f)**\n");
+  });
+});
+
+describe("Markdown that a reader must not read as a link", () => {
+  const FOOTNOTE_WARNING = "a footnote that starts with a URL that is not allowed is shown as text";
+  const notes = (...texts: string[]): string =>
+    `<section class="footnotes"><ol>${texts.map((t, i) => `<li id="fn${i + 1}">${t}</li>`).join("")}</ol></section>`;
+
+  test("a footnote that starts with a URL that is not allowed is not a definition, with a warning", () => {
+    const html = `<p>Read the note<a href="#fn1">1</a>.</p>${notes("javascript:x()")}`;
+    expect(convertHtml(html)).toEqual({ markdown: "Read the note[^1].\n\n[^1]\\: javascript:x()\n", assets: [], warnings: [FOOTNOTE_WARNING] });
+  });
+
+  test("the check reads the first word of a footnote as a Markdown reader reads a destination", () => {
+    const refused = ["data:text/html,x", "JavaScript:x()", 'javascript:x()"t"', 'javascript:x() "t"', "javascript:x() (t)", "\\\\e.example/x", "javascript:x()&#1;y", "javascript:x()<code>&#1;</code>", "javascript:x()&#127;y", "javascript:x()<code>&#160;y</code>", 'javascript:x()<code>\t"a"</code>', "ftp://e.example/x", "javascript:x() 't'", "<code>&amp;copy;</code>"];
+    for (const text of refused) {
+      expect([text, convertHtml(`<p>a<a href="#fn1">1</a></p>${notes(text)}`).warnings]).toEqual([text, [FOOTNOTE_WARNING]]);
+    }
+    const kept = ["https://e.example/x", "see the note", "mailto:a@e.example", "page.html", "a\\b", "", "<i>a</i>", '<img alt=\'a"b\' src="x.png">', '<a href="p.html?a=1&amp;b=2">t</a>'];
+    const notDefinitions = ["x: javascript:y()", "Note: see", "javascript:x() more", "<b>javascript:x()</b> more", "javascript&amp;#58;x()", "javascript:x()<code>\t</code>"];
+    for (const text of [...kept, ...notDefinitions]) {
+      expect([text, convertHtml(`<p>a<a href="#fn1">1</a></p>${notes(text)}`).warnings]).toEqual([text, []]);
+    }
+  });
+
+  test("a footnote that starts with a line break is checked by its first line", () => {
+    expect(convertHtml(`<p>a<a href="#fn1">1</a></p>${notes("<br>javascript:x()")}`).markdown).toBe("a[^1]\n\n[^1]\\: \\\njavascript:x()\n");
+  });
+
+  test("a : right after a footnote reference is escaped, so a paragraph cannot start a definition", () => {
+    const html = '<p><a href="#fn1">1</a>: javascript:x()</p><p>click <a href="#fn1">1</a></p><ul><li><span><a href="#fn1">1</a></span>: y</li></ul>';
+    expect(convertHtml(html)).toEqual({ markdown: "[^1]\\: javascript:x()\n\nclick [^1]\n\n- [^1]\\: y\n", assets: [], warnings: [] });
+  });
+
+  test("a [ right after a footnote reference gets a space, so the two cannot form one reference", () => {
+    const html = `<p><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn1">1</a><a href="https://e.example/">t</a></p>${notes("a", "b")}`;
+    expect(convertHtml(html).markdown).toBe("[^1] [^2] [^1] [t](https\\://e.example/)\n\n[^1]: a\n\n[^2]: b\n");
+    expect(convertHtml('<p>a]<a href="https://e.example/">t</a></p>').markdown).toBe("a\\][t](https\\://e.example/)\n");
+  });
+
+  test("a ! right before a link, an image link or a footnote reference is escaped", () => {
+    const html = '<p>!<a href="mailto:a@e.example">x</a> !<a href="#fn1">1</a> <span>!</span><a href="https://e.example/p.png">y</a> !<img alt="i" src="i.png"></p>';
+    expect(convertHtml(html).markdown).toBe("\\![x](mailto:a@e.example) \\![^1] \\![y](https\\://e.example/p.png) !![i](i.png)\n");
+  });
+
+  test("a ! after an escaped backslash is escaped too", () => {
+    expect(convertHtml('<p>a\\!<a href="https://e.example/">x</a></p>').markdown).toBe("a\\\\\\![x](https\\://e.example/)\n");
+  });
+
+  test("the label of a footnote is on one line", () => {
+    expect(convertHtml(`<p>a<a href="#fna&#10;-&#9;b">1</a></p><section class="footnotes"><ol><li id="fna&#10;-&#9;b">n</li></ol></section>`).markdown).toBe(
+      "a[^a - b]\n\n[^a - b]: n\n",
+    );
+  });
+
+  test("an ftp URL in a text is escaped, so a GFM reader makes no link of it", () => {
+    expect(convertHtml("<p>ftp://e.example/x FTP://e.example/y sftp://z</p>").markdown).toBe("ftp\\://e.example/x FTP\\://e.example/y sftp\\://z\n");
+  });
+
+  test("an http, https or www URL in a text is escaped, so a GFM reader makes no link of it", () => {
+    const html = "<p>http://e.example/a HTTPS://e.example/b www.e.example WWW.e.example xhttp://c http:d http:/e</p>";
+    expect(convertHtml(html).markdown).toBe("http\\://e.example/a HTTPS\\://e.example/b www\\.e.example WWW\\.e.example xhttp\\://c http:d http:/e\n");
+  });
+
+  test("the TeX of a formula gets a space in a URL that a GFM reader would make a link of", () => {
+    expect(convertHtml(`<p>${tex("http://a HTTPS://b www.c WWW.d")}</p>`).markdown).toBe("$http: //a HTTPS: //b www .c WWW .d$\n");
+  });
+
+  test("a double quote in an alt text is a character reference", () => {
+    expect(convertHtml('<p><img alt=\'a"b"c\' src="x.png"> <img alt=\'c"\' src="x:y"></p>').markdown).toBe("![a&quot;b&quot;c](x.png) c&quot;\n");
+  });
+
+  test("a code block puts a line feed in place of each carriage return", () => {
+    expect(convertHtml("<ul><li><pre><code>a&#13;b&#13;&#10;c</code></pre></li></ul>").markdown).toBe("- ```\n  a\n  b\n  c\n  ```\n");
+  });
+
+  const tex = (value: string, display = false): string =>
+    `<math${display ? ' display="block"' : ""}><semantics><mi>x</mi><annotation encoding="application/x-tex">${value}</annotation></semantics></math>`;
+
+  test("the TeX of a formula gets a space where a Markdown reader would start a link, an image or markup", () => {
+    const html = `<p>${tex("a&lt;b &lt;/i&gt; &lt;!-- [c](d) ![e] ftp://f FTP://g a &lt; b [h] (i)")}</p>`;
+    expect(convertHtml(html).markdown).toBe("$a< b < /i> < !-- [c] (d) ! [e] ftp: //f FTP: //g a < b [h] (i)$\n");
+  });
+
+  test("the TeX of a display formula is one line with no comment", () => {
+    const html = tex("a % note\n\n[x]: y\n- b \\% c \\\\% d\ne", true);
+    expect(convertHtml(html).markdown).toBe("$$a [x]: y - b \\% c \\\\ e$$\n");
+  });
+
+  test("an inline formula drops its TeX comments", () => {
+    expect(convertHtml(`<p>${tex("a % b\nc")}</p>`).markdown).toBe("$a c$\n");
+    expect(convertHtml(`<p>${tex("a % b&#13;c")} ${tex("% b\nc")}</p>`).markdown).toBe("$a c$ $c$\n");
+  });
+
+  test("the text of a display formula with no TeX is escaped", () => {
+    expect(convertHtml('<math display="block"><mi>[a](javascript:x())</mi><mo>\n- *</mo></math>').markdown).toBe("\\[a\\](javascript:x()) - \\*\n");
+    expect(convertHtml('<math display="block"><mi>1.</mi><mi>x</mi></math>').markdown).toBe("1\\.x\n");
+  });
+
+  test("a bracket in the text of a link is a character reference", () => {
+    const html = '<p><a href="https://e.example/">a [y](z) \\[ <i>]</i> <math><mi>[b]</mi></math></a> [c]</p>';
+    expect(convertHtml(html).markdown).toBe("[a &#91;y&#93;(z) \\\\&#91; *&#93;* &#91;b&#93;](https\\://e.example/) \\[c\\]\n");
+  });
+
+  test("a link in the text of a link is its text, with no warning", () => {
+    const html = '<a href="https://e.example/"><table><tr><td><a href="https://e.example/b">t</a></td></tr></table>[y]</a> [z]';
+    expect(convertHtml(html)).toEqual({ markdown: "[t&#91;y&#93;](https\\://e.example/) \\[z\\]\n", assets: [], warnings: [] });
+  });
+
+  test("a bracket of TeX with no partner in its formula is \\lbrack or \\rbrack", () => {
+    expect(convertHtml(`<p>${tex("[0,1) (0,1] ]0,1[ \\sqrt[3]{x} a\\\\[2pt] \\[ \\]")}</p>`).markdown).toBe(
+      "$[0,1) (0,1] \\rbrack 0,1\\lbrack  \\sqrt[3]{x} a\\\\[2pt] \\[ \\]$\n",
+    );
+    expect(convertHtml(`<p>${tex("\u{1d465}[a \u{1d465}]")}</p>`).markdown).toBe("$\u{1d465}[a \u{1d465}]$\n");
+    expect(convertHtml(`<p>${tex("\u{1d465}[a")}</p>`).markdown).toBe("$\u{1d465}\\lbrack a$\n");
+    expect(convertHtml(`<p>${tex("\\[a]")}</p>`).markdown).toBe("$\\[a\\rbrack $\n");
+  });
+
+  test("a formula in the text of a link with an escaped bracket in its TeX is an escaped text", () => {
+    const html = `<p><a href="https://e.example/">${tex("a\\[b")} ${tex("c\\]")} ${tex("[d]")}</a></p>`;
+    expect(convertHtml(html).markdown).toBe("[\\$a\\\\&#91;b\\$ \\$c\\\\&#93;\\$ $[d]$](https\\://e.example/)\n");
+    expect(convertHtml(`<p><a href="https://e.example/">${tex("e\\\\\\[f")}</a></p>`).markdown).toBe("[\\$e\\\\\\\\\\\\&#91;f\\$](https\\://e.example/)\n");
+  });
+
+  test("a bracket in an alt text is a character reference", () => {
+    const html = '<p><img alt="[a] \\[" src="i.png"> <a href="https://e.example/"><img alt="^1]" src="i.png"></a> <img alt="[b]" src="x:y"></p>';
+    expect(convertHtml(html).markdown).toBe(
+      "![&#91;a&#93; \\\\&#91;](i.png) [![^1&#93;](i.png)](https\\://e.example/) &#91;b&#93;\n",
+    );
+  });
+
+  test("a ! before a bracket of TeX gets a space", () => {
+    expect(convertHtml(`<p>${tex("!\\[a\\] !\\\\[b] ![c]")}</p>`).markdown).toBe("$! \\[a\\] ! \\\\[b] ! [c]$\n");
+  });
+
+  test("the TeX of a formula with a backtick is an escaped text", () => {
+    expect(convertHtml(`<p>${tex("a`b % c\nd")} ${tex("`", true)}</p>`).markdown).toBe("\\$a\\`b d\\$ \\$\\`\\$\n");
+    expect(convertHtml(tex("a``b &lt;i&gt;", true)).markdown).toBe("\\$\\$a\\`\\`b \\<i\\>\\$\\$\n");
+    expect(convertHtml(`<table><tr><th>${tex("|a`")}</th></tr></table>`).markdown).toBe("| \\$\\|a\\`\\$ |\n| --- |\n");
+    expect(convertHtml(`<p><a href="https://e.example/">${tex("[`]")}</a></p>`).markdown).toBe("[\\$&#91;\\`&#93;\\$](https\\://e.example/)\n");
+  });
+
+  test("a < in TeX always gets a space after it", () => {
+    expect(convertHtml(`<p>${tex("a&lt;1 &lt;= &lt;&lt; &lt; b&lt;")}</p>`).markdown).toBe("$a< 1 < = < < < b< $\n");
+  });
+
+  test("a code span puts a space in place of each line ending: a carriage return, a line feed or both", () => {
+    expect(convertHtml("<p><code>a&#13;- b</code> <code>c&#13;&#10;d</code> <code>e&#10;f</code></p>").markdown).toBe("`a - b` `c d` `e f`\n");
+  });
+
+  test("a code span holds no backtick: each backtick is escaped between two code spans", () => {
+    const html = "<p><code>a`b</code> <code>``x</code> <code>a`</code> <code> ` </code> <code>`</code></p>";
+    expect(convertHtml(html).markdown).toBe("`a`\\``b` \\`\\``x` `a`\\` ` `\\`` ` \\`\n");
+  });
+
+  test("a code span whose code ends with a backslash gets a space at each edge", () => {
+    expect(convertHtml("<p><code>a\\</code> <code>\\</code> <code>a\\`b</code></p>").markdown).toBe("` a\\ ` ` \\ ` ` a\\ `\\``b`\n");
+  });
+
+  test("two code spans that touch get a zero width space between them", () => {
+    const html = "<p><code>a</code><code>b</code> <code>c</code><span><code>d</code></span> <code>e`</code><code>f</code></p>";
+    expect(convertHtml(html).markdown).toBe("`a`&#8203;`b` `c`&#8203;`d` `e`\\``f`\n");
+  });
+
+  test("a | in a code span in a table cell gets a backslash after an even count of backslashes", () => {
+    const html = "<table><tr><th><code>a|b\\|c\\\\|d</code></th></tr></table>";
+    expect(convertHtml(html).markdown).toBe("| `a\\|b\\|c\\\\\\|d` |\n| --- |\n");
+  });
+
+  test("a link holds an image whose destination has a backtick, a bracket or a space", () => {
+    const html = '<p><a href="https://e.example/a b"><img alt="i" src="a`b[c] d.png"></a></p>';
+    expect(convertHtml(html).markdown).toBe("[![i](a\\`b\\[c\\]%20d.png)](https\\://e.example/a%20b)\n");
+  });
+
+  test("a ~ of TeX gets a space at each side, so a GFM reader starts and ends no strikethrough there", () => {
+    expect(convertHtml(`<p>${tex("a~b \\~{c} \\\\~d")}</p>`).markdown).toBe("$a ~ b \\~{c} \\\\ ~ d$\n");
+  });
+
+  test("a destination escapes a ~", () => {
+    expect(convertHtml('<p><a href="https://e.example/~a">t</a></p>').markdown).toBe("[t](https\\://e.example/\\~a)\n");
+  });
+
+  test("a destination escapes the colon of an http, https or ftp URL and the dot after www", () => {
+    const html = '<p><a href="https://e.example/a">t</a> <img alt="i" src="HTTP://www.e.example/i.png"> <a href="www.e.example">w</a></p>';
+    expect(convertHtml(html).markdown).toBe("[t](https\\://e.example/a) ![i](HTTP\\://www\\.e.example/i.png) [w](www\\.e.example)\n");
+  });
+
+  test("a | in the URL of a link or an image in a table cell is escaped", () => {
+    const html = '<table><tr><th><a href="https://e.example/a|b">t</a> <img alt="i" src="i.png?a|b"></th></tr></table><p><a href="https://e.example/a|b">t</a></p>';
+    expect(convertHtml(html).markdown).toBe("| [t](https\\://e.example/a\\|b) ![i](i.png?a\\|b) |\n| --- |\n\n[t](https\\://e.example/a|b)\n");
   });
 });
 
