@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 948
+  totalFiles: 949
   totalModules: 3
   totalExports: 3007
 modules:
@@ -4867,6 +4867,10 @@ modules:
         - parse5
       nodeDependencies: []
       internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
         - file: src/nesting.ts
           imports:
             - MAX_NESTING
@@ -4875,6 +4879,11 @@ modules:
         - file: src/scan-work.ts
           imports:
             - indexFrom
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+            - sanitizeSvg
           typeOnly: false
       exports:
         - Asset
@@ -24233,6 +24242,24 @@ modules:
             - LIMITS
           typeOnly: false
       exports: []
+    test/unit/svg-sanitize-html.test.ts:
+      externalDependencies:
+        - bun:test
+        - parse5
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - XmlElement
+          typeOnly: false
+      exports: []
     test/unit/svg-sanitize.test.ts:
       externalDependencies:
         - bun:test
@@ -25698,10 +25725,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 948
-  totalSourceFiles: 948
+  totalTypeScriptFiles: 949
+  totalSourceFiles: 949
   totalModules: 3
-  totalLinesOfCode: 138682
+  totalLinesOfCode: 139116
   totalExports: 3007
   entryRoots: 361
   reachableFiles: 362

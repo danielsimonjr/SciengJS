@@ -2466,13 +2466,15 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `parse5` | `parse, serializeOuter, DefaultTreeAdapterMap` |
+| `parse5` | `parse, DefaultTreeAdapterMap` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `indexFrom` | Import |
+| `../svg/safe.ts` | `escapeXml, sanitizeSvg` | Import |
 
 **Exports:**
 - Interfaces: `Asset`, `ConvertOptions`, `AssetCounter`, `ConvertResult`
@@ -6661,11 +6663,11 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 166 files |
+| `src/errors` | 0 files | 167 files |
 | `src/worker/protocol` | 4 files | 115 files |
 | `src/graph/text` | 1 file | 76 files |
 | `src/check/stages` | 40 files | 2 files |
-| `src/svg/safe` | 1 file | 40 files |
+| `src/svg/safe` | 1 file | 41 files |
 | `src/mermaid/browser` | 6 files | 23 files |
 | `src/options` | 13 files | 16 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
@@ -7230,9 +7232,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 948 |
+| Total Source Files | 949 |
 | Subsystems | 39 |
-| Total Lines of Code | 138682 |
+| Total Lines of Code | 139116 |
 | Total Exports | 3007 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |

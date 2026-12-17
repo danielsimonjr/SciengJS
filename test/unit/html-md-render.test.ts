@@ -57,6 +57,13 @@ describe("html to md through render()", () => {
     expect(out.warnings[0]).toContain(REMOTE);
   });
 
+  test("an inline svg asset gives the warnings of the SVG sanitiser", async () => {
+    const out = await md('<p><svg><g onclick="x"/></svg></p>');
+    expect(out.text).toBe("![](image-1.svg)\n");
+    expect(decoder.decode(out.assets[0]?.bytes)).toBe('<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>');
+    expect(out.warnings).toEqual(["image-1.svg: an attribute onclick of g was removed"]);
+  });
+
   test("a remote image is not downloaded without downloadImages", async () => {
     const out = await md(`<p><img alt="x" src="${REMOTE}"></p>`, undefined, { allowNetwork: "tex-bundles,images" });
     expect(out.text).toBe(`![x](${REMOTE})\n`);

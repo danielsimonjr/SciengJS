@@ -1,0 +1,21 @@
+{
+  "mutants": [
+    {"id":"hs-1","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"if (a.prefix === \"xmlns\" || name === \"xmlns\") continue;","replacement":"","equivalent":null},
+    {"id":"hs-2","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"if (!XML_NAME.test(name)) {","replacement":"if (false) {","equivalent":null},
+    {"id":"hs-3","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"if (a.prefix === \"xlink\") xlink = true;","replacement":"","equivalent":null},
+    {"id":"hs-4","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"out += ` ${name}=\"${escapeXml(a.value)}\"`;","replacement":"out += ` ${name}=\"${a.value}\"`;","equivalent":null},
+    {"id":"hs-5","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"if (isText(node)) out += escapeXml(node.value);","replacement":"if (isText(node)) out += node.value;","equivalent":null},
+    {"id":"hs-6","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"if (!XML_NAME.test(el.tagName)) {","replacement":"if (false) {","equivalent":null},
+    {"id":"hs-7","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"el.namespaceURI === XHTML_NS && parentNamespace !== XHTML_NS ?","replacement":"el.namespaceURI === XHTML_NS ?","equivalent":null},
+    {"id":"hs-8","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"return inner === \"\" ? `${start}/>` : `${start}>${inner}</${el.tagName}>`;","replacement":"return `${start}>${inner}</${el.tagName}>`;","equivalent":null},
+    {"id":"hs-9","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"${xlink ? ` xmlns:xlink=\"${XLINK_NS}\"` : \"\"}","replacement":"${\"\"}","equivalent":null},
+    {"id":"hs-10","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"return inner === \"\" ? `${start}/>` : `${start}>${inner}</svg>`;","replacement":"return `${start}>${inner}</svg>`;","equivalent":null},
+    {"id":"hs-11","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"const XML_NAME = /^[A-Za-z_][A-Za-z0-9._:-]*$/;","replacement":"const XML_NAME = /^[A-Za-z_][A-Za-z0-9._:\"-]*$/;","equivalent":null},
+    {"id":"hs-12","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"ctx.warnings.push(`an inline svg is not written: ${err.message}`);","replacement":"","equivalent":null},
+    {"id":"hs-13","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"for (const warning of result.warnings) warnings.add(warning);","replacement":"","equivalent":null},
+    {"id":"hs-14","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"for (const warning of warnings) ctx.warnings.push(`${name}: ${warning}`);","replacement":"","equivalent":null},
+    {"id":"hs-15","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"const name = `image-${ctx.counter.count + 1}.svg`;","replacement":"const name = `image-${ctx.counter.count}.svg`;","equivalent":null},
+    {"id":"hs-16","file":"src/html/convert.ts","test":"test/unit/html-convert.test.ts","original":"  ctx.counter.count += 1;\n  for (const warning","replacement":"  for (const warning","equivalent":null},
+    {"id":"hs-17","file":"src/html/md.ts","test":"test/unit/html-md-render.test.ts","original":"warnings: [...warnings, ...converted.warnings] };","replacement":"warnings };","equivalent":null}
+  ]
+}

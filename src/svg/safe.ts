@@ -4,7 +4,8 @@
  * Every stage that writes SVG from a source uses `escapeXml` for each text node and each attribute value that it
  * writes. Every stage then gives its SVG to `sanitizeSvg` before the SVG leaves the stage. The sanitiser reads the SVG
  * as strict XML 1.0 and keeps only the elements, the attributes, the URLs and the CSS of the allow-lists below.
- * A clean SVG comes out with the same bytes.
+ * A page can hold the SVG inline, so the output gives the same elements to an XML reader and to an HTML parser.
+ * A clean SVG with no CDATA section comes out with the same bytes.
  */
 import { RenderError } from "../errors.ts";
 
@@ -114,15 +115,33 @@ const LINK_SCHEMES: ReadonlySet<string> = new Set(["http", "https", "mailto"]);
 /** The image data URLs that an `image` element may hold. The SVG type is not one of them. */
 const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|gif|webp)[;,]/;
 
+/** The XHTML elements that an HTML parser closes with no end tag. Each other empty XHTML element gets an end tag. */
+const HTML_VOID: ReadonlySet<string> = new Set(["br", "hr"]);
+
+/**
+ * The SVG elements that hold text only. An HTML parser reads the content of `title` and `desc` as HTML, and an HTML
+ * `style` element ends at the first `</style` of its text. So each element in them is removed with its content.
+ */
+const TEXT_ONLY: ReadonlySet<string> = new Set(["title", "desc", "style"]);
+
+/** The XML declaration of the XML 1.0 grammar: version, then an optional encoding, then an optional standalone. */
+const XML_DECLARATION =
+  /^<\?xml[ \t\r\n]+version[ \t\r\n]*=[ \t\r\n]*(?:"1\.[0-9]+"|'1\.[0-9]+')(?:[ \t\r\n]+encoding[ \t\r\n]*=[ \t\r\n]*(?:"[A-Za-z][A-Za-z0-9._-]*"|'[A-Za-z][A-Za-z0-9._-]*'))?(?:[ \t\r\n]+standalone[ \t\r\n]*=[ \t\r\n]*(?:"(?:yes|no)"|'(?:yes|no)'))?[ \t\r\n]*\?>/;
+
+/** The warning of a comment that an HTML parser can read as markup. */
+const MARKUP_COMMENT_WARNING = "a comment that an HTML parser can read as markup was removed";
+
 /** The SVG and the warnings of one sanitiser pass. */
 export interface SanitizeResult {
   svg: string;
   warnings: string[];
 }
 
+/** A part of the input that the output does not hold. The output holds `text` in its place, or nothing. */
 interface Edit {
   start: number;
   end: number;
+  text?: string;
 }
 
 interface Attr {
@@ -140,6 +159,8 @@ interface Open {
   start: number;
   /** The text of a style element, for the CSS check at its end tag. */
   css?: string;
+  /** The text of a style element as the output writes it, with no reference decoded. An HTML parser can read this text. */
+  raw?: string;
 }
 
 const NAME = /[A-Za-z_][A-Za-z0-9._:-]*/y;
@@ -193,17 +214,76 @@ function resourceAllowed(element: string, value: string): boolean {
   return url.startsWith("#") || (element === "image" && IMAGE_DATA_URL.test(url));
 }
 
+/** A line end that ends a CSS string. */
+const CSS_LINE_END = /[\n\r\f]/;
+
+/** A code point that continues a CSS name, or `@` or `#`, which start a name token. Before `url(`, it makes a function name. */
+const CSS_NAME_BEFORE = /[A-Za-z0-9_\-@#\u0080-\uFFFF]/;
+
+/** The start of an unquoted url() token: `url(`, then optional whitespace, then a code point that is not a quote. */
+const URL_TOKEN = /url\([ \t\n\r\f]*(?=[^ \t\n\r\f'"])/iy;
+
 /**
- * True when a CSS text loads nothing and runs nothing: each `url()` names a fragment, and the text has no
- * `@import`, no `image-set(`, no `expression(`, no script URL, no `behavior` or binding, and no escape.
+ * The CSS text without its comments, as the CSS tokenizer of a browser reads it, or undefined when a string holds a line
+ * end. A comment starts only outside a string and outside an unquoted `url(` argument: in those, `/*` is text. An open
+ * comment runs to the end of the text. An XML reader changes each line end of an attribute value to a space and an HTML
+ * parser does not, so the two end a string with a line end at different places. Such a string is not safe.
+ */
+function cssWithoutComments(css: string): string | undefined {
+  let out = "";
+  let i = 0;
+  while (i < css.length) {
+    const ch = css[i]!;
+    if (ch === "/" && css[i + 1] === "*") {
+      const end = css.indexOf("*/", i + 2);
+      if (end === -1) break;
+      i = end + 2;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < css.length && css[j] !== ch) {
+        if (CSS_LINE_END.test(css[j]!)) return undefined;
+        j++;
+      }
+      out += css.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    URL_TOKEN.lastIndex = i;
+    if (URL_TOKEN.test(css) && !CSS_NAME_BEFORE.test(css[i - 1] ?? " ")) {
+      const close = css.indexOf(")", i);
+      const end = close === -1 ? css.length : close + 1;
+      out += css.slice(i, end);
+      i = end;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+/**
+ * True when a CSS text loads nothing and runs nothing: each `url()` names a fragment, and the text has no `@import`, no
+ * `image-set(`, no `image(`, no `src(`, no `expression(`, no script URL, no `behavior` or binding, and no escape. The check
+ * reads the comments as the CSS tokenizer reads them, and a string with a line end is not safe.
  */
 export function cssSafe(css: string): boolean {
-  const text = css.replace(/\/\*[\s\S]*?\*\//g, "").toLowerCase();
-  if (/\\|@import|image-set\(|expression\(|javascript:|vbscript:|behavior|-moz-binding/.test(text)) return false;
-  for (const m of text.matchAll(/url\s*\(\s*(['"]?)([^'")]*)/g)) {
+  const plain = cssWithoutComments(css);
+  if (plain === undefined) return false;
+  const text = plain.toLowerCase();
+  if (/\\|@import|image-set\(|\bimage\(|\bsrc\(|expression\(|javascript:|vbscript:|behavior|-moz-binding/.test(text)) return false;
+  // The lookahead takes only "url" from the text, so the argument of one url( cannot hide the next url(.
+  for (const m of text.matchAll(/url(?=\s*\(\s*(['"]?)([^'")]*))/g)) {
     if (!m[2]!.trim().startsWith("#")) return false;
   }
   return true;
+}
+
+/** Escapes a text for an XML text node: the three characters that can start markup or a reference. */
+function escapeText(text: string): string {
+  return text.replace(/[&<>]/g, (ch) => (ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : "&gt;"));
 }
 
 function isSpace(c: string | undefined): boolean {
@@ -262,9 +342,12 @@ function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | 
 
 /**
  * Reads an SVG as strict XML 1.0 and removes each item that the allow-lists do not hold: an element with its content,
- * an attribute, a processing instruction other than the XML declaration, and a style element with unsafe CSS. Each
- * character that XML forbids becomes U+FFFD. A clean SVG comes out with the same bytes. A text that is not well-formed
- * XML rejects with E_INPUT: the sanitiser never repairs markup.
+ * an attribute, a processing instruction other than the XML declaration, and a style element with unsafe CSS. It also
+ * removes each comment that an HTML parser can read as markup, and each element in a title, a desc or a style element.
+ * Each CDATA section becomes escaped text, and an empty XHTML element other than br and hr gets an end tag. Thus an HTML
+ * parser finds the same elements as an XML reader. Each character that XML forbids becomes U+FFFD. A clean SVG with no
+ * CDATA section comes out with the same bytes. A text that is not well-formed XML rejects with E_INPUT: the sanitiser
+ * never repairs markup. An XML declaration must follow the XML 1.0 grammar.
  */
 export function sanitizeSvg(input: string): SanitizeResult {
   const warnings = new Set<string>();
@@ -285,6 +368,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (value.trim() !== "") fail("text outside the root element", from);
     } else if (top.css !== undefined) {
       top.css += value;
+      top.raw += chunk;
     }
   };
   while (i < len) {
@@ -299,6 +383,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (end === -1) fail("a processing instruction with no end", lt);
       let stop = end + 2;
       const isDeclaration = lt === 0 && /^<\?xml[\s?]/.test(svg.slice(0, 6));
+      if (isDeclaration && !XML_DECLARATION.test(svg.slice(0, stop))) fail("an XML declaration that is not well-formed", lt);
       if (!isDeclaration) {
         if (svg[stop] === "\r") stop++;
         if (svg[stop] === "\n") stop++;
@@ -315,7 +400,14 @@ export function sanitizeSvg(input: string): SanitizeResult {
     if (svg.startsWith("<!--", lt)) {
       const end = svg.indexOf("-->", lt + 4);
       if (end === -1) fail("a comment with no end", lt);
-      if (svg.slice(lt + 4, end).includes("--")) fail("a comment that holds --", lt);
+      const content = svg.slice(lt + 4, end);
+      if (content.includes("--")) fail("a comment that holds --", lt);
+      // An HTML parser ends a comment that starts with ">" or "->" at once, and reads a comment in an HTML style element
+      // as CSS. A comment with no < and no > outside a style element ends at the same place for both readers.
+      if ((/[<>]/.test(content) || stack[stack.length - 1]?.css !== undefined) && !removedDepth()) {
+        edits.push({ start: lt, end: end + 3 });
+        warnings.add(MARKUP_COMMENT_WARNING);
+      }
       i = end + 3;
       continue;
     }
@@ -324,7 +416,14 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (end === -1) fail("a CDATA section with no end", lt);
       const top = stack[stack.length - 1];
       if (top === undefined) fail("a CDATA section outside the root element", lt);
-      if (top.css !== undefined) top.css += svg.slice(lt + 9, end);
+      // An HTML parser reads a CDATA section in an HTML element as a comment that ends at the first ">". Escaped text
+      // means the same to both readers.
+      const content = svg.slice(lt + 9, end);
+      if (top.css !== undefined) {
+        top.css += content;
+        top.raw += escapeText(content);
+      }
+      if (!removedDepth()) edits.push({ start: lt, end: end + 3, text: escapeText(content) });
       i = end + 3;
       continue;
     }
@@ -345,7 +444,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (svg[j] !== ">") fail(`the end tag of ${name[0]} has no >`, j);
       const open = stack.pop();
       if (open === undefined || open.name !== name[0]) fail(`the end tag of ${name[0]} closes no open element`, lt);
-      if (open.css !== undefined && !open.removed && !cssSafe(open.css)) {
+      if (open.css !== undefined && !open.removed && !(cssSafe(open.css) && cssSafe(open.raw!))) {
         open.removed = true;
         warnings.add("a style element that loads or runs content was removed");
       }
@@ -367,7 +466,10 @@ export function sanitizeSvg(input: string): SanitizeResult {
     const inRemoved = removedDepth();
     let removed = false;
     if (!inRemoved) {
-      if (!(html ? XHTML_ELEMENTS : SVG_ELEMENTS).has(name[0])) {
+      if (parent !== undefined && !parent.html && TEXT_ONLY.has(parent.name)) {
+        removed = true;
+        warnings.add(`an element ${name[0]} in ${parent.name} was removed`);
+      } else if (!(html ? XHTML_ELEMENTS : SVG_ELEMENTS).has(name[0])) {
         removed = true;
         warnings.add(
           name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} was removed`,
@@ -392,13 +494,18 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (!removed) for (const attr of drops) edits.push({ start: attr.start, end: attr.end });
     }
     const open: Open = { name: name[0], html, removed, start: lt };
-    if (name[0] === "style" && !html) open.css = "";
+    if (name[0] === "style" && !html) {
+      open.css = "";
+      open.raw = "";
+    }
     if (selfClose) {
       if (removed) edits.push({ start: lt, end });
       if (stack.length === 0) rootSeen = true;
     } else {
       stack.push(open);
     }
+    // An HTML parser keeps an empty XHTML element open until a later end tag, so the element gets its own end tag.
+    if (selfClose && html && !removed && !inRemoved && !HTML_VOID.has(name[0])) edits.push({ start: end - 2, end, text: `></${name[0]}>` });
     i = end;
   }
   if (stack.length > 0) fail(`the element ${stack[stack.length - 1]!.name} has no end tag`, len);
@@ -409,7 +516,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
   let copied = 0;
   for (const edit of edits) {
     if (edit.start < copied) continue;
-    out += svg.slice(copied, edit.start);
+    out += svg.slice(copied, edit.start) + (edit.text ?? "");
     copied = edit.end;
   }
   return { svg: out + svg.slice(copied), warnings: [...warnings] };

@@ -7733,13 +7733,18 @@
             "package": "parse5",
             "imports": [
               "parse",
-              "serializeOuter",
               "DefaultTreeAdapterMap"
             ]
           }
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
           {
             "file": "../nesting.ts",
             "imports": [
@@ -7751,6 +7756,13 @@
             "file": "../scan-work.ts",
             "imports": [
               "indexFrom"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "sanitizeSvg"
             ]
           }
         ],
