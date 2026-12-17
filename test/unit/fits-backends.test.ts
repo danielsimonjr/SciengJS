@@ -70,7 +70,7 @@ describe("fits to json", () => {
     const out = await render(GOOD_FITS["tables.fits"]!.bytes, "json");
     const value = JSON.parse(new TextDecoder().decode(out.bytes)) as { units: Record<string, unknown>[] };
     const { cards: _cards, ...table } = value.units[2]!;
-    expect(table).toEqual({ index: 2, kind: "bintable", name: "LIGHTCURVE", bitpix: 8, axes: [12, 3], dataBytes: 43 });
+    expect(table).toEqual({ index: 2, kind: "bintable", name: "LIGHTCURVE", bitpix: 8, axes: [12, 3], dataBytes: 43, columns: [{ name: "TIME", format: "1E" }, { name: "FLUX", format: "1D" }] });
     expect("name" in value.units[0]!).toBe(false);
     expect(validate(STRUCTURE_SCHEMAS.fits as Schema, value)).toEqual([]);
   });

@@ -1,0 +1,924 @@
+{
+  "mutants": [
+    {
+      "id": "ft-1",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "export const MAX_FIELDS = 999;",
+      "replacement": "export const MAX_FIELDS = 998;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-2",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "export const MAX_FIELDS = 999;",
+      "replacement": "export const MAX_FIELDS = 1000;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-3",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "{ L: 1, X: 1, B: 1, I: 2,",
+      "replacement": "{ L: 1, X: 1, B: 1, I: 4,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-4",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "J: 4, K: 8, A: 1,",
+      "replacement": "J: 8, K: 8, A: 1,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-5",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "J: 4, K: 8, A: 1,",
+      "replacement": "J: 4, K: 4, A: 1,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-6",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "A: 1, E: 4, D: 8, C: 8,",
+      "replacement": "A: 1, E: 8, D: 8, C: 8,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-7",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "A: 1, E: 4, D: 8, C: 8,",
+      "replacement": "A: 1, E: 4, D: 4, C: 8,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-8",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "M: 16, P: 8, Q: 16 }",
+      "replacement": "M: 16, P: 16, Q: 16 }",
+      "equivalent": null
+    },
+    {
+      "id": "ft-9",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "M: 16, P: 8, Q: 16 }",
+      "replacement": "M: 16, P: 8, Q: 8 }",
+      "equivalent": null
+    },
+    {
+      "id": "ft-10",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const BINARY_NUMBERS = \"BIJKED\";",
+      "replacement": "const BINARY_NUMBERS = \"BIJKE\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-11",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const BINARY_NUMBERS = \"BIJKED\";",
+      "replacement": "const BINARY_NUMBERS = \"BIJKEDA\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-12",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const ASCII_NUMBERS = \"IFED\";",
+      "replacement": "const ASCII_NUMBERS = \"IFE\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-13",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const ASCII_NUMBERS = \"IFED\";",
+      "replacement": "const ASCII_NUMBERS = \"IFEDA\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-14",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const BINARY_FORMAT = /^(\\d{0,9})",
+      "replacement": "const BINARY_FORMAT = /^(\\d{0,10})",
+      "equivalent": null
+    },
+    {
+      "id": "ft-15",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "([LXBIJKAEDCMPQ])(.*)$/;",
+      "replacement": "([LXBIJKAEDCMPQF])(.*)$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-16",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const ASCII_FORMAT = /^([AIFED])(\\d{1,9})(?:",
+      "replacement": "const ASCII_FORMAT = /^([AIFED])(\\d{1,10})(?:",
+      "equivalent": null
+    },
+    {
+      "id": "ft-17",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "(?:\\.(\\d{1,9}))?$/;",
+      "replacement": "(?:\\.(\\d{1,10}))?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-18",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const ASCII_FORMAT = /^([AIFED])",
+      "replacement": "const ASCII_FORMAT = /^([AIFEDG])",
+      "equivalent": null
+    },
+    {
+      "id": "ft-19",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const INTEGER = /^[+-]?\\d+$/;",
+      "replacement": "const INTEGER = /^[+-]?\\d*$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-20",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const INTEGER = /^[+-]?\\d+$/;",
+      "replacement": "const INTEGER = /^-?\\d+$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-21",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "(?:[EDed]([+-]?\\d+))?$/;",
+      "replacement": "(?:[Ee]([+-]?\\d+))?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-22",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "(?:[EDed]([+-]?\\d+))?$/;",
+      "replacement": "(?:[EDed]?([+-]?\\d+))?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-23",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const repeat = match[1] === \"\" ? 1 : Number(match[1]);",
+      "replacement": "const repeat = match[1] === \"\" ? 0 : Number(match[1]);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-24",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const descriptor = letter === \"P\" || letter === \"Q\";",
+      "replacement": "const descriptor = letter === \"P\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-25",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (match[3] !== \"\" && letter !== \"A\" && !descriptor) return undefined;",
+      "replacement": "if (match[3] !== \"\" && letter !== \"A\" && descriptor) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-26",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (match[3] !== \"\" && letter !== \"A\" && !descriptor) return undefined;",
+      "replacement": "if (match[3] !== \"\" && !descriptor) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-27",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (descriptor && repeat > 1) return undefined;",
+      "replacement": "if (descriptor && repeat > 2) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-28",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (descriptor && repeat > 1) return undefined;",
+      "replacement": "if (descriptor && repeat >= 1) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-29",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (descriptor && repeat > 1) return undefined;",
+      "replacement": "if (repeat > 1) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-30",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "letter === \"X\" ? Math.ceil(repeat / 8)",
+      "replacement": "letter === \"X\" ? Math.floor(repeat / 8)",
+      "equivalent": null
+    },
+    {
+      "id": "ft-31",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "letter === \"X\" ? Math.ceil(repeat / 8)",
+      "replacement": "letter === \"X\" ? Math.ceil(repeat / 16)",
+      "equivalent": null
+    },
+    {
+      "id": "ft-32",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "letter === \"X\" ? Math.ceil(repeat / 8)",
+      "replacement": "letter === \"B\" ? Math.ceil(repeat / 8)",
+      "equivalent": null
+    },
+    {
+      "id": "ft-33",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const real = letter !== \"A\" && letter !== \"I\";",
+      "replacement": "const real = letter !== \"A\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-34",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const real = letter !== \"A\" && letter !== \"I\";",
+      "replacement": "const real = letter !== \"I\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-35",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (real !== (match[3] !== undefined)) return undefined;",
+      "replacement": "if (real && match[3] === undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-36",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (real !== (match[3] !== undefined)) return undefined;",
+      "replacement": "if (!real && match[3] !== undefined) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-37",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (width < 1) return undefined;",
+      "replacement": "if (width < 0) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-38",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "decimals: real ? Number(match[3]) : 0 };",
+      "replacement": "decimals: real ? Number(match[3]) + 1 : 0 };",
+      "equivalent": null
+    },
+    {
+      "id": "ft-39",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "while (start < end && field[start] === \" \") start += 1;",
+      "replacement": "while (start < end && field[start] === \"\\t\") start += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-40",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "while (end > start && field[end - 1] === \" \") end -= 1;",
+      "replacement": "while (end > start && field[end - 1] === \"\\t\") end -= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-41",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (start === end) return Number.NaN;",
+      "replacement": "if (start === end) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-42",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (letter === \"I\") return INTEGER.test(body) ? Number(body) : undefined;",
+      "replacement": "if (letter === \"F\") return INTEGER.test(body) ? Number(body) : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-43",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (whole === \"\" && fraction === \"\") return undefined;",
+      "replacement": "if (whole === \"\" || fraction === \"\") return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-44",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "(match[3] === undefined ? decimals : 0);",
+      "replacement": "(match[3] === undefined ? 0 : decimals);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-45",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const power = Number(match[5] ?? \"0\") - (",
+      "replacement": "const power = Number(match[5] ?? \"0\") + (",
+      "equivalent": null
+    },
+    {
+      "id": "ft-46",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const power = Number(match[5] ?? \"0\") - (",
+      "replacement": "const power = Number(match[5] ?? \"1\") - (",
+      "equivalent": null
+    },
+    {
+      "id": "ft-47",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (unit.bitpix !== 8) throw",
+      "replacement": "if (unit.bitpix !== 16) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-48",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (unit.axes.length !== 2) throw",
+      "replacement": "if (unit.axes.length < 2) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-49",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (unit.axes.length !== 2) throw",
+      "replacement": "if (unit.axes.length > 2) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-50",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (unit.gcount !== 1) throw",
+      "replacement": "if (unit.gcount > 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-51",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (unit.gcount !== 1) throw",
+      "replacement": "if (unit.gcount < 1) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-52",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (ascii && unit.pcount !== 0) throw",
+      "replacement": "if (unit.pcount !== 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-53",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (ascii && unit.pcount !== 0) throw",
+      "replacement": "if (!ascii && unit.pcount !== 0) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-54",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!cards.has(card.keyword)) cards.set(card.keyword, card);",
+      "replacement": "cards.set(card.keyword, card);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-55",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "Number.isInteger(count) && count >= 0 && count <= MAX_FIELDS",
+      "replacement": "Number.isInteger(count) && count > 0 && count <= MAX_FIELDS",
+      "equivalent": null
+    },
+    {
+      "id": "ft-56",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "Number.isInteger(count) && count >= 0 && count <= MAX_FIELDS",
+      "replacement": "Number.isInteger(count) && count >= 0 && count < MAX_FIELDS",
+      "equivalent": null
+    },
+    {
+      "id": "ft-57",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "Number.isInteger(count) && count >= 0 && count <= MAX_FIELDS",
+      "replacement": "count >= 0 && count <= MAX_FIELDS",
+      "equivalent": null
+    },
+    {
+      "id": "ft-58",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "Number.isInteger(start) && start >= 1)",
+      "replacement": "Number.isInteger(start) && start >= 0)",
+      "equivalent": null
+    },
+    {
+      "id": "ft-59",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "Number.isInteger(start) && start >= 1)",
+      "replacement": "start >= 1)",
+      "equivalent": null
+    },
+    {
+      "id": "ft-60",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "offset = start - 1;",
+      "replacement": "offset = start;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-61",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (offset + width > rowBytes) throw",
+      "replacement": "if (offset + width >= rowBytes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-62",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (offset + width > rowBytes) throw",
+      "replacement": "if (width > rowBytes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-63",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "(typeof scaleCard.value !== \"number\" || scaleCard.value === 0)",
+      "replacement": "(typeof scaleCard.value !== \"number\" || scaleCard.value === 1)",
+      "equivalent": null
+    },
+    {
+      "id": "ft-64",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "(typeof scaleCard.value !== \"number\" || scaleCard.value === 0)",
+      "replacement": "(typeof scaleCard.value !== \"number\")",
+      "equivalent": null
+    },
+    {
+      "id": "ft-65",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (zeroCard !== undefined && typeof zeroCard.value !== \"number\") throw",
+      "replacement": "if (zeroCard !== undefined && typeof zeroCard.value === \"boolean\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-66",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (ascii && typeof nullValue !== \"string\") throw",
+      "replacement": "if (ascii && typeof nullValue === \"boolean\") throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-67",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "typeof nullValue === \"number\" ? Number.isInteger(nullValue) :",
+      "replacement": "typeof nullValue === \"number\" ? Number.isFinite(nullValue) :",
+      "equivalent": null
+    },
+    {
+      "id": "ft-68",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "typeof nullValue === \"string\" && INTEGER.test(nullValue);",
+      "replacement": "typeof nullValue === \"string\";",
+      "equivalent": null
+    },
+    {
+      "id": "ft-69",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!ascii && !integer) throw",
+      "replacement": "if (!integer) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-70",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "scale: (scaleCard?.value as number | undefined) ?? 1,",
+      "replacement": "scale: (scaleCard?.value as number | undefined) ?? 2,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-71",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "zero: (zeroCard?.value as number | undefined) ?? 0,",
+      "replacement": "zero: (zeroCard?.value as number | undefined) ?? 1,",
+      "equivalent": null
+    },
+    {
+      "id": "ft-72",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!ascii && offset !== rowBytes) throw",
+      "replacement": "if (!ascii && offset > rowBytes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-73",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!ascii && offset !== rowBytes) throw",
+      "replacement": "if (!ascii && offset < rowBytes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-74",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!ascii && offset !== rowBytes) throw",
+      "replacement": "if (offset !== rowBytes) throw",
+      "equivalent": null
+    },
+    {
+      "id": "ft-75",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "findCard(unit.cards, \"ZIMAGE\")?.value === true;",
+      "replacement": "findCard(unit.cards, \"ZIMAGE\")?.value !== true;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-76",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "(unit.kind === \"table\" || unit.kind === \"bintable\") && !isTileImage(unit);",
+      "replacement": "(unit.kind === \"table\" || unit.kind === \"bintable\");",
+      "equivalent": null
+    },
+    {
+      "id": "ft-77",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "(unit.kind === \"table\" || unit.kind === \"bintable\") && !isTileImage(unit);",
+      "replacement": "unit.kind === \"bintable\" && !isTileImage(unit);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-78",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "column.repeat === 1 && BINARY_NUMBERS.includes(column.letter);",
+      "replacement": "column.repeat >= 1 && BINARY_NUMBERS.includes(column.letter);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-79",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "column.repeat === 1 && BINARY_NUMBERS.includes(column.letter);",
+      "replacement": "column.repeat <= 1 && BINARY_NUMBERS.includes(column.letter);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-80",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (column.letter === \"P\" || column.letter === \"Q\") throw new RenderError(\"E_UNSUPPORTED\"",
+      "replacement": "if (column.letter === \"P\") throw new RenderError(\"E_UNSUPPORTED\"",
+      "equivalent": null
+    },
+    {
+      "id": "ft-81",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (column.letter === \"P\" || column.letter === \"Q\") throw new RenderError(\"E_UNSUPPORTED\"",
+      "replacement": "if (column.letter === \"P\" || column.letter === \"Q\") throw new RenderError(\"E_INPUT\"",
+      "equivalent": null
+    },
+    {
+      "id": "ft-82",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "return view.getFloat32(at);",
+      "replacement": "return view.getFloat32(at, true);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-83",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "return view.getFloat64(at);",
+      "replacement": "return view.getFloat64(at, true);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-84",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "return view.getFloat32(at);",
+      "replacement": "return view.getFloat64(at);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-85",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "stored = view.getUint8(at);",
+      "replacement": "stored = view.getInt8(at);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-86",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "stored = view.getInt16(at);",
+      "replacement": "stored = view.getUint16(at);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-87",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "stored = view.getInt16(at);",
+      "replacement": "stored = view.getInt16(at, true);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-88",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "stored = view.getInt32(at);",
+      "replacement": "stored = view.getUint32(at);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-89",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "stored = view.getInt32(at);",
+      "replacement": "stored = view.getInt32(at, true);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-90",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const big = view.getBigInt64(at);",
+      "replacement": "const big = view.getBigUint64(at);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-91",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const big = view.getBigInt64(at);",
+      "replacement": "const big = view.getBigInt64(at, true);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-92",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (big === nullValue) return Number.NaN;",
+      "replacement": "if (big !== nullValue) return Number.NaN;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-93",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (big === nullValue) return Number.NaN;",
+      "replacement": "if (big === nullValue) return 0;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-94",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!Number.isSafeInteger(stored)) {",
+      "replacement": "if (!Number.isInteger(stored)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ft-95",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "throw new RenderError(\"E_UNSUPPORTED\", `unit ${table.unit}, row ${row + 1}: the column",
+      "replacement": "throw new RenderError(\"E_INPUT\", `unit ${table.unit}, row ${row + 1}: the column",
+      "equivalent": null
+    },
+    {
+      "id": "ft-96",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "throw new RenderError(\"E_UNSUPPORTED\", `unit ${table.unit}, row ${row + 1}: the column",
+      "replacement": "throw new RenderError(\"E_UNSUPPORTED\", `unit ${table.unit}, row ${row}: the column",
+      "equivalent": null
+    },
+    {
+      "id": "ft-97",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "return stored === nullValue ? Number.NaN : stored;",
+      "replacement": "return stored;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-98",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "return stored === nullValue ? Number.NaN : stored;",
+      "replacement": "return stored !== nullValue ? Number.NaN : stored;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-99",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);",
+      "replacement": "const view = new DataView(bytes.buffer);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-100",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const blank = typeof column.nullValue === \"string\" ? column.nullValue.trim() : undefined;",
+      "replacement": "const blank = typeof column.nullValue === \"string\" ? column.nullValue : undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-101",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "nullValue = column.letter === \"K\" ? BigInt(column.nullValue) : Number(column.nullValue);",
+      "replacement": "nullValue = column.letter === \"J\" ? BigInt(column.nullValue) : Number(column.nullValue);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-102",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "if (!table.ascii && column.nullValue !== undefined) nullValue =",
+      "replacement": "if (table.ascii && column.nullValue !== undefined) nullValue =",
+      "equivalent": null
+    },
+    {
+      "id": "ft-103",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const at = unit.dataOffset + row * table.rowBytes + column.offset;",
+      "replacement": "const at = row * table.rowBytes + column.offset;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-104",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const at = unit.dataOffset + row * table.rowBytes + column.offset;",
+      "replacement": "const at = unit.dataOffset + row * column.width + column.offset;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-105",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const at = unit.dataOffset + row * table.rowBytes + column.offset;",
+      "replacement": "const at = unit.dataOffset + row * table.rowBytes;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-106",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "for (let i = 0; i < column.width; i++) field +=",
+      "replacement": "for (let i = 1; i < column.width; i++) field +=",
+      "equivalent": null
+    },
+    {
+      "id": "ft-107",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const read = field.trim() === blank ? Number.NaN :",
+      "replacement": "const read = field === blank ? Number.NaN :",
+      "equivalent": null
+    },
+    {
+      "id": "ft-108",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "readAsciiNumber(field, column.letter, column.decimals);",
+      "replacement": "readAsciiNumber(field, column.letter, 0);",
+      "equivalent": null
+    },
+    {
+      "id": "ft-109",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "column.decimals);\n      if (read === undefined) {",
+      "replacement": "column.decimals);\n      if (read === undefined || Number.isNaN(read)) {",
+      "equivalent": null
+    },
+    {
+      "id": "ft-110",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "throw new RenderError(\"E_INPUT\", `unit ${table.unit}, row ${row + 1}: the field",
+      "replacement": "throw new RenderError(\"E_INPUT\", `unit ${table.unit}, row ${row}: the field",
+      "equivalent": null
+    },
+    {
+      "id": "ft-111",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const value = zero + scale * stored;",
+      "replacement": "const value = zero - scale * stored;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-112",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const value = zero + scale * stored;",
+      "replacement": "const value = zero + scale + stored;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-113",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "const value = zero + scale * stored;",
+      "replacement": "const value = scale * stored;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-114",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table.test.ts",
+      "original": "values[row] = Number.isFinite(value) ? value : Number.NaN;",
+      "replacement": "values[row] = value;",
+      "equivalent": null
+    },
+    {
+      "id": "ft-115",
+      "file": "src/fits/table.ts",
+      "test": "test/unit/fits-table-backends.test.ts",
+      "original": "if (isTableUnit(unit)) describeTable(unit);",
+      "replacement": "if (!isTableUnit(unit)) describeTable(unit);",
+      "equivalent": null
+    }
+  ]
+}

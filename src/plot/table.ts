@@ -130,7 +130,7 @@ export function parseCell(cell: string): number | undefined {
 }
 
 /** Finds the column of one selector: a name of exactly one column, else a column number from 1. */
-function columnOf(selector: string, names: readonly string[], option: string): number {
+export function columnOf(selector: string, names: readonly string[], option: string): number {
   let found = -1;
   let count = 0;
   names.forEach((name, index) => {
@@ -145,7 +145,7 @@ function columnOf(selector: string, names: readonly string[], option: string): n
 }
 
 /** Reads the y option: one CSV record of column selectors. */
-function ySelectors(y: string): string[] {
+export function ySelectors(y: string): string[] {
   const records: string[][] = [];
   scanTable(y, ",", (fields) => records.push(fields));
   if (records.length === 0) throw inputError("option y must name one or more columns");

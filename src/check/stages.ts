@@ -189,10 +189,12 @@ const checkCadSource: StageCheck = async (source, limits) => {
 /** The reader of one stage whose source is bytes. */
 type ByteCheck = (source: Uint8Array, limits: CheckLimits, findings: Findings) => Promise<void>;
 
-/** The reader of the FITS stage reads the headers and checks the size of each data unit. It reads no pixel and stops at the first fault. */
+/** The reader of the FITS stage reads the headers and checks the size of each data unit and the keywords of each table. It reads no data value and stops at the first fault. */
 const checkFitsSource: ByteCheck = async (source, _limits, findings) => {
   const { readFits } = await import("../fits/reader.ts");
-  findings.warnings.push(...readFits(source).warnings);
+  const file = readFits(source);
+  findings.warnings.push(...file.warnings);
+  (await import("../fits/table.ts")).checkTables(file);
 };
 
 const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource };

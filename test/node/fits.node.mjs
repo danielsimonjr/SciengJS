@@ -69,3 +69,24 @@ test("node gives the units of a FITS file as json and checks a bad file", async 
   const bad = new Uint8Array(readFileSync(join(corpus, "bad", "cut-data.fits")));
   assert.deepEqual((await check({ type: "fits", source: bad }, {})).diagnostics, [{ code: "E_INPUT", severity: "error", message: "unit 0: the data needs 8 bytes; the file has 7 bytes after the header" }]);
 });
+
+test("node reads the columns of a table and draws the figure", async () => {
+  const { render, check } = await import(pathToFileURL(join(dist, "index.js")).href);
+  const tables = join(corpus, "tables");
+  const approved = JSON.parse(readFileSync(join(tables, "expected.json"), "utf8"));
+  const { readFits, fitsTableToFigure, readTableOptions } = await import(pathToFileURL(join(dist, "fits", "index.js")).href);
+  let files = 0;
+  for (const [name, entry] of Object.entries(approved)) {
+    const source = new Uint8Array(readFileSync(join(tables, name)));
+    // The number routines of the table reader give the approved values in Node: big-endian integers, floating point and decimal fields.
+    const unit = readFits(source).units[entry.options.hdu ?? entry.columns.findIndex((columns) => columns !== null)];
+    assert.deepEqual(JSON.parse(JSON.stringify(fitsTableToFigure(source, unit, readTableOptions(entry.options)).figure)), entry.figure, name);
+    const svg = await render({ type: "fits", source, format: "svg", options: entry.options }, {});
+    assert.deepEqual(svg.warnings, entry.svg.warnings, name);
+    assert.equal(svg.backend, "fits/table+plot/svg");
+    files += 1;
+  }
+  assert.equal(files, 6);
+  const bad = new Uint8Array(readFileSync(join(tables, "bad", "row-width.fits")));
+  assert.deepEqual((await check({ type: "fits", source: bad }, {})).diagnostics, [{ code: "E_INPUT", severity: "error", message: "unit 1: NAXIS1 is 16; the fields of the table have 12 bytes" }]);
+});

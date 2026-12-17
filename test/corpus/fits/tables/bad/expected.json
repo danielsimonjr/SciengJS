@@ -1,0 +1,209 @@
+{
+  "tfields-missing.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TFIELDS must be an integer from 0 to 999; the header has no such card",
+    "keywords": true
+  },
+  "tfields-1000.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TFIELDS must be an integer from 0 to 999; it is 1000",
+    "keywords": true
+  },
+  "tform-missing.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TFORM1 must be a string; the header has no such card",
+    "keywords": true
+  },
+  "tform-binary.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TFORM1 is \"1G\"; the format of a binary table is a repeat count and one of the letters L, X, B, I, J, K, A, E, D, C, M, P, Q",
+    "keywords": true
+  },
+  "tform-ascii.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TFORM1 is \"G8.3\"; the format of an ASCII table is Aw, Iw, Fw.d, Ew.d or Dw.d",
+    "keywords": true
+  },
+  "tbcol-missing.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TBCOL1 must be an integer of 1 or more; the header has no such card",
+    "keywords": true
+  },
+  "field-past-row.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: the field of column 1 ends at character 10; NAXIS1 is 8",
+    "keywords": true
+  },
+  "row-width.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: NAXIS1 is 16; the fields of the table have 12 bytes",
+    "keywords": true
+  },
+  "bitpix-16.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: BITPIX of a table must be 8; it is 16",
+    "keywords": true
+  },
+  "naxis-3.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: NAXIS of a table must be 2; it is 3",
+    "keywords": true
+  },
+  "gcount-2.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: GCOUNT of a table must be 1; it is 2",
+    "keywords": true
+  },
+  "ascii-pcount.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: PCOUNT of an ASCII table must be 0; it is 4",
+    "keywords": true
+  },
+  "tscal-zero.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TSCAL1 must be a number that is not 0; it is 0",
+    "keywords": true
+  },
+  "tzero-string.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TZERO1 must be a number; it is \"32768\"",
+    "keywords": true
+  },
+  "tnull-real.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TNULL1 of a binary table must be an integer; it is -1.5",
+    "keywords": true
+  },
+  "tnull-ascii-number.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TNULL1 of an ASCII table must be a string; it is -99",
+    "keywords": true
+  },
+  "ttype-number.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TTYPE1 must be a string; it is 7",
+    "keywords": true
+  },
+  "tunit-logical.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: TUNIT1 must be a string; it is true",
+    "keywords": true
+  },
+  "string-column.fits": {
+    "options": {
+      "y": "FLAG"
+    },
+    "code": "E_INPUT",
+    "message": "unit 1: the column \"FLAG\" has the format \"4A\"; a figure shows a number column of the type B, I, J, K, E or D with the repeat count 1",
+    "keywords": false
+  },
+  "repeat-2.fits": {
+    "options": {
+      "x": "TIME",
+      "y": "PAIR"
+    },
+    "code": "E_INPUT",
+    "message": "unit 1: the column \"PAIR\" has the format \"2E\"; a figure shows a number column of the type B, I, J, K, E or D with the repeat count 1",
+    "keywords": false
+  },
+  "unknown-column.fits": {
+    "options": {
+      "x": "PHASE"
+    },
+    "code": "E_INPUT",
+    "message": "option x: \"PHASE\" names no column of the table",
+    "keywords": false
+  },
+  "heap-column.fits": {
+    "options": {
+      "y": "SPEC"
+    },
+    "code": "E_UNSUPPORTED",
+    "message": "unit 1: the column \"SPEC\" has the format \"1QD(1)\"; the engine does not read a variable-length array",
+    "keywords": false
+  },
+  "wide-integer.fits": {
+    "options": {},
+    "code": "E_UNSUPPORTED",
+    "message": "unit 1, row 2: the column \"ID\" holds an integer of 64 bits that is not a safe integer",
+    "keywords": false
+  },
+  "ascii-field.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1, row 2: the field \"     n/a\" of the column \"MAG\" is not a number of the format F8.3",
+    "keywords": false
+  },
+  "ascii-string-column.fits": {
+    "options": {
+      "y": "BAND"
+    },
+    "code": "E_INPUT",
+    "message": "unit 1: the column \"BAND\" has the format \"A4\"; a figure shows a number column of the type I, F, E or D",
+    "keywords": false
+  },
+  "no-number-column.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1 has no number column for the vertical axis",
+    "keywords": false
+  },
+  "no-row.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: the table has no row",
+    "keywords": false
+  },
+  "no-value.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "unit 1: the column \"FLUX\" has no value for the figure",
+    "keywords": false
+  },
+  "too-many-rows.fits": {
+    "options": {},
+    "code": "E_LIMIT",
+    "message": "unit 1: the table has 100001 rows; a figure shows 100000 rows at most",
+    "keywords": false
+  },
+  "too-many-bars.fits": {
+    "options": {
+      "type": "bar"
+    },
+    "code": "E_LIMIT",
+    "message": "a bar figure of 5001 bars is over the limit of 5000 bars",
+    "keywords": false
+  },
+  "image-unit.fits": {
+    "options": {
+      "hdu": 1
+    },
+    "code": "E_INPUT",
+    "message": "unit 1 is an image; the format svg shows a table (the formats png, webp and jpeg show an image)",
+    "keywords": false
+  },
+  "no-table.fits": {
+    "options": {},
+    "code": "E_INPUT",
+    "message": "the file holds no table",
+    "keywords": false
+  }
+}

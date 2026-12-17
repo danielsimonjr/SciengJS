@@ -301,6 +301,8 @@ export interface FitsUnitStructure {
   axes: number[];
   /** The byte count of the data, with no padding. */
   dataBytes: number;
+  /** The columns of a table unit, in the order of the file: the values of TTYPEn, TFORMn and TUNITn. */
+  columns?: { name?: string; format: string; unit?: string }[];
   cards: FitsCardStructure[];
 }
 

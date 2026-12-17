@@ -4,6 +4,7 @@ import { RenderError } from "../errors.ts";
 import { drawSvgToImage } from "../mermaid/browser.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
+import { readContent, renderTable } from "./content.ts";
 import { renderFitsPng } from "./render.ts";
 import { fitsBytes } from "./source.ts";
 
@@ -19,7 +20,8 @@ export function pngInSvg(png: Uint8Array, width: number, height: number): string
 /**
  * Renders one image of a FITS file to webp or jpeg. The stage writes the PNG of the image first. The browser then
  * shows an SVG that holds that PNG on an engine page and captures it at the scale 1. The checks of the options and of the browser
- * path run before the PNG is made. The worker calls this function for the fits:webp and fits:jpeg pairs.
+ * path run before the PNG is made. A table unit draws as a figure through the plot stage and the browser stage. The
+ * worker calls this function for the fits:webp and fits:jpeg pairs.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const format = request.format;
@@ -27,6 +29,8 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
   const { quality: _quality, ...rest } = request.options;
   const quality = readQuality(request.options);
   browserPathOf(request.settings.browser);
+  const { file, content } = readContent(request);
+  if (content.kind === "table") return renderTable(request, file, content.unit);
   const drawn = renderFitsPng(fitsBytes(request.source), rest, request.settings.maxMemoryMb);
   const clean = sanitizeSvg(pngInSvg(drawn.png, drawn.width, drawn.height));
   const image = await drawSvgToImage(clean.svg, { format, quality, scale: 1 }, request.settings);
