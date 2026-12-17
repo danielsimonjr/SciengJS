@@ -1393,7 +1393,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 
 - The attribute `href` of the child names the source. The value `#id` names the element of the file with that `id`.
 - An `href` that does not start with `#` names an element of another file. It gives one warning, and the engine draws no edge for it.
-- The name of `definitions` is the title of the requirements diagram. The drawing goes from the top to the bottom, so a decision is below what it needs.
+- The name of `definitions` is the title of the requirements diagram. The drawing goes from the bottom to the top, so a decision is above what it needs.
 - Each rejection below gives `E_INPUT` with the line and the column of the element:
   - a file with no `decision`, no `inputData`, no `businessKnowledgeModel` and no `knowledgeSource`;
   - an `id` that two nodes share;
@@ -1419,13 +1419,14 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
   - each `annotation`: its `name`;
   - each `rule`: the `text` of each `inputEntry`, of each `outputEntry` and of each `annotationEntry`.
 - The drawing is one table:
-  - The name of the decision is the title above the table.
+  - The name of the decision is the title above the table. A long title continues on the next line. The title has 3 lines at most.
   - The first cell of the header holds the letter of the hit policy.
   - The header has one column for each input, then each output, then each annotation.
   - An input column shows its label. When the label and the expression are different, a second header row shows the expression.
   - An input with no label shows its expression in the first header row.
   - An output column shows its label. When the label and the name are different, a second header row shows the name.
   - An annotation column shows the name of its `annotation`, or the word `Annotation`.
+  - A rule with more `annotationEntry` elements than the table has `annotation` elements adds a column with no name.
   - Each rule is one row, in the order of the file. The first cell holds the number of the rule, from 1.
   - An input entry with no text shows `-`. The mark means that each value agrees.
   - A thick line divides the inputs from the outputs, and the header from the rules.
@@ -1454,7 +1455,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - The layout estimates the width of a text from its characters. A wide character, such as a CJK character, counts as two.
 - The width of a column follows its longest line. The cap is 32 characters.
 - A longer text continues on the next line. The break is at a space when the line has one. A line end of the text also starts a new line.
-- A cell shows 3 lines at most. A longer text ends with `...`, and the render gives one warning with the number of the cut cells.
+- A cell shows 3 lines at most. A longer text ends with `...`, and the render gives one warning with the number of the cut cells. A cut title counts as one cell.
 - Each rejection below gives `E_INPUT` with the line and the column of the element:
   - a `hitPolicy` that the table above does not list;
   - an `aggregation` that is not `SUM`, `COUNT`, `MIN` or `MAX`;
@@ -1486,6 +1487,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
   - a `decision` together with `view` `diagram`;
   - `view` `table` with no `decision`, when the number of decision tables of the file is not 1.
 - The `png`, `webp` and `jpeg` pairs add `scale`, and `webp` and `jpeg` add `quality`, as for the `bpmn` input.
+- The pair table gives the stage `graph` to the `svg` and `png` pairs, also for a decision table. Thus the type needs the graph stage.
 - Part 3 of the feature is not in this increment: the output `json` and the output `md`.
 - The namespaces of DMN 1.4 and DMN 1.5 are not in this increment. A file of those versions rejects with the list of the three namespaces.
 
