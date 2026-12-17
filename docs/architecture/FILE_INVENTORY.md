@@ -178,7 +178,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/graph/text.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/html/address.ts` | @danielsimonjr/sciengjs | src | build-entry | 107 |
 | `src/html/backend-md.ts` | @danielsimonjr/sciengjs | src | build-entry | 61 |
-| `src/html/convert.ts` | @danielsimonjr/sciengjs | src | build-entry | 1052 |
+| `src/html/convert.ts` | @danielsimonjr/sciengjs | src | build-entry | 1068 |
 | `src/html/fetch-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 165 |
 | `src/html/images.ts` | @danielsimonjr/sciengjs | src | build-entry | 67 |
 | `src/html/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 2 |
@@ -531,7 +531,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 848 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
-| `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 156 |
+| `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 172 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/runtime-closure.test.mjs` | (root) | tests | test | 81 |
 | `test/scripts/sync-pins.test.mjs` | (root) | tests | test | 263 |
@@ -727,7 +727,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/heap-floor-bun.test.ts` | (root) | tests | test | 23 |
 | `test/unit/html-address.test.ts` | (root) | tests | test | 164 |
 | `test/unit/html-convert-escape.test.ts` | (root) | tests | test | 207 |
-| `test/unit/html-convert.test.ts` | (root) | tests | test | 717 |
+| `test/unit/html-convert.test.ts` | (root) | tests | test | 738 |
 | `test/unit/html-fetch-image.test.ts` | (root) | tests | test | 166 |
 | `test/unit/html-md-reader.test.ts` | (root) | tests | test | 366 |
 | `test/unit/html-md-render.test.ts` | (root) | tests | test | 209 |

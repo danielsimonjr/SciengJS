@@ -4,7 +4,7 @@
 
 # @danielsimonjr/sciengjs - Dependency Graph
 
-**Version**: 1.3.0
+**Version**: 1.3.1
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -7236,7 +7236,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 955 |
 | Subsystems | 39 |
-| Total Lines of Code | 141587 |
+| Total Lines of Code | 141640 |
 | Total Exports | 3018 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |
@@ -7252,4 +7252,4 @@ graph TD
 
 ---
 
-*Version*: 1.3.0
+*Version*: 1.3.1
