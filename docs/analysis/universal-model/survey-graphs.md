@@ -80,7 +80,7 @@ A new domain adds a new namespace of IRIs. The RDF core does not change. JSON-LD
 
 - RDF has no typed array. RDF 1.2 says that the only safe datatypes for binary data are `xsd:hexBinary` and `xsd:base64Binary` [S2, §5.1].
 - RDF encodes an ordered list as a chain of nodes with `rdf:first` and `rdf:rest` (from memory, not checked). Each item of a list then costs at least two triples.
-- JSON-LD writes a list as a JSON array with `@list` [S3, §4.3.1]. The JSON is short, but the RDF form still has the chain.
+- JSON-LD writes a list as a JSON array with `@list` [S3, §4.3, the subsection "Lists"]. The JSON is short, but the RDF form still has the chain.
 - An RDF graph is a set [S1, §3]. A set has no order. Order of properties and of children needs extra nodes.
 
 ### Streams
