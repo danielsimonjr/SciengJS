@@ -1,10 +1,10 @@
-# Challenge register: phase R1, rounds 1 to 4
+# Challenge register: phase R1, rounds 1 to 5
 
-**Status:** final for rounds 1 to 4 of phase R1, issue [#278](https://github.com/danielsimonjr/sciengjs/issues/278). The lead made each decision on 2026-12-17. The owner decided questions Q1, Q2 and Q11 to Q13 on 2026-12-17. The other questions have a lead default, and the owner can change each default at the review. The review stops only after a round with zero critical and zero high findings (owner decision Q13). Round 2 had 24 high findings, round 3 had 13 and round 4 had 3. Round 5 thus attacks the text of round 4.
+**Status:** final for rounds 1 to 5 of phase R1, issue [#278](https://github.com/danielsimonjr/sciengjs/issues/278). The lead made each decision on 2026-12-17. The owner decided questions Q1, Q2 and Q11 to Q13 on 2026-12-17. The other questions have a lead default, and the owner can change each default at the review. The review stops only after a round with zero critical and zero high findings (owner decision Q13). Round 2 had 24 high findings, round 3 had 13, round 4 had 3 and round 5 had 3. Round 6 thus attacks the text of round 5.
 
 **Targets:** the design record [`decision.md`](decision.md), the plan [`../../superpowers/plans/2026-12-17-universal-model-plan.md`](../../superpowers/plans/2026-12-17-universal-model-plan.md) and the project rules in `AGENTS.md`.
 
-**Result:** the design record and the plan now hold each mitigation of this register. The record is one text again. The 13 changes of the fit check and the mitigations of rounds 1 to 4 are in its normal sections. Part 1 (sections 0 to 6) is round 1. Part 2 (sections 7 to 13) is round 2. Part 3 (sections 14 to 20) is round 3. Part 4 (sections 21 to 27) is round 4.
+**Result:** the design record and the plan now hold each mitigation of this register. The record is one text again. The 13 changes of the fit check and the mitigations of rounds 1 to 5 are in its normal sections. Part 1 (sections 0 to 6) is round 1. Part 2 (sections 7 to 13) is round 2. Part 3 (sections 14 to 20) is round 3. Part 4 (sections 21 to 27) is round 4. Part 5 (sections 28 to 34) is round 5.
 
 ## Part 1: round 1
 
@@ -34,6 +34,7 @@ The lead merged the 109 findings into 32 themes. One theme is one root problem. 
 - A round-2 theme can replace a rule of a round-1 theme. The line "Round 2" of the round-1 theme then names the rule and the round-2 theme. The design record holds the current text.
 - A round-3 theme can replace a rule or a test of an earlier theme. The line "Round 3" of the earlier theme then names the rule and the round-3 theme. Section 15 gives the verdict of round 3 for each earlier theme.
 - A round-4 theme can replace a rule or a test of an earlier theme. The line "Round 4" of the earlier theme then names the rule and the round-4 theme. Section 22 gives the verdict of round 4.
+- A round-5 theme can replace a rule or a test of an earlier theme. The line "Round 5" of the earlier theme then names the rule and the round-5 theme. Section 29 gives the verdict of round 5.
 - The status tells where the mitigation is now. "Mitigated in the design (round 1)" means that `decision.md` holds the rules. "Mitigated in the plan (round 1)" means that the plan holds the step or the gate. The build phase writes the code and the test.
 - Each mitigation obeys the project rules. The rules are: no new runtime dependency, no network request without `allowNetwork`, no MCP code in the engine, erasable TypeScript only, no `Bun.*` in `src/`. A design change goes into the design file in its own commit.
 
@@ -399,6 +400,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 
 - Status: mitigated in the design (round 1).
 - Round 2: closed (consistency, coverage-future, plan-gates). R2-02 makes the path a typed object.
+- Round 5: R5-15 replaces "stays byte-equal". The `warnings` text stays byte-equal, except each value from the document, which gets the quote of section 17.
 - Members: V-06 (high), C-18 (medium), P-13 (medium).
 - Reviewers: 3 (coverage, challenger, plan). Evidence: proven (`warns.ts`; probe P16 accepts an empty `code`, a `count` of −5 and a path to no element).
 - Failure: The record has no source position, but warnings carry lines. One path cannot go with a count above 1. Many warnings are approximations, refusals or writer losses, not read losses. The path has no syntax. 174 warning sites in 67 files and 717 test assertions on exact warning text need migration, and no phase plans the work.
@@ -761,7 +763,7 @@ The owner accepted the new order on 2026-12-17 (Q12). The plan holds each change
 
 ### Owner decisions of 2026-12-17
 
-These decisions bind the design record and the plan. Sections 12 and 19 give the new questions of rounds 2 and 3.
+These decisions bind the design record and the plan. Sections 12, 19, 26 and 33 give the new questions of rounds 2 to 5.
 
 | Q | Question | Decision of the owner | Themes |
 |---|---|---|---|
@@ -1141,6 +1143,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Test: `repeat` counts 0, 10^15 with 0, NaN and 2.5 give `E_INPUT`. A glTF with one node and a mesh of 10^6 vertices goes to STL. `blocks.dxf` through the generic expander equals `expandDrawing`, with a BYBLOCK entity on layer `frame` in an insert on layer `bolts`.
 - Status: mitigated in the design (round 2).
 - Round 3: R3-10 replaces the count: each placed copy at each level counts 1, and DXF keeps its own flattened cost. R3-18 defines the use graph.
+- Round 5: R5-09 adds a budget for each flattening writer: the stage limit, or `maxModelElements` when the stage has no count limit. Level nodes count as children.
 
 ### R2-17 References into opaque subtrees
 
@@ -1647,6 +1650,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: a 1.0 file with bit 16 set gives `E_INPUT`. A 1.0 reader of a 1.1 file with the JSON region after the binary region gives `E_UNSUPPORTED` that names its critical bit. A 1.1 file with the footer flag and a trailer reads with one warning.
 - Status: mitigated in the design (round 3).
+- Round 4: R4-22 replaces the last test. The footer index comes only with a critical flag (R5-17). A 1.0 reader of a 1.1 file with the footer index thus gives `E_UNSUPPORTED` that names the flag.
 
 ### R3-07 The version period of vocabularies and the container after the freeze
 
@@ -2017,13 +2021,13 @@ The design record and the plan use each lead default now. The owner can change e
 | Q | Question | Themes | Lead default |
 |---|---|---|---|
 | Q7 | The pilot: which model hosts, and a contract review with the maintainer of `scieng-mcp`? | R1-31, R3-31 | Two model hosts. The contract review comes before the pilot commit. The kill uses the arm that the tool contract gives, and with no such decision the first arm. |
-| Q15 | The numbers of the kill criterion, signed before P1 in `signatures/kill.md`. | R2-25, R3-13 | Breaking core changes of P1b: over 5, against the P1 snapshot. Breaking core changes of the slice: over 3, against the P1b snapshot. The pilot stops at 23 or fewer of 50, or at one host under 15 of 25. The pilot goes at 37 or more of 50 with each host at 15 or more. Between the two, a second stage goes at 70 or more of 100. The size: more than 3 types with a marginal ratio over 16. |
-| Q16 | The risky slice, and the reserved names of the freeze. | R2-27, R3-10, R3-14 | Six parts, with `blocks.dxf` and `core:use` as part 6. `core:use` is in core 1.0. An entry is used when a slice producer writes it from a corpus source and a slice render reads it. The design names the entries that stay with no use. |
+| Q15 | The numbers of the kill criterion, signed before P1 in `signatures/kill.md`. | R2-25, R3-13 | Breaking core changes of P1b: over 5, against the P1 snapshot. Breaking core changes of the slice: over 3, against the P1b snapshot. The pilot stops at 23 or fewer of 50, or at one host under 15 of 25. The pilot goes at 37 or more of 50 with each host at 15 or more. Between the two, a second stage goes at 70 or more of 100. The size: more than 3 types with a marginal ratio over 16. Round 4 replaces this default (section 26). |
+| Q16 | The risky slice, and the reserved names of the freeze. | R2-27, R3-10, R3-14 | Six parts, with `blocks.dxf` and `core:use` as part 6. `core:use` is in core 1.0. An entry is used when a slice producer writes it from a corpus source and a slice render reads it. The design names the entries that stay with no use. Round 4 replaces this default (section 26). |
 | Q18 | The memory of a model render. | R2-05, R3-01, R3-02 | The default of `maxArrayBytes` is a quarter of `maxMemoryMb`, with a range from 1 MiB to `maxMemoryMb` minus 16 MiB. A model heap under 16 MiB gives `E_LIMIT`. `maxModelBytes` 64 MiB with the same check on write. `maxJsonValues` 8,000,000. P1 confirms each number with a benchmark. |
 | Q19 | When do the views leave experimental? | R2-35, R3-30 | At the first release after the P2 gate passes. The owner names the release. On a no-go, at the next release. |
 | Q20 | Does a new input type get a `json` pair? | R2-18, R3-27 | Only when one of the 13 views fits, with Q21. No view fits a mesh type. Otherwise the type gets a `model` pair only. |
 | Q21 | While the views are experimental, can a view widen its `source` list or add optional fields for a new type? | R3-27 | Yes. The owner decides each case. `molecule` for `mol` and `graph` for `bpmn` are candidates. |
-| Q22 | Is each act of the owner a signature file with a required review of the owner? | R3-32 | Yes. The files are `kill.md`, `go.md` and `freeze.md` in `docs/analysis/universal-model/signatures/`. A CODEOWNERS rule requires the review of the owner, and the lead never merges such a pull request. |
+| Q22 | Is each act of the owner a signature file with a required review of the owner? | R3-32 | Yes. The files are `kill.md`, `go.md` and `freeze.md` in `docs/analysis/universal-model/signatures/`. A CODEOWNERS rule requires the review of the owner, and the lead never merges such a pull request. Round 4 replaces this default (section 26). |
 
 ## 20. Completeness check of round 3: ID to theme
 
@@ -2251,6 +2255,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: plan, P1b, slice.
 - Test: fixtures of the kill test. A `chem:bond` of P1b with core `ends` counts 0. A domain prop with a list of ids fails the fit2 scan. A removed prop of `graph:edge` counts 1 in the base vocabulary row. A changed id vector counts 1. A new value of `dtype` counts 0, before and after the freeze.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-01 replaces the count. A break counts one entry or one named core rule, never each changed vector or conformance output. A change of a base vocabulary counts only in the base row.
 
 ### R4-02 The base vocabularies freeze whole with the core
 
@@ -2262,6 +2267,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1, slice, freeze, and the gates of P2, P3 and P4.
 - Test: the freeze test reads the second part of the manifest. A fixture that changes a word of `graph` after the freeze and before the P2 gate passes CI. The same fixture after the P2 gate fails.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-11 replaces the gates. `draw` and `geom` go to 1.0 at the P6 gate, and `data` goes to 1.0 at the P2 gate. R5-01 replaces the test: CI compares with the committed file of `graph` 1.0.
 
 ### R4-03 The freeze reserves entries of v1, and the freeze commit fails its own CI
 
@@ -2274,6 +2280,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: slice, freeze.
 - Test: the slice suite without part 6 gives a `slice-used.json` with no `core:use`. The docs test then fails while the manifest keeps `core:use` in 1.0. CI passes on a fixture of the freeze commit.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-03 adds the container fields to the keep-list and defines a read. The freeze test reads the reserved marks of the manifest, not the issue. R5-01 moves the bad files of a returning entry to the good set.
 
 ### R4-04 The digest makes a decimal text of each array value
 
@@ -2285,6 +2292,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: the plan gate "Digest cost". A scope has one `float32` array of 512 MiB and one lowered level. Its digest ends in under 5 s on Node 22 and on Bun. An inline array, a chunked array and a repacked container give one digest. A `graph` document with an `svg:style` key keeps its digest after a rename of the prefix.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-05 fixes the JSON form of the digest input. An absent field with no default enters as `null`, and the canonical NaN has the sign bit 0.
 
 ### R4-05 The level currency ignores the options of a lowering
 
@@ -2297,6 +2305,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1 (rule), P2 (the flags of the pairs).
 - Test: a GraphML model lowered with `layout: neato` and rendered with `layout: dot` gives a new lowering and `core:staleLevel`.
 - Status: mitigated in the design (round 4).
+- Round 5: R5-05 replaces "the digest input holds the options". Each lowering declares a fixed set of options. The level entry records their values in `options`, and the currency compares the digest and `options`.
 
 ### R4-06 Ids that the engine makes on a model input, and the root id
 
@@ -2309,6 +2318,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: the vectors of section 3. A model with the host id `graph.edge#1` and a new edge with no key lowers with unique ids. The path form `graph.subgraph:` and 1,090 times `s` gives `h:664bfc22d975bcabe2a11ca06171b1ec`.
 - Status: mitigated in the design (round 4).
+- Round 5: R5-06 replaces "add `~1`". The engine first removes the ids of a replaced level, then adds `~` and a counter for each path form. A copy gets a path form under its use.
 
 ### R4-07 The start of the use count, SysML typing and `core:use` in SVG
 
@@ -2320,6 +2330,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1 (rules), P2 (SysML with typing references).
 - Test: the unplaced block library counts 11 and renders as today. The SysML file of 987 bytes renders as today. A nested `blocks.dxf` through the model gives each instance in `svg`.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-07 replaces the search through `typing` and `inherits`. A `path` lists each hop, and the `inherits` edges are acyclic. R5-09 counts level nodes as children and adds a budget for the flattened cost.
 
 ### R4-08 Open byte choices of the container
 
@@ -2331,6 +2342,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1 (the P1 design commit closes I4-05).
 - Test: a file of 1 MiB whose chunks claim 600 MiB gives `E_LIMIT` before any decode. `["", "a"]` reads. Offsets inside the two bytes of one UTF-8 character give `E_INPUT`.
 - Status: partly mitigated in the design (round 4). I4-05 is open for the P1 design commit.
+- Round 5: R5-09 replaces the pre-count. The sum is the file length and the `decodedLength` of each chunk with a codec. The sum also adds 32 bytes for each value of a chunked `string` array, and each counted copy.
 
 ### R4-09 `scale` and `offset` have no range, and `offset` clashes with the count rule
 
@@ -2343,6 +2355,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1; P3 for the FITS cards.
 - Test: `scale: 0` gives `E_INPUT`. A uint64 FITS image with BZERO 2^63 returns exactly. `float64.fits` with BZERO −1E-7 validates.
 - Status: mitigated in the design (round 4). Part (c) of I4-08 is open: P3 puts the FITS cards and the array fields into one place.
+- Round 5: R5-05 limits `scale` and `offset` to numeric arrays. R5-16 refuses an `offset` text with an exponent on a 64-bit integer array.
 
 ### R4-10 Slice gates pass while the route skips the construct
 
@@ -2354,6 +2367,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: slice.
 - Test: the mutant "always lower again" fails part 5. The mutant "flatten on write" fails part 6. A reader with no `scale` fails part 3.
 - Status: mitigated in the plan (round 4).
+- Round 5: R5-14 adds `float64.fits` with BSCALE 2 to part 3. Part 6 compares the generic count with the INSERT copies of the DXF stage, 26 for `blocks.dxf`.
 
 ### R4-11 Free JSON at the depth bound, and gates that name no runtime
 
@@ -2365,6 +2379,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: a mutant with a recursive walk fails the deep test on Bun, Node 22 and Node 24.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-14 replaces the second document of the deep gate. The document nests a prop of an element of an unknown optional vocabulary, which is valid at P1.
 
 ### R4-12 The `md` output has no rule, and `url` has no relative form
 
@@ -2376,6 +2391,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1 (rules), security gates (gate), P4 and P5 (`doc` to `md`).
 - Test: the output holds no link outside the `url` list and no raw HTML. `links-images.html` returns through the model with `chart.png` as a `url`.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-12 adds four rules to the `md` writer and a check of the `url` text. Each other output format writes a URL only from a `url` value.
 
 ### R4-13 A current-code item in a private note
 
@@ -2396,6 +2412,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: a Markdown model with a `mermaid` embed of another 0.y version and its source text renders the fence.
 - Status: mitigated in the design (round 4).
+- Round 5: R5-16 adds rules for the unchecked subtree. A compare is a byte compare of two JCS texts, and the subtree is outside the use graph and the id set.
 
 ### R4-15 Unit codes have no version
 
@@ -2407,6 +2424,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1 (rule), P3 (new codes).
 - Test: one bad-corpus file for each case. The cases are a code with no header entry, a code of a newer 0.y table and a code of a higher 1.x minor version.
 - Status: mitigated in the design (round 4).
+- Round 5: R5-04 replaces "the reader table checks each code". A unit code never raises `minVersion`. A reader row gives `unitText` for an unknown code of a higher minor version.
 
 ### R4-16 The tolerance of a derived value near zero
 
@@ -2429,6 +2447,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: plan, P1b.
 - Test: the kill test prints a ratio or "capped" for each entry of `INPUT_TYPES`, and fails on a row with neither.
 - Status: mitigated in the design and the plan (round 4).
+- Round 5: R5-13 replaces "capped" with three states. A capped type does not count, and `kill.md` names a source file by path and SHA-256 for each type.
 
 ### R4-18 Gaps of the pilot rule
 
@@ -2440,6 +2459,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: plan.
 - Test: the pilot test with fixtures. A host at 31 of 50 gives "stop". A run with a missing prompt fails. A valid first try with no repair passes the count.
 - Status: mitigated in the plan (round 4).
+- Round 5: R5-14 adds a re-send rule for a transport failure, and the effect of the pairing of the hosts.
 
 ### R4-19 The signature control and mutable snapshots
 
@@ -2451,6 +2471,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: plan, before P1.
 - Test: a fixture pull request that edits the P1 snapshot fails the manifest test. A P1b fixture with 6 breaks fails the gate of the slice.
 - Status: mitigated in the plan (round 4). The control waits for the answer of the owner to Q23.
+- Round 5: R5-10 replaces the default of Q23. R5-02 adds a results file of the kill test and an end snapshot for each kill row.
 
 ### R4-20 P1b can drop content at a count of 0
 
@@ -2462,6 +2483,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1b.
 - Test: a fit2 fixture that drops `chem:bond` from a molecule fails P1b.
 - Status: mitigated in the plan (round 4).
+- Round 5: R5-14 replaces the byte budget at P1b with a budget in leaves of the no-cheat walk.
 
 ### R4-21 The plan tables miss items and types
 
@@ -2473,6 +2495,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: plan.
 - Test: the N0 docs test parses the scope cells against `INPUT_TYPES` and passes.
 - Status: mitigated in the plan and the roadmap (round 4).
+- Round 5: R5-14 replaces the type test. The test reads names in backticks in the scope cells of P2 to P6, and maps each schema to its source types.
 
 ### R4-22 Lead rows under an owner label, the footer index and future forms
 
@@ -2484,6 +2507,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: a 1.0 reader of a 1.1 file with the footer index gives `E_UNSUPPORTED` that names its critical flag.
 - Status: mitigated in the design (round 4).
+- Round 5: R5-17 changes the v1 cell of the stream form row to a refusal.
 
 ### R4-23 The limit registry and the residue of the limits
 
@@ -2495,6 +2519,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1. The P1 design commit gives each key of the limits table a range.
 - Test: the typecheck passes at P1, and a scan fails on a new site with `unregistered`. A `fits` to `scng` render at the limits stays inside `maxMemoryMb`.
 - Status: mitigated in the design and the plan (round 4). The key ranges of K4-11 are open for the P1 design commit.
+- Round 5: R5-16 versions `maxChunks` with the core. R5-17 moves the tag of the memory run of `fits` to `scng` to R4-23.
 
 ### R4-24 Version text residue and counting bases
 
@@ -2506,6 +2531,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1.
 - Test: one bad-corpus file for each case. The limit tests run at the limit and at the limit plus one (G5).
 - Status: mitigated in the design and the research specification (round 4).
+- Round 5: R5-16 adds a changed default of a limit with a key as a fourth sort of a minor version.
 
 ### R4-25 The float32 text is not always the shortest
 
@@ -2528,6 +2554,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 - Phase: P1, plan; P4 for part (d) of V4-11.
 - Test: the conformance test runs over the whole bad corpus on both runtimes. A docs test checks that each field of the manifest is in the table of section 2 or in a named sub-table.
 - Status: mitigated in the design and the plan (round 4). Part (d) of V4-11, the form of a PNG output in a notebook model, is open for P4.
+- Round 5: R5-01 replaces the render hash, which now leaves out the version fields. R5-17 gives the core section the fixed heading "The model core".
 
 ### R4-27 Text drift against `main`
 
@@ -2561,10 +2588,10 @@ The design record and the plan use each lead default now. The owner can change e
 
 | Q | Question | Themes | Lead default |
 |---|---|---|---|
-| Q15 | The numbers of the kill criterion, signed before P1 in `signatures/kill.md`. | R2-25, R3-13, R4-01, R4-17, R4-18 | Breaks of the core for P1b: over 5, against the P1 snapshot. Breaks of the core for the slice: over 3, against the P1b snapshot, up to the end snapshot. Breaks of the base vocabularies: over 10, against the P1 snapshot. The plan section "The core manifest" defines a break. The pilot: one stage of 50 prompts to both hosts, with a stop under 70 of 100 or at one host under 32 of 50. The size: more than 3 types with a marginal ratio over 16, from the generators that `kill.md` names. |
-| Q16 | The risky slice, and the reserved names of the freeze. | R2-27, R3-10, R3-14, R4-02, R4-03 | Six parts, with `blocks.dxf` and `core:use` as part 6. An entry of the freeze rule is a core kind or a core field. `core:use` is in core 1.0 only when `test/model/slice-used.json` lists it. The base vocabularies stay at 0.y until the gate of their phase. |
+| Q15 | The numbers of the kill criterion, signed before P1 in `signatures/kill.md`. | R2-25, R3-13, R4-01, R4-17, R4-18 | Breaks of the core for P1b: over 5, against the P1 snapshot. Breaks of the core for the slice: over 3, against the P1b snapshot, up to the end snapshot. Breaks of the base vocabularies: over 10, against the P1 snapshot. The plan section "The core manifest" defines a break. The pilot: one stage of 50 prompts to both hosts, with a stop under 70 of 100 or at one host under 32 of 50. The size: more than 3 types with a marginal ratio over 16, from the generators that `kill.md` names. Round 5 replaces this default (section 33). |
+| Q16 | The risky slice, and the reserved names of the freeze. | R2-27, R3-10, R3-14, R4-02, R4-03 | Six parts, with `blocks.dxf` and `core:use` as part 6. An entry of the freeze rule is a core kind or a core field. `core:use` is in core 1.0 only when `test/model/slice-used.json` lists it. The base vocabularies stay at 0.y until the gate of their phase. Round 5 replaces this default (section 33). |
 | Q22 | Is each act of the owner a signature file with a control of the owner? | R3-32, R4-19 | Yes. The files are `kill.md`, `go.md` and `freeze.md` in `docs/analysis/universal-model/signatures/`. The control of Q23 proves each file, and the lead never merges such a pull request. |
-| Q23 | Which control proves a signature, while the lead acts on GitHub with the account of the owner? | R4-19 | A ruleset on `main` requires a pull request and the checks of `ci.yml`. Before P1, the owner chooses one of two controls: a required review from a second account, or a tag that the owner signs with a key that only the owner holds. |
+| Q23 | Which control proves a signature, while the lead acts on GitHub with the account of the owner? | R4-19 | A ruleset on `main` requires a pull request and the checks of `ci.yml`. Before P1, the owner chooses one of two controls: a required review from a second account, or a tag that the owner signs with a key that only the owner holds. Round 5 replaces this default (section 33). |
 
 ## 27. Completeness check of round 4: ID to theme
 
@@ -2605,7 +2632,7 @@ Each finding has one of two dispositions. "Mitigated" names the section of the d
 | P4-09 | medium | R4-11 | Mitigated: plan gates "Deep documents" and "Runtimes" |
 | P4-10 | medium | R4-21 | Mitigated: plan, "Phases" and "Current code and plan tests" |
 | P4-11 | low | R4-23 | Mitigated: section 17; plan gate "Limit registry" |
-| P4-12 | low | R4-26 | Mitigated: plan, "How to read this plan" and "Gates" |
+| P4-12 | low | R4-26 | Mitigated: plan, "How to read this plan", "Gates" and "The core manifest" |
 | K4-01 | high | R4-02 | Mitigated: section 9; plan, "Phases" |
 | K4-02 | medium | R4-03 | Mitigated: section 9 |
 | K4-03 | medium | R4-22 | Mitigated: section 18 |
@@ -2659,3 +2686,546 @@ Each finding has one of two dispositions. "Mitigated" names the section of the d
 | V4-09 | low | R4-22 | Mitigated: section 18 |
 | V4-10 | low | R4-26 | Mitigated: sections 6 and 7 |
 | V4-11 | low | R4-26 | Mitigated: sections 2, 3 and 14, and R4-04; part (d) open for P4 |
+
+## Part 5: round 5
+
+## 28. Method of round 5
+
+Five adversaries attacked the design record and the plan of round 4 in parallel. Each adversary had the brief of round 4, with the text of round 4 as its target. Each adversary could not edit the repository. Some adversaries ran proof scripts against Node 22, Bun and the engine.
+
+| Adversary | Prefix | Role | Findings | Critical | High | Medium | Low |
+|---|---|---|---|---|---|---|---|
+| Implementer | I5 | Builds the core algorithms from the design text alone, on Node and on Bun. | 13 | 0 | 1 | 9 | 3 |
+| Consistency | K5 | Reads the design line by line for contradictions and two readings. | 13 | 0 | 0 | 8 | 5 |
+| Security | S5 | Attacks the design as a hostile input, with proof scripts. | 9 | 0 | 0 | 5 | 4 |
+| Plan and gates | P5 | Checks that each gate and each number of the plan can be measured. | 11 | 0 | 1 | 7 | 3 |
+| Coverage and future | V5 | Writes real documents in the new form and tests later formats. | 9 | 0 | 1 | 3 | 5 |
+| **Total** | | | **55** | **0** | **3** | **32** | **20** |
+
+The lead merged the 55 findings into 17 themes, R5-01 to R5-17. The rules of section 0 apply. Round 5 had 3 high findings, so the review continues with round 6 (owner decision Q13). Round 6 attacks the text of round 5.
+
+The three high findings have one root problem: the break count counted test files, not decisions. Theme R5-01 holds the three findings, and section 31 gives its mechanical rule and its worked examples.
+
+The lead checked these facts:
+
+- The branch is rebased on `main` at commit b617b07. Release 1.3.0 is merged on `main` with the label of the release. Its publish waits for the tag of the owner. The remote has no tag `v1.3.0`, and its latest release tag is `v1.2.2`.
+- A script applied the type test rule of the plan to the scope cells. Each of the 46 entries of `INPUT_TYPES` and each of the 13 schema files is in exactly one build phase scope.
+- A walk of `test/corpus/dxf/blocks.dxf` gives 26 placed copies: 2 flanges with 4 bolts each, 12 bolts of one MINSERT and 4 corners.
+- The FITS file `test/corpus/fits/float64.fits` has BSCALE 2 and BZERO −1E-7.
+
+## 29. Earlier themes after round 5
+
+Each earlier theme gets the most pessimistic verdict of the round-5 reviewers that checked it. The column "Reviewers" names the verdict of each reviewer. The column "Closed by" names the round-5 themes that close the rest. Some earlier themes had no round-5 reviewer. Such a theme keeps its verdict of round 4, or becomes closed when each round-4 theme that closed its rest is closed now.
+
+### Round-1 themes after round 5
+
+| Theme | Verdict after round 5 | Reviewers | Closed by |
+|---|---|---|---|
+| R1-01 | partly closed | consistency partly closed | R5-01, R5-04, R5-11 |
+| R1-02 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-03 | partly closed | security partly closed; implementer closed for its area | R5-09, R5-14 |
+| R1-04 | partly closed | implementer partly closed; coverage-future closed | R5-07, R5-09 |
+| R1-05 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-06 | partly closed | security partly closed | R5-12, R5-15 |
+| R1-07 | closed | coverage-future closed | none needed |
+| R1-08 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-09 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-10 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-11 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-12 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-13 | partly closed | implementer, security partly closed | R5-06 |
+| R1-14 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-15 | partly closed | coverage-future partly closed | R5-05, R5-11 |
+| R1-16 | closed | no round-5 reviewer; closed after round 4 | none needed; R5-15 changes rule 5 |
+| R1-17 | closed | no round-5 reviewer; closed after round 4 | none needed; issue #281 stays open (item N19) |
+| R1-18 | closed | no round-5 reviewer; closed after round 4 | none needed; embedded definitions stay deferred |
+| R1-19 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-20 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-21 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-22 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-23 | partly closed | implementer partly closed | R5-03, R5-09 |
+| R1-24 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-25 | partly closed | plan-gates, coverage-future partly closed | R5-13 |
+| R1-26 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R1-27 | closed | coverage-future closed | none needed; the accepted risk stays |
+| R1-28 | partly closed | plan-gates, consistency partly closed | R5-11, R5-14 |
+| R1-29 | partly closed | plan-gates, consistency partly closed | R5-03, R5-11 |
+| R1-30 | partly closed | plan-gates partly closed | R5-01, R5-14 |
+| R1-31 | partly closed | plan-gates partly closed | R5-01, R5-14 |
+| R1-32 | closed | no round-5 reviewer; closed after round 4 | none needed |
+
+Totals: 0 open, 12 partly closed and 20 closed.
+
+### Round-2 themes after round 5
+
+| Theme | Verdict after round 5 | Reviewers | Closed by |
+|---|---|---|---|
+| R2-01 | partly closed | consistency, implementer partly closed | R5-01, R5-04 |
+| R2-02 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-03 | partly closed | implementer partly closed | R5-06 |
+| R2-04 | partly closed | coverage-future partly closed, with the size themes | R5-13 |
+| R2-05 | partly closed | security partly closed | R5-09 |
+| R2-06 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-07 | closed | coverage-future closed | none needed |
+| R2-08 | partly closed | security partly closed | R5-12 |
+| R2-09 | partly closed | security partly closed | R5-12 |
+| R2-10 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-11 | partly closed | implementer, coverage-future partly closed | R5-05, R5-11 |
+| R2-12 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-13 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-14 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-15 | partly closed | security partly closed | R5-15 |
+| R2-16 | partly closed | implementer partly closed; coverage-future closed | R5-09 |
+| R2-17 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-18 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-19 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-20 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-21 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-22 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-23 | closed | no round-5 reviewer; R4-27 is closed | none needed |
+| R2-24 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-25 | partly closed | plan-gates partly closed | R5-01, R5-02 |
+| R2-26 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-27 | partly closed | plan-gates, consistency partly closed | R5-03, R5-11 |
+| R2-28 | closed | plan-gates closed | none needed |
+| R2-29 | closed | plan-gates closed | none needed |
+| R2-30 | partly closed | plan-gates partly closed | R5-14 |
+| R2-31 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-32 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-33 | closed | plan-gates closed | none needed |
+| R2-34 | partly closed | consistency partly closed | R5-14 |
+| R2-35 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R2-36 | partly closed | plan-gates partly closed | R5-10 |
+
+Totals: 0 open, 14 partly closed and 22 closed.
+
+### Round-3 themes after round 5
+
+| Theme | Verdict after round 5 | Reviewers | Closed by |
+|---|---|---|---|
+| R3-01 | closed | security closed | none needed |
+| R3-02 | partly closed | security partly closed | R5-09 |
+| R3-03 | closed | security closed | none needed |
+| R3-04 | partly closed | implementer partly closed | R5-06 |
+| R3-05 | partly closed | implementer partly closed | R5-09; I4-05 stays open for the P1 design commit |
+| R3-06 | closed | no round-5 reviewer; closed after round 4 | none needed; R5-17 adds the missing line "Round 4" |
+| R3-07 | partly closed | consistency, coverage-future partly closed | R5-01, R5-03 |
+| R3-08 | partly closed | implementer partly closed | R5-04, R5-11 |
+| R3-09 | closed | consistency, coverage-future closed | none needed |
+| R3-10 | partly closed | consistency, implementer partly closed; plan-gates closed for the plan | R5-03, R5-09 |
+| R3-11 | partly closed | implementer, coverage-future partly closed; security closed | R5-05, R5-11 |
+| R3-12 | closed | implementer closed; coverage-future closed, with a low residue | none needed; R5-05 and R5-16 cover the residue |
+| R3-13 | partly closed | plan-gates, consistency partly closed | R5-01, R5-13 |
+| R3-14 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-15 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-16 | partly closed | security partly closed | R5-09; item N15 |
+| R3-17 | closed | security closed | none needed |
+| R3-18 | closed | security closed for its scope | none needed |
+| R3-19 | partly closed | plan-gates, security partly closed | R5-09, R5-14 |
+| R3-20 | partly closed | security partly closed; implementer closed | R5-15 |
+| R3-21 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-22 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-23 | partly closed | no round-5 reviewer; R4-15 is partly closed | R5-04 |
+| R3-24 | closed | implementer closed for derived values | none needed; R5-05 fixes the NaN bytes of a computed value |
+| R3-25 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-26 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-27 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-28 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-29 | partly closed | plan-gates partly closed | R5-14 |
+| R3-30 | closed | no round-5 reviewer; closed after round 4 | none needed |
+| R3-31 | closed | plan-gates closed, with low residues | none needed; R5-14 covers the residues |
+| R3-32 | partly closed | plan-gates partly closed | R5-10 |
+| R3-33 | closed | no round-5 reviewer; closed after round 4 | none needed; R5-01 replaces the count |
+| R3-34 | closed | plan-gates closed | none needed |
+| R3-35 | partly closed | plan-gates partly closed; consistency closed; implementer closed for its area | R5-17 |
+
+Totals: 0 open, 15 partly closed and 20 closed.
+
+### Round-4 themes after round 5
+
+| Theme | Verdict after round 5 | Reviewers | Closed by |
+|---|---|---|---|
+| R4-01 | partly closed | plan-gates, implementer partly closed | R5-01 |
+| R4-02 | partly closed | plan-gates, consistency, implementer, coverage-future partly closed | R5-01, R5-04, R5-11 |
+| R4-03 | partly closed | plan-gates, consistency, implementer, coverage-future partly closed | R5-01, R5-03 |
+| R4-04 | partly closed | security, consistency closed; implementer closed for the cost and partly closed for the input | R5-05 |
+| R4-05 | partly closed | implementer, coverage-future partly closed | R5-05 |
+| R4-06 | partly closed | implementer, security partly closed; consistency closed, with a low residue | R5-06 |
+| R4-07 | partly closed | implementer partly closed; security closed for S4-08; coverage-future closed | R5-07, R5-09 |
+| R4-08 | partly closed | security, implementer partly closed | R5-09; I4-05 stays open for the P1 design commit |
+| R4-09 | closed | security, coverage-future closed; implementer closed, with a low residue | none needed; R5-16 covers the residue |
+| R4-10 | partly closed | coverage-future partly closed (low); plan-gates closed | R5-14 |
+| R4-11 | partly closed | plan-gates partly closed; security closed | R5-14 |
+| R4-12 | partly closed | security partly closed | R5-12 |
+| R4-13 | open | security open | the private note; a patch is in progress |
+| R4-14 | partly closed | security partly closed; coverage-future closed | R5-16 |
+| R4-15 | partly closed | implementer partly closed; coverage-future partly closed (low) | R5-04 |
+| R4-16 | closed | implementer closed | none needed |
+| R4-17 | partly closed | plan-gates, coverage-future partly closed | R5-13 |
+| R4-18 | closed | plan-gates closed, with low residues; consistency closed | none needed; R5-14 covers the residues |
+| R4-19 | partly closed | plan-gates partly closed | R5-02, R5-10 |
+| R4-20 | partly closed | plan-gates partly closed | R5-14 |
+| R4-21 | partly closed | plan-gates, consistency partly closed; security closed in the plan | R5-14 |
+| R4-22 | partly closed | consistency partly closed (low); coverage-future closed | R5-17 |
+| R4-23 | closed | plan-gates, implementer closed; consistency closed, with part (b) open as recorded | none needed |
+| R4-24 | closed | implementer closed; consistency closed, with a low residue | none needed; R5-16 covers the residue |
+| R4-25 | closed | implementer, coverage-future closed | none needed |
+| R4-26 | partly closed | plan-gates partly closed; consistency, implementer closed; coverage-future closed, with low residues | R5-01, R5-17; two time residues of coverage-future are open for P3 |
+| R4-27 | closed | consistency, security closed | none needed |
+
+Totals: 1 open, 19 partly closed and 7 closed. Each partly closed theme has a round-5 theme that closes the rest in the design record or the plan. The open theme R4-13 waits for the patch of the current code.
+
+The two time residues of R4-26 are not findings of round 5. A tick of `[10, 1]` ms and a `scale` of 10 are two encodings of one axis, and `equal` keeps them apart. `scale` and `offset` on a time axis of the pair form have no stated meaning. P3 designs the time axes, so the residues are open for P3.
+
+## 30. Round-5 theme index
+
+| Theme | Title | Severity | Reviewers | Evidence | Decision | Phase | Members | Status |
+|---|---|---|---|---|---|---|---|---|
+| R5-01 | The break count counts test files, and the 1.0 corpus cannot stay green | high | 4 | proven | mitigate | plan, P1b, slice, freeze, P2 to P6 gates | P5-01, I5-01, V5-01, I5-02, K5-01 | Mitigated in the design and the plan (round 5) |
+| R5-02 | The kill test has no fixed ends and no end | medium | 2 | argued | mitigate | plan, P1b, slice | P5-06, K5-04, P5-11 | Mitigated in the plan (round 5) |
+| R5-03 | The freeze reserves container fields, and the recorder keys fields by bare name | medium | 4 | proven | mitigate | slice, freeze | K5-02, P5-03, I5-03, K5-05, V5-06 | Mitigated in the design and the plan (round 5) |
+| R5-04 | Unit codes against the reader table and the exact-version rule | medium | 3 | proven | mitigate | P1, P3 | K5-03, I5-09, K5-07, V5-05 | Mitigated in the design and the plan (round 5) |
+| R5-05 | The option set of the digest, the field defaults and the NaN bytes | medium | 4 | proven | mitigate | P1, P2 | I5-05, V5-02, I5-04, K5-11, S5-09, V5-08, I5-11 | Mitigated in the design and the plan (round 5) |
+| R5-06 | The `~` suffix of engine ids | medium | 3 | proven | mitigate | P1 | I5-06, S5-03, K5-10 | Mitigated in the design (round 5) |
+| R5-07 | The path through `typing` and `inherits` | medium | 1 | proven | mitigate | P1, P2 | S5-04 | Mitigated in the design (round 5) |
+| R5-08 | The fit2 scan of props that hold ids | medium | 3 | argued (code-cited) | mitigate | P1b, slice | I5-10, V5-07, P5-09 | Mitigated in the plan (round 5) |
+| R5-09 | The counters before the expansion and the decode | medium | 2 | proven | mitigate | P1, P5 | S5-02, I5-07, I5-08, S5-07 | Mitigated in the design and the plan (round 5) |
+| R5-10 | The control of Q23 does not protect the kill | medium | 2 | proven | mitigate; owner question Q23 | plan, before P1 | P5-02, K5-08 | Mitigated in the plan (round 5); the control waits for Q23 |
+| R5-11 | Base vocabularies at the wrong 1.0 gate, and a lowered level that refuses its document | medium | 3 | argued | mitigate | P1, gates of P2 to P6 | P5-07, V5-04, K5-06 | Mitigated in the design and the plan (round 5) |
+| R5-12 | The `md` writer and the URLs of other output formats | medium | 1 | proven | mitigate | P1, security gates, P4 to P6 | S5-01, S5-06 | Mitigated in the design and the plan (round 5) |
+| R5-13 | The size row: capped types, sources and the measured form | medium | 2 | proven | mitigate | plan, P1b | P5-04, V5-03 | Mitigated in the plan (round 5) |
+| R5-14 | Gates that cannot pass or measure | medium | 3 | proven | mitigate | plan, P1, P1b, slice | P5-05, P5-08, K5-09, I5-12, P5-10 | Mitigated in the plan (round 5) |
+| R5-15 | Byte-equal warnings against the quoting rule | medium | 1 | argued | mitigate | P1, P2 to P6 | S5-05 | Mitigated in the design and the plan (round 5) |
+| R5-16 | Smaller gaps | low | 4 | proven | mitigate | P1, P4 | K5-12, I5-13, V5-09, S5-08 | Mitigated in the design and the plan (round 5); V5-09 is open for P4 |
+| R5-17 | Text drift of round 4 | low | 1 | proven | mitigate | register, plan | K5-13 | Mitigated in the register, the design record and the plan (round 5) |
+
+Severity summary of round 5: 1 high, 14 medium and 2 low themes. No theme is critical. Each high finding is in a high theme.
+
+## 31. Round-5 themes in detail
+
+Each theme gives its members, its evidence, the failure, the decision with its reason, the mitigation, the phase, the test and the status. A section number names a section of the design record. A line "Conflict" names a choice of the lead that differs from the proposal of a reviewer.
+
+### R5-01 The break count counts test files, and the 1.0 corpus cannot stay green
+
+- Members: P5-01 (high), I5-01 (high), V5-01 (high), I5-02 (medium), K5-01 (medium).
+- Evidence: proven. A probe raised the core from 0.1 to 0.2, and each of 40 good files changed its render hash. One edit of id rule 3 changed 8 of 10 id vectors. A rename of `basePoint` that 5 good files hold counted 1 under one reading and 6 under the other. At the P2 and P3 gates, a simulation of the corpus refused each good file with `graph` or `unit`, or changed its hash.
+- Failure: round 4 counted each changed vector and each changed expected output as one break. Each core change needed a new 0.y version, and a 0.y reader reads only its own version. Each good file thus needed a new header version, and its render hash changed. One add then counted one break for each good file, so the P1b row fired at the first change. One fix of a named rule counted once for each changed vector. A change of a base vocabulary also counted in the core row, through the outputs. The rule "the 1.0 corpus stays green" failed at the planned P2 and P3 gates. The rule also failed at the planned return of `end.path` in core 1.1.
+- Decision: mitigate. The owner signs the rows before P1, so the count must measure decisions before the signature.
+- Conflict: V5-01 proposes one render hash for each set of versions of the vocabularies of a file. The lead leaves the version fields out of the hash. Reason: a version bump that changes nothing else then changes no file and no output.
+- Mitigation (section 9; plan, sections "The core manifest" and "The kill criterion"):
+  1. A unit of the core row is one entry of the first part or one named core rule. A unit of the base row is one entry of the second part. Each unit counts at most once in one count.
+  2. An entry counts when its name, type, value or rule-id code changes, or when the entry goes away. A rename with `renamedFrom` counts one unit.
+  3. A named core rule counts one unit when its vector file changes, however many vectors change.
+  4. A change of a base vocabulary counts only in the base row, never in the core row.
+  5. A changed expected output is evidence, never a unit. The corpus index `test/corpus/model/index.json` names the entry or the rule that each file tests. An output adds nothing when its file holds a counted unit. Otherwise the output counts the unit that the index names.
+  6. The sets of conformance files and vectors only grow. A file or a vector that goes away counts as a change of its unit. A test compares the names with the last snapshot.
+  7. The render hash leaves out `version` and `minVersion` of `scieng` and of each entry of `vocabularies`, in the document header and in each embed header. For each item at 0.y, the conformance test reads each file at the version of the file.
+  8. Two planned events change an expected result and count no break. The first event is the 1.0 gate of an item. The second event is the return of a reserved name in a minor core version. That event moves the bad files of the name to the good set.
+  9. Each kill row names its start and end snapshots, and the thresholds count units.
+- Worked examples (plan, section "The core manifest"):
+
+| Case | Core row | Base row | Adds |
+|---|---|---|---|
+| A new core entry with a raised 0.y core version; the corpus holds 40 good files | 0 | 0 | 1 |
+| One fix of id rule 3 that changes 8 of the 10 id vectors | 1 | 0 | 0 |
+| A rename of the core field `basePoint` with `renamedFrom`; 5 good files hold the field | 1 | 0 | 0 |
+| A removed prop of `graph:edge`; 6 good files of the core corpus hold the prop | 0 | 1 | 0 |
+| A deleted good file that tests `core:axis`, then a copy of it under a new name | 1 | 0 | 1 |
+| The P2 gate: `graph` and `data` go to 1.0, and the end field `path` comes back in core 1.1 | 0 | 0 | 1 |
+| The P3 gate: `unit` goes to 1.0 | 0 | 0 | 0 |
+
+- Phase: plan, P1b, slice, freeze, and the gates of P2 to P6.
+- Test: the kill test holds each worked example as a fixture and gives the counts of the table. CI on the commit of the P2 gate passes with the bad files of `end.path` in the good set.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-02 The kill test has no fixed ends and no end
+
+- Members: P5-06 (medium), K5-04 (medium), P5-11 (low).
+- Evidence: argued. `ci.yml` runs all tests in one `bun test` step. The committed manifest was one file for each core version, and the core version does not change at the P2 gate.
+- Failure: rows 1 and 3 had no end snapshot. Read against the live manifest, the reservations of the freeze counted in row 1, and the planned P2 work on `graph` counted in row 3. Part 2 of the manifest had no committed baseline after a base vocabulary reached 1.0. The data of the pilot row and the size row retire before the go, so the test had no fixed inputs after the go. A fired row turned CI red for each pull request, fixes of the current code included. A core change after the end snapshot of the slice counted in no row, and the freeze then reserved its new entry.
+- Decision: mitigate.
+- Mitigation (plan, sections "Phases", "The core manifest", "Signatures" and "The kill criterion"): each kill row names its ends. Row 1 counts from the P1 snapshot to the P1b snapshot. Row 2 counts from the P1b snapshot to the end snapshot of the slice. Row 3 counts from the P1 snapshot to the end snapshot. Each version of a base vocabulary has a committed file `test/model/manifests/vocab/<id>-<version>.json`. After the end snapshot, the core changes only by the reservations of the freeze. A change that the pilot needs goes back to the slice with a new end snapshot. The kill test runs in a CI job of its own. The model gates require the job, and the ruleset does not. At the go, the test writes `signatures/kill-results.json`, and `go.md` names its SHA-256. The no-go pull request removes the kill test.
+- Phase: plan, P1b, slice.
+- Test: a fixture that changes a word of `graph` passes before the P2 gate. After the gate, the fixture fails against the committed file of `graph` 1.0. A fixture that adds a core field after the end snapshot fails the gate of the pilot step. A fired row fails the kill job and no other job.
+- Status: mitigated in the plan (round 5).
+
+### R5-03 The freeze reserves container fields, and the recorder keys fields by bare name
+
+- Members: K5-02 (medium), P5-03 (medium), I5-03 (medium), K5-05 (medium), V5-06 (low).
+- Evidence: proven. A script of the freeze rule reserved `codecs`, `byteOffset` and `byteStride` under one reading of "read". Under the other reading, the script also reserved `offset`, `length`, `decodedLength` and `checksum`.
+- Failure: no slice producer writes `codecs`, because the engine writer writes no codec by default. The freeze rule thus reserved the field, and a 1.0 reader refused each `deflate` chunk, against "`deflate` stays in 1.0". The fields of a string array and of a record chunk had the same problem. The plan stated the rule without the keep-list of the record, so a slice with no refused embed turned off `core:error`. The docs test still read a GitHub issue. "Read" had two readings. Some core fields share one name, such as `path` of an end and of a loss record. A loss `path` thus kept the end `path` in 1.0.
+- Decision: mitigate.
+- Conflict: P5-03 proposes that a field is used when the conformance corpus tests it. The lead keeps the slice as the source of a use and adds a keep-list of container fields. Reason: the freeze must measure what a producer of the slice needs.
+- Mitigation (sections 6 and 9; plan, sections "Phases", "Gates" and "The core manifest"): the manifest keys each field by its owner. Examples are `end.path`, `loss.path`, `chunk.offset` and `array.offset`. `step` has the keys `axis.step` and `repeat.step`. The keep-list holds the header fields with their sub-fields, `mustUnderstand`, `position`, `derived`, `core:error` and `core:comment`. The keep-list also holds each field of a chunk reference, the two references of a string array, and the column fields `byteOffset` and `byteStride`. A read is a field access after the parse by a lowering, a writer or a view. The validator, the container decode and the digest do not read. The slice suite fails when a producer writes an entry that no stage reads and the keep-list does not name. The freeze test compares the reserved marks of the manifest with the list, with no network. The freeze commit moves each conformance file and each fit-check map to core 1.0 and container 1.0.
+- Phase: slice, freeze.
+- Test: a fixture of the freeze commit with no codec and no refused embed in the slice keeps `codecs` and `core:error`, and its CI passes. A slice where only the `gpx` part writes a loss `path` reserves `end.path` and keeps `loss.path`.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-04 Unit codes against the reader table and the exact-version rule
+
+- Members: K5-03 (medium), I5-09 (medium), K5-07 (medium), V5-05 (low).
+- Evidence: proven. A probe wrote a document with a new unit code and a raised `minVersion`. The reader table refused the document with `E_UNSUPPORTED` from row 3, but section 6 gave `unitText` and a loss record.
+- Failure: section 6 kept an unknown code of a higher minor version of `unit` 1.x as `unitText`. A unit code is a value of a closed list, so a writer raised `minVersion`, and row 3 or row 7 refused the document first. The register test of R4-15 put the case in the bad corpus. Each unit code was also a use of `unit` at 0.y. A document of the stable core 1.0 thus broke at each release that added a unit before P3.
+- Decision: mitigate.
+- Mitigation (sections 6, 9 and 16; plan, section "Release and semver"): a unit code never raises `minVersion`. In a document of the version of the reader or lower, an unknown code gives `E_INPUT`. A new row of the reader table, before the row of unknown values, applies when the document has a higher version of `unit`. That row keeps an unknown code as `unitText`, with one loss record. In the first period, the exact-version rule stays. A document with a unit code is experimental until the P3 gate. A document is stable only when each item that it names is at 1.0 or higher.
+- Phase: P1 (rule), P3 (the gate of `unit`).
+- Test: a good file with a code of a higher minor version of `unit` 1.x renders with `unitText` and one loss record. A bad file with an unknown code at the version of the reader gives `E_INPUT`.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-05 The option set of the digest, the field defaults and the NaN bytes
+
+- Members: I5-05 (medium), V5-02 (medium), I5-04 (medium), K5-11 (low), S5-09 (low), V5-08 (low), I5-11 (low).
+- Evidence: proven. One scope gave six digests under six readings of the input. A level that `geojson:json` lowered was stale in each render of `geojson:svg`, because the two pairs have other option tables. A computed NaN gave other chunk bytes on Node and on Bun.
+- Failure: the digest input held each option of the render that changes a lowering. The option tables differ between the pairs of one type, so each stored level was stale in a render of another pair. A default that depends on the content had no value. The JSON form of an array had open choices. The choices were the key of the values, the absent form of `unit`, `fill` and `mask`, and the sign of the NaN. Another choice was the fields that do not apply. An array with no values, a `core:opaque` chunk and the 64-bit `offset` default had no form. A computed NaN gave other bytes on each runtime.
+- Decision: mitigate. The digest input is a named core rule, so its form must be fixed before the freeze.
+- Conflict: V5-02 proposes to keep the resolved options in the digest input. The lead takes the options out of the digest and records them in the level entry. Reason: one field holds the options in clear, and a reader compares them with no second digest.
+- Mitigation (sections 7, 8, 10, 15 and 17; plan gate "Digest cost"): each lowering declares a fixed set of options in the definition file. The level entry records their resolved values in the field `options`. A level is current when its digest is equal and its `options` are equal to the options of the render. The options do not enter the digest. An absent field with no default enters as `null`. The 64-bit `offset` default enters as `"0"`. `scale` and `offset` apply only to a numeric `dtype`. The key `values` holds the SHA-256 of the values, for an inline and for a chunked array. A NaN enters as `0x7FC00000` or `0x7FF8000000000000`, with the sign bit 0. A writer stores each computed NaN in that form, and a byte swap uses integer operations. A `core:opaque` binary chunk enters as the SHA-256 of its decoded bytes. The digest gate also runs at each shape of the "Validation time" row.
+- Phase: P1 (rules), P2 (the option sets of the lowerings).
+- Test: the vector file of the digest holds each case. The cases are an absent `fill`, a `bool` array, a NaN with the sign bit 1, an array with no values and a `core:opaque` chunk. A map that a lowering made stays current in a render to `svg` with equal `options`.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-06 The `~` suffix of engine ids
+
+- Members: I5-06 (medium), S5-03 (medium), K5-10 (low).
+- Evidence: proven. A path form of 1,024 characters gave an engine id of 1,026 characters, outside the grammar. 16,000 copies of one keyed element took 4.8 s on Node and 34.6 s on Bun. Three builds gave three id sets for one render again.
+- Failure: the suffix came after the hash of rule 6, so an engine id could break the grammar. The ids of a stale level stayed in the id set, so the ids changed on each render. A child path used the suffixed id of its parent in one build and the plain path in another. Each copy of a keyed element took its key as its id, and the search for a free suffix took quadratic time. An input element with no id that a new `from` link names had no id rule.
+- Decision: mitigate.
+- Mitigation (section 3): the engine also makes an id for an input element with no id that a new `from` link names. The ids of a replaced level entry leave the id set first. The engine gives ids in document order, the parent before its children, and a child path uses the final id of its parent. A copy of an expansion gets a path form of rule 2 under its use, never an id of rule 1. The suffix is `~` and a counter for each path form, so the cost is linear. Rule 6 applies to a suffixed result over 1,024 characters.
+- Phase: P1.
+- Test: the vector file of the id rule holds each case. The cases are the collision at 1,024 characters, 1,000 copies of a keyed element and two renders of one stale level. An element with no id that a `from` link names is a case too.
+- Status: mitigated in the design (round 5).
+
+### R5-07 The path through `typing` and `inherits`
+
+- Members: S5-04 (medium).
+- Evidence: proven. A chain of 20,000 elements with 20,000 ends took 4 × 10^8 steps and 21.6 s on Node. A cycle of two elements ran to the guard of 10^7 steps.
+- Failure: a `path` resolved through props that a vocabulary marks as `typing` or `inherits`, but these edges were not in the use graph. An `inherits` cycle thus passed the acyclic check, and a chain had no depth limit. A search that follows the chain took the length of the chain times the count of ends.
+- Decision: mitigate.
+- Mitigation (section 4): a `path` is a list of hops. A hop goes from a `core:use` to its definition, or from an element to a definition through a `typing` or `inherits` prop. The validator follows only the listed hops and never searches a chain. The `inherits` edges alone are acyclic, and a cycle gives `E_INPUT`. A `typing` edge can close a cycle. Neither edge places a copy.
+- Phase: P1 (rule), P2 (SysML).
+- Test: the cycle of two `inherits` edges gives `E_INPUT`. The chain of 20,000 elements with 20,000 ends validates in under 1 s on Node and on Bun.
+- Status: mitigated in the design (round 5).
+
+### R5-08 The fit2 scan of props that hold ids
+
+- Members: I5-10 (medium), V5-07 (low), P5-09 (low).
+- Evidence: argued (code-cited). `src/sysml/parse.ts` holds the typing of part and port usages. `test/corpus/dot/html-table.dot` holds a label that equals its node name.
+- Failure: the fit2 scan failed on each domain prop whose values are ids of the document. The SysML typing prop of R4-07 is such a prop, so P1b failed for `sysml` under the mapping of section 4. A label that equals its node name also failed. A hidden relation in a text prop that holds names passed and counted 0.
+- Decision: mitigate.
+- Mitigation (plan, sections "Phases" and "The core manifest"): the scan reads each domain prop that its definition does not type as a reference. The scan fails when a value of such a prop equals an id of the same document. A reviewed allow list in `test/model/fit2/` can name such a prop with a reason. A declared reference prop is the core form of a reference, so a SysML typing prop passes. The scan also runs on the domain vocabularies of the slice.
+- Phase: P1b, slice.
+- Test: a SysML model with typed reference props passes. A text prop that holds node names fails. The DOT label that equals its node name passes with an entry of the allow list.
+- Status: mitigated in the plan (round 5).
+
+### R5-09 The counters before the expansion and the decode
+
+- Members: S5-02 (medium), I5-07 (medium), I5-08 (medium), S5-07 (low).
+- Evidence: proven. A model of 44,518 bytes had an instance count of 127,550 and a flattened form of 1.25 × 10^8 nodes. A flattened node took 141 bytes on Node and 218 bytes on Bun. 20 M empty strings from one small chunk took 160 MiB on Node and 543 MiB on Bun. A count with level nodes gave `E_LIMIT` at 600,000, and a count without them accepted the same document.
+- Failure: the flattened cost had the budget of the stage, but the graph stage has no count limit. An embed in a placed copy rendered once for each copy, but its content counted once. A chunked string array decoded to one string for each value, outside `maxArrayBytes`. The text did not say whether level nodes are in the drawn tree. The pre-count added the decoded length of a chunk with no codec, which is a view. A valid file of 300 MiB thus counted 600 MiB. Each build could choose a view or a swapped copy for a big-endian chunk.
+- Decision: mitigate.
+- Mitigation (sections 4, 11, 15 and 17; plan gate "Digest cost"): a vocabulary declares the kinds that can be a definition. Another kind gives `E_INPUT`. Level nodes count as children in the use graph, the acyclic check and the count. The flattened cost counts each element of each placed copy. The budget is the limit of the stage, or `maxModelElements` when the stage has no count limit. A writer gives `E_LIMIT` that names the budget before it expands. The content of a placed copy counts again against `maxSourceBytes`. An embed in a placed copy counts against `maxEmbeds` once for each copy. The pre-count is the file length and the `decodedLength` of each chunk with a codec. The pre-count also adds 32 bytes for each value of a chunked `string` array, and each counted copy. A big-endian chunk with values wider than one byte has one swapped copy that counts. The digest swaps in blocks of at most 1 MiB. When `sanitizeSvg` refuses the SVG of a model writer at a limit, the render gives `E_LIMIT`.
+- Phase: P1 (rules), P5 (the model input).
+- Test: the model of 44,518 bytes gives `E_LIMIT` that names the budget, before any expansion, in under 1 s on Node and on Bun. A valid container of 300 MiB with no codec reads at the defaults. A chunk of 20 M empty strings gives `E_LIMIT` at the defaults.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-10 The control of Q23 does not protect the kill
+
+- Members: P5-02 (medium), K5-08 (medium).
+- Evidence: proven. REST reads of 2026-12-17 found no branch protection, no ruleset and no required check on `main`. The owner account is the admin of the repository.
+- Failure: Q23 asks for a control while the lead acts with the account of the owner. An admin can change or turn off a ruleset, so option 1 protected nothing. No test checked a signed tag, because the test job checks out at depth 1. Neither option protected the kill test or `ci.yml`, and these files decide the kill.
+- Decision: mitigate in the text. The control needs acts of the owner on GitHub, so Q23 stays open and blocks P1.
+- Conflict: K5-08 proposes the signed tag as the default, with a fingerprint outside the reach of the lead. The lead drops the tag. Reason: no test can check the tag at depth 1, and a check in CI runs under the control of the same account.
+- Mitigation (plan, section "Signatures"): the plan states that no control protects a signature, the kill test or `ci.yml` while one account acts for both roles. In the new lead default of Q23, the lead acts through an account of its own, with write access and no admin role. Before `kill.md` merges, the owner creates a ruleset on `main` with no bypass actor. The ruleset requires a pull request and the review of a code owner. The ruleset also requires the checks of `ci.yml` other than the kill job, on a branch that is up to date. The ruleset dismisses an approval after a new push and forbids a force push and a delete. `CODEOWNERS` names the owner for the signatures, the pilot, `test/model/`, `.github/workflows/` and `CODEOWNERS`. A CI job with the full history checks that the commit of the plan in each signature file is on `main`.
+- Phase: plan, before P1.
+- Test: a pull request of the lead account that edits `test/model/` cannot merge with no review of the owner. A signature file that names a commit outside `main` fails the history job.
+- Status: mitigated in the plan (round 5). The control waits for the answer of the owner to Q23.
+
+### R5-11 Base vocabularies at the wrong 1.0 gate, and a lowered level that refuses its document
+
+- Members: P5-07 (medium), V5-04 (medium), K5-06 (medium).
+- Evidence: argued. P6 designs the drawing level of each type, `tikz` at the drawing level and the meshes, after the P2 gate.
+- Failure: `draw` and `geom` went to 1.0 at the P2 gate, before P5 and P6 design with them. A fault in a word then needed a new major version, and each reader refused each stored model with a drawing level. No gate moved `data` to 1.0, and part 2 of the manifest left it out. `minVersion` counted each entry, lowered levels included. A level in a newer minor version of `draw` thus refused the whole document. The reader could render the meaning and lower again.
+- Decision: mitigate.
+- Mitigation (sections 9 and 10; plan, sections "Phases" and "Current code and plan tests"): `graph` and `data` go to 1.0 at the P2 gate. `chart` and `unit` go to 1.0 at the P3 gate, and `doc` at the P4 gate. `draw` and `geom` go to 1.0 at the P6 gate. Part 2 of the manifest holds `data`. A lowered level is a cache of a lowering. Its entries never raise `minVersion`, and a lowered level is never required and never `mustUnderstand`. A reader can give `E_UNSUPPORTED` for a vocabulary, a kind or a value that only lowered levels use. That reader drops those levels with `core:staleLevel`, and the writer lowers again. `E_INPUT` stays an error. A plan test checks that each base vocabulary goes to 1.0 in exactly one gate.
+- Phase: P1 (rules), the gates of P2, P3, P4 and P6.
+- Test: a document with a drawing level of a newer minor version of `draw` renders on an older reader, with `core:staleLevel` and a new lowering. The plan test finds each of the seven base vocabularies in exactly one gate.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-12 The `md` writer and the URLs of other output formats
+
+- Members: S5-01 (medium), S5-06 (low).
+- Evidence: proven. A probe rendered the `md` output of a hostile model with a Markdown renderer that has no URL filter. Some forms of a link destination and of an escape gave a link outside the `url` list. This register gives no attack text.
+- Failure: the `md` writer took a link target only from a `url` value. But a Markdown renderer parses a destination, an escape and a character reference again. The `url` check accepted some texts that a renderer reads in another way. The rule for URLs in an output named only SVG, engine pages and `md`. Other formats of P4 and P6 write links and asset paths that a consumer resolves.
+- Decision: mitigate.
+- Mitigation (section 11; plan gate "No network and no script"): the `url` check refuses more texts. The check refuses a control character or a space at either end, and a tab or a line break anywhere. The `md` writer writes each destination in angle brackets, with percent-encoding outside a fixed safe set of RFC 3986. The writer escapes each Markdown syntax character and the start of each character reference in text and labels. The writer escapes raw HTML text. A code fence is longer than the longest run of its fence character, and an inline formula with its delimiter becomes a fence. Each other output format writes a URL only from a `url` value, with the escape of its format. A writer of a 3D format writes no external reference. The hostile model holds one case for each rule of the `md` writer and for each output format that writes a URL.
+- Phase: P1 (rules), the security gates (gate), P4 to P6 (writers).
+- Test: for each case of the hostile model, the gate output holds no link outside the `url` list and no raw HTML.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-13 The size row: capped types, sources and the measured form
+
+- Members: P5-04 (medium), V5-03 (medium).
+- Evidence: proven. `graphml` accepted 112 KiB and refused 213 KiB, so its row had neither a ratio nor "capped". At their stage caps, `smiles` gave a ratio of 151, `newick` 22.7 and `math` at least 51.
+- Failure: "capped" covered only a stage that refuses 100 KiB. The plan did not say whether a capped type counts toward "more than 3". Three capped types, whose source can never be large, could fill the whole tolerance. The source of each generator, the configuration and the measured form were open.
+- Decision: mitigate. The numbers stay lead defaults until the owner signs them (Q15).
+- Mitigation (plan, section "The kill criterion"): for each entry of `INPUT_TYPES`, `kill.md` names a source file by path and SHA-256. The file is never an expected output or a script. `kill.md` also names the generator, the two sizes, the configuration and a state. The state is "measured", "capped at N bytes" or "not measured", with a reason. A type is capped when its stage refuses a generated source under 1 MiB, by any limit. The ratio of a capped type goes from N/10 to N. A capped type prints its ratio but does not count. A limit with a key measures at its default. The ratio measures the JCS text, and a type with arrays measures the container.
+- Phase: plan, P1b.
+- Test: the size test fails on a row with no state, or with a SHA-256 that differs from its source file.
+- Status: mitigated in the plan (round 5).
+
+### R5-14 Gates that cannot pass or measure
+
+- Members: P5-05 (medium), P5-08 (medium), K5-09 (low), I5-12 (low), P5-10 (low).
+- Evidence: proven. The type test found 21 of 46 types in no scope cell, and the word "step" matched a type. For `blocks.dxf`, the generic count is 26 and the count of the DXF stage is 104. A pairing correlation of 0.3 gave a go probability of 0.041 at a true rate of 60 %.
+- Failure: the loss budget of P1b needed byte ranges that P1b does not have. The second document of the deep gate was invalid at P1, so only the validator met the deep part. The type test of R4-21 could not pass. Part 6 compared the generic count with a DXF count of another unit. The count test of the pilot failed when a host had no third arm. A transport failure had no rule, and the go probability assumed independent documents. Part 3 had no FITS file with a `scale` other than 1, so a reader that drops `scale` passed.
+- Decision: mitigate.
+- Mitigation (plan, sections "Phases", "Gates", "The pilot", "The kill criterion" and "Current code and plan tests"):
+  1. At P1b, at most 5 % of the leaves of the no-cheat walk of each type are under loss records. Bytes apply from the slice.
+  2. The second document of the deep gate nests a prop of an element of an unknown optional vocabulary to 32,768. A third document, after the freeze, is a core 1.1 file with an unknown field. Each run gives a result, `E_INPUT` for an invalid variant, or `E_LIMIT`.
+  3. The type test reads names in backticks and maps each schema to the types of its `source` list.
+  4. Part 6 compares the count with the INSERT copies that the DXF stage places. Part 3 adds `float64.fits` with BSCALE 2.
+  5. The count of first tries is 50 times the count of the pairs of host and arm. One re-send follows a transport failure, and `kill.md` states the effect of the pairing.
+- Phase: plan, P1, P1b, slice.
+- Test: the type test passes with each of the 46 types and each of the 13 schemas in exactly one build phase. A reader with no `scale` fails part 3. A mutant with a recursive digest fails the deep gate through `render`.
+- Status: mitigated in the plan (round 5).
+
+### R5-15 Byte-equal warnings against the quoting rule
+
+- Members: S5-05 (medium).
+- Evidence: argued.
+- Failure: the migration rule kept each warning text byte-equal, and section 17 quotes each document text in a warning. A warning text with a document value and no quote cannot meet both rules.
+- Decision: mitigate.
+- Mitigation (section 14; plan, section "The rules of each phase"): the quoting rule wins. The `warnings` text stays byte-equal, except each value from the document, which gets the quote of section 17. A loss template holds document text only through the quote helper. The migration test compares the texts after the quote.
+- Phase: P1 (rule), P2 to P6 (migration).
+- Test: a scan of the loss templates fails on document text that does not go through the quote helper.
+- Status: mitigated in the design and the plan (round 5).
+
+### R5-16 Smaller gaps
+
+- Members: K5-12 (low), I5-13 (low), V5-09 (low), S5-08 (low).
+- Evidence: proven. A probe read the `offset` text `1e+21` on an `int64` array in two ways: as `E_INPUT` and as a float.
+- Failure: section 9 named three sorts of a minor version, and the next rule made a changed limit default a fourth. The reserved row of section 18 said "Refuses" for each v1 reader, also for a 0.y reader that implements the entry. `maxChunks` had no version to raise. An `offset` text with an exponent had two readings. The unchecked subtree of an embed with source text still went into a compare, the use graph and the id set. A notebook formula shows its plain text when the formula fails, but a failed embed becomes `core:error`.
+- Decision: mitigate. V5-09 needs the design of `core:alternatives`, so V5-09 stays open for P4.
+- Mitigation (sections 7, 9, 11, 15 and 18; plan, "The core manifest"): a minor version can change the default of a limit with a key. The reserved row says that a 1.0 reader refuses each reserved name. `maxChunks` versions with the core. A whole `offset` text must match the whole grammar, and a text with an exponent gives `E_INPUT`. The compare of the subtree of an embed with source text compares two JCS texts byte by byte, with an iterative walk. The subtree is outside the use graph and the id set, and a chunk reference inside the subtree gives `E_INPUT`.
+- Phase: P1; P4 for V5-09.
+- Test: a bad-corpus file with the `offset` text `1e+21` on an `int64` array gives `E_INPUT`. A `plot` embed with source text and a subtree that holds a chunk reference gives `E_INPUT` on two implementations.
+- Status: mitigated in the design and the plan (round 5). V5-09, the choice of `core:alternatives` over a failed embed form, is open for P4.
+
+### R5-17 Text drift of round 4
+
+- Members: K5-13 (low).
+- Evidence: proven. A script compared the themes of round 4 with the History table of the design record.
+- Failure: R3-06 kept the footer test of round 3 with no line "Round 4". The rows of section 19 for Q15, Q16 and Q22 had no mark of round 4. Section 5 named only sections 12 and 19. The History table left out R4-26 for section 4. The plan gave the memory run of `fits` to `scng` the tag R4-11. The disposition of P4-12 named only "Gates". "The kill test" named three tests. Section 18 gave the stream form a v1 cell that was not a refusal.
+- Decision: mitigate.
+- Mitigation (register, design record and plan): R3-06 has a line "Round 4". The rows of section 19 have the mark "Round 4 replaces this default (section 26)". Section 5 names sections 12, 19, 26 and 33. The History table names R4-26 for section 4. The memory run has the tag R4-23. The disposition of P4-12 names "The core manifest". The plan names the kill test, the size test and the kill-file test apart. The stream form row refuses in a v1 reader. The core section has the fixed heading "The model core".
+- Phase: register, plan.
+- Test: the docs tests of N0.
+- Status: mitigated in the register, the design record and the plan (round 5).
+
+## 32. Items about the current code after round 5
+
+These items exist today, with or without the model. They continue the tables of sections 3, 11, 18 and 25. Round 5 changes no status.
+
+| Item | Source | Problem | Action | Status |
+|---|---|---|---|---|
+| N15 | S3-12, S3-04, S4-07 | The sanitiser has no linear run time, no element limit and no bound on SVG `use`. The image check does not apply inside SVG content. | As in section 18. | Open, issue to come. Before the security gates. The plan has a row. |
+| N16 | I3-06 | The `Math` functions give another last digit on Node and on Bun for some inputs. | As in section 18. | Open, issue to come. Before P2. The plan has a row. |
+| N19 | Implementer, no finding ID | `dot` to `json` drops each attribute whose name starts with `_`, with no warning. | Give a warning or a loss record for each such attribute. | Open, issue #281. Before the risky slice. |
+
+Issue #283 is closed. Release 1.3.0 is merged on `main` (commit b617b07), and its change log marks `json` and `./schemas/*` as experimental. The publish of release 1.3.0 waits for the tag of the owner.
+
+A current-code item went to a private note for the maintainer. A patch is in progress.
+
+## 33. Owner questions of round 5
+
+The design record and the plan use each lead default now. The owner can change each default at the review. Round 5 changes three defaults of round 4 and adds no question. Q15, Q16, Q22 and Q23 block P1.
+
+| Q | Question | Themes | Lead default |
+|---|---|---|---|
+| Q15 | The numbers of the kill criterion, signed before P1 in `signatures/kill.md`. | R2-25, R3-13, R4-01, R4-17, R4-18, R5-01, R5-02, R5-13, R5-14 | Breaks of the core for P1b: over 5 units, from the P1 snapshot to the P1b snapshot. Breaks of the core for the slice: over 3 units, from the P1b snapshot to the end snapshot of the slice. Breaks of the base vocabularies: over 10 units, from the P1 snapshot to the end snapshot. The plan section "The core manifest" defines a unit and gives worked examples. The pilot: one stage of 50 prompts to both hosts, with a stop under 70 of 100 or at one host under 32 of 50. One re-send follows a transport failure. The size: more than 3 measured types with a ratio over 16. A capped type does not count, and `kill.md` names a source file for each type. |
+| Q16 | The risky slice, and the reserved names of the freeze. | R2-27, R3-10, R3-14, R4-02, R4-03, R5-03, R5-11 | Six parts, with `blocks.dxf` and `core:use` as part 6. An entry of the freeze rule is a core kind or a core field, keyed by its owner. An entry is used when a slice producer writes it and a lowering, a writer or a view reads it. The keep-list of section 9 names the entries that stay with no use, the fields of the container included. `graph` and `data` go to 1.0 at the P2 gate, `chart` and `unit` at P3, `doc` at P4, and `draw` and `geom` at P6. |
+| Q23 | Which control proves a signature, while the lead acts on GitHub with the account of the owner? | R4-19, R5-10 | No control protects a signature, the kill test or `ci.yml` while one account acts for both roles. The lead acts through an account of its own, with write access and no admin role. Before `kill.md` merges, the owner creates a ruleset on `main` with no bypass actor. The ruleset requires a pull request, the review of a code owner and the checks of `ci.yml` other than the kill job, on an up-to-date branch. `CODEOWNERS` names the owner for the protected paths. The signed tag of round 4 goes. |
+
+Q22 keeps its default of round 4. Each act of the owner is a signature file, and the control of Q23 proves each file. The lead never merges such a pull request.
+
+## 34. Completeness check of round 5: ID to theme
+
+55 IDs, each in exactly one theme.
+
+| ID | Theme | ID | Theme | ID | Theme | ID | Theme | ID | Theme |
+|---|---|---|---|---|---|---|---|---|---|
+| I5-01 | R5-01 | K5-01 | R5-01 | S5-01 | R5-12 | P5-01 | R5-01 | V5-01 | R5-01 |
+| I5-02 | R5-01 | K5-02 | R5-03 | S5-02 | R5-09 | P5-02 | R5-10 | V5-02 | R5-05 |
+| I5-03 | R5-03 | K5-03 | R5-04 | S5-03 | R5-06 | P5-03 | R5-03 | V5-03 | R5-13 |
+| I5-04 | R5-05 | K5-04 | R5-02 | S5-04 | R5-07 | P5-04 | R5-13 | V5-04 | R5-11 |
+| I5-05 | R5-05 | K5-05 | R5-03 | S5-05 | R5-15 | P5-05 | R5-14 | V5-05 | R5-04 |
+| I5-06 | R5-06 | K5-06 | R5-11 | S5-06 | R5-12 | P5-06 | R5-02 | V5-06 | R5-03 |
+| I5-07 | R5-09 | K5-07 | R5-04 | S5-07 | R5-09 | P5-07 | R5-11 | V5-07 | R5-08 |
+| I5-08 | R5-09 | K5-08 | R5-10 | S5-08 | R5-16 | P5-08 | R5-14 | V5-08 | R5-05 |
+| I5-09 | R5-04 | K5-09 | R5-14 | S5-09 | R5-05 | P5-09 | R5-08 | V5-09 | R5-16 |
+| I5-10 | R5-08 | K5-10 | R5-06 |  |  | P5-10 | R5-14 |  |  |
+| I5-11 | R5-05 | K5-11 | R5-05 |  |  | P5-11 | R5-02 |  |  |
+| I5-12 | R5-14 | K5-12 | R5-16 |  |  |  |  |  |  |
+| I5-13 | R5-16 | K5-13 | R5-17 |  |  |  |  |  |  |
+
+Counts by reviewer: I5 13, K5 13, S5 9, P5 11, V5 9. Total 55. Counts by severity: critical 0, high 3, medium 32, low 20.
+
+Each finding has one of two dispositions. "Mitigated" names the section of the design record or the plan with the rule. "Open" names the phase or the owner question that must close the finding.
+
+| ID | Severity | Theme | Disposition |
+|---|---|---|---|
+| P5-01 | high | R5-01 | Mitigated: section 9; plan, "The core manifest" and "The kill criterion" |
+| P5-02 | medium | R5-10 | Open: owner question Q23, before P1. The plan, "Signatures", states the gap and the new lead default |
+| P5-03 | medium | R5-03 | Mitigated: section 9; plan, "Phases" and "The core manifest" |
+| P5-04 | medium | R5-13 | Mitigated: plan, "The kill criterion"; the owner signs the numbers (Q15) |
+| P5-05 | medium | R5-14 | Mitigated: plan, P1b gate |
+| P5-06 | medium | R5-02 | Mitigated: plan, "Signatures" and "The kill criterion" |
+| P5-07 | medium | R5-11 | Mitigated: section 9; plan, "Phases" |
+| P5-08 | medium | R5-14 | Mitigated: plan gate "Deep documents" |
+| P5-09 | low | R5-08 | Mitigated: plan, "The core manifest" |
+| P5-10 | low | R5-14 | Mitigated: plan, "The pilot" and "The kill criterion" |
+| P5-11 | low | R5-02 | Mitigated: plan, "Phases" |
+| K5-01 | medium | R5-01 | Mitigated: section 9; plan, "The core manifest" |
+| K5-02 | medium | R5-03 | Mitigated: section 9 |
+| K5-03 | medium | R5-04 | Mitigated: sections 6 and 9 |
+| K5-04 | medium | R5-02 | Mitigated: plan, "The core manifest" and "The kill criterion" |
+| K5-05 | medium | R5-03 | Mitigated: plan, "Phases" and gate "Freeze test" |
+| K5-06 | medium | R5-11 | Mitigated: section 9; plan, "Phases" and "The core manifest" |
+| K5-07 | medium | R5-04 | Mitigated: sections 6 and 16; plan, "Release and semver" |
+| K5-08 | medium | R5-10 | Open: owner question Q23, before P1. The plan, "Signatures", states the gap and the new lead default |
+| K5-09 | low | R5-14 | Mitigated: plan, "Current code and plan tests" |
+| K5-10 | low | R5-06 | Mitigated: section 3 |
+| K5-11 | low | R5-05 | Mitigated: section 10; plan gate "Digest cost" |
+| K5-12 | low | R5-16 | Mitigated: sections 9 and 18; plan, "The core manifest" |
+| K5-13 | low | R5-17 | Mitigated: register; History of the design record; plan |
+| S5-01 | medium | R5-12 | Mitigated: section 11; plan gate "No network and no script" |
+| S5-02 | medium | R5-09 | Mitigated: sections 4, 15 and 17 |
+| S5-03 | medium | R5-06 | Mitigated: section 3 |
+| S5-04 | medium | R5-07 | Mitigated: section 4 |
+| S5-05 | medium | R5-15 | Mitigated: section 14; plan, "The rules of each phase" |
+| S5-06 | low | R5-12 | Mitigated: section 11 |
+| S5-07 | low | R5-09 | Mitigated: section 15 |
+| S5-08 | low | R5-16 | Mitigated: section 11 |
+| S5-09 | low | R5-05 | Mitigated: section 10; plan gate "Digest cost" |
+| I5-01 | high | R5-01 | Mitigated: section 9; plan, "The core manifest" and "The kill criterion" |
+| I5-02 | medium | R5-01 | Mitigated: section 9; plan, "The core manifest" |
+| I5-03 | medium | R5-03 | Mitigated: section 9 |
+| I5-04 | medium | R5-05 | Mitigated: sections 7 and 10 |
+| I5-05 | medium | R5-05 | Mitigated: sections 8 and 10 |
+| I5-06 | medium | R5-06 | Mitigated: section 3 |
+| I5-07 | medium | R5-09 | Mitigated: section 4 |
+| I5-08 | medium | R5-09 | Mitigated: section 15; plan gate "Digest cost" |
+| I5-09 | medium | R5-04 | Mitigated: sections 6 and 9 |
+| I5-10 | medium | R5-08 | Mitigated: plan, "Phases" and "The core manifest" |
+| I5-11 | low | R5-05 | Mitigated: section 15 |
+| I5-12 | low | R5-14 | Mitigated: plan gate "Slice equivalence" |
+| I5-13 | low | R5-16 | Mitigated: section 7 |
+| V5-01 | high | R5-01 | Mitigated: section 9; plan, "The core manifest" and "The kill criterion" |
+| V5-02 | medium | R5-05 | Mitigated: sections 8 and 10 |
+| V5-03 | medium | R5-13 | Mitigated: plan, "The kill criterion"; the owner signs the numbers (Q15) |
+| V5-04 | medium | R5-11 | Mitigated: sections 9 and 10 |
+| V5-05 | low | R5-04 | Mitigated: section 6 |
+| V5-06 | low | R5-03 | Mitigated: sections 6 and 9; plan, "The core manifest" |
+| V5-07 | low | R5-08 | Mitigated: plan, "The core manifest" |
+| V5-08 | low | R5-05 | Mitigated: sections 7 and 10 |
+| V5-09 | low | R5-16 | Open: P4 states that `core:alternatives` tries the next form when an embed form fails |
