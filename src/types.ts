@@ -20,6 +20,7 @@ export const INPUT_TYPES = [
   "vcd",
   "bpmn",
   "scxml",
+  "cmmn",
   "touchstone",
   "newick",
   "dmn",

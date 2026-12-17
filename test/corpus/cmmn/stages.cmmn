@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stages in stages. The project wrote this file. The stage elements are not in the order of the drawing. -->
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+  <case id="case_build">
+    <casePlanModel id="plan" name="Build a release">
+      <planItem id="pi_prepare" definitionRef="st_prepare"/>
+      <planItem id="pi_ship" definitionRef="st_ship">
+        <entryCriterion sentryRef="s_prepared"/>
+      </planItem>
+      <planItem id="pi_review" definitionRef="st_review">
+        <itemControl><repetitionRule/></itemControl>
+        <exitCriterion sentryRef="s_shipped"/>
+      </planItem>
+      <sentry id="s_prepared">
+        <planItemOnPart sourceRef="pi_prepare"><standardEvent>complete</standardEvent></planItemOnPart>
+      </sentry>
+      <sentry id="s_shipped">
+        <planItemOnPart sourceRef="pi_publish"><standardEvent>complete</standardEvent></planItemOnPart>
+      </sentry>
+      <stage id="st_tests" name="Tests" autoComplete="1">
+        <planItem id="pi_unit" definitionRef="t_unit"/>
+        <planItem id="pi_smoke" definitionRef="t_smoke">
+          <entryCriterion sentryRef="s_unit"/>
+        </planItem>
+        <sentry id="s_unit">
+          <planItemOnPart sourceRef="pi_unit"><standardEvent>complete</standardEvent></planItemOnPart>
+        </sentry>
+        <task id="t_unit" name="Unit tests"/>
+        <task id="t_smoke" name="Smoke test"/>
+      </stage>
+      <stage id="st_ship" name="Ship">
+        <planItem id="pi_publish" definitionRef="t_publish">
+          <entryCriterion sentryRef="s_tested"/>
+        </planItem>
+        <sentry id="s_tested">
+          <planItemOnPart sourceRef="pi_prepare"><standardEvent>complete</standardEvent></planItemOnPart>
+        </sentry>
+        <task id="t_publish" name="Publish"/>
+      </stage>
+      <stage id="st_prepare" name="Prepare">
+        <planItem id="pi_build" definitionRef="t_build"/>
+        <planItem id="pi_tests" definitionRef="st_tests">
+          <entryCriterion sentryRef="s_built"/>
+        </planItem>
+        <sentry id="s_built">
+          <planItemOnPart sourceRef="pi_build"><standardEvent>complete</standardEvent></planItemOnPart>
+        </sentry>
+        <task id="t_build" name="Build"/>
+      </stage>
+      <stage id="st_review" name="Review"/>
+    </casePlanModel>
+  </case>
+</definitions>

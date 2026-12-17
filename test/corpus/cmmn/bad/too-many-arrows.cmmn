@@ -1,0 +1,51 @@
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+<case>
+<casePlanModel>
+<planItem id="a" definitionRef="t"/><task id="t"/>
+<sentry id="s"><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/><planItemOnPart sourceRef="a"/></sentry>
+<planItem definitionRef="t">
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+<entryCriterion sentryRef="s"/>
+</planItem>
+</casePlanModel>
+</case>
+</definitions>

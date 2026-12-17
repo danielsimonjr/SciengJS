@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 865,
+    "totalFiles": 880,
     "totalModules": 3,
-    "totalExports": 2676
+    "totalExports": 2714
   },
   "modules": {
     "tools": {
@@ -1637,6 +1637,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/cmmn/backend-svg.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/newick/backend-svg.ts",
             "imports": [
               "*"
@@ -2341,6 +2348,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/scxml/model.ts",
             "imports": [
               "*"
@@ -2938,6 +2952,365 @@
           "trimBlanks",
           "checkSmiles",
           "checkMolfile"
+        ]
+      },
+      "src/cmmn/backend-json.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "readCmmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/structure.ts",
+            "imports": [
+              "cmmnToGraph"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/cmmn/backend-pdf.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/cmmn/backend-png.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/cmmn/backend-svg.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/cmmn/dot.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "CmmnItem",
+              "CmmnKind",
+              "CmmnModel"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "markerRow",
+          "arrowLabel",
+          "cmmnToDot"
+        ]
+      },
+      "src/cmmn/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "readCmmn",
+              "CMMN_NAMESPACE",
+              "MAX_CMMN_ARROWS",
+              "MAX_CMMN_ID",
+              "MAX_CMMN_ITEMS",
+              "MAX_CMMN_LABEL",
+              "CmmnArrow",
+              "CmmnDefinitionKind",
+              "CmmnItem",
+              "CmmnKind",
+              "CmmnModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/dot.ts",
+            "imports": [
+              "cmmnToDot",
+              "arrowLabel",
+              "markerRow"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/structure.ts",
+            "imports": [
+              "cmmnToGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg",
+              "CmmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readCmmn",
+          "CMMN_NAMESPACE",
+          "MAX_CMMN_ARROWS",
+          "MAX_CMMN_ID",
+          "MAX_CMMN_ITEMS",
+          "MAX_CMMN_LABEL",
+          "CmmnArrow",
+          "CmmnDefinitionKind",
+          "CmmnItem",
+          "CmmnKind",
+          "CmmnModel",
+          "cmmnToDot",
+          "arrowLabel",
+          "markerRow",
+          "cmmnToGraph",
+          "renderCmmnSvg",
+          "CmmnSvg"
+        ]
+      },
+      "src/cmmn/model.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "CMMN_NAMESPACE",
+          "MAX_CMMN_ITEMS",
+          "MAX_CMMN_ARROWS",
+          "MAX_CMMN_ID",
+          "MAX_CMMN_LABEL",
+          "CmmnDefinitionKind",
+          "CmmnKind",
+          "CmmnItem",
+          "CmmnArrow",
+          "CmmnModel",
+          "readCmmn"
+        ]
+      },
+      "src/cmmn/render.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/dot.ts",
+            "imports": [
+              "cmmnToDot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "readCmmn"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "CmmnSvg",
+          "renderCmmnSvg"
+        ]
+      },
+      "src/cmmn/structure.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/dot.ts",
+            "imports": [
+              "arrowLabel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "CmmnItem",
+              "CmmnModel"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "cmmnToGraph"
         ]
       },
       "src/config.ts": {
@@ -16440,6 +16813,24 @@
         ],
         "exports": []
       },
+      "test/corpus/regenerate-cmmn.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/corpus/regenerate-dmn.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -22980,6 +23371,218 @@
             "imports": [
               "RenderError",
               "withCleanupFailure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cmmn-backends.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "check"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "CMMN_NAMESPACE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cmmn-corpus.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "readCmmn",
+              "CmmnItem"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/structure.ts",
+            "imports": [
+              "cmmnToGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-compare.ts",
+            "imports": [
+              "compareSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cmmn-dot.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/cmmn/dot.ts",
+            "imports": [
+              "arrowLabel",
+              "cmmnToDot",
+              "markerRow"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "CMMN_NAMESPACE",
+              "readCmmn",
+              "CmmnItem"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cmmn-model.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "CMMN_NAMESPACE",
+              "MAX_CMMN_ARROWS",
+              "MAX_CMMN_ID",
+              "MAX_CMMN_ITEMS",
+              "MAX_CMMN_LABEL",
+              "readCmmn",
+              "CmmnItem",
+              "CmmnModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "MAX_NESTING"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/cmmn-structure.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/cmmn/backend-json.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "CMMN_NAMESPACE",
+              "readCmmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/structure.ts",
+            "imports": [
+              "cmmnToGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "undeclaredFields",
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
             ],
             "typeOnly": false
           }
@@ -35101,33 +35704,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 865,
-    "totalSourceFiles": 865,
+    "totalTypeScriptFiles": 880,
+    "totalSourceFiles": 880,
     "totalModules": 3,
-    "totalLinesOfCode": 124582,
-    "totalExports": 2676,
-    "entryRoots": 326,
-    "reachableFiles": 327,
+    "totalLinesOfCode": 126457,
+    "totalExports": 2714,
+    "entryRoots": 335,
+    "reachableFiles": 336,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
-    "totalTypeOnlyImports": 339,
+    "totalTypeOnlyImports": 346,
     "noImporterFileCount": 8,
-    "unusedExportsCount": 126,
+    "unusedExportsCount": 128,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
-    "totalInterfaces": 436,
-    "totalFunctions": 967,
+    "totalInterfaces": 440,
+    "totalFunctions": 977,
     "totalTypeGuards": 20,
     "totalEnums": 0,
-    "totalConstants": 403,
-    "totalReExports": 747
+    "totalConstants": 408,
+    "totalReExports": 764
   },
   "reachability": {
     "roots": [
@@ -35147,6 +35750,7 @@
       "src/bpmn/index.ts",
       "src/scxml/index.ts",
       "src/dxf/index.ts",
+      "src/cmmn/index.ts",
       "src/newick/index.ts",
       "src/geojson/index.ts",
       "src/vcd/index.ts",
@@ -35188,6 +35792,14 @@
       "src/chem/sdf-draw.ts",
       "src/chem/sdf.ts",
       "src/chem/source.ts",
+      "src/cmmn/backend-json.ts",
+      "src/cmmn/backend-pdf.ts",
+      "src/cmmn/backend-png.ts",
+      "src/cmmn/backend-svg.ts",
+      "src/cmmn/dot.ts",
+      "src/cmmn/model.ts",
+      "src/cmmn/render.ts",
+      "src/cmmn/structure.ts",
       "src/config.ts",
       "src/core.ts",
       "src/diagnostics.ts",
@@ -35458,7 +36070,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 327,
+    "reachableCount": 336,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

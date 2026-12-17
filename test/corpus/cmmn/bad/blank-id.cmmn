@@ -1,0 +1,8 @@
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL">
+<case>
+<casePlanModel>
+<planItem definitionRef="t"/>
+ <task id="t&#9;1"/><task id="t"/>
+</casePlanModel>
+</case>
+</definitions>

@@ -1,0 +1,182 @@
+{
+  "auto-complete.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 5
+  },
+  "blank-id.cmmn": {
+    "code": "E_INPUT",
+    "column": 2,
+    "line": 5
+  },
+  "cmmn-1-0.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "deep-stages.cmmn": {
+    "code": "E_LIMIT",
+    "column": 18,
+    "line": 260
+  },
+  "definition-is-plan-item.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 5
+  },
+  "doctype.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 2
+  },
+  "duplicate-id.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 5
+  },
+  "empty-case.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 3
+  },
+  "empty-id.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "entity-in-condition.cmmn": {
+    "code": "E_INPUT",
+    "column": 73,
+    "line": 4
+  },
+  "long-condition.cmmn": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 7
+  },
+  "long-event.cmmn": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 7
+  },
+  "long-id.cmmn": {
+    "code": "E_LIMIT",
+    "column": 1,
+    "line": 5
+  },
+  "long-name.cmmn": {
+    "code": "E_LIMIT",
+    "column": 1,
+    "line": 4
+  },
+  "missing-definition.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 5
+  },
+  "missing-exit-criterion.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 6
+  },
+  "missing-file-source.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 6
+  },
+  "missing-plan-sentry.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 5
+  },
+  "missing-sentry.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 5
+  },
+  "missing-source.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 6
+  },
+  "nesting.cmmn": {
+    "code": "E_LIMIT",
+    "column": 1772,
+    "line": 4
+  },
+  "no-case.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "no-definition-ref.cmmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 5
+  },
+  "no-namespace.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "no-plan.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 2
+  },
+  "no-sentry-ref.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 5
+  },
+  "no-source-ref.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 6
+  },
+  "not-cmmn.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 1
+  },
+  "second-plan-item.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 5
+  },
+  "stage-cycle.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 9
+  },
+  "stage-in-itself.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 6
+  },
+  "too-many-arrows.cmmn": {
+    "code": "E_LIMIT",
+    "column": 1,
+    "line": 47
+  },
+  "too-many-items.cmmn": {
+    "code": "E_LIMIT",
+    "column": 1,
+    "line": 505
+  },
+  "two-if-parts.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 7
+  },
+  "two-plans.cmmn": {
+    "code": "E_INPUT",
+    "column": 3,
+    "line": 4
+  },
+  "unclosed-stage.cmmn": {
+    "code": "E_INPUT",
+    "column": 1,
+    "line": 4
+  }
+}

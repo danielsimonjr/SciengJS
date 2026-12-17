@@ -196,6 +196,26 @@
       "toolkitMessage",
       "trimBlanks"
     ],
+    "cmmn": [
+      "CMMN_NAMESPACE",
+      "CmmnArrow",
+      "CmmnDefinitionKind",
+      "CmmnItem",
+      "CmmnKind",
+      "CmmnModel",
+      "CmmnSvg",
+      "MAX_CMMN_ARROWS",
+      "MAX_CMMN_ID",
+      "MAX_CMMN_ITEMS",
+      "MAX_CMMN_LABEL",
+      "arrowLabel",
+      "cmmnToDot",
+      "cmmnToGraph",
+      "markerRow",
+      "readCmmn",
+      "render",
+      "renderCmmnSvg"
+    ],
     "dmn": [
       "CELL_CAP",
       "CELL_LINES",

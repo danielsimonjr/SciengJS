@@ -73,6 +73,10 @@
       "types": "./dist/dxf/index.d.ts",
       "default": "./dist/dxf/index.js"
     },
+    "./cmmn": {
+      "types": "./dist/cmmn/index.d.ts",
+      "default": "./dist/cmmn/index.js"
+    },
     "./newick": {
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"

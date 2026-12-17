@@ -1,0 +1,28 @@
+{
+  "claim.cmmn": {
+    "items": 14,
+    "arrows": 7,
+    "warnings": []
+  },
+  "stages.cmmn": {
+    "items": 9,
+    "arrows": 5,
+    "warnings": []
+  },
+  "sentries.cmmn": {
+    "items": 7,
+    "arrows": 7,
+    "warnings": []
+  },
+  "warnings.cmmn": {
+    "items": 2,
+    "arrows": 0,
+    "warnings": [
+      "line 26: the file holds 2 cases; the engine draws the first case",
+      "line 9: the engine does not draw the element planningTable (1 in the case)",
+      "line 12: the engine does not draw the element layout (2 in the case)",
+      "line 7: the engine does not draw an on part whose source is not in the drawing (1 in the case)",
+      "line 21: the engine does not draw a stage that no plan item names (1 in the case)"
+    ]
+  }
+}

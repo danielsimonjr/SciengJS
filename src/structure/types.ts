@@ -50,11 +50,11 @@ export interface GraphGroup {
   attributes?: Record<string, string>;
 }
 
-/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf and of scxml. */
+/** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf, of scxml and of cmmn. */
 export interface GraphStructure {
   schema: "graph";
   version: typeof STRUCTURE_VERSION;
-  source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml";
+  source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml" | "cmmn";
   /** The name of the graph, when the source gives one. */
   name?: string;
   /** `class` or `state` for a Mermaid source, and the view for a SysML source. */

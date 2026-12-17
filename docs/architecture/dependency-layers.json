@@ -1449,6 +1449,12 @@
             ]
           },
           {
+            "file": "../cmmn/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../newick/backend-svg.ts",
             "imports": [
               "*"
@@ -2402,6 +2408,12 @@
             ]
           },
           {
+            "file": "../cmmn/model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../scxml/model.ts",
             "imports": [
               "*"
@@ -3083,6 +3095,418 @@
           "MAX_CHEM_ATOMS",
           "MAX_ATOM_BONDS",
           "MAX_CHEM_RINGS"
+        ]
+      }
+    },
+    "cmmn": {
+      "src/cmmn/backend-json.ts": {
+        "description": "Renders one CMMN source to json: the graph schema, with the items, the arrows of the sentries and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readCmmn"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "cmmnToGraph"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/cmmn/backend-pdf.ts": {
+        "description": "backend-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/cmmn/backend-png.ts": {
+        "description": "Renders one CMMN source to PNG: the SVG of the case, then the raster stage. The option scale multiplies the pixel",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/cmmn/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderCmmnSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/cmmn/dot.ts": {
+        "description": "The DOT writer of the CMMN stage. Each identifier of the DOT text is a number of the engine. Each name and each",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "CmmnItem",
+              "CmmnKind",
+              "CmmnModel"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "markerRow",
+          "arrowLabel",
+          "cmmnToDot"
+        ],
+        "functions": [
+          "markerRow",
+          "arrowLabel",
+          "cmmnToDot"
+        ]
+      },
+      "src/cmmn/index.ts": {
+        "description": "The public surface of the CMMN stage. The surface holds the mapper of the CMMN 1.1 subset, the DOT writer, the graph",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readCmmn",
+              "CMMN_NAMESPACE",
+              "MAX_CMMN_ARROWS",
+              "MAX_CMMN_ID",
+              "MAX_CMMN_ITEMS",
+              "MAX_CMMN_LABEL",
+              "CmmnArrow",
+              "CmmnDefinitionKind",
+              "CmmnItem",
+              "CmmnKind",
+              "CmmnModel"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "cmmnToDot",
+              "arrowLabel",
+              "markerRow"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "cmmnToGraph"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderCmmnSvg",
+              "CmmnSvg"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readCmmn",
+          "CMMN_NAMESPACE",
+          "MAX_CMMN_ARROWS",
+          "MAX_CMMN_ID",
+          "MAX_CMMN_ITEMS",
+          "MAX_CMMN_LABEL",
+          "CmmnArrow",
+          "CmmnDefinitionKind",
+          "CmmnItem",
+          "CmmnKind",
+          "CmmnModel",
+          "cmmnToDot",
+          "arrowLabel",
+          "markerRow",
+          "cmmnToGraph",
+          "renderCmmnSvg",
+          "CmmnSvg"
+        ],
+        "reExported": [
+          "readCmmn",
+          "CMMN_NAMESPACE",
+          "MAX_CMMN_ARROWS",
+          "MAX_CMMN_ID",
+          "MAX_CMMN_ITEMS",
+          "MAX_CMMN_LABEL",
+          "CmmnArrow",
+          "CmmnDefinitionKind",
+          "CmmnItem",
+          "CmmnKind",
+          "CmmnModel",
+          "cmmnToDot",
+          "arrowLabel",
+          "markerRow",
+          "cmmnToGraph",
+          "renderCmmnSvg",
+          "CmmnSvg"
+        ]
+      },
+      "src/cmmn/model.ts": {
+        "description": "The CMMN mapper. It reads the tree of the XML reader and gives the model of the case plan model of the first case:",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "CMMN_NAMESPACE",
+          "MAX_CMMN_ITEMS",
+          "MAX_CMMN_ARROWS",
+          "MAX_CMMN_ID",
+          "MAX_CMMN_LABEL",
+          "readCmmn"
+        ],
+        "interfaces": [
+          "CmmnItem",
+          "CmmnArrow",
+          "CmmnModel"
+        ],
+        "functions": [
+          "readCmmn"
+        ],
+        "constants": [
+          "CMMN_NAMESPACE",
+          "MAX_CMMN_ITEMS",
+          "MAX_CMMN_ARROWS",
+          "MAX_CMMN_ID",
+          "MAX_CMMN_LABEL"
+        ]
+      },
+      "src/cmmn/render.ts": {
+        "description": "Renders one CMMN source to SVG: the XML reader, the mapper, the DOT writer, then the graph stage with its",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "cmmnToDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readCmmn"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderCmmnSvg"
+        ],
+        "interfaces": [
+          "CmmnSvg"
+        ],
+        "functions": [
+          "renderCmmnSvg"
+        ]
+      },
+      "src/cmmn/structure.ts": {
+        "description": "The graph of a case plan model. The case plan model, each plan item and each case file item is a node. The case plan",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "arrowLabel"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "CmmnItem",
+              "CmmnModel"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "cmmnToGraph"
+        ],
+        "functions": [
+          "cmmnToGraph"
         ]
       }
     },
@@ -18785,6 +19209,20 @@
         "src/chem/sdf-draw.ts",
         "src/chem/sdf.ts",
         "src/chem/source.ts"
+      ]
+    },
+    {
+      "name": "Cmmn",
+      "files": [
+        "src/cmmn/backend-json.ts",
+        "src/cmmn/backend-pdf.ts",
+        "src/cmmn/backend-png.ts",
+        "src/cmmn/backend-svg.ts",
+        "src/cmmn/dot.ts",
+        "src/cmmn/index.ts",
+        "src/cmmn/model.ts",
+        "src/cmmn/render.ts",
+        "src/cmmn/structure.ts"
       ]
     },
     {

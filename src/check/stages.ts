@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -123,6 +123,12 @@ const checkSysmlSource: StageCheck = async (source, _limits, findings) => {
 const checkBpmnSource: StageCheck = async (source, _limits, findings) => {
   const { readBpmn } = await import("../bpmn/model.ts");
   findings.warnings.push(...readBpmn(source).warnings);
+};
+
+/** The XML reader and the CMMN mapper read the source and check each reference. The reader stops at the first fault. The check draws nothing. */
+const checkCmmnSource: StageCheck = async (source, _limits, findings) => {
+  const { readCmmn } = await import("../cmmn/model.ts");
+  findings.warnings.push(...readCmmn(source).warnings);
 };
 
 /** The XML reader and the SCXML mapper read the source and check each reference. The reader stops at the first fault. The check draws nothing. */
@@ -236,6 +242,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   sysml: checkSysmlSource,
   bpmn: checkBpmnSource,
   scxml: checkScxmlSource,
+  cmmn: checkCmmnSource,
   touchstone: checkTouchstoneSource,
   newick: checkNewickSource,
   wavedrom: checkWavedromSource,

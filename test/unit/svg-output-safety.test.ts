@@ -77,6 +77,7 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   "graphml neato": (p) => ({ type: "graphml", source: graphmlSource(p), options: { layout: "neato", label: "name" } }),
   gexf: (p) => ({ type: "gexf", source: gexfSource(p) }),
   scxml: (p) => ({ type: "scxml", source: scxmlSource(p) }),
+  cmmn: (p) => ({ type: "cmmn", source: cmmnSource(p) }),
   plot: (p) => ({
     type: "plot",
     source: JSON.stringify({
@@ -219,6 +220,23 @@ function bpmnPoolSource(p: string, positions: boolean): string {
     `<process id="p" name="${v}"><laneSet><lane id="l" name="${v}"><flowNodeRef>t</flowNodeRef></lane></laneSet>` +
     `<startEvent id="s" name="${v}"/><task id="t" name="${v}"/><exclusiveGateway id="g" name="${v}"/><subProcess id="u" name="${v}"><task id="i" name="${v}"/></subProcess>` +
     `<subProcess id="c" name="${v}"><task name="${v}"/></subProcess><sequenceFlow id="f" name="${v}" sourceRef="s" targetRef="t"/></process>${positions ? diagram : ""}</definitions>`
+  );
+}
+
+/**
+ * A CMMN source that puts the payload into each text that the stage draws: each name, an event and a condition. The
+ * condition of a rule takes the payload also. The source cuts a long payload below the label limit.
+ */
+function cmmnSource(p: string): string {
+  const v = xmlValue(p.slice(0, 200));
+  const text = v.replace(/]]>/g, "");
+  return (
+    `<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case name="${v}"><caseFileModel><caseFileItem id="f" name="${v}"/></caseFileModel><casePlanModel name="${v}">` +
+    `<planItem id="a" name="${v}" definitionRef="t"><itemControl><repetitionRule><condition>${text}</condition></repetitionRule></itemControl></planItem>` +
+    `<planItem id="b" definitionRef="s"><entryCriterion sentryRef="y"/><exitCriterion sentryRef="z"/></planItem><planItem id="c" definitionRef="l"/><planItem definitionRef="m"/>` +
+    `<humanTask id="t"/><stage id="s" name="${v}"><planItem definitionRef="t"/></stage><userEventListener id="l" name="${v}"/><milestone id="m" name="${v}"/>` +
+    `<sentry id="y"><planItemOnPart sourceRef="a"><standardEvent>${text}</standardEvent></planItemOnPart><caseFileItemOnPart sourceRef="f"/><ifPart><condition>${text}</condition></ifPart></sentry>` +
+    `<sentry id="z"><ifPart><condition>${text}</condition></ifPart></sentry></casePlanModel></case></definitions>`
   );
 }
 
