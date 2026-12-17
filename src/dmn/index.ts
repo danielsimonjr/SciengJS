@@ -1,6 +1,7 @@
 /**
  * The public surface of the DMN stage. The surface holds the mapper of the DMN subset, the DOT writer of the
- * requirements diagram, the layout and the SVG writer of the decision table, and the SVG render.
+ * requirements diagram, the layout and the SVG writer of the decision table, the SVG render, the mapper to the
+ * `decision` schema of the structure output and the Markdown writer.
  */
 export {
   readDmn,
@@ -21,4 +22,6 @@ export {
 } from "./model.ts";
 export { dmnToDot } from "./dot.ts";
 export { drawDmnTable, textUnits, wrapCell, CELL_CAP, CELL_LINES, type DmnTableDrawing, type WrappedCell } from "./table.ts";
-export { renderDmnSvg, readDmnOptions, selectDmnDecision, DMN_VIEWS, DECISION_MAX, type DmnOptions, type DmnSvg, type DmnView } from "./render.ts";
+export { dmnToStructure } from "./structure.ts";
+export { dmnMarkdownOutput, escapeDmnMarkdown, writeDmnMarkdown } from "./md.ts";
+export { renderDmnSvg, readDmnOptions, readDmnDataOptions, selectDmnDecision, DMN_VIEWS, DECISION_MAX, type DmnOptions, type DmnSvg, type DmnView } from "./render.ts";

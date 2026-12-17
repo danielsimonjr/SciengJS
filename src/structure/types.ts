@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of nine schemas.
- * The package ships the same nine schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of ten schemas.
+ * The package ships the same ten schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the nine schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the ten schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -330,4 +330,72 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | MapStructure | DecisionStructure;
+
+/** One node of the requirements graph of a DMN file. */
+export interface DecisionNode {
+  /** The id of the file. */
+  id?: string;
+  /** The name of the file, or its id, or the empty text. */
+  name: string;
+  /** The local name of the element of the node. */
+  kind: "decision" | "inputData" | "businessKnowledgeModel" | "knowledgeSource";
+}
+
+/** One requirement of a DMN file. `source` and `target` are positions in the node list, from 0. */
+export interface DecisionEdge {
+  /** The node that is necessary. */
+  source: number;
+  /** The node that holds the requirement. */
+  target: number;
+  kind: "information" | "knowledge" | "authority";
+}
+
+/** One input column of a decision table. A text that the file does not give is absent. */
+export interface DecisionInput {
+  label?: string;
+  /** The text of the input expression. The engine never evaluates it. */
+  expression?: string;
+  typeRef?: string;
+}
+
+/** One output column of a decision table. A text that the file does not give is absent. */
+export interface DecisionOutput {
+  label?: string;
+  name?: string;
+  typeRef?: string;
+}
+
+/** One rule of a decision table. Each entry is the text of the file: the engine never evaluates it. */
+export interface DecisionRule {
+  inputs: string[];
+  outputs: string[];
+  annotations: string[];
+}
+
+/** The decision table of one decision. */
+export interface DecisionTable {
+  /** The position of the decision in the node list, from 0. */
+  node: number;
+  hitPolicy: "UNIQUE" | "ANY" | "PRIORITY" | "FIRST" | "RULE ORDER" | "OUTPUT ORDER" | "COLLECT";
+  /** The aggregation of a COLLECT table. */
+  aggregation?: "SUM" | "COUNT" | "MIN" | "MAX";
+  inputs: DecisionInput[];
+  outputs: DecisionOutput[];
+  /** The name of each annotation column. A column with no name has the empty text. */
+  annotations: string[];
+  rules: DecisionRule[];
+}
+
+/** The `decision` schema: the output of dmn. The lists are in the order of the file. */
+export interface DecisionStructure {
+  schema: "decision";
+  version: typeof STRUCTURE_VERSION;
+  source: "dmn";
+  /** The name of the definitions, when the file gives one. */
+  name?: string;
+  nodes: DecisionNode[];
+  edges: DecisionEdge[];
+  /** One entry for each decision that has a decision table. */
+  tables: DecisionTable[];
+}

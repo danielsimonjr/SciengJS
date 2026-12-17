@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 771,
+    "totalFiles": 777,
     "totalModules": 3,
-    "totalExports": 2227
+    "totalExports": 2253
   },
   "modules": {
     "tools": {
@@ -2943,6 +2943,107 @@
           "warningDiagnostic"
         ]
       },
+      "src/dmn/backend-json.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "readDmnDataOptions",
+              "selectDmnDecision"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/structure.ts",
+            "imports": [
+              "dmnToStructure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/dmn/backend-md.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/graph/text.ts",
+            "imports": [
+              "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/dmn/md.ts",
+            "imports": [
+              "dmnMarkdownOutput",
+              "writeDmnMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/render.ts",
+            "imports": [
+              "readDmnDataOptions",
+              "selectDmnDecision"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
       "src/dmn/backend-pdf.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -3135,10 +3236,27 @@
             "typeOnly": false
           },
           {
+            "file": "src/dmn/structure.ts",
+            "imports": [
+              "dmnToStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/md.ts",
+            "imports": [
+              "dmnMarkdownOutput",
+              "escapeDmnMarkdown",
+              "writeDmnMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/dmn/render.ts",
             "imports": [
               "renderDmnSvg",
               "readDmnOptions",
+              "readDmnDataOptions",
               "selectDmnDecision",
               "DMN_VIEWS",
               "DECISION_MAX",
@@ -3173,14 +3291,57 @@
           "CELL_LINES",
           "DmnTableDrawing",
           "WrappedCell",
+          "dmnToStructure",
+          "dmnMarkdownOutput",
+          "escapeDmnMarkdown",
+          "writeDmnMarkdown",
           "renderDmnSvg",
           "readDmnOptions",
+          "readDmnDataOptions",
           "selectDmnDecision",
           "DMN_VIEWS",
           "DECISION_MAX",
           "DmnOptions",
           "DmnSvg",
           "DmnView"
+        ]
+      },
+      "src/dmn/md.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:buffer"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "xmlSafe"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DmnModel",
+              "DmnNode",
+              "DmnNodeKind",
+              "DmnTable"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "escapeDmnMarkdown",
+          "writeDmnMarkdown",
+          "dmnMarkdownOutput"
         ]
       },
       "src/dmn/model.ts": {
@@ -3296,8 +3457,37 @@
           "DmnOptions",
           "DmnSvg",
           "readDmnOptions",
+          "readDmnDataOptions",
           "selectDmnDecision",
           "renderDmnSvg"
+        ]
+      },
+      "src/dmn/structure.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "DecisionNode",
+              "DecisionStructure",
+              "DecisionTable"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DmnModel",
+              "DmnNode",
+              "DmnNodeKind"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "dmnToStructure"
         ]
       },
       "src/dmn/table.ts": {
@@ -4989,6 +5179,13 @@
             "file": "src/structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
+              "DecisionEdge",
+              "DecisionInput",
+              "DecisionNode",
+              "DecisionOutput",
+              "DecisionRule",
+              "DecisionStructure",
+              "DecisionTable",
               "GraphEdge",
               "GraphGroup",
               "GraphNode",
@@ -5081,6 +5278,13 @@
           "PairKey",
           "StringSpec",
           "STRUCTURE_VERSION",
+          "DecisionEdge",
+          "DecisionInput",
+          "DecisionNode",
+          "DecisionOutput",
+          "DecisionRule",
+          "DecisionStructure",
+          "DecisionTable",
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
@@ -11335,7 +11539,14 @@
           "FitsUnitStructure",
           "FitsStructure",
           "MapStructure",
-          "Structure"
+          "Structure",
+          "DecisionNode",
+          "DecisionEdge",
+          "DecisionInput",
+          "DecisionOutput",
+          "DecisionRule",
+          "DecisionTable",
+          "DecisionStructure"
         ]
       },
       "src/structure/write.ts": {
@@ -13960,9 +14171,38 @@
         ],
         "internalDependencies": [
           {
+            "file": "src/dmn/md.ts",
+            "imports": [
+              "writeDmnMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/dmn/render.ts",
             "imports": [
-              "renderDmnSvg"
+              "renderDmnSvg",
+              "selectDmnDecision"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/structure.ts",
+            "imports": [
+              "dmnToStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "writeStructure"
             ],
             "typeOnly": false
           }
@@ -19894,9 +20134,53 @@
             "typeOnly": false
           },
           {
+            "file": "src/dmn/backend-json.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/backend-md.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/dmn/render.ts",
             "imports": [
               "renderDmnSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/schemas.ts",
+            "imports": [
+              "STRUCTURE_SCHEMAS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "undeclaredFields",
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
             ],
             "typeOnly": false
           },
@@ -19936,6 +20220,90 @@
             "file": "src/graph/dot.ts",
             "imports": [
               "dotToSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-md.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/backend-md.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/md.ts",
+            "imports": [
+              "dmnMarkdownOutput",
+              "escapeDmnMarkdown",
+              "writeDmnMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES",
+              "MAX_DMN_CELL",
+              "MAX_DMN_RULES",
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "findPair"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
             ],
             "typeOnly": false
           }
@@ -19989,6 +20357,122 @@
             "imports": [
               "rejection",
               "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/dmn-structure.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/dmn/backend-json.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "DMN_NAMESPACES",
+              "MAX_DMN_CELL",
+              "MAX_DMN_RULES",
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/structure.ts",
+            "imports": [
+              "dmnToStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/options.ts",
+            "imports": [
+              "OPTION_TABLE"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "findPair"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/schemas.ts",
+            "imports": [
+              "STRUCTURE_SCHEMAS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "DecisionStructure",
+              "DecisionTable"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "undeclaredFields",
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "renderIsolated"
             ],
             "typeOnly": false
           }
@@ -29718,19 +30202,19 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 771,
-    "totalSourceFiles": 771,
+    "totalTypeScriptFiles": 777,
+    "totalSourceFiles": 777,
     "totalModules": 3,
-    "totalLinesOfCode": 106792,
-    "totalExports": 2227,
-    "entryRoots": 283,
-    "reachableFiles": 284,
+    "totalLinesOfCode": 107756,
+    "totalExports": 2253,
+    "entryRoots": 287,
+    "reachableFiles": 288,
     "dormantFiles": 7,
     "orphanedFiles": 7,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 2,
-    "totalTypeOnlyImports": 287,
+    "totalTypeOnlyImports": 295,
     "noImporterFileCount": 8,
     "unusedExportsCount": 110,
     "circularDepsTruncated": false,
@@ -29739,12 +30223,12 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 3,
     "totalClasses": 13,
-    "totalInterfaces": 366,
-    "totalFunctions": 843,
+    "totalInterfaces": 373,
+    "totalFunctions": 850,
     "totalTypeGuards": 15,
     "totalEnums": 0,
     "totalConstants": 316,
-    "totalReExports": 589
+    "totalReExports": 601
   },
   "reachability": {
     "roots": [
@@ -29805,12 +30289,16 @@
       "src/config.ts",
       "src/core.ts",
       "src/diagnostics.ts",
+      "src/dmn/backend-json.ts",
+      "src/dmn/backend-md.ts",
       "src/dmn/backend-pdf.ts",
       "src/dmn/backend-png.ts",
       "src/dmn/backend-svg.ts",
       "src/dmn/dot.ts",
+      "src/dmn/md.ts",
       "src/dmn/model.ts",
       "src/dmn/render.ts",
+      "src/dmn/structure.ts",
       "src/dmn/table.ts",
       "src/errors.ts",
       "src/fits/backend-image.ts",
@@ -30032,7 +30520,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 284,
+    "reachableCount": 288,
     "dormantCount": 7,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

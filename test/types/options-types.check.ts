@@ -117,6 +117,9 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   void render({ type: "dmn", source: "", format: "png", options: { view: "diagram", scale: 2 } });
   // @ts-expect-error a view that is not in the list
   void render({ type: "dmn", source: "", format: "svg", options: { view: "bdd" } });
+  void render({ type: "dmn", source: "", format: "json", options: { decision: "d" } });
+  // @ts-expect-error dmn:md takes no option view
+  void render({ type: "dmn", source: "", format: "md", options: { view: "table" } });
   // @ts-expect-error dmn:svg takes no option scale
   void render({ type: "dmn", source: "", format: "svg", options: { scale: 2 } });
   // @ts-expect-error a number given as an id

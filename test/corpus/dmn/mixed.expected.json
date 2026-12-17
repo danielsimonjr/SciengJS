@@ -1,0 +1,54 @@
+{
+  "schema": "decision",
+  "version": 1,
+  "source": "dmn",
+  "nodes": [
+    {
+      "name": "Order",
+      "kind": "inputData"
+    },
+    {
+      "id": "stock",
+      "name": "stock",
+      "kind": "inputData"
+    },
+    {
+      "id": "price",
+      "name": "Price",
+      "kind": "decision"
+    },
+    {
+      "id": "tax",
+      "name": "Tax",
+      "kind": "decision"
+    },
+    {
+      "id": "total",
+      "name": "Total",
+      "kind": "decision"
+    },
+    {
+      "id": "open",
+      "name": "No logic yet",
+      "kind": "decision"
+    }
+  ],
+  "edges": [
+    {
+      "source": 1,
+      "target": 2,
+      "kind": "information"
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "kind": "information"
+    },
+    {
+      "source": 3,
+      "target": 4,
+      "kind": "information"
+    }
+  ],
+  "tables": []
+}

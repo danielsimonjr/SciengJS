@@ -135,6 +135,8 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "dmn:webp": ["decision", "view", "scale", "quality"],
   "dmn:jpeg": ["decision", "view", "scale", "quality"],
   "dmn:pdf": ["decision", "view"],
+  "dmn:json": ["decision"],
+  "dmn:md": ["decision"],
   "mathml:svg": [],
   "mathml:png": ["scale"],
   "mathml:webp": ["scale", "quality"],

@@ -109,6 +109,10 @@ const DMN = {
   decision: str(1, DECISION_MAX, "The `id` of the decision whose table the engine draws."),
   view: oneOf(DMN_VIEWS, "The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram."),
 } as const;
+/** The option of the data outputs of a DMN source: the pairs `json` and `md`. */
+const DMN_DATA = {
+  decision: str(1, DECISION_MAX, "The `id` of the one decision whose table the output holds. The default is each decision table of the file."),
+} as const;
 const NETWORK_LABEL = str(1, LABEL_OPTION_MAX, "The name of the node attribute that each node shows. The default is `label` or `name` when the file declares it, else the id of the node.");
 const NETWORK = {
   layout: oneOf(NETWORK_LAYOUTS, "The layout engine of Graphviz. The default is `dot`. Each engine has its own node limit and edge limit."),
@@ -303,6 +307,8 @@ export const OPTION_TABLE = freezeDeep({
   "dmn:webp": { ...DMN, ...IMAGE },
   "dmn:jpeg": { ...DMN, ...IMAGE },
   "dmn:pdf": DMN,
+  "dmn:json": DMN_DATA,
+  "dmn:md": DMN_DATA,
   "mathml:svg": NONE,
   "mathml:png": { scale: SCALE },
   "mathml:webp": IMAGE,

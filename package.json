@@ -102,6 +102,7 @@
     "./schemas/waveform.schema.json": "./dist/structure/schemas/waveform.schema.json",
     "./schemas/fits.schema.json": "./dist/structure/schemas/fits.schema.json",
     "./schemas/map.schema.json": "./dist/structure/schemas/map.schema.json",
+    "./schemas/decision.schema.json": "./dist/structure/schemas/decision.schema.json",
     "./package.json": "./package.json"
   },
   "files": [

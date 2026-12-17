@@ -6,6 +6,7 @@ import { sanitizeSvg } from "../../src/svg/safe.ts";
 
 const SMALL: DmnTable = {
   policy: "U",
+  hitPolicy: "UNIQUE",
   inputs: [{ label: "Age", expression: "person.age" }],
   outputs: [{ label: "", name: "r" }],
   annotations: [],
@@ -178,6 +179,7 @@ describe("drawDmnTable", () => {
     const attack = `</text><script>alert(1)</script><text onload="x">&`;
     const table: DmnTable = {
       policy: "U",
+      hitPolicy: "UNIQUE",
       inputs: [{ label: attack, expression: `<a href="javascript:x">` }],
       outputs: [{ label: attack, name: "<n>" }],
       annotations: [attack],
@@ -236,16 +238,16 @@ describe("drawDmnTable", () => {
   });
 
   test("the width of a column follows its text: two characters at least, and a wide character counts as two", () => {
-    const narrow = drawDmnTable("", { policy: "U", inputs: [], outputs: [{ label: "a", name: "" }], annotations: [], rules: [{ inputs: [], outputs: ["1"], annotations: [] }] });
+    const narrow = drawDmnTable("", { policy: "U", hitPolicy: "UNIQUE", inputs: [], outputs: [{ label: "a", name: "" }], annotations: [], rules: [{ inputs: [], outputs: ["1"], annotations: [] }] });
     expect(narrow.width).toBe(20 + 30 + 30);
-    const wide = drawDmnTable("", { policy: "U", inputs: [], outputs: [{ label: "\u6f22\u5b57\u6f22\u5b57", name: "" }], annotations: [], rules: [] });
+    const wide = drawDmnTable("", { policy: "U", hitPolicy: "UNIQUE", inputs: [], outputs: [{ label: "\u6f22\u5b57\u6f22\u5b57", name: "" }], annotations: [], rules: [] });
     expect(wide.width).toBe(20 + 30 + 8 * 7 + 16);
     expect(drawDmnTable("", { ...SMALL, policy: "WXYZ" }).width).toBe(173 + 14);
   });
 
   test("the title has the width of the table before it wraps", () => {
     const long = "x".repeat(40);
-    const table: DmnTable = { policy: "U", inputs: [], outputs: [1, 2, 3].map(() => ({ label: long, name: "" })), annotations: [], rules: [] };
+    const table: DmnTable = { policy: "U", hitPolicy: "UNIQUE", inputs: [], outputs: [1, 2, 3].map(() => ({ label: long, name: "" })), annotations: [], rules: [] };
     // The table has 30 + 3 * 240 = 750 pixels, so a line of the title has 83 characters at most.
     expect(texts(drawDmnTable("y".repeat(83), table).svg)[0]).toBe("y".repeat(83));
     expect(texts(drawDmnTable("y".repeat(84), table).svg).slice(0, 2)).toEqual(["y".repeat(83), "y"]);
@@ -253,7 +255,7 @@ describe("drawDmnTable", () => {
   });
 
   test("a table with no column and no rule has no grid line and no line between inputs and outputs", () => {
-    const drawing = drawDmnTable("", { policy: "U", inputs: [], outputs: [], annotations: [], rules: [] });
+    const drawing = drawDmnTable("", { policy: "U", hitPolicy: "UNIQUE", inputs: [], outputs: [], annotations: [], rules: [] });
     expect([drawing.width, drawing.height]).toEqual([50, 48]);
     expect(drawing.svg).not.toContain(`d=""`);
     expect(drawing.svg).toContain(`<path d="M10 38H40" fill="none" stroke="#000" stroke-width="2.5"/>`);

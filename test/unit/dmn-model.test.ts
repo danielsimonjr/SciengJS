@@ -224,8 +224,9 @@ describe("readDmn: the decision table", () => {
     );
     expect(model.nodes[0]!.table).toEqual({
       policy: "U",
+      hitPolicy: "UNIQUE",
       inputs: [
-        { label: "Age", expression: "person.age" },
+        { label: "Age", expression: "person.age", typeRef: "number" },
         { label: "", expression: "x" },
         { label: "L", expression: "" },
       ],
@@ -245,6 +246,39 @@ describe("readDmn: the decision table", () => {
     const read = model.nodes[0]!.table!;
     expect(read.inputs[0]!.expression).toBe("2 * 21");
     expect(read.rules[0]).toEqual({ inputs: ["1 + 1"], outputs: [expression], annotations: [] });
+  });
+
+  test("the table has the name of its hit policy, and the aggregation of a COLLECT table only", () => {
+    const of = (attributes: string): unknown[] => {
+      const read = readDmn(table(`${INPUT}${OUTPUT}${RULE}`, attributes)).nodes[0]!.table!;
+      return [read.hitPolicy, read.aggregation, Object.hasOwn(read, "aggregation")];
+    };
+    expect(of("")).toEqual(["UNIQUE", undefined, false]);
+    expect(of(` hitPolicy="RULE ORDER"`)).toEqual(["RULE ORDER", undefined, false]);
+    expect(of(` hitPolicy="COLLECT"`)).toEqual(["COLLECT", undefined, false]);
+    expect(of(` hitPolicy="COLLECT" aggregation="COUNT"`)).toEqual(["COLLECT", "COUNT", true]);
+    expect(of(` hitPolicy="FIRST" aggregation="MAX"`)).toEqual(["FIRST", undefined, false]);
+  });
+
+  test("a column has its type reference, without white space at its ends, and no field when the file gives none", () => {
+    const read = readDmn(
+      table(`<input><inputExpression typeRef=" number "><text>a</text></inputExpression></input><input typeRef="ignored"/><input><inputExpression typeRef=""/></input><output name="r" typeRef="string"/><output name="s"/>`),
+    ).nodes[0]!.table!;
+    expect(read.inputs).toEqual([{ label: "", expression: "a", typeRef: "number" }, { label: "", expression: "" }, { label: "", expression: "" }]);
+    expect(read.inputs.map((input) => Object.hasOwn(input, "typeRef"))).toEqual([true, false, false]);
+    expect(read.outputs).toEqual([{ label: "", name: "r", typeRef: "string" }, { label: "", name: "s" }]);
+    expect(Object.hasOwn(read.outputs[1]!, "typeRef")).toBe(false);
+  });
+
+  test("a type reference over the limit of a cell rejects with E_LIMIT", () => {
+    const long = "t".repeat(MAX_DMN_CELL + 1);
+    expect(readDmn(table(`<output name="r" typeRef="${"t".repeat(MAX_DMN_CELL)}"/>`)).nodes[0]!.table!.outputs[0]!.typeRef!.length).toBe(MAX_DMN_CELL);
+    expect(caught(table(`<output name="r"\n typeRef="${long}"/>`)).message).toBe(`line 1: the typeRef of the output has ${MAX_DMN_CELL + 1} characters; the limit is ${MAX_DMN_CELL}`);
+    expect(caught(table(`<input>\n<inputExpression typeRef="${long}"/></input>${OUTPUT}`))).toMatchObject({
+      code: "E_LIMIT",
+      message: `line 2: the typeRef of the inputExpression has ${MAX_DMN_CELL + 1} characters; the limit is ${MAX_DMN_CELL}`,
+      line: 2,
+    });
   });
 
   test("each hit policy has its letter, and the default is U", () => {
@@ -279,7 +313,7 @@ describe("readDmn: the decision table", () => {
 
   test("a table with no output rejects, and a table with no input and no rule reads", () => {
     expect(caught(table(INPUT))).toEqual({ code: "E_INPUT", message: "line 1: the decision table has no output", line: 1, column: 93 });
-    expect(readDmn(table(OUTPUT)).nodes[0]!.table).toEqual({ policy: "U", inputs: [], outputs: [{ label: "", name: "r" }], annotations: [], rules: [] });
+    expect(readDmn(table(OUTPUT)).nodes[0]!.table).toEqual({ policy: "U", hitPolicy: "UNIQUE", inputs: [], outputs: [{ label: "", name: "r" }], annotations: [], rules: [] });
   });
 
   test("a rule with a wrong number of entries rejects at the rule", () => {
@@ -362,7 +396,7 @@ describe("readDmn: the decision table", () => {
 
   test("an element of another namespace in a table is not a column and not a rule", () => {
     const model = readDmn(`<definitions xmlns="${NS}" xmlns:v="urn:v"><decision id="d"><decisionTable><v:input/>${OUTPUT}<v:rule/><v:annotation/></decisionTable></decision></definitions>`);
-    expect(model.nodes[0]!.table).toEqual({ policy: "U", inputs: [], outputs: [{ label: "", name: "r" }], annotations: [], rules: [] });
+    expect(model.nodes[0]!.table).toEqual({ policy: "U", hitPolicy: "UNIQUE", inputs: [], outputs: [{ label: "", name: "r" }], annotations: [], rules: [] });
   });
 });
 

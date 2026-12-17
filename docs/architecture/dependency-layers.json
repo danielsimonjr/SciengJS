@@ -2868,6 +2868,108 @@
       }
     },
     "dmn": {
+      "src/dmn/backend-json.ts": {
+        "description": "Renders one DMN source to json: the `decision` schema of the structure output. The output runs no layout and loads",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readDmn"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readDmnDataOptions",
+              "selectDmnDecision"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "dmnToStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dmn/backend-md.ts": {
+        "description": "Renders one DMN source to a Markdown document: each decision table as a pipe table, and the list of the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./md.ts",
+            "imports": [
+              "dmnMarkdownOutput",
+              "writeDmnMarkdown"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readDmn"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "readDmnDataOptions",
+              "selectDmnDecision"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/dmn/backend-pdf.ts": {
         "description": "Renders one DMN source to pdf: the SVG of the view, then the pdf of that SVG in the browser stage. The page of a",
         "externalDependencies": [],
@@ -3070,10 +3172,27 @@
             "reExport": true
           },
           {
+            "file": "./structure.ts",
+            "imports": [
+              "dmnToStructure"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./md.ts",
+            "imports": [
+              "dmnMarkdownOutput",
+              "escapeDmnMarkdown",
+              "writeDmnMarkdown"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./render.ts",
             "imports": [
               "renderDmnSvg",
               "readDmnOptions",
+              "readDmnDataOptions",
               "selectDmnDecision",
               "DMN_VIEWS",
               "DECISION_MAX",
@@ -3109,8 +3228,13 @@
           "CELL_LINES",
           "DmnTableDrawing",
           "WrappedCell",
+          "dmnToStructure",
+          "dmnMarkdownOutput",
+          "escapeDmnMarkdown",
+          "writeDmnMarkdown",
           "renderDmnSvg",
           "readDmnOptions",
+          "readDmnDataOptions",
           "selectDmnDecision",
           "DMN_VIEWS",
           "DECISION_MAX",
@@ -3142,14 +3266,67 @@
           "CELL_LINES",
           "DmnTableDrawing",
           "WrappedCell",
+          "dmnToStructure",
+          "dmnMarkdownOutput",
+          "escapeDmnMarkdown",
+          "writeDmnMarkdown",
           "renderDmnSvg",
           "readDmnOptions",
+          "readDmnDataOptions",
           "selectDmnDecision",
           "DMN_VIEWS",
           "DECISION_MAX",
           "DmnOptions",
           "DmnSvg",
           "DmnView"
+        ]
+      },
+      "src/dmn/md.ts": {
+        "description": "The Markdown writer of a DMN file: a heading with the name of the definitions, one pipe table for each decision",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "buffer",
+            "imports": [
+              "Buffer"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "xmlSafe"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "DmnModel",
+              "DmnNode",
+              "DmnNodeKind",
+              "DmnTable"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "escapeDmnMarkdown",
+          "writeDmnMarkdown",
+          "dmnMarkdownOutput"
+        ],
+        "functions": [
+          "escapeDmnMarkdown",
+          "writeDmnMarkdown",
+          "dmnMarkdownOutput"
         ]
       },
       "src/dmn/model.ts": {
@@ -3203,7 +3380,7 @@
         ]
       },
       "src/dmn/render.ts": {
-        "description": "Selects the decision whose table the engine draws, or undefined for the requirements diagram. The option decision",
+        "description": "Reads the options of a data output of a DMN source: the pair `json` or `md`. The one option is `decision`. A bad",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -3264,6 +3441,7 @@
           "DECISION_MAX",
           "DMN_VIEWS",
           "readDmnOptions",
+          "readDmnDataOptions",
           "selectDmnDecision",
           "renderDmnSvg"
         ],
@@ -3273,8 +3451,41 @@
         ],
         "functions": [
           "readDmnOptions",
+          "readDmnDataOptions",
           "selectDmnDecision",
           "renderDmnSvg"
+        ]
+      },
+      "src/dmn/structure.ts": {
+        "description": "The mapper from the model of a DMN file to the `decision` schema of the structure output. The output holds the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "DecisionNode",
+              "DecisionStructure",
+              "DecisionTable"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "DmnModel",
+              "DmnNode",
+              "DmnNodeKind"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "dmnToStructure"
+        ],
+        "functions": [
+          "dmnToStructure"
         ]
       },
       "src/dmn/table.ts": {
@@ -5332,6 +5543,13 @@
             "file": "./structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
+              "DecisionEdge",
+              "DecisionInput",
+              "DecisionNode",
+              "DecisionOutput",
+              "DecisionRule",
+              "DecisionStructure",
+              "DecisionTable",
               "GraphEdge",
               "GraphGroup",
               "GraphNode",
@@ -5425,6 +5643,13 @@
           "PairKey",
           "StringSpec",
           "STRUCTURE_VERSION",
+          "DecisionEdge",
+          "DecisionInput",
+          "DecisionNode",
+          "DecisionOutput",
+          "DecisionRule",
+          "DecisionStructure",
+          "DecisionTable",
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
@@ -5500,6 +5725,13 @@
           "PairKey",
           "StringSpec",
           "STRUCTURE_VERSION",
+          "DecisionEdge",
+          "DecisionInput",
+          "DecisionNode",
+          "DecisionOutput",
+          "DecisionRule",
+          "DecisionStructure",
+          "DecisionTable",
           "GraphEdge",
           "GraphGroup",
           "GraphNode",
@@ -12604,7 +12836,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of nine schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of ten schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -12639,7 +12871,14 @@
           "FitsCardStructure",
           "FitsUnitStructure",
           "FitsStructure",
-          "MapStructure"
+          "MapStructure",
+          "DecisionNode",
+          "DecisionEdge",
+          "DecisionInput",
+          "DecisionOutput",
+          "DecisionRule",
+          "DecisionTable",
+          "DecisionStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -15875,13 +16114,17 @@
     {
       "name": "Dmn",
       "files": [
+        "src/dmn/backend-json.ts",
+        "src/dmn/backend-md.ts",
         "src/dmn/backend-pdf.ts",
         "src/dmn/backend-png.ts",
         "src/dmn/backend-svg.ts",
         "src/dmn/dot.ts",
         "src/dmn/index.ts",
+        "src/dmn/md.ts",
         "src/dmn/model.ts",
         "src/dmn/render.ts",
+        "src/dmn/structure.ts",
         "src/dmn/table.ts"
       ]
     },

@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 290,
-    "totalTestFiles": 321,
-    "testedCount": 225,
+    "totalSourceFiles": 294,
+    "totalTestFiles": 323,
+    "testedCount": 229,
     "untestedCount": 65,
-    "coveragePercent": "77.6",
+    "coveragePercent": "77.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 290,
-      "testedActive": 225,
+      "activeFiles": 294,
+      "testedActive": 229,
       "activeUntested": 65,
       "excludedTotal": 0,
-      "percent": "77.6",
+      "percent": "77.9",
       "breakdown": {
         "active_untested": 65
       }
@@ -118,9 +118,13 @@
     "src/config.ts",
     "src/core.ts",
     "src/diagnostics.ts",
+    "src/dmn/backend-json.ts",
+    "src/dmn/backend-md.ts",
     "src/dmn/dot.ts",
+    "src/dmn/md.ts",
     "src/dmn/model.ts",
     "src/dmn/render.ts",
+    "src/dmn/structure.ts",
     "src/dmn/table.ts",
     "src/errors.ts",
     "src/fits/backend-image.ts",
@@ -644,6 +648,14 @@
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
+    "src/dmn/backend-json.ts": [
+      "test/unit/dmn-corpus.test.ts",
+      "test/unit/dmn-structure.test.ts"
+    ],
+    "src/dmn/backend-md.ts": [
+      "test/unit/dmn-corpus.test.ts",
+      "test/unit/dmn-md.test.ts"
+    ],
     "src/dmn/backend-pdf.ts": [],
     "src/dmn/backend-png.ts": [],
     "src/dmn/backend-svg.ts": [],
@@ -651,17 +663,25 @@
       "test/unit/dmn-dot.test.ts"
     ],
     "src/dmn/index.ts": [],
+    "src/dmn/md.ts": [
+      "test/unit/dmn-md.test.ts"
+    ],
     "src/dmn/model.ts": [
       "test/unit/dmn-backends.test.ts",
       "test/unit/dmn-corpus.test.ts",
       "test/unit/dmn-dot.test.ts",
+      "test/unit/dmn-md.test.ts",
       "test/unit/dmn-model.test.ts",
       "test/unit/dmn-render.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/dmn-table.test.ts"
     ],
     "src/dmn/render.ts": [
       "test/unit/dmn-corpus.test.ts",
       "test/unit/dmn-render.test.ts"
+    ],
+    "src/dmn/structure.ts": [
+      "test/unit/dmn-structure.test.ts"
     ],
     "src/dmn/table.ts": [
       "test/unit/dmn-table.test.ts"
@@ -1419,6 +1439,8 @@
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/dmn-backends.test.ts",
+      "test/unit/dmn-md.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1456,6 +1478,8 @@
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
       "test/unit/corpus-coverage.test.ts",
+      "test/unit/dmn-md.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
@@ -1539,6 +1563,8 @@
       "test/unit/capability-routes.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/dmn-md.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/fits-backends.test.ts",
       "test/unit/fits-corpus.test.ts",
       "test/unit/geojson-backends.test.ts",
@@ -1693,6 +1719,8 @@
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/dmn-corpus.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/fits-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/geojson-backends.test.ts",
@@ -1746,6 +1774,7 @@
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/check.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -1773,6 +1802,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/write.ts": [
+      "test/unit/dmn-structure.test.ts",
       "test/unit/structure-write.test.ts"
     ],
     "src/svg/safe.ts": [
@@ -2028,6 +2058,9 @@
       "test/unit/cad-names.test.ts",
       "test/unit/chem-render.test.ts",
       "test/unit/chem-sdf-render.test.ts",
+      "test/unit/dmn-corpus.test.ts",
+      "test/unit/dmn-md.test.ts",
+      "test/unit/dmn-structure.test.ts",
       "test/unit/geojson-backends.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
@@ -2664,12 +2697,25 @@
     ],
     "test/unit/dmn-corpus.test.ts": [
       "src/dmn/model.ts",
-      "src/dmn/render.ts"
+      "src/dmn/backend-json.ts",
+      "src/dmn/backend-md.ts",
+      "src/dmn/render.ts",
+      "src/structure/schemas.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/dmn-dot.test.ts": [
       "src/dmn/dot.ts",
       "src/dmn/model.ts",
       "src/graph/dot.ts"
+    ],
+    "test/unit/dmn-md.test.ts": [
+      "src/dmn/backend-md.ts",
+      "src/dmn/md.ts",
+      "src/dmn/model.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/dmn-model.test.ts": [
       "src/dmn/model.ts"
@@ -2677,6 +2723,18 @@
     "test/unit/dmn-render.test.ts": [
       "src/dmn/model.ts",
       "src/dmn/render.ts"
+    ],
+    "test/unit/dmn-structure.test.ts": [
+      "src/dmn/backend-json.ts",
+      "src/dmn/model.ts",
+      "src/dmn/structure.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/structure/schemas.ts",
+      "src/structure/types.ts",
+      "src/structure/write.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/dmn-table.test.ts": [
       "src/dmn/model.ts",

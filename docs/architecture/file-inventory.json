@@ -1,11 +1,11 @@
 {
-  "totalFiles": 771,
+  "totalFiles": 777,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 284,
+    "build-entry": 288,
     "test-only": 0,
     "orphan": 7,
-    "test": 432,
+    "test": 434,
     "tool": 48,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 48,
-    "src": 291,
-    "tests": 432
+    "src": 295,
+    "tests": 434
   },
   "byPackage": {
-    "(root)": 487,
-    "@danielsimonjr/sciengjs": 284
+    "(root)": 489,
+    "@danielsimonjr/sciengjs": 288
   },
   "files": [
     {
@@ -365,6 +365,20 @@
       "loc": 54
     },
     {
+      "file": "src/dmn/backend-json.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 19
+    },
+    {
+      "file": "src/dmn/backend-md.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 17
+    },
+    {
       "file": "src/dmn/backend-pdf.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -397,21 +411,35 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 24
+      "loc": 27
+    },
+    {
+      "file": "src/dmn/md.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 109
     },
     {
       "file": "src/dmn/model.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 348
+      "loc": 368
     },
     {
       "file": "src/dmn/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 91
+      "loc": 102
+    },
+    {
+      "file": "src/dmn/structure.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 46
     },
     {
       "file": "src/dmn/table.ts",
@@ -691,7 +719,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 95
+      "loc": 102
     },
     {
       "file": "src/ipynb/ansi.ts",
@@ -1447,14 +1475,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 489
+      "loc": 495
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 279
+      "loc": 281
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -1580,7 +1608,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 270
+      "loc": 272
     },
     {
       "file": "src/sarif.ts",
@@ -1664,14 +1692,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 25
+      "loc": 27
     },
     {
       "file": "src/structure/types.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 333
+      "loc": 401
     },
     {
       "file": "src/structure/write.ts",
@@ -2105,7 +2133,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 22
+      "loc": 32
     },
     {
       "file": "test/corpus/regenerate-dot.ts",
@@ -2812,7 +2840,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 534
+      "loc": 540
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3274,7 +3302,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 218
+      "loc": 221
     },
     {
       "file": "test/unit/assets.test.ts",
@@ -3589,7 +3617,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 104
+      "loc": 158
     },
     {
       "file": "test/unit/dmn-dot.test.ts",
@@ -3599,11 +3627,18 @@
       "loc": 62
     },
     {
+      "file": "test/unit/dmn-md.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 294
+    },
+    {
       "file": "test/unit/dmn-model.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 422
+      "loc": 456
     },
     {
       "file": "test/unit/dmn-render.test.ts",
@@ -3613,11 +3648,18 @@
       "loc": 137
     },
     {
+      "file": "test/unit/dmn-structure.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 247
+    },
+    {
       "file": "test/unit/dmn-table.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 273
+      "loc": 275
     },
     {
       "file": "test/unit/error-column.test.ts",
@@ -4408,7 +4450,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 392
+      "loc": 394
     },
     {
       "file": "test/unit/options-types-gate.test.ts",

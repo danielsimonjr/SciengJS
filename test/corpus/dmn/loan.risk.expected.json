@@ -1,0 +1,144 @@
+{
+  "schema": "decision",
+  "version": 1,
+  "source": "dmn",
+  "name": "Loan approval",
+  "nodes": [
+    {
+      "id": "applicant",
+      "name": "Applicant data",
+      "kind": "inputData"
+    },
+    {
+      "id": "requested",
+      "name": "Requested amount",
+      "kind": "inputData"
+    },
+    {
+      "id": "policy",
+      "name": "Credit policy",
+      "kind": "knowledgeSource"
+    },
+    {
+      "id": "officer",
+      "name": "Risk officer",
+      "kind": "knowledgeSource"
+    },
+    {
+      "id": "score",
+      "name": "Score model",
+      "kind": "businessKnowledgeModel"
+    },
+    {
+      "id": "limits",
+      "name": "Limit table",
+      "kind": "businessKnowledgeModel"
+    },
+    {
+      "id": "risk",
+      "name": "Risk category",
+      "kind": "decision"
+    },
+    {
+      "id": "approval",
+      "name": "Approval",
+      "kind": "decision"
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 3,
+      "kind": "authority"
+    },
+    {
+      "source": 6,
+      "target": 3,
+      "kind": "authority"
+    },
+    {
+      "source": 2,
+      "target": 4,
+      "kind": "authority"
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "kind": "knowledge"
+    },
+    {
+      "source": 0,
+      "target": 6,
+      "kind": "information"
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "kind": "knowledge"
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "kind": "authority"
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "kind": "information"
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "kind": "information"
+    }
+  ],
+  "tables": [
+    {
+      "node": 6,
+      "hitPolicy": "UNIQUE",
+      "inputs": [
+        {
+          "label": "Credit score",
+          "expression": "applicant.score",
+          "typeRef": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "risk",
+          "typeRef": "string"
+        }
+      ],
+      "annotations": [],
+      "rules": [
+        {
+          "inputs": [
+            "< 580"
+          ],
+          "outputs": [
+            "\"high\""
+          ],
+          "annotations": []
+        },
+        {
+          "inputs": [
+            "[580..720)"
+          ],
+          "outputs": [
+            "\"medium\""
+          ],
+          "annotations": []
+        },
+        {
+          "inputs": [
+            ">= 720"
+          ],
+          "outputs": [
+            "\"low\""
+          ],
+          "annotations": []
+        }
+      ]
+    }
+  ]
+}
