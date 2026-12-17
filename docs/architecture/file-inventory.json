@@ -3372,7 +3372,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 327
+      "loc": 330
     },
     {
       "file": "test/support/ci-coverage.mjs",
