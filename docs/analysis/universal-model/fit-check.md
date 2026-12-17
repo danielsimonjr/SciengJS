@@ -457,6 +457,6 @@ The concept matrix lists 11 concepts that the hypotheses do not cover. The table
 
 ## Later changes
 
-The engine now writes the three options of change 10: `decision` of DMN, `selection` (the items of `signals`) of VCD and `root` of a SysML `ibd` view. The trial puts each one in the `request` part: `dmn:decision`, `wave:signals` as a list of texts, and `sysml:root`. A new run of `run-all.sh` gives 177 of 177 for each of the three checks again.
+The engine now writes the three options of change 10. They are `decision` of DMN, `selection` of VCD and `root` of a SysML `ibd` view. The trial puts each one in the `request` part: `dmn:decision`, `wave:signals` as a list of texts, and `sysml:root`. A new run of `run-all.sh` gives 177 of 177 for each of the three checks again.
 
 The check is not part of CI. A change of a schema can thus break the trial with no failed check. Phase R1 (#278) records this risk.
