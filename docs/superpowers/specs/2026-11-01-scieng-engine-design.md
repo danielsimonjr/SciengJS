@@ -65,6 +65,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
 | `graphml`, `gexf` | the same sources | pdf | browser |
 | `graphml`, `gexf` | the same sources | json | graph |
+| `geojson` | one GeoJSON text (RFC 7946), see section "GeoJSON" | svg, png, pdf | geojson, browser |
+| `geojson` | one GeoJSON text (RFC 7946), see section "GeoJSON" | json | geojson |
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
@@ -85,7 +87,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick" | "dmn"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick" | "dmn" | "geojson"
   | "graphml" | "gexf"
   | "mathml"
   | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown";
@@ -224,6 +226,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
+| `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
 | `wavedrom` | The WaveJSON reader, with no drawing. | One. The reader stops at the first fault. The message gives the place: the signal, the edge or the key. | None that is known. |
 | `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
@@ -260,7 +263,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd` and `fits` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits` and `geojson` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -280,6 +283,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `records` | `sdf` | `records`, each with its data fields |
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`, see section "FITS structure output" |
+| `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 
 The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform` or `fits`. The root export has the TypeScript types of the eight schemas, and the object `STRUCTURE_SCHEMAS` with the eight schemas. A test checks one output of each input against its schema file.
 
@@ -347,6 +351,16 @@ The `waveform` schema:
 - `signals` is the list of the selected signals. A signal has `name`, `path`, `size` and `wave`. `wave` has one character for each cell, with the characters `0`, `1`, `x`, `z`, `=` and `.` of section "WaveDrom". A vector has `data`: the hex text of each `=` cell, in sequence.
 - The output takes the options `signals`, `from`, `to` and `step` of the drawing, and it gives the same warnings.
 
+The `map` schema:
+
+- `projection` is the value of the option `projection`, or its default. The output runs no projection, so it gives no warning for a cut latitude.
+- `bounds` holds `west`, `south`, `east` and `north`: the smallest and the largest longitude and latitude of the source, in degrees. A source with no position has no `bounds`.
+- `features` is the number of the features. A source that is one geometry counts as one feature.
+- `positions` is the number of the positions of the source.
+- `geometries` holds one count for each of the seven geometry types, with the type as the name. A part of a `Multi` type is not a count of its single type.
+- The output holds no coordinate and no property of a feature.
+- The output takes the option `projection` only, and it gives the warnings of the reader.
+
 #### The version rule
 
 - The version of a schema is a positive integer. The first version is 1.
@@ -384,6 +398,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
 | `./fits` | the FITS header reader, the image reader, the stretch routines and the PNG writer of a grey image |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
+| `./geojson` | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | `./mesh` | STEP, IGES, BREP and CAD to a mesh, the STL and glTF readers (`readStl`, `readGlb`), the glTF, STL, 3MF and DXF writers, the DFM report, the SVG of the CAD drawing and the CAD builder. The Three.js page comes from `render` only. |
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
@@ -407,6 +422,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram, and the VCD reader with its sampling |
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
 | fits | (none) | (none) | the FITS reader, the stretch routines and the PNG writer of a grey image |
+| geojson | (none) | (none) | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | markdown | (none) | (none) | the Markdown reader and the document builder |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
 
@@ -460,7 +476,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml and gexf has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf and geojson has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -1866,6 +1882,137 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 #### Not in this increment
 
 - Hyperedges, ports, the vendor extensions for shapes and positions, and dynamic graphs.
+### GeoJSON
+
+The input type `geojson` draws a map of the features of one GeoJSON text (RFC 7946). The map shows the features only. The map has no coastline and no background tiles, because the engine makes no network request.
+
+#### GeoJSON decisions
+
+The owner of the project asked for the feature, so the demand is on record. The owner can change each decision of this list.
+
+- The engine has its own renderer: a reader, two projections, a fit and an SVG writer in `src/geojson`. The stage adds no dependency.
+- `JSON.parse` reads the text after a linear scan of its nesting. The walk of the parsed value has a small depth limit.
+- The antimeridian has no special handling. A line or a polygon that crosses it draws as a band across the page. The reader gives a warning for such a shape.
+- A member `crs` rejects, because RFC 7946 has the WGS 84 datum only. The engine does not change coordinates from another reference system.
+- A style value of a feature goes into an SVG attribute only after a strict pattern check. A value that fails the check is never written.
+- A feature has one label, at the first part of its geometry.
+- The scale bar is an option and applies to `equirectangular` only. In `mercator`, the scale changes with the latitude.
+- Each other projection, background tiles, TopoJSON, and the input types `wkt` and `gpx` are out of scope of this increment.
+
+#### GeoJSON source
+
+- The source is one JSON object. Its member `type` is `FeatureCollection`, `Feature` or one of the seven geometry types.
+- A `FeatureCollection` has the member `features`, a list of `Feature` objects.
+- A `Feature` has the member `geometry`, a geometry object or `null`. A feature with a `null` geometry draws nothing, and the counts include it.
+- A `Feature` can have the member `properties`, an object or `null`. The reader ignores the member `id`.
+- The geometry types are `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, `MultiPolygon` and `GeometryCollection`.
+- A position is a list of two or three finite numbers: the longitude, the latitude and an optional height. The reader ignores the height.
+- The longitude is from -180 to 180 degrees. The latitude is from -90 to 90 degrees.
+- A `LineString` has two or more positions.
+- A `Polygon` is a list of rings. A ring has four or more positions, and its first position is equal to its last position.
+- The first ring of a polygon is the outside. Each other ring is a hole.
+- A `Polygon` and each `Multi` type can have an empty list of coordinates. Such a geometry draws nothing.
+- A `GeometryCollection` has the member `geometries`, a list of geometry objects.
+- The reader ignores the member `bbox` and each member that this section does not name.
+- A source with no position gives an empty map and one warning.
+
+#### GeoJSON projections and fit
+
+The option `projection` selects the projection. The values are `equirectangular` and `mercator`. The default is `equirectangular`.
+
+- `equirectangular`: `x = lon * cos(lat0)` and `y = lat`, in degrees. `lat0` is the middle latitude of the data: the mean of its south limit and its north limit.
+- The factor `cos(lat0)` makes one unit of `x` and one unit of `y` the same distance on the ground at the latitude `lat0`. Thus a shape near the middle of the data keeps its proportion.
+- `mercator`: `x = lon` and `y = ln(tan(pi/4 + lat/2))`, with `y` changed from radians to degrees.
+- `mercator` has no value at a pole. A latitude beyond 85.05113 degrees north or south is cut to that value. The render then gives one warning.
+- The bounds of the data are the smallest and the largest longitude and latitude of the source.
+- When the bounds have no extent in one direction, that direction takes the extent of the other direction. When the bounds have no extent in the two directions, each direction takes 1 degree. The data stays at the middle.
+- The options `width` and `height` give the size of the page in CSS pixels. Each is an integer from 100 to 4096. The defaults are 800 and 600.
+- The page has a margin of 20 pixels on each side. With `graticule`, the margin is 40 pixels, for the degree labels. With `scaleBar`, the bottom margin is 30 pixels larger.
+- The fit uses one scale for the two directions, so the map keeps the aspect ratio of the projected data. The scale is the largest that puts the bounds into the page inside the margins.
+- The bounds are at the middle of the area inside the margins. North is up.
+
+#### GeoJSON drawing and style
+
+- A `Point` draws as a circle of radius 4 pixels. A `LineString` draws as an open path.
+- A `Polygon` draws as one path that holds each ring, with `fill-rule="evenodd"`. Thus a hole shows.
+- Each part of a `Multi` type and each member of a `GeometryCollection` draws as its single type.
+- The features draw in the sequence of the source. Thus a later feature is above an earlier feature.
+- The style of a feature comes from its `properties`, with the names of the simplestyle specification.
+
+| Property | Applies to | Pattern | Default |
+|---|---|---|---|
+| `stroke` | lines and polygons | `#rgb` or `#rrggbb`, with hexadecimal digits | `#555555` |
+| `stroke-width` | lines and polygons | a JSON number from 0 to 20 | 2 |
+| `stroke-opacity` | lines and polygons | a JSON number from 0 to 1 | 1 |
+| `fill` | polygons | `#rgb` or `#rrggbb`, with hexadecimal digits | `#555555` |
+| `fill-opacity` | polygons | a JSON number from 0 to 1 | 0.6 |
+| `marker-color` | points | `#rgb` or `#rrggbb`, with hexadecimal digits | `#7e7e7e` |
+
+- A value that fails its pattern is ignored, and the default applies. The render gives one warning for each property name, with the number of the features. The warning does not show the value.
+- A colour name, an `rgb()` form and a number as a string fail the pattern.
+- The option `label` names a property. The value of that property, a string or a finite number, draws as the label of the feature.
+- The label is at the first part of the geometry of the feature. For a point, the label is on the right of the circle.
+- For a line, the label is at the point at half of the length of the line on the page.
+- For a polygon, the label is at the centroid of the outside ring on the page. The centroid has the weight of the area. A ring with no area uses the mean of its positions.
+- A label over 64 characters is cut to 64 characters, and the mark `…` follows. Each label goes through `escapeXml`.
+- A feature without the property, or with a value of another kind, has no label.
+
+#### GeoJSON graticule and scale bar
+
+- The option `graticule` is a boolean. The default is false. With it, the map shows a frame at the bounds, with meridians and parallels inside the frame.
+- The step of the graticule is one number of degrees for the two directions. The steps are 1, 2 and 5 times a power of 10 from 0.001 to 10, and then 15, 30, 45 and 90.
+- The step is the smallest that gives no more than 8 steps across the larger extent of the bounds, in degrees.
+- A line is at each multiple of the step inside the bounds. A degree label is at the frame: below it for a meridian, and on its left for a parallel.
+- A label has the number of degrees and a letter: `E` or `W` for a meridian, and `N` or `S` for a parallel. Zero has no letter.
+- The option `scaleBar` is a boolean. The default is false. With it and `equirectangular`, the map shows a scale bar below the data, at the left.
+- One unit of the `equirectangular` projection is one degree of a great circle: `pi * R / 180` km, with the mean radius `R` = 6371.0088 km. The value is 111.195 km.
+- The length on the ground of one pixel is thus `pi * R / (180 * s)` km, where `s` is the scale of the fit in pixels for each unit.
+- The bar has a round length: 1, 2 or 5 times a power of 10, in km. The bar has the largest such length that is not more than a quarter of the page width.
+- The bar is correct along the parallel at the middle latitude, and for each direction near it. A text at the bar gives its length, for example `200 km`.
+- With `scaleBar` and `mercator`, the map has no scale bar, and the render gives one warning.
+
+#### GeoJSON limits and rejections
+
+The reader checks each limit before the projection runs. A source over a limit rejects with `E_LIMIT`:
+
+- the nesting of the JSON text: `MAX_NESTING` levels, in a linear scan before `JSON.parse`;
+- the nesting of `GeometryCollection` objects: 8 levels;
+- the features of the source: 5000;
+- the positions of the source: 100000 in total;
+- the positions of one ring or of one line: 20000;
+- the characters of one property name of a feature: 256.
+
+The length of a property value has two rules. A style value must match its pattern, so a long value is ignored. A label is cut at 64 characters. The option `label` takes a name of 1 to 256 characters.
+
+The limit `maxSourceBytes` and the time limit of the render apply as for each input. The work of the reader and of the drawing is linear in the length of the source.
+
+The reader rejects each of these sources with `E_INPUT`. A fault of a member has the path of the member in its message, for example `features[3].geometry.coordinates[0][7]`. A fault has no line and no column, because `JSON.parse` keeps no position.
+
+- a text that is not JSON, and a JSON value that is not an object;
+- a `type` that is absent or not known, and a member of `features` that is not a `Feature`;
+- a `Feature` with no member `geometry`, and a `properties` that is not an object or `null`;
+- a `coordinates` or a `geometries` member that is absent or not a list;
+- a position that is not a list of two or three finite numbers;
+- a longitude or a latitude outside its range;
+- a `LineString` with fewer than two positions, and a ring with fewer than four positions;
+- a ring whose first position is not equal to its last position.
+
+These sources reject with `E_UNSUPPORTED`:
+
+- an object with the member `crs`, at the top level, in a feature or in a geometry;
+- a source of the type `Topology`. The message tells that TopoJSON is not GeoJSON.
+
+The reader gives one warning with the number of the lines and the polygons whose longitudes span more than 180 degrees. The warning tells that such a shape can cross the antimeridian.
+
+#### GeoJSON outputs
+
+- The `svg` output comes from the SVG writer. Each text goes through `escapeXml`, and the document goes through `sanitizeSvg`. The output is the same for the same source.
+- The `png` output comes from the raster stage. It takes the option `scale`, a number above 0. The default is 1.
+- The `pdf` output prints the SVG in the browser stage, on one page of the size `width` by `height`.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `svg`, `png`, `webp`, `jpeg` and `pdf` outputs take the options `projection`, `width`, `height`, `label`, `graticule` and `scaleBar`.
+- The `json` output gives the `map` schema of section "Structure output". The output takes the option `projection` only.
+- The call `check` runs the reader only. It gives the fault of the reader, with the path of the member in the message.
 
 ### CAD
 
