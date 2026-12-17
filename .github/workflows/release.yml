@@ -172,6 +172,8 @@ jobs:
 
       - name: Check each file against its pin
         run: |
+          # The script is JavaScript in single quotes. The shell must not expand its ${...} text.
+          # shellcheck disable=SC2016
           node --input-type=module -e '
           import { createHash } from "node:crypto";
           import { readFileSync } from "node:fs";
@@ -355,6 +357,8 @@ jobs:
         run: |
           set -euo pipefail
           npmrc="$RUNNER_TEMP/publish.npmrc"
+          # The file must hold the literal text ${NODE_AUTH_TOKEN}. npm reads the token from the environment.
+          # shellcheck disable=SC2016
           printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$npmrc"
           NPM_CONFIG_USERCONFIG="$npmrc" npm publish "$TARBALL" --ignore-scripts --access public --provenance
           rm -f "$npmrc"

@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Shellcheck directives. Three run blocks of the workflows keep `${...}` text in single quotes on purpose. Each block now has a `shellcheck disable=SC2016` directive with the reason. The tool `actionlint` with `shellcheck` now finds no problem in the workflows.
+- five-axis (Shellcheck directives). Speed: no change. Stability: the commands of the run blocks do not change. Reliability: a new lint finding now shows, because the known findings are gone. Security: the npm configuration file still holds the name of the token, not the token. Maintainability: each directive gives its reason.
+
 - [x] Release workflow. The workflow `.github/workflows/release.yml` runs steps 8 to 15 of the release procedure when a version tag arrives. Each job runs only when the repository variable `RELEASES_ENABLED` is `true`. The job `publish` reads the secret `NPM` and publishes with provenance. That job runs no package install and no build. The script `check:installed` runs step 15. The repository URL of `package.json` now has the case of the GitHub name, which the provenance check compares.
 - five-axis (Release workflow). Speed: a release needs no release machine. Stability: the steps run the same way each time. Reliability: a run again skips the done steps, and 28 new tests keep the rules. Security: one job holds the registry token and the OIDC token. That job runs no install and checks the sha256 of the tarball. Maintainability: the procedure stays the one description of the steps.
 
