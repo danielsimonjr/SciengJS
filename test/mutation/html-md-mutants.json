@@ -836,72 +836,72 @@
       "id": "hm-105",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-106",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:http|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:http|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-107",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-108",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\./gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\./gi;",
       "equivalent": null
     },
     {
       "id": "hm-109",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-110",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-111",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-112",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z]+;)/gi;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z]+;)/gi;",
       "equivalent": null
     },
     {
       "id": "hm-113",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
-      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/g;",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/gi;",
+      "replacement": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp):\\/\\/|www\\.|&(?:#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/g;",
       "equivalent": null
     },
     {
@@ -1159,6 +1159,70 @@
       "original": "|| (code >= 0xd800 && code <= 0xdfff) ?",
       "replacement": "?",
       "equivalent": "A lone surrogate and U+FFFD are both not URL scheme characters and not ASCII whitespace or control characters, so the link rule gives the same answer for each word."
+    },
+    {
+      "id": "hm-146",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const XMPP_COLON = /(xmpp):/gi;",
+      "replacement": "const XMPP_COLON = /(xmpp):/g;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-147",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "  return escaped.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);",
+      "replacement": "  return escaped;",
+      "equivalent": null
+    },
+    {
+      "id": "hm-148",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(XMPP_COLON, \"$1\\\\:\")\n    .replace(URL_COLON",
+      "replacement": "    .replace(URL_COLON",
+      "equivalent": null
+    },
+    {
+      "id": "hm-149",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    .replace(XMPP_COLON, \"$1: \")\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-150",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const JOIN_SEQUENCE = /xmpp:|(?:https?|ftp)",
+      "replacement": "const JOIN_SEQUENCE = /(?:https?|ftp)",
+      "equivalent": null
+    },
+    {
+      "id": "hm-151",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    if (/^xmpp/i.test(match[0])) return [`${out}${ZERO_WIDTH_SPACE}`, part];\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "hm-152",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "    if (/^xmpp/i.test(match[0])) return",
+      "replacement": "    if (/^xmpp/.test(match[0])) return",
+      "equivalent": null
+    },
+    {
+      "id": "hm-153",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/html-convert.test.ts",
+      "original": "const ZERO_WIDTH_SPACE = \"&#8203;\";",
+      "replacement": "const ZERO_WIDTH_SPACE = \"\\\\\";",
+      "equivalent": null
     }
   ]
 }
