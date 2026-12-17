@@ -62,6 +62,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `scxml` | the State Chart XML subset of section "SCXML" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
+| `dxf` | one ASCII DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
 | `dmn` | the DMN XML subset of section "DMN" | json, md | dmn |
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
@@ -93,7 +94,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson" | "dxf"
   | "graphml" | "gexf"
   | "mathml"
   | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
@@ -235,6 +236,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `scxml` | The XML reader and the SCXML mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
+| `dxf` | The reader of the DXF groups and the block expansion, with no layout. | One. The reader stops at the first fault. | A fault of the option `layers`, and a drawing with no entity to draw. |
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
 | `wavedrom` | The WaveJSON reader, with no drawing. | One. The reader stops at the first fault. The message gives the place: the signal, the edge or the key. | None that is known. |
 | `vcd` | The VCD reader and the sampling of the default window, with no drawing. | One. The reader stops at the first fault. | A fault of an option, for example a name in `signals` that the dump does not declare. |
@@ -273,13 +275,13 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson`, `scxml`, `dmn`, `xyz`, `pdb` and `cif` to `json`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson`, `scxml`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The eleven schemas
+#### The twelve schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -296,8 +298,9 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `map` | `geojson` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 | `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
+| `drawing` | `dxf` | `units`, `layers`, `blocks`, `entities`, `skipped` and `bounds` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`, where the name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map`, `decision` or `molecule`. The root export has the TypeScript types of the eleven schemas, and the object `STRUCTURE_SCHEMAS` with the eleven schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the twelve schemas, and the object `STRUCTURE_SCHEMAS` with the twelve schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -418,6 +421,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
 | `./scxml` | the SCXML mapper, its DOT writer, its graph structure and the SVG render |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
+| `./dxf` | the DXF reader, the block expansion, the arc geometry and the SVG writer of the drawing |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
 | `./fits` | the FITS header reader, the image reader, the stretch routines, the PNG writer of a grey image, the table reader and the figure of a table |
 | `./network` | the GraphML reader, the GEXF reader, the graph model, its DOT writer and its structure output |
@@ -445,6 +449,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 | wavedrom | (none) | (none) | the WaveJSON reader, the layout and the SVG writer of the timing diagram, and the VCD reader with its sampling |
 | newick | (none) | (none) | the Newick reader, the tree layout and the SVG writer of the tree |
 | fits | (none) | (none) | the FITS reader, the stretch routines, the PNG writer of a grey image and the table reader |
+| dxf | (none) | (none) | the DXF reader, the block expansion and the SVG writer of the drawing |
 | geojson | (none) | (none) | the GeoJSON reader, the two projections, the fit and the SVG writer of the map |
 | markdown | (none) | (none) | the Markdown reader and the document builder, and the notebook reader with its ANSI remover and its image checks |
 | chem | `openchemlib` (OpenChemLib compiled to JavaScript) | BSD-3-Clause | the source checks, the limits and the clean-up of the SVG |
@@ -499,7 +504,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf, geojson and scxml has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf, geojson, scxml and dxf has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -1678,6 +1683,124 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 - The `svg`, `png`, `webp`, `jpeg` and `pdf` outputs take the option `layout`.
 - The `json` output gives the `tree` schema of section "Structure output". The output takes no option. The output runs no layout and gives no warning for a length.
 - The call `check` runs the reader only. It gives the fault of the reader with its line and its column.
+
+### DXF
+
+The input type `dxf` draws one 2D drawing from an ASCII DXF text. The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`.
+
+The name `dxf` is also an output format of the mesh stage. The two names do not collide, because a pair has an input type and an output format. The pair `dxf` to `dxf` is not in the table.
+
+#### DXF decisions
+
+The owner of the project asked for the feature, so the demand is on record. The owner can change each decision of this list.
+
+- The engine has its own renderer in `src/dxf`: a reader, a block expansion, a geometry module and an SVG writer. The stage adds no dependency.
+- The reader is one loop across the lines of the source. The reader does not use recursion.
+- The writer changes each circle, arc, ellipse and bulge into cubic curves. A cubic curve stays correct under the scale and the rotation of an insert.
+- The writer sets each coordinate in page units, so the stroke width is constant. A small drawing and a large drawing have the same stroke.
+- The reader stops at the group `0` with the value `EOF`. The reader does not read the text after that group.
+- A layer that is off or frozen is not drawn. The option `layers` can name such a layer, and the layer is then drawn.
+- An entity on layer `0` of a block takes the layer of its insert. An entity with the colour 0 takes the colour of its insert.
+- A drawing with no entity to draw rejects with `E_INPUT`. An empty picture hides a fault of the file.
+- The colour index has nine exact colours. Each other index draws black with one warning.
+- A text shows in the font of the engine, not in the font of the file. The writer ignores the alignment groups of a text.
+- A spline draws as straight lines between its points. The render gives one warning that the curve is approximate.
+- Binary DXF, DWG, dimensions, hatches, 3D entities, line types and attributes are out of scope.
+
+#### DXF source
+
+- The source is a list of groups. A group is two lines: a line with an integer code, then a line with its value.
+- A line ends with LF or with CR LF. The reader ignores the space around a code, around a number and around a name.
+- The value of a text group (the codes 1 and 3) keeps its space.
+- The group `0` starts a record: a section mark, a table entry or an entity. The groups after it, to the next group `0`, are the fields of the record.
+- A file is a list of sections. A section starts with `0 SECTION` and `2 <name>`, and ends with `0 ENDSEC`. The file ends with `0 EOF`.
+- The reader reads the sections `HEADER`, `TABLES`, `BLOCKS` and `ENTITIES`. The reader skips each other section.
+- `HEADER`: the reader reads `$INSUNITS`, `$EXTMIN` and `$EXTMAX` as information. The drawing does not use them.
+- A group with the code 999 is a comment. The reader skips it.
+- `TABLES`: the reader reads the table `LAYER`. A layer has a name (2), a colour number (62) and flags (70). A negative colour number means that the layer is off. Bit 1 of the flags means that the layer is frozen.
+- A layer that an entity names, and that the table does not hold, is a layer with the colour 7.
+- `BLOCKS`: a block starts with `0 BLOCK`, with its name (2) and its base point (10, 20). The block ends with `0 ENDBLK`. The entities between the two belong to the block.
+- `ENTITIES`: each record is one entity.
+- Each entity can have a layer (8) and a colour (62). The colour 256, and no colour, mean the colour of the layer.
+- The reader ignores each Z coordinate.
+- An extrusion direction (210, 220, 230) other than (0, 0, 1) gives one warning with the number of those entities. Such an entity draws as in the XY plane.
+
+The entities that the engine draws:
+
+| Entity | Groups | Drawing |
+|---|---|---|
+| `LINE` | 10, 20 start; 11, 21 end | a line |
+| `CIRCLE` | 10, 20 centre; 40 radius | a circle |
+| `ARC` | 10, 20 centre; 40 radius; 50 and 51 angles in degrees | an arc from the start angle to the end angle, counter-clockwise |
+| `LWPOLYLINE` | 70 flags; 10, 20 for each vertex; 42 bulge of a vertex | lines and arcs; bit 1 of the flags closes the shape |
+| `POLYLINE` | 70 flags; then `VERTEX` records (10, 20, 42); then `SEQEND` | as `LWPOLYLINE` |
+| `ELLIPSE` | 10, 20 centre; 11, 21 end of the major axis from the centre; 40 ratio; 41 and 42 parameters | an ellipse arc from the start parameter to the end parameter |
+| `INSERT` | 2 block; 10, 20 point; 41, 42 scale; 50 rotation; 70, 71 columns and rows; 44, 45 spacings | the entities of the block |
+| `TEXT` | 1 text; 10, 20 point; 40 height; 50 rotation | one line of text |
+| `MTEXT` | 3 and 1 text parts; 10, 20 point; 40 height; 50 rotation | the lines of the text, below the point |
+| `SPLINE` | 70 flags; 11, 21 fit points; 10, 20 control points | straight lines between the fit points, or between the control points when the entity has no fit point |
+
+- A bulge `b` at a vertex makes an arc from that vertex to the next vertex. The included angle of the arc is 4 atan(b). A positive bulge goes counter-clockwise. A bulge of 1 is a half circle.
+- An `ARC` with the same start angle and end angle is a full circle. An `ELLIPSE` with no parameters is a full ellipse.
+- A `POLYLINE` with bit 16 or bit 64 of its flags is a 3D mesh. The engine does not draw it, and the render gives one warning with the number.
+- A polyline or a spline with fewer than two points is not drawn. A text with no height above 0 is not drawn. An insert of a block that the file does not hold is not drawn. Each of these cases gives one warning with the number.
+- An insert draws its block at the point, with the scale, then the rotation. The columns and rows give a grid of copies with the two spacings. The rotation also turns the grid.
+- A block can hold an insert of another block.
+- `TEXT` and `MTEXT`: `%%d` gives the degree sign, `%%p` the plus-minus sign and `%%c` the diameter sign. `\U+XXXX` gives the character with that hexadecimal number.
+- `MTEXT`: `\S` starts a stacked part that ends at `;`. The writer keeps its text and shows each `^` and `#` of it as `/`.
+- `MTEXT`: `\P` starts a new line. The writer removes each format code, for example `\fArial;` and `\L`, and each `{` and `}` that is not escaped. The routine reads each character one time.
+- Each other entity kind is not drawn, for example `DIMENSION`, `HATCH`, `3DFACE`, `SOLID`, `IMAGE`, `ATTRIB`, `VIEWPORT` and `LEADER`. The render gives one warning for each kind, with the number of its entities.
+
+#### DXF page
+
+- The options `width` and `height` give the size of the page in CSS pixels. Each is a whole number from 64 to 8192.
+- The default width is 800. With no `height`, the height follows from the shape of the drawing, inside the same limits.
+- A drawing with no width, for example one vertical line, gets a square page when the request has no `height`.
+- The page has a margin of 16 pixels on each side. The drawing has the largest scale that fits inside the margins, and the drawing is in the middle of the page.
+- The X axis goes to the right. The Y axis of the file goes up, so the writer flips it.
+- The box of the drawing is the box of each drawn curve and of each drawn text. The box of a text is an estimate from its height and its length.
+- The page is white. Each stroke has a width of 1 pixel. The height of a text follows the scale.
+- The colours of the index: 1 red, 2 yellow, 3 green, 4 cyan, 5 blue, 6 magenta, 7 black, 8 grey `#808080`, 9 grey `#c0c0c0`. Index 7 is black because the page is white.
+- The option `layers` is a list of layer names with a comma between the names. The engine then draws only those layers. A name that the drawing does not have rejects with `E_INPUT`.
+
+#### DXF limits and rejections
+
+The reader checks each limit before the layout runs. A source over a limit rejects with `E_LIMIT`:
+
+- the groups of the file: 2 000 000;
+- the entities of the file, with the entities of the blocks: 100 000;
+- the vertices of one polyline, and the points of one spline: 10 000;
+- the layers: 1000, and the blocks: 1000;
+- the entity kinds that the engine does not draw: 64;
+- the characters of one name: 255, and the characters of one text: 4096;
+- the depth of the inserts: 16 blocks;
+- the size of the expansion: 500 000. Each copy of an insert counts 1, each drawn entity counts 1, and each vertex counts 1. The expansion checks the limit while it runs. Thus a small file with nested inserts cannot make a very large drawing.
+
+The limit `maxSourceBytes` and the time limit of the render apply as for each input. The work of the reader is linear in the length of the source.
+
+The reader rejects each of these sources with `E_INPUT`. Each error has the line of the fault:
+
+- a code line that is not an integer, and a code line with no value line;
+- a file with no `0 EOF`, a record outside a section, and a section with no end;
+- a group that must be a number and is not a finite number;
+- an entity with no group that it needs, for example a `LINE` with no group 11;
+- a radius that is not above 0;
+- a ratio of an ellipse that is not above 0 or is above 1, and a major axis with no length;
+- a `POLYLINE` with no `SEQEND`, a `VERTEX` outside a `POLYLINE`, and a block with no `ENDBLK`;
+- a second block with the name of a block, and a block that inserts itself, also through other blocks.
+
+A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPORTED`.
+
+#### DXF outputs
+
+- The `svg` output comes from the SVG writer. Each text goes through `escapeXml`, and the document goes through `sanitizeSvg`. The output is the same for the same source.
+- The `png` output comes from the raster stage. It takes the option `scale`, a number above 0. The default is 1.
+- The `pdf` output prints the SVG in the browser stage, on one page of the drawing size.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `svg`, `png`, `webp`, `jpeg` and `pdf` outputs take the options `width`, `height` and `layers`.
+- The `json` output gives the `drawing` schema of section "Structure output". The output takes no option, and it covers each layer.
+- The `drawing` schema holds the units, the header box, the layers, the blocks, the entity counts by kind and the box of the geometry.
+- The call `check` runs the reader and the block expansion. The check gives the line of the first fault.
 
 ### DMN
 
