@@ -22,9 +22,10 @@ export interface ReapDeps {
   removeFolder: (folder: string, windowMs: number) => Promise<void>;
   /**
    * Whether the reap lists, kills and waits for each process that names the job folder, on every path, before it settles.
-   * A helper such as the crash handler can leave the process group of its browser, and a group wait cannot see it. The
-   * caller sets it on a system with process groups when a browser started; on Windows a listing costs seconds and the tree
-   * kill already reaches each helper.
+   * A helper such as the crash handler can leave the process group of its browser, and a group wait cannot see it. On
+   * Windows the tree kill reaches only the processes that are in the tree when it runs: a helper that the browser starts
+   * during the kill, or a helper whose parent has exited, is not in it. The caller sets it on each system when a browser
+   * started. On Windows each listing costs some seconds.
    */
   mustSweep: boolean;
 }

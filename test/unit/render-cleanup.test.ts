@@ -97,6 +97,19 @@ describe("a failure of the cleanup of renderHtmlPage never replaces the error of
     expect((err.cause as Error).message).toBe(`cleanup of the job folder ${dirname(profile())} failed: the folder is held`);
   }, 30000);
 
+  test("a direct caller whose browser process started asks its reap for the sweep, on each system", async () => {
+    // The node program exits at once on the flags of a browser, but its process started, so a helper can name the job folder.
+    const { request, profile } = requestWithNoBrowser();
+    const sweeps: Array<boolean | undefined> = [];
+    await rejectionOf(
+      renderHtmlPage({ ...request, browser: process.execPath }, {
+        reapJob: async (_folder, _waitMs, deps) => (sweeps.push(deps?.mustSweep), []),
+      }),
+    );
+    cleanups.push(() => removeOwnJob(profile()));
+    expect(sweeps).toEqual([true]);
+  }, 30000);
+
   test("a render in a worker leaves the reap to the parent", async () => {
     const jobDir = mkdtempSync(join(tmpdir(), "sciengjs-job-"));
     cleanups.push(() => rmSync(jobDir, { recursive: true, force: true }));

@@ -1004,7 +1004,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     const job = ownJob;
     await step(async () => {
       const problems = await (deps.reapJob ?? reapJob)(job, profileRemoveMs, {
-        mustSweep: !IS_WINDOWS,
+        mustSweep: started !== undefined,
         isRecordedBrowser: parentRecordCheck(started === undefined ? [] : [started], isRecordedBrowser),
       });
       if (problems.length > 0) throw new RenderError("E_INTERNAL", `cleanup of the job folder ${job} failed: ${problems.join("; ")}`);

@@ -207,6 +207,30 @@
    "original": "    if (name.toUpperCase() !== COMPAT_LAYER_VARIABLE) env[name] = value;",
    "replacement": "    if (name.toUpperCase() === COMPAT_LAYER_VARIABLE) env[name] = value;",
    "equivalent": null
+  },
+  {
+   "id": "life-29",
+   "file": "src/worker/run.ts",
+   "test": "test/unit/worker-reap.test.ts",
+   "original": "      mustSweep: browsers.length > 0,",
+   "replacement": "      mustSweep: process.platform !== \"win32\" && browsers.length > 0,",
+   "equivalent": null
+  },
+  {
+   "id": "life-30",
+   "file": "src/worker/run.ts",
+   "test": "test/unit/worker-reap.test.ts",
+   "original": "      mustSweep: browsers.length > 0,",
+   "replacement": "      mustSweep: false,",
+   "equivalent": null
+  },
+  {
+   "id": "life-31",
+   "file": "src/browser/render.ts",
+   "test": "test/unit/render-cleanup.test.ts",
+   "original": "        mustSweep: started !== undefined,",
+   "replacement": "        mustSweep: false,",
+   "equivalent": null
   }
  ]
 }
