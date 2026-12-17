@@ -51,10 +51,11 @@ This document provides a comprehensive dependency graph of all files, components
 37. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
 38. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
 39. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-40. [Dependency Matrix](#dependency-matrix)
-41. [Circular Dependency Analysis](#circular-dependency-analysis)
-42. [Visual Dependency Graph](#visual-dependency-graph)
-43. [Summary Statistics](#summary-statistics)
+40. [Trials/t7 universal fit Dependencies](#trials-t7-universal-fit-dependencies)
+41. [Dependency Matrix](#dependency-matrix)
+42. [Circular Dependency Analysis](#circular-dependency-analysis)
+43. [Visual Dependency Graph](#visual-dependency-graph)
+44. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -101,6 +102,7 @@ The codebase is organized into the following modules:
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
 - **trials/t4-browser**: 2 files
+- **trials/t7-universal-fit**: 11 files
 
 ---
 
@@ -6481,6 +6483,177 @@ The codebase is organized into the following modules:
 
 ---
 
+<a id="trials-t7-universal-fit-dependencies"></a>
+
+## Trials/t7 universal fit Dependencies
+
+### `trials/t7-universal-fit/check.ts` - The fit check: for each sample, toCore, the strict validator, fromCore, the lossless return and the "no cheating" walk.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+| `fs` | `readFileSync, writeFileSync` |
+| `util` | `isDeepStrictEqual` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./core.ts` | `validate, isArray, isQuantity, isOpaque, CoreDoc, CoreNode, End` | Import |
+| `./mappings.ts` | `MAPPINGS, schemaOf` | Import |
+| `./vocab.ts` | `VOCABS` | Import |
+
+**Exports:**
+- Functions: `noCheating`
+
+---
+
+### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+
+**Exports:**
+- Interfaces:
+
+  ```text
+  Quantity, InlineArray, OpaqueField, End, Point, Position, CoreNode, Loss, CoreDoc, KindDef,
+  VocabDef, CheckResult
+  ```
+
+- Types: `Scalar`, `DType`, `Value`, `VType`
+- Functions: `isQuantity`, `isArray`, `isOpaque`, `validate`
+- Constants: `DTYPES`, `NODE_FIELDS`, `DOC_FIELDS`
+
+---
+
+### `trials/t7-universal-fit/gen-cad.ts` - gen-cad module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+| `fs` | `readdirSync, readFileSync, writeFileSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../src/index.ts` | `render` | Import |
+
+---
+
+### `trials/t7-universal-fit/gen-opts.ts` - Adds samples that use request options of the json pairs.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+| `fs` | `readFileSync, writeFileSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../src/index.ts` | `render` | Import |
+
+---
+
+### `trials/t7-universal-fit/gen.ts` - Generates real json outputs of the engine from the corpus.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `fs` | `readdirSync, readFileSync, writeFileSync` |
+| `path` | `join, basename` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../src/index.ts` | `render` | Import |
+
+---
+
+### `trials/t7-universal-fit/keys.ts` - keys module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+| `fs` | `readdirSync, readFileSync` |
+
+---
+
+### `trials/t7-universal-fit/mappings.ts` - toCore and fromCore for each of the 13 schemas of the json output.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./core.ts` | `CoreDoc, CoreNode, DType, End, InlineArray, Quantity, Value` | Import (type-only) |
+| `./core.ts` | `isArray, isQuantity` | Import |
+| `./vocab.ts` | `VOCABS` | Import |
+
+**Exports:**
+- Functions: `schemaOf`
+- Constants: `MAPPINGS`
+
+---
+
+### `trials/t7-universal-fit/sanity.ts` - Negative controls: each mutation must make at least one check fail.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `fs` | `readFileSync` |
+| `util` | `isDeepStrictEqual` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./core.ts` | `validate` | Import |
+| `./mappings.ts` | `MAPPINGS` | Import |
+| `./vocab.ts` | `VOCABS` | Import |
+| `./check.ts` | `noCheating` | Import |
+
+---
+
+### `trials/t7-universal-fit/stats.ts` - stats module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+| `fs` | `readFileSync, readdirSync` |
+
+---
+
+### `trials/t7-universal-fit/v.ts` - v module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `path` | `join` |
+| `fs` | `readFileSync, readdirSync` |
+
+---
+
+### `trials/t7-universal-fit/vocab.ts` - The vocabularies of the fit check, as data. `base: true` marks the shared base vocabularies of the decision record.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./core.ts` | `VocabDef` | Import (type-only) |
+
+**Exports:**
+- Constants: `VOCABS`
+
+---
+
 <a id="dependency-matrix"></a>
 ## Dependency Matrix
 
@@ -6515,6 +6688,7 @@ The codebase is organized into the following modules:
 | `src/plot/backend-svg` | 7 files | 7 files |
 | `src/scan-work` | 0 files | 14 files |
 | `src/geojson/reader` | 2 files | 11 files |
+| `src/index` | 10 files | 3 files |
 | `src/markdown/blocks` | 11 files | 2 files |
 | `src/network/render` | 7 files | 6 files |
 | `src/types` | 3 files | 10 files |
@@ -6527,7 +6701,6 @@ The codebase is organized into the following modules:
 | `src/molecule/model` | 3 files | 9 files |
 | `src/tex/index` | 12 files | 0 files |
 | `src/dmn/model` | 2 files | 9 files |
-| `src/ipynb/plan` | 6 files | 5 files |
 
 ---
 
@@ -6959,6 +7132,20 @@ graph TD
         N289[measure.mjs]
     end
 
+    subgraph Trials/t7-universal-fit
+        N290[check]
+        N291[core]
+        N292[gen-cad]
+        N293[gen-opts]
+        N294[gen]
+        N295[keys]
+        N296[mappings]
+        N297[sanity]
+        N298[stats]
+        N299[v]
+        N300[...1 more]
+    end
+
     N0 --> N5
     N11 --> N152
     N11 --> N112
@@ -7043,17 +7230,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 937 |
-| Subsystems | 38 |
-| Total Lines of Code | 137284 |
-| Total Exports | 2980 |
+| Total Source Files | 948 |
+| Subsystems | 39 |
+| Total Lines of Code | 138609 |
+| Total Exports | 3007 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |
-| Total Interfaces | 491 |
-| Total Functions | 1031 |
-| Total Type Guards | 20 |
+| Total Interfaces | 503 |
+| Total Functions | 1037 |
+| Total Type Guards | 23 |
 | Total Enums | 0 |
-| Type-only Imports | 366 |
+| Type-only Imports | 368 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

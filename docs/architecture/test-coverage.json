@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 368,
+    "totalSourceFiles": 379,
     "totalTestFiles": 385,
     "testedCount": 290,
-    "untestedCount": 78,
-    "coveragePercent": "78.8",
+    "untestedCount": 89,
+    "coveragePercent": "76.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 368,
+      "activeFiles": 379,
       "testedActive": 290,
-      "activeUntested": 78,
+      "activeUntested": 89,
       "excludedTotal": 0,
-      "percent": "78.8",
+      "percent": "76.5",
       "breakdown": {
-        "active_untested": 78
+        "active_untested": 89
       }
     }
   },
@@ -95,7 +95,18 @@
     "trials/t2-mesh/measure.mjs",
     "trials/t3-tex/shim/index.cjs",
     "trials/t4-browser/assets/pinned.js",
-    "trials/t4-browser/measure.mjs"
+    "trials/t4-browser/measure.mjs",
+    "trials/t7-universal-fit/check.ts",
+    "trials/t7-universal-fit/core.ts",
+    "trials/t7-universal-fit/gen-cad.ts",
+    "trials/t7-universal-fit/gen-opts.ts",
+    "trials/t7-universal-fit/gen.ts",
+    "trials/t7-universal-fit/keys.ts",
+    "trials/t7-universal-fit/mappings.ts",
+    "trials/t7-universal-fit/sanity.ts",
+    "trials/t7-universal-fit/stats.ts",
+    "trials/t7-universal-fit/v.ts",
+    "trials/t7-universal-fit/vocab.ts"
   ],
   "testedFiles": [
     "src/assets.ts",
@@ -2727,7 +2738,18 @@
     "trials/t2-mesh/measure.mjs": [],
     "trials/t3-tex/shim/index.cjs": [],
     "trials/t4-browser/assets/pinned.js": [],
-    "trials/t4-browser/measure.mjs": []
+    "trials/t4-browser/measure.mjs": [],
+    "trials/t7-universal-fit/check.ts": [],
+    "trials/t7-universal-fit/core.ts": [],
+    "trials/t7-universal-fit/gen-cad.ts": [],
+    "trials/t7-universal-fit/gen-opts.ts": [],
+    "trials/t7-universal-fit/gen.ts": [],
+    "trials/t7-universal-fit/keys.ts": [],
+    "trials/t7-universal-fit/mappings.ts": [],
+    "trials/t7-universal-fit/sanity.ts": [],
+    "trials/t7-universal-fit/stats.ts": [],
+    "trials/t7-universal-fit/v.ts": [],
+    "trials/t7-universal-fit/vocab.ts": []
   },
   "testToSourceMap": {
     "test/integration/browser-egress.test.ts": [
@@ -5434,6 +5456,50 @@
     },
     {
       "file": "trials/t4-browser/measure.mjs",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/check.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/core.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/gen-cad.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/gen-opts.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/gen.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/keys.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/mappings.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/sanity.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/stats.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/v.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/vocab.ts",
       "category": null
     }
   ]

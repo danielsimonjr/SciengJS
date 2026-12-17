@@ -1,0 +1,1 @@
+{"version":1,"model":{"type":"intersection","children":[{"type":"polyhedron","name":"tetra","points":[[0,0,0],[10,0,0],[0,10,0],[0,0,10]],"faces":[[0,2,1],[0,1,3],[0,3,2],[1,2,3]]},{"type":"cube","size":[6,6,6]}]}}

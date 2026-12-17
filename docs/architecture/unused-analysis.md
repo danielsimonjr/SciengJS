@@ -6,13 +6,13 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 8
-- **Dormant files**: 7
-  - **Orphaned (reachable from nothing)**: 7
+- **Files with no in-repo importer**: 15
+- **Dormant files**: 18
+  - **Orphaned (reachable from nothing)**: 18
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 139
+- **Potentially unused exports**: 150
   - **Unreferenced anywhere**: 6
-  - **Referenced in their own module**: 133
+  - **Referenced in their own module**: 144
   - **Not classified**: 0
 
 ## Caveats
@@ -34,6 +34,17 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `trials/t3-tex/shim/index.cjs`
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
+- `trials/t7-universal-fit/check.ts`
+- `trials/t7-universal-fit/core.ts`
+- `trials/t7-universal-fit/gen-cad.ts`
+- `trials/t7-universal-fit/gen-opts.ts`
+- `trials/t7-universal-fit/gen.ts`
+- `trials/t7-universal-fit/keys.ts`
+- `trials/t7-universal-fit/mappings.ts`
+- `trials/t7-universal-fit/sanity.ts`
+- `trials/t7-universal-fit/stats.ts`
+- `trials/t7-universal-fit/v.ts`
+- `trials/t7-universal-fit/vocab.ts`
 
 ## Dormant files: test-only
 
@@ -53,6 +64,13 @@ No file of this repository imports these files. Do not use the list as a deletio
 - `trials/t3-tex/shim/index.cjs`
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
+- `trials/t7-universal-fit/gen-cad.ts`
+- `trials/t7-universal-fit/gen-opts.ts`
+- `trials/t7-universal-fit/gen.ts`
+- `trials/t7-universal-fit/keys.ts`
+- `trials/t7-universal-fit/sanity.ts`
+- `trials/t7-universal-fit/stats.ts`
+- `trials/t7-universal-fit/v.ts`
 
 ## Exports unreferenced anywhere
 
@@ -162,6 +180,7 @@ No other file imports these names, but their own module uses them.
 - `src/worker/heap-flags.ts`: `StartedWorker`
 - `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`
+- `trials/t7-universal-fit/core.ts`: `CheckResult`, `DOC_FIELDS`, `DTYPES`, `KindDef`, `Loss`, `NODE_FIELDS`, `OpaqueField`, `Point`, `Position`, `Scalar`, `VType`
 
 ## Exports not classified
 

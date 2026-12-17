@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 937,
+    "totalFiles": 948,
     "totalModules": 3,
-    "totalExports": 2980
+    "totalExports": 3007
   },
   "modules": {
     "tools": {
@@ -17908,6 +17908,251 @@
         ],
         "internalDependencies": [],
         "exports": []
+      },
+      "trials/t7-universal-fit/check.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path",
+          "node:util"
+        ],
+        "internalDependencies": [
+          {
+            "file": "trials/t7-universal-fit/core.ts",
+            "imports": [
+              "validate",
+              "isArray",
+              "isQuantity",
+              "isOpaque",
+              "CoreDoc",
+              "CoreNode",
+              "End"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "trials/t7-universal-fit/mappings.ts",
+            "imports": [
+              "MAPPINGS",
+              "schemaOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "trials/t7-universal-fit/vocab.ts",
+            "imports": [
+              "VOCABS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "noCheating"
+        ]
+      },
+      "trials/t7-universal-fit/core.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "Scalar",
+          "Quantity",
+          "DType",
+          "DTYPES",
+          "InlineArray",
+          "OpaqueField",
+          "End",
+          "Value",
+          "Point",
+          "Position",
+          "CoreNode",
+          "Loss",
+          "CoreDoc",
+          "VType",
+          "KindDef",
+          "VocabDef",
+          "NODE_FIELDS",
+          "DOC_FIELDS",
+          "isQuantity",
+          "isArray",
+          "isOpaque",
+          "CheckResult",
+          "validate"
+        ]
+      },
+      "trials/t7-universal-fit/gen-cad.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "trials/t7-universal-fit/gen-opts.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "trials/t7-universal-fit/gen.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "trials/t7-universal-fit/keys.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/mappings.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "trials/t7-universal-fit/core.ts",
+            "imports": [
+              "CoreDoc",
+              "CoreNode",
+              "DType",
+              "End",
+              "InlineArray",
+              "Quantity",
+              "Value"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "trials/t7-universal-fit/core.ts",
+            "imports": [
+              "isArray",
+              "isQuantity"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "trials/t7-universal-fit/vocab.ts",
+            "imports": [
+              "VOCABS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MAPPINGS",
+          "schemaOf"
+        ]
+      },
+      "trials/t7-universal-fit/sanity.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:util"
+        ],
+        "internalDependencies": [
+          {
+            "file": "trials/t7-universal-fit/core.ts",
+            "imports": [
+              "validate"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "trials/t7-universal-fit/mappings.ts",
+            "imports": [
+              "MAPPINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "trials/t7-universal-fit/vocab.ts",
+            "imports": [
+              "VOCABS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "trials/t7-universal-fit/check.ts",
+            "imports": [
+              "noCheating"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "trials/t7-universal-fit/stats.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/v.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
+      "trials/t7-universal-fit/vocab.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "trials/t7-universal-fit/core.ts",
+            "imports": [
+              "VocabDef"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "VOCABS"
+        ]
       }
     },
     "tests": {
@@ -38426,32 +38671,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 937,
-    "totalSourceFiles": 937,
+    "totalTypeScriptFiles": 948,
+    "totalSourceFiles": 948,
     "totalModules": 3,
-    "totalLinesOfCode": 137284,
-    "totalExports": 2980,
+    "totalLinesOfCode": 138609,
+    "totalExports": 3007,
     "entryRoots": 361,
     "reachableFiles": 362,
-    "dormantFiles": 7,
-    "orphanedFiles": 7,
+    "dormantFiles": 18,
+    "orphanedFiles": 18,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
-    "totalTypeOnlyImports": 366,
-    "noImporterFileCount": 8,
-    "unusedExportsCount": 139,
+    "totalTypeOnlyImports": 368,
+    "noImporterFileCount": 15,
+    "unusedExportsCount": 150,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
-    "totalInterfaces": 491,
-    "totalFunctions": 1031,
-    "totalTypeGuards": 20,
+    "totalInterfaces": 503,
+    "totalFunctions": 1037,
+    "totalTypeGuards": 23,
     "totalEnums": 0,
-    "totalConstants": 472,
+    "totalConstants": 477,
     "totalReExports": 850
   },
   "reachability": {
@@ -38819,7 +39064,7 @@
       "src/xml/strict.ts"
     ],
     "reachableCount": 362,
-    "dormantCount": 7,
+    "dormantCount": 18,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
       "trials/t1-graph/make-sources.mjs",
@@ -38827,7 +39072,18 @@
       "trials/t2-mesh/measure.mjs",
       "trials/t3-tex/shim/index.cjs",
       "trials/t4-browser/assets/pinned.js",
-      "trials/t4-browser/measure.mjs"
+      "trials/t4-browser/measure.mjs",
+      "trials/t7-universal-fit/check.ts",
+      "trials/t7-universal-fit/core.ts",
+      "trials/t7-universal-fit/gen-cad.ts",
+      "trials/t7-universal-fit/gen-opts.ts",
+      "trials/t7-universal-fit/gen.ts",
+      "trials/t7-universal-fit/keys.ts",
+      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/sanity.ts",
+      "trials/t7-universal-fit/stats.ts",
+      "trials/t7-universal-fit/v.ts",
+      "trials/t7-universal-fit/vocab.ts"
     ],
     "testOnly": []
   },

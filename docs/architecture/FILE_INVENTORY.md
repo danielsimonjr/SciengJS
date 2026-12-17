@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 937
+**Total files**: 948
 
 ## Disposition counts
 
@@ -17,19 +17,19 @@ This report lists each source file that the map census finds, with a disposition
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 362 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
-| `orphan` | 7 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `orphan` | 18 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
 | `test` | 520 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 48 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **937** | |
+| **Total** | **948** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 369 |
+| `src` | 380 |
 | `tests` | 520 |
 | `tools` | 48 |
 
@@ -37,7 +37,7 @@ This report lists each source file that the map census finds, with a disposition
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 575 |
+| `(root)` | 586 |
 | `@danielsimonjr/sciengjs` | 362 |
 
 ## All files
@@ -981,6 +981,17 @@ This report lists each source file that the map census finds, with a disposition
 | `trials/t3-tex/tools/tex-engine.mjs` | (root) | tools | tool | 62 |
 | `trials/t4-browser/assets/pinned.js` | (root) | src | orphan | 8 |
 | `trials/t4-browser/measure.mjs` | (root) | src | orphan | 912 |
+| `trials/t7-universal-fit/check.ts` | (root) | src | orphan | 163 |
+| `trials/t7-universal-fit/core.ts` | (root) | src | orphan | 265 |
+| `trials/t7-universal-fit/gen-cad.ts` | (root) | src | orphan | 14 |
+| `trials/t7-universal-fit/gen-opts.ts` | (root) | src | orphan | 33 |
+| `trials/t7-universal-fit/gen.ts` | (root) | src | orphan | 62 |
+| `trials/t7-universal-fit/keys.ts` | (root) | src | orphan | 12 |
+| `trials/t7-universal-fit/mappings.ts` | (root) | src | orphan | 554 |
+| `trials/t7-universal-fit/sanity.ts` | (root) | src | orphan | 46 |
+| `trials/t7-universal-fit/stats.ts` | (root) | src | orphan | 29 |
+| `trials/t7-universal-fit/v.ts` | (root) | src | orphan | 14 |
+| `trials/t7-universal-fit/vocab.ts` | (root) | src | orphan | 133 |
 
 ## Skipped links
 
