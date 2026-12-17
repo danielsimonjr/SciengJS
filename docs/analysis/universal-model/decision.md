@@ -170,7 +170,7 @@ The research found these points in the code. Each point is independent of the mo
 
 ## Changes from the fit check
 
-The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 current schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The changes are proposals. The owner decides each one before phase P1.
+The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 current schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The owner accepted the 13 changes on 2026-12-17, each with the note of the lead.
 
 | No. | Change | Kind | Recommendation of the lead |
 |---|---|---|---|
@@ -198,4 +198,4 @@ Phase P1 must test each one with the prototype on the varied set.
 
 ## Next step
 
-The owner accepted this record. The fit check passed with 13 proposed changes. The owner decides each change. Then phase P1 starts with the design of the core in the design file, in its own commit.
+The owner accepted this record. The fit check passed with 13 changes, and the owner accepted each change. Phase P1 starts with the design of the core in the design file, in its own commit.
