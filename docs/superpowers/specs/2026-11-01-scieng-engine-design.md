@@ -1914,14 +1914,15 @@ The parser reads these constructs. `Name` is a name with optional parts after a 
   - A declaration is `Ident subscripts? modification? (if condition)? description? annotation?`.
   - `subscripts` is a text in square brackets. The engine never expands an array: one array of components is one component.
   - A modification is a text in round brackets, then optionally `=` or `:=` and an expression. The parser keeps the whole as one text.
-  - An expression ends at a `,`, at a `;` or at the keyword `annotation`, outside each bracket. A string that follows an operand also ends it: that string is the description.
+  - An expression ends at a `,`, at a `;`, or at the keyword `annotation` or `constrainedby`, outside each bracket. A string that follows an operand also ends it: that string is the description.
   - An `if` starts the condition, unless that `if` is the start of an expression or follows `then` or `else`. The parser keeps the condition as text.
   - A description is a string, or strings that `+` joins.
 - A `constrainedby` clause after a class or a component clause is skipped up to its `;`.
 - `equation` and `initial equation` start an equation section. `algorithm` and `initial algorithm` start an algorithm section.
 - `connect ( reference , reference ) description? annotation? ;` is the one equation that the parser reads. A `connect` is permitted in an equation section only.
 - A reference is `Ident subscripts? (. Ident subscripts?)*`. The first identifier names the component. The text after its point is the port.
-- A kept text is the tokens of the source with single spaces. A kept text that is longer than 256 characters is cut, and it ends with `...`.
+- A kept text holds the tokens of the source. One space is where the source has white space or a comment between two tokens.
+  - A control character of a string is a space in a kept text. A kept text that is longer than 256 characters is cut, and it ends with `...`.
 
 #### Modelica skip list
 
@@ -1951,13 +1952,14 @@ The parser skips each construct below. It reports one warning for each kind, wit
 - The limits are constants of the stage. Each limit rejects with `E_LIMIT`:
   - 200 000 tokens in one source (`MAX_MODELICA_TOKENS`), with the line and the column of the first token past the limit;
   - 256 characters in one identifier (`MAX_MODELICA_NAME`), with the line and the column of the identifier;
+  - 1024 characters in a name with its parts, and in the full name of a class (`MAX_MODELICA_PATH`), with the line and the column;
   - `MAX_NESTING` open brackets, and `MAX_NESTING` classes in each other, with the line and the column, see invariant I3;
   - 500 nodes and 1000 edges in one view (`MAX_MODELICA_NODES` and `MAX_MODELICA_EDGES`), before the graph stage runs.
 - The size limit of a source and the time limit of a render apply. The time limit bounds the layout of the graph stage.
 
 #### Modelica views and options
 
-- `class`: the name of the class that the connection view draws, with the names of the classes around it, for example `Plant.Tank`.
+- `class`: the name of the class that the connection view draws, with the names of the classes around it, for example `Plant.Tank`. The value has 1 to 1024 characters.
   - Without the option, the engine takes the first class in source order that holds a `connect`.
   - If no class holds a `connect`, the engine takes the first class that declares a component. A source with no such class rejects with `E_INPUT`.
   - A `class` that names no class of the source rejects with `E_INPUT`. The option is permitted only with the view `connections`.
@@ -1965,9 +1967,11 @@ The parser skips each construct below. It reports one warning for each kind, wit
 - `connections` draws the selected class as a frame with its name. Each component of the class is one node with the label `name : Type`.
   - A component with subscripts has the label `name[subscripts] : Type`.
   - Each `connect` is one line with no arrow between two nodes. A node has one field for each port that a `connect` of the class names. The line ends at that field.
+  - The line of a `connect` from a `for`, `if` or `when` equation is dashed.
   - A node of the kind `undeclared` has a dashed border and its name only.
 - `inheritance` draws each class that has an `extends` clause, and each base, as a box with its kind and its name. An arrow with an empty triangle goes from the class to its base.
-  - The engine looks for the first part of a base name in the class and then in each class around that class. The top of the source is last.
+  - The engine looks for a class with the base name in the class and then in each class around that class. The top of the source is last.
+  - A base name with a point at its start is a name at the top of the source.
   - A base that the source does not hold is a box with a dashed border and the kind `external`.
   - A source with no `extends` clause rejects with `E_INPUT`. A short class gives no arrow.
 - `package` draws each class of the source as a box with its kind and its name. A line with a diamond goes from a class to each class in it.
@@ -1976,10 +1980,14 @@ The parser skips each construct below. It reports one warning for each kind, wit
   - Each number is a number token with an optional sign. An expression in the place of a number makes the placement unreadable. So does a number above 1 000 000.
   - The centre of the component is the middle of the extent plus the origin. The reader ignores each other argument, for example `rotation`.
   - A component with no readable placement and no `connect` is not drawn. One warning gives the count.
-  - A `connect` to a component with no readable placement rejects with `E_INPUT`.
+  - A class where no component has a readable placement rejects with `E_INPUT`.
+  - A `connect` to a component with no readable placement rejects with `E_INPUT`. So does a `connect` to a name that the class does not declare.
   - The engine multiplies each centre by one factor, so the positions keep their proportions. The y axis goes up, as in a Modelica tool.
   - The factor is the smallest one that separates the estimated boxes of each two nodes. An estimated box comes from the length of the label.
-  - The factor has an upper bound that keeps the drawing below 20 000 points on each side. Two components at one position stay one on the other, with a warning.
+  - A node shows its label only. A line ends at the border of the node, and the two ports are labels at the ends of the line.
+  - The cause is that `neato` does not cut a line at a field of a node.
+  - The factor has an upper bound that keeps the centres in a square of 20 000 points (`MAX_DRAWING_SIDE`). Two components at one position stay one on the other.
+  - One warning tells the user when the bound cuts the factor, and when two components have one position.
   - The layout engine `neato` of Graphviz draws the nodes at the fixed positions. The frame of the class is not drawn, and the name of the class is the title of the drawing.
 
 #### Modelica outputs
