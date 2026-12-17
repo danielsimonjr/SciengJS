@@ -1,0 +1,772 @@
+{
+  "mutants": [
+    {
+      "id": "bd-1",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "const DECIMAL = /^[+-]?",
+      "replacement": "const DECIMAL = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "bd-2",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[eE][+-]?[0-9]+)?$/;",
+      "replacement": "(?:[eE][+-]?[0-9]+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-3",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "const DECIMAL = /^[+-]?",
+      "replacement": "const DECIMAL = /^-?",
+      "equivalent": null
+    },
+    {
+      "id": "bd-4",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[0-9]+(?:\\.[0-9]*)?|",
+      "replacement": "(?:[0-9]+(?:\\.[0-9]+)?|",
+      "equivalent": null
+    },
+    {
+      "id": "bd-5",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)",
+      "replacement": "(?:[0-9]+(?:\\.[0-9]*)?)",
+      "equivalent": null
+    },
+    {
+      "id": "bd-6",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[0-9]+(?:\\.[0-9]*)?|",
+      "replacement": "(?:[0-9]*(?:\\.[0-9]*)?|",
+      "equivalent": null
+    },
+    {
+      "id": "bd-7",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[eE][+-]?[0-9]+)?$/;",
+      "replacement": "(?:e[+-]?[0-9]+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-8",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[eE][+-]?[0-9]+)?$/;",
+      "replacement": "(?:[eE][0-9]+)?$/;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-9",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "(?:[eE][+-]?[0-9]+)?$/;",
+      "replacement": "(?:[eE][+-]?[0-9]*)?$/;",
+      "equivalent": "The pattern then takes a text with an exponent letter and no digit, such as 1e. Number gives NaN for that text, and the finite check gives undefined, as before."
+    },
+    {
+      "id": "bd-10",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (text.length > MAX_BPMN_NUMBER || !DECIMAL.test(text)) return undefined;",
+      "replacement": "  if (text.length >= MAX_BPMN_NUMBER || !DECIMAL.test(text)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-11",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (text.length > MAX_BPMN_NUMBER || !DECIMAL.test(text)) return undefined;",
+      "replacement": "  if (!DECIMAL.test(text)) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-12",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (text.length > MAX_BPMN_NUMBER || !DECIMAL.test(text)) return undefined;",
+      "replacement": "  if (text.length > MAX_BPMN_NUMBER) return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-13",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  return Number.isFinite(value) ? value : undefined;",
+      "replacement": "  return value;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-14",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "export const MAX_BPMN_NUMBER = 32;",
+      "replacement": "export const MAX_BPMN_NUMBER = 33;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-15",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "export const MAX_BPMN_COORDINATE = 1000000;",
+      "replacement": "export const MAX_BPMN_COORDINATE = 10000000;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-16",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "export const MAX_BPMN_PAGE = 20000;",
+      "replacement": "export const MAX_BPMN_PAGE = 20001;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-17",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "export const BPMNDI_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/DI\";",
+      "replacement": "export const BPMNDI_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/MODEL\";",
+      "equivalent": null
+    },
+    {
+      "id": "bd-18",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "export const DC_NAMESPACE = \"http://www.omg.org/spec/DD/20100524/DC\";",
+      "replacement": "export const DC_NAMESPACE = \"http://www.omg.org/spec/DD/20100524/DI\";",
+      "equivalent": null
+    },
+    {
+      "id": "bd-19",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "export const DI_NAMESPACE = \"http://www.omg.org/spec/DD/20100524/DI\";",
+      "replacement": "export const DI_NAMESPACE = \"http://www.omg.org/spec/DD/20100524/DC\";",
+      "equivalent": null
+    },
+    {
+      "id": "bd-20",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "element.namespace === BPMNDI_NAMESPACE && element.local === local;",
+      "replacement": "element.local === local;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-21",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "child.namespace === DC_NAMESPACE && child.local === \"Bounds\"",
+      "replacement": "child.local === \"Bounds\"",
+      "equivalent": null
+    },
+    {
+      "id": "bd-22",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "item.namespace === DI_NAMESPACE && item.local === \"waypoint\"",
+      "replacement": "item.local === \"waypoint\"",
+      "equivalent": null
+    },
+    {
+      "id": "bd-23",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "if (!isDi(child, \"BPMNDiagram\")) stack.push(child);",
+      "replacement": "stack.push(child);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-24",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (diagrams.length > 1) warnings.push(",
+      "replacement": "  if (diagrams.length > 2) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-25",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (diagrams.length > 1) warnings.push(",
+      "replacement": "  if (diagrams.length > 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-26",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  const plane = diagrams[0]!.children",
+      "replacement": "  const plane = diagrams[diagrams.length - 1]!.children",
+      "equivalent": null
+    },
+    {
+      "id": "bd-27",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (text === undefined) return fail(element, `the ${element.local} has no ${attribute}`);\n    const value = readDecimal(text);",
+      "replacement": "    const value = readDecimal(text ?? \"0\");",
+      "equivalent": null
+    },
+    {
+      "id": "bd-28",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "the ${attribute} \"${shownName(text)}\" of the ${element.local} is not a decimal number",
+      "replacement": "the ${attribute} \"${text}\" of the ${element.local} is not a decimal number",
+      "equivalent": null
+    },
+    {
+      "id": "bd-29",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (Math.abs(value) > MAX_BPMN_COORDINATE) limit(",
+      "replacement": "    if (value > MAX_BPMN_COORDINATE) limit(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-30",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (Math.abs(value) > MAX_BPMN_COORDINATE) limit(",
+      "replacement": "    if (Math.abs(value) >= MAX_BPMN_COORDINATE) limit(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-31",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (Math.abs(value) > MAX_BPMN_COORDINATE) limit(",
+      "replacement": "    if (Math.abs(value) > MAX_BPMN_COORDINATE) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-32",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (!(value > 0)) fail(",
+      "replacement": "    if (value < 0) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-33",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "{ x: number(element, \"x\"), y: number(element, \"y\"), width: side(element, \"width\"), height: side(element, \"height\") };",
+      "replacement": "{ x: number(element, \"y\"), y: number(element, \"x\"), width: side(element, \"width\"), height: side(element, \"height\") };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-34",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "width: side(element, \"width\"), height: side(element, \"height\") };",
+      "replacement": "width: number(element, \"width\"), height: side(element, \"height\") };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-35",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "width: side(element, \"width\"), height: side(element, \"height\") };",
+      "replacement": "width: side(element, \"width\"), height: number(element, \"height\") };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-36",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "width: side(element, \"width\"), height: side(element, \"height\") };",
+      "replacement": "width: side(element, \"height\"), height: side(element, \"width\") };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-37",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    return element === undefined ? undefined : bounds(element);",
+      "replacement": "    return element === undefined ? undefined : bounds(parent);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-38",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (text !== \"true\" && text !== \"false\") fail(",
+      "replacement": "    if (text !== \"true\") fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-39",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (text !== \"true\" && text !== \"false\") fail(",
+      "replacement": "    if (text !== \"false\") fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-40",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    return text === \"true\";\n  };",
+      "replacement": "    return true;\n  };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-41",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (text === undefined) return missing;",
+      "replacement": "    if (text === undefined) return !missing;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-42",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (id === undefined) return fail(element, `the ${element.local} has no bpmnElement`);\n",
+      "replacement": "    if (id === undefined) return undefined;\n",
+      "equivalent": null
+    },
+    {
+      "id": "bd-43",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (found === undefined && !ids.has(id)) fail(",
+      "replacement": "    if (found === undefined) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-44",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (found === undefined && !ids.has(id)) fail(",
+      "replacement": "    if (found === undefined && ids.has(id)) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-45",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (planeElement !== undefined && !ids.has(planeElement)) fail(",
+      "replacement": "    if (planeElement !== undefined && ids.has(planeElement)) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-46",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (box === undefined) return fail(child, \"the BPMNShape has no Bounds\");",
+      "replacement": "        if (box === undefined) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-47",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "expanded: flag(child, \"isExpanded\", false), horizontal: flag(child, \"isHorizontal\", true) };",
+      "replacement": "expanded: flag(child, \"isExpanded\", true), horizontal: flag(child, \"isHorizontal\", true) };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-48",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "expanded: flag(child, \"isExpanded\", false), horizontal: flag(child, \"isHorizontal\", true) };",
+      "replacement": "expanded: flag(child, \"isExpanded\", false), horizontal: flag(child, \"isHorizontal\", false) };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-49",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "expanded: flag(child, \"isExpanded\", false), horizontal: flag(child, \"isHorizontal\", true) };",
+      "replacement": "expanded: flag(child, \"isHorizontal\", false), horizontal: flag(child, \"isExpanded\", true) };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-50",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (text !== undefined) shape.label = text;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-51",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (text !== undefined) edge.label = text;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-52",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (found.kind !== \"shape\") fail(child, `the BPMNShape names the flow \"${id}\"`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-53",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (shapes[found.index] !== undefined) fail(child, `two shapes of the plane name the element \"${id}\"`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-54",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (points.length < 2) fail(",
+      "replacement": "        if (points.length < 1) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-55",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (found.kind === \"shape\") fail(child, `the BPMNEdge names the element \"${id}\", which is not a flow`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-56",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        const list = found.kind === \"flow\" ? flows : messages;",
+      "replacement": "        const list = found.kind === \"flow\" ? messages : flows;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-57",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (list[found.index] !== undefined) fail(child, `two edges of the plane name the flow \"${id}\"`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-58",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (found === undefined) continue;\n        if (found.kind !== \"shape\")",
+      "replacement": "        if (found.kind !== \"shape\")",
+      "equivalent": null
+    },
+    {
+      "id": "bd-59",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (found === undefined) continue;\n        if (found.kind === \"shape\")",
+      "replacement": "        if (found.kind === \"shape\")",
+      "equivalent": null
+    },
+    {
+      "id": "bd-60",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        hidden += 1;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-61",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        closed.add(node.key);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-62",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        shapes[node.key] = undefined;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-63",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        if (shape !== undefined) have += 1;\n      }\n      if (node.nodes",
+      "replacement": "        have += 1;\n      }\n      if (node.nodes",
+      "equivalent": null
+    },
+    {
+      "id": "bd-64",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "count(node.nodes, inClosed || (shape !== undefined && !shape.expanded));",
+      "replacement": "count(node.nodes, inClosed || shape === undefined || !shape.expanded);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-65",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "count(node.nodes, inClosed || (shape !== undefined && !shape.expanded));",
+      "replacement": "count(node.nodes, shape !== undefined && !shape.expanded);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-66",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "count(node.nodes, inClosed || (shape !== undefined && !shape.expanded));",
+      "replacement": "count(node.nodes, inClosed);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-67",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "      if (shapes[frame.key] !== undefined) have += 1;\n      countFrames(frame.frames);",
+      "replacement": "      have += 1;\n      countFrames(frame.frames);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-68",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "      countFrames(frame.frames);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-69",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "      if (closed.has(flow.source) || closed.has(flow.target)) {",
+      "replacement": "      if (closed.has(flow.source) && closed.has(flow.target)) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-70",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "        edges[index] = undefined;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-71",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "      if (edges[index] !== undefined) have += 1;",
+      "replacement": "      have += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-72",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  countEdges(model.messages ?? [], messages);\n  if (have",
+      "replacement": "  if (have",
+      "equivalent": null
+    },
+    {
+      "id": "bd-73",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  countEdges(model.flows, flows);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-74",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (have < need) {",
+      "replacement": "  if (have <= need) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-75",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (hidden > 0) warnings.push(",
+      "replacement": "  if (hidden >= 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "bd-76",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "${hidden === 1 ? \"element\" : \"elements\"} in it",
+      "replacement": "${hidden === 2 ? \"element\" : \"elements\"} in it",
+      "equivalent": null
+    },
+    {
+      "id": "bd-77",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    left = Math.min(left, box.x);",
+      "replacement": "    left = Math.max(left, box.x);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-78",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    top = Math.min(top, box.y);",
+      "replacement": "    top = Math.max(top, box.y);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-79",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    right = Math.max(right, box.x + box.width);",
+      "replacement": "    right = Math.max(right, box.x);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-80",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    bottom = Math.max(bottom, box.y + box.height);",
+      "replacement": "    bottom = Math.max(bottom, box.y);",
+      "equivalent": null
+    },
+    {
+      "id": "bd-81",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    grow(shape?.label);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-82",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    grow(edge?.label);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-83",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    for (const point of edge?.points ?? []) grow({ x: point.x, y: point.y, width: 0, height: 0 });\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-84",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "width: right - left, height: bottom - top };",
+      "replacement": "width: right, height: bottom - top };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-85",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "width: right - left, height: bottom - top };",
+      "replacement": "width: right - left, height: bottom };",
+      "equivalent": null
+    },
+    {
+      "id": "bd-86",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (page.width > MAX_BPMN_PAGE || page.height > MAX_BPMN_PAGE) {",
+      "replacement": "  if (page.width > MAX_BPMN_PAGE && page.height > MAX_BPMN_PAGE) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-87",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (page.width > MAX_BPMN_PAGE || page.height > MAX_BPMN_PAGE) {",
+      "replacement": "  if (page.width >= MAX_BPMN_PAGE || page.height > MAX_BPMN_PAGE) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-88",
+      "file": "src/bpmn/di.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "  if (page.width > MAX_BPMN_PAGE || page.height > MAX_BPMN_PAGE) {",
+      "replacement": "  if (page.width > MAX_BPMN_PAGE || page.height >= MAX_BPMN_PAGE) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-89",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "child.namespace === BPMNDI_NAMESPACE && child.local === \"BPMNDiagram\")) {",
+      "replacement": "child.local === \"BPMNDiagram\")) {",
+      "equivalent": null
+    },
+    {
+      "id": "bd-90",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "      if (id !== undefined && !laneKeys.has(id)) laneKeys.set(id, key);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-91",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    for (const map of [laneKeys, pools, keys]) for",
+      "replacement": "    for (const map of [laneKeys, keys]) for",
+      "equivalent": null
+    },
+    {
+      "id": "bd-92",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    messageElements.forEach((element, index) => targets.set(xmlAttribute(element, \"id\") ?? \"\", { kind: \"message\", index }));\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-93",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    targets.delete(\"\");\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-94",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    if (read.diagram !== undefined) model.diagram = read.diagram;",
+      "replacement": "    model.diagram = read.diagram!;",
+      "equivalent": null
+    },
+    {
+      "id": "bd-95",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    warnings.push(...read.warnings);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bd-96",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/bpmn-di.test.ts",
+      "original": "    throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, position);",
+      "replacement": "    throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { line: position.line });",
+      "equivalent": null
+    }
+  ]
+}

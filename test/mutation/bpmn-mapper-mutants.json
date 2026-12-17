@@ -9,14 +9,6 @@
       "equivalent": null
     },
     {
-      "id": "bm-2",
-      "file": "src/bpmn/model.ts",
-      "test": "test/unit/bpmn-model.test.ts",
-      "original": "const DIAGRAM_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/DI\";",
-      "replacement": "const DIAGRAM_NAMESPACE = \"http://www.omg.org/spec/BPMN/20100524/MODEL\";",
-      "equivalent": null
-    },
-    {
       "id": "bm-3",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
@@ -132,16 +124,8 @@
       "id": "bm-17",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "  if (processes.length > 1) warnings.push(",
-      "replacement": "  if (processes.length > 2) warnings.push(",
-      "equivalent": null
-    },
-    {
-      "id": "bm-18",
-      "file": "src/bpmn/model.ts",
-      "test": "test/unit/bpmn-model.test.ts",
-      "original": "child.namespace === DIAGRAM_NAMESPACE && child.local === \"BPMNDiagram\"",
-      "replacement": "child.local === \"BPMNDiagram\"",
+      "original": "  if (!pooled && processes.length > 1) warnings.push(",
+      "replacement": "  if (!pooled && processes.length > 2) warnings.push(",
       "equivalent": null
     },
     {
@@ -164,31 +148,31 @@
       "id": "bm-21",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "        if (known && local === \"laneSet\") lanes = true;",
-      "replacement": "        if (local === \"laneSet\") lanes = true;",
+      "original": "        if (known && local === \"laneSet\") {",
+      "replacement": "        if (local === \"laneSet\") {",
       "equivalent": null
     },
     {
       "id": "bm-22",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "        else if (!known || !NO_SHAPE.has(local)) {",
-      "replacement": "        else if (!NO_SHAPE.has(local)) {",
+      "original": "        } else if (!known || !NO_SHAPE.has(local)) skip(child, \"process\");",
+      "replacement": "        } else if (!NO_SHAPE.has(local)) skip(child, \"process\");",
       "equivalent": null
     },
     {
       "id": "bm-23",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "          const name = `{${child.namespace}}${local}`;",
-      "replacement": "          const name = local;",
+      "original": "    const name = `${place}{${child.namespace}}${child.local}`;",
+      "replacement": "    const name = `${place}${child.local}`;",
       "equivalent": null
     },
     {
       "id": "bm-24",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "          else entry.count += 1;\n",
+      "original": "    else entry.count += 1;\n",
       "replacement": "",
       "equivalent": null
     },
@@ -204,8 +188,8 @@
       "id": "bm-26",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "`the id \"${shownName(id)}\" is on two",
-      "replacement": "`the id \"${id}\" is on two",
+      "original": "`the id \"${shownName(id)}\" is on two elements",
+      "replacement": "`the id \"${id}\" is on two elements",
       "equivalent": null
     },
     {
@@ -228,7 +212,7 @@
       "id": "bm-29",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "      if (kind === \"subprocess\") node.nodes = readContainer(child);",
+      "original": "      if (kind === \"subprocess\") node.nodes = readContainer(child, undefined, owner);",
       "replacement": "      if (kind === \"subprocess\") node.nodes = [];",
       "equivalent": null
     },
@@ -260,16 +244,16 @@
       "id": "bm-33",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "    if (key === undefined) return fail(element, `the ${attribute} \"${shownName(id)}\" of the",
-      "replacement": "    if (key === undefined) return fail(element, `the ${attribute} \"${id}\" of the",
+      "original": "    if (key === undefined) return fail(element, `the ${attribute} \"${shownName(id)}\" of the ${element.local}",
+      "replacement": "    if (key === undefined) return fail(element, `the ${attribute} \"${id}\" of the ${element.local}",
       "equivalent": null
     },
     {
       "id": "bm-34",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "    source: reference(element, \"sourceRef\"),\n    target: reference(element, \"targetRef\"),",
-      "replacement": "    source: reference(element, \"targetRef\"),\n    target: reference(element, \"sourceRef\"),",
+      "original": "const flow = { source: reference(element, \"sourceRef\"), target: reference(element, \"targetRef\"),",
+      "replacement": "const flow = { source: reference(element, \"targetRef\"), target: reference(element, \"sourceRef\"),",
       "equivalent": null
     },
     {
@@ -278,14 +262,6 @@
       "test": "test/unit/bpmn-model.test.ts",
       "original": "host: reference(element, \"attachedToRef\") }));",
       "replacement": "host: reference(element, \"id\") }));",
-      "equivalent": null
-    },
-    {
-      "id": "bm-36",
-      "file": "src/bpmn/model.ts",
-      "test": "test/unit/bpmn-model.test.ts",
-      "original": "  if (lanes) warnings.push(\"the engine draws no lane\");\n",
-      "replacement": "",
       "equivalent": null
     },
     {
@@ -300,24 +276,24 @@
       "id": "bm-38",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "return { name: xmlAttribute(process, \"name\") ?? \"\", nodes,",
-      "replacement": "return { name: xmlAttribute(root, \"name\") ?? \"\", nodes,",
+      "original": "  let name = xmlAttribute(process, \"name\") ?? \"\";",
+      "replacement": "  let name = xmlAttribute(root, \"name\") ?? \"\";",
       "equivalent": null
     },
     {
       "id": "bm-39",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "      const id = xmlAttribute(child, \"id\");\n      if (id !== undefined) {",
-      "replacement": "      const id = xmlAttribute(child, \"id\") ?? \"\";\n      if (id !== undefined) {",
+      "original": "      const id = xmlAttribute(child, \"id\");\n      if (id !== undefined) {\n        if (keys.has(id))",
+      "replacement": "      const id = xmlAttribute(child, \"id\") ?? \"\";\n      if (id !== undefined) {\n        if (keys.has(id))",
       "equivalent": null
     },
     {
       "id": "bm-40",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-model.test.ts",
-      "original": "      const key = nextKey;\n      nextKey += 1;",
-      "replacement": "      const key = nextKey;\n      nextKey += 2;",
+      "original": "      nextKey += 1;\n      const id = xmlAttribute(child, \"id\");\n      if (id !== undefined) {\n        if (keys.has(id))",
+      "replacement": "      nextKey += 2;\n      const id = xmlAttribute(child, \"id\");\n      if (id !== undefined) {\n        if (keys.has(id))",
       "equivalent": null
     },
     {
@@ -444,8 +420,8 @@
       "id": "bm-56",
       "file": "src/bpmn/dot.ts",
       "test": "test/unit/bpmn-dot.test.ts",
-      "original": "flow.name === \"\" ? [] : [`label=${quoted(flow.name)}`]",
-      "replacement": "[`label=${quoted(flow.name)}`]",
+      "original": "edge(flow.source, flow.target, flow.name === \"\" ? [] : [`label=${quoted(flow.name)}`]);",
+      "replacement": "edge(flow.source, flow.target, [`label=${quoted(flow.name)}`]);",
       "equivalent": null
     },
     {

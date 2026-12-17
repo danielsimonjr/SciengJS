@@ -49,6 +49,111 @@
     "column": 25,
     "line": 4
   },
+  "di-bad-flag.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 11
+  },
+  "di-bad-number.bpmn": {
+    "code": "E_INPUT",
+    "column": 41,
+    "line": 11
+  },
+  "di-edge-missing-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 13
+  },
+  "di-edge-of-task.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 13
+  },
+  "di-exponent-range.bpmn": {
+    "code": "E_LIMIT",
+    "column": 69,
+    "line": 13
+  },
+  "di-label-bounds.bpmn": {
+    "code": "E_INPUT",
+    "column": 116,
+    "line": 13
+  },
+  "di-long-number.bpmn": {
+    "code": "E_INPUT",
+    "column": 41,
+    "line": 11
+  },
+  "di-missing-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 12
+  },
+  "di-negative-height.bpmn": {
+    "code": "E_INPUT",
+    "column": 41,
+    "line": 12
+  },
+  "di-no-bounds.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 12
+  },
+  "di-no-element.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 12
+  },
+  "di-no-height.bpmn": {
+    "code": "E_INPUT",
+    "column": 41,
+    "line": 11
+  },
+  "di-not-finite.bpmn": {
+    "code": "E_INPUT",
+    "column": 69,
+    "line": 13
+  },
+  "di-number-range.bpmn": {
+    "code": "E_LIMIT",
+    "column": 41,
+    "line": 12
+  },
+  "di-one-waypoint.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 13
+  },
+  "di-page-size.bpmn": {
+    "code": "E_LIMIT",
+    "column": 5,
+    "line": 10
+  },
+  "di-plane-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 10
+  },
+  "di-shape-of-flow.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 14
+  },
+  "di-two-edges.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 14
+  },
+  "di-two-shapes.bpmn": {
+    "code": "E_INPUT",
+    "column": 7,
+    "line": 13
+  },
+  "di-zero-width.bpmn": {
+    "code": "E_INPUT",
+    "column": 41,
+    "line": 11
+  },
   "doctype-entity-expansion.bpmn": {
     "code": "E_INPUT",
     "column": 1,
@@ -128,6 +233,46 @@
     "column": 5,
     "line": 6
   },
+  "flow-two-processes.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 14
+  },
+  "lane-missing-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 9
+  },
+  "lane-nested-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 9
+  },
+  "lane-two-lanes.bpmn": {
+    "code": "E_INPUT",
+    "column": 9,
+    "line": 11
+  },
+  "message-missing-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 7
+  },
+  "message-no-source.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 7
+  },
+  "message-no-target.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 7
+  },
+  "message-one-pool.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 7
+  },
   "mismatched-tag.bpmn": {
     "code": "E_INPUT",
     "column": 27,
@@ -152,6 +297,21 @@
     "code": "E_INPUT",
     "column": 1,
     "line": 1
+  },
+  "pool-duplicate-id.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 6
+  },
+  "pool-process-ref.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 6
+  },
+  "pool-shared-process.bpmn": {
+    "code": "E_INPUT",
+    "column": 5,
+    "line": 6
   },
   "processing-instruction.bpmn": {
     "code": "E_INPUT",

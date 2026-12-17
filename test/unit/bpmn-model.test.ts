@@ -173,16 +173,10 @@ describe("the BPMN mapper ignores what it does not draw", () => {
     expect(model.warnings).toEqual([]);
   });
 
-  test("a collaboration gives one warning, and the first process of the file is drawn", () => {
-    const model = readBpmn(
-      file(`<collaboration id="c"><participant processRef="p2"/><participant processRef="p1"/><messageFlow sourceRef="a" targetRef="b"/></collaboration><collaboration/><process id="p1" name="First"><task id="a"/></process><process id="p2" name="Second"><task id="b"/><task id="b2"/></process>`),
-    );
+  test("a second process gives one warning", () => {
+    const model = readBpmn(file(`<process name="First"><task id="a"/></process><process name="Second"><task id="b"/></process>`));
     expect(model.name).toBe("First");
-    expect(shape(model.nodes)).toEqual(["0:task:"]);
-    expect(model.warnings).toEqual([
-      "the file holds a collaboration; the engine draws no pool, no lane and no message flow, and it draws the first process",
-      "the file holds 2 processes; the engine draws the first process only",
-    ]);
+    expect(model.warnings).toEqual(["the file holds 2 processes; the engine draws the first process only"]);
   });
 
   test("the elements of a second process are not read", () => {
@@ -190,19 +184,9 @@ describe("the BPMN mapper ignores what it does not draw", () => {
     expect(model.warnings).toEqual(["the file holds 3 processes; the engine draws the first process only"]);
   });
 
-  test("a BPMNDiagram gives one warning", () => {
-    const model = readBpmn(file(`<process><task/></process><bpmndi:BPMNDiagram><bpmndi:BPMNPlane/></bpmndi:BPMNDiagram><bpmndi:BPMNDiagram/>`));
-    expect(model.warnings).toEqual(["the engine does not use the diagram positions of the file; the graph stage sets the layout"]);
-  });
-
   test("a BPMNDiagram of another namespace is not a diagram", () => {
     expect(readBpmn(file(`<process><task/></process><BPMNDiagram/>`)).warnings).toEqual([]);
     expect(readBpmn(file(`<process><task/></process><x:process xmlns:x="urn:x"/><x:collaboration xmlns:x="urn:x"/>`)).warnings).toEqual([]);
-  });
-
-  test("a lane set gives one warning, at each level", () => {
-    const model = readBpmn(process(`<laneSet><lane><flowNodeRef>a</flowNodeRef></lane></laneSet><task id="a"/><subProcess><laneSet/><task/></subProcess>`));
-    expect(model.warnings).toEqual(["the engine draws no lane"]);
   });
 
   test("each kind of element that the subset does not hold gives one warning with its count and its first line", () => {

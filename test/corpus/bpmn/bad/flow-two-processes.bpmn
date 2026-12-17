@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sequence flow goes from one process to another process. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI">
+  <bpmn:collaboration id="c">
+    <bpmn:participant id="pa" processRef="p"/>
+    <bpmn:participant id="pb" processRef="q"/>
+  </bpmn:collaboration>
+  <bpmn:process id="p">
+    <bpmn:task id="a" name="A"/>
+    <bpmn:subProcess id="s"><bpmn:task id="in"/></bpmn:subProcess>
+  </bpmn:process>
+  <bpmn:process id="q">
+    <bpmn:task id="b" name="B"/>
+    <bpmn:sequenceFlow sourceRef="b" targetRef="a"/>
+  </bpmn:process>
+</bpmn:definitions>
