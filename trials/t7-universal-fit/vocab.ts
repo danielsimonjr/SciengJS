@@ -85,7 +85,7 @@ export const VOCABS: Record<string, VocabDef> = {
   },
   wave: {
     name: "wave", version: 1, base: false,
-    request: { from: "number", to: "number", step: "number" },
+    request: { from: "number", to: "number", step: "number", signals: "array:string" },
     kinds: {
       dump: { props: { timescale: "quantity", start: "number", end: "number" }, children: ["wave:scope", "wave:variable", "wave:signal", "data:axis"] },
       scope: { props: { name: "text", kind: "text" }, children: ["wave:scope", "wave:variable"] },
@@ -118,10 +118,10 @@ export const VOCABS: Record<string, VocabDef> = {
       file: { props: { version: "int", release: "int", increment: "int", encoding: "text", majority: "text" }, children: ["data:attribute", "data:variable"] },
     },
   },
-  dmn: { name: "dmn", version: 1, base: false, data: { hitPolicy: "text", aggregation: "text", typeRef: "text" }, kinds: {} },
+  dmn: { name: "dmn", version: 1, base: false, request: { decision: "text" }, data: { hitPolicy: "text", aggregation: "text", typeRef: "text" }, kinds: {} },
   newick: { name: "newick", version: 1, base: false, data: { support: "number" }, kinds: {} },
   dxf: { name: "dxf", version: 1, base: false, data: { insunits: "int", colour: "int", frozen: "bool" }, kinds: {} },
-  sysml: { name: "sysml", version: 1, base: false, request: { view: "text" }, open: "text", kinds: {} },
+  sysml: { name: "sysml", version: 1, base: false, request: { view: "text", root: "text" }, open: "text", kinds: {} },
   modelica: { name: "modelica", version: 1, base: false, request: { view: "text" }, open: "text", kinds: {} },
   // open slots for the free attributes of a graph source (the schema holds them as a string map)
   dot: { name: "dot", version: 1, base: false, open: "text", kinds: {} },
