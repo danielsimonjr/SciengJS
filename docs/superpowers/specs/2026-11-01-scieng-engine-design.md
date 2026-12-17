@@ -522,6 +522,15 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
 - Input: LaTeX math. Output: standalone SVG with the glyphs as paths.
 - The `mhchem` extension handles `\ce{}`. Plain math never goes to the tex stage.
+- A formula with a tag (`\tag`, `\tag*`, or a tag in an `align`, a `gather` or a `multline`) gives a picture. A tag is not a fault of the source.
+  - The measure: for a tag, MathJax draws a table of full width. The outer `svg` element has the width `100%` and no `viewBox`. The attribute `data-mjx-viewBox` holds the box. The style holds `min-width`, the smallest width at which the formula and the tags do not touch.
+  - The measure: the outer element holds two inner `svg` elements. The first holds the formula, with `preserveAspectRatio="xMidYMid"`. The second holds the tags, with `preserveAspectRatio="xMaxYMid"`. Each one has a `viewBox` of width 1 and of the height of the outer box.
+  - The measure: the options `displayAlign`, `displayIndent`, `tags`, `tagSide` and `tagIndent` move the parts, and the width stays `100%`. The SVG output has no option that gives a fixed container width: a `containerWidth` in the call changes nothing.
+  - The measure: an `equation` environment gets no automatic number, because the option `tags` is `none`. Its SVG has a size, and the fix does not change it.
+  - The decision: the math stage draws the formula at the smallest width that MathJax states. The formula is at the center and each tag is at the right edge. The owner can change this decision.
+  - The stage changes each inner `svg` element into a group with a horizontal shift. The result holds one `svg` element, a `viewBox` in glyph units and a size in pixels, as each other math picture does.
+  - The stage reads the layout strictly. A layout that the stage does not know rejects with `E_UNSUPPORTED`, and the message names `\tag`. No tag gives `E_INTERNAL`.
+  - The options of MathJax do not change, so a formula with no tag keeps its bytes.
 
 #### MathML
 
@@ -571,7 +580,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - The output does not show a glyph that the math font does not hold. Only the SVG output finds that fault.
 - The pair takes no option.
 - A test reads each output of the corpus with the strict XML reader and with the MathML checker of the input.
-  - A source with `\tag` gives `mlabeledtr`, which the input does not read. The SVG of such a source has no size, so the `svg` pair rejects it.
+  - A source with `\tag` gives `mlabeledtr`, which the input does not read. The `svg` pair draws such a source at the smallest width of MathJax.
 
 ##### The input `mathml`
 
