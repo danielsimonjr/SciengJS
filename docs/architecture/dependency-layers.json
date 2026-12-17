@@ -1260,6 +1260,12 @@
             ]
           },
           {
+            "file": "../scxml/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../newick/backend-svg.ts",
             "imports": [
               "*"
@@ -2202,6 +2208,12 @@
           },
           {
             "file": "../bpmn/model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../scxml/model.ts",
             "imports": [
               "*"
             ]
@@ -11668,6 +11680,421 @@
         ]
       }
     },
+    "scxml": {
+      "src/scxml/backend-json.ts": {
+        "description": "Renders one SCXML source to json: the graph schema, with the states, the initial nodes, the transitions and the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "joinWarnings",
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readScxml"
+            ]
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "scxmlToGraph"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/scxml/backend-pdf.ts": {
+        "description": "backend-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderScxmlSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/scxml/backend-png.ts": {
+        "description": "Renders one SCXML source to PNG: the SVG of the chart, then the raster stage. The option scale multiplies the pixel",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "renderSvgStageToPng"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderScxmlSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/scxml/backend-svg.ts": {
+        "description": "backend-svg module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderScxmlSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/scxml/dot.ts": {
+        "description": "The DOT writer of the SCXML stage. Each identifier of the DOT text is a number of the engine. Each id and each label",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "escapeDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "ScxmlModel",
+              "ScxmlState"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "ENTRY_ROW",
+          "EXIT_ROW",
+          "transitionLabel",
+          "scxmlToDot"
+        ],
+        "functions": [
+          "transitionLabel",
+          "scxmlToDot"
+        ],
+        "constants": [
+          "ENTRY_ROW",
+          "EXIT_ROW"
+        ]
+      },
+      "src/scxml/index.ts": {
+        "description": "The public surface of the SCXML stage. The surface holds the mapper of the State Chart XML subset, the DOT writer,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readScxml",
+              "MAX_SCXML_ARROWS",
+              "MAX_SCXML_ID",
+              "MAX_SCXML_LABEL",
+              "MAX_SCXML_STATES",
+              "SCXML_NAMESPACE",
+              "ScxmlModel",
+              "ScxmlState",
+              "ScxmlStateKind",
+              "ScxmlTransition"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "scxmlToDot",
+              "transitionLabel",
+              "ENTRY_ROW",
+              "EXIT_ROW"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./structure.ts",
+            "imports": [
+              "scxmlToGraph",
+              "CHART_INITIAL"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./render.ts",
+            "imports": [
+              "renderScxmlSvg",
+              "ScxmlSvg"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readScxml",
+          "MAX_SCXML_ARROWS",
+          "MAX_SCXML_ID",
+          "MAX_SCXML_LABEL",
+          "MAX_SCXML_STATES",
+          "SCXML_NAMESPACE",
+          "ScxmlModel",
+          "ScxmlState",
+          "ScxmlStateKind",
+          "ScxmlTransition",
+          "scxmlToDot",
+          "transitionLabel",
+          "ENTRY_ROW",
+          "EXIT_ROW",
+          "scxmlToGraph",
+          "CHART_INITIAL",
+          "renderScxmlSvg",
+          "ScxmlSvg"
+        ],
+        "reExported": [
+          "readScxml",
+          "MAX_SCXML_ARROWS",
+          "MAX_SCXML_ID",
+          "MAX_SCXML_LABEL",
+          "MAX_SCXML_STATES",
+          "SCXML_NAMESPACE",
+          "ScxmlModel",
+          "ScxmlState",
+          "ScxmlStateKind",
+          "ScxmlTransition",
+          "scxmlToDot",
+          "transitionLabel",
+          "ENTRY_ROW",
+          "EXIT_ROW",
+          "scxmlToGraph",
+          "CHART_INITIAL",
+          "renderScxmlSvg",
+          "ScxmlSvg"
+        ]
+      },
+      "src/scxml/model.ts": {
+        "description": "The SCXML mapper. It reads the tree of the XML reader and gives the model of one state chart: the states with their",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "shownName",
+              "xmlAttribute",
+              "xmlLines",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "SCXML_NAMESPACE",
+          "MAX_SCXML_STATES",
+          "MAX_SCXML_ARROWS",
+          "MAX_SCXML_ID",
+          "MAX_SCXML_LABEL",
+          "readScxml"
+        ],
+        "interfaces": [
+          "ScxmlState",
+          "ScxmlTransition",
+          "ScxmlModel"
+        ],
+        "functions": [
+          "readScxml"
+        ],
+        "constants": [
+          "SCXML_NAMESPACE",
+          "MAX_SCXML_STATES",
+          "MAX_SCXML_ARROWS",
+          "MAX_SCXML_ID",
+          "MAX_SCXML_LABEL"
+        ]
+      },
+      "src/scxml/render.ts": {
+        "description": "Renders one SCXML source to SVG: the XML reader, the mapper, the DOT writer, then the graph stage with its",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../graph/dot.ts",
+            "imports": [
+              "dotToSvg"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "scxmlToDot"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "readScxml"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderScxmlSvg"
+        ],
+        "interfaces": [
+          "ScxmlSvg"
+        ],
+        "functions": [
+          "renderScxmlSvg"
+        ]
+      },
+      "src/scxml/structure.ts": {
+        "description": "The graph of a state chart. Each state is a node, and each initial dot is a node of the kind `initial`. Each state",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "GraphEdge",
+              "GraphGroup",
+              "GraphNode",
+              "GraphStructure"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "transitionLabel"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "ScxmlModel",
+              "ScxmlState"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "CHART_INITIAL",
+          "scxmlToGraph"
+        ],
+        "functions": [
+          "scxmlToGraph"
+        ],
+        "constants": [
+          "CHART_INITIAL"
+        ]
+      }
+    },
     "structure": {
       "src/structure/schemas.ts": {
         "description": "The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the",
@@ -15177,6 +15604,20 @@
       "files": [
         "src/raster/index.ts",
         "src/raster/warnings.ts"
+      ]
+    },
+    {
+      "name": "Scxml",
+      "files": [
+        "src/scxml/backend-json.ts",
+        "src/scxml/backend-pdf.ts",
+        "src/scxml/backend-png.ts",
+        "src/scxml/backend-svg.ts",
+        "src/scxml/dot.ts",
+        "src/scxml/index.ts",
+        "src/scxml/model.ts",
+        "src/scxml/render.ts",
+        "src/scxml/structure.ts"
       ]
     },
     {

@@ -1,0 +1,10 @@
+<!-- An initial child holds two transitions. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="a">
+    <initial>
+      <transition target="b"/>
+      <transition target="b"/>
+    </initial>
+    <state id="b"/>
+  </state>
+</scxml>

@@ -1,0 +1,7 @@
+<!-- The type of a history state is not shallow or deep. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="a">
+    <history id="h" type="full"/>
+    <state id="b"/>
+  </state>
+</scxml>

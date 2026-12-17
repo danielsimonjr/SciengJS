@@ -15,7 +15,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "fits"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "cad", "fits"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits";
@@ -125,6 +125,12 @@ const checkBpmnSource: StageCheck = async (source, _limits, findings) => {
   findings.warnings.push(...readBpmn(source).warnings);
 };
 
+/** The XML reader and the SCXML mapper read the source and check each reference. The reader stops at the first fault. The check draws nothing. */
+const checkScxmlSource: StageCheck = async (source, _limits, findings) => {
+  const { readScxml } = await import("../scxml/model.ts");
+  findings.warnings.push(...readScxml(source).warnings);
+};
+
 /** The Touchstone reader reads the source with the default options and builds the figure. The check draws nothing. */
 const checkTouchstoneSource: StageCheck = async (source, _limits, findings) => {
   const { touchstoneToFigure } = await import("../plot/touchstone.ts");
@@ -201,6 +207,7 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   jcamp: checkJcampSource,
   sysml: checkSysmlSource,
   bpmn: checkBpmnSource,
+  scxml: checkScxmlSource,
   touchstone: checkTouchstoneSource,
   newick: checkNewickSource,
   wavedrom: checkWavedromSource,

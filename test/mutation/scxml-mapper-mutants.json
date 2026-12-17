@@ -1,0 +1,828 @@
+{
+  "mutants": [
+    {
+      "id": "sm-1",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "export const ENTRY_ROW = \"entry / ...\";",
+      "replacement": "export const ENTRY_ROW = \"entry\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-2",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "export const EXIT_ROW = \"exit / ...\";",
+      "replacement": "export const EXIT_ROW = \"exit\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-3",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "width=0.25, label=\"\"';",
+      "replacement": "width=0.3, label=\"\"';",
+      "equivalent": null
+    },
+    {
+      "id": "sm-4",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "shape=doublecircle, style=filled",
+      "replacement": "shape=circle, style=filled",
+      "equivalent": null
+    },
+    {
+      "id": "sm-5",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "return escapeDot(text).replace(/&/g, \"&amp;\")",
+      "replacement": "return text.replace(/&/g, \"&amp;\")",
+      "equivalent": null
+    },
+    {
+      "id": "sm-6",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": ".replace(/&/g, \"&amp;\")",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-7",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": ".replace(/\\r\\n?|\\n/g, \"\\\\n\")",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-8",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": ".replace(/\\t/g, \" \");\n}\n\n/** The quoted label of a state",
+      "replacement": ";\n}\n\n/** The quoted label of a state",
+      "equivalent": null
+    },
+    {
+      "id": "sm-9",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "state.entry ? ENTRY_ROW : \"\", state.exit ? EXIT_ROW : \"\"];",
+      "replacement": "state.exit ? ENTRY_ROW : \"\", state.entry ? EXIT_ROW : \"\"];",
+      "equivalent": null
+    },
+    {
+      "id": "sm-10",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const rows = [escaped(state.id), state.entry",
+      "replacement": "const rows = [state.id, state.entry",
+      "equivalent": null
+    },
+    {
+      "id": "sm-11",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "rows.filter((row) => row !== \"\").join(\"\\\\n\")",
+      "replacement": "rows.join(\"\\\\n\")",
+      "equivalent": null
+    },
+    {
+      "id": "sm-12",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "rows.filter((row) => row !== \"\").join(\"\\\\n\")",
+      "replacement": "rows.filter((row) => row !== \"\").join(\" \")",
+      "equivalent": null
+    },
+    {
+      "id": "sm-13",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "return [event, cond === \"\" ? \"\" : `[${cond}]`]",
+      "replacement": "return [event, `[${cond}]`]",
+      "equivalent": null
+    },
+    {
+      "id": "sm-14",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "return [event, cond === \"\" ? \"\" : `[${cond}]`]",
+      "replacement": "return [event, cond]",
+      "equivalent": null
+    },
+    {
+      "id": "sm-15",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": ".filter((part) => part !== \"\").join(\" \");",
+      "replacement": ".join(\" \");",
+      "equivalent": null
+    },
+    {
+      "id": "sm-16",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": ".filter((part) => part !== \"\").join(\" \");",
+      "replacement": ".filter((part) => part !== \"\").join(\"\");",
+      "equivalent": null
+    },
+    {
+      "id": "sm-17",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "return [event, cond === \"\" ? \"\" : `[${cond}]`]",
+      "replacement": "return [cond === \"\" ? \"\" : `[${cond}]`, event]",
+      "equivalent": null
+    },
+    {
+      "id": "sm-18",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "return `${id} [style=\"rounded,dashed\", label=${label}];`;",
+      "replacement": "return `${id} [label=${label}];`;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-19",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "${label === '\"\"' ? \"\" : `, xlabel=${label}`}",
+      "replacement": "${`, xlabel=${label}`}",
+      "equivalent": null
+    },
+    {
+      "id": "sm-20",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "label=\"${state.deep ? \"H*\" : \"H\"}\"",
+      "replacement": "label=\"${state.deep ? \"H\" : \"H*\"}\"",
+      "equivalent": null
+    },
+    {
+      "id": "sm-21",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "label=\"${state.deep ? \"H*\" : \"H\"}\"",
+      "replacement": "label=\"H\"",
+      "equivalent": null
+    },
+    {
+      "id": "sm-22",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "\"  rankdir=TB;\"",
+      "replacement": "\"  rankdir=LR;\"",
+      "equivalent": null
+    },
+    {
+      "id": "sm-23",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "\"  compound=true;\", ",
+      "replacement": "\"  compound=false;\", ",
+      "equivalent": null
+    },
+    {
+      "id": "sm-24",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "if (model.name !== \"\") out.push",
+      "replacement": "if (model.name === \"\") out.push",
+      "equivalent": null
+    },
+    {
+      "id": "sm-25",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "out.push(`  label=\"${escaped(model.name)}\";`",
+      "replacement": "out.push(`  label=\"${model.name}\";`",
+      "equivalent": null
+    },
+    {
+      "id": "sm-26",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "model.initial.map((to) => ({ dot: \"i\", to, label: \"\" }));",
+      "replacement": "model.initial.slice(0, 1).map((to) => ({ dot: \"i\", to, label: \"\" }));",
+      "equivalent": null
+    },
+    {
+      "id": "sm-27",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "      for (const to of state.initial) arrows.push({ dot: `i${state.key}`, to, label: \"\" });\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-28",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "      collect(state.children);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-29",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "for (const to of transition.targets.length === 0 ? [transition.source] : transition.targets) arrows.push",
+      "replacement": "for (const to of transition.targets) arrows.push",
+      "equivalent": null
+    },
+    {
+      "id": "sm-30",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "for (const to of transition.targets.length === 0 ? [transition.source] : transition.targets) arrows.push",
+      "replacement": "for (const to of transition.targets.length === 0 ? [transition.source] : transition.targets.slice(0, 1)) arrows.push",
+      "equivalent": null
+    },
+    {
+      "id": "sm-31",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "arrows.push({ from: transition.source, to, label });",
+      "replacement": "arrows.push({ from: to, to: transition.source, label });",
+      "equivalent": null
+    },
+    {
+      "id": "sm-32",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const isCluster = (state: ScxmlState): boolean => state.children.length > 0;",
+      "replacement": "const isCluster = (state: ScxmlState): boolean => state.children.length > 1;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-33",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key > outer.key && inner.key <= outer.last;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-34",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key >= outer.key && inner.key < outer.last;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-35",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key >= outer.key;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-36",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "inner.key >= outer.key && inner.key <= outer.last;",
+      "replacement": "inner.key <= outer.last;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-37",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const attributes = arrow.label === \"\" ? [] : [`label=\"${escaped(arrow.label)}\"`];",
+      "replacement": "const attributes = [`label=\"${escaped(arrow.label)}\"`];",
+      "equivalent": null
+    },
+    {
+      "id": "sm-38",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "[`label=\"${escaped(arrow.label)}\"`];",
+      "replacement": "[`label=\"${arrow.label}\"`];",
+      "equivalent": null
+    },
+    {
+      "id": "sm-39",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const clip = !within(head, tail);",
+      "replacement": "const clip = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-40",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const clip = !within(head, tail);",
+      "replacement": "const clip = false;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-41",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const clip = !within(head, tail);",
+      "replacement": "const clip = !within(tail, head);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-42",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "anchors.set(tail.key, anchors.get(tail.key) === true || !clip);",
+      "replacement": "anchors.set(tail.key, !clip);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-43",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "anchors.set(tail.key, anchors.get(tail.key) === true || !clip);",
+      "replacement": "anchors.set(tail.key, anchors.get(tail.key) === true);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-44",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "      if (clip) attributes.push(`ltail=cluster_${tail.key}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-45",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "attributes.push(`ltail=cluster_${tail.key}`);",
+      "replacement": "attributes.push(`lhead=cluster_${tail.key}`);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-46",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "if (tail !== undefined && isCluster(tail)) {",
+      "replacement": "if (tail !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "sm-47",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "    if (isCluster(head)) {",
+      "replacement": "    if (true) {",
+      "equivalent": null
+    },
+    {
+      "id": "sm-48",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const clip = tail === undefined || !within(tail, head);",
+      "replacement": "const clip = tail === undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-49",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const clip = tail === undefined || !within(tail, head);",
+      "replacement": "const clip = true;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-50",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "const clip = tail === undefined || !within(tail, head);",
+      "replacement": "const clip = tail !== undefined && !within(tail, head);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-51",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "anchors.set(head.key, anchors.get(head.key) === true || !clip);",
+      "replacement": "anchors.set(head.key, !clip);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-52",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "anchors.set(head.key, anchors.get(head.key) === true || !clip);",
+      "replacement": "anchors.set(head.key, anchors.get(head.key) === true);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-53",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "      if (clip) attributes.push(`lhead=cluster_${head.key}`);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-54",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "${attributes.length === 0 ? \"\" : ` [${attributes.join(\", \")}]`};`);",
+      "replacement": "${` [${attributes.join(\", \")}]`};`);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-55",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "attributes.join(\", \")",
+      "replacement": "attributes.join(\" \")",
+      "equivalent": null
+    },
+    {
+      "id": "sm-56",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "if (model.initial.length > 0) out.push(`  i [${INITIAL_DOT}];`);",
+      "replacement": "if (model.initial.length > 1) out.push(`  i [${INITIAL_DOT}];`);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-57",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "      if (!isCluster(state)) {\n        out.push(`${indent}${nodeLine(state)}`);\n        continue;\n      }",
+      "replacement": "      if (!isCluster(state)) {\n        out.push(`${indent}${nodeLine(state)}`);\n      }\n      if (state.kind === \"final\") continue;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-58",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "state.kind === \"parallel\" ? '\"rounded,dashed\"' : \"rounded\"",
+      "replacement": "state.kind !== \"parallel\" ? '\"rounded,dashed\"' : \"rounded\"",
+      "equivalent": null
+    },
+    {
+      "id": "sm-59",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "`${indent}  fontsize=12;`, ",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-60",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "`${indent}  label=${stateLabel(state)};`);",
+      "replacement": "`${indent}  label=\"${state.id}\";`);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-61",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "if (state.initial.length > 0) out.push(`${indent}  i${state.key} [${INITIAL_DOT}];`);",
+      "replacement": "if (state.initial.length > 1) out.push(`${indent}  i${state.key} [${INITIAL_DOT}];`);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-62",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "if (anchor !== undefined) out.push",
+      "replacement": "if (anchor === true) out.push",
+      "equivalent": null
+    },
+    {
+      "id": "sm-63",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "${anchor ? \"width=0.06\" : \"style=invis, width=0\"}",
+      "replacement": "${anchor ? \"style=invis, width=0\" : \"width=0.06\"}",
+      "equivalent": null
+    },
+    {
+      "id": "sm-64",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "      write(state.children, `${indent}  `);",
+      "replacement": "      write(state.children, indent);",
+      "equivalent": null
+    },
+    {
+      "id": "sm-65",
+      "file": "src/scxml/dot.ts",
+      "test": "test/unit/scxml-dot.test.ts",
+      "original": "  out.push(...lines, \"}\");",
+      "replacement": "  out.push(...lines.slice().reverse(), \"}\");",
+      "equivalent": null
+    },
+    {
+      "id": "sm-66",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "export const CHART_INITIAL = \"[chart initial]\";",
+      "replacement": "export const CHART_INITIAL = \"[initial]\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-67",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "return state.id === \"\" ? `[state ${state.key + 1}]` : state.id;",
+      "replacement": "return state.id === \"\" ? `[state ${state.key}]` : state.id;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-68",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "return state.id === \"\" ? `[state ${state.key + 1}]` : state.id;",
+      "replacement": "return state.id === \"\" ? \"[state]\" : state.id;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-69",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "return `[initial] ${nodeId(state)}`;",
+      "replacement": "return `[initial] ${state.id}`;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-70",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "return `[initial] ${nodeId(state)}`;",
+      "replacement": "return `[initial]${nodeId(state)}`;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-71",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "      index(state.children);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-72",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (model.initial.length > 0) nodes.push({ id: CHART_INITIAL, kind: \"initial\" });",
+      "replacement": "if (model.initial.length > 1) nodes.push({ id: CHART_INITIAL, kind: \"initial\" });",
+      "equivalent": null
+    },
+    {
+      "id": "sm-73",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "edges.push({ from: CHART_INITIAL, to: idOf(to), kind: \"initial\" });",
+      "replacement": "edges.push({ from: CHART_INITIAL, to: idOf(to), kind: \"transition\" });",
+      "equivalent": null
+    },
+    {
+      "id": "sm-74",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (state.kind === \"history\") attributes.type = state.deep ? \"deep\" : \"shallow\";",
+      "replacement": "if (state.kind === \"history\") attributes.type = state.deep ? \"shallow\" : \"deep\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-75",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (state.kind === \"history\") attributes.type = state.deep ? \"deep\" : \"shallow\";",
+      "replacement": "attributes.type = state.deep ? \"deep\" : \"shallow\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-76",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (state.entry) attributes.entry = \"true\";",
+      "replacement": "if (state.exit) attributes.entry = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-77",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (state.exit) attributes.exit = \"true\";",
+      "replacement": "if (state.entry) attributes.exit = \"true\";",
+      "equivalent": null
+    },
+    {
+      "id": "sm-78",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "...(state.id === \"\" ? {} : { label: state.id }), kind: state.kind,",
+      "replacement": "label: state.id, kind: state.kind,",
+      "equivalent": null
+    },
+    {
+      "id": "sm-79",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "...(Object.keys(attributes).length === 0 ? {} : { attributes }), line: state.line });",
+      "replacement": "attributes, line: state.line });",
+      "equivalent": null
+    },
+    {
+      "id": "sm-80",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "{ attributes }), line: state.line });",
+      "replacement": "{ attributes }), line: state.line + 1 });",
+      "equivalent": null
+    },
+    {
+      "id": "sm-81",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "      if (state.children.length === 0) continue;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-82",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "...(parent === undefined ? {} : { parent }), nodes: [], attributes: { kind: state.kind } };",
+      "replacement": "nodes: [], attributes: { kind: state.kind } };",
+      "equivalent": null
+    },
+    {
+      "id": "sm-83",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "nodes: [], attributes: { kind: state.kind } };",
+      "replacement": "nodes: [], attributes: { kind: \"state\" } };",
+      "equivalent": null
+    },
+    {
+      "id": "sm-84",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "      if (state.initial.length > 0) {\n        nodes.push",
+      "replacement": "      if (state.initial.length >= 0) {\n        nodes.push",
+      "equivalent": null
+    },
+    {
+      "id": "sm-85",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "        group.nodes.push(initialId(state));\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-86",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "edges.push({ from: initialId(state), to: idOf(to), kind: \"initial\", line: state.line });",
+      "replacement": "edges.push({ from: initialId(state), to: idOf(to), kind: \"initial\" });",
+      "equivalent": null
+    },
+    {
+      "id": "sm-87",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "      group.nodes.push(...walk(state.children, id));",
+      "replacement": "      group.nodes.push(...walk(state.children, parent));",
+      "equivalent": null
+    },
+    {
+      "id": "sm-88",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "      added.push(...group.nodes);\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-89",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (transition.event !== \"\") attributes.event = transition.event;",
+      "replacement": "attributes.event = transition.event;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-90",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "if (transition.cond !== \"\") attributes.cond = transition.cond;",
+      "replacement": "attributes.cond = transition.cond;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-91",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "    if (transition.type !== undefined) attributes.type = transition.type;\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-92",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "const targetless = transition.targets.length === 0;",
+      "replacement": "const targetless = transition.targets.length <= 1;",
+      "equivalent": null
+    },
+    {
+      "id": "sm-93",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "    if (targetless) attributes.targetless = \"true\";\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-94",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "        from: idOf(transition.source),\n        to: idOf(to),",
+      "replacement": "        from: idOf(to),\n        to: idOf(transition.source),",
+      "equivalent": null
+    },
+    {
+      "id": "sm-95",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "        ...(label === \"\" ? {} : { label }),",
+      "replacement": "        label,",
+      "equivalent": null
+    },
+    {
+      "id": "sm-96",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "        kind: \"transition\",",
+      "replacement": "        kind: \"initial\",",
+      "equivalent": null
+    },
+    {
+      "id": "sm-97",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": ": { attributes: { ...attributes } }),",
+      "replacement": ": { attributes }),",
+      "equivalent": null
+    },
+    {
+      "id": "sm-98",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "...(Object.keys(attributes).length === 0 ? {} : { attributes: { ...attributes } }),",
+      "replacement": "attributes: { ...attributes },",
+      "equivalent": null
+    },
+    {
+      "id": "sm-99",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "        line: transition.line,\n",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "sm-100",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "source: \"scxml\", ",
+      "replacement": "source: \"mermaid\", ",
+      "equivalent": null
+    },
+    {
+      "id": "sm-101",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "...(model.name === \"\" ? {} : { name: model.name }), diagram: \"state\"",
+      "replacement": "name: model.name, diagram: \"state\"",
+      "equivalent": null
+    },
+    {
+      "id": "sm-102",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "diagram: \"state\", direction: \"TB\", directed: true,",
+      "replacement": "diagram: \"state\", direction: \"LR\", directed: true,",
+      "equivalent": null
+    },
+    {
+      "id": "sm-103",
+      "file": "src/scxml/structure.ts",
+      "test": "test/unit/scxml-structure.test.ts",
+      "original": "direction: \"TB\", directed: true,",
+      "replacement": "direction: \"TB\", directed: false,",
+      "equivalent": null
+    }
+  ]
+}

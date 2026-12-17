@@ -1,0 +1,5 @@
+<!-- A state has an empty id. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="a"/>
+  <parallel id=""/>
+</scxml>

@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 271,
-    "totalTestFiles": 310,
-    "testedCount": 211,
-    "untestedCount": 60,
-    "coveragePercent": "77.9",
+    "totalSourceFiles": 280,
+    "totalTestFiles": 315,
+    "testedCount": 216,
+    "untestedCount": 64,
+    "coveragePercent": "77.1",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 271,
-      "testedActive": 211,
-      "activeUntested": 60,
+      "activeFiles": 280,
+      "testedActive": 216,
+      "activeUntested": 64,
       "excludedTotal": 0,
-      "percent": "77.9",
+      "percent": "77.1",
       "breakdown": {
-        "active_untested": 60
+        "active_untested": 64
       }
     }
   },
@@ -56,6 +56,10 @@
     "src/plot/backend-png.ts",
     "src/plot/backend-svg.ts",
     "src/plot/index.ts",
+    "src/scxml/backend-pdf.ts",
+    "src/scxml/backend-png.ts",
+    "src/scxml/backend-svg.ts",
+    "src/scxml/index.ts",
     "src/sysml/backend-pdf.ts",
     "src/sysml/backend-svg.ts",
     "src/sysml/index.ts",
@@ -246,6 +250,11 @@
     "src/registry.ts",
     "src/sarif.ts",
     "src/scan-work.ts",
+    "src/scxml/backend-json.ts",
+    "src/scxml/dot.ts",
+    "src/scxml/model.ts",
+    "src/scxml/render.ts",
+    "src/scxml/structure.ts",
     "src/structure/schemas.ts",
     "src/structure/types.ts",
     "src/structure/write.ts",
@@ -523,6 +532,7 @@
       "test/unit/render-all.test.ts",
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
@@ -611,6 +621,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
@@ -699,6 +710,7 @@
       "test/unit/render-cleanup.test.ts",
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/svg-stage-png.test.ts",
@@ -792,7 +804,8 @@
       "test/unit/mermaid-state.test.ts",
       "test/unit/mermaid-xml.test.ts",
       "test/unit/network-backends.test.ts",
-      "test/unit/raster-warnings.test.ts"
+      "test/unit/raster-warnings.test.ts",
+      "test/unit/scxml-dot.test.ts"
     ],
     "src/graph/image.ts": [
       "test/unit/graph-image.test.ts"
@@ -872,6 +885,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
@@ -1367,6 +1381,7 @@
       "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
@@ -1541,6 +1556,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
@@ -1558,6 +1574,31 @@
       "test/unit/tex-core-preload.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-reader.test.ts"
+    ],
+    "src/scxml/backend-json.ts": [
+      "test/unit/scxml-structure.test.ts"
+    ],
+    "src/scxml/backend-pdf.ts": [],
+    "src/scxml/backend-png.ts": [],
+    "src/scxml/backend-svg.ts": [],
+    "src/scxml/dot.ts": [
+      "test/unit/scxml-dot.test.ts"
+    ],
+    "src/scxml/index.ts": [],
+    "src/scxml/model.ts": [
+      "test/unit/scxml-backends.test.ts",
+      "test/unit/scxml-corpus.test.ts",
+      "test/unit/scxml-dot.test.ts",
+      "test/unit/scxml-model.test.ts",
+      "test/unit/scxml-structure.test.ts"
+    ],
+    "src/scxml/render.ts": [
+      "test/unit/scxml-corpus.test.ts",
+      "test/unit/scxml-dot.test.ts"
+    ],
+    "src/scxml/structure.ts": [
+      "test/unit/scxml-corpus.test.ts",
+      "test/unit/scxml-structure.test.ts"
     ],
     "src/structure/schemas.ts": [
       "test/integration/browser-egress.test.ts",
@@ -1605,6 +1646,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/vcd-backends.test.ts",
@@ -1652,6 +1694,7 @@
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/structure-write.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
@@ -1837,6 +1880,7 @@
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
       "test/unit/sarif.test.ts",
+      "test/unit/scxml-backends.test.ts",
       "test/unit/structure-json.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
@@ -1936,6 +1980,7 @@
       "test/unit/network-structure.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-pdf.test.ts",
+      "test/unit/scxml-structure.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/structure-json.test.ts",
       "test/unit/svg-stage-png.test.ts",
@@ -3454,6 +3499,38 @@
       "src/types.ts",
       "src/version.ts"
     ],
+    "test/unit/scxml-backends.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/scxml/model.ts"
+    ],
+    "test/unit/scxml-corpus.test.ts": [
+      "src/scxml/model.ts",
+      "src/scxml/render.ts",
+      "src/scxml/structure.ts"
+    ],
+    "test/unit/scxml-dot.test.ts": [
+      "src/graph/dot.ts",
+      "src/scxml/dot.ts",
+      "src/scxml/model.ts",
+      "src/scxml/render.ts"
+    ],
+    "test/unit/scxml-model.test.ts": [
+      "src/scxml/model.ts"
+    ],
+    "test/unit/scxml-structure.test.ts": [
+      "src/scxml/backend-json.ts",
+      "src/scxml/model.ts",
+      "src/scxml/structure.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/stage-network.test.ts": [
       "src/pairs.ts",
       "src/registry.ts",
@@ -3883,6 +3960,22 @@
     },
     {
       "file": "src/plot/index.ts",
+      "category": null
+    },
+    {
+      "file": "src/scxml/backend-pdf.ts",
+      "category": null
+    },
+    {
+      "file": "src/scxml/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/scxml/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/scxml/index.ts",
       "category": null
     },
     {

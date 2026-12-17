@@ -201,6 +201,17 @@ try {
   bpmnCode = err.code + " line " + err.line;
 }
 if (bpmnCode !== "E_INPUT line 1") throw new Error("a bpmn source with a DOCTYPE must reject with E_INPUT on line 1, got " + bpmnCode);
+const scxml = await import("@danielsimonjr/sciengjs/scxml");
+if (typeof scxml.readScxml !== "function" || typeof scxml.renderScxmlSvg !== "function") throw new Error("the scxml subpath did not load");
+const scxmlSource = '<scxml xmlns="http://www.w3.org/2005/07/scxml" initial="off">\\n<state id="off"><transition event="switch" cond="power" target="on"/></state>\\n<state id="on"><state id="dim"/></state></scxml>';
+const scxmlSvg = await render({ type: "scxml", source: scxmlSource, format: "svg" }, {});
+if (!new TextDecoder().decode(scxmlSvg.bytes).includes(">switch [power]</text>")) throw new Error("scxml to svg returned no transition label");
+const scxmlPng = await render({ type: "scxml", source: scxmlSource, format: "png" }, {});
+if (scxmlPng.bytes[1] !== 0x50 || scxmlPng.bytes[2] !== 0x4e) throw new Error("scxml to png returned no png");
+const scxmlJson = JSON.parse(new TextDecoder().decode((await render({ type: "scxml", source: scxmlSource, format: "json" }, {})).bytes));
+if (scxmlJson.schema !== "graph" || scxmlJson.source !== "scxml" || scxmlJson.groups[0].id !== "on") throw new Error("scxml to json returned no graph");
+const scxmlCheck = await check({ type: "scxml", source: scxmlSource.replace('target="on"', 'target="up"') }, {});
+if (scxmlCheck.diagnostics.length !== 1 || scxmlCheck.diagnostics[0].code !== "E_INPUT" || scxmlCheck.diagnostics[0].line !== 2 || scxmlCheck.diagnostics[0].column !== 17) throw new Error("the check of a scxml source returned no position");
 const newick = await import("@danielsimonjr/sciengjs/newick");
 if (typeof newick.readNewick !== "function" || typeof newick.renderNewickSvg !== "function") throw new Error("the newick subpath did not load");
 const newickSource = "((Human:0.11,Chimpanzee:0.12)95:0.05,Macaque:0.56);";
@@ -401,7 +412,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 60) throw new Error("capabilities must report 60 webp and jpeg pairs, got " + images.length);
+if (images.length !== 62) throw new Error("capabilities must report 62 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

@@ -57,6 +57,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   wavedrom: () => text("wavedrom/spi-read.json"),
   vcd: () => text("vcd/vectors.vcd"),
   bpmn: () => text("bpmn/order.bpmn"),
+  scxml: () => text("scxml/nested.scxml"),
   touchstone: () => text("touchstone/filter-ma.snp"),
   newick: () => text("newick/lengths.nwk"),
   dmn: () => text("dmn/loan.dmn"),

@@ -3,7 +3,7 @@
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
     "duplicateCount": 6,
-    "totalSymbols": 1120,
+    "totalSymbols": 1138,
     "runtimeDuplicates": 5,
     "typeDuplicates": 1,
     "runtimeByTag": {
@@ -105,6 +105,10 @@
       "src/plot/backend-pdf.ts",
       "src/plot/backend-png.ts",
       "src/plot/backend-svg.ts",
+      "src/scxml/backend-json.ts",
+      "src/scxml/backend-pdf.ts",
+      "src/scxml/backend-png.ts",
+      "src/scxml/backend-svg.ts",
       "src/sysml/backend-json.ts",
       "src/sysml/backend-pdf.ts",
       "src/sysml/backend-png.ts",
@@ -506,6 +510,30 @@
         },
         {
           "file": "src/plot/backend-svg.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/scxml/backend-json.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/scxml/backend-pdf.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/scxml/backend-png.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/scxml/backend-svg.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"

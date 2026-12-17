@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- A media player with two regions that are active together. The file uses a prefix for the namespace. -->
+<sc:scxml xmlns:sc="http://www.w3.org/2005/07/scxml" version="1.0" name="Player">
+  <sc:state id="off">
+    <sc:transition event="power" target="on"/>
+  </sc:state>
+  <sc:parallel id="on">
+    <sc:onexit>
+      <sc:raise event="stopped"/>
+    </sc:onexit>
+    <sc:state id="playback" initial="paused">
+      <sc:state id="paused">
+        <sc:transition event="play" target="playing"/>
+      </sc:state>
+      <sc:state id="playing">
+        <sc:transition event="pause" target="paused"/>
+        <sc:transition event="done.track" cond="last" target="ended"/>
+      </sc:state>
+      <sc:final id="ended"/>
+    </sc:state>
+    <sc:state id="volume">
+      <sc:state id="normal">
+        <sc:transition event="mute" target="muted"/>
+      </sc:state>
+      <sc:state id="muted">
+        <sc:transition event="mute" target="normal"/>
+      </sc:state>
+    </sc:state>
+    <sc:parallel id="lights">
+      <sc:state id="red"/>
+      <sc:state id="green"/>
+    </sc:parallel>
+    <sc:transition event="power" target="off"/>
+  </sc:parallel>
+</sc:scxml>

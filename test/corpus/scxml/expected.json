@@ -1,0 +1,30 @@
+{
+  "history.scxml": {
+    "states": 11,
+    "transitions": 9,
+    "arrows": 12,
+    "warnings": []
+  },
+  "nested.scxml": {
+    "states": 9,
+    "transitions": 8,
+    "arrows": 12,
+    "warnings": []
+  },
+  "parallel.scxml": {
+    "states": 12,
+    "transitions": 7,
+    "arrows": 10,
+    "warnings": []
+  },
+  "targets.scxml": {
+    "states": 9,
+    "transitions": 12,
+    "arrows": 18,
+    "warnings": [
+      "line 4: the engine does not draw the element layout (1 in the chart)",
+      "line 30: the engine does not draw the element final (2 in the chart)",
+      "line 35: the engine does not draw the element note (1 in the chart)"
+    ]
+  }
+}

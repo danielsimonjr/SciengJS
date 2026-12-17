@@ -1,0 +1,4 @@
+<!-- The root element is not scxml. -->
+<statechart xmlns="http://www.w3.org/2005/07/scxml">
+  <state id="a"/>
+</statechart>

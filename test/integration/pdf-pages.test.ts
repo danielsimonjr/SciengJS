@@ -38,6 +38,7 @@ const CASES: { name: string; request: RenderRequest }[] = [
   { name: "newick", request: { type: "newick", format: "pdf", source: "((A:1,B:2)95:1,C:4)root;" } },
   { name: "wavedrom", request: { type: "wavedrom", format: "pdf", source: JSON.stringify({ signal: [{ name: "clk", wave: "p.." }, { name: "d", wave: "x=x", data: ["a"] }] }) } },
   { name: "vcd", request: { type: "vcd", format: "pdf", source: "$var wire 1 ! clk $end $var wire 4 # d $end $enddefinitions $end #0 0! b0 # #5 1! b1010 # #10 0!" } },
+  { name: "scxml", request: { type: "scxml", format: "pdf", source: '<scxml xmlns="http://www.w3.org/2005/07/scxml"><state id="a"><transition event="go" target="b"/></state><state id="b"><state id="c"/></state></scxml>' } },
   {
     name: "bpmn",
     request: {

@@ -1,0 +1,7 @@
+<!-- Two states have the same id. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="a">
+    <state id="b"/>
+  </state>
+  <final id="b"/>
+</scxml>

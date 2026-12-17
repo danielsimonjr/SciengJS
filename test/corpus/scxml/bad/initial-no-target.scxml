@@ -1,0 +1,9 @@
+<!-- The transition of an initial child has no target. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="a">
+    <initial>
+      <transition/>
+    </initial>
+    <state id="b"/>
+  </state>
+</scxml>

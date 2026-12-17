@@ -1,0 +1,9 @@
+<!-- A target names a data element, which is not a state. -->
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <datamodel>
+    <data id="d"/>
+  </datamodel>
+  <state id="a">
+    <transition target="d"/>
+  </state>
+</scxml>

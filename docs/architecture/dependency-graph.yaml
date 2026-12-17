@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 738
+  totalFiles: 753
   totalModules: 3
-  totalExports: 2135
+  totalExports: 2175
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1026,6 +1026,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/scxml/backend-svg.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: src/newick/backend-svg.ts
           imports:
             - '*'
@@ -1508,6 +1512,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/bpmn/model.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/scxml/model.ts
           imports:
             - '*'
           typeOnly: false
@@ -7179,6 +7187,242 @@ modules:
         - countRead
         - countCopy
         - indexFrom
+    src/scxml/backend-json.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - joinWarnings
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/scxml/model.ts
+          imports:
+            - readScxml
+          typeOnly: false
+        - file: src/scxml/structure.ts
+          imports:
+            - scxmlToGraph
+          typeOnly: false
+      exports:
+        - render
+    src/scxml/backend-pdf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToPdf
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
+          typeOnly: false
+      exports:
+        - render
+    src/scxml/backend-png.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/backend-png.ts
+          imports:
+            - renderSvgStageToPng
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
+          typeOnly: false
+      exports:
+        - render
+    src/scxml/backend-svg.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
+          typeOnly: false
+      exports:
+        - render
+    src/scxml/dot.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/text.ts
+          imports:
+            - escapeDot
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - ScxmlModel
+            - ScxmlState
+          typeOnly: true
+      exports:
+        - ENTRY_ROW
+        - EXIT_ROW
+        - transitionLabel
+        - scxmlToDot
+    src/scxml/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/scxml/model.ts
+          imports:
+            - readScxml
+            - MAX_SCXML_ARROWS
+            - MAX_SCXML_ID
+            - MAX_SCXML_LABEL
+            - MAX_SCXML_STATES
+            - SCXML_NAMESPACE
+            - ScxmlModel
+            - ScxmlState
+            - ScxmlStateKind
+            - ScxmlTransition
+          typeOnly: false
+        - file: src/scxml/dot.ts
+          imports:
+            - scxmlToDot
+            - transitionLabel
+            - ENTRY_ROW
+            - EXIT_ROW
+          typeOnly: false
+        - file: src/scxml/structure.ts
+          imports:
+            - scxmlToGraph
+            - CHART_INITIAL
+          typeOnly: false
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
+            - ScxmlSvg
+          typeOnly: false
+      exports:
+        - readScxml
+        - MAX_SCXML_ARROWS
+        - MAX_SCXML_ID
+        - MAX_SCXML_LABEL
+        - MAX_SCXML_STATES
+        - SCXML_NAMESPACE
+        - ScxmlModel
+        - ScxmlState
+        - ScxmlStateKind
+        - ScxmlTransition
+        - scxmlToDot
+        - transitionLabel
+        - ENTRY_ROW
+        - EXIT_ROW
+        - scxmlToGraph
+        - CHART_INITIAL
+        - renderScxmlSvg
+        - ScxmlSvg
+    src/scxml/model.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - inputError
+            - RenderError
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - shownName
+            - xmlAttribute
+            - xmlLines
+            - xmlPosition
+            - XmlElement
+          typeOnly: false
+      exports:
+        - SCXML_NAMESPACE
+        - MAX_SCXML_STATES
+        - MAX_SCXML_ARROWS
+        - MAX_SCXML_ID
+        - MAX_SCXML_LABEL
+        - ScxmlStateKind
+        - ScxmlState
+        - ScxmlTransition
+        - ScxmlModel
+        - readScxml
+    src/scxml/render.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToSvg
+          typeOnly: false
+        - file: src/scxml/dot.ts
+          imports:
+            - scxmlToDot
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - readScxml
+          typeOnly: false
+      exports:
+        - ScxmlSvg
+        - renderScxmlSvg
+    src/scxml/structure.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+            - GraphEdge
+            - GraphGroup
+            - GraphNode
+            - GraphStructure
+          typeOnly: false
+        - file: src/scxml/dot.ts
+          imports:
+            - transitionLabel
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - ScxmlModel
+            - ScxmlState
+          typeOnly: true
+      exports:
+        - CHART_INITIAL
+        - scxmlToGraph
     src/structure/schemas.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9303,6 +9547,18 @@ modules:
         - file: src/structure/write.ts
           imports:
             - writeStructure
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-scxml.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
           typeOnly: false
       exports: []
     test/corpus/regenerate-sysml.ts:
@@ -17286,6 +17542,138 @@ modules:
             - ENGINE_VERSION
           typeOnly: false
       exports: []
+    test/unit/scxml-backends.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - check
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - SCXML_NAMESPACE
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/scxml-corpus.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/scxml/model.ts
+          imports:
+            - readScxml
+            - ScxmlState
+          typeOnly: false
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
+          typeOnly: false
+        - file: src/scxml/structure.ts
+          imports:
+            - scxmlToGraph
+          typeOnly: false
+        - file: test/support/svg-compare.ts
+          imports:
+            - compareSvg
+          typeOnly: false
+      exports: []
+    test/unit/scxml-dot.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToSvg
+          typeOnly: false
+        - file: src/scxml/dot.ts
+          imports:
+            - scxmlToDot
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - readScxml
+            - SCXML_NAMESPACE
+          typeOnly: false
+        - file: src/scxml/render.ts
+          imports:
+            - renderScxmlSvg
+          typeOnly: false
+      exports: []
+    test/unit/scxml-model.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/scxml/model.ts
+          imports:
+            - MAX_SCXML_ARROWS
+            - MAX_SCXML_ID
+            - MAX_SCXML_LABEL
+            - MAX_SCXML_STATES
+            - readScxml
+            - SCXML_NAMESPACE
+            - ScxmlModel
+            - ScxmlState
+          typeOnly: false
+      exports: []
+    test/unit/scxml-structure.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/scxml/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - readScxml
+            - SCXML_NAMESPACE
+          typeOnly: false
+        - file: src/scxml/structure.ts
+          imports:
+            - CHART_INITIAL
+            - scxmlToGraph
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/stage-network.test.ts:
       externalDependencies:
         - bun:test
@@ -18722,33 +19110,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 738
-  totalSourceFiles: 738
+  totalTypeScriptFiles: 753
+  totalSourceFiles: 753
   totalModules: 3
-  totalLinesOfCode: 101995
-  totalExports: 2135
-  entryRoots: 264
-  reachableFiles: 265
+  totalLinesOfCode: 103771
+  totalExports: 2175
+  entryRoots: 273
+  reachableFiles: 274
   dormantFiles: 7
   orphanedFiles: 7
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 2
-  totalTypeOnlyImports: 272
+  totalTypeOnlyImports: 279
   noImporterFileCount: 8
-  unusedExportsCount: 102
+  unusedExportsCount: 104
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 1
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 3
   totalClasses: 13
-  totalInterfaces: 354
-  totalFunctions: 810
+  totalInterfaces: 358
+  totalFunctions: 819
   totalTypeGuards: 14
   totalEnums: 0
-  totalConstants: 294
-  totalReExports: 571
+  totalConstants: 302
+  totalReExports: 589
 reachability:
   roots:
     - src/index.ts
@@ -18765,6 +19153,7 @@ reachability:
     - src/wavedrom/index.ts
     - src/fits/index.ts
     - src/bpmn/index.ts
+    - src/scxml/index.ts
     - src/newick/index.ts
     - src/geojson/index.ts
     - src/vcd/index.ts
@@ -18959,6 +19348,14 @@ reachability:
     - src/registry.ts
     - src/sarif.ts
     - src/scan-work.ts
+    - src/scxml/backend-json.ts
+    - src/scxml/backend-pdf.ts
+    - src/scxml/backend-png.ts
+    - src/scxml/backend-svg.ts
+    - src/scxml/dot.ts
+    - src/scxml/model.ts
+    - src/scxml/render.ts
+    - src/scxml/structure.ts
     - src/structure/schemas.ts
     - src/structure/types.ts
     - src/structure/write.ts
@@ -19015,7 +19412,7 @@ reachability:
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/strict.ts
-  reachableCount: 265
+  reachableCount: 274
   dormantCount: 7
   orphaned:
     - trials/t1-graph/compare-layout.mjs

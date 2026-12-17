@@ -1,0 +1,5 @@
+<!-- A DOCTYPE with an entity. The XML reader rejects it. -->
+<!DOCTYPE scxml [<!ENTITY x SYSTEM "file:///etc/hostname">]>
+<scxml xmlns="http://www.w3.org/2005/07/scxml">
+  <state id="&x;"/>
+</scxml>
