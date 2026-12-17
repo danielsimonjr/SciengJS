@@ -292,6 +292,9 @@ export function buildCdf(spec: CdfSpec = {}): CdfBuilt {
         }
         if (variable.compression !== 5 || variable.plain?.includes(position) === true) return add(record(7, [{ b: raw }]));
         const packed = new Uint8Array(gzipSync(raw));
+        // Byte 9 of a gzip header names the operating system of the writer: zlib writes 3 on Linux and macOS and 10 on
+        // Windows. The corpus is compared byte for byte on each system, so the writer keeps the value 3 of the files in git.
+        packed[9] = 3;
         return add(record(13, [{ w: 0 }, { q: packed.length }, { b: packed }]));
       });
       offsets.data[variable.name] = data;

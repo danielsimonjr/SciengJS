@@ -522,7 +522,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/cad-small-stack.mjs` | (root) | tests | test | 36 |
 | `test/support/cad-units.ts` | (root) | tests | test | 156 |
 | `test/support/cdf-corpus.ts` | (root) | tests | test | 252 |
-| `test/support/cdf-files.ts` | (root) | tests | test | 327 |
+| `test/support/cdf-files.ts` | (root) | tests | test | 330 |
 | `test/support/ci-coverage.mjs` | (root) | tests | test | 75 |
 | `test/support/dxf.ts` | (root) | tests | test | 19 |
 | `test/support/edge-parts.ts` | (root) | tests | test | 62 |
