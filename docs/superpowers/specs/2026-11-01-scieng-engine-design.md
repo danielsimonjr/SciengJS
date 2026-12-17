@@ -58,6 +58,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `glb` | glTF 2.0 binary, with its buffer in the file | html, png, stl, usda, usdz, dxf, svg, pdf | mesh, browser |
 | `cad` | the CSG document of section "CAD" | html, png, glb, stl, 3mf, usda, usdz, dxf, md, svg, pdf | mesh, browser |
 | `bpmn` | the BPMN 2.0 XML subset of section "BPMN" | svg, png, pdf | graph |
+| `scxml` | the State Chart XML subset of section "SCXML" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
@@ -87,7 +88,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ```ts
 export type InputType =
-  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "touchstone" | "newick" | "dmn" | "geojson"
+  | "dot" | "mermaid" | "math" | "tikz" | "plot" | "csv" | "tsv" | "jcamp" | "smiles" | "mol" | "sdf" | "sysml" | "wavedrom" | "vcd" | "bpmn" | "scxml" | "touchstone" | "newick" | "dmn" | "geojson"
   | "graphml" | "gexf"
   | "mathml"
   | "step" | "iges" | "brep" | "stl" | "glb" | "fits" | "cad" | "html" | "markdown";
@@ -181,6 +182,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | BPMN XML reader and BPMN mapper | the line of the construct that the message names | the first character of that construct. An error of the mapper gives the position of the `<` of its element. An error at the end of the source has no column. |
 | DMN mapper | the line of the element that the message names | the position of the `<` of that element. A fault of the option `decision` or `view` has no position. |
 | GraphML reader and GEXF reader | the line of the element that the message names | the position of the `<` of that element. A fault of the XML text has the position that the XML reader gives. A limit of a layout engine and a fault of an option have no position. |
+| SCXML mapper | the line of the element that the message names. A bad target gives the line of its `transition`. | the `<` of that element. An error of the XML reader has the position that the BPMN row gives. |
 | Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
 | TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
 | TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
@@ -225,6 +227,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `mermaid` (other types) | None. The Mermaid library reads these types in the browser. | One `I_NO_CHECK`. | All faults. |
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
 | `bpmn` | The XML reader and the BPMN mapper, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
+| `scxml` | The XML reader and the SCXML mapper with its reference checks, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives. |
 | `newick` | The reader of the Newick grammar, with no layout. | One. The reader stops at the first fault. | A warning that only the layout gives, for example a branch with no length. |
 | `geojson` | The GeoJSON reader, with no projection and no drawing. | One. The reader stops at the first fault. The message holds the path of the member. The diagnostic has no line. | A warning that only the drawing gives, for example a style value outside its pattern. |
 | `sdf` | The record reader, then the Molfile scan of each record. The toolkit does not load. | One fault of the record reader, or one fault for each record with a bad Molfile. | A fault that only the toolkit finds. A fault of an option. |
@@ -263,7 +266,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 The output format `json` gives the parsed source as data. A caller reads the nodes and the edges of a diagram with no read of an image. The MIME type is `application/json`.
 
-- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits` and `geojson` to `json`.
+- The pairs are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick`, `vcd`, `fits`, `geojson` and `scxml` to `json`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
@@ -275,7 +278,7 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 
 | Schema | Inputs | Content |
 |---|---|---|
-| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf` | `directed`, `nodes`, `edges` and `groups` |
+| `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf`, `scxml` | `directed`, `nodes`, `edges` and `groups` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
 | `plot` | `plot`, `csv`, `tsv`, `touchstone`, `jcamp` | `traces` and `axes`; for `jcamp`, also `records` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
@@ -394,6 +397,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./wavedrom` | the WaveJSON reader, the layout and the SVG writer of the timing diagram |
 | `./vcd` | the VCD reader, the sampling of a window and the SVG render through the WaveDrom stage |
 | `./bpmn` | the strict XML reader, the BPMN 2.0 mapper and its DOT writer |
+| `./scxml` | the SCXML mapper, its DOT writer, its graph structure and the SVG render |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |
 | `./fits` | the FITS header reader, the image reader, the stretch routines and the PNG writer of a grey image |
@@ -411,7 +415,7 @@ A stage is a shared service that several backends use. Each stage loads on first
 
 | Stage | Borrowed engine | Licence | What the engine writes |
 |---|---|---|---|
-| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML and GEXF into DOT |
+| graph | `@viz-js/viz` (Graphviz compiled to WASM) | wrapper MIT; Graphviz EPL-2.0 | the adapters that turn Mermaid, SysML, BPMN, DMN, GraphML, GEXF and SCXML into DOT |
 | math | `@mathjax/src` 4.x | Apache-2.0 | the request wrapper and the SVG clean-up |
 | tex | the engine compiles `tex.web` (the TeX program source) with `etex.ch` to WASM | `tex.web` and `etex.ch`: the licences of their authors; the TeX packages: LPPL; the outline fonts: OFL or GFL (see "tex") | the Pascal to WASM compiler, the change files, the WASM host functions, the format build, the bundle manager, the package detection, the DVI to SVG converter with glyph paths |
 | mesh | `occt-import-js` (OpenCascade, WASM); `manifold-3d` | LGPL-2.1; Apache-2.0 | the CSG document reader, the glTF, STL and 3MF writers, the Three.js viewer page |
@@ -476,7 +480,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   | Requests of the browser itself | `--disable-background-networking` and the related flags | the refusing proxy |
 
 - Loopback does not prove three things. The tests cannot show a datagram to a multicast address (WebRTC mDNS). They cannot show a packet to an address off the host. They cannot show a query to the DNS resolver of the system. The second layer removes the WebRTC interfaces, so no page can start a WebRTC session to any address.
-- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf and geojson has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
+- Content-Security-Policy. The engine builds a page from its SVG for each pdf of dot, math, mathml, plot, sysml, wavedrom, vcd, bpmn, dmn, newick, tikz and CAD. It builds the same page for each pdf of native Mermaid. The pdf of graphml, gexf, geojson and scxml has the same page. That page carries the policy `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:` in a `meta` element before the SVG. The client sends the same policy as a response header of the page. No script runs and no resource loads, also when an SVG gets past the sanitiser. A user page of `render_html` gets no such policy, because it can need script. The engine pages that run a pinned build (Mermaid, Plotly, KaTeX, WaveDrom, Three.js) need script too. The request guard and the launch flags are the control there.
 - A test proves the block: a page that requests an unlisted image and an unlisted script records two refused requests. A second test renders a `render_html` page with each block type under the block and checks that each block draws.
 - Outputs: a PNG screenshot of the page or of one element; a PDF through `Page.printToPDF`.
 - The document under capture is the first document of the page. A navigation of the main frame away from that document rejects the render at once with `E_INPUT`. The message names the cause: a script or a link, a form submit, a refresh or a reload. A navigation inside the document (a fragment or `history.pushState`) stays. The engine refuses the navigation and does not capture the first document. The first document can be half gone when the browser starts the new navigation.
@@ -1477,6 +1481,93 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The `bpmn` pairs take no option, except `scale` for the `png` output, as for the `sysml` input.
 - The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
 - Parts 2 and 3 of the feature are not in this increment: pools, lanes, message flows and the positions of the file.
+
+### SCXML
+
+- The input type `scxml` takes one state chart as XML text. The format is State Chart XML (SCXML) of the W3C. The outputs are `svg`, `png`, `pdf` and `json`.
+- The engine draws the chart. The engine never runs the chart, never runs a script of the file and never evaluates an expression of the file.
+- Decisions of this increment. The owner can change each decision:
+  - The owner asked for the feature. That request is the record of the demand.
+  - The XML reader of the BPMN input (section "The XML reader") reads the file. Thus each rejection and each limit of that reader applies.
+  - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
+  - The marker of a history state is the ASCII text `H` or `H*`, because the raster stage has one font with no symbol glyphs.
+  - A state with no `id` is permitted, because the standard lets a processor make the id. Such a state has an empty label.
+  - The engine does not check the `version` attribute and the `datamodel` attribute of the root.
+- The mapper (`src/scxml/model.ts`) reads the element tree and checks each reference. The DOT writer (`src/scxml/dot.ts`) writes DOT. The graph stage draws the DOT, so the SVG goes through `sanitizeSvg`.
+- The mapper compares the namespace URI and the local name of an element, and never the prefix. The namespace is `http://www.w3.org/2005/07/scxml`.
+- No reference renderer runs in the tests. The expected test images of this backend are the output of the engine, and a reviewer looks at each image.
+
+#### The SCXML subset
+
+- The root element must be `scxml` in the namespace of SCXML. Any other root rejects with `E_INPUT`.
+- The mapper reads these elements:
+
+| Element | Drawing |
+|---|---|
+| `state` with no child state | one box with round corners and the `id` |
+| `state` with a child state (a compound state) | a cluster with round corners and the `id`, around its child states |
+| `parallel` | a cluster with a dashed border and the `id`. Its child states are regions, and the regions are side by side. |
+| `final` | a filled double circle, with the `id` next to it |
+| `history` | a circle with the text `H`. A history state with the type `deep` has the text `H*`. |
+| the initial of the chart or of a compound state | a filled dot, with an arrow to each initial state |
+| `transition` | an arrow from the state that holds the transition to each target, with a label |
+
+- A child state is a `state`, a `parallel`, a `final` or a `history` element.
+- The initial of a compound state comes from one of three places:
+  - the `initial` attribute of the state, which holds one id or more;
+  - the `initial` child of the state, which holds one `transition` with a `target`;
+  - the first child in document order that is a `state`, a `parallel` or a `final`, when the state has neither.
+- The initial of the chart comes from the `initial` attribute of the root. Without that attribute, the initial is the first child state of the root.
+- A `parallel` has no initial dot, because all its regions are active together.
+- The label of a transition is the `event`, then the `cond` in square brackets, for example `go [x > 1]`. A transition with neither has no label.
+  - The condition is text only. A test holds that the text of a condition and of a script changes no output except the label.
+- A `target` holds one id or more, with blanks between them. A transition with more than one target has one arrow for each target, with the same label.
+- A transition with no `target` stays in its state. Its drawing is a loop at the state, with the label.
+- The default transition of a `history` is an arrow from the history circle to each target.
+- A state that holds an `onentry` element shows the fixed row `entry / ...` below its id. A state that holds an `onexit` element shows the fixed row `exit / ...`.
+  - The rows show no text of the file.
+- The mapper ignores these elements and their content with no warning: `onentry`, `onexit`, `datamodel`, `invoke`, `script` and `donedata`.
+  - Thus the mapper reads no `script`, `assign`, `send`, `raise`, `log`, `if` and `foreach` element. Their text reaches no output.
+- Each other kind of element in the root or in a state gives one warning. The warning names the kind, the count and the first line.
+- The `name` of the root is the title of the drawing. The drawing goes from the top to the bottom.
+- An arrow that starts or ends at a compound state or at a `parallel` stops at the border of the cluster.
+  - Graphviz cannot stop an arrow at the border of a cluster that holds the other end of the arrow.
+  - Such an arrow, and the loop of a transition with no target, ends at a small point inside the cluster.
+- Each id and each label of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string. The DOT identifiers are numbers of the engine, never text of the file.
+
+#### SCXML limits and rejections
+
+- Each rejection below gives `E_INPUT` with the line and the column of the element:
+  - a root that is not `scxml` in the namespace of SCXML;
+  - a chart with no child state in its root;
+  - an `id` that two states share, an empty `id`, and an `id` that holds a blank;
+  - a `target` or an `initial` attribute with no id in it;
+  - a `target` or an initial that names no state of the chart. The position is that of the `transition`, or of the element with the `initial` attribute;
+  - an initial of a state that names a state outside that state, and an `initial` attribute on a state with no child state;
+  - a state with an `initial` attribute and an `initial` child together;
+  - an `initial` child that does not hold one `transition` with a `target`;
+  - a `type` of a `transition` that is not `internal` or `external`, and a `type` of a `history` that is not `shallow` or `deep`.
+- The limits are constants of the mapper. Each limit rejects with `E_LIMIT`, the line and the column, before the graph stage runs:
+  - 500 states in one chart, where each `state`, `parallel`, `final` and `history` counts;
+  - 1000 arrows in one chart, where each target of a transition and each initial state counts one arrow;
+  - 256 characters in an `id`;
+  - 256 characters in an `event` and 256 characters in a `cond`.
+- The XML reader bounds the nesting of the states at `MAX_NESTING` open elements, see invariant I3.
+- The time limit of the render bounds the layout of the graph stage.
+
+#### SCXML outputs
+
+- The `scxml` pairs take no option, except `scale` for the `png` output, as for the `bpmn` input.
+- The type has `png`, so it also has `webp` and `jpeg` from the browser stage, with the options `scale` and `quality`.
+- The `json` output is the `graph` schema with the source `scxml`, the diagram `state` and the direction `TB`:
+  - Each state is a node with its `id`, its kind (`state`, `parallel`, `final` or `history`) and its line. A state with no `id` has the id `[state N]`, where N is its number in document order.
+  - The attributes of a node hold `type` for a history state, and `entry` or `exit` with the value `true` for a state with such content.
+  - Each initial dot is a node of the kind `initial`. Its id is `[initial]` for the chart and `[initial] ` plus the id of its state for a state.
+  - Each compound state and each `parallel` is also a group with the same id. The group holds each node inside it.
+  - Each arrow is an edge with the kind `transition` or `initial`, its label and its line. The attributes hold `event`, `cond` and `type` when the file gives them.
+  - A transition with no target is an edge from its state to the same state, with the attribute `targetless` of the value `true`.
+  - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
+- The check mode runs the XML reader and the mapper with its reference checks. It draws nothing.
 
 ### Newick
 
@@ -2531,6 +2622,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - BPMN and DMN: the open elements of the XML source, as the reader opens each element. The reader has an explicit stack and no recursion.
   - MathML: the same XML reader bounds the open elements. The checker walks the tree with an explicit stack.
   - GraphML and GEXF: the same XML reader, so the same limit. The readers and the DOT writer walk a tree that is not deeper than that limit.
+  - SCXML: the same XML reader bounds the depth. Thus the nesting of the states is not deeper than the bound.
   - Mermaid sequence: the open `loop`, `alt` and `par` blocks, as the parser reads them.
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
@@ -2611,7 +2703,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | A chemical structure that makes the toolkit slow | limits of atoms, of bonds of one atom and of rings before the toolkit loads; then the time limit of the worker |
 | An SVG from the chemistry toolkit, which the project does not own | the stage removes the pointer elements and the toolkit style, and the SVG goes through the output sanitiser |
 | A DOT attribute that names a file or URL | Graphviz WASM has no file system and no network; `image` attributes are removed with a warning |
-| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML, BPMN, DMN, plot and TeX stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
+| Source text that writes markup, a script or a remote reference into an SVG | every stage that writes SVG text escapes each text node and attribute value with one function (`escapeXml`); the SVG of the graph, Mermaid, SysML, BPMN, DMN, SCXML, plot and TeX stages then goes through one output sanitiser (`sanitizeSvg`, `src/svg/safe.ts`) |
 | A character that XML 1.0 forbids in a source | each such character becomes U+FFFD in every stage that writes the text of the source into an SVG, with a warning, so that the SVG stays valid XML. The math stage draws each character as a glyph of the math font. The font holds no glyph for such a character, so the math stage rejects with `E_UNSUPPORTED` and writes no SVG. The BPMN stage rejects such a character with `E_INPUT`, because its source is XML. |
 | TeX file access or shell escape | a virtual file system; `\write18` off |
 | An HTML page that fetches a resource | the browser stage blocks every request except the loaded page |
@@ -2641,7 +2733,7 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 - **Corpus.** Each input type has a folder of example sources. Each example has an expected output.
 - **SVG comparison.** The test normalizes each SVG (ids, number precision, attribute order) and compares it with the expected file. A change to an expected file needs a review of its image.
 - **Visual check.** A page checker loads each HTML output in the browser stage and fails on a script error, a renderer error or an empty drawing. A test page with a deliberate defect proves that the checker can fail.
-- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader, the BPMN mapper and the DMN mapper have the same tests.
+- **Parsers.** The Mermaid, SysML, Plotly JSON, CSV, Touchstone and CSG readers have a test for each grammar rule and for each rejection. Each of these readers has a mutation audit. The XML reader, the BPMN mapper, the DMN mapper and the SCXML mapper have the same tests.
 - **Numbers.** Each plot helper compares its key numbers with values from a second method. An example is a gain margin from the closed form at the phase crossover. The conversions of the Touchstone views compare their results with constants from a hand calculation.
 - **Network.** A test of each stage runs with `allowNetwork: none` and asserts that no request leaves the process.
 - **Runtimes and platforms.** CI runs the tests under Bun on Windows, Linux and macOS. CI also runs a smoke test of the built package under Node 22 on the same three systems.
