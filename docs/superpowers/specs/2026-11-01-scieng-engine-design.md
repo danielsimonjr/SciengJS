@@ -278,6 +278,19 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 `render` returns its warnings in two forms. The field `warnings` holds the texts, as before. The optional field `diagnostics` holds one `W_STAGE` diagnostic for each text, in the same order. A text that starts with `line <n>:` gives that line. The field `diagnostics` is an addition: the field `warnings` does not change.
 
+#### The text of a warning
+
+One function, `returnedWarning` in `src/diagnostics.ts`, writes each warning that the engine returns. The function applies at the API boundary, to the field `warnings` and to the `W_STAGE` diagnostics of `render` and `renderAll`. The function also applies to each diagnostic of `check` with the severity `warning`. A stage writes its warnings as before.
+
+- Each control character (U+0000 to U+001F and U+007F to U+009F) becomes an escape. The line feed is a control character.
+- Each bidirectional control character (U+061C, U+200E, U+200F, U+202A to U+202E and U+2066 to U+2069) becomes an escape.
+- Each tag character (U+E0000 to U+E007F) becomes an escape.
+- The escape of a character in the Basic Multilingual Plane is `\u` and four hexadecimal digits in upper case, for example `\u000A`. The escape of a character outside that plane is `\u{`, the hexadecimal digits and `}`, for example `\u{E0041}`.
+- The function changes no other character. A backslash stays as it is.
+- After the escapes, a text of more than 512 code points keeps its first code points and gets ` [N more]`. N is the number of code points that the function removed. The cut does not divide an escape, so the kept text can have fewer than 512 code points.
+- A warning with no such character and with 512 code points or fewer does not change.
+- A diagnostic of `check` with the severity `error` keeps the message of the `RenderError` that a render gives. The function does not apply to it.
+
 #### SARIF output
 
 `toSarif(diagnostics, options?)` writes a list of diagnostics as one SARIF 2.1.0 log. The function is pure: it reads no file and it starts no worker. A caller in CI gives the log to a code scanning tool.
@@ -3894,12 +3907,19 @@ Each layout of this section is not verified against the specification text. Each
   - `parse5` parses the document. The option `browser: true` first loads the page in the browser stage. The converter then reads the DOM after the page scripts run.
   - The output is GitHub Flavored Markdown: headings, lists, task lists, tables, fenced code with its language, footnotes, links and images.
   - A block with a `data-scieng-source` attribute becomes a fenced block of its source. The fence language is the block type, for example ` ```mermaid ` or ` ```tikz `. The round trip of a scieng page is exact.
+  - The fence language of a code block comes from a `language-X` class of its `code` element. The converter keeps a language only when it holds only letters, digits, `_`, `+`, `.`, `#` and `-`. A backtick in the info string breaks a fence. For any other language, the fence has no language, and the converter gives no warning.
   - Math with a MathML `annotation` of type `application/x-tex` becomes `$…$` or `$$…$$`. Other rendered math keeps its text.
   - An inline SVG becomes an asset file and an image link. The converter writes the SVG as XML: each text and each attribute value is escaped, and each comment goes.
   - The converter writes the namespace declarations itself, because an HTML parser ignores them in the source.
   - The asset goes through `sanitizeSvg`. Each warning of the sanitiser comes out with the name of the asset. An SVG that the sanitiser rejects gives no asset and a warning.
-  - An image keeps its URL. The option `downloadImages: true` saves each image as an asset. The download follows the network rules of the configuration.
-  - A remote download uses http or https only. The engine follows a maximum of three redirects. Each hop must resolve to public addresses only: the engine refuses loopback, private, link-local and unspecified addresses. The reply must have an `image/*` type. The download must be in the limits `imageTimeoutMs` and `maxImageBytes`. A refused image keeps its URL and gives a warning.
+  - A link keeps its URL only when the URL is a fragment, a relative path, or an `http`, `https` or `mailto` URL. Each other link becomes its text, with a warning.
+  - An image keeps its URL only when the URL is a fragment, a relative path, an `http` or `https` URL, or an image data URL. The image data URLs are `data:image/png`, `jpeg`, `gif` and `webp`. Each other image becomes its alt text, with a warning.
+  - The check reads the scheme of a URL as a browser does: with no ASCII whitespace and no control character, in lower case. The link rule of the SVG output and of the Markdown output is one function, `linkUrlAllowed` in `src/svg/safe.ts`.
+  - Each of the two warnings comes once for a page.
+  - The check reads the URL as `parse5` gives it. The converter writes each backslash of the URL as `\\` and each `&` as `&amp;`. It percent-encodes each control character (U+0000 to U+001F and U+007F), for example a tab as `%09`. So a CommonMark reader decodes the URL that the check read.
+  - The converter escapes the label of a footnote. A `(` directly after a `]` of the output is escaped too. So a footnote reference and the text after it cannot make a link.
+  - The option `downloadImages: true` saves each image as an asset, and the image link names the asset. The download follows the network rules of the configuration.
+  - A remote download uses http or https only. An image with another URL gives a warning and no download, and the image rule above then applies. The engine follows a maximum of three redirects. Each hop must resolve to public addresses only: the engine refuses loopback, private, link-local and unspecified addresses. The reply must have an `image/*` type. The download must be in the limits `imageTimeoutMs` and `maxImageBytes`. A refused download keeps the URL of the image and gives a warning.
   - Invariant I5: the fetcher refuses each address that is not public. One table, `src/html/address.ts`, holds the blocked ranges. It covers the IANA special-purpose registries of IPv4 and IPv6, multicast, the reserved range 240/4 and the limited broadcast address. It also covers the NAT64 prefixes 64:ff9b::/96 and 64:ff9b:1::/48, the IPv4-compatible range ::/96, Teredo (in 2001::/23), unique-local, link-local, site-local and the documentation ranges. For an IPv4-mapped address (::ffff:0:0/96) and a 6to4 address (2002::/16), the IPv4 address in it decides.
   - The fetcher checks the address that the connection uses. A host name is resolved once, by the lookup of the connection, and the connection uses an address that passed the check. An IP address is checked before the request. The check applies to each redirect hop.
   - The lookup is inside the time limit `imageTimeoutMs` of the download. A lookup that does not answer ends with the limit, and the image gives a warning.
@@ -4277,7 +4297,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 ### SVG output
 
-The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A page can hold an SVG inline, and then an HTML parser reads the SVG. So the output must give the same elements to an XML reader and to an HTML parser. An SVG with only allowed markup and no CDATA section comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
+The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A page can hold an SVG inline, and then an HTML parser reads the SVG. So the output must give the same elements to an XML reader and to an HTML parser. The HTML parser reads the content of a `foreignObject` in the insertion mode of the host element of the page. So the output must give the same elements in each host element. An SVG with only allowed markup and no CDATA section comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
 
 - An element that is not an SVG drawing element or an animation element (for example `script`, `iframe` or `set`), with its content. The animation elements are `animate`, `animateTransform` and `animateMotion`. In a `foreignObject`, only plain XHTML text elements stay (for example `div`, `span`, `p`, `br`, `a`). `img`, `form`, `video`, `audio`, `object` and `embed` go.
 - An animation element whose `attributeName` is not a geometry attribute or a presentation attribute of a drawing, with its content. Geometry attributes are position, size, radius, path, points, view box, transform and offset. Presentation attributes are colour, opacity, stroke, fill, font, visibility, display, clip path, mask, filter and markers. A reference (`href`, `xlink:href`), a style (`style`, `class`), an identity (`id`), an event and an attribute of an animation element are never animated. The values `from`, `to`, `by` and `values` of an animation follow the CSS rule below, as the static value of the same attribute does.
@@ -4291,6 +4311,14 @@ The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-form
   - The check reads the text of a `style` element twice: with each reference decoded, and as the output writes it.
 - A comment that holds `<` or `>`, and each comment in a `style` element. An HTML parser can end such a comment at another place, or read it as CSS.
 - An element in a `title`, a `desc` or a `style` element, with its content. An HTML parser reads the content of `title` and `desc` as HTML. It ends an HTML `style` element at the first `</style`.
+- In a `foreignObject`, an XHTML element that an HTML parser puts in another place, with its content. The rules below keep each XHTML element in the place that both readers give it:
+  - An element directly in the `foreignObject` needs an `xmlns` attribute with the XHTML namespace. Without the attribute, an XML reader puts the element in the SVG namespace.
+  - A `br` or an `hr` has no end tag. An HTML parser reads the end tag `</br>` as one more `br`.
+  - A `thead` or a `tbody` is a child of a `table`. A `tr` is a child of a `thead` or a `tbody`. A `td` or a `th` is a child of a `tr`.
+  - A `table` holds only a `thead` or a `tbody`. A `thead` or a `tbody` holds only a `tr`. A `tr` holds only a `td` or a `th`. An HTML parser adds, closes or moves each other child.
+  - A `table` in a `td` or a `th` stays.
+  - A `p` holds only the phrasing elements, at each depth: `span`, `br`, `b`, `i`, `em`, `strong`, `u`, `s`, `sub`, `sup`, `small`, `code` and `a`. An HTML parser closes the `p` at each other element.
+  - An `li` is a child of a `ul` or an `ol`. An `a` is not in an `a`. An HTML parser closes the open `li` or `a` at such a start tag.
 - A processing instruction other than the XML declaration. An XML declaration that does not follow the XML 1.0 grammar rejects with `E_INPUT`. A DOCTYPE with an internal subset rejects too.
 
 The sanitiser also changes two items that an HTML parser reads in another way:
@@ -4298,7 +4326,14 @@ The sanitiser also changes two items that an HTML parser reads in another way:
 - Each CDATA section becomes escaped text.
 - In a `foreignObject`, each empty element other than `br` and `hr` gets an end tag. An HTML parser keeps such an element open.
 
-A test reads each output of the corpus with the XML reader of the engine and with `parse5`. The HTML parser must find no element that the XML reader does not find.
+A test reads each output of the corpus and of each test case with the XML reader of the engine and with `parse5`. `parse5` reads each output in nine host elements: `body`, `div`, `p`, `li`, `a`, `b`, `td`, `th` and `caption`. The test reads the output as a fragment in the context of the host, and in a page with the host open. In each reading, the HTML parser must find one `svg` element. The tree of its elements must be the tree of the XML reader: the same namespaces, names and attribute names.
+
+The warnings of one pass have limits:
+
+- A warning or an error message shows at most 64 characters of an element name or an attribute name. A longer name shows its first 63 characters and `…`.
+- One pass gives at most 100 distinct warnings. After the 100th, one last warning replaces the rest: `further warnings of the sanitiser were not listed`.
+
+The sanitiser reads the SVG in one pass. The work for each tag does not increase with the depth of the tree.
 
 The engine is not a sandbox for a hostile process. The worker limits stop a runaway render. They do not isolate the machine from a defect in a WASM engine. A host that renders hostile input at scale runs the engine in a container.
 
