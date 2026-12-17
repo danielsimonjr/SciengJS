@@ -21,7 +21,9 @@
     },
     "source": {
       "enum": [
-        "geojson"
+        "geojson",
+        "wkt",
+        "gpx"
       ]
     },
     "projection": {

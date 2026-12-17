@@ -1,0 +1,17 @@
+{
+  "doctype.gpx": {"code": "E_INPUT", "line": 2, "column": 1, "message": "line 2: a DOCTYPE declaration is not permitted; the reader reads no DTD and expands no entity"},
+  "entity.gpx": {"code": "E_INPUT", "line": 3, "column": 30, "message": "line 3: the entity reference &nbsp; is not predefined; the reader expands no entity"},
+  "gpx-1-0.gpx": {"code": "E_UNSUPPORTED", "line": 2, "column": 1, "message": "line 2: the source is GPX 1.0; the reader takes GPX 1.1 only"},
+  "lat-exponent.gpx": {"code": "E_INPUT", "line": 3, "column": 3, "message": "line 3: the attribute lat of the element wpt must be a decimal number"},
+  "lat-range.gpx": {"code": "E_INPUT", "line": 3, "column": 3, "message": "line 3: the latitude 90.01 is outside the range from -90 to 90"},
+  "lat-space.gpx": {"code": "E_INPUT", "line": 3, "column": 3, "message": "line 3: the attribute lat of the element wpt must be a decimal number"},
+  "lon-range.gpx": {"code": "E_INPUT", "line": 3, "column": 3, "message": "line 3: the longitude -180.5 is outside the range from -180 to 180"},
+  "lon-text.gpx": {"code": "E_INPUT", "line": 5, "column": 5, "message": "line 5: the attribute lon of the element trkpt must be a decimal number"},
+  "no-lat.gpx": {"code": "E_INPUT", "line": 3, "column": 3, "message": "line 3: the element wpt needs the attributes lat and lon"},
+  "no-lon.gpx": {"code": "E_INPUT", "line": 5, "column": 5, "message": "line 5: the element rtept needs the attributes lat and lon"},
+  "not-closed.gpx": {"code": "E_INPUT", "line": 4, "column": 1, "message": "line 4: the end tag gpx does not agree with the start tag wpt of line 3"},
+  "not-xml.gpx": {"code": "E_INPUT", "line": 1, "column": 1, "message": "line 1: text is outside the root element"},
+  "processing-instruction.gpx": {"code": "E_INPUT", "line": 2, "column": 1, "message": "line 2: a processing instruction is not permitted"},
+  "root-kml.gpx": {"code": "E_INPUT", "line": 2, "column": 1, "message": "line 2: the root element must be gpx in the namespace http://www.topografix.com/GPX/1/1"},
+  "root-no-namespace.gpx": {"code": "E_INPUT", "line": 1, "column": 1, "message": "line 1: the root element must be gpx in the namespace http://www.topografix.com/GPX/1/1"}
+}

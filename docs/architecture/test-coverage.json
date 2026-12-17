@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 327,
-    "totalTestFiles": 353,
-    "testedCount": 260,
-    "untestedCount": 67,
+    "totalSourceFiles": 331,
+    "totalTestFiles": 356,
+    "testedCount": 263,
+    "untestedCount": 68,
     "coveragePercent": "79.5",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 327,
-      "testedActive": 260,
-      "activeUntested": 67,
+      "activeFiles": 331,
+      "testedActive": 263,
+      "activeUntested": 68,
       "excludedTotal": 0,
       "percent": "79.5",
       "breakdown": {
-        "active_untested": 67
+        "active_untested": 68
       }
     }
   },
@@ -33,6 +33,7 @@
     "src/fits/index.ts",
     "src/fits/structure.ts",
     "src/geojson/backend-png.ts",
+    "src/geojson/collect.ts",
     "src/geojson/index.ts",
     "src/graph/backend-pdf.ts",
     "src/graph/index.ts",
@@ -156,9 +157,12 @@
     "src/geojson/backend-pdf.ts",
     "src/geojson/backend-svg.ts",
     "src/geojson/draw.ts",
+    "src/geojson/gpx.ts",
     "src/geojson/project.ts",
     "src/geojson/reader.ts",
     "src/geojson/render.ts",
+    "src/geojson/source.ts",
+    "src/geojson/wkt.ts",
     "src/graph/backend-json.ts",
     "src/graph/backend-png.ts",
     "src/graph/backend-svg.ts",
@@ -485,6 +489,7 @@
       "test/unit/dxf-backends.test.ts",
       "test/unit/fits-backends.test.ts",
       "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
@@ -610,6 +615,7 @@
       "test/unit/fits-table-backends.test.ts",
       "test/unit/fits-table-corpus.test.ts",
       "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -907,17 +913,24 @@
     ],
     "src/geojson/backend-json.ts": [
       "test/unit/geojson-backends.test.ts",
-      "test/unit/geojson-corpus.test.ts"
+      "test/unit/geojson-corpus.test.ts",
+      "test/unit/geojson-map-types.test.ts"
     ],
     "src/geojson/backend-pdf.ts": [
-      "test/unit/geojson-backends.test.ts"
+      "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts"
     ],
     "src/geojson/backend-png.ts": [],
     "src/geojson/backend-svg.ts": [
-      "test/unit/geojson-backends.test.ts"
+      "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts"
     ],
+    "src/geojson/collect.ts": [],
     "src/geojson/draw.ts": [
       "test/unit/geojson-draw.test.ts"
+    ],
+    "src/geojson/gpx.ts": [
+      "test/unit/geojson-gpx.test.ts"
     ],
     "src/geojson/index.ts": [],
     "src/geojson/project.ts": [
@@ -927,12 +940,22 @@
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-corpus.test.ts",
       "test/unit/geojson-draw.test.ts",
-      "test/unit/geojson-reader.test.ts"
+      "test/unit/geojson-gpx.test.ts",
+      "test/unit/geojson-map-types.test.ts",
+      "test/unit/geojson-reader.test.ts",
+      "test/unit/geojson-wkt.test.ts"
     ],
     "src/geojson/render.ts": [
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-corpus.test.ts",
-      "test/unit/geojson-draw.test.ts"
+      "test/unit/geojson-draw.test.ts",
+      "test/unit/geojson-map-types.test.ts"
+    ],
+    "src/geojson/source.ts": [
+      "test/unit/geojson-map-types.test.ts"
+    ],
+    "src/geojson/wkt.ts": [
+      "test/unit/geojson-wkt.test.ts"
     ],
     "src/graph/backend-json.ts": [
       "test/unit/structure-json.test.ts"
@@ -1711,6 +1734,7 @@
       "test/unit/dmn-structure.test.ts",
       "test/unit/fits-table-backends.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
@@ -1754,6 +1778,7 @@
       "test/unit/dmn-structure.test.ts",
       "test/unit/dxf-backends.test.ts",
       "test/unit/fits-table-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/mesh-3mf.test.ts",
       "test/unit/mesh-dfm.test.ts",
@@ -1849,6 +1874,7 @@
       "test/unit/fits-table-backends.test.ts",
       "test/unit/fits-table-corpus.test.ts",
       "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-registry.test.ts",
       "test/unit/image-formats.test.ts",
@@ -1945,6 +1971,7 @@
     ],
     "src/scan-work.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
+      "test/unit/geojson-wkt.test.ts",
       "test/unit/ipynb-ansi.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
@@ -2017,6 +2044,7 @@
       "test/unit/fits-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/ipynb-document.test.ts",
@@ -2371,6 +2399,7 @@
       "test/unit/dmn-structure.test.ts",
       "test/unit/dxf-backends.test.ts",
       "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-map-types.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
@@ -2422,6 +2451,7 @@
     "src/xml/strict.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
       "test/unit/bpmn-xml.test.ts",
+      "test/unit/geojson-gpx.test.ts",
       "test/unit/mathml-output.test.ts",
       "test/unit/xml-take.test.ts"
     ],
@@ -3238,11 +3268,36 @@
       "src/geojson/render.ts",
       "src/svg/safe.ts"
     ],
+    "test/unit/geojson-gpx.test.ts": [
+      "src/geojson/gpx.ts",
+      "src/geojson/reader.ts",
+      "src/xml/strict.ts"
+    ],
+    "test/unit/geojson-map-types.test.ts": [
+      "src/check/stages.ts",
+      "src/core.ts",
+      "src/geojson/backend-json.ts",
+      "src/geojson/backend-pdf.ts",
+      "src/geojson/backend-svg.ts",
+      "src/geojson/reader.ts",
+      "src/geojson/render.ts",
+      "src/geojson/source.ts",
+      "src/options.ts",
+      "src/pairs.ts",
+      "src/registry.ts",
+      "src/structure/schemas.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/geojson-project.test.ts": [
       "src/geojson/project.ts"
     ],
     "test/unit/geojson-reader.test.ts": [
       "src/geojson/reader.ts"
+    ],
+    "test/unit/geojson-wkt.test.ts": [
+      "src/geojson/reader.ts",
+      "src/geojson/wkt.ts",
+      "src/scan-work.ts"
     ],
     "test/unit/glb-writer.test.ts": [
       "src/mesh/glb.ts",
@@ -4639,6 +4694,10 @@
     },
     {
       "file": "src/geojson/backend-png.ts",
+      "category": null
+    },
+    {
+      "file": "src/geojson/collect.ts",
       "category": null
     },
     {

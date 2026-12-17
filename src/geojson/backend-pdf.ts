@@ -8,7 +8,7 @@ import { readMapOptions, renderGeoJsonSvg } from "./render.ts";
  * the size of the options `width` and `height`. Their limit is below the limit of a pdf page, so no size check runs.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const result = renderGeoJsonSvg(sourceText(request.source), readMapOptions(request.options));
+  const result = renderGeoJsonSvg(sourceText(request.source), readMapOptions(request.options), request.type);
   const draw = await drawSvgToPdf(result.svg, request.settings);
   return { bytes: draw.bytes, warnings: [...result.warnings, ...draw.warnings] };
 }

@@ -96,11 +96,22 @@ const SOURCES: Record<string, (p: string) => { type: string; source: string; opt
   "newick cladogram": (p) => ({ type: "newick", source: newickSource(p), options: { layout: "cladogram" } }),
   // The payload is the label, each style value and a property name. A style value outside its pattern is never written.
   geojson: (p) => ({ type: "geojson", source: geoJsonSource(p), options: { label: "name", graticule: true, scaleBar: true } }),
+  // The payload is the name of a waypoint, of a route and of a track. The name is the label of the feature.
+  gpx: (p) => ({ type: "gpx", source: gpxSource(p), options: { label: "name", graticule: true, scaleBar: true } }),
   wavedrom: (p) => ({
     type: "wavedrom",
     source: JSON.stringify({ signal: [[p.slice(0, 256), { name: p.slice(0, 256), wave: "=3x", data: [p.slice(0, 256), p.slice(0, 256)] }]], [p.slice(0, 64)]: p }),
   }),
 };
+
+/** A GPX source that puts the payload into the name of a waypoint, of a route and of a track. */
+function gpxSource(p: string): string {
+  const name = `<name>${p.replace(/[&<>\r]/g, (c) => `&#${c.charCodeAt(0)};`)}</name>`;
+  return (
+    `<gpx xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="2" lon="1">${name}</wpt><rte>${name}<rtept lat="0" lon="0"/><rtept lat="4" lon="3"/></rte>` +
+    `<trk>${name}<trkseg><trkpt lat="1" lon="0"/><trkpt lat="3" lon="4"/></trkseg></trk></gpx>`
+  );
+}
 
 /** A GeoJSON source that puts the payload into the label, into each style property and into a property name. */
 function geoJsonSource(p: string): string {

@@ -75,6 +75,11 @@ export interface XmlReadOptions {
    * against MAX_XML_TEXT. Thus the line ends between a long list of child elements are not a limit.
    */
   skipBlankText?: boolean;
+  /**
+   * The element limit of the read. The default is MAX_XML_ELEMENTS. A caller with a source of many small elements gives
+   * its own limit. An element that `take` takes does not count against the limit.
+   */
+  maxElements?: number;
 }
 
 /** The one-based line and column of an offset. An offset at the end of the source has no column. */
@@ -179,9 +184,12 @@ interface OpenElement {
 /**
  * Reads one XML source into a tree. A construct that the reader does not permit rejects with E_INPUT, and a source over
  * a limit rejects with E_LIMIT. Each error has the line and the column of its construct. The option `take` gives each
- * closed element to the caller, see `XmlReadOptions`.
+ * closed element to the caller, and the option `maxElements` gives the element limit of a source of many small
+ * elements, see `XmlReadOptions`. With no option, the reader keeps each element and each text, and the element limit is
+ * MAX_XML_ELEMENTS.
  */
 export function readXml(source: string, options: XmlReadOptions = {}): XmlDocument {
+  const maxElements = options.maxElements ?? MAX_XML_ELEMENTS;
   const end = source.length;
   const warnings: string[] = [];
   const stack: OpenElement[] = [];
@@ -415,7 +423,7 @@ export function readXml(source: string, options: XmlReadOptions = {}): XmlDocume
       const position = xmlPosition(source, at);
       throw nestingError("XML source", position.line, position.column);
     }
-    if (elements >= MAX_XML_ELEMENTS) overLimit(at, `the XML source holds more than ${MAX_XML_ELEMENTS} elements`);
+    if (elements >= maxElements) overLimit(at, `the XML source holds more than ${maxElements} elements`);
     elements += 1;
     const name = source.slice(at + 1, nameEnd);
     const unclosed = (): never => reject(at, `the tag ${shownName(name)} does not close`);

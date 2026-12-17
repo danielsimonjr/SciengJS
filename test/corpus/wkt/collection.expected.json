@@ -1,0 +1,23 @@
+{
+  "schema": "map",
+  "version": 1,
+  "source": "wkt",
+  "projection": "equirectangular",
+  "bounds": {
+    "west": 8,
+    "south": 46,
+    "east": 10,
+    "north": 47.8
+  },
+  "features": 1,
+  "positions": 10,
+  "geometries": {
+    "Point": 1,
+    "MultiPoint": 1,
+    "LineString": 1,
+    "MultiLineString": 0,
+    "Polygon": 1,
+    "MultiPolygon": 0,
+    "GeometryCollection": 2
+  }
+}

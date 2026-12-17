@@ -40,3 +40,6 @@ export { drawMap, featureStyle, labelText, MAX_LABEL_CHARS, type MapDrawing, typ
 export { readMapOptions, readProjection, renderGeoJsonSvg, type GeoJsonSvg } from "./render.ts";
 export { GEOJSON_PROJECTIONS } from "../options.ts";
 export { geoJsonToMap } from "./backend-json.ts";
+export { readWkt, MAX_WKT_NUMBER_CHARS } from "./wkt.ts";
+export { readGpx, GPX_NAMESPACE, MAX_GPX_ELEMENTS } from "./gpx.ts";
+export { mapSourceName, readMapSource, MAP_SOURCE_TYPES, type MapSourceType } from "./source.ts";

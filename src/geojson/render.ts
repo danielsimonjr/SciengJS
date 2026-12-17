@@ -3,7 +3,8 @@ import { GEOJSON_PROJECTIONS } from "../options.ts";
 import { FORBIDDEN_CHAR_WARNING, holdsForbiddenChar, sanitizeSvg } from "../svg/safe.ts";
 import { drawMap, type MapOptions } from "./draw.ts";
 import { MAX_MAP_SIDE, MIN_MAP_SIDE, type Projection } from "./project.ts";
-import { MAX_PROPERTY_NAME_CHARS, readGeoJson } from "./reader.ts";
+import { MAX_PROPERTY_NAME_CHARS } from "./reader.ts";
+import { readMapSource } from "./source.ts";
 
 /** The SVG text, the size in CSS pixels and the warnings of one GeoJSON render. */
 export interface GeoJsonSvg {
@@ -61,10 +62,11 @@ export function readMapOptions(options: Record<string, unknown>): MapOptions {
 
 /**
  * Renders one GeoJSON source to SVG: the reader, the drawing, then the sanitiser of the SVG output. The warnings of
- * the reader and of the drawing come first. A label with a character that XML forbids gives one more warning.
+ * the reader and of the drawing come first. A label with a character that XML forbids gives one more warning. `type`
+ * selects the reader: `wkt` and `gpx` have their own reader, and each other value reads a GeoJSON text.
  */
-export function renderGeoJsonSvg(source: string, options: MapOptions): GeoJsonSvg {
-  const drawing = drawMap(readGeoJson(source), options);
+export function renderGeoJsonSvg(source: string, options: MapOptions, type: string = "geojson"): GeoJsonSvg {
+  const drawing = drawMap(readMapSource(type, source), options);
   const clean = sanitizeSvg(drawing.svg);
   const warnings = [...drawing.warnings, ...clean.warnings];
   if (holdsForbiddenChar(drawing.labels) && !warnings.includes(FORBIDDEN_CHAR_WARNING)) warnings.push(FORBIDDEN_CHAR_WARNING);

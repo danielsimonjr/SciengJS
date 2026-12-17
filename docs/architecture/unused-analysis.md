@@ -10,9 +10,9 @@
 - **Dormant files**: 7
   - **Orphaned (reachable from nothing)**: 7
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 122
+- **Potentially unused exports**: 123
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 117
+  - **Referenced in their own module**: 118
   - **Not classified**: 0
 
 ## Caveats
@@ -95,6 +95,7 @@ No other file imports these names, but their own module uses them.
 - `src/errors.ts`: `RenderErrorPosition`
 - `src/fits/content.ts`: `FitsContent`
 - `src/geojson/backend-png.ts`: `render`
+- `src/geojson/collect.ts`: `MapCounts`
 - `src/graph/image.ts`: `ImageRemoval`, `StripResult`
 - `src/html/address.ts`: `BlockedRange`
 - `src/html/backend-md.ts`: `render`

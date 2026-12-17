@@ -1,0 +1,1252 @@
+{
+  "mutants": [
+    {
+      "id": "wkt-1",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "MAX_WKT_NUMBER_CHARS = 64;",
+      "replacement": "MAX_WKT_NUMBER_CHARS = 65;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-2",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "POINT: \"Point\",",
+      "replacement": "POINT: \"MultiPoint\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-3",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "  LINESTRING: \"LineString\",",
+      "replacement": "  LINESTRING: \"MultiLineString\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-4",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "  POLYGON: \"Polygon\",",
+      "replacement": "  POLYGON: \"MultiPolygon\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-5",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "MULTIPOINT: \"MultiPoint\",",
+      "replacement": "MULTIPOINT: \"Point\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-6",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "MULTILINESTRING: \"MultiLineString\",",
+      "replacement": "MULTILINESTRING: \"LineString\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-7",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "MULTIPOLYGON: \"MultiPolygon\",",
+      "replacement": "MULTIPOLYGON: \"Polygon\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-8",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "GEOMETRYCOLLECTION: \"GeometryCollection\",",
+      "replacement": "GEOMETRYCOLLECTION: \"MultiPolygon\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-9",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "\"TIN\", \"TRIANGLE\"];",
+      "replacement": "\"TIN\"];",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-10",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "[\"CIRCULARSTRING\", \"COMPOUNDCURVE\",",
+      "replacement": "[\"COMPOUNDCURVE\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-11",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "\"CURVEPOLYGON\", \"MULTICURVE\", \"MULTISURFACE\", \"POLYHEDRALSURFACE\",",
+      "replacement": "\"CURVEPOLYGON\", \"MULTISURFACE\", \"POLYHEDRALSURFACE\",",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-12",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "[[\"ZM\", 4],",
+      "replacement": "[[\"ZM\", 3],",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-13",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "[\"Z\", 3],",
+      "replacement": "[\"Z\", 4],",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-14",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "[\"M\", 3]]",
+      "replacement": "[\"M\", 4]]",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-15",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const NUMBER = /^[+-]?",
+      "replacement": "const NUMBER = /[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-16",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "(?:[eE][+-]?\\d+)?$/;",
+      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-17",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const NUMBER = /^[+-]?(?:",
+      "replacement": "const NUMBER = /^-?(?:",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-18",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
+      "replacement": "(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE]",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-19",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "\\d*)?|\\.\\d+)(?:[eE]",
+      "replacement": "\\d*)?)(?:[eE]",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-20",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "(?:[eE][+-]?",
+      "replacement": "(?:e[+-]?",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-21",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "[eE][+-]?\\d+)?$/",
+      "replacement": "[eE]-?\\d+)?$/",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-22",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const SRID = /^\\d{1,9}$/;",
+      "replacement": "const SRID = /^\\d{1,10}$/;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-23",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const SRID = /^\\d",
+      "replacement": "const SRID = /\\d",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-24",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "\\d{1,9}$/;",
+      "replacement": "\\d{1,9}/;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-25",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "(code >= 65 && code <= 90)",
+      "replacement": "(code > 65 && code <= 90)",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-26",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code <= 90) ||",
+      "replacement": "code < 90) ||",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-27",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "(code >= 97 &&",
+      "replacement": "(code > 97 &&",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-28",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code <= 122);",
+      "replacement": "code < 122);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-29",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code >= 48 && code <= 57;",
+      "replacement": "code > 48 && code <= 57;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-30",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "&& code <= 57;",
+      "replacement": "&& code < 57;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-31",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "isDigit(code) || code === 43 || code === 45 || code === 46;",
+      "replacement": "isDigit(code) || code === 45 || code === 46;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-32",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "|| code === 43 || code === 45 || code === 46;",
+      "replacement": "|| code === 43 || code === 46;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-33",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "|| code === 45 || code === 46;",
+      "replacement": "|| code === 45;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-34",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "  count(end);\n",
+      "replacement": "  count(0);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-35",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "        line += 1;\n        lineStart = at + 1;",
+      "replacement": "        line += 2;\n        lineStart = at + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-36",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "        lineStart = at + 1;",
+      "replacement": "        lineStart = at;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-37",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "} else if (code !== 32 && code !== 9 && code !== 13) {",
+      "replacement": "} else if (code !== 32 && code !== 13) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-38",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code !== 9 && code !== 13) {",
+      "replacement": "code !== 9) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-39",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "tokenColumn = at - lineStart + 1;",
+      "replacement": "tokenColumn = at - lineStart;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-40",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    lineBefore = tokenLine;\n",
+      "replacement": "    lineBefore = line;\n",
+      "equivalent": "A token holds no line feed. Thus the line of the scan is the line of the last token when the next read starts."
+    },
+    {
+      "id": "wkt-41",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (code === 40 || code === 41 ||",
+      "replacement": "if (code === 41 ||",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-42",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code === 40 || code === 41 || code === 44",
+      "replacement": "code === 40 || code === 44",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-43",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "|| code === 44 || code === 59 || code === 61) {",
+      "replacement": "|| code === 59 || code === 61) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-44",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "|| code === 59 || code === 61) {",
+      "replacement": "|| code === 61) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-45",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code === 59 || code === 61) {",
+      "replacement": "code === 59) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-46",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (at - start >= MAX_WKT_NUMBER_CHARS)",
+      "replacement": "if (at - start > MAX_WKT_NUMBER_CHARS)",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-47",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (!isLetter(part) && !startsNumber(part)) break;",
+      "replacement": "if (!startsNumber(part)) break;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-48",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`, \"E_LIMIT\");",
+      "replacement": "`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-49",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code.toString(16).toUpperCase().padStart(4, \"0\")",
+      "replacement": "code.toString(16).padStart(4, \"0\")",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-50",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": ".padStart(4, \"0\")",
+      "replacement": ".padStart(2, \"0\")",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-51",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "code.toString(16)",
+      "replacement": "code.toString(10)",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-52",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (!NUMBER.test(text)) fail(`the text \"${shownName(text)}\" is not a number of WKT`);\n",
+      "replacement": "    if (false) fail(`the text \"${shownName(text)}\" is not a number of WKT`);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-53",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (!Number.isFinite(value)) fail(`the number ${text} is not finite`);\n",
+      "replacement": "    if (false) fail(`the number ${text} is not finite`);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-54",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \"number\") need(\"a number\");\n    const lon = ordinate();",
+      "replacement": "    const lon = ordinate();",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-55",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "for (let index = 1; index < size; index += 1) {",
+      "replacement": "for (let index = 1; index <= size; index += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-56",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "for (let index = 1; index < size;",
+      "replacement": "for (let index = 2; index < size;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-57",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (kind === \")\" || kind === \",\") fail(",
+      "replacement": "if (kind === \")\") fail(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-58",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (kind === \")\" || kind === \",\")",
+      "replacement": "if (kind === \",\")",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-59",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "      if (kind !== \"number\") need(\"a number\");\n      const value = ordinate();",
+      "replacement": "      const value = ordinate();",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-60",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (index === 1) lat = value;",
+      "replacement": "if (index === 2) lat = value;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-61",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind === \"number\") fail(`a position of this geometry has exactly ${size} numbers`);\n",
+      "replacement": "    if (kind === \"word\") fail(`a position of this geometry has exactly ${size} numbers`);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-62",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const range = rangeMessage(lon, lat);",
+      "replacement": "const range = rangeMessage(lat, lon);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-63",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (range !== undefined) failAt(\"E_INPUT\", atLine, atColumn, range);",
+      "replacement": "if (range !== undefined) fail(range);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-64",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    counts.positions += 1;\n",
+      "replacement": "    counts.positions += 2;\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-65",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (counts.positions > MAX_POSITIONS) failAt(\"E_LIMIT\", atLine, atColumn,",
+      "replacement": "if (counts.positions >= MAX_POSITIONS) failAt(\"E_LIMIT\", atLine, atColumn,",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-66",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "failAt(\"E_LIMIT\", atLine, atColumn, `the source has more than ${MAX_POSITIONS} positions`);",
+      "replacement": "fail(`the source has more than ${MAX_POSITIONS} positions`, \"E_LIMIT\");",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-67",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "addPosition(counts, lon, lat, out);",
+      "replacement": "addPosition(counts, lat, lon, out);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-68",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \"(\") need('\"(\"');\n    next();\n    for (;;) {",
+      "replacement": "    next();\n    for (;;) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-69",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "      if (kind === \")\") break;\n      if (kind !== \",\") need('\",\" or \")\"');\n      next();",
+      "replacement": "      if (kind === \")\") break;\n      next();",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-70",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (flat.length >= 2 * MAX_LINE_POSITIONS) fail(",
+      "replacement": "if (flat.length > 2 * MAX_LINE_POSITIONS) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-71",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`, \"E_LIMIT\");",
+      "replacement": "`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-72",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (flat.length < 2 * least) failAt(\"E_INPUT\", atLine, atColumn, what);",
+      "replacement": "if (flat.length <= 2 * least) failAt(\"E_INPUT\", atLine, atColumn, what);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-73",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (flat.length < 2 * least) failAt(",
+      "replacement": "if (flat.length < least) failAt(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-74",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "failAt(\"E_INPUT\", atLine, atColumn, what);",
+      "replacement": "fail(what);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-75",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "lineBody(size, 2, \"a line needs two or more positions\");",
+      "replacement": "lineBody(size, 1, \"a line needs two or more positions\");",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-76",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    addSpan(counts, flat);\n    shapes.push({ kind: \"line\", rings: [flat] });",
+      "replacement": "    shapes.push({ kind: \"line\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-77",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "shapes.push({ kind: \"line\", rings: [flat] });",
+      "replacement": "shapes.push({ kind: \"polygon\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-78",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "lineBody(size, 4, \"a ring needs four or more positions\");",
+      "replacement": "lineBody(size, 3, \"a ring needs four or more positions\");",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-79",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (flat[0] !== flat[last] || flat[1] !== flat[last + 1]) failAt(",
+      "replacement": "if (flat[0] !== flat[last]) failAt(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-80",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (flat[0] !== flat[last] || flat[1]",
+      "replacement": "if (flat[1]",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-81",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const last = flat.length - 2;",
+      "replacement": "const last = flat.length - 4;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-82",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "failAt(\"E_INPUT\", atLine, atColumn, \"the first position of a ring must be equal to its last position\");",
+      "replacement": "fail(\"the first position of a ring must be equal to its last position\");",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-83",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "addSpan(counts, rings[0] as number[]);",
+      "replacement": "addSpan(counts, rings[rings.length - 1] as number[]);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-84",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    addSpan(counts, rings[0] as number[]);\n    shapes.push({ kind: \"polygon\", rings });",
+      "replacement": "    shapes.push({ kind: \"polygon\", rings });",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-85",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "shapes.push({ kind: \"point\", rings: [flat] });",
+      "replacement": "shapes.push({ kind: \"line\", rings: [flat] });",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-86",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \")\") need('\")\"');\n    next();\n  };",
+      "replacement": "    next();\n  };",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-87",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \"word\") need(\"a geometry keyword\");\n    let name = text.toUpperCase();",
+      "replacement": "    let name = text.toUpperCase();",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-88",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "let name = text.toUpperCase();",
+      "replacement": "let name = text;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-89",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "fail(level === 0 ? \"a geometry has no more than one SRID prefix\"",
+      "replacement": "fail(level !== 0 ? \"a geometry has no more than one SRID prefix\"",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-90",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (name === \"SRID\") fail(",
+      "replacement": "    if (name === \"srid\") fail(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-91",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (KEYWORDS[stem] !== undefined || NOT_DRAWN.includes(stem)) {",
+      "replacement": "if (KEYWORDS[stem] !== undefined) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-92",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "const stem = name.endsWith(tag) ? name.slice(0, -tag.length) : \"\";",
+      "replacement": "const stem = name.endsWith(tag) ? name.slice(0, -1) : \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-93",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "          name = stem;\n          size = ordinates;\n          break;",
+      "replacement": "          name = stem;\n          size = ordinates;",
+      "equivalent": "No keyword ends with Z or with M. Thus no other tag matches the stem after the first match, and the loop changes nothing more."
+    },
+    {
+      "id": "wkt-94",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "          size = ordinates;\n          break;",
+      "replacement": "          size = 2;\n          break;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-95",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (NOT_DRAWN.includes(name)) fail(`the geometry type ${name} is not supported`, \"E_UNSUPPORTED\");",
+      "replacement": "if (NOT_DRAWN.includes(name)) fail(`the geometry type ${name} is not supported`);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-96",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (type === \"GeometryCollection\" && level >= MAX_COLLECTION_NESTING) {",
+      "replacement": "if (type === \"GeometryCollection\" && level > MAX_COLLECTION_NESTING) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-97",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (type === \"GeometryCollection\" && level",
+      "replacement": "if (level",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-98",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`, \"E_LIMIT\");",
+      "replacement": "`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-99",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (size === 0 && kind === \"word\") {",
+      "replacement": "if (kind === \"word\") {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-100",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "      const word = text.toUpperCase();",
+      "replacement": "      const word = text;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-101",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "        size = tag[1];\n        next();",
+      "replacement": "        size = tag[1];",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-102",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (size === 0) size = 2;\n    else tagged += 1;",
+      "replacement": "    if (size === 0) size = 2;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-103",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (size === 0) size = 2;\n",
+      "replacement": "    if (size === 0) size = 3;\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-104",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    counts.geometries[type] += 1;\n    if (kind === \"word\" && text.toUpperCase() === \"EMPTY\") {",
+      "replacement": "    if (kind === \"word\" && text.toUpperCase() === \"EMPTY\") {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-105",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (kind === \"word\" && text.toUpperCase() === \"EMPTY\") {",
+      "replacement": "if (kind === \"word\" && text === \"EMPTY\") {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-106",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \"(\") need('\"(\" or EMPTY');\n",
+      "replacement": "    if (kind === \")\") need('\"(\" or EMPTY');\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-107",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "        const inside = kind === \"(\";",
+      "replacement": "        const inside = false;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-108",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "        if (inside) close();",
+      "replacement": "        if (!inside) close();",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-109",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "list(() => geometry(level + 1, shapes));",
+      "replacement": "list(() => geometry(level, shapes));",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-110",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    next();\n    if (kind !== \"=\") fail(form);",
+      "replacement": "    next();\n    if (kind === \"end\") fail(form);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-111",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (Number(text) !== 4326) fail(",
+      "replacement": "if (Number(text) !== 4327) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-112",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "it does not change coordinates`, \"E_UNSUPPORTED\");",
+      "replacement": "it does not change coordinates`);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-113",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \";\") fail(form);\n",
+      "replacement": "    if (kind === \"end\") fail(form);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-114",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "  if (kind === \"end\") fail(\"the wkt source has no geometry\");\n",
+      "replacement": "  if (kind === \"word\") fail(\"the wkt source has no geometry\");\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-115",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    if (kind !== \"word\") need(\"a geometry keyword\");\n    if (features.length > 0",
+      "replacement": "    if (features.length > 0",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-116",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (features.length > 0 && tokenLine === lineBefore) fail(",
+      "replacement": "if (tokenLine === lineBefore) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-117",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "tokenLine === lineBefore) fail(\"a geometry must start on a new line\");",
+      "replacement": "tokenLine !== lineBefore) fail(\"a geometry must start on a new line\");",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-118",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (features.length >= MAX_FEATURES) fail(",
+      "replacement": "if (features.length > MAX_FEATURES) fail(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-119",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "`the source has more than ${MAX_FEATURES} geometries`, \"E_LIMIT\");",
+      "replacement": "`the source has more than ${MAX_FEATURES} geometries`);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-120",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (text.toUpperCase() === \"SRID\") srid();",
+      "replacement": "if (text === \"SRID\") srid();",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-121",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "features.push({ properties: null, shapes });",
+      "replacement": "features.push({ properties: {}, shapes });",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-122",
+      "file": "src/geojson/wkt.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "tagged > 0 ? [`geometries",
+      "replacement": "tagged >= 0 ? [`geometries",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-123",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "west: Infinity,",
+      "replacement": "west: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-124",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "south: Infinity,",
+      "replacement": "south: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-125",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "east: -Infinity,",
+      "replacement": "east: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-126",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "north: -Infinity,",
+      "replacement": "north: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-127",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    positions: 0,\n    west",
+      "replacement": "    positions: 1,\n    west",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-128",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "    wide: 0,\n  };",
+      "replacement": "    wide: 1,\n  };",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-129",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "Point: 0, MultiPoint: 0,",
+      "replacement": "Point: 1, MultiPoint: 0,",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-130",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (!(lon >= -180 && lon <= 180))",
+      "replacement": "if (!(lon > -180 && lon <= 180))",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-131",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "lon <= 180))",
+      "replacement": "lon < 180))",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-132",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (!(lat >= -90 &&",
+      "replacement": "if (!(lat > -90 &&",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-133",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "lat <= 90))",
+      "replacement": "lat < 90))",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-134",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (lon < counts.west) counts.west = lon;",
+      "replacement": "if (lon > counts.west) counts.west = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-135",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (lon > counts.east) counts.east = lon;",
+      "replacement": "if (lon < counts.east) counts.east = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-136",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (lat < counts.south) counts.south = lat;",
+      "replacement": "if (lat > counts.south) counts.south = lat;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-137",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (lat > counts.north) counts.north = lat;",
+      "replacement": "if (lat < counts.north) counts.north = lat;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-138",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "out.push(lon, lat);",
+      "replacement": "out.push(lat, lon);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-139",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "index < flat.length; index += 2) {",
+      "replacement": "index < flat.length; index += 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-140",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (lon < low) low = lon;",
+      "replacement": "if (lon > low) low = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-141",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (lon > high) high = lon;",
+      "replacement": "if (lon < high) high = lon;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-142",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (high - low > 180) counts.wide += 1;",
+      "replacement": "if (high - low >= 180) counts.wide += 1;",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-143",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (high - low > 180) counts.wide",
+      "replacement": "if (high - low > 179) counts.wide",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-144",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (counts.positions === 0) warnings.push(",
+      "replacement": "if (counts.positions !== 0) warnings.push(",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-145",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (counts.wide > 0) {",
+      "replacement": "if (counts.wide >= 0) {",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-146",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "  warnings.push(...more);\n",
+      "replacement": "  warnings.unshift(...more);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-147",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "if (counts.positions > 0) data.bounds",
+      "replacement": "if (counts.positions >= 0) data.bounds",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-148",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "west: counts.west, south: counts.south, east: counts.east, north: counts.north };",
+      "replacement": "west: counts.east, south: counts.south, east: counts.west, north: counts.north };",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-149",
+      "file": "src/geojson/collect.ts",
+      "test": "test/unit/geojson-wkt.test.ts",
+      "original": "south: counts.south, east: counts.east, north: counts.north",
+      "replacement": "south: counts.north, east: counts.east, north: counts.south",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-150",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "if (type === \"wkt\") return readWkt(source);",
+      "replacement": "if (type === \"wkt\") return readGpx(source);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-151",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "if (type === \"gpx\") return readGpx(source);",
+      "replacement": "if (type === \"gpx\") return readWkt(source);",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-152",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "  return readGeoJson(source);\n",
+      "replacement": "  return readWkt(source);\n",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-153",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "return type === \"wkt\" || type === \"gpx\" ? type : \"geojson\";",
+      "replacement": "return type === \"wkt\" ? type : \"geojson\";",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-154",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "return type === \"wkt\" || type === \"gpx\" ? type",
+      "replacement": "return type === \"gpx\" ? type",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-155",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "? type : \"geojson\";",
+      "replacement": "? type : \"wkt\";",
+      "equivalent": null
+    },
+    {
+      "id": "wkt-156",
+      "file": "src/geojson/source.ts",
+      "test": "test/unit/geojson-map-types.test.ts",
+      "original": "[\"geojson\", \"wkt\", \"gpx\"] as const;",
+      "replacement": "[\"geojson\", \"gpx\", \"wkt\"] as const;",
+      "equivalent": null
+    }
+  ]
+}

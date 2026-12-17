@@ -314,11 +314,11 @@ export interface FitsStructure {
   units: FitsUnitStructure[];
 }
 
-/** The `map` schema: the output of geojson. The output holds the bounds and the counts of the source, and no coordinate. */
+/** The `map` schema: the output of geojson, of wkt and of gpx. The output holds the bounds and the counts of the source, and no coordinate. */
 export interface MapStructure {
   schema: "map";
   version: typeof STRUCTURE_VERSION;
-  source: "geojson";
+  source: "geojson" | "wkt" | "gpx";
   /** The value of the option `projection`, or its default. */
   projection: "equirectangular" | "mercator";
   /** The smallest and the largest longitude and latitude of the source, in degrees. A source with no position has none. */

@@ -2241,6 +2241,12 @@
             ]
           },
           {
+            "file": "../geojson/source.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../newick/reader.ts",
             "imports": [
               "*"
@@ -5251,7 +5257,7 @@
     },
     "geojson": {
       "src/geojson/backend-json.ts": {
-        "description": "Renders one GeoJSON source to json: the map schema of the structure output. The output runs no projection, so it",
+        "description": "Renders one source of the map stage to json: the map schema of the structure output. The output runs no projection, so i",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5293,14 +5299,22 @@
           {
             "file": "./reader.ts",
             "imports": [
-              "readGeoJson",
               "GeoData"
-            ]
+            ],
+            "typeOnly": true
           },
           {
             "file": "./render.ts",
             "imports": [
               "readProjection"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "mapSourceName",
+              "readMapSource",
+              "MapSourceType"
             ]
           }
         ],
@@ -5432,6 +5446,40 @@
           "render"
         ]
       },
+      "src/geojson/collect.ts": {
+        "description": "The counts and the bounds that the WKT reader and the GPX mapper collect, and the end of a read. The two readers",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "GeoData",
+              "GeoFeature",
+              "GeometryType"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "newCounts",
+          "rangeMessage",
+          "addPosition",
+          "addSpan",
+          "finishMap"
+        ],
+        "interfaces": [
+          "MapCounts"
+        ],
+        "functions": [
+          "newCounts",
+          "rangeMessage",
+          "addPosition",
+          "addSpan",
+          "finishMap"
+        ]
+      },
       "src/geojson/draw.ts": {
         "description": "The SVG writer of a map of the design section \"GeoJSON\": the style of each feature, the labels, the graticule and",
         "externalDependencies": [],
@@ -5486,6 +5534,62 @@
         ],
         "constants": [
           "MAX_LABEL_CHARS"
+        ]
+      },
+      "src/geojson/gpx.ts": {
+        "description": "The mapper of a GPX 1.1 source of the design section \"WKT and GPX\". The strict XML reader reads the text, so a",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "readXml",
+              "xmlAttribute",
+              "xmlPosition",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./collect.ts",
+            "imports": [
+              "addPosition",
+              "addSpan",
+              "finishMap",
+              "newCounts",
+              "rangeMessage"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "MAX_FEATURES",
+              "MAX_LINE_POSITIONS",
+              "MAX_POSITIONS",
+              "GeoData",
+              "GeoFeature",
+              "GeoShape"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "GPX_NAMESPACE",
+          "MAX_GPX_ELEMENTS",
+          "readGpx"
+        ],
+        "functions": [
+          "readGpx"
+        ],
+        "constants": [
+          "GPX_NAMESPACE",
+          "MAX_GPX_ELEMENTS"
         ]
       },
       "src/geojson/index.ts": {
@@ -5571,6 +5675,33 @@
               "geoJsonToMap"
             ],
             "reExport": true
+          },
+          {
+            "file": "./wkt.ts",
+            "imports": [
+              "readWkt",
+              "MAX_WKT_NUMBER_CHARS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./gpx.ts",
+            "imports": [
+              "readGpx",
+              "GPX_NAMESPACE",
+              "MAX_GPX_ELEMENTS"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "mapSourceName",
+              "readMapSource",
+              "MAP_SOURCE_TYPES",
+              "MapSourceType"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -5617,7 +5748,16 @@
           "renderGeoJsonSvg",
           "GeoJsonSvg",
           "GEOJSON_PROJECTIONS",
-          "geoJsonToMap"
+          "geoJsonToMap",
+          "readWkt",
+          "MAX_WKT_NUMBER_CHARS",
+          "readGpx",
+          "GPX_NAMESPACE",
+          "MAX_GPX_ELEMENTS",
+          "mapSourceName",
+          "readMapSource",
+          "MAP_SOURCE_TYPES",
+          "MapSourceType"
         ],
         "reExported": [
           "readGeoJson",
@@ -5662,7 +5802,16 @@
           "renderGeoJsonSvg",
           "GeoJsonSvg",
           "GEOJSON_PROJECTIONS",
-          "geoJsonToMap"
+          "geoJsonToMap",
+          "readWkt",
+          "MAX_WKT_NUMBER_CHARS",
+          "readGpx",
+          "GPX_NAMESPACE",
+          "MAX_GPX_ELEMENTS",
+          "mapSourceName",
+          "readMapSource",
+          "MAP_SOURCE_TYPES",
+          "MapSourceType"
         ]
       },
       "src/geojson/project.ts": {
@@ -5821,8 +5970,13 @@
           {
             "file": "./reader.ts",
             "imports": [
-              "MAX_PROPERTY_NAME_CHARS",
-              "readGeoJson"
+              "MAX_PROPERTY_NAME_CHARS"
+            ]
+          },
+          {
+            "file": "./source.ts",
+            "imports": [
+              "readMapSource"
             ]
           }
         ],
@@ -5839,6 +5993,104 @@
           "readProjection",
           "readMapOptions",
           "renderGeoJsonSvg"
+        ]
+      },
+      "src/geojson/source.ts": {
+        "description": "The readers of the map stage, by input type. The types `wkt` and `gpx` share the stage of `geojson`: each reader",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./gpx.ts",
+            "imports": [
+              "readGpx"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readGeoJson",
+              "GeoData"
+            ]
+          },
+          {
+            "file": "./wkt.ts",
+            "imports": [
+              "readWkt"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAP_SOURCE_TYPES",
+          "readMapSource",
+          "mapSourceName"
+        ],
+        "functions": [
+          "readMapSource",
+          "mapSourceName"
+        ],
+        "constants": [
+          "MAP_SOURCE_TYPES"
+        ]
+      },
+      "src/geojson/wkt.ts": {
+        "description": "The reader of a Well-Known Text source of the design section \"WKT and GPX\". The reader makes one pass over the",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../scan-work.ts",
+            "imports": [
+              "count"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "shownName"
+            ]
+          },
+          {
+            "file": "./collect.ts",
+            "imports": [
+              "addPosition",
+              "addSpan",
+              "finishMap",
+              "newCounts",
+              "rangeMessage"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "MAX_COLLECTION_NESTING",
+              "MAX_FEATURES",
+              "MAX_LINE_POSITIONS",
+              "MAX_POSITIONS",
+              "GeoData",
+              "GeoFeature",
+              "GeoShape",
+              "GeometryType"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_WKT_NUMBER_CHARS",
+          "readWkt"
+        ],
+        "functions": [
+          "readWkt"
+        ],
+        "constants": [
+          "MAX_WKT_NUMBER_CHARS"
         ]
       }
     },
@@ -18404,11 +18656,15 @@
         "src/geojson/backend-pdf.ts",
         "src/geojson/backend-png.ts",
         "src/geojson/backend-svg.ts",
+        "src/geojson/collect.ts",
         "src/geojson/draw.ts",
+        "src/geojson/gpx.ts",
         "src/geojson/index.ts",
         "src/geojson/project.ts",
         "src/geojson/reader.ts",
-        "src/geojson/render.ts"
+        "src/geojson/render.ts",
+        "src/geojson/source.ts",
+        "src/geojson/wkt.ts"
       ]
     },
     {

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="sciengjs corpus" xmlns="http://www.topografix.com/GPX/1/1">
+  <rte>
+    <name>Lake path</name>
+    <number>1</number>
+    <rtept lat="47.05" lon="8.30"><name>Start</name></rtept>
+    <rtept lat="47.02" lon="8.43"/>
+    <rtept lat="46.98" lon="8.60"><ele>434</ele></rtept>
+    <rtept lat="46.90" lon="8.62"><name>End</name></rtept>
+  </rte>
+</gpx>
