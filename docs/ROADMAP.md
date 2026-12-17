@@ -81,6 +81,22 @@ The fourth table holds three outputs that put a 3D model into a document. A PDF 
 
 Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank starts with a record of the demand. Adobe Acrobat and Acrobat Reader show the 3D model of a 3D PDF. Most other viewers, the browsers too, show only the poster image. No viewer in the CI shows a 3D annotation, so a person must check the files of each rank in a second tool.
 
+### Universal model
+
+The fifth table holds one research item and six build phases. The owner asked for one universal model of the input types. The model becomes the hub of the engine: each reader writes the model, and later each writer reads it. The [research specification](superpowers/specs/2026-12-17-universal-model-research.md) and the [plan](superpowers/plans/2026-12-17-universal-model-plan.md) give the details. The umbrella issue is [#276](https://github.com/danielsimonjr/sciengjs/issues/276). The ranks continue from the fourth table, and the order is the order of the phases.
+
+| Rank | Phase | Scope | Gate | Issue |
+|---|---|---|---|---|
+| 42 | R0 Research | The concept matrix, the survey of the prior art and the decision record | The owner accepts the decision record. | [#269](https://github.com/danielsimonjr/sciengjs/issues/269) |
+| 43 | P1 Design and core | The core, the version rule, the limits, the strict check, and a prototype on a varied set of types | The prototype holds each type of the set with no special case. | [#270](https://github.com/danielsimonjr/sciengjs/issues/270) |
+| 44 | P2 Graphs | Graphs, trees, records and molecules; the types of eight current schemas | The lossless return passes for each of the eight schemas. | [#271](https://github.com/danielsimonjr/sciengjs/issues/271) |
+| 45 | P3 Arrays and time | Dimensions, typed variables, units and binary chunks; the types of four current schemas | The lossless return passes for each of the four schemas. | [#272](https://github.com/danielsimonjr/sciengjs/issues/272) |
+| 46 | P4 Documents | Markdown, notebooks, an outline of HTML, and math | Each type of the phase has a `json` output in the model. | [#273](https://github.com/danielsimonjr/sciengjs/issues/273) |
+| 47 | P5 The model as an input | A new input type that reads the model and renders it | Each limit has a test. | [#274](https://github.com/danielsimonjr/sciengjs/issues/274) |
+| 48 | P6 Geometry and lowering | Meshes as arrays, the drawing level, `tikz`, and the retirement of the 13 current schemas | Each of the 46 input types has a `json` output in the model. | [#275](https://github.com/danielsimonjr/sciengjs/issues/275) |
+
+No phase has code. Rank 42 is research only. No build phase starts before the owner accepts its decision record. The 13 current schemas stay valid and unchanged until rank 48.
+
 ## Implemented
 
 - Viewer reload for CAD, STEP, IGES and BREP. See the [viewer reload tool](../tools/viewer/README.md).
