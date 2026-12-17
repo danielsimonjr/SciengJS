@@ -503,7 +503,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 
 ##### The measure of the MathJax output
 
-- The measure of issue 223 wrote the internal tree of MathJax as MathML, for the 6 sources of the math corpus and 12 more sources.
+- The measure of issue 223 wrote the internal tree of MathJax as MathML, for the 6 sources of the math corpus and 14 more sources.
 - The 6 corpus sources give 11568 characters with 20 element names. The names are `math`, `mrow`, `mi`, `mn`, `mo`, `mtext`, `mspace`, `mfrac`, `msqrt`, `mstyle`, `mpadded`, `mphantom`, `msub`, `msup`, `msubsup`, `munder`, `munderover`, `mtable`, `mtr` and `mtd`.
 - The other sources add `mover`, `mroot`, `menclose` and `mlabeledtr`. The command `\tag` gives `mlabeledtr`.
 - The serializer writes each character outside ASCII as a numeric reference, for example `&#x2211;`. The output is ASCII text.
@@ -518,11 +518,12 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   - A wrong number of children gives an `merror` element. An unknown element name gives an exception.
   - Some bad values give an SVG with no size, for example `scriptlevel="x"`, `mathsize="0"` and `form="zz"`.
   - Inline math breaks into more than one SVG at a line break.
+  - MathJax copies an attribute to the SVG group of its element when the element defines no such attribute. An example is `stretchy` on `mstyle`.
 - So the stage checks each element, each attribute and each value before MathJax reads the source.
 
 ##### The output `mathml`
 
-- The backend runs the checks of the `math` input: the length check, the nesting scan and the package check. It then runs the TeX parser, as the SVG backend does.
+- The writer is `src/math/mathml-write.ts`. The backend runs the checks of the `math` input: the length check, the nesting scan and the package check. It then runs the TeX parser, as the SVG backend does.
 - A TeX error rejects with `E_INPUT`, as for `svg`. The output never holds an `merror` element.
 - The output is presentation MathML. The root is `math` with `xmlns="http://www.w3.org/1998/Math/MathML"` and `display="block"`.
 - The writer keeps an attribute only when the attribute table of the input holds its name and accepts its value.
@@ -534,6 +535,7 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - The output does not show a glyph that the math font does not hold. Only the SVG output finds that fault.
 - The pair takes no option.
 - A test reads each output of the corpus with the strict XML reader and with the MathML checker of the input.
+  - A source with `\tag` gives `mlabeledtr`, which the input does not read. The SVG of such a source has no size, so the `svg` pair rejects it.
 
 ##### The input `mathml`
 
@@ -579,15 +581,18 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
   - The text of all token elements has not more than `maxMathChars` characters in sum.
   - Measured on the development machine: a row of 8000 `mo` elements draws in 1.3 s. A table of 2600 rows draws in 0.6 s.
   - Measured: 250 nested `msqrt`, `msup`, `mfrac` or `mrow` elements draw in less than 0.3 s.
+  - A test draws 254 nested elements of 7 kinds through the worker.
 - The checker writes the checked tree as new MathML text. MathJax reads that text, and never the source.
   - The text holds only the permitted elements and attributes. The writer escapes `&`, `<`, `>` and `"` in each text and each value.
   - The root of the text always has `display="block"`. An `mstyle` element in the root holds the display style of the source.
   - So a source with no `display="block"` gets the inline style of MathML, and a line break gives one SVG.
-- MathJax then draws the SVG with the font of the `math` input. The load of an entity file is off.
+- MathJax then draws the SVG with the font of the `math` input (`src/math/mathml-draw.ts`). The load of an entity file is off.
   - A character that the math font holds no glyph for rejects with `E_UNSUPPORTED`, as for the `math` input.
   - An `merror` element in the tree of MathJax rejects with `E_INPUT`. An exception of MathJax rejects with `E_INPUT`.
   - An SVG with no size rejects with `E_INPUT`. The message tells the writer to examine the attribute values.
 - The SVG goes through `sanitizeSvg`.
+  - The sanitiser removes each copy of a MathML attribute that is not an SVG attribute. The stage drops the warning of that removal, because the value passed the checker.
+  - Each other warning of the sanitiser comes out.
 - The `mathml` pairs take no option, except `scale` for the `png` output, as for the `math` input.
 - `check` on a `mathml` source runs the reader and the checker. It loads no MathJax module and draws nothing.
 
