@@ -517,7 +517,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/audit-gate.test.mjs` | (root) | tests | test | 157 |
 | `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 204 |
 | `test/scripts/build-changelog.test.mjs` | (root) | tests | test | 423 |
-| `test/scripts/check-installed.test.mjs` | (root) | tests | test | 126 |
+| `test/scripts/check-installed.test.mjs` | (root) | tests | test | 128 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 107 |
 | `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 251 |
 | `test/scripts/embedded-version-lib.test.mjs` | (root) | tests | test | 41 |
