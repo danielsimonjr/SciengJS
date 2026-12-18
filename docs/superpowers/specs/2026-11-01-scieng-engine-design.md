@@ -331,7 +331,11 @@ The bound is 2048 code points, not 512, because some messages that the engine wr
 - A list of 101 warnings or fewer does not change. A count in place of the last warning does not make the list shorter.
 - A longer list keeps its first 100 warnings. One last warning, `N more warnings are not shown`, gives the number N of the warnings that the cap removed. The last warning of a Markdown document and of a notebook has the same form.
 - The field `diagnostics` of a render follows the capped list. In `check`, the cap counts the `warning` diagnostics only. The count is one more `W_STAGE` diagnostic, with no line, after the last kept warning. Each `error` diagnostic and each `info` diagnostic stays.
-- The worker applies the same function before it posts its result, so the structured clone of the result holds at most 101 warnings. The parent then adds the warnings of a failed cleanup and applies the function again. A second pass does not change a capped list.
+- The worker applies the same function before it posts its result, so the structured clone of the result holds at most 101 warnings. A second pass does not change a capped list.
+- A step can add warnings to a capped list. The parent adds the warnings of a failed cleanup. The PDF backends of Markdown and of the notebook add the warnings of the refused requests of the browser.
+  - The added warnings go before the capped list, so the cap does not remove them.
+  - A count line of an earlier cap is not a warning. Its number adds to the number of the next cap, so the last count stays true.
+  - The singular form `1 more warning is not shown` of a document is also a count line.
 - N counts warning texts. The Markdown documents, the notebooks and the SVG sanitiser keep 100 warnings and give one count of their own. Such a list alone has 101 texts, so the cap does not change it.
 - Many stages give one warning for each item of the source and have no cap of their own. The general cap is the control for each of these stages.
 
@@ -563,7 +567,15 @@ Graphviz WASM has a small stack. A deep nest fills the stack. The module then fa
 - In an HTML string, an end tag gives one level back. A self-closing element, a comment, a CDATA section and a processing instruction add no level.
 - The message names the construct and the bound. The error has the line and the column of the `{` or the `<` that passes the bound.
 - The limit applies to each path of the `dot` input: `json`, `svg`, `png`, `pdf` and the check. The functions `checkDot`, `dotToGraph` and `dotToSvg` apply the limit, also through the subpath `./graph`.
-- The DOT text that a stage writes from its model has no DOT nesting limit. The stages are SysML, BPMN, SCXML, CMMN, DMN, Modelica, Mermaid and the network stage. The reader of each stage bounds the nesting of its model (invariant I3).
+- The scan also reads the DOT text that a stage writes from its model. The stages are SysML, BPMN, SCXML, CMMN, DMN, Modelica, Mermaid and the network stage.
+  - The bound of the subgraphs and of the HTML elements is `MODEL_DOT_MAX_NESTING`, 128 levels. The bound of the record fields is `DOT_MAX_RECORD_NESTING`.
+  - The reader of a stage does not bound the depth of the drawing. A CMMN case holds a chain of stages with a flat XML source. A BPMN source adds the levels of nested lanes to the levels of nested sub-processes.
+  - The message is "the drawing nests deeper than 128 levels". The error has no line and no column, because the DOT text is not the source of the caller.
+- In an HTML string, the scan also reads the record fields:
+  - Each `{` that has no backslash before it adds one level of a record label, and each `}` removes one. Graphviz reads the HTML string of a record shape as a record label.
+  - `+` joins an HTML string as it joins a quoted string.
+  - The scan finds the end of a tag past the quoted values of its attributes. A `>` in a quoted value does not end the tag.
+- The byte order mark U+FEFF is a blank of the lexer, as in Graphviz. A byte order mark next to `+` thus does not stop a join.
 
 The measurements (issue 285):
 
@@ -589,7 +601,10 @@ The measurements (issue 285):
   - The record fields: the lowest depth is 2031, so the bound is 1000.
 - Clusters with nested tables in a cluster label did not fail at 150 levels in total. The paths were `json`, the check, `dot` and `fdp`.
 - Before the limit, 1000 nested subgraphs gave a drawing and a graph. A source with 101 nested subgraphs now rejects. Nested clusters fail at 204 to 260 levels, and the scan cannot know which subgraph is a cluster. So one bound applies to each subgraph.
-- Open item: SCXML and BPMN write one cluster for each level of their model. At the bound of their reader, the DOT text nests 254 clusters, and `dot` failed at 256 clusters with a label. The owner decides on a lower bound for these stages.
+- The bound of the DOT text of a model: clusters failed at 204 levels or more. The bound is 128 levels, 1.5 times below.
+  - The model writers put a text label on most clusters. The measurements of the drawings of the stages gave these failures with `dot`. A CMMN chain of 255 stages, with names, nests 256 clusters and failed. A BPMN source with 100 nested lanes and 160 nested sub-processes nests 260 clusters and failed. A CMMN chain of 254 stages and SCXML at the bound of its reader, 254 clusters, passed.
+  - A drawing of 128 clusters with a text label or an HTML label passed with `dot` and `fdp`.
+  - Before the limit, an SCXML chart of 255 nested states and a CMMN chain of 256 stages without names gave a drawing. A drawing deeper than 128 levels now rejects.
 
 ### browser
 
