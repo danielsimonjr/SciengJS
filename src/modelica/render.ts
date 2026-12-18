@@ -1,4 +1,4 @@
-import { dotToSvg } from "../graph/dot.ts";
+import { modelDotToSvg } from "../graph/dot.ts";
 import { FORBIDDEN_CHAR_WARNING, holdsForbiddenChar } from "../svg/safe.ts";
 import { modelicaToDot } from "./dot.ts";
 import { parseModelica } from "./parse.ts";
@@ -20,7 +20,7 @@ export async function renderModelicaSvg(source: string, options: Record<string, 
   const model = parseModelica(source);
   const view = modelicaToGraph(model, opts);
   const text = modelicaToDot(view.graph, opts.layout === "placement");
-  const dot = await dotToSvg(text.dot, undefined, text.engine);
+  const dot = await modelDotToSvg(text.dot, text.engine);
   const chars = holdsForbiddenChar(view.graph) && !dot.warnings.includes(FORBIDDEN_CHAR_WARNING) ? [FORBIDDEN_CHAR_WARNING] : [];
   return { svg: dot.svg, warnings: [...model.warnings, ...view.warnings, ...text.warnings, ...chars, ...dot.warnings] };
 }

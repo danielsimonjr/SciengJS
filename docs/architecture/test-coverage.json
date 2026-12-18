@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "totalSourceFiles": 379,
-    "totalTestFiles": 394,
-    "testedCount": 291,
+    "totalSourceFiles": 380,
+    "totalTestFiles": 392,
+    "testedCount": 292,
     "untestedCount": 88,
     "coveragePercent": "76.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 379,
-      "testedActive": 291,
+      "activeFiles": 380,
+      "testedActive": 292,
       "activeUntested": 88,
       "excludedTotal": 0,
       "percent": "76.8",
@@ -42,7 +42,7 @@
     "src/geojson/backend-png.ts",
     "src/geojson/collect.ts",
     "src/geojson/index.ts",
-    "src/graph/backend-pdf.ts",
+    "src/graph/dot-nesting.ts",
     "src/graph/index.ts",
     "src/html/backend-md.ts",
     "src/html/index.ts",
@@ -197,6 +197,7 @@
     "src/geojson/source.ts",
     "src/geojson/wkt.ts",
     "src/graph/backend-json.ts",
+    "src/graph/backend-pdf.ts",
     "src/graph/backend-png.ts",
     "src/graph/backend-svg.ts",
     "src/graph/dot.ts",
@@ -507,7 +508,6 @@
       "test/unit/reap-job.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts",
-      "test/unit/warning-cap.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
@@ -522,7 +522,6 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
-      "test/unit/warning-cap.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
@@ -685,6 +684,7 @@
       "test/unit/config-assets.test.ts",
       "test/unit/config.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/heap-floor-bun.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
@@ -709,7 +709,6 @@
       "test/unit/readme-config.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/render.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -761,14 +760,11 @@
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
-      "test/unit/returned-error.test.ts",
-      "test/unit/source-bytes.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -805,6 +801,7 @@
       "test/unit/check.test.ts",
       "test/unit/cmmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/ipynb-document.test.ts",
@@ -825,14 +822,12 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -948,6 +943,7 @@
       "test/unit/error-column.test.ts",
       "test/unit/errors.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/graph-dot.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/html-md-render.test.ts",
@@ -982,11 +978,9 @@
       "test/unit/render-all.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
-      "test/unit/svg-sanitize-html.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/svg-stage-png.test.ts",
       "test/unit/tex-bundle-service.test.ts",
@@ -1099,8 +1093,11 @@
     "src/graph/backend-json.ts": [
       "test/unit/structure-json.test.ts"
     ],
-    "src/graph/backend-pdf.ts": [],
+    "src/graph/backend-pdf.ts": [
+      "test/unit/graph-dot-nesting.test.ts"
+    ],
     "src/graph/backend-png.ts": [
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/svg-stage-png.test.ts"
     ],
@@ -1108,9 +1105,11 @@
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/structure-json.test.ts"
     ],
+    "src/graph/dot-nesting.ts": [],
     "src/graph/dot.ts": [
       "test/unit/dmn-dot.test.ts",
       "test/unit/graph-corpus.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/graph-dot.test.ts",
       "test/unit/graph-network.test.ts",
       "test/unit/graph-nop-state.test.ts",
@@ -1191,6 +1190,7 @@
       "test/unit/check.test.ts",
       "test/unit/cmmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/ipynb-document.test.ts",
@@ -1211,7 +1211,6 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -1987,6 +1986,7 @@
       "test/unit/fits-table-backends.test.ts",
       "test/unit/gallery-page.test.ts",
       "test/unit/geojson-map-types.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
@@ -2014,7 +2014,6 @@
       "test/unit/plot-table-render.test.ts",
       "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2172,8 +2171,6 @@
       "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
-      "test/unit/returned-error.test.ts",
-      "test/unit/source-bytes.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
@@ -2181,7 +2178,6 @@
       "test/unit/tex-wiring.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -2217,6 +2213,7 @@
       "test/unit/check.test.ts",
       "test/unit/cmmn-backends.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/ipynb-document.test.ts",
@@ -2237,7 +2234,6 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2326,6 +2322,7 @@
       "test/unit/gallery-page.test.ts",
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-map-types.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/ipynb-document.test.ts",
@@ -2347,7 +2344,6 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2389,6 +2385,7 @@
       "test/unit/cmmn-backends.test.ts",
       "test/unit/dmn-structure.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/index-exports.test.ts",
       "test/unit/ipynb-document.test.ts",
@@ -2409,7 +2406,6 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/structure-write.test.ts",
@@ -2592,6 +2588,7 @@
       "test/unit/error-column.test.ts",
       "test/unit/fits-backends.test.ts",
       "test/unit/gallery-page.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/html-md-render.test.ts",
       "test/unit/image-formats.test.ts",
       "test/unit/index-exports.test.ts",
@@ -2620,7 +2617,6 @@
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
-      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/structure-json.test.ts",
@@ -2705,6 +2701,7 @@
       "test/unit/dxf-backends.test.ts",
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-map-types.test.ts",
+      "test/unit/graph-dot-nesting.test.ts",
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/math-backends.test.ts",
@@ -2744,7 +2741,6 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
-      "test/unit/warning-cap.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
@@ -3728,6 +3724,21 @@
     ],
     "test/unit/graph-corpus.test.ts": [
       "src/graph/dot.ts"
+    ],
+    "test/unit/graph-dot-nesting.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/graph/dot.ts",
+      "src/graph/backend-pdf.ts",
+      "src/graph/backend-png.ts",
+      "src/worker/protocol.ts"
     ],
     "test/unit/graph-dot.test.ts": [
       "src/errors.ts",
@@ -4788,19 +4799,6 @@
       "src/config.ts",
       "src/types.ts"
     ],
-    "test/unit/returned-error.test.ts": [
-      "src/core.ts",
-      "src/diagnostics.ts",
-      "src/errors.ts",
-      "src/index.ts",
-      "src/sarif.ts",
-      "src/options.ts",
-      "src/structure/types.ts",
-      "src/structure/schemas.ts",
-      "src/config.ts",
-      "src/types.ts",
-      "src/registry.ts"
-    ],
     "test/unit/review-page.test.ts": [],
     "test/unit/sarif.test.ts": [
       "src/index.ts",
@@ -4845,10 +4843,6 @@
       "src/scxml/model.ts",
       "src/scxml/structure.ts",
       "src/worker/protocol.ts"
-    ],
-    "test/unit/source-bytes.test.ts": [
-      "src/core.ts",
-      "src/registry.ts"
     ],
     "test/unit/stage-network.test.ts": [
       "src/pairs.ts",
@@ -4898,7 +4892,6 @@
       "src/raster/index.ts"
     ],
     "test/unit/svg-sanitize-html.test.ts": [
-      "src/errors.ts",
       "src/svg/safe.ts",
       "src/xml/strict.ts"
     ],
@@ -5137,14 +5130,6 @@
     "test/unit/version.test.ts": [
       "src/version.ts"
     ],
-    "test/unit/warning-cap.test.ts": [
-      "src/core.ts",
-      "src/diagnostics.ts",
-      "src/registry.ts",
-      "src/worker/run.ts",
-      "src/browser/profile.ts",
-      "src/browser/reap.ts"
-    ],
     "test/unit/warning-text.test.ts": [
       "src/core.ts",
       "src/diagnostics.ts",
@@ -5317,7 +5302,7 @@
       "category": null
     },
     {
-      "file": "src/graph/backend-pdf.ts",
+      "file": "src/graph/dot-nesting.ts",
       "category": null
     },
     {

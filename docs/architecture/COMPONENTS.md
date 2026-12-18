@@ -123,12 +123,15 @@ Purpose: the message shapes that the two sides share. It exports `WorkerJob`, `B
 
 ## `src/graph/dot.ts`
 
-Purpose: renders a DOT source to SVG with the viz library. The module removes the image attributes first. It maps the library messages to warnings. The library loads on the first call, and one module-level promise holds it.
+Purpose: renders a DOT source to SVG with the viz library. The module removes the image attributes first. For a source of the user, the nesting scan of `src/graph/dot-nesting.ts` then rejects a deep source with `E_LIMIT`. It maps the library messages to warnings. The library loads on the first call, and one module-level promise holds it.
 
 ```ts
 export interface DotSvgResult { svg: string; warnings: string[] }
-export function dotToSvg(source: string, getViz?: () => Promise<Viz>): Promise<DotSvgResult>;
+export function dotToSvg(source: string, getViz?: () => Promise<Viz>, engine?: LayoutEngine): Promise<DotSvgResult>;
+export function modelDotToSvg(source: string, engine?: LayoutEngine): Promise<DotSvgResult>;
 ```
+
+`modelDotToSvg` draws the DOT text that a stage writes from its model, with no nesting scan. The reader of that stage bounds the nesting of the model.
 
 `getViz` returns the viz instance. The default is the shared instance. A test passes a new instance for each source, so that the library gives its warnings for each source.
 
@@ -252,7 +255,7 @@ The layout measures each text run as 8 px for each character.
 
 ## `src/mermaid/render.ts`
 
-Purpose: renders one Mermaid source to SVG. A class diagram or a state diagram goes through its DOT builder and `dotToSvg`. A sequence diagram goes through `layoutSequence`.
+Purpose: renders one Mermaid source to SVG. A class diagram or a state diagram goes through its DOT builder and `modelDotToSvg`. A sequence diagram goes through `layoutSequence`.
 
 ```ts
 export interface MermaidSvg { svg: string; warnings: string[] }
@@ -318,7 +321,7 @@ export function sysmlToDot(model: SysmlModel, options: SysmlOptions): string;
 
 ## `src/sysml/render.ts`
 
-Purpose: renders one SysML source to SVG: the options, the parser, the view and `dotToSvg`.
+Purpose: renders one SysML source to SVG: the options, the parser, the view and `modelDotToSvg`.
 
 ```ts
 export interface SysmlSvg { svg: string; warnings: string[] }

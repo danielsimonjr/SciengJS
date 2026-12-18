@@ -1,5 +1,5 @@
 import { RenderError } from "../errors.ts";
-import { dotToSvg } from "../graph/dot.ts";
+import { modelDotToSvg } from "../graph/dot.ts";
 import { DECISION_MAX, DMN_VIEWS } from "../options.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import { shownName } from "../xml/strict.ts";
@@ -91,7 +91,7 @@ export async function renderDmnSvg(source: string, options: Record<string, unkno
   const model = readDmn(source);
   const decision = selectDmnDecision(model, opts);
   if (decision === undefined) {
-    const dot = await dotToSvg(dmnToDot(model));
+    const dot = await modelDotToSvg(dmnToDot(model));
     return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings], view: "diagram" };
   }
   const drawing = drawDmnTable(decision.name, decision.table!);
