@@ -1,0 +1,15 @@
+{
+  "mutants": [
+    { "id": "rw-1", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "if (names.length === 0 || bad.length > 0) {", "replacement": "if (bad.length > 0) {", "equivalent": null },
+    { "id": "rw-2", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "typeof name !== \"string\" || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) || names.indexOf(name) !== index", "replacement": "typeof name !== \"string\" || names.indexOf(name) !== index", "equivalent": null },
+    { "id": "rw-3", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) || names.indexOf(name) !== index", "replacement": "!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)", "equivalent": null },
+    { "id": "rw-4", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)", "replacement": "/^[A-Za-z0-9][A-Za-z0-9._* -]*$/.test(name)", "equivalent": null },
+    { "id": "rw-5", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "> \"$RUNNER_TEMP/release-list.txt\" || { cat \"$RUNNER_TEMP/release-list.txt\"; exit 1; }", "replacement": "> \"$RUNNER_TEMP/release-list.txt\" || true", "equivalent": null },
+    { "id": "rw-6", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "is missing from the files of the job verify.\"\n              exit 1", "replacement": "is missing from the files of the job verify.\"", "equivalent": null },
+    { "id": "rw-7", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "                echo \"::warning::The release $TAG has a file $name that is not in the pin lists. The job does not check it.\"\n", "replacement": "", "equivalent": null },
+    { "id": "rw-8", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "is missing after the download.\"\n                  exit 1", "replacement": "is missing after the download.\"", "equivalent": null },
+    { "id": "rw-9", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "--dir \"$existing\" --clobber", "replacement": "--dir \"$existing\"", "equivalent": null },
+    { "id": "rw-10", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "if [ -n \"$name\" ] && ! grep -qxF -- \"$name\" \"$RUNNER_TEMP/release-list.txt\"; then", "replacement": "if false; then", "equivalent": null },
+    { "id": "rw-11", "file": ".github/workflows/release.yml", "test": "test/scripts/release-workflow.test.mjs", "original": "if [ -n \"$name\" ] && ! grep -qxF -- \"$name\" \"$RUNNER_TEMP/release-list.txt\"; then", "replacement": "if [ -n \"$name\" ]; then", "equivalent": null }
+  ]
+}

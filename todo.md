@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Release step checks. The job `github-release` writes its list of release files to a file. A fault of `node` thus stops the step. The list must name one or more files. Each name must be a plain file name, once only. The step stops when a checked file is missing, or when a download gives no file. A warning names each release file that the pin lists do not name. Eight new tests run the step in `bash` with a stub of `gh`. Seven of them failed first. 11 new mutants are killed.
+- five-axis (Release step checks). Speed: no change. Stability: a correct release runs as before. Reliability: a bad pin list stops the step before `gh` runs. Security: a name cannot act as a pattern or a path. Maintainability: one list file, three checks and one test group.
+
 - [x] Universal model, review R1 (draft). Rounds 3 to 9 of the review changed the decision record, the plan, the research spec and the roadmap (#278). The challenge register holds each finding with its severity, theme and disposition. The owner paused the review after round 9, so the documents are a draft. Round 9 had one high finding, and the text mitigates it. No later round checked the mitigation, so the stop rule is not met. Round 10 comes before phase P1 (#296).
 - five-axis (Universal model, review R1). Speed: no change. Stability: no code changes. Reliability: each finding has a disposition, and the gate before P1 stays. Security: the public text holds no attack string and no detail of a current-code item. Maintainability: the register lists each removed mechanism, so round 10 can check it.
 

@@ -209,21 +209,51 @@ jobs:
         run: |
           set -euo pipefail
           assets="$RUNNER_TEMP/release-files"
-          mapfile -t files < <(node -e 'for (const list of ["src/tex/bundles.json", "src/tex/release-sources.json"]) for (const pin of JSON.parse(require("node:fs").readFileSync(list, "utf8"))) console.log(pin.file)')
+          # The list of the release files comes from the two pin lists. Node writes it to a file, so a fault of node
+          # stops the step. Each name must be a plain file name, once only: gh reads a name as a pattern, and the step
+          # joins it to a folder. The script is JavaScript in single quotes. The shell must not expand its ${...} text.
+          # shellcheck disable=SC2016
+          node -e '
+            const names = [];
+            for (const list of ["src/tex/bundles.json", "src/tex/release-sources.json"]) for (const pin of JSON.parse(require("node:fs").readFileSync(list, "utf8"))) names.push(pin.file);
+            const bad = names.filter((name, index) => typeof name !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) || names.indexOf(name) !== index);
+            if (names.length === 0 || bad.length > 0) {
+              console.log(`::error::The pin lists must name one or more files, each a plain file name, once only. Names with a fault: ${JSON.stringify(bad)}`);
+              process.exit(1);
+            }
+            console.log(names.join("\n"));
+          ' > "$RUNNER_TEMP/release-list.txt" || { cat "$RUNNER_TEMP/release-list.txt"; exit 1; }
+          mapfile -t files < "$RUNNER_TEMP/release-list.txt"
+          for file in "${files[@]}"; do
+            if [ ! -f "$assets/$file" ]; then
+              echo "::error::The checked file $file is missing from the files of the job verify."
+              exit 1
+            fi
+          done
           awk -v heading="## [$VERSION] - " 'index($0, heading) == 1 { on = 1; next } on && /^## \[/ { exit } on { print }' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
             echo "::error::CHANGELOG.md has no section for $VERSION"
             exit 1
           fi
           if gh release view "$TAG" > /dev/null 2>&1; then
-            # The release can exist before this job: a run before, or another writer. The job keeps no file that it did
-            # not check. Each pinned file that the release has must have the bytes of the checked file.
+            # The release can exist before this job: a run before, or another writer. The job checks each pinned file
+            # that the release has: the file must have the bytes of the checked file. The job does not change or check
+            # the other files of the release, and it names each of them in a warning.
             have=$(gh release view "$TAG" --json assets --jq '.assets[].name')
             existing="$RUNNER_TEMP/release-existing"
             mkdir -p "$existing"
+            while IFS= read -r name; do
+              if [ -n "$name" ] && ! grep -qxF -- "$name" "$RUNNER_TEMP/release-list.txt"; then
+                echo "::warning::The release $TAG has a file $name that is not in the pin lists. The job does not check it."
+              fi
+            done <<<"$have"
             for file in "${files[@]}"; do
-              if grep -qxF "$file" <<<"$have"; then
-                gh release download "$TAG" --pattern "$file" --dir "$existing"
+              if grep -qxF -- "$file" <<<"$have"; then
+                gh release download "$TAG" --pattern "$file" --dir "$existing" --clobber
+                if [ ! -f "$existing/$file" ]; then
+                  echo "::error::The file $file of the release $TAG is missing after the download."
+                  exit 1
+                fi
                 if ! cmp -s "$existing/$file" "$assets/$file"; then
                   echo "::error::The release $TAG has a file $file with other bytes than the checked file. Remove the file from the release, then run the job again."
                   exit 1
@@ -231,7 +261,7 @@ jobs:
               fi
             done
             for file in "${files[@]}"; do
-              if ! grep -qxF "$file" <<<"$have"; then
+              if ! grep -qxF -- "$file" <<<"$have"; then
                 gh release upload "$TAG" "$assets/$file"
               fi
             done
