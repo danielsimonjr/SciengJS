@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 380,
-    "totalTestFiles": 392,
+    "totalTestFiles": 395,
     "testedCount": 292,
     "untestedCount": 88,
     "coveragePercent": "76.8",
@@ -508,6 +508,7 @@
       "test/unit/reap-job.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render-page-config.test.ts",
+      "test/unit/warning-cap.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
@@ -522,6 +523,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
+      "test/unit/warning-cap.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
@@ -709,6 +711,7 @@
       "test/unit/readme-config.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/render.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -760,11 +763,14 @@
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
+      "test/unit/returned-error.test.ts",
+      "test/unit/source-bytes.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
       "test/unit/tex-core-preload.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -822,12 +828,14 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -978,9 +986,11 @@
       "test/unit/render-all.test.ts",
       "test/unit/render-cleanup.test.ts",
       "test/unit/render.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
+      "test/unit/svg-sanitize-html.test.ts",
       "test/unit/svg-sanitize.test.ts",
       "test/unit/svg-stage-png.test.ts",
       "test/unit/tex-bundle-service.test.ts",
@@ -1211,6 +1221,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2014,6 +2025,7 @@
       "test/unit/plot-table-render.test.ts",
       "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2171,6 +2183,8 @@
       "test/unit/plot-touchstone-render.test.ts",
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
+      "test/unit/returned-error.test.ts",
+      "test/unit/source-bytes.test.ts",
       "test/unit/stage-network.test.ts",
       "test/unit/tex-bundle-download.test.ts",
       "test/unit/tex-bundle-wiring.test.ts",
@@ -2178,6 +2192,7 @@
       "test/unit/tex-wiring.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/vcd-backends.test.ts",
+      "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -2234,6 +2249,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2344,6 +2360,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/svg-output-safety.test.ts",
@@ -2406,6 +2423,7 @@
       "test/unit/options-contract.test.ts",
       "test/unit/options-export.test.ts",
       "test/unit/render-all.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/structure-write.test.ts",
@@ -2617,6 +2635,7 @@
       "test/unit/render-all.test.ts",
       "test/unit/render-bom.test.ts",
       "test/unit/render.test.ts",
+      "test/unit/returned-error.test.ts",
       "test/unit/sarif.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/structure-json.test.ts",
@@ -2741,6 +2760,7 @@
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
+      "test/unit/warning-cap.test.ts",
       "test/unit/worker-exec-argv.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts",
@@ -4799,6 +4819,19 @@
       "src/config.ts",
       "src/types.ts"
     ],
+    "test/unit/returned-error.test.ts": [
+      "src/core.ts",
+      "src/diagnostics.ts",
+      "src/errors.ts",
+      "src/index.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/registry.ts"
+    ],
     "test/unit/review-page.test.ts": [],
     "test/unit/sarif.test.ts": [
       "src/index.ts",
@@ -4843,6 +4876,10 @@
       "src/scxml/model.ts",
       "src/scxml/structure.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/source-bytes.test.ts": [
+      "src/core.ts",
+      "src/registry.ts"
     ],
     "test/unit/stage-network.test.ts": [
       "src/pairs.ts",
@@ -4892,6 +4929,7 @@
       "src/raster/index.ts"
     ],
     "test/unit/svg-sanitize-html.test.ts": [
+      "src/errors.ts",
       "src/svg/safe.ts",
       "src/xml/strict.ts"
     ],
@@ -5129,6 +5167,14 @@
     ],
     "test/unit/version.test.ts": [
       "src/version.ts"
+    ],
+    "test/unit/warning-cap.test.ts": [
+      "src/core.ts",
+      "src/diagnostics.ts",
+      "src/registry.ts",
+      "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts"
     ],
     "test/unit/warning-text.test.ts": [
       "src/core.ts",

@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 957
+  totalFiles: 965
   totalModules: 3
-  totalExports: 3022
+  totalExports: 3037
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2666,9 +2666,14 @@ modules:
           typeOnly: false
         - file: src/diagnostics.ts
           imports:
+            - MAX_WARNING_CODE_POINTS
+            - cappedDiagnostics
+            - cappedWarnings
             - errorDiagnostic
             - isSourceFault
-            - returnedWarning
+            - returnedDiagnostic
+            - returnedError
+            - returnedText
             - warningDiagnostic
             - Diagnostic
           typeOnly: false
@@ -2705,6 +2710,7 @@ modules:
         - renderWithRegistry
         - renderAllWithRegistry
         - readRequest
+        - ownSource
         - warningDiagnostics
         - checkWithDeps
         - capabilitiesWithRegistry
@@ -2715,7 +2721,7 @@ modules:
         - file: src/errors.ts
           imports:
             - RenderError
-          typeOnly: true
+          typeOnly: false
       exports:
         - DIAGNOSTIC_CODES
         - DiagnosticCode
@@ -2725,7 +2731,13 @@ modules:
         - errorDiagnostic
         - warningDiagnostic
         - MAX_WARNING_CODE_POINTS
-        - returnedWarning
+        - MAX_ERROR_CODE_POINTS
+        - MAX_RETURNED_WARNINGS
+        - returnedText
+        - returnedError
+        - returnedDiagnostic
+        - cappedWarnings
+        - cappedDiagnostics
     src/dmn/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5030,6 +5042,19 @@ modules:
             - renderAllWithRegistry
             - renderWithRegistry
           typeOnly: false
+        - file: src/config.ts
+          imports:
+            - loadConfig
+            - ConfigDeps
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - returnedError
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+          typeOnly: false
         - file: src/registry.ts
           imports:
             - DEFAULT_REGISTRY
@@ -5139,10 +5164,9 @@ modules:
           typeOnly: false
         - file: src/config.ts
           imports:
-            - loadConfig
             - SciengConfig
             - NetworkPolicy
-          typeOnly: false
+          typeOnly: true
         - file: src/types.ts
           imports:
             - INPUT_TYPES
@@ -5231,7 +5255,6 @@ modules:
         - MoleculeCellEntry
         - MoleculeStructure
         - STRUCTURE_SCHEMAS
-        - loadConfig
         - SciengConfig
         - NetworkPolicy
         - INPUT_TYPES
@@ -5253,6 +5276,7 @@ modules:
         - check
         - renderAll
         - capabilities
+        - loadConfig
     src/ipynb/ansi.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -12170,6 +12194,11 @@ modules:
             - WorkerJob
             - WorkerMessage
           typeOnly: true
+        - file: src/diagnostics.ts
+          imports:
+            - cappedDiagnostics
+            - cappedWarnings
+          typeOnly: false
         - file: src/browser/profile.ts
           imports:
             - setProfileRoot
@@ -14309,6 +14338,13 @@ modules:
       internalDependencies: []
       exports:
         - render
+    test/node/backends/bytes.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - render
+        - check
     test/node/backends/heap-96.mjs:
       externalDependencies: []
       nodeDependencies: []
@@ -14522,6 +14558,16 @@ modules:
       internalDependencies: []
       exports: []
     test/node/mesh.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:path
+        - node:test
+        - node:url
+      internalDependencies: []
+      exports: []
+    test/node/source-bytes.node.mjs:
       externalDependencies: []
       nodeDependencies:
         - node:assert/strict
@@ -15834,6 +15880,17 @@ modules:
           typeOnly: false
       exports:
         - render
+    test/support/stubs/stub-bytes.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - Diagnostic
+          typeOnly: true
+      exports:
+        - render
+        - check
     test/support/stubs/stub-dot.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -15868,6 +15925,17 @@ modules:
           typeOnly: true
       exports:
         - render
+    test/support/stubs/stub-warnings.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - Diagnostic
+          typeOnly: true
+      exports:
+        - render
+        - check
     test/support/svg-compare.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -16133,6 +16201,13 @@ modules:
         - unpinnedActions
         - installsOutsideLockfile
         - dependabotUpdates
+    test/support/xml-label.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - declaredLabel
+        - readAsLabelled
     test/support/xml-wellformed.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -19621,6 +19696,10 @@ modules:
           imports:
             - FetchImage
           typeOnly: true
+        - file: test/support/xml-label.ts
+          imports:
+            - readAsLabelled
+          typeOnly: false
       exports: []
     test/unit/image-formats.test.ts:
       externalDependencies:
@@ -23985,6 +24064,45 @@ modules:
             - FIXED_SVG
           typeOnly: false
       exports: []
+    test/unit/returned-error.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - capabilitiesWithRegistry
+            - checkWithDeps
+            - renderAllWithRegistry
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - loadConfig
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - Registry
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+      exports: []
     test/unit/review-page.test.ts:
       externalDependencies:
         - bun:test
@@ -24149,6 +24267,32 @@ modules:
         - file: test/support/settings.ts
           imports:
             - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/source-bytes.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderAllWithRegistry
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - Registry
+          typeOnly: true
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
           typeOnly: false
       exports: []
     test/unit/stage-network.test.ts:
@@ -24393,6 +24537,10 @@ modules:
         - node:fs
         - node:path
       internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
         - file: src/svg/safe.ts
           imports:
             - sanitizeSvg
@@ -24421,6 +24569,10 @@ modules:
             - FORBIDDEN_CHAR_WARNING
             - sanitizeSvg
             - xmlSafe
+          typeOnly: false
+        - file: test/support/xml-label.ts
+          imports:
+            - readAsLabelled
           typeOnly: false
       exports: []
     test/unit/svg-stage-png.test.ts:
@@ -25564,6 +25716,44 @@ modules:
             - ENGINE_VERSION
           typeOnly: false
       exports: []
+    test/unit/warning-cap.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - checkWithDeps
+            - renderAllWithRegistry
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - Diagnostic
+          typeOnly: true
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - Registry
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - runInWorker
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+            - renderIsolated
+          typeOnly: false
+      exports: []
     test/unit/warning-text.test.ts:
       externalDependencies:
         - bun:test
@@ -25896,11 +26086,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 957
-  totalSourceFiles: 957
+  totalTypeScriptFiles: 965
+  totalSourceFiles: 965
   totalModules: 3
-  totalLinesOfCode: 142165
-  totalExports: 3022
+  totalLinesOfCode: 143261
+  totalExports: 3037
   entryRoots: 362
   reachableFiles: 363
   dormantFiles: 18
@@ -25908,9 +26098,9 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
-  totalTypeOnlyImports: 369
+  totalTypeOnlyImports: 373
   noImporterFileCount: 15
-  unusedExportsCount: 151
+  unusedExportsCount: 149
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 2
@@ -25918,11 +26108,11 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1047
+  totalFunctions: 1061
   totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 482
-  totalReExports: 850
+  totalConstants: 484
+  totalReExports: 849
 reachability:
   roots:
     - src/index.ts

@@ -10,9 +10,9 @@
 - **Dormant files**: 18
   - **Orphaned (reachable from nothing)**: 18
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 151
+- **Potentially unused exports**: 149
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 146
+  - **Referenced in their own module**: 144
   - **Not classified**: 0
 
 ## Caveats
@@ -109,7 +109,6 @@ No other file imports these names, but their own module uses them.
 - `src/chem/sdf-draw.ts`: `SdfGridCell`
 - `src/cmmn/backend-pdf.ts`: `render`
 - `src/cmmn/backend-png.ts`: `render`
-- `src/core.ts`: `readRequest`, `stripByteOrderMark`
 - `src/dmn/backend-pdf.ts`: `render`
 - `src/dmn/backend-png.ts`: `render`
 - `src/dxf/backend-png.ts`: `render`
