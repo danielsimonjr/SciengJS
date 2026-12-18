@@ -62,6 +62,35 @@ describe("the cap of a list of warnings", () => {
   });
 });
 
+describe("a second cap pass after warnings were added (review of the warning cap)", () => {
+  test("the count of an earlier pass adds to the count of the second pass", () => {
+    expect(diagnostics.cappedWarnings([...stubTexts(100), "50 more warnings are not shown", "a cleanup warning"])).toEqual([...stubTexts(100), "51 more warnings are not shown"]);
+    expect(diagnostics.cappedWarnings(["a", ...stubTexts(100), "50 more warnings are not shown", "b"])).toEqual(["a", ...stubTexts(99), "52 more warnings are not shown"]);
+    expect(diagnostics.cappedWarnings([...stubTexts(10), "5 more warnings are not shown", "c"])).toEqual([...stubTexts(10), "c", "5 more warnings are not shown"]);
+  });
+
+  test("the singular count of a document stays, and a count with no warning after it stays", () => {
+    expect(diagnostics.cappedWarnings([...stubTexts(100), "1 more warning is not shown"])).toEqual([...stubTexts(100), "1 more warning is not shown"]);
+    expect(diagnostics.cappedWarnings([...stubTexts(99), "1 more warning is not shown", "d"])).toEqual([...stubTexts(99), "d", "1 more warning is not shown"]);
+    expect(diagnostics.cappedWarnings(["7 more warnings are not shown"])).toEqual(["7 more warnings are not shown"]);
+  });
+
+  test("the cap of diagnostics also adds the count of an earlier pass", () => {
+    const warnings = stubTexts(101).map((message): Diagnostic => ({ code: "W_STAGE", severity: "warning", message }));
+    const extra: Diagnostic = { code: "W_STAGE", severity: "warning", message: "a cleanup warning" };
+    expect(diagnostics.cappedDiagnostics([...warnings.slice(0, 100), stage("3 more warnings are not shown"), extra])).toEqual([...warnings.slice(0, 100), stage("4 more warnings are not shown")]);
+  });
+
+  test("withAddedWarnings keeps the added warnings ahead of a capped list, and the count stays true", () => {
+    const capped = [...stubTexts(100), "40 more warnings are not shown"];
+    const added = ["the page requested https://example.test/x; the browser stage refused the request", "the browser stage refused 7 more requests"];
+    expect(diagnostics.withAddedWarnings(capped, added)).toEqual([...added, ...stubTexts(98), "42 more warnings are not shown"]);
+    expect(diagnostics.withAddedWarnings(stubTexts(3), ["x"])).toEqual(["x", ...stubTexts(3)]);
+    const twice = diagnostics.withAddedWarnings(capped, added);
+    expect(diagnostics.cappedWarnings(twice)).toEqual(twice);
+  });
+});
+
 describe("the warnings that a result holds", () => {
   test("render keeps 101 warnings of a source, and caps 102 warnings at 100 and a count", async () => {
     const at = await renderIsolated({ type: "wavedrom", format: "svg", source: withKeys(101) });

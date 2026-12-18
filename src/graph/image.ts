@@ -98,7 +98,8 @@ function tokenize(source: string): Token[] {
       }
       continue;
     }
-    if (c === "#" && (i === 0 || source[i - 1] === "\n")) {
+    // The lexer of Graphviz reads a # anywhere outside a string as a comment to the end of the line.
+    if (c === "#") {
       while (i < len && source[i] !== "\n") {
         i++;
       }

@@ -1,7 +1,7 @@
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../svg/safe.ts";
 import type { GraphStructure } from "../structure/types.ts";
-import { scanDotNesting } from "./dot-nesting.ts";
+import { scanDotNesting, scanModelDotNesting } from "./dot-nesting.ts";
 import { stripImageAttributes } from "./image.ts";
 import { graphOfDotJson } from "./structure.ts";
 
@@ -59,9 +59,10 @@ interface VizMessage {
 }
 
 /**
- * The text that Graphviz reads, and the warnings of the steps before Graphviz. For a source of the user, the nesting
- * scan then reads that text and rejects a deep source with E_LIMIT. The DOT text that a stage writes from its model
- * skips the scan, because the reader of the stage bounds the nesting of the model.
+ * The text that Graphviz reads, and the warnings of the steps before Graphviz. The nesting scan then reads that text
+ * and rejects a deep text with E_LIMIT. A source of the user (`scan` true) has the bounds of a DOT source. The DOT text
+ * that a stage writes from its model has the bound of a model text, because the reader of a stage does not bound the
+ * depth of its drawing.
  */
 function prepareDot(source: string, scan: boolean): { text: string; warnings: string[] } {
   const warnings: string[] = [];
@@ -70,6 +71,7 @@ function prepareDot(source: string, scan: boolean): { text: string; warnings: st
   const stripped = stripImageAttributes(safe);
   for (const removed of stripped.removed) warnings.push(removalWarning(removed.key, removed.line, removed.file));
   if (scan) scanDotNesting(stripped.source);
+  else scanModelDotNesting(stripped.source);
   return { text: stripped.source, warnings };
 }
 
@@ -137,7 +139,10 @@ export async function dotToGraph(source: string, getViz: () => Promise<Viz> = no
   return { graph: graphOfDotJson(result.output), warnings };
 }
 
-/** Draws the text of a DOT source with Graphviz, then sanitises the SVG. The nesting scan runs when `scan` is true. */
+/**
+ * Draws the text of a DOT source with Graphviz, then sanitises the SVG. When `scan` is true, the nesting scan of a DOT
+ * source of the caller runs, else the nesting scan of the DOT text of a model.
+ */
 async function drawDot(source: string, getViz: () => Promise<Viz>, engine: LayoutEngine, scan: boolean): Promise<DotSvgResult> {
   const { text, warnings } = prepareDot(source, scan);
   const viz = await getViz();
@@ -162,9 +167,9 @@ export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizI
 }
 
 /**
- * Renders the DOT text that a stage writes from its model, as `dotToSvg` does but with no nesting scan. The reader of
- * each such stage bounds the nesting of its model (invariant I3). The design section "The nesting limit of a DOT
- * source" gives the measured margin of that bound.
+ * Renders the DOT text that a stage writes from its model, as `dotToSvg` does. The nesting scan uses the bound of a
+ * model text, MODEL_DOT_MAX_NESTING, and its E_LIMIT error names the drawing with no position. The design section "The
+ * nesting limit of a DOT source" gives the measurements.
  */
 export async function modelDotToSvg(source: string, engine: LayoutEngine = "dot"): Promise<DotSvgResult> {
   return drawDot(source, vizInstance, engine, false);

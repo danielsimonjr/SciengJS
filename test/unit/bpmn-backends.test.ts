@@ -99,4 +99,19 @@ describe("bpmn through render", () => {
     const webp = await renderIsolated({ type: "bpmn", source, format: "webp" }, { ...NONE, browser: BROWSER, assetsUrl: ASSETS });
     expect(new TextDecoder().decode(webp.bytes.slice(8, 12))).toBe("WEBP");
   }, 60000);
+  test("nested lanes and nested sub-processes add their levels, and a drawing deeper than 128 levels rejects with E_LIMIT", async () => {
+    const deep = (laneCount: number, subCount: number): string => {
+      let lanes = "<flowNodeRef>sp1</flowNodeRef>";
+      for (let i = laneCount; i >= 1; i--) lanes = i === laneCount ? `<lane id="L${i}" name="lane ${i}">${lanes}</lane>` : `<lane id="L${i}" name="lane ${i}"><childLaneSet>${lanes}</childLaneSet></lane>`;
+      let sub = `<task id="t" name="t"/>`;
+      for (let i = subCount; i >= 1; i--) sub = `<subProcess id="sp${i}" name="sub ${i}">${sub}</subProcess>`;
+      return `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process id="p"><laneSet>${lanes}</laneSet>${sub}</process></definitions>`;
+    };
+    for (const [laneCount, subCount] of [[100, 160], [126, 253]]) {
+      const err = await rejectionOf(renderIsolated({ type: "bpmn", source: deep(laneCount!, subCount!), format: "svg" }, NONE));
+      expect([err.code, err.message]).toEqual(["E_LIMIT", "the drawing nests deeper than 128 levels"]);
+    }
+    const result = await renderIsolated({ type: "bpmn", source: deep(60, 60), format: "svg" }, NONE);
+    expect(new TextDecoder().decode(result.bytes)).toContain("sub 60");
+  }, 60000);
 });

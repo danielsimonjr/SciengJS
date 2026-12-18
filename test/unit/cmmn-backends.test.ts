@@ -74,10 +74,24 @@ describe("cmmn through render", () => {
     expect([err.code, err.line, err.column]).toEqual(["E_LIMIT", 1, 769]);
   });
 
-  test("a chain of stages at the nesting limit draws", async () => {
-    const stages = Array.from({ length: 256 }, (_, index) => `<stage id="s${index}"><planItem definitionRef="${index < 255 ? `s${index + 1}` : "t"}"/></stage>`).join("");
-    const result = await renderIsolated({ type: "cmmn", source: wrap(`<planItem definitionRef="s0"/><task id="t"/>${stages}`), format: "svg" }, NONE);
-    expect(new TextDecoder().decode(result.bytes)).toContain("<title>cluster_256</title>");
+  // The plan model adds one cluster, so a chain of n stages nests n + 1 clusters. The drawing bound is 128 levels.
+  const chain = (n: number): string => {
+    const stages = Array.from({ length: n }, (_, index) => `<stage id="s${index}" name="stage ${index}"><planItem definitionRef="${index < n - 1 ? `s${index + 1}` : "t"}"/></stage>`).join("");
+    return wrap(`<planItem definitionRef="s0"/><task id="t"/>${stages}`);
+  };
+
+  test("a chain of 127 stages draws, and a chain of 128 stages rejects with the drawing limit", async () => {
+    const result = await renderIsolated({ type: "cmmn", source: chain(127), format: "svg" }, NONE);
+    expect(new TextDecoder().decode(result.bytes)).toContain("<title>cluster_127</title>");
+    const err = await rejectionOf(renderIsolated({ type: "cmmn", source: chain(128), format: "svg" }, NONE));
+    expect([err.code, err.message]).toEqual(["E_LIMIT", "the drawing nests deeper than 128 levels"]);
+  }, 60000);
+
+  test("a chain of stages at the nesting limit of the reader rejects with E_LIMIT, not E_INTERNAL", async () => {
+    for (const n of [255, 256]) {
+      const err = await rejectionOf(renderIsolated({ type: "cmmn", source: chain(n), format: "svg" }, NONE));
+      expect([err.code, err.message]).toEqual(["E_LIMIT", "the drawing nests deeper than 128 levels"]);
+    }
   }, 60000);
 
   test("a png scale over the maximum rejects, and the svg and json pairs take no option", async () => {

@@ -117,9 +117,15 @@ describe("stripImageAttributes", () => {
     expect(r.source).not.toContain("café");
   });
 
-  test("reads a # after leading spaces as a token, because only a # in column one starts a preprocessor line", () => {
-    const r = stripImageAttributes('digraph G {\n  # image="p.png"\n}\n');
-    expect(r.removed).toEqual([{ key: "image", line: 2, file: "p.png" }]);
+  test("reads a # anywhere outside a string as a comment to the end of the line, as the lexer of Graphviz does", () => {
+    // The quote after the # is in the comment, so the attributes on the next line are code.
+    const r = stripImageAttributes('digraph { a [label="x" # "\n image="file.png", fontname="bad\'font"] }');
+    expect(r.removed).toEqual([
+      { key: "image", line: 2, file: "file.png" },
+      { key: "fontname", line: 2, file: "bad'font" },
+    ]);
+    expect(stripImageAttributes('digraph G {\n  # image="p.png"\n}\n').removed).toEqual([]);
+    expect(stripImageAttributes('digraph G { a [label="#", image="q.png"] }').removed).toEqual([{ key: "image", line: 1, file: "q.png" }]);
   });
 });
 

@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 965,
     "totalModules": 3,
-    "totalExports": 3037
+    "totalExports": 3040
   },
   "modules": {
     "tools": {
@@ -3960,6 +3960,7 @@
           "returnedError",
           "returnedDiagnostic",
           "cappedWarnings",
+          "withAddedWarnings",
           "cappedDiagnostics"
         ]
       },
@@ -6855,7 +6856,9 @@
         "exports": [
           "DOT_MAX_NESTING",
           "DOT_MAX_RECORD_NESTING",
-          "scanDotNesting"
+          "MODEL_DOT_MAX_NESTING",
+          "scanDotNesting",
+          "scanModelDotNesting"
         ]
       },
       "src/graph/dot.ts": {
@@ -6888,7 +6891,8 @@
           {
             "file": "src/graph/dot-nesting.ts",
             "imports": [
-              "scanDotNesting"
+              "scanDotNesting",
+              "scanModelDotNesting"
             ],
             "typeOnly": false
           },
@@ -7680,6 +7684,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -8029,6 +8040,13 @@
             "file": "src/graph/text.ts",
             "imports": [
               "sourceText"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
             ],
             "typeOnly": false
           },
@@ -17840,6 +17858,13 @@
             "file": "src/worker/thrown.ts",
             "imports": [
               "describeThrown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
             ],
             "typeOnly": false
           },
@@ -28514,6 +28539,13 @@
               "dotToGraph",
               "dotToSvg",
               "modelDotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/dot-nesting.ts",
+            "imports": [
+              "scanDotNesting"
             ],
             "typeOnly": false
           },
@@ -39288,8 +39320,8 @@
     "totalTypeScriptFiles": 965,
     "totalSourceFiles": 965,
     "totalModules": 3,
-    "totalLinesOfCode": 143261,
-    "totalExports": 3037,
+    "totalLinesOfCode": 143520,
+    "totalExports": 3040,
     "entryRoots": 362,
     "reachableFiles": 363,
     "dormantFiles": 18,
@@ -39299,7 +39331,7 @@
     "typeOnlyCircularDeps": 3,
     "totalTypeOnlyImports": 373,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 149,
+    "unusedExportsCount": 150,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
@@ -39307,10 +39339,10 @@
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
     "totalInterfaces": 503,
-    "totalFunctions": 1061,
+    "totalFunctions": 1063,
     "totalTypeGuards": 24,
     "totalEnums": 0,
-    "totalConstants": 484,
+    "totalConstants": 485,
     "totalReExports": 849
   },
   "reachability": {

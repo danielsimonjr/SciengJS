@@ -303,6 +303,7 @@
           "returnedError",
           "returnedDiagnostic",
           "cappedWarnings",
+          "withAddedWarnings",
           "cappedDiagnostics"
         ],
         "interfaces": [
@@ -316,6 +317,7 @@
           "returnedError",
           "returnedDiagnostic",
           "cappedWarnings",
+          "withAddedWarnings",
           "cappedDiagnostics"
         ],
         "constants": [
@@ -7498,14 +7500,18 @@
         "exports": [
           "DOT_MAX_NESTING",
           "DOT_MAX_RECORD_NESTING",
-          "scanDotNesting"
+          "MODEL_DOT_MAX_NESTING",
+          "scanDotNesting",
+          "scanModelDotNesting"
         ],
         "functions": [
-          "scanDotNesting"
+          "scanDotNesting",
+          "scanModelDotNesting"
         ],
         "constants": [
           "DOT_MAX_NESTING",
-          "DOT_MAX_RECORD_NESTING"
+          "DOT_MAX_RECORD_NESTING",
+          "MODEL_DOT_MAX_NESTING"
         ]
       },
       "src/graph/dot.ts": {
@@ -7537,7 +7543,8 @@
           {
             "file": "./dot-nesting.ts",
             "imports": [
-              "scanDotNesting"
+              "scanDotNesting",
+              "scanModelDotNesting"
             ]
           },
           {
@@ -8548,6 +8555,12 @@
             ]
           },
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
+            ]
+          },
+          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -8933,6 +8946,12 @@
             "file": "../graph/text.ts",
             "imports": [
               "sourceText"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
             ]
           },
           {
@@ -20338,6 +20357,12 @@
             "file": "./thrown.ts",
             "imports": [
               "describeThrown"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
             ]
           },
           {

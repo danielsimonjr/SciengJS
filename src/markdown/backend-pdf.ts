@@ -2,6 +2,7 @@ import { blockedWarnings, browserPathOf } from "../browser/input.ts";
 import { SVG_PAGE_POLICY } from "../browser/page.ts";
 import { renderHtmlPage } from "../browser/render.ts";
 import { sourceText } from "../graph/text.ts";
+import { withAddedWarnings } from "../diagnostics.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { buildDocument, readStrict } from "./document.ts";
 
@@ -21,5 +22,5 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     timeoutMs: request.settings.timeoutMs,
     profileRemoveMs: request.settings.profileRemoveMs,
   });
-  return { bytes: out.bytes, warnings: [...page.warnings, ...blockedWarnings(out.blocked, out.blockedCount)] };
+  return { bytes: out.bytes, warnings: withAddedWarnings(page.warnings, blockedWarnings(out.blocked, out.blockedCount)) };
 }

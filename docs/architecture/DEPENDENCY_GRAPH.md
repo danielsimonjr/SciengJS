@@ -194,7 +194,13 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `Diagnostic`
 - Types: `DiagnosticCode`, `DiagnosticSeverity`
-- Functions: `isSourceFault`, `errorDiagnostic`, `warningDiagnostic`, `returnedText`, `returnedError`, `returnedDiagnostic`, `cappedWarnings`, `cappedDiagnostics`
+- Functions:
+
+  ```text
+  isSourceFault, errorDiagnostic, warningDiagnostic, returnedText, returnedError, returnedDiagnostic,
+  cappedWarnings, withAddedWarnings, cappedDiagnostics
+  ```
+
 - Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`, `MAX_ERROR_CODE_POINTS`, `MAX_RETURNED_WARNINGS`
 
 ---
@@ -2364,8 +2370,8 @@ The codebase is organized into the following modules:
 | `../nesting.ts` | `nestingError` | Import |
 
 **Exports:**
-- Functions: `scanDotNesting`
-- Constants: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`
+- Functions: `scanDotNesting`, `scanModelDotNesting`
+- Constants: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`, `MODEL_DOT_MAX_NESTING`
 
 ---
 
@@ -2377,7 +2383,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe` | Import |
 | `../structure/types.ts` | `GraphStructure` | Import (type-only) |
-| `./dot-nesting.ts` | `scanDotNesting` | Import |
+| `./dot-nesting.ts` | `scanDotNesting, scanModelDotNesting` | Import |
 | `./image.ts` | `stripImageAttributes` | Import |
 | `./structure.ts` | `graphOfDotJson` | Import |
 
@@ -2668,6 +2674,7 @@ The codebase is organized into the following modules:
 | `../browser/page.ts` | `SVG_PAGE_POLICY` | Import |
 | `../browser/render.ts` | `renderHtmlPage` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `withAddedWarnings` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./document.ts` | `buildNotebook` | Import |
 | `./plan.ts` | `readNotebookOptions` | Import |
@@ -2792,6 +2799,7 @@ The codebase is organized into the following modules:
 | `../browser/page.ts` | `SVG_PAGE_POLICY` | Import |
 | `../browser/render.ts` | `renderHtmlPage` | Import |
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `withAddedWarnings` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./document.ts` | `buildDocument, readStrict` | Import |
 
@@ -6371,6 +6379,7 @@ The codebase is organized into the following modules:
 | `../timer.ts` | `checkDelay, startTimer` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 | `./thrown.ts` | `describeThrown` | Import |
+| `../diagnostics.ts` | `withAddedWarnings` | Import |
 | `../browser/profile.ts` | `JOB_PREFIX` | Re-export |
 | `../browser/reap.ts` | `reapJob, ReapDeps` | Re-export |
 | `../browser/reap.ts` | `reapJob, ReapDeps` | Import |
@@ -6722,7 +6731,7 @@ The codebase is organized into the following modules:
 | `src/markdown/document` | 9 files | 3 files |
 | `src/molecule/model` | 3 files | 9 files |
 | `src/tex/index` | 12 files | 0 files |
-| `src/dmn/model` | 2 files | 9 files |
+| `src/diagnostics` | 1 file | 10 files |
 
 ---
 
@@ -7255,12 +7264,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 965 |
 | Subsystems | 39 |
-| Total Lines of Code | 143261 |
-| Total Exports | 3037 |
+| Total Lines of Code | 143520 |
+| Total Exports | 3040 |
 | Total Re-exports | 849 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1061 |
+| Total Functions | 1063 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 373 |

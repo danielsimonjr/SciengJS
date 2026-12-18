@@ -598,6 +598,7 @@
       "DotGraphResult",
       "DotSvgResult",
       "LayoutEngine",
+      "MODEL_DOT_MAX_NESTING",
       "checkDot",
       "dotToGraph",
       "dotToSvg",
@@ -611,6 +612,7 @@
       "renderPng",
       "renderSvgStageToPng",
       "scanDotNesting",
+      "scanModelDotNesting",
       "sourceText",
       "stripImageAttributes",
       "svgDocumentToPng"
@@ -1275,6 +1277,7 @@
       "toSarif",
       "warningDiagnostic",
       "warningDiagnostics",
+      "withAddedWarnings",
       "withCleanupFailure"
     ],
     "scxml": [

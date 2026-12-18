@@ -5,6 +5,7 @@
 import { describe, expect, test } from "bun:test";
 import { check, render } from "../../src/index.ts";
 import { checkDot, dotToGraph, dotToSvg, modelDotToSvg } from "../../src/graph/dot.ts";
+import { scanDotNesting } from "../../src/graph/dot-nesting.ts";
 import { render as renderPdf } from "../../src/graph/backend-pdf.ts";
 import { render as renderPng } from "../../src/graph/backend-png.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
@@ -212,7 +213,73 @@ describe("the public render and check of a deep DOT source", () => {
 });
 
 describe("the DOT text that a stage writes from its model", () => {
-  test("has no DOT nesting limit: the reader of the stage bounds the nesting of the model", async () => {
-    expect((await resolved(modelDotToSvg(clusters(BOUND + 1)))).svg).toContain("<title>a</title>");
+  const MODEL_BOUND = 128;
+  const DRAWING_LIMIT = `the drawing nests deeper than ${MODEL_BOUND} levels`;
+  test(`${MODEL_BOUND} nested clusters draw, and one more rejects with E_LIMIT that names the drawing and gives no position`, async () => {
+    expect((await resolved(modelDotToSvg(clusters(MODEL_BOUND)))).svg).toContain("<title>a</title>");
+    const err = await rejectionOf(modelDotToSvg(clusters(MODEL_BOUND + 1)));
+    expect([err.code, err.message, err.line, err.column]).toEqual(["E_LIMIT", DRAWING_LIMIT, undefined, undefined]);
+  });
+
+  test("the elements of an HTML label and the record fields of the model text count too", async () => {
+    const label = "x [label=<" + "<b>".repeat(30) + "y" + "</b>".repeat(30) + ">]";
+    expect((await resolved(modelDotToSvg(nested(MODEL_BOUND - 30, label)))).svg).toContain("<title>x</title>");
+    expect((await rejectionOf(modelDotToSvg(nested(MODEL_BOUND - 29, label)))).message).toBe(DRAWING_LIMIT);
+    expect((await rejectionOf(modelDotToSvg(record(RECORD_BOUND + 1)))).message).toBe(DRAWING_LIMIT);
+  });
+});
+
+describe("constructs that Graphviz reads as deep record fields or deep elements (review of issue 285)", () => {
+  const h = "{".repeat(1000);
+  const close = "}".repeat(3000);
+  const open = `<!--<--><table title="/>"><!--<--><tr title="/>"><!--<--><td title="/>">`;
+  const cases: [string, string, string][] = [
+    ["record braces in an HTML string", `digraph { a [shape=record, label=<${"{".repeat(3000)}x${close}>] }`, RECORD_LIMIT],
+    ["a + join through an HTML string", `digraph { a [shape=record, label="${h}" + <${h}> + "${h}x${close}"] }`, RECORD_LIMIT],
+    ["a byte order mark next to +", `digraph { a [shape=record, label="${h}" \uFEFF+ "${h}" +\uFEFF "${h}x${close}"] }`, RECORD_LIMIT],
+    ["a > in a quoted attribute value", `digraph { a [shape=plain, label=<${open.repeat(150)}x${"</td></tr></table>".repeat(150)}>] }`, LIMIT],
+    ["a > in a single-quoted attribute value", `digraph { a [shape=plain, label=<${open.replaceAll('"', "'").repeat(150)}x${"</td></tr></table>".repeat(150)}>] }`, LIMIT],
+  ];
+  for (const [name, source, message] of cases) {
+    test(`${name}: dot:json, dot:svg and check reject with E_LIMIT`, async () => {
+      for (const format of ["json", "svg"] as const) {
+        const err = await rejectionOf(render({ type: "dot", format, source }));
+        expect([err.code, err.message]).toEqual(["E_LIMIT", message]);
+      }
+      const result = await check({ type: "dot", source });
+      expect(result.diagnostics.map((d) => [d.code, d.message])).toEqual([["E_LIMIT", message]]);
+    }, 60000);
+  }
+
+  test("the ./graph functions reject each construct, and the shared module draws afterward", async () => {
+    for (const [, source] of cases) {
+      expect((await rejectionOf(dotToSvg(source))).code).toBe("E_LIMIT");
+      expect((await rejectionOf(dotToGraph(source))).code).toBe("E_LIMIT");
+    }
+    expect((await resolved(dotToSvg("digraph { p -> q }"))).svg).toContain("<title>q</title>");
+  });
+
+  // The DOT lexer counts each angle bracket, also in a quoted value. A `<` in a comment before a tag puts the count back,
+  // and Graphviz then warns of an unclosed comment.
+  test("small forms of the constructs pass, and an escaped brace in an HTML string adds no level", async () => {
+    expect(await resolved(checkDot(`digraph { a [shape=record, label=<{a|{b|c}}>] }`))).toEqual([]);
+    expect(await resolved(checkDot(`digraph { a [shape=record, label=<${"\\{".repeat(3000)}>] }`))).toEqual([]);
+    expect(await resolved(checkDot(`digraph { a [shape=record, label=<${"{x}|".repeat(3000)}y>] }`))).toEqual([]);
+    await resolved(checkDot(`digraph { a [label=<${'<!--<--><b title="/>">x</b>'.repeat(200)}>] }`));
+    await resolved(checkDot(`digraph { a [label=<${"<!--<--><b title='/>'>x</b>".repeat(200)}>] }`));
+    expect(await resolved(checkDot(`digraph { a [label=<${'<br align="left"/>'.repeat(200)}>] }`))).toEqual([]);
+  });
+
+  test("a quote with no end in a tag runs to the end of the HTML string, so the text after it holds no tag", () => {
+    expect(() => scanDotNesting(`digraph { a [label=<<b x="${"<b>".repeat(150)}>>] }`)).not.toThrow();
+    expect(() => scanDotNesting(`digraph { a [label=<<b x="1">${"<b>".repeat(150)}>>] }`)).toThrow(LIMIT);
+  });
+
+  test("the record level of an HTML string carries on through +, and a string after other text starts at 0", async () => {
+    const half = "{".repeat(600);
+    expect((await rejectionOf(checkDot(`digraph { a [shape=record, label=<${half}> + "${half}"] }`))).message).toBe(RECORD_LIMIT);
+    expect((await rejectionOf(checkDot(`digraph { a [shape=record, label="${half}" + <${half}>] }`))).message).toBe(RECORD_LIMIT);
+    expect(await resolved(checkDot(`digraph { a [label=<${half}>]; b [label=<${half}>] }`))).toEqual([]);
+    expect(await resolved(checkDot(`digraph { a [label="${half}"]; b [label=<${half}>] }`))).toEqual([]);
   });
 });
