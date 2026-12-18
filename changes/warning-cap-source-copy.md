@@ -1,3 +1,0 @@
-kind: Fixed
-
-`render`, `renderAll` and `check` now return at most 100 warnings and one more warning with the count of the warnings that are not shown (#288). Some stages gave one warning for each item of the source, with no limit. For `check`, the limit applies to the warning diagnostics, and each error and information diagnostic stays. The engine now copies a `Uint8Array` source that is a part of a larger buffer before the worker gets the source (#289). The engine also copies a source on a `SharedArrayBuffer`. Before, the worker got a copy of the full buffer, and a shared buffer stayed shared. The engine does not copy a source that covers its full `ArrayBuffer`.
