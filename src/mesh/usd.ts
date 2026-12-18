@@ -65,11 +65,21 @@ export function usdIdentifier(name: string): string {
 /**
  * The identifier of a name that no other prim under the same parent has. On a clash, the identifier gets an underscore
  * and the lowest number from 1 that makes it free. The function adds the result to the used identifiers.
+ *
+ * The suffixes map keeps, for each base identifier, the next number to try. Each parent has one map beside its set of
+ * used identifiers. The set only grows, so each number below the next number stays used, and the search can start
+ * at the next number. The result is the same as a search from 1, also when a name such as `part_1` comes before or
+ * after the clashes. Thus N names of one base cost about N lookups, not N * N / 2.
  */
-export function uniqueIdentifier(name: string, used: Set<string>): string {
+export function uniqueIdentifier(name: string, used: Set<string>, suffixes: Map<string, number>): string {
   const base = usdIdentifier(name);
-  let identifier = base;
-  for (let n = 1; used.has(identifier); n++) identifier = `${base}_${n}`;
+  let n = suffixes.get(base) ?? 0;
+  let identifier = n === 0 ? base : `${base}_${n}`;
+  while (used.has(identifier)) {
+    n++;
+    identifier = `${base}_${n}`;
+  }
+  suffixes.set(base, n + 1);
   used.add(identifier);
   return identifier;
 }
@@ -140,6 +150,8 @@ const API_SCHEMAS = 'prepend apiSchemas = ["MaterialBindingAPI"]';
 interface Materials {
   identifierOf: Map<string, string>;
   used: Set<string>;
+  /** The next suffix number of each base identifier of the materials. */
+  suffixes: Map<string, number>;
   prims: Prim[];
 }
 
@@ -148,7 +160,7 @@ function materialOf(materials: Materials, format: string, meshName: string, grou
   const known = materials.identifierOf.get(group.key);
   if (known !== undefined) return known;
   const name = materialName(group);
-  const identifier = uniqueIdentifier(name, materials.used);
+  const identifier = uniqueIdentifier(name, materials.used, materials.suffixes);
   materials.identifierOf.set(group.key, identifier);
   const colour = group.colour ?? DEFAULT_COLOUR;
   assertFinite(format, `mesh "${meshName}" colour`, colour);
@@ -253,12 +265,13 @@ function usdaText(meshes: CadMesh[], options: UsdOptions): string {
   if (!(metersPerUnit > 0 && metersPerUnit < Infinity)) {
     throw new RenderError("E_INPUT", `the ${format} output cannot hold metersPerUnit = ${metersPerUnit}: the value must be a finite number larger than 0`);
   }
-  const materials: Materials = { identifierOf: new Map(), used: new Set(), prims: [] };
+  const materials: Materials = { identifierOf: new Map(), used: new Set(), suffixes: new Map(), prims: [] };
   const usedSolids = new Set<string>([LOOKS]);
+  const solidSuffixes = new Map<string, number>();
   const solids: Prim[] = [];
   for (const mesh of meshes) {
     if (mesh.indices.length < 3) continue;
-    solids.push(solidPrim(mesh, uniqueIdentifier(mesh.name, usedSolids), materials, format));
+    solids.push(solidPrim(mesh, uniqueIdentifier(mesh.name, usedSolids, solidSuffixes), materials, format));
   }
   if (solids.length === 0) throw new RenderError("E_INPUT", "the meshes hold no triangles");
   const out = ["#usda 1.0", "(", `    defaultPrim = "${ROOT}"`, `    metersPerUnit = ${metersPerUnit}`, '    upAxis = "Z"', ")", ""];

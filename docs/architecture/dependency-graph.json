@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 956,
+    "totalFiles": 955,
     "totalModules": 3,
-    "totalExports": 3020
+    "totalExports": 3018
   },
   "modules": {
     "tools": {
@@ -23447,15 +23447,6 @@
           "dependabotUpdates"
         ]
       },
-      "test/support/xml-label.ts": {
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "exports": [
-          "declaredLabel",
-          "readAsLabelled"
-        ]
-      },
       "test/support/xml-wellformed.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -28852,13 +28843,6 @@
               "FetchImage"
             ],
             "typeOnly": true
-          },
-          {
-            "file": "test/support/xml-label.ts",
-            "imports": [
-              "readAsLabelled"
-            ],
-            "typeOnly": false
           }
         ],
         "exports": []
@@ -36530,13 +36514,6 @@
         ],
         "internalDependencies": [
           {
-            "file": "src/errors.ts",
-            "imports": [
-              "RenderError"
-            ],
-            "typeOnly": false
-          },
-          {
             "file": "src/svg/safe.ts",
             "imports": [
               "sanitizeSvg"
@@ -36578,13 +36555,6 @@
               "FORBIDDEN_CHAR_WARNING",
               "sanitizeSvg",
               "xmlSafe"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/xml-label.ts",
-            "imports": [
-              "readAsLabelled"
             ],
             "typeOnly": false
           }
@@ -38933,11 +38903,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 956,
-    "totalSourceFiles": 956,
+    "totalTypeScriptFiles": 955,
+    "totalSourceFiles": 955,
     "totalModules": 3,
-    "totalLinesOfCode": 141898,
-    "totalExports": 3020,
+    "totalLinesOfCode": 141737,
+    "totalExports": 3018,
     "entryRoots": 361,
     "reachableFiles": 362,
     "dormantFiles": 18,
@@ -38955,7 +38925,7 @@
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
     "totalInterfaces": 503,
-    "totalFunctions": 1047,
+    "totalFunctions": 1045,
     "totalTypeGuards": 24,
     "totalEnums": 0,
     "totalConstants": 480,

@@ -44,6 +44,37 @@ const triangle = (name: string, change?: (mesh: CadMesh) => void): CadMesh => {
   return mesh;
 };
 
+/** A set of strings that counts the calls of `has`. */
+class CountingSet extends Set<string> {
+  lookups = 0;
+
+  override has(value: string): boolean {
+    this.lookups++;
+    return super.has(value);
+  }
+}
+
+/** A seeded random number generator (mulberry32), so that each run of a random test reads the same values. */
+function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** The identifier function of release 1.3.1, the reference of the identifiers: on a clash, a search of the suffixes from 1. */
+function searchFromOne(name: string, used: Set<string>): string {
+  const base = usdIdentifier(name);
+  let identifier = base;
+  for (let n = 1; used.has(identifier); n++) identifier = `${base}_${n}`;
+  used.add(identifier);
+  return identifier;
+}
+
 const material = (id: string, display: string, colour: string): string => `        def Material "${id}" (
             displayName = "${display}"
         )
@@ -298,8 +329,61 @@ describe("the names of the usda output", () => {
 
   test("a clash gets the lowest free number as a suffix", () => {
     const used = new Set<string>(["Looks"]);
-    expect(["a b", "a_b", "a.b", "a_b_1", "Looks", "c"].map((name) => uniqueIdentifier(name, used))).toEqual(["a_b", "a_b_1", "a_b_2", "a_b_1_1", "Looks_1", "c"]);
+    const suffixes = new Map<string, number>();
+    expect(["a b", "a_b", "a.b", "a_b_1", "Looks", "c"].map((name) => uniqueIdentifier(name, used, suffixes))).toEqual(["a_b", "a_b_1", "a_b_2", "a_b_1_1", "Looks_1", "c"]);
     expect([...used]).toEqual(["Looks", "a_b", "a_b_1", "a_b_2", "a_b_1_1", "Looks_1", "c"]);
+  });
+
+  test("the identifiers of 10,000 meshes of one name cost one lookup each (issue 294)", () => {
+    const used = new CountingSet();
+    const suffixes = new Map<string, number>();
+    const names = Array.from({ length: 10000 }, () => uniqueIdentifier("part", used, suffixes));
+    expect(names.slice(0, 3)).toEqual(["part", "part_1", "part_2"]);
+    expect(names[9999]).toBe("part_9999");
+    expect(used.lookups).toBeLessThanOrEqual(names.length);
+  }, 60000);
+
+  test("names that give one identifier share one next number, so each name costs one lookup", () => {
+    const used = new CountingSet();
+    const suffixes = new Map<string, number>();
+    const spellings = ["part 1", "part-1", "part.1"];
+    const names = Array.from({ length: 3000 }, (_, n) => uniqueIdentifier(spellings[n % 3]!, used, suffixes));
+    expect(names.slice(0, 4)).toEqual(["part_1", "part_1_1", "part_1_2", "part_1_3"]);
+    expect(used.lookups).toBeLessThanOrEqual(names.length);
+  });
+
+  test("literal names with a suffix keep the lookups linear and stay free of a clash", () => {
+    const used = new CountingSet();
+    const suffixes = new Map<string, number>();
+    const literal = Array.from({ length: 5000 }, (_, n) => uniqueIdentifier(`part_${n + 1}`, used, suffixes));
+    const plain = Array.from({ length: 5000 }, () => uniqueIdentifier("part", used, suffixes));
+    expect(literal[4999]).toBe("part_5000");
+    expect(plain.slice(0, 3)).toEqual(["part", "part_5001", "part_5002"]);
+    expect(new Set([...literal, ...plain]).size).toBe(10000);
+    expect(used.lookups).toBeLessThanOrEqual(2 * 10000);
+  }, 60000);
+
+  test("the identifiers are those of the search from 1 for random names with many clashes", () => {
+    const random = seededRandom(294);
+    const bases = ["a", "a_1", "a_2", "a_1_1", "a b", "a.b", "a_", "a_01", "Looks", "Looks_1", "", "_", "1", "_1", "x".repeat(64), "x".repeat(64) + "_1", "x".repeat(62) + "_1"];
+    for (let round = 0; round < 200; round++) {
+      const names = Array.from({ length: 1 + Math.floor(random() * 120) }, () => {
+        const base = bases[Math.floor(random() * bases.length)]!;
+        return random() < 0.4 ? `${base}_${1 + Math.floor(random() * 6)}` : base;
+      });
+      const start = random() < 0.5 ? ["Looks"] : [];
+      const oldUsed = new Set<string>(start);
+      const newUsed = new Set<string>(start);
+      const suffixes = new Map<string, number>();
+      const expected = names.map((name) => searchFromOne(name, oldUsed));
+      expect(names.map((name) => uniqueIdentifier(name, newUsed, suffixes))).toEqual(expected);
+      expect([...newUsed]).toEqual([...oldUsed]);
+    }
+  });
+
+  test("a solid and a material with one name each keep the name: each parent has its own suffixes", () => {
+    const out = text(writeUsda([plate((m) => (m.name = "red face")), triangle("red face")]));
+    expect(out.match(/def (Xform|Material) "(\w+)"/g)).toEqual(['def Xform "model"', 'def Xform "red_face"', 'def Xform "red_face_1"', 'def Material "red_face"', 'def Material "default"']);
   });
 
   test("two solids with names that give one identifier are two prims, and each keeps its first name", () => {
