@@ -209,7 +209,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 | Mermaid native readers (class, state, sequence) | the line of the construct | the first character of the construct, after the white space at the start of the line. White space is each character that `String.prototype.trim` removes. |
 | TeX package scan (`tikz`) | the line of the command that names the package or the library | the first character of that command (`\usepackage`, `\usetikzlibrary` or `\usepgflibrary`) |
 | TeX engine (`tikz`) | the line of the `l.<n>` row of the log | none. The log shows the text that TeX read, with the tab and each non-ASCII character in the `^^` form, so the log holds no column. |
-| DOT | the line in the message of Graphviz | none. Graphviz gives no column. |
+| DOT | the line in the message of Graphviz. The nesting limit gives the line of the `{` or the `<` that passes the bound. | none from Graphviz, because Graphviz gives no column. The nesting limit gives the column of that `{` or `<`. |
 | Other stages | none | none |
 
 ### Check mode
@@ -245,7 +245,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 | Input | Reader | Faults in one call | Not found by the check |
 |---|---|---|---|
-| `dot` | The parser of Graphviz, with no layout (`engine` `nop`). | One. The parser stops at the first syntax error. | A warning that only the layout gives, for example an unknown arrow type. |
+| `dot` | The nesting scan of section "graph", then the parser of Graphviz, with no layout (`engine` `nop`). | One. The parser stops at the first syntax error. | A warning that only the layout gives, for example an unknown arrow type. |
 | `mermaid` (class, state, sequence) | The native line readers. | Each fault. A reader continues after a line outside the grammar. | A fault of the DOT text that the class and state layouts write. |
 | `mermaid` (other types) | None. The Mermaid library reads these types in the browser. | One `I_NO_CHECK`. | All faults. |
 | `sysml` | The tokenizer, the parser and the name resolver. | One. The parser is a recursive descent with no recovery. | A fault of a view option, for example a `root` that names no part def. |
@@ -547,6 +547,49 @@ The `@viz-js/viz` npm package declares MIT and ships no Graphviz licence file. T
 - The layout engine is a parameter of the stage, with the default `dot`. Only the `graphml` and `gexf` inputs pass another engine. Section "GraphML and GEXF" lists the engines.
 - The Graphviz WASM build has no file system access and no network access. An `image`, `URL` or `href` attribute cannot fetch a file. The backend still removes `image` attributes and reports a warning, because the SVG would reference a file that the reader does not have. The backend also removes `stylesheet` attributes with a warning, because a viewer loads the style sheet of an `xml-stylesheet` instruction from its address. Any `xml-stylesheet` instruction in the output is removed too. A `URL` or `href` attribute stays as a hyperlink in the SVG only in three cases. The value is a fragment, a relative path, or an `http`, `https` or `mailto` URL. A viewer follows it only when a person clicks it.
 - Graphviz writes a font name into the SVG with no escape. A font value is safe when each character is a letter, a digit, a space or one of `, . _ + -`. The backend removes each `fontname` and `labelfontname` attribute whose value is not safe. It also removes each such `FACE` attribute of an HTML-like label. Each removal gives a warning.
+
+#### The nesting limit of a DOT source
+
+Graphviz WASM has a small stack. A deep nest fills the stack. The module then fails with a WASM trap, stops in a loop or writes a wrong output. Its memory then stays broken for the next call. A scan of the DOT source thus rejects a deep source with `E_LIMIT` before Graphviz reads the source.
+
+- The scan reads the text that Graphviz reads, in one linear pass. The scan counts two kinds of levels:
+  - The subgraphs and the elements of HTML strings. Each `{` in the body of a graph adds one level, and each `}` removes one. Each open element of an HTML string adds one level. The bound is `DOT_MAX_NESTING`, 100 levels.
+  - The fields of a record label. Each `{` of one quoted string adds one level, and each `}` removes one. Strings that `+` joins are one string. The bound is `DOT_MAX_RECORD_NESTING`, 1000 levels.
+- The scan reads the text as the lexer of Graphviz reads it:
+  - A quoted string ends at the next quote character. A backslash makes the next character a part of the string.
+  - An HTML string starts at `<` and ends at the `>` that closes the first `<`.
+  - A comment starts with `/*` and ends with `*/`. A comment also starts with `//` or `#` and ends at the line feed.
+  - The braces of a quoted string, of an HTML string or of a comment add no subgraph level.
+- In an HTML string, an end tag gives one level back. A self-closing element, a comment, a CDATA section and a processing instruction add no level.
+- The message names the construct and the bound. The error has the line and the column of the `{` or the `<` that passes the bound.
+- The limit applies to each path of the `dot` input: `json`, `svg`, `png`, `pdf` and the check. The functions `checkDot`, `dotToGraph` and `dotToSvg` apply the limit, also through the subpath `./graph`.
+- The DOT text that a stage writes from its model has no DOT nesting limit. The stages are SysML, BPMN, SCXML, CMMN, DMN, Modelica, Mermaid and the network stage. The reader of each stage bounds the nesting of its model (invariant I3).
+
+The measurements (issue 285):
+
+- The measurements used `@viz-js/viz` 3.31.0, which holds Graphviz 16.1.0, with Bun 1.4.4 and with Node 22.23. Both runtimes failed at the same depths, with a difference of one level or less.
+- A binary search with a new process for each probe found the lowest depth that failed. A probe failed with an error, a wrong output or a broken module after the call.
+- The table gives the lowest depth that failed, in levels. A dash marks a path that the search did not try.
+- Near the failure depth of a record label, the result changes from one depth to the next. The table gives the lowest depth that failed in the search.
+
+| Nest | `json` (`nop`) | check (`nop`) | `dot` | `fdp` | `neato`, `circo`, `twopi` |
+|---|---|---|---|---|---|
+| Subgraphs, also anonymous braces | 2066 | 3332 | 3332 | 1393 | 3332 |
+| Clusters | 2079 | 3332 | 260 | 208 | 3332 |
+| Clusters with a text label | 2079 | - | 256 | 208 | - |
+| Clusters with an HTML label | 2079 | - | 226 | 204 | - |
+| Tables in one HTML label of a node | 91 | 91 | 92 | 92 | 92 |
+| Tables in one HTML label of a cluster | - | - | 83 | - | - |
+| Fields of one record label | 2078 | 2064 | 2031 | 2049 | 2049 |
+
+- At 3332 levels, the parser of Graphviz stops with the message "memory exhausted". The drawing is then empty, with no error.
+- Nested `<b>` elements did not fail up to 100000 levels. Nested tables are the deep case of an HTML string.
+- The rule of the bound: the largest round number that is 1.5 times or more below the lowest depth that failed.
+  - The subgraphs and the HTML elements: the lowest depth is 204, so the bound is 100. A table adds three levels (`table`, `tr` and `td`), so 83 nested tables are 250 levels.
+  - The record fields: the lowest depth is 2031, so the bound is 1000.
+- Clusters with nested tables in a cluster label did not fail at 150 levels in total. The paths were `json`, the check, `dot` and `fdp`.
+- Before the limit, 1000 nested subgraphs gave a drawing and a graph. A source with 101 nested subgraphs now rejects. Nested clusters fail at 204 to 260 levels, and the scan cannot know which subgraph is a cluster. So one bound applies to each subgraph.
+- Open item: SCXML and BPMN write one cluster for each level of their model. At the bound of their reader, the DOT text nests 254 clusters, and `dot` failed at 256 clusters with a label. The owner decides on a lower bound for these stages.
 
 ### browser
 
@@ -3077,6 +3120,7 @@ The names:
 - A USD prim name permits letters of ASCII, digits and the underscore only. Its first character is not a digit.
 - The writer makes an identifier from each name: each other character becomes an underscore. A name that starts with a digit gets an underscore in front. An empty name becomes one underscore. The identifier keeps the first 64 characters.
 - Two prims under one parent never have the same name. On a clash, the writer adds an underscore and the lowest number from 1 that makes the name free. The name `Looks` is not free under the root.
+- Each parent keeps the next number to try for each base name, so the search for a free name does not start at 1 again. Thus N prims of one name cost about N lookups, not N * N / 2. The names stay the same.
 - The first name stays as the `displayName` of the prim, as a USD string. The writer escapes a backslash and a double quote with a backslash. A line feed, a carriage return and a tab become `\n`, `\r` and `\t`. Each other control character becomes `\x` and two hexadecimal digits.
 
 The colours:
@@ -4250,6 +4294,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 - No source can fill the call stack of a walk, and no walk pays a cost that grows with the square of the depth.
 - The bound is `MAX_NESTING`, 256 levels (`src/nesting.ts`). A deeper source rejects with `E_LIMIT`. The message names the construct and the bound.
+- A DOT source has two bounds of its own, 100 and 1000 levels, because Graphviz fails at a lower depth. Section "graph" gives the bounds and the measurements.
 - Each stage that walks a nested source with recursion checks the depth first, in one linear pass:
   - SysML: the braces of the token list, before the parser runs.
   - BPMN and DMN: the open elements of the XML source, as the reader opens each element. The reader has an explicit stack and no recursion.
@@ -4262,6 +4307,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
   - WaveDrom: the brackets and the braces of the JSON text, before `JSON.parse` reads the text. A bracket in a JSON string adds no level.
   - Markdown: the block quotes, as the reader opens them.
   - Math: the groups in braces, the `\left` and `\right` pairs and the environments, before MathJax parses the source. The name of an environment adds no level. An escaped brace is not a group.
+  - DOT: the braces, the elements of HTML strings and the fields of record labels, before Graphviz reads the source.
   - HTML: a scan of the tags before the HTML parser, because the parser takes a time that grows with the square of the depth. The scan counts each start tag of an element that adds a level. It skips void elements, elements that the parser closes by itself, comments and the text of `script`, `style` and similar elements. After the parser, a check of the tree finds the exact depth. The elements `html`, `head` and `body` add no level.
 - The walk that lists the descendants of an element uses an explicit stack and one array, so its work is linear.
 - A full call stack in the render worker maps to `E_LIMIT` at the worker boundary, not to `E_INTERNAL`. The worker reads it from a `RangeError` with the text "Maximum call stack size exceeded".
