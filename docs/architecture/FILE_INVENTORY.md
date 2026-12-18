@@ -53,7 +53,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 73 |
 | `scripts/mutation-plan.mjs` | (root) | tools | tool | 81 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 110 |
-| `scripts/release-guard.mjs` | (root) | tools | tool | 760 |
+| `scripts/release-guard.mjs` | (root) | tools | tool | 773 |
 | `scripts/sync-pins.mjs` | (root) | tools | tool | 248 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/batch.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
@@ -531,10 +531,10 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/own-temp-child.test.mjs` | (root) | tests | test | 82 |
 | `test/scripts/package-scripts.test.mjs` | (root) | tests | test | 105 |
 | `test/scripts/pin-literals.test.mjs` | (root) | tests | test | 108 |
-| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 848 |
+| `test/scripts/release-guard.test.mjs` | (root) | tests | test | 868 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
-| `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 331 |
+| `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 349 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/runtime-closure.test.mjs` | (root) | tests | test | 81 |
 | `test/scripts/sync-pins.test.mjs` | (root) | tests | test | 263 |
