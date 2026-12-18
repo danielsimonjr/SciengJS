@@ -335,7 +335,7 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           set -euo pipefail
-          found=$(npm view "@danielsimonjr/sciengjs@$VERSION" version 2> /dev/null || true)
+          found=$(npm view "@danielsimonjr/sciengjs@$VERSION" version --prefer-online 2> /dev/null || true)
           if [ "$found" = "$VERSION" ]; then
             echo "$VERSION is on the registry: the guard and the publish do not run again"
             echo "published=true" >> "$GITHUB_OUTPUT"
@@ -395,10 +395,26 @@ jobs:
           echo "$SHA256  $tarball" | sha256sum --check --strict
           echo "TARBALL=$tarball" >> "$GITHUB_ENV"
 
+      # A rerun of the failed jobs does not run the guard job again, so its output can be old. This job reads the
+      # registry again. npm refuses a second publish of a version.
+      - name: Read the registry before the publish
+        id: registry
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          found=$(npm view "@danielsimonjr/sciengjs@$VERSION" version --prefer-online 2> /dev/null || true)
+          if [ "$found" = "$VERSION" ]; then
+            echo "$VERSION is on the registry: the publish does not run again"
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # The user configuration file names the variable, not the token. npm reads the token from the environment of
       # this step only.
       - name: Publish the tarball with provenance
-        if: needs.guard.outputs.published != 'true'
+        if: needs.guard.outputs.published != 'true' && steps.registry.outputs.published != 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM }}
         run: |

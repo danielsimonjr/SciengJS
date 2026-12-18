@@ -89,7 +89,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 760
+      "loc": 773
     },
     {
       "file": "scripts/sync-pins.mjs",
@@ -3435,7 +3435,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 848
+      "loc": 868
     },
     {
       "file": "test/scripts/release-procedure.test.mjs",
@@ -3456,7 +3456,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 331
+      "loc": 349
     },
     {
       "file": "test/scripts/repo-tools-pin.test.mjs",

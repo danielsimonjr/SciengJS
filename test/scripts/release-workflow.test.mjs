@@ -329,3 +329,21 @@ describe("the release step, run with a stub of gh", () => {
     expect(out.output).not.toMatch(/::warning::.*a\.sctb/);
   });
 });
+
+describe("a second run of the publish job", () => {
+  // A rerun of the failed jobs does not run the guard job again, so the output of the guard can be old. The publish
+  // job reads the registry itself before it publishes.
+  test("the publish job reads the registry again before the publish, and the publish runs only when the version is absent", () => {
+    const read = stepIndex("publish", /npm view "@danielsimonjr\/sciengjs@\$VERSION" version --prefer-online/);
+    const publish = stepIndex("publish", /npm publish/);
+    expect(read).toBeGreaterThanOrEqual(0);
+    expect(read).toBeLessThan(publish);
+    expect(stepsOf(job("publish"))[publish].text).toContain("steps.registry.outputs.published != 'true'");
+  });
+
+  test("each read of the registry in the workflow asks the registry again", () => {
+    const reads = code.split("\n").filter((line) => /npm view /.test(line));
+    expect(reads.length).toBeGreaterThanOrEqual(2);
+    for (const line of reads) expect(line).toContain("--prefer-online");
+  });
+});

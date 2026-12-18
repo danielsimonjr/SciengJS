@@ -227,6 +227,19 @@ export function checkChangelog(text, version) {
 }
 
 /**
+ * The arguments of one `npm view` read. npm can serve its cached copy of the registry entry for some minutes, so a
+ * read just after a publish can see the entry from before the publish. `--prefer-online` asks the registry again.
+ *
+ * @param {string} spec The package name, or the name and the version.
+ * @param {string} field The field to read.
+ * @param {boolean} json True to read the field as JSON.
+ * @returns {string[]}
+ */
+export function registryViewArgs(spec, field, json) {
+  return ["view", spec, field, ...(json ? ["--json"] : []), "--prefer-online", "--loglevel=error"];
+}
+
+/**
  * Checks that the registry does not hold the version. A failed lookup is a failed check.
  *
  * @param {object} options
@@ -716,9 +729,9 @@ function realIo(root, requirements) {
       if (result.status !== 0) throw new Error(firstLine(result.stderr) || "git failed");
       return result.stdout;
     },
-    npmView: (name) => run("npm", ["view", name, "versions", "--json", "--loglevel=error"], requirements.registryTimeoutMs),
-    npmViewDist: (name, version) => run("npm", ["view", `${name}@${version}`, "dist", "--json", "--loglevel=error"], requirements.registryTimeoutMs),
-    npmViewLatest: (name) => run("npm", ["view", name, "dist-tags.latest", "--loglevel=error"], requirements.registryTimeoutMs),
+    npmView: (name) => run("npm", registryViewArgs(name, "versions", true), requirements.registryTimeoutMs),
+    npmViewDist: (name, version) => run("npm", registryViewArgs(`${name}@${version}`, "dist", true), requirements.registryTimeoutMs),
+    npmViewLatest: (name) => run("npm", registryViewArgs(name, "dist-tags.latest", false), requirements.registryTimeoutMs),
     fetchAsset: defaultFetchAsset,
     bundleUrl: (version) => readBundleUrl({ root, requirements, version }),
   };
