@@ -260,8 +260,8 @@
    "id": "u-33",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "for (let n = 1; used.has(identifier); n++)",
-   "replacement": "for (let n = 0; used.has(identifier); n++)",
+   "original": "let n = suffixes.get(base) ?? 0;",
+   "replacement": "let n = suffixes.get(base) ?? 1;",
    "equivalent": null
   },
   {
@@ -790,6 +790,70 @@
    "test": "test/unit/mesh-usd.test.ts",
    "original": "if (mesh.indices.length % 3 !== 0) {",
    "replacement": "if (mesh.indices.length % 3 === 2) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-100",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "let identifier = n === 0 ? base : `${base}_${n}`;",
+   "replacement": "let identifier = base;",
+   "equivalent": null
+  },
+  {
+   "id": "u-101",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "suffixes.set(base, n + 1);",
+   "replacement": "suffixes.set(base, n);",
+   "equivalent": null
+  },
+  {
+   "id": "u-102",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "  suffixes.set(base, n + 1);\n",
+   "replacement": "",
+   "equivalent": null
+  },
+  {
+   "id": "u-103",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "suffixes.set(base, n + 1);",
+   "replacement": "suffixes.set(base, n + 2);",
+   "equivalent": null
+  },
+  {
+   "id": "u-104",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "suffixes.set(base, n + 1);",
+   "replacement": "suffixes.set(name, n + 1);",
+   "equivalent": null
+  },
+  {
+   "id": "u-105",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "while (used.has(identifier)) {",
+   "replacement": "if (used.has(identifier)) {",
+   "equivalent": null
+  },
+  {
+   "id": "u-106",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "    n++;\n    identifier",
+   "replacement": "    n += 2;\n    identifier",
+   "equivalent": null
+  },
+  {
+   "id": "u-107",
+   "file": "src/mesh/usd.ts",
+   "test": "test/unit/mesh-usd.test.ts",
+   "original": "uniqueIdentifier(mesh.name, usedSolids, solidSuffixes)",
+   "replacement": "uniqueIdentifier(mesh.name, usedSolids, materials.suffixes)",
    "equivalent": null
   },
   {

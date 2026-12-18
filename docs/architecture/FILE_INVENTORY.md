@@ -270,7 +270,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/threemf-model.ts` | @danielsimonjr/sciengjs | src | build-entry | 506 |
 | `src/mesh/threemf.ts` | @danielsimonjr/sciengjs | src | build-entry | 156 |
 | `src/mesh/unzip.ts` | @danielsimonjr/sciengjs | src | build-entry | 279 |
-| `src/mesh/usd.ts` | @danielsimonjr/sciengjs | src | build-entry | 313 |
+| `src/mesh/usd.ts` | @danielsimonjr/sciengjs | src | build-entry | 326 |
 | `src/mesh/usda-mesh.ts` | @danielsimonjr/sciengjs | src | build-entry | 309 |
 | `src/mesh/usda-parse.ts` | @danielsimonjr/sciengjs | src | build-entry | 544 |
 | `src/mesh/usda-tokens.ts` | @danielsimonjr/sciengjs | src | build-entry | 283 |
@@ -798,7 +798,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-unit-scan.test.ts` | (root) | tests | test | 211 |
 | `test/unit/mesh-units.test.ts` | (root) | tests | test | 217 |
 | `test/unit/mesh-unzip.test.ts` | (root) | tests | test | 485 |
-| `test/unit/mesh-usd.test.ts` | (root) | tests | test | 576 |
+| `test/unit/mesh-usd.test.ts` | (root) | tests | test | 660 |
 | `test/unit/mesh-viewer-script.test.ts` | (root) | tests | test | 42 |
 | `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 153 |
 | `test/unit/mesh-zip.test.ts` | (root) | tests | test | 166 |
