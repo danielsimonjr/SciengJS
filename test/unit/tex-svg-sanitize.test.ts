@@ -29,10 +29,12 @@ const PGF = [
 ].join("\n");
 
 describe("the TeX markup through the shared sanitiser", () => {
-  test("the markup of the converter and of the pgf driver keeps its bytes", () => {
+  test("the markup of the converter and of the pgf driver keeps its bytes, and the root gets the xlink declaration", () => {
+    // The pgf driver writes xlink:href, and the converter writes no xmlns:xlink. With the declaration on the root, an XML
+    // reader with namespaces reads the output.
     const svg = doc(PGF);
     const out = sanitizeSvg(svg);
-    expect(out.svg === svg).toBe(true);
+    expect(out.svg === svg.replace("<svg ", '<svg xmlns:xlink="http://www.w3.org/1999/xlink" ')).toBe(true);
     expect(out.warnings).toEqual([]);
     expect(invariantFaults(out.svg)).toEqual([]);
   });

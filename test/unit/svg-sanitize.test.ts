@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { RenderError } from "../../src/errors.ts";
 import { cssSafe, escapeXml, FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../../src/svg/safe.ts";
+import { readAsLabelled } from "../support/xml-label.ts";
 
 const S = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">';
 const X = ' xmlns="http://www.w3.org/1999/xhtml"';
@@ -183,9 +184,136 @@ describe("sanitizeSvg: an output that an HTML parser reads as an XML reader does
       "<?xml version='1.0' encoding='UTF-8'?>",
       '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
       "<?xml version = '1.1'  standalone = 'yes' ?>",
-      '<?xml\tversion="1.0"\nencoding="iso-8859-1"?>',
+      '<?xml\tversion="1.0"\nencoding="utf-8"?>',
     ]) {
       const svg = declaration + wrap("<g/>");
+      expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+    }
+  });
+});
+
+describe("sanitizeSvg: the encoding label of the XML declaration", () => {
+  // Each caller writes the output string as UTF-8 bytes. A reader that obeys the label of the declaration must read the
+  // text that the sanitiser checked.
+  const TEXT = wrap("<text>\u00e9\u65e5\u672c\u00a0x</text>");
+  const utf8 = (svg: string): Uint8Array => new TextEncoder().encode(svg);
+  const changed = (label: string): string => `the encoding ${label} of the XML declaration was changed to UTF-8`;
+  const OTHER = ["Shift_JIS", "EUC-JP", "Big5", "GBK", "gb18030", "EUC-KR", "ISO-8859-1", "UTF-16", "UTF-16LE", "US-ASCII", "windows-1252", "unicode-1-1-utf-8"];
+
+  for (const label of OTHER) {
+    test(`changes the label ${label} to UTF-8, with a warning`, () => {
+      const r = sanitizeSvg(`<?xml version="1.0" encoding="${label}"?>\n${TEXT}`);
+      expect(readAsLabelled(utf8(r.svg))).toBe(new TextDecoder().decode(utf8(r.svg)));
+      expect(r).toEqual({ svg: `<?xml version="1.0" encoding="UTF-8"?>\n${TEXT}`, warnings: [changed(label)] });
+    });
+  }
+
+  test("changes only the label, and keeps the quotes, the spaces and standalone", () => {
+    const r = sanitizeSvg(`<?xml version='1.0'\tencoding = 'EUC-KR' standalone='no' ?>${TEXT}`);
+    expect(r).toEqual({ svg: `<?xml version='1.0'\tencoding = 'UTF-8' standalone='no' ?>${TEXT}`, warnings: [changed("EUC-KR")] });
+  });
+
+  test("keeps the bytes of a declaration with no label or with a UTF-8 label in any case", () => {
+    for (const declaration of [
+      '<?xml version="1.0"?>',
+      '<?xml version="1.0" standalone="yes"?>',
+      '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
+      "<?xml version='1.0' encoding='utf-8'?>",
+      '<?xml version="1.0" encoding="Utf-8"?>',
+      '<?xml version="1.0" encoding="utf8"?>',
+      '<?xml version="1.0" encoding="UTF8"?>',
+    ]) {
+      const svg = `${declaration}\n${TEXT}`;
+      expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+      expect(readAsLabelled(utf8(svg))).toBe(new TextDecoder().decode(utf8(svg)));
+    }
+  });
+
+  test("removes a declaration that is not at the start, so no label stays", () => {
+    const declaration = '<?xml version="1.0" encoding="Shift_JIS"?>';
+    for (const [input, output] of [
+      [`\uFEFF${declaration}${TEXT}`, `\uFEFF${TEXT}`],
+      [` ${declaration}${TEXT}`, ` ${TEXT}`],
+      [`<!-- a -->${declaration}${TEXT}`, `<!-- a -->${TEXT}`],
+      [`${S}${declaration}<text>\u00e9</text></svg>`, `${S}<text>\u00e9</text></svg>`],
+      [`<?XML version="1.0" encoding="Shift_JIS"?>${TEXT}`, TEXT],
+    ]) {
+      const r = sanitizeSvg(input!);
+      expect(r).toEqual({ svg: output!, warnings: ["a processing instruction was removed"] });
+      expect(readAsLabelled(utf8(r.svg))).toBe(new TextDecoder().decode(utf8(r.svg)));
+    }
+  });
+
+  test("removes a style sheet instruction after the declaration and changes the label", () => {
+    const r = sanitizeSvg(`<?xml version="1.0" encoding="Big5"?><?xml-stylesheet href="a.css"?>${TEXT}`);
+    expect(r).toEqual({
+      svg: `<?xml version="1.0" encoding="UTF-8"?>${TEXT}`,
+      warnings: [changed("Big5"), "a style sheet instruction that referenced a file was removed"],
+    });
+  });
+
+  test("a warning cuts a long label", () => {
+    const label = `x${"a".repeat(99)}`;
+    expect(sanitizeSvg(`<?xml version="1.0" encoding="${label}"?>${TEXT}`).warnings).toEqual([changed(`x${"a".repeat(62)}\u2026`)]);
+  });
+});
+
+describe("sanitizeSvg: the namespace of the root element", () => {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const XLINK_NS = "http://www.w3.org/1999/xlink";
+  const cases: Array<[string, string, string, string[]]> = [
+    ["adds the SVG namespace to a root with no xmlns attribute", "<svg><g/></svg>", `<svg xmlns="${SVG_NS}"><g/></svg>`, []],
+    ["adds the SVG namespace to an empty root", "<svg/>", `<svg xmlns="${SVG_NS}"/>`, []],
+    [
+      "adds the SVG namespace before an attribute that goes",
+      '<svg onload="x" width="1"><g/></svg>',
+      `<svg xmlns="${SVG_NS}" width="1"><g/></svg>`,
+      ["an attribute onload of svg was removed"],
+    ],
+    [
+      "adds the SVG namespace after the declaration and keeps the xlink declaration",
+      `<?xml version="1.0"?>\n<svg xmlns:xlink="${XLINK_NS}"><use xlink:href="#a"/></svg>`,
+      `<?xml version="1.0"?>\n<svg xmlns="${SVG_NS}" xmlns:xlink="${XLINK_NS}"><use xlink:href="#a"/></svg>`,
+      [],
+    ],
+    [
+      "adds the xlink declaration for an xlink attribute with no declaration",
+      `<svg xmlns="${SVG_NS}"><a xlink:href="#x" xlink:title="t"/></svg>`,
+      `<svg xmlns:xlink="${XLINK_NS}" xmlns="${SVG_NS}"><a xlink:href="#x" xlink:title="t"/></svg>`,
+      [],
+    ],
+    [
+      "adds both declarations to a root with neither",
+      '<svg><use xlink:href="#a"/></svg>',
+      `<svg xmlns="${SVG_NS}" xmlns:xlink="${XLINK_NS}"><use xlink:href="#a"/></svg>`,
+      [],
+    ],
+    [
+      "adds the xlink declaration for an xlink attribute outside the element that declares it",
+      `<svg xmlns="${SVG_NS}"><g xmlns:xlink="${XLINK_NS}"><use xlink:href="#a"/></g><use xlink:href="#b"/></svg>`,
+      `<svg xmlns:xlink="${XLINK_NS}" xmlns="${SVG_NS}"><g xmlns:xlink="${XLINK_NS}"><use xlink:href="#a"/></g><use xlink:href="#b"/></svg>`,
+      [],
+    ],
+    [
+      "adds no xlink declaration for an xlink attribute that goes",
+      `<svg xmlns="${SVG_NS}"><a xlink:href="javascript:x"/><script xlink:href="#a"/></svg>`,
+      `<svg xmlns="${SVG_NS}"><a/></svg>`,
+      ["an attribute xlink:href of a was removed", "an element script was removed"],
+    ],
+  ];
+  for (const [what, input, output, warnings] of cases) {
+    test(what, () => {
+      expect(sanitizeSvg(input)).toEqual({ svg: output, warnings });
+    });
+  }
+
+  test("keeps the bytes of an SVG with the SVG namespace on its root and each xlink declaration in scope", () => {
+    for (const svg of [
+      `<svg xmlns="${SVG_NS}"><g/></svg>`,
+      `<svg width="1" xmlns="${SVG_NS}"/>`,
+      `<svg xmlns="${SVG_NS}"><g xmlns:xlink="${XLINK_NS}"><g><use xlink:href="#a"/></g></g></svg>`,
+      `<svg xmlns="${SVG_NS}"><svg><g/></svg></svg>`,
+    ]) {
       expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
     }
   });
@@ -390,7 +518,7 @@ describe("sanitizeSvg: a text that is not well-formed XML rejects with E_INPUT",
   }
 
   test("accepts spaces around = and before the end of a tag", () => {
-    const svg = "<svg  ><g id = 'a' ></g ><g\tid=\"b\"\n/></svg>";
+    const svg = "<svg xmlns = 'http://www.w3.org/2000/svg'  ><g id = 'a' ></g ><g\tid=\"b\"\n/></svg>";
     expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
   });
 });

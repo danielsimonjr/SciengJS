@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse, parseFragment, type DefaultTreeAdapterMap } from "parse5";
+import { RenderError } from "../../src/errors.ts";
 import { sanitizeSvg } from "../../src/svg/safe.ts";
 import { readXml, type XmlElement } from "../../src/xml/strict.ts";
 
@@ -219,6 +220,55 @@ describe("sanitizeSvg: the HTML parser finds the elements of the XML reader in e
   for (const [what, input] of inputs) {
     test(what, () => {
       expect(mismatches(sanitizeSvg(input).svg)).toEqual([]);
+    });
+  }
+});
+
+describe("sanitizeSvg: the XML reader and the HTML parser give each element the same namespace in each host element", () => {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const XHTML_NS = "http://www.w3.org/1999/xhtml";
+  const XLINK = 'xmlns:xlink="http://www.w3.org/1999/xlink"';
+  const inputs: Array<[string, string]> = [
+    ["a root with no xmlns attribute", `<svg><g><rect/></g><foreignObject><div${X}>a</div></foreignObject>${LINK}</svg>`],
+    ["a root with no xmlns attribute and an xlink attribute", '<svg><use xlink:href="#a"/><a xlink:href="#b">b</a></svg>'],
+    ["an xlink attribute outside the element that declares the prefix", `<svg xmlns="${SVG_NS}"><g ${XLINK}><use xlink:href="#a"/></g><use xlink:href="#b"/></svg>`],
+    ["an inner element that sets the XHTML namespace as its default", wrap(`<g xmlns="${XHTML_NS}"><rect/><div>a</div></g>${LINK}`)],
+    ["an inner element that sets no default namespace", wrap(`<g xmlns=""><rect/></g>${LINK}`)],
+    ["an inner element that declares a prefix for its children", wrap(`<g xmlns:x="${SVG_NS}"><x:rect/><rect/></g>${LINK}`)],
+    ["an inner element with a prefix that names the SVG namespace", `<svg xmlns="${SVG_NS}" xmlns:s="${SVG_NS}"><s:g><s:rect/></s:g><g/>${LINK}</svg>`],
+    ["an inner element with a prefix and no declaration", wrap(`<x:g><rect/></x:g>${LINK}`)],
+    ["an XHTML element that sets the SVG namespace in a foreignObject", wrap(`<foreignObject><div${X}><span xmlns="${SVG_NS}">a</span>b</div></foreignObject>${LINK}`)],
+    ["an XHTML element with a prefix in a foreignObject", wrap(`<foreignObject><h:div xmlns:h="${XHTML_NS}">a</h:div></foreignObject>${LINK}`)],
+    ["an XHTML element that declares a prefix in a foreignObject", wrap(`<foreignObject><div${X} xmlns:h="${XHTML_NS}"><h:span>a</h:span>b</div></foreignObject>${LINK}`)],
+  ];
+  for (const [what, input] of inputs) {
+    test(what, () => {
+      const { svg } = sanitizeSvg(input);
+      // An XML reader with namespaces refuses an output with a prefix that has no declaration.
+      let xml = "";
+      expect(() => (xml = xmlTree(svg))).not.toThrow();
+      expect(xml.startsWith(`${SVG_NS} svg [`)).toBe(true);
+      expect(mismatches(svg)).toEqual([]);
+    });
+  }
+
+  const refused: Array<[string, string]> = [
+    ["a root with the XHTML namespace as its default", `<svg xmlns="${XHTML_NS}"><g/></svg>`],
+    ["a root with no default namespace", '<svg xmlns=""><g/></svg>'],
+    ["a root with a prefix", `<s:svg xmlns:s="${SVG_NS}"><s:g/></s:svg>`],
+    ["a root with a prefix and the SVG namespace as its default", `<s:svg xmlns="${SVG_NS}" xmlns:s="${SVG_NS}"><g/></s:svg>`],
+  ];
+  for (const [what, input] of refused) {
+    test(`rejects ${what}`, () => {
+      let error: unknown;
+      try {
+        sanitizeSvg(input);
+      } catch (err) {
+        error = err;
+      }
+      expect(error).toBeInstanceOf(RenderError);
+      expect((error as RenderError).code).toBe("E_INPUT");
+      expect((error as RenderError).message).toStartWith("the SVG output is not well-formed XML at offset 0: ");
     });
   }
 });

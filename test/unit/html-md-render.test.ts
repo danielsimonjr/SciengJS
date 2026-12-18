@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { capabilities, render, type SciengConfig } from "../../src/index.ts";
 import { convertPage } from "../../src/html/md.ts";
 import type { FetchImage } from "../../src/html/images.ts";
+import { readAsLabelled } from "../support/xml-label.ts";
 
 const decoder = new TextDecoder();
 const browserPath = process.env.SCIENG_BROWSER ?? "";
@@ -49,6 +50,33 @@ describe("html to md through render()", () => {
     expect(out.assets[0]?.mime).toBe("image/png");
     expect(Array.from(out.assets[0]?.bytes ?? [])).toEqual(Array.from(PNG_BYTES));
     expect(out.warnings).toEqual([]);
+  });
+
+  describe("the encoding label of an SVG image asset", () => {
+    const SVG = '<svg xmlns="http://www.w3.org/2000/svg"><text>\u00e9\u65e5\u672c\u00a0x</text></svg>';
+    const declared = (label: string | undefined): string =>
+      `${label === undefined ? '<?xml version="1.0"?>' : `<?xml version="1.0" encoding="${label}"?>`}\n${SVG}`;
+    const page = (labels: Array<string | undefined>): string =>
+      `<p>${labels.map((label, n) => `<img alt="${n}" src="data:image/svg+xml,${encodeURIComponent(declared(label))}">`).join("")}</p>`;
+
+    test("a reader that obeys the label of a saved SVG reads the text that the sanitiser checked", async () => {
+      const labels = ["Shift_JIS", "EUC-JP", "Big5", "GBK", "gb18030", "EUC-KR", "ISO-8859-1", "UTF-16"];
+      const out = await md(page(labels), { downloadImages: true }, { allowNetwork: "none" });
+      expect(out.assets.map((a) => [a.name, readAsLabelled(a.bytes)])).toEqual(out.assets.map((a) => [a.name, decoder.decode(a.bytes)]));
+      expect(out.assets.map((a) => [a.name, a.mime, decoder.decode(a.bytes)])).toEqual(
+        labels.map((_, n) => [`image-${n + 1}.svg`, "image/svg+xml", declared("UTF-8")]),
+      );
+      expect(out.warnings).toEqual(labels.map((label, n) => `image-${n + 1}.svg: the encoding ${label} of the XML declaration was changed to UTF-8`));
+    });
+
+    test("a saved SVG with no label or a UTF-8 label keeps its bytes", async () => {
+      const labels = [undefined, "UTF-8", "utf-8", "utf8"];
+      const out = await md(page(labels), { downloadImages: true }, { allowNetwork: "none" });
+      expect(out.assets.map((a) => [a.name, Array.from(a.bytes)])).toEqual(
+        labels.map((label, n) => [`image-${n + 1}.svg`, Array.from(new TextEncoder().encode(declared(label)))]),
+      );
+      expect(out.warnings).toEqual([]);
+    });
   });
 
   test("a remote image is kept with a warning when the network rule denies it", async () => {

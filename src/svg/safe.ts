@@ -5,7 +5,7 @@
  * writes. Every stage then gives its SVG to `sanitizeSvg` before the SVG leaves the stage. The sanitiser reads the SVG
  * as strict XML 1.0 and keeps only the elements, the attributes, the URLs and the CSS of the allow-lists below.
  * A page can hold the SVG inline, so the output gives the same elements to an XML reader and to an HTML parser, in each
- * host element of the page. A clean SVG with no CDATA section comes out with the same bytes.
+ * host element of the page. A clean SVG comes out with the same bytes when the sanitiser changes no item of it.
  */
 import { RenderError } from "../errors.ts";
 
@@ -146,6 +146,15 @@ const TEXT_ONLY: ReadonlySet<string> = new Set(["title", "desc", "style"]);
 const XML_DECLARATION =
   /^<\?xml[ \t\r\n]+version[ \t\r\n]*=[ \t\r\n]*(?:"1\.[0-9]+"|'1\.[0-9]+')(?:[ \t\r\n]+encoding[ \t\r\n]*=[ \t\r\n]*(?:"[A-Za-z][A-Za-z0-9._-]*"|'[A-Za-z][A-Za-z0-9._-]*'))?(?:[ \t\r\n]+standalone[ \t\r\n]*=[ \t\r\n]*(?:"(?:yes|no)"|'(?:yes|no)'))?[ \t\r\n]*\?>/;
 
+/**
+ * The encoding labels of the XML declaration that stay: `UTF-8` and `utf8`, in any case. The WHATWG Encoding Standard
+ * and libxml2 read `utf8` as UTF-8, and a reader that does not know the label refuses the file.
+ */
+const UTF8_LABEL = /^utf-?8$/i;
+
+/** The encoding label of a well-formed XML declaration, in group 1. */
+const ENCODING_LABEL = /[ \t\r\n]encoding[ \t\r\n]*=[ \t\r\n]*["']([^"']*)/;
+
 /** The warning of a comment that an HTML parser can read as markup. */
 const MARKUP_COMMENT_WARNING = "a comment that an HTML parser can read as markup was removed";
 
@@ -155,7 +164,10 @@ export interface SanitizeResult {
   warnings: string[];
 }
 
-/** A part of the input that the output does not hold. The output holds `text` in its place, or nothing. */
+/**
+ * A part of the input that the output does not hold. The output holds `text` in its place, or nothing. An edit with no
+ * length adds `text` at `start`.
+ */
 interface Edit {
   start: number;
   end: number;
@@ -176,6 +188,8 @@ interface Open {
   removed: boolean;
   /** The element is an XHTML p, or is in one. It may hold only the phrasing elements. */
   phrasing: boolean;
+  /** The element, or an element that holds it, declares the prefix `xlink`. */
+  xlink: boolean;
   start: number;
   /** The text of a style element, for the CSS check at its end tag. */
   css?: string;
@@ -392,11 +406,14 @@ function placeWarning(name: string, parent: Open, attrs: Attr[], selfClose: bool
  * an attribute, a processing instruction other than the XML declaration, and a style element with unsafe CSS. It also
  * removes each comment that an HTML parser can read as markup, and each element in a title, a desc or a style element.
  * In a foreignObject, it removes each XHTML element that an HTML parser puts in another place (see `placeWarning`).
- * Each CDATA section becomes escaped text, and an empty XHTML element other than br and hr gets an end tag. Thus an HTML
- * parser finds the same elements as an XML reader. Each character that XML forbids becomes U+FFFD. A clean SVG with no
- * CDATA section comes out with the same bytes. A text that is not well-formed XML rejects with E_INPUT: the sanitiser
- * never repairs markup. An XML declaration must follow the XML 1.0 grammar. A warning shows at most MAX_NAME_SHOWN
- * characters of a name, and at most MAX_WARNINGS distinct warnings come out.
+ * Each CDATA section becomes escaped text, and an empty XHTML element other than br and hr gets an end tag. The root gets
+ * `xmlns` with the SVG namespace when it has no `xmlns`. The root also gets `xmlns:xlink` when an `xlink:` attribute
+ * stays with no declaration of the prefix in scope. Thus an HTML parser finds the same elements and namespaces as an XML
+ * reader. Each character that XML forbids becomes U+FFFD. An encoding label of the XML declaration other than UTF-8
+ * becomes UTF-8, because each caller writes the output as UTF-8 bytes. A clean SVG comes out with the same bytes when no
+ * such change applies. A text that is not well-formed XML rejects with E_INPUT: the sanitiser never repairs markup. An
+ * XML declaration must follow the XML 1.0 grammar. A warning shows at most MAX_NAME_SHOWN characters of a name, and at
+ * most MAX_WARNINGS distinct warnings come out.
  */
 export function sanitizeSvg(input: string): SanitizeResult {
   const warnings = new Set<string>();
@@ -414,6 +431,11 @@ export function sanitizeSvg(input: string): SanitizeResult {
   /** The count of the open elements that are removed. Each element in one of them goes with it, with no edit of its own. */
   let removedOpen = 0;
   let rootSeen = false;
+  /** The offset after the name of the root, and the namespace declarations that the root gets there. */
+  let rootNameEnd = 0;
+  let rootAdds = "";
+  /** An `xlink:` attribute stays with no declaration of the prefix in scope. */
+  let xlinkMissing = false;
   let i = 0;
   const len = svg.length;
   const text = (from: number, to: number): void => {
@@ -441,6 +463,12 @@ export function sanitizeSvg(input: string): SanitizeResult {
       let stop = end + 2;
       const isDeclaration = lt === 0 && /^<\?xml[\s?]/.test(svg.slice(0, 6));
       if (isDeclaration && !XML_DECLARATION.test(svg.slice(0, stop))) fail("an XML declaration that is not well-formed", lt);
+      const label = isDeclaration ? ENCODING_LABEL.exec(svg.slice(0, stop)) : null;
+      if (label !== null && !UTF8_LABEL.test(label[1]!)) {
+        const at = label.index + label[0].length - label[1]!.length;
+        edits.push({ start: at, end: at + label[1]!.length, text: "UTF-8" });
+        warn(`the encoding ${shown(label[1]!)} of the XML declaration was changed to UTF-8`);
+      }
       if (!isDeclaration) {
         if (svg[stop] === "\r") stop++;
         if (svg[stop] === "\n") stop++;
@@ -521,7 +549,10 @@ export function sanitizeSvg(input: string): SanitizeResult {
     if (stack.length === 0) {
       rootSeen = true;
       if (name[0] !== "svg") fail(`the root element is ${shown(name[0])}, not svg`, lt);
+      rootNameEnd = lt + 1 + name[0].length;
+      if (!attrs.some((attr) => attr.name === "xmlns")) rootAdds += ` xmlns="${SVG_NS}"`;
     }
+    const xlink = (parent?.xlink ?? false) || attrs.some((attr) => attr.name === "xmlns:xlink");
     const inRemoved = removedOpen > 0;
     let removed = false;
     if (!inRemoved) {
@@ -553,12 +584,14 @@ export function sanitizeSvg(input: string): SanitizeResult {
       }
       if (removed && stack.length === 0) fail("the root element is not allowed", lt);
       if (!removed) for (const attr of drops) edits.push({ start: attr.start, end: attr.end });
+      if (!removed && !xlink && attrs.some((attr) => attr.name.startsWith("xlink:") && !drops.includes(attr))) xlinkMissing = true;
     }
     const open: Open = {
       name: name[0],
       html,
       removed,
       phrasing: html && (name[0] === "p" || parent!.phrasing),
+      xlink,
       start: lt,
     };
     if (name[0] === "style" && !html) {
@@ -578,6 +611,9 @@ export function sanitizeSvg(input: string): SanitizeResult {
   }
   if (stack.length > 0) fail(`the element ${shown(stack[stack.length - 1]!.name)} has no end tag`, len);
   if (!rootSeen) fail("no root element", 0);
+  if (xlinkMissing) rootAdds += ` xmlns:xlink="${XLINK_NS}"`;
+  // The first edit at an offset comes first after the stable sort, so the declarations go before a removed first attribute.
+  if (rootAdds !== "") edits.unshift({ start: rootNameEnd, end: rootNameEnd, text: rootAdds });
   if (edits.length === 0) return { svg, warnings: listed() };
   edits.sort((a, b) => a.start - b.start);
   let out = "";
