@@ -531,7 +531,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/release-guard.test.mjs` | (root) | tests | test | 848 |
 | `test/scripts/release-procedure.test.mjs` | (root) | tests | test | 120 |
 | `test/scripts/release-requirements.test.mjs` | (root) | tests | test | 125 |
-| `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 172 |
+| `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 331 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/runtime-closure.test.mjs` | (root) | tests | test | 81 |
 | `test/scripts/sync-pins.test.mjs` | (root) | tests | test | 263 |

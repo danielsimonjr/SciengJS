@@ -141,10 +141,10 @@ describe("the steps of the release procedure", () => {
   });
 
   test("a run again compares each file that the release already has with the checked file, byte for byte", () => {
-    // A release of the tag can exist before the job: a run before, or another writer. The job keeps no file that it did
-    // not check, so it downloads each pinned file that the release has and stops when one differs.
+    // A release of the tag can exist before the job: a run before, or another writer. The job downloads each pinned file
+    // that the release has, and stops when one differs. The job does not check the other files of the release.
     const step = stepsOf(job("github-release")).find((s) => /gh release view "\$TAG"/.test(s.text))?.text ?? "";
-    expect(step).toContain('gh release download "$TAG" --pattern "$file" --dir "$existing"');
+    expect(step).toContain('gh release download "$TAG" --pattern "$file" --dir "$existing" --clobber');
     expect(step).toContain('cmp -s "$existing/$file" "$assets/$file"');
     expect(step.indexOf("cmp -s")).toBeLessThan(step.indexOf("gh release upload"));
     expect(step).toMatch(/::error::.*other bytes/);
@@ -168,5 +168,164 @@ describe("the build plan", () => {
     expect(plan.includes("`.github/workflows/release.yml`")).toBe(true);
     expect(plan.includes("`RELEASES_ENABLED`")).toBe(true);
     expect(plan.includes("CI holds no publish job")).toBe(false);
+  });
+});
+
+// The step that makes the GitHub release, run in bash with a stub of gh. The stub keeps the files of the release in a
+// folder, and it writes each call to a log. The step runs on Linux only: the runner of the job is Linux, and the step
+// needs bash 4 or later.
+describe("the release step, run with a stub of gh", () => {
+  const onLinux = process.platform === "linux";
+  const STEP = /^ {6}- name: Make the release, or add the files that it does not have$/m;
+  const GH = [
+    "#!/usr/bin/env bash",
+    'echo "gh $*" >> "$STUB/calls.log"',
+    'if [ "$1 $2" = "release view" ]; then',
+    '  [ -d "$STUB/release" ] || exit 1',
+    '  if [ "${5:-}" = "assets" ]; then ls -1 "$STUB/release"; fi',
+    "  exit 0",
+    "fi",
+    'if [ "$1 $2" = "release download" ]; then',
+    '  pattern="$5"; dir="$7"; clobber="${8:-}"; found=0',
+    '  if [ -n "${STUB_EMPTY_DOWNLOAD:-}" ]; then exit 0; fi',
+    '  for path in "$STUB/release"/$pattern; do',
+    '    [ -f "$path" ] || continue',
+    '    if [ -e "$dir/$(basename "$path")" ] && [ "$clobber" != "--clobber" ]; then echo "already exists" >&2; exit 1; fi',
+    '    cp "$path" "$dir/"; found=1',
+    "  done",
+    '  [ "$found" = 1 ] || { echo "no assets match the file pattern" >&2; exit 1; }',
+    "  exit 0",
+    "fi",
+    'if [ "$1 $2" = "release upload" ]; then cp "$4" "$STUB/release/"; exit 0; fi',
+    'if [ "$1 $2" = "release create" ]; then mkdir -p "$STUB/release"; exit 0; fi',
+    "exit 3",
+  ].join("\n");
+
+  /** The script of the step, with the indent of the YAML block removed. */
+  const script = () => {
+    const step = stepsOf(job("github-release")).find((s) => STEP.test(s.text))?.text ?? "";
+    const lines = step.split("\n");
+    const start = lines.findIndex((line) => /^\s*run: \|\s*$/.test(line));
+    const body = lines.slice(start + 1);
+    const indent = Math.min(...body.filter((line) => line.trim() !== "").map((line) => line.length - line.trimStart().length));
+    return body.map((line) => line.slice(indent)).join("\n");
+  };
+
+  /**
+   * Runs the step in a new folder. `pins` is the text of the two pin lists, `checked` the names of the checked files
+   * that the job has, and `release` the files of a release that exists before the step (null: no release).
+   */
+  const run = ({ pins = [["a.sctb", "b.sctb"], ["c.dtx"]], checked = ["a.sctb", "b.sctb", "c.dtx"], release = null, lists = null, emptyDownload = false } = {}) => {
+    const { mkdtempSync, mkdirSync, writeFileSync, readdirSync, rmSync } = require("node:fs");
+    const { tmpdir } = require("node:os");
+    const { spawnSync } = require("node:child_process");
+    const root = mkdtempSync(join(tmpdir(), "release-step-"));
+    try {
+      const work = join(root, "work");
+      const temp = join(root, "temp");
+      const stub = join(root, "stub");
+      for (const folder of [join(work, "src", "tex"), join(temp, "release-files"), join(stub, "bin")]) mkdirSync(folder, { recursive: true });
+      const [bundles, sources] = lists ?? pins.map((names) => JSON.stringify(names.map((file) => ({ file }))));
+      writeFileSync(join(work, "src", "tex", "bundles.json"), bundles);
+      writeFileSync(join(work, "src", "tex", "release-sources.json"), sources);
+      writeFileSync(join(work, "CHANGELOG.md"), "# Changelog\n\n## [9.9.9] - 2026-12-18\n\n### Fixed\n\n- A fix.\n");
+      for (const name of checked) writeFileSync(join(temp, "release-files", name), `checked ${name}`);
+      if (release !== null) {
+        mkdirSync(join(stub, "release"));
+        for (const [name, bytes] of Object.entries(release)) writeFileSync(join(stub, "release", name), bytes);
+      }
+      writeFileSync(join(stub, "bin", "gh"), GH, { mode: 0o755 });
+      const out = spawnSync("bash", ["-c", script()], {
+        cwd: work,
+        encoding: "utf8",
+        env: { ...process.env, PATH: `${join(stub, "bin")}:${process.env.PATH}`, STUB: stub, RUNNER_TEMP: temp, TAG: "v9.9.9", VERSION: "9.9.9", ...(emptyDownload ? { STUB_EMPTY_DOWNLOAD: "1" } : {}) },
+      });
+      const log = (() => {
+        try {
+          return readFileSync(join(stub, "calls.log"), "utf8");
+        } catch {
+          return "";
+        }
+      })();
+      const files = release === null && !log.includes("release create") ? [] : (() => {
+        try {
+          return readdirSync(join(stub, "release")).sort();
+        } catch {
+          return [];
+        }
+      })();
+      return { status: out.status, output: `${out.stdout}${out.stderr}`, log, files };
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  };
+
+  test.skipIf(!onLinux)("makes the release with each file of the two pin lists", () => {
+    const out = run();
+    expect(out.status).toBe(0);
+    expect(out.log).toMatch(/^gh release create v9\.9\.9 --verify-tag .*\/release-files\/a\.sctb .*\/release-files\/b\.sctb .*\/release-files\/c\.dtx$/m);
+  });
+
+  test.skipIf(!onLinux)("stops before gh when the pin lists cannot be read", () => {
+    const out = run({ lists: ["not json", "[]"] });
+    expect(out.status).not.toBe(0);
+    expect(out.log).not.toContain("release create");
+  });
+
+  test.skipIf(!onLinux)("stops before gh when the pin lists name no file", () => {
+    const out = run({ pins: [[], []], checked: [] });
+    expect(out.status).not.toBe(0);
+    expect(out.output).toContain("::error::The pin lists must name one or more files");
+    expect(out.log).not.toContain("release create");
+  });
+
+  test.skipIf(!onLinux)("stops before gh when a pinned name is not a plain file name, or comes two times", () => {
+    for (const pins of [[["a*.sctb"], []], [["../a.sctb"], []], [["a.sctb"], ["a.sctb"]], [["a b.sctb"], []]]) {
+      const out = run({ pins, checked: ["a.sctb"] });
+      expect([pins, out.status === 0]).toEqual([pins, false]);
+      expect([pins, out.log.includes("gh release")]).toEqual([pins, false]);
+      expect([pins, out.output.includes("each a plain file name, once only")]).toEqual([pins, true]);
+    }
+  });
+
+  test.skipIf(!onLinux)("stops before gh with a clear message when a checked file is missing", () => {
+    for (const release of [null, { "a.sctb": "checked a.sctb" }]) {
+      const out = run({ checked: ["b.sctb", "c.dtx"], release });
+      expect(out.status).not.toBe(0);
+      expect(out.output).toMatch(/::error::.*a\.sctb.*missing|::error::.*missing.*a\.sctb/);
+      expect(out.output).not.toContain("other bytes");
+      expect(out.log).not.toMatch(/release (create|upload)/);
+    }
+  });
+
+  test.skipIf(!onLinux)("a run again uploads only the files that the release does not have", () => {
+    const out = run({ release: { "a.sctb": "checked a.sctb" } });
+    expect(out.status).toBe(0);
+    expect(out.log).not.toContain("release create");
+    expect(out.log).toMatch(/^gh release upload v9\.9\.9 .*\/b\.sctb$/m);
+    expect(out.log).not.toMatch(/^gh release upload v9\.9\.9 .*\/a\.sctb$/m);
+    expect(out.files).toEqual(["a.sctb", "b.sctb", "c.dtx"]);
+  });
+
+  test.skipIf(!onLinux)("a run again stops when a file of the release has other bytes, and uploads nothing", () => {
+    const out = run({ release: { "a.sctb": "other bytes" } });
+    expect(out.status).not.toBe(0);
+    expect(out.output).toMatch(/::error::.*a\.sctb.*other bytes/);
+    expect(out.log).not.toContain("release upload");
+  });
+
+  test.skipIf(!onLinux)("a run again stops with a clear message when the download gives no file, and uploads nothing", () => {
+    const out = run({ release: { "a.sctb": "checked a.sctb" }, emptyDownload: true });
+    expect(out.status).not.toBe(0);
+    expect(out.output).toMatch(/::error::.*a\.sctb.*missing after the download/);
+    expect(out.output).not.toContain("other bytes");
+    expect(out.log).not.toContain("release upload");
+  });
+
+  test.skipIf(!onLinux)("a run again names each file of the release that is not in the pin lists", () => {
+    const out = run({ release: { "a.sctb": "checked a.sctb", "extra.bin": "x" } });
+    expect(out.status).toBe(0);
+    expect(out.output).toMatch(/::warning::.*extra\.bin/);
+    expect(out.output).not.toMatch(/::warning::.*a\.sctb/);
   });
 });

@@ -3435,7 +3435,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 172
+      "loc": 331
     },
     {
       "file": "test/scripts/repo-tools-pin.test.mjs",
