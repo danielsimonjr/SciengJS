@@ -45,7 +45,7 @@
 3. `sanitizeSvg` reads the text as strict XML 1.0. A text that is not well-formed rejects with `E_INPUT`. A root other than `svg` and a DOCTYPE with an internal subset also reject.
 4. It keeps the elements, attributes, links, resource references and CSS of its allow-lists. A link is http, https, mailto, a fragment or a relative path. A resource reference is a fragment, or a png, jpeg, gif or webp data URL on an `image` element. A CSS `url()` names a fragment.
 5. `sanitizeSvg` removes anything else and adds one warning for each removal. The removed parts include an element outside the list, with its content, and an `on*` attribute. The sanitiser also removes an unsafe `style` and a processing instruction other than the XML declaration.
-6. A clean SVG comes out with the same bytes.
+6. The root gets the SVG namespace when it has no `xmlns` attribute. The root also gets the `xlink` declaration when an `xlink:` attribute has none in scope. An encoding label of the XML declaration other than UTF-8 changes to `UTF-8`, with a warning. Each other clean SVG comes out with the same bytes.
 
 The math stage and the mesh drawing do not call `sanitizeSvg`.
 
