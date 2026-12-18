@@ -81,12 +81,19 @@ jobs:
           # shellcheck disable=SC2016
           node -e 'const [f, s] = process.argv.slice(1); const h = require("crypto").createHash("sha256").update(require("fs").readFileSync(f)).digest("hex"); if (h !== s) { console.error(`${f}: SHA-256 is ${h}, want ${s}`); process.exit(1); } console.log(`${f}: OK`)' "$file" "$sha"
 
+      # The warm-up start loads the built package, so the build comes before the tests.
+      - name: Build
+        run: bun run build
+
+      # The first browser start of a fresh runner can use most of the time budget of a test. This one start pays that
+      # cost before the tests, and its times go into the job summary. No time limit changes.
+      - name: Warm up the browser
+        shell: bash
+        run: bun scripts/browser-soak.mjs --starts=1 --label="warm-up" --summary="$GITHUB_STEP_SUMMARY"
+
       # The run must remove each temporary folder that it makes. The checker fails on a new sciengjs-* or scieng-* entry.
       - name: Test
         run: node scripts/check-temp-leaks.mjs -- bun test
-
-      - name: Build
-        run: bun run build
 
   smoke:
     name: built package smoke test (${{ matrix.os }})
@@ -217,6 +224,12 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      # The first browser start of a fresh runner can use most of the time budget of a test. This one start pays that
+      # cost before the tests, and its times go into the job summary. No time limit changes.
+      - name: Warm up the browser
+        shell: bash
+        run: ${{ matrix.runtime == 'node' && 'node' || 'bun' }} scripts/browser-soak.mjs --starts=1 --label="warm-up (${{ matrix.runtime }})" --summary="$GITHUB_STEP_SUMMARY"
 
       - name: Unit tests of the browser probes
         run: node --test test/node/browser-probe.node.mjs test/node/browser-lifetime.node.mjs
