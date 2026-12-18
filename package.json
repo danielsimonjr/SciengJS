@@ -142,7 +142,7 @@
     "docs:ste": "repo-tools ste README.md AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md docs/ROADMAP.md docs/analysis docs/superpowers changes memory",
     "docs:ste:todo": "repo-tools ste todo.md",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
-    "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/mesh-zip.node.mjs test/node/fits.node.mjs test/node/cdf.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs test/node/heap-flags.node.mjs",
+    "test:node": "node --test test/node/worker.node.mjs test/node/eval-render.node.mjs test/node/worker-execargv.node.mjs test/node/math.node.mjs test/node/mesh.node.mjs test/node/mesh-zip.node.mjs test/node/fits.node.mjs test/node/cdf.node.mjs test/node/tex-timeout.node.mjs test/node/heap-floor.node.mjs test/node/wasm-limit.node.mjs test/node/heap-flags.node.mjs test/node/source-bytes.node.mjs",
     "check:release": "node scripts/release-guard.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "changelog:build": "node scripts/build-changelog.mjs",

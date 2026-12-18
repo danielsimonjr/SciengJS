@@ -4,7 +4,18 @@ import { isRenderError, RenderError } from "./errors.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
 import { CHECK_MODULE_URL, registryKey, type Registry } from "./registry.ts";
-import { errorDiagnostic, isSourceFault, returnedWarning, warningDiagnostic, type Diagnostic } from "./diagnostics.ts";
+import {
+  MAX_WARNING_CODE_POINTS,
+  cappedDiagnostics,
+  cappedWarnings,
+  errorDiagnostic,
+  isSourceFault,
+  returnedDiagnostic,
+  returnedError,
+  returnedText,
+  warningDiagnostic,
+  type Diagnostic,
+} from "./diagnostics.ts";
 import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
 import { runInWorker } from "./worker/run.ts";
 import type { BackendSettings } from "./worker/protocol.ts";
@@ -55,9 +66,16 @@ export async function renderWithRegistry(
   try {
     return await renderChecked(readRequest(request), options, registry, configDeps);
   } catch (err) {
-    if (isRenderError(err)) throw err;
-    throw new RenderError("E_INTERNAL", `the render failed: ${messageOf(err)}`);
+    throw apiError(err, "the render failed");
   }
+}
+
+/**
+ * The error of a failed call as the API returns it. A RenderError keeps its code, and any other thrown value maps to
+ * E_INTERNAL with `what` and its text. The message then goes through `returnedError`.
+ */
+function apiError(err: unknown, what: string): RenderError {
+  return returnedError(isRenderError(err) ? err : new RenderError("E_INTERNAL", `${what}: ${messageOf(err)}`));
 }
 
 /**
@@ -94,12 +112,11 @@ export async function renderAllWithRegistry(
       try {
         return { ok: true, result: await renderWithRegistry(request as RenderRequest, options, registry, configDeps) };
       } catch (err) {
-        return { ok: false, error: isRenderError(err) ? err : new RenderError("E_INTERNAL", `the render failed: ${messageOf(err)}`) };
+        return { ok: false, error: apiError(err, "the render failed") };
       }
     });
   } catch (err) {
-    if (isRenderError(err)) throw err;
-    throw new RenderError("E_INTERNAL", `the batch failed: ${messageOf(err)}`);
+    throw apiError(err, "the batch failed");
   }
 }
 
@@ -161,6 +178,18 @@ function checkInputType(type: unknown): void {
   if (!(INPUT_TYPES as readonly string[]).includes(type as string)) {
     throw new RenderError("E_INPUT", `unknown input type: ${String(type)}`);
   }
+}
+
+/**
+ * The source as it goes to a worker. The structured clone of a Uint8Array copies all of the buffer under the view, and a
+ * view on a SharedArrayBuffer stays shared with the caller. So a byte source becomes a new Uint8Array with a copy of its
+ * bytes when its buffer is not an ArrayBuffer or is larger than the view. A view at an offset is shorter than its buffer.
+ * A text source, and a view that covers all of its ArrayBuffer, do not change. The caller checks the size first.
+ */
+export function ownSource(source: string | Uint8Array): string | Uint8Array {
+  if (typeof source === "string") return source;
+  const whole = source.buffer instanceof ArrayBuffer && source.buffer.byteLength === source.byteLength;
+  return whole ? source : new Uint8Array(source);
 }
 
 /**
@@ -227,10 +256,10 @@ export async function checkWithDeps(
   moduleUrl: string = CHECK_MODULE_URL,
 ): Promise<CheckResult> {
   try {
-    return await checkRead(readCheckRequest(request), options, configDeps, moduleUrl);
+    const found = await checkRead(readCheckRequest(request), options, configDeps, moduleUrl);
+    return { diagnostics: cappedDiagnostics(found).map(returnedDiagnostic) };
   } catch (err) {
-    if (isRenderError(err)) throw err;
-    throw new RenderError("E_INTERNAL", `the check failed: ${messageOf(err)}`);
+    throw apiError(err, "the check failed");
   }
 }
 
@@ -247,36 +276,34 @@ function readCheckRequest(req: unknown): CheckRequest {
   }
 }
 
+/** The diagnostics of a check as the stage gives them, before the cap and the escapes of the API boundary. */
 async function checkRead(
   req: CheckRequest,
   options: Partial<SciengConfig>,
   configDeps: Partial<ConfigDeps> | undefined,
   moduleUrl: string,
-): Promise<CheckResult> {
+): Promise<Diagnostic[]> {
   const cfg = await loadConfig(options, configDeps);
   checkInputType(req.type);
   const { source, sourceBytes } = readSource(req.type, req.source);
-  if (sourceBytes > cfg.maxSourceBytes) {
-    return { diagnostics: [errorDiagnostic(sourceSizeError(sourceBytes, cfg.maxSourceBytes))] };
-  }
+  if (sourceBytes > cfg.maxSourceBytes) return [errorDiagnostic(sourceSizeError(sourceBytes, cfg.maxSourceBytes))];
   // A type with no check needs no worker: the answer does not read the source.
-  if (!(CHECKED_TYPES as readonly string[]).includes(req.type)) return { diagnostics: [noCheck(req.type)] };
+  if (!(CHECKED_TYPES as readonly string[]).includes(req.type)) return [noCheck(req.type)];
   try {
     const out = await runInWorker(
       {
         moduleUrl,
         backend: "check",
         call: "check",
-        request: { type: req.type, format: "svg", source, options: {}, settings: backendSettings(cfg) },
+        request: { type: req.type, format: "svg", source: ownSource(source), options: {}, settings: backendSettings(cfg) },
       },
       { timeoutMs: cfg.timeoutMs, maxMemoryMb: cfg.maxMemoryMb },
     );
-    const found = out.diagnostics ?? [];
-    return { diagnostics: found.map((d) => (d.severity === "warning" ? { ...d, message: returnedWarning(d.message) } : d)) };
+    return out.diagnostics ?? [];
   } catch (err) {
     if (!isRenderError(err) || !isSourceFault(err)) throw err;
     const message = err.code === "E_TIMEOUT" ? `check did not finish within ${cfg.timeoutMs} ms` : err.message;
-    return { diagnostics: [errorDiagnostic(new RenderError(err.code, message, { line: err.line, column: err.column }))] };
+    return [errorDiagnostic(new RenderError(err.code, message, { line: err.line, column: err.column }))];
   }
 }
 
@@ -298,8 +325,9 @@ async function renderChecked(
   }
   checkOptions(req.type, req.format, req.options ?? {});
 
-  const { source, sourceBytes } = readSource(req.type, req.source);
-  if (sourceBytes > cfg.maxSourceBytes) throw sourceSizeError(sourceBytes, cfg.maxSourceBytes);
+  const read = readSource(req.type, req.source);
+  if (read.sourceBytes > cfg.maxSourceBytes) throw sourceSizeError(read.sourceBytes, cfg.maxSourceBytes);
+  const source = ownSource(read.source);
 
   const entry = registry[registryKey(req.type, req.format)];
   if (entry === undefined) {
@@ -349,7 +377,7 @@ async function renderChecked(
     service?.close();
   }
 
-  const warnings = (out.warnings ?? []).map(returnedWarning);
+  const warnings = cappedWarnings(out.warnings ?? []).map((text) => returnedText(text, MAX_WARNING_CODE_POINTS));
   return {
     bytes: out.bytes,
     mime: MIME[req.format],
@@ -366,7 +394,12 @@ export async function capabilitiesWithRegistry(
   registry: Registry,
   configDeps?: Partial<ConfigDeps>,
 ): Promise<Capability[]> {
-  const cfg = await loadConfig(options, configDeps);
+  let cfg: SciengConfig;
+  try {
+    cfg = await loadConfig(options, configDeps);
+  } catch (err) {
+    throw isRenderError(err) ? returnedError(err) : err;
+  }
   return PAIRS.map((pair) => {
     const registered = registry[registryKey(pair.type, pair.format)] !== undefined;
     const cap: Capability = { type: pair.type, format: pair.format, stage: pair.stage, ...readiness(pair.stage, registered, cfg) };

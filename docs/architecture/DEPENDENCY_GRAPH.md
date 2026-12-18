@@ -173,14 +173,14 @@ The codebase is organized into the following modules:
 | `./options.ts` | `checkOptions` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
 | `./registry.ts` | `CHECK_MODULE_URL, registryKey, Registry` | Import |
-| `./diagnostics.ts` | `errorDiagnostic, isSourceFault, returnedWarning, warningDiagnostic, Diagnostic` | Import |
+| `./diagnostics.ts` | `MAX_WARNING_CODE_POINTS, cappedDiagnostics, cappedWarnings, errorDiagnostic, isSourceFault, returnedDiagnostic, returnedError, returnedText, warningDiagnostic, Diagnostic` | Import |
 | `./check/stages.ts` | `CHECKED_TYPES, noCheck` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
 | `./worker/protocol.ts` | `BackendSettings` | Import (type-only) |
 | `./types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderOptions, RenderRequest, RenderResult, RenderSettled` | Import |
 
 **Exports:**
-- Functions: `stripByteOrderMark`, `renderWithRegistry`, `renderAllWithRegistry`, `readRequest`, `warningDiagnostics`, `checkWithDeps`, `capabilitiesWithRegistry`
+- Functions: `stripByteOrderMark`, `renderWithRegistry`, `renderAllWithRegistry`, `readRequest`, `ownSource`, `warningDiagnostics`, `checkWithDeps`, `capabilitiesWithRegistry`
 
 ---
 
@@ -189,13 +189,13 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./errors.ts` | `RenderError` | Import (type-only) |
+| `./errors.ts` | `RenderError` | Import |
 
 **Exports:**
 - Interfaces: `Diagnostic`
 - Types: `DiagnosticCode`, `DiagnosticSeverity`
-- Functions: `isSourceFault`, `errorDiagnostic`, `warningDiagnostic`, `returnedWarning`
-- Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`
+- Functions: `isSourceFault`, `errorDiagnostic`, `warningDiagnostic`, `returnedText`, `returnedError`, `returnedDiagnostic`, `cappedWarnings`, `cappedDiagnostics`
+- Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`, `MAX_ERROR_CODE_POINTS`, `MAX_RETURNED_WARNINGS`
 
 ---
 
@@ -2560,6 +2560,9 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./core.ts` | `capabilitiesWithRegistry, checkWithDeps, renderAllWithRegistry, renderWithRegistry` | Import |
+| `./config.ts` | `loadConfig, ConfigDeps` | Import |
+| `./diagnostics.ts` | `returnedError` | Import |
+| `./errors.ts` | `isRenderError` | Import |
 | `./registry.ts` | `DEFAULT_REGISTRY` | Import |
 | `./config.ts` | `SciengConfig` | Import (type-only) |
 | `./types.ts` | `Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, RenderSettled, TypedRenderRequest` | Import (type-only) |
@@ -2569,11 +2572,11 @@ The codebase is organized into the following modules:
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
 | `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, CdfStructure, CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
-| `./config.ts` | `loadConfig, SciengConfig, NetworkPolicy` | Re-export |
+| `./config.ts` | `SciengConfig, NetworkPolicy` | Re-export (type-only) |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
 
 **Exports:**
-- Functions: `render`, `check`, `renderAll`, `capabilities`
+- Functions: `render`, `check`, `renderAll`, `capabilities`, `loadConfig`
 - Re-exports:
 
   ```text
@@ -2588,9 +2591,9 @@ The codebase is organized into the following modules:
   SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode,
   TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal,
   WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure,
-  STRUCTURE_SCHEMAS, loadConfig, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES,
-  OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest,
-  RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
+  STRUCTURE_SCHEMAS, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS,
+  InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult,
+  RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
   ```
 
 
@@ -6288,7 +6291,7 @@ The codebase is organized into the following modules:
 
 ## Worker Dependencies
 
-### `src/worker/entry.ts` - The worker side of a render. The worker loads the backend module, runs one request and posts one message.
+### `src/worker/entry.ts` - The worker side of a render. The worker loads the backend module, runs one request and posts one message. The message
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -6300,6 +6303,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
+| `../diagnostics.ts` | `cappedDiagnostics, cappedWarnings` | Import |
 | `../browser/profile.ts` | `setProfileRoot` | Import |
 | `../browser/launcher.ts` | `parentLauncher, setBrowserLauncher` | Import |
 | `../nesting.ts` | `stackOverflowError` | Import |
@@ -7234,17 +7238,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 955 |
+| Total Source Files | 962 |
 | Subsystems | 39 |
-| Total Lines of Code | 141799 |
-| Total Exports | 3018 |
-| Total Re-exports | 850 |
+| Total Lines of Code | 142319 |
+| Total Exports | 3031 |
+| Total Re-exports | 849 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1045 |
+| Total Functions | 1057 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
-| Type-only Imports | 368 |
+| Type-only Imports | 372 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

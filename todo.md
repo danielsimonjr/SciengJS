@@ -1,5 +1,11 @@
 # TODO
 
+- [x] Returned error text and lone surrogates. Each error message of the API now uses the rule of a returned warning. The limit is 2048 code points. The longest message of the suite that quotes no source has 550 code points. A lone surrogate becomes an escape in the form `\uD800`, and a pair stays. Tests failed first. Each new mutant is killed or has a written reason.
+- five-axis (Returned error text and lone surrogates). Speed: one test of a pattern for each message. Stability: a message with no escape and no cut keeps the same error object. Reliability: each error keeps its code, line and column. Security: no API error shows a control, format or lone surrogate character. Maintainability: one function makes the text of a warning and of an error.
+
+- [x] Warning cap and source copy (#288, #289). The API boundary and the worker keep the first 100 warnings and add one count warning. The worker now gets a copy of a byte source on a part of a buffer or a shared buffer. An audit lists each stage loop that gives one warning for each item. Tests failed first on Bun and Node.
+- five-axis (Warning cap and source copy). Speed: a part of a large buffer no longer copies the full buffer. Stability: a list of at most 101 warnings does not change. Reliability: the worker cap keeps the message small, and the API cap is the second control. Security: a shared buffer no longer reaches the worker. Maintainability: one cap function for the worker and the API.
+
 - [x] Release step checks. The job `github-release` writes its list of release files to a file. A fault of `node` thus stops the step. The list must name one or more files. Each name must be a plain file name, once only. The step stops when a checked file is missing, or when a download gives no file. A warning names each release file that the pin lists do not name. Eight new tests run the step in `bash` with a stub of `gh`. Seven of them failed first. 11 new mutants are killed.
 - five-axis (Release step checks). Speed: no change. Stability: a correct release runs as before. Reliability: a bad pin list stops the step before `gh` runs. Security: a name cannot act as a pattern or a path. Maintainability: one list file, three checks and one test group.
 

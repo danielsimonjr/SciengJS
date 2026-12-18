@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 7 |
+| **TRUE_DUPLICATE** (actionable) | 8 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 7 |
+| _Total flagged names_ | 8 |
 
 ## Summary — types (interface/type/enum)
 
@@ -44,6 +44,7 @@ A name is listed here when two or more distinct files across the monorepo define
 | `MAX_TEXT_CHARS` | constant | `src/molecule/model.ts` (unknown, public, PLAIN)<br>`src/wavedrom/reader.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `check` | function | `src/check/backend.ts` (unknown, public, PLAIN)<br>`src/index.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `crc32` | function | `src/fits/png.ts` (unknown, public, PLAIN)<br>`src/mesh/zip.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `loadConfig` | function | `src/config.ts` (unknown, public, PLAIN)<br>`src/index.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `nodeLabel` | function | `src/network/labels.ts` (unknown, public, PLAIN)<br>`src/wavedrom/overlay.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `tokenize` | function | `src/modelica/tokens.ts` (unknown, public, PLAIN)<br>`src/sysml/tokens.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 
