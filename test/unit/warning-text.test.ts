@@ -5,7 +5,7 @@ import { DEFAULT_REGISTRY } from "../../src/registry.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { ISOLATED_CONFIG_DEPS, renderIsolated } from "../support/test-registry.ts";
 
-const bounded = (text: string): string => diagnostics.returnedWarning(text);
+const bounded = (text: string): string => diagnostics.returnedText(text, diagnostics.MAX_WARNING_CODE_POINTS);
 
 /** A WaveDrom source with one top-level key that the reader does not know. Its warning holds the key. */
 const withKey = (key: string): string => JSON.stringify({ signal: [{ wave: "0" }], [key]: 1 });
@@ -15,9 +15,9 @@ const IGNORED = "the diagram ignores the top-level key ";
 
 /**
  * The rule of the escape, by Unicode property: each code point that is a default ignorable code point or a format
- * character (general category Cf), each control character, U+2028 and U+2029.
+ * character (general category Cf), each control character, U+2028, U+2029 and each lone surrogate (general category Cs).
  */
-const RULE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\u0000-\u001f\u007f-\u009f\u2028\u2029]/u;
+const RULE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cs}\u0000-\u001f\u007f-\u009f\u2028\u2029]/u;
 
 /** The escape of one code point. */
 const escapeOf = (cp: number): string =>
@@ -95,14 +95,35 @@ describe("the text of a returned warning", () => {
     for (const [raw, escape] of escaped) expect(bounded(`a${raw}b`)).toBe(`a${escape}b`);
   });
 
-  test("each code point is an escape exactly when it is a default ignorable code point, a format character, a control character, U+2028 or U+2029", () => {
+  test("each code point is an escape exactly when it is a default ignorable code point, a format character, a control character, U+2028, U+2029 or a lone surrogate", () => {
     const wrong: string[] = [];
     for (let cp = 0; cp <= 0x10ffff; cp += 1) {
-      if (cp >= 0xd800 && cp <= 0xdfff) continue;
+      // From U+D800 to U+DFFF, the text is one lone surrogate.
       const char = String.fromCodePoint(cp);
       if (bounded(char) !== (RULE.test(char) ? escapeOf(cp) : char)) wrong.push(cp.toString(16));
     }
     expect(wrong).toEqual([]);
+  });
+
+  test("each lone surrogate becomes an escape in the BMP form, and a pair stays one character", () => {
+    expect(bounded("\ud800")).toBe("\\uD800");
+    expect(bounded("a\ud800b")).toBe("a\\uD800b");
+    expect(bounded("a\udbffb")).toBe("a\\uDBFFb");
+    expect(bounded("a\udc00b")).toBe("a\\uDC00b");
+    expect(bounded("a\udfffb")).toBe("a\\uDFFFb");
+    expect(bounded("x\ud83d")).toBe("x\\uD83D");
+    expect(bounded("\ude00x")).toBe("\\uDE00x");
+    // A low surrogate before a high surrogate is not a pair: each one is lone.
+    expect(bounded("a\ude00\ud83db")).toBe("a\\uDE00\\uD83Db");
+    // Two high surrogates and then a low one: the first is lone, the second and the low one are a pair.
+    expect(bounded("\ud83d\ud83d\ude00")).toBe("\\uD83D\ud83d\ude00");
+    for (const pair of ["\ud83d\ude00", "\ud800\udc00", "\udbff\udfff"]) expect(bounded(`a${pair}b`)).toBe(`a${pair}b`);
+  });
+
+  test("the limit counts the escape of a lone surrogate, and the cut does not divide it", () => {
+    expect(bounded(`${"x".repeat(506)}\ud800`)).toBe(`${"x".repeat(506)}\\uD800`);
+    expect(bounded(`${"x".repeat(507)}\ud800`)).toBe(`${"x".repeat(502)} [11 more]`);
+    expect(bounded(`${"x".repeat(497)}\udfff${"y".repeat(10)}`)).toBe(`${"x".repeat(497)} [16 more]`);
   });
 
   test("the neighbours of each escaped range do not change", () => {
@@ -130,7 +151,7 @@ describe("the text of a returned warning", () => {
   });
 
   test("a second pass does not change a returned text", () => {
-    const parts = ["x", "y", " ", "\\", "[", "]", "1", "\n", "\u202e", "\u200b", "\ufe0f", "😀", "\u{e0041}", "\u{e0100}", "ü"];
+    const parts = ["x", "y", " ", "\\", "[", "]", "1", "\n", "\u202e", "\u200b", "\ufe0f", "😀", "\u{e0041}", "\u{e0100}", "ü", "\ud83d", "\ude00", "\ud800", "\udfff"];
     const random = seeded(131);
     for (let run = 0; run < 400; run += 1) {
       const length = Math.floor(random() * 1300);
@@ -185,6 +206,16 @@ describe("the warnings that the engine returns", () => {
     expect(over.warnings).toEqual([`${IGNORED}${"k".repeat(464)} [11 more]`]);
   });
 
+  test("render and check escape a lone surrogate of a key, and keep a pair", async () => {
+    const lone = withKey("a\ud800b\udc00c\ud83d\ude00d");
+    const expected = `${IGNORED}a\\uD800b\\uDC00c\ud83d\ude00d`;
+    const out = await renderIsolated({ type: "wavedrom", format: "svg", source: lone });
+    expect(out.warnings).toEqual([expected]);
+    expect(out.diagnostics).toEqual([{ code: "W_STAGE", severity: "warning", message: expected }]);
+    const checked = await checkWithDeps({ type: "wavedrom", source: lone }, {}, ISOLATED_CONFIG_DEPS);
+    expect(checked.diagnostics).toEqual([{ code: "W_STAGE", severity: "warning", message: expected }]);
+  });
+
   test("render returns a normal warning as the stage wrote it", async () => {
     const out = await renderIsolated({ type: "wavedrom", format: "svg", source: withKey("reg") });
     expect(out.warnings).toEqual([`${IGNORED}reg`]);
@@ -201,12 +232,14 @@ describe("the warnings that the engine returns", () => {
     }
   });
 
-  test("an error diagnostic of check keeps the message of the render error", async () => {
+  test("an error diagnostic of check has the escaped message of the render error", async () => {
+    // The message quotes the name: 8 + 256 * 6 escaped code points + 35 = 1579 code points, under the bound of an error.
     const source = JSON.stringify({ signal: [{ name: "\u202e".repeat(256), wave: 1 }] });
+    const message = `signal "${"\\u202E".repeat(256)}" at signal[0]: wave must be a text`;
     const rejected = await rejectionOf(renderIsolated({ type: "wavedrom", format: "svg", source }));
-    expect(rejected.message).toContain("\u202e");
+    expect([rejected.code, rejected.message]).toEqual(["E_INPUT", message]);
     const out = await checkWithDeps({ type: "wavedrom", source }, {}, ISOLATED_CONFIG_DEPS);
-    expect(out.diagnostics).toEqual([{ code: "E_INPUT", severity: "error", message: rejected.message }]);
+    expect(out.diagnostics).toEqual([{ code: "E_INPUT", severity: "error", message }]);
   });
 
   test("renderAll gives the same text as render", async () => {

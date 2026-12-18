@@ -1,0 +1,13 @@
+{
+  "mutants": [
+    {"id":"sb-1","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"const whole = source.buffer instanceof ArrayBuffer && source.buffer.byteLength === source.byteLength;","replacement":"const whole = source.buffer.byteLength === source.byteLength;","equivalent":null},
+    {"id":"sb-2","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"const whole = source.buffer instanceof ArrayBuffer && source.buffer.byteLength === source.byteLength;","replacement":"const whole = source.buffer instanceof ArrayBuffer;","equivalent":null},
+    {"id":"sb-3","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"const whole = source.buffer instanceof ArrayBuffer && source.buffer.byteLength === source.byteLength;","replacement":"const whole = source.buffer instanceof ArrayBuffer || source.buffer.byteLength === source.byteLength;","equivalent":null},
+    {"id":"sb-4","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"const whole = source.buffer instanceof ArrayBuffer && source.buffer.byteLength === source.byteLength;","replacement":"const whole = source.buffer instanceof ArrayBuffer && source.buffer.byteLength >= source.byteLength;","equivalent":null},
+    {"id":"sb-5","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"  return whole ? source : new Uint8Array(source);","replacement":"  return source;","equivalent":null},
+    {"id":"sb-6","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"  return whole ? source : new Uint8Array(source);","replacement":"  return whole ? source : source.slice();","equivalent":null},
+    {"id":"sb-7","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"  return whole ? source : new Uint8Array(source);","replacement":"  return new Uint8Array(source);","equivalent":null},
+    {"id":"sb-8","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"  const source = ownSource(read.source);","replacement":"  const source = read.source;","equivalent":null},
+    {"id":"sb-9","file":"src/core.ts","test":"test/unit/source-bytes.test.ts","original":"source: ownSource(source), options: {}","replacement":"source, options: {}","equivalent":null}
+  ]
+}

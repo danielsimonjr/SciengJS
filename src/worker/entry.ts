@@ -1,6 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
+import { cappedDiagnostics, cappedWarnings } from "../diagnostics.ts";
 import { setProfileRoot } from "../browser/profile.ts";
 import { parentLauncher, setBrowserLauncher } from "../browser/launcher.ts";
 import { stackOverflowError } from "../nesting.ts";
@@ -8,7 +9,8 @@ import { describeThrown } from "./thrown.ts";
 import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
 
 /**
- * The worker side of a render. The worker loads the backend module, runs one request and posts one message.
+ * The worker side of a render. The worker loads the backend module, runs one request and posts one message. The message
+ * holds the warnings and the diagnostics with the cap of the API, so that the structured clone of a long list stays small.
  * A backend error that is a RenderError keeps its code. A refused WebAssembly growth and a full call stack map to
  * E_LIMIT. Any other thrown value maps to E_INTERNAL, with a message that names its kind and its content.
  */
@@ -24,10 +26,10 @@ async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerM
     return {
       ok: true,
       bytes: out.bytes,
-      warnings: out.warnings ?? [],
+      warnings: cappedWarnings(out.warnings ?? []),
       backend: out.backend,
       assets: out.assets,
-      ...(out.diagnostics === undefined ? {} : { diagnostics: out.diagnostics }),
+      ...(out.diagnostics === undefined ? {} : { diagnostics: cappedDiagnostics(out.diagnostics) }),
     };
   } catch (err) {
     if (wasm?.tripped()) {

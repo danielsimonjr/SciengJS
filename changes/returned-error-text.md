@@ -1,0 +1,3 @@
+kind: Security
+
+The message of each error that `render`, `renderAll`, `check`, `capabilities` and `loadConfig` give now uses the rule of a returned warning. The message shows the control, default ignorable and format characters as an escape. U+2028 and U+2029 become an escape too. An error message now holds at most 2048 code points, with the count of the code points that were cut. Each error keeps its code, its line and its column. An error diagnostic of `check` has the same message as the error of `render`. A warning and an error message now show each lone surrogate as an escape in the form `\uD800`. A surrogate pair stays one character. Users of earlier versions should update.

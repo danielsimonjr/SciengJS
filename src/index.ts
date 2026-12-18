@@ -1,4 +1,7 @@
 import { capabilitiesWithRegistry, checkWithDeps, renderAllWithRegistry, renderWithRegistry } from "./core.ts";
+import { loadConfig as loadConfigOf, type ConfigDeps } from "./config.ts";
+import { returnedError } from "./diagnostics.ts";
+import { isRenderError } from "./errors.ts";
 import { DEFAULT_REGISTRY } from "./registry.ts";
 import type { SciengConfig } from "./config.ts";
 import type { Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, RenderSettled, TypedRenderRequest } from "./types.ts";
@@ -66,7 +69,7 @@ export {
   type MoleculeStructure,
 } from "./structure/types.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
-export { loadConfig, type SciengConfig, type NetworkPolicy } from "./config.ts";
+export { type SciengConfig, type NetworkPolicy } from "./config.ts";
 export {
   INPUT_TYPES,
   BINARY_INPUT_TYPES,
@@ -110,4 +113,16 @@ export function renderAll(requests: readonly RenderRequest[], config?: Partial<S
 /** Reports each supported pair, its stage and whether that stage is ready on this machine. */
 export function capabilities(config?: Partial<SciengConfig>): Promise<Capability[]> {
   return capabilitiesWithRegistry(config ?? {}, DEFAULT_REGISTRY);
+}
+
+/**
+ * Resolves the configuration: the call options, then the environment, then the configuration file, then the defaults.
+ * Rejects with a RenderError (E_CONFIG) whose message goes through the text rule of the API boundary.
+ */
+export async function loadConfig(options: Partial<SciengConfig> = {}, deps: Partial<ConfigDeps> = {}): Promise<SciengConfig> {
+  try {
+    return await loadConfigOf(options, deps);
+  } catch (err) {
+    throw isRenderError(err) ? returnedError(err) : err;
+  }
 }

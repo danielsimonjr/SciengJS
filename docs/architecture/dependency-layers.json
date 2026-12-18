@@ -206,9 +206,14 @@
           {
             "file": "./diagnostics.ts",
             "imports": [
+              "MAX_WARNING_CODE_POINTS",
+              "cappedDiagnostics",
+              "cappedWarnings",
               "errorDiagnostic",
               "isSourceFault",
-              "returnedWarning",
+              "returnedDiagnostic",
+              "returnedError",
+              "returnedText",
               "warningDiagnostic",
               "Diagnostic"
             ]
@@ -257,6 +262,7 @@
           "renderWithRegistry",
           "renderAllWithRegistry",
           "readRequest",
+          "ownSource",
           "warningDiagnostics",
           "checkWithDeps",
           "capabilitiesWithRegistry"
@@ -266,6 +272,7 @@
           "renderWithRegistry",
           "renderAllWithRegistry",
           "readRequest",
+          "ownSource",
           "warningDiagnostics",
           "checkWithDeps",
           "capabilitiesWithRegistry"
@@ -280,8 +287,7 @@
             "file": "./errors.ts",
             "imports": [
               "RenderError"
-            ],
-            "typeOnly": true
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -291,7 +297,13 @@
           "errorDiagnostic",
           "warningDiagnostic",
           "MAX_WARNING_CODE_POINTS",
-          "returnedWarning"
+          "MAX_ERROR_CODE_POINTS",
+          "MAX_RETURNED_WARNINGS",
+          "returnedText",
+          "returnedError",
+          "returnedDiagnostic",
+          "cappedWarnings",
+          "cappedDiagnostics"
         ],
         "interfaces": [
           "Diagnostic"
@@ -300,11 +312,17 @@
           "isSourceFault",
           "errorDiagnostic",
           "warningDiagnostic",
-          "returnedWarning"
+          "returnedText",
+          "returnedError",
+          "returnedDiagnostic",
+          "cappedWarnings",
+          "cappedDiagnostics"
         ],
         "constants": [
           "DIAGNOSTIC_CODES",
-          "MAX_WARNING_CODE_POINTS"
+          "MAX_WARNING_CODE_POINTS",
+          "MAX_ERROR_CODE_POINTS",
+          "MAX_RETURNED_WARNINGS"
         ]
       },
       "src/errors.ts": {
@@ -7991,6 +8009,25 @@
             ]
           },
           {
+            "file": "./config.ts",
+            "imports": [
+              "loadConfig",
+              "ConfigDeps"
+            ]
+          },
+          {
+            "file": "./diagnostics.ts",
+            "imports": [
+              "returnedError"
+            ]
+          },
+          {
+            "file": "./errors.ts",
+            "imports": [
+              "isRenderError"
+            ]
+          },
+          {
             "file": "./registry.ts",
             "imports": [
               "DEFAULT_REGISTRY"
@@ -8126,11 +8163,11 @@
           {
             "file": "./config.ts",
             "imports": [
-              "loadConfig",
               "SciengConfig",
               "NetworkPolicy"
             ],
-            "reExport": true
+            "reExport": true,
+            "typeOnly": true
           },
           {
             "file": "./types.ts",
@@ -8225,7 +8262,6 @@
           "MoleculeCellEntry",
           "MoleculeStructure",
           "STRUCTURE_SCHEMAS",
-          "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
           "INPUT_TYPES",
@@ -8246,7 +8282,8 @@
           "render",
           "check",
           "renderAll",
-          "capabilities"
+          "capabilities",
+          "loadConfig"
         ],
         "reExported": [
           "RenderError",
@@ -8318,7 +8355,6 @@
           "MoleculeCellEntry",
           "MoleculeStructure",
           "STRUCTURE_SCHEMAS",
-          "loadConfig",
           "SciengConfig",
           "NetworkPolicy",
           "INPUT_TYPES",
@@ -8341,7 +8377,8 @@
           "render",
           "check",
           "renderAll",
-          "capabilities"
+          "capabilities",
+          "loadConfig"
         ]
       }
     },
@@ -20046,7 +20083,7 @@
     },
     "worker": {
       "src/worker/entry.ts": {
-        "description": "The worker side of a render. The worker loads the backend module, runs one request and posts one message.",
+        "description": "The worker side of a render. The worker loads the backend module, runs one request and posts one message. The message",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -20075,6 +20112,13 @@
               "WorkerMessage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "cappedDiagnostics",
+              "cappedWarnings"
+            ]
           },
           {
             "file": "../browser/profile.ts",
