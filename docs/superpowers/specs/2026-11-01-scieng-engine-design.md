@@ -154,6 +154,11 @@ export function renderAll(requests: readonly RenderRequest[], config?: Partial<S
 
 - `render` rejects with a `RenderError`. A `RenderError` has a `code` (`E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY`, `E_INTERNAL`), a message and, when it has one, the source line and column. `E_LIMIT` covers the resource limits, for example the source size (`maxSourceBytes`) and the memory of the render worker (`maxMemoryMb`: the heap and the WebAssembly memory).
 - A text source can start with one byte order mark (U+FEFF). `render` removes that one mark before it checks the size of the source and before it passes the source to a stage. The rule is the same for each text input type. A second mark is not removed and stays part of the source. The sources of `step`, `iges`, `brep`, `stl`, `glb` and `3mf` are bytes, and `render` does not change them. The source of `obj` is text.
+- `render` sends a byte source to its worker in the job. The structured clone of a `Uint8Array` copies all of the buffer under the view, not only the bytes of the view. A view on a `SharedArrayBuffer` stays shared, so the caller can change the bytes while the stage reads them. Thus, after the size check, the engine copies a byte source to a new `Uint8Array` in these cases:
+  - The view starts after the start of its buffer (`byteOffset` is not 0).
+  - The buffer is larger than the view.
+  - The buffer is not an `ArrayBuffer`, for example a `SharedArrayBuffer`.
+- The engine does not copy a view that covers all of its `ArrayBuffer`. A source over `maxSourceBytes` rejects before the copy. The copy rule applies to `render`, to each request of `renderAll` and to `check`.
 - `capabilities` reports each input and output pair, the stage that it needs, and whether that stage is ready on this machine. Example: `pdf` reports "not ready" when no browser is configured. The adapter uses `capabilities` to report a missing stage before a render. A pair can also have a `note`. Example: the Mermaid `svg` and `png` pairs note that types other than class, state and sequence need the browser stage.
 - An unsupported pair (for example `dot` to `md`) rejects with `E_UNSUPPORTED`. It never falls back to another format.
 
@@ -280,19 +285,55 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 
 #### The text of a warning
 
-One function, `returnedWarning` in `src/diagnostics.ts`, writes each warning that the engine returns. The function applies at the API boundary, to the field `warnings` and to the `W_STAGE` diagnostics of `render` and `renderAll`. The function also applies to each diagnostic of `check` with the severity `warning`. A stage writes its warnings as before.
+One function, `returnedText` in `src/diagnostics.ts`, writes each warning and each error message that the engine returns. The function applies at the API boundary, to the field `warnings` and to the `W_STAGE` diagnostics of `render` and `renderAll`. The function also applies to the message of each diagnostic of `check`. The section "The text of an error" gives the rule for an error message. A stage writes its warnings and its errors as before.
 
 - Each character of these sets becomes an escape. The rule names each set by a Unicode property, not by a list of ranges:
   - each control character (U+0000 to U+001F and U+007F to U+009F). The line feed is a control character.
   - each character with the property `Default_Ignorable_Code_Point`, for example a zero width character or a Hangul filler. The variation selectors (U+FE00 to U+FE0F and U+E0100 to U+E01EF) are in the set. The tag characters (U+E0000 to U+E007F) are in the set too.
   - each format character, with the general category `Cf`. The bidirectional control characters are format characters.
   - the line separator U+2028 and the paragraph separator U+2029.
-- The escape of a character in the Basic Multilingual Plane is `\u` and four hexadecimal digits in upper case, for example `\u000A`. The escape of a character outside that plane is `\u{`, the hexadecimal digits and `}`, for example `\u{E0041}`.
+  - each lone surrogate, with the general category `Cs`. A lone surrogate is a UTF-16 code unit from U+D800 to U+DFFF that is not part of a pair.
+- A high surrogate and a low surrogate after it are one pair. A pair is one character outside the Basic Multilingual Plane, and the function does not change it. A low surrogate before a high surrogate gives two escapes.
+- The escape of a character in the Basic Multilingual Plane is `\u` and four hexadecimal digits in upper case, for example `\u000A`. A lone surrogate has the same form, for example `\uD800`. The escape of a character outside that plane is `\u{`, the hexadecimal digits and `}`, for example `\u{E0041}`.
 - The function changes no other character. A backslash stays as it is.
-- After the escapes, a text of more than 512 code points keeps its first code points and gets ` [N more]`. N is the number of code points that the function removed. The kept text leaves space for ` [N more]`, so the full text has 512 code points or fewer. The cut does not divide an escape, so the full text can have fewer than 512 code points.
+- After the escapes, a warning of more than 512 code points keeps its first code points and gets ` [N more]`. N is the number of code points that the function removed. The kept text leaves space for ` [N more]`, so the full text has 512 code points or fewer. The cut does not divide an escape, so the full text can have fewer than 512 code points.
 - A warning with no such character and with 512 code points or fewer does not change.
-- The output holds no character of the sets and has 512 code points or fewer. Thus a second pass of the function does not change the output. A test checks each code point and a set of generated texts.
-- A diagnostic of `check` with the severity `error` keeps the message of the `RenderError` that a render gives. The function does not apply to it.
+- The output holds no character of the sets and is not too long. Thus a second pass of the function does not change the output. A test checks each code point, each lone surrogate and a set of generated texts.
+
+#### The text of an error
+
+The function `returnedText` also writes the message of each `RenderError` that leaves the public API:
+
+- the rejection of `render`, `renderAll`, `check`, `capabilities` and `loadConfig`.
+- the `error` of each failed item of `renderAll`.
+- the message of each `error` diagnostic of `check`.
+
+The rule is the rule of a warning, with a different bound:
+
+- A message can hold text of the source, for example a name or a line. The escapes of the warning rule apply to it.
+- After the escapes, a message of more than 2048 code points keeps its start and gets ` [N more]`, as a warning does.
+- The function applies one time, at the API boundary. A stage writes its error as before.
+- The `error` diagnostic of `check` has the message of the `RenderError` that a render gives for the same fault. Both messages go through the function.
+- A message that the function does not change keeps its error object. Otherwise the caller gets a new `RenderError` with the new message. The new error keeps the code, the line, the column and the cause of the error. So `instanceof RenderError` and the code stay true for the caller.
+
+The bound is 2048 code points, not 512, because some messages that the engine writes are longer than 512 code points:
+
+- A measure of the full test suite of release 1.3.1 found 12323 error messages. Each message of more than 512 code points was one of two kinds.
+- The first kind held text of the source. A member path of a CAD source had 360045 code points. A line of a Mermaid source had 40061 code points.
+- The second kind was a time limit of the browser stage, with 550 code points. The message gives each step of the capture with its time. The message can also give the start of the browser and the first request that the page guard refused.
+- An `E_INTERNAL` message gives a thrown value in up to 1000 characters (`MAX_THROWN_TEXT`), after a short start. A message can also give a path or an address of the configuration.
+- The bound of 2048 keeps each message of the second kind whole. A message with a large part of the source becomes short.
+
+#### The number of warnings
+
+`render`, each item of `renderAll` and `check` return at most 101 warning texts: the first 100 warnings (`MAX_RETURNED_WARNINGS`) and one last text with a count. The cap applies at the API boundary, before the escape of each text.
+
+- A list of 101 warnings or fewer does not change. A count in place of the last warning does not make the list shorter.
+- A longer list keeps its first 100 warnings. One last warning, `N more warnings are not shown`, gives the number N of the warnings that the cap removed. The last warning of a Markdown document and of a notebook has the same form.
+- The field `diagnostics` of a render follows the capped list. In `check`, the cap counts the `warning` diagnostics only. The count is one more `W_STAGE` diagnostic, with no line, after the last kept warning. Each `error` diagnostic and each `info` diagnostic stays.
+- The worker applies the same function before it posts its result, so the structured clone of the result holds at most 101 warnings. The parent then adds the warnings of a failed cleanup and applies the function again. A second pass does not change a capped list.
+- N counts warning texts. The Markdown documents, the notebooks and the SVG sanitiser keep 100 warnings and give one count of their own. Such a list alone has 101 texts, so the cap does not change it.
+- Many stages give one warning for each item of the source and have no cap of their own. The general cap is the control for each of these stages.
 
 #### SARIF output
 
@@ -4316,6 +4357,8 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | An XML source that declares an entity, names an external file or expands without limit | the XML reader of the BPMN, DMN, GraphML, GEXF and 3MF inputs is a reader of the engine with no dependency. It rejects a DOCTYPE, each entity declaration, each entity reference that is not predefined and each processing instruction. It opens no file and makes no request. Each limit applies before the reader copies text. |
 | Code in a CAD source | the CAD input is JSON data; the engine evaluates no code |
 | A browser path from an untrusted source | the path comes only from the configuration |
+| A warning or an error message that holds text of the source | one function writes each hidden character as an escape and cuts a long text; a result holds at most 101 warnings (see "The text of a warning", "The text of an error" and "The number of warnings") |
+| A byte source that is a view of a larger buffer or of a shared buffer | the engine copies the bytes of the view before the worker gets the job (see "Public API") |
 
 ### SVG output
 
