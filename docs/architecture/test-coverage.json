@@ -2,18 +2,18 @@
   "metadata": {
     "totalSourceFiles": 380,
     "totalTestFiles": 395,
-    "testedCount": 292,
-    "untestedCount": 88,
-    "coveragePercent": "76.8",
+    "testedCount": 293,
+    "untestedCount": 87,
+    "coveragePercent": "77.1",
     "effectiveCoverage": {
       "policyLoaded": false,
       "activeFiles": 380,
-      "testedActive": 292,
-      "activeUntested": 88,
+      "testedActive": 293,
+      "activeUntested": 87,
       "excludedTotal": 0,
-      "percent": "76.8",
+      "percent": "77.1",
       "breakdown": {
-        "active_untested": 88
+        "active_untested": 87
       }
     }
   },
@@ -42,7 +42,6 @@
     "src/geojson/backend-png.ts",
     "src/geojson/collect.ts",
     "src/geojson/index.ts",
-    "src/graph/dot-nesting.ts",
     "src/graph/index.ts",
     "src/html/backend-md.ts",
     "src/html/index.ts",
@@ -200,6 +199,7 @@
     "src/graph/backend-pdf.ts",
     "src/graph/backend-png.ts",
     "src/graph/backend-svg.ts",
+    "src/graph/dot-nesting.ts",
     "src/graph/dot.ts",
     "src/graph/image.ts",
     "src/graph/structure.ts",
@@ -1115,7 +1115,9 @@
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/structure-json.test.ts"
     ],
-    "src/graph/dot-nesting.ts": [],
+    "src/graph/dot-nesting.ts": [
+      "test/unit/graph-dot-nesting.test.ts"
+    ],
     "src/graph/dot.ts": [
       "test/unit/dmn-dot.test.ts",
       "test/unit/graph-corpus.test.ts",
@@ -3756,6 +3758,7 @@
       "src/config.ts",
       "src/types.ts",
       "src/graph/dot.ts",
+      "src/graph/dot-nesting.ts",
       "src/graph/backend-pdf.ts",
       "src/graph/backend-png.ts",
       "src/worker/protocol.ts"
@@ -5345,10 +5348,6 @@
     },
     {
       "file": "src/geojson/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/graph/dot-nesting.ts",
       "category": null
     },
     {

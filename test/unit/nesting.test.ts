@@ -18,7 +18,9 @@ import { rejection, rejectionOf } from "../support/rejections.ts";
 const DEEP = 50000;
 const limitMessage = (what: string): string => `the ${what} nests deeper than ${MAX_NESTING} levels`;
 
-const cases: { name: string; what: string; source: (n: number) => { type: string; format: string; source: string }; perLevel?: number }[] = [
+// A case with `drawing` draws one cluster for each level. At the reader bound, its drawing passes the drawing bound
+// of 128 levels, so the render rejects with that E_LIMIT, not with the E_LIMIT of the reader.
+const cases: { name: string; what: string; source: (n: number) => { type: string; format: string; source: string }; perLevel?: number; drawing?: true }[] = [
   { name: "SysML packages", what: "SysML source", source: (n) => ({ type: "sysml", format: "svg", source: "package a { ".repeat(n) + "part def X; " + "}".repeat(n) }) },
   {
     name: "GraphML nested graphs",
@@ -43,6 +45,7 @@ const cases: { name: string; what: string; source: (n: number) => { type: string
   {
     name: "BPMN sub-processes",
     what: "XML source",
+    drawing: true,
     source: (n) => ({
       type: "bpmn",
       format: "svg",
@@ -57,6 +60,7 @@ const cases: { name: string; what: string; source: (n: number) => { type: string
   {
     name: "SCXML states",
     what: "XML source",
+    drawing: true,
     source: (n) => ({ type: "scxml", format: "svg", source: `<scxml xmlns="http://www.w3.org/2005/07/scxml">${"<state>".repeat(n - 1)}${"</state>".repeat(n - 1)}</scxml>` }),
   },
   {
@@ -87,9 +91,16 @@ describe("a nest deeper than the bound rejects with E_LIMIT through the public r
     const per = c.perLevel ?? 1;
     test(`${c.name}: ${MAX_NESTING + 1} levels reject, and ${MAX_NESTING} levels do not reject with E_LIMIT`, async () => {
       expect((await rejectionOf(render(c.source(Math.floor(MAX_NESTING / per) + 1) as never, { timeoutMs: 60000, maxMathChars: Number.MAX_SAFE_INTEGER }))).message).toContain(limitMessage(c.what));
-      const at = await render(c.source(Math.floor(MAX_NESTING / per)) as never, { timeoutMs: 60000, maxMathChars: Number.MAX_SAFE_INTEGER }).then(() => "OK", (e: { code?: string }) => e.code);
-      expect(at).not.toBe("E_LIMIT");
-      expect(at).not.toBe("E_INTERNAL");
+      const at = await render(c.source(Math.floor(MAX_NESTING / per)) as never, { timeoutMs: 60000, maxMathChars: Number.MAX_SAFE_INTEGER }).then(
+        () => "OK",
+        (e: { code?: string; message?: string }) => (e.code === "E_LIMIT" ? `E_LIMIT: ${e.message}` : e.code),
+      );
+      if (c.drawing === true) {
+        expect(at).toBe("E_LIMIT: the drawing nests deeper than 128 levels");
+      } else {
+        expect(at).not.toStartWith("E_LIMIT");
+        expect(at).not.toBe("E_INTERNAL");
+      }
     }, 130000);
   }
 });

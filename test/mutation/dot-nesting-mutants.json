@@ -124,64 +124,64 @@
    "id": "dn-16",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "        if (base + depth > DOT_MAX_NESTING) {",
-   "replacement": "        if (depth > DOT_MAX_NESTING) {",
+   "original": "        if (base + depth > limits.bound) {",
+   "replacement": "        if (depth > limits.bound) {",
    "equivalent": null
   },
   {
    "id": "dn-17",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "        if (base + depth > DOT_MAX_NESTING) {",
-   "replacement": "        if (base + depth >= DOT_MAX_NESTING) {",
+   "original": "        if (base + depth > limits.bound) {",
+   "replacement": "        if (base + depth >= limits.bound) {",
    "equivalent": null
   },
   {
    "id": "dn-18",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "          at.moveTo(i);\n          throw nestingError(\"DOT source\"",
-   "replacement": "          throw nestingError(\"DOT source\"",
+   "original": "          at.moveTo(i);\n          throw limits.error(false",
+   "replacement": "          throw limits.error(false",
    "equivalent": null
   },
   {
    "id": "dn-19",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "      i += 2;\n      continue;",
-   "replacement": "      i += 1;\n      continue;",
+   "original": "while (i < text.length && text[i] !== '\"') i += text[i] === \"\\\\\" ? 2 : 1;",
+   "replacement": "while (i < text.length && text[i] !== '\"') i += 1;",
    "equivalent": null
   },
   {
    "id": "dn-20",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "      if (depth > DOT_MAX_RECORD_NESTING) {",
-   "replacement": "      if (depth >= DOT_MAX_RECORD_NESTING) {",
+   "original": "      if (++depth > DOT_MAX_RECORD_NESTING) {",
+   "replacement": "      if (++depth >= DOT_MAX_RECORD_NESTING) {",
    "equivalent": null
   },
   {
    "id": "dn-21",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "        at.moveTo(i);\n        throw nestingError(\"DOT record label\"",
-   "replacement": "        throw nestingError(\"DOT record label\"",
+   "original": "        at.moveTo(i);\n        throw limits.error(true",
+   "replacement": "        throw limits.error(true",
    "equivalent": null
   },
   {
    "id": "dn-22",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "    } else if (text[i] === \"}\" && depth > 0) {",
-   "replacement": "    } else if (text[i] === \"}\") {",
+   "original": "    } else if (c === \"}\" && depth > 0) {",
+   "replacement": "    } else if (c === \"}\") {",
    "equivalent": null
   },
   {
    "id": "dn-23",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "    } else if (text[i] === \"}\" && depth > 0) {\n      depth--;",
-   "replacement": "    } else if (text[i] === \"}\" && depth > 0) {",
+   "original": "    } else if (c === \"}\" && depth > 0) {\n      depth--;",
+   "replacement": "    } else if (c === \"}\" && depth > 0) {",
    "equivalent": null
   },
   {
@@ -196,24 +196,24 @@
    "id": "dn-25",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "      carry = scanQuoted(text, at, joined ? carry : 0);",
-   "replacement": "      carry = scanQuoted(text, at, carry);",
+   "original": "      carry = scanQuoted(text, at, joined ? carry : 0, limits);",
+   "replacement": "      carry = scanQuoted(text, at, carry, limits);",
    "equivalent": null
   },
   {
    "id": "dn-26",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "      carry = scanQuoted(text, at, joined ? carry : 0);",
-   "replacement": "      carry = scanQuoted(text, at, 0);",
+   "original": "      carry = scanQuoted(text, at, joined ? carry : 0, limits);",
+   "replacement": "      carry = scanQuoted(text, at, 0, limits);",
    "equivalent": null
   },
   {
    "id": "dn-27",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "      afterString = true;\n      joined = false;",
-   "replacement": "      afterString = false;\n      joined = false;",
+   "original": "      carry = scanQuoted(text, at, joined ? carry : 0, limits);\n      afterString = true;",
+   "replacement": "      carry = scanQuoted(text, at, joined ? carry : 0, limits);\n      afterString = false;",
    "equivalent": null
   },
   {
@@ -268,8 +268,8 @@
    "id": "dn-34",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "      if (c === \"<\") {",
-   "replacement": "      if (false) {",
+   "original": "    } else if (c === \"<\") {",
+   "replacement": "    } else if (false) {",
    "equivalent": null
   },
   {
@@ -284,16 +284,16 @@
    "id": "dn-36",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "        scanHtml(text, at, Math.max(0, braces - 1));",
-   "replacement": "        scanHtml(text, at, braces);",
+   "original": "      carry = scanHtml(text, at, Math.max(0, braces - 1),",
+   "replacement": "      carry = scanHtml(text, at, braces,",
    "equivalent": null
   },
   {
    "id": "dn-37",
    "file": "src/graph/dot-nesting.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "        if (braces - 1 > DOT_MAX_NESTING) throw",
-   "replacement": "        if (braces > DOT_MAX_NESTING) throw",
+   "original": "        if (braces - 1 > limits.bound) throw",
+   "replacement": "        if (braces > limits.bound) throw",
    "equivalent": null
   },
   {
@@ -324,16 +324,16 @@
    "id": "dn-41",
    "file": "src/graph/dot.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "  if (scan) scanDotNesting(stripped.source);",
-   "replacement": "  scanDotNesting(stripped.source);",
+   "original": "  if (scan) scanDotNesting(stripped.source);\n  else scanModelDotNesting(stripped.source);\n",
+   "replacement": "  scanDotNesting(stripped.source);\n",
    "equivalent": null
   },
   {
    "id": "dn-42",
    "file": "src/graph/dot.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "  if (scan) scanDotNesting(stripped.source);\n",
-   "replacement": "",
+   "original": "  if (scan) scanDotNesting(stripped.source);\n  else scanModelDotNesting",
+   "replacement": "  scanModelDotNesting",
    "equivalent": null
   },
   {
@@ -366,6 +366,150 @@
    "test": "test/unit/graph-dot-nesting.test.ts",
    "original": "prepareDot(source, true);\n  const viz = await getViz();\n  const result = viz.render(text, { format: \"dot_json\"",
    "replacement": "prepareDot(source, false);\n  const viz = await getViz();\n  const result = viz.render(text, { format: \"dot_json\"",
+   "equivalent": null
+  },
+  {
+   "id": "dn-47",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "export const MODEL_DOT_MAX_NESTING = 128;",
+   "replacement": "export const MODEL_DOT_MAX_NESTING = 129;",
+   "equivalent": null
+  },
+  {
+   "id": "dn-48",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "export const MODEL_DOT_MAX_NESTING = 128;",
+   "replacement": "export const MODEL_DOT_MAX_NESTING = 127;",
+   "equivalent": null
+  },
+  {
+   "id": "dn-49",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "    if (c === '\"' || c === \"'\") {",
+   "replacement": "    if (c === '\"') {",
+   "equivalent": null
+  },
+  {
+   "id": "dn-50",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "    if (c === '\"' || c === \"'\") {",
+   "replacement": "    if (c === \"'\") {",
+   "equivalent": null
+  },
+  {
+   "id": "dn-51",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "      if (quote === -1) return end;\n      i = quote;",
+   "replacement": "      if (quote === -1) return end;",
+   "equivalent": null
+  },
+  {
+   "id": "dn-52",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "      if (quote === -1) return end;",
+   "replacement": "      if (quote === -1) return i + 1;",
+   "equivalent": null
+  },
+  {
+   "id": "dn-53",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "    if (c === \"\\\\\") {\n      i++;\n    } else if (c === \"{\") {",
+   "replacement": "    if (c === \"\\\\\") {\n    } else if (c === \"{\") {",
+   "equivalent": null
+  },
+  {
+   "id": "dn-54",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  const record = recordLevels(text, at, at.index + 1, end - 1, level, limits);",
+   "replacement": "  const record = recordLevels(text, at, at.index + 1, end - 1, 0, limits);",
+   "equivalent": null
+  },
+  {
+   "id": "dn-55",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  const record = recordLevels(text, at, at.index + 1, end - 1, level, limits);",
+   "replacement": "  const record = 0;",
+   "equivalent": null
+  },
+  {
+   "id": "dn-56",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  return record;\n}",
+   "replacement": "  return 0;\n}",
+   "equivalent": null
+  },
+  {
+   "id": "dn-57",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "      carry = scanHtml(text, at, Math.max(0, braces - 1), joined ? carry : 0, limits);",
+   "replacement": "      carry = scanHtml(text, at, Math.max(0, braces - 1), 0, limits);",
+   "equivalent": null
+  },
+  {
+   "id": "dn-58",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "      carry = scanHtml(text, at, Math.max(0, braces - 1), joined ? carry : 0, limits);\n      afterString = true;",
+   "replacement": "      carry = scanHtml(text, at, Math.max(0, braces - 1), joined ? carry : 0, limits);\n      afterString = false;",
+   "equivalent": null
+  },
+  {
+   "id": "dn-59",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": " || c === \"\\uFEFF\";",
+   "replacement": ";",
+   "equivalent": null
+  },
+  {
+   "id": "dn-60",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  error: () => nestingError(\"drawing\", undefined, undefined, MODEL_DOT_MAX_NESTING),",
+   "replacement": "  error: (record, line, column) => nestingError(\"drawing\", line, column, MODEL_DOT_MAX_NESTING),",
+   "equivalent": null
+  },
+  {
+   "id": "dn-61",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  error: () => nestingError(\"drawing\", undefined, undefined, MODEL_DOT_MAX_NESTING),",
+   "replacement": "  error: () => nestingError(\"DOT source\", undefined, undefined, MODEL_DOT_MAX_NESTING),",
+   "equivalent": null
+  },
+  {
+   "id": "dn-62",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  scan(text, MODEL_LIMITS);",
+   "replacement": "  scan(text, SOURCE_LIMITS);",
+   "equivalent": null
+  },
+  {
+   "id": "dn-63",
+   "file": "src/graph/dot-nesting.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "    record ? nestingError(\"DOT record label\"",
+   "replacement": "    false ? nestingError(\"DOT record label\"",
+   "equivalent": null
+  },
+  {
+   "id": "dn-64",
+   "file": "src/graph/dot.ts",
+   "test": "test/unit/graph-dot-nesting.test.ts",
+   "original": "  else scanModelDotNesting(stripped.source);\n",
+   "replacement": "",
    "equivalent": null
   }
  ]

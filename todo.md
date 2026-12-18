@@ -1,5 +1,8 @@
 # TODO
 
+- [x] DOT nesting follow-up (review of issue 285). The scan counts record braces in HTML strings and in joins. The scan reads byte order marks and quoted values in a tag. Model DOT gets a bound of 128 levels. A second warning cap keeps a true count and the added warnings. An image scan reads a `#` anywhere as a comment. Each new test failed first. Each new mutant is killed.
+- five-axis (DOT nesting follow-up). Speed: the scan stays linear. Stability: an SCXML chart or a CMMN chain deeper than 128 levels now rejects. Reliability: no known DOT construct breaks the Graphviz module. Security: deep model drawings give E_LIMIT, not E_INTERNAL. Maintainability: one scan with two sets of limits.
+
 - [x] DOT nesting limit (issue 285). A scan before Graphviz counts the subgraphs, the HTML elements and the record fields. A deeper source rejects with `E_LIMIT` at the position of its brace or element. The bounds are 100 and 1000 levels. A binary search on Bun and Node found the failure depths. The DOT text of the other stages skips the scan. 22 of the 26 new tests failed first. The other 4 tests guard the text that adds no level. The 46 new mutants are killed, and 2 stale mutant texts follow the new call.
 - five-axis (DOT nesting limit). Speed: one linear scan before Graphviz. Stability: a source with more than 100 nested subgraphs now rejects. Reliability: no deep source reaches Graphviz, so the module memory stays sound. Security: a deep source no longer gives a WASM trap or a wrong output. Maintainability: one scan module, one flag in the shared preparation and 26 tests.
 

@@ -9,6 +9,7 @@ import { RenderError, withCleanupFailure } from "../errors.ts";
 import { checkDelay, startTimer } from "../timer.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { describeThrown } from "./thrown.ts";
+import { withAddedWarnings } from "../diagnostics.ts";
 
 /** The exit of one worker. The exit code is the code that `Worker.terminate` reports. */
 export interface WorkerExit {
@@ -264,7 +265,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         if (msg.ok) {
           resolve({
             bytes: msg.bytes,
-            warnings: [...msg.warnings, ...problems.map(reapText)],
+            warnings: problems.length === 0 ? msg.warnings : withAddedWarnings(msg.warnings, problems.map(reapText)),
             backend: msg.backend,
             assets: msg.assets,
             ...(msg.diagnostics === undefined ? {} : { diagnostics: msg.diagnostics }),

@@ -72,10 +72,14 @@ describe("scxml through render", () => {
     expect([err.code, err.line, err.column]).toEqual(["E_LIMIT", 1, 769]);
   });
 
-  test("a chart at the nesting limit draws", async () => {
-    const source = `<scxml xmlns="${SCXML_NAMESPACE}">${"<state>".repeat(255)}${"</state>".repeat(255)}</scxml>`;
-    const result = await renderIsolated({ type: "scxml", source, format: "svg" }, NONE);
-    expect(new TextDecoder().decode(result.bytes)).toContain("<title>cluster_253</title>");
+  test("a chart of 129 nested states draws, and a chart at the nesting limit of the reader rejects with the drawing limit", async () => {
+    const chart = (n: number): string => `<scxml xmlns="${SCXML_NAMESPACE}">${"<state>".repeat(n)}${"</state>".repeat(n)}</scxml>`;
+    const result = await renderIsolated({ type: "scxml", source: chart(129), format: "svg" }, NONE);
+    expect(new TextDecoder().decode(result.bytes)).toContain("<title>cluster_127</title>");
+    for (const n of [130, 255]) {
+      const err = await rejectionOf(renderIsolated({ type: "scxml", source: chart(n), format: "svg" }, NONE));
+      expect([err.code, err.message]).toEqual(["E_LIMIT", "the drawing nests deeper than 128 levels"]);
+    }
   }, 30000);
 
   test("a png scale over the maximum rejects, and the svg and json pairs take no option", async () => {

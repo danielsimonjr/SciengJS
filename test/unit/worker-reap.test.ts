@@ -98,8 +98,24 @@ describe("runInWorker when the reap of the job fails", () => {
       reapDeps: STUCK,
     });
     expect(out.bytes).toEqual(new Uint8Array([1]));
-    expect(out.warnings?.[0]).toBe("first");
-    expect(out.warnings?.some((text) => text.includes("cleanup of the render job failed") && text.includes("cannot remove the browser profile"))).toBe(true);
+    // The added warning goes before the warnings of the worker, so that the cap of a long list keeps it.
+    expect(out.warnings?.at(-1)).toBe("first");
+    expect(out.warnings?.[0]).toContain("cleanup of the render job failed");
+    expect(out.warnings?.[0]).toContain("cannot remove the browser profile");
+  });
+
+  test("the warning of the reap failure stays after a capped list, and the count of the list stays true", async () => {
+    const texts = Array.from({ length: 100 }, (_, i) => `warning ${i + 1}`);
+    const out = await runInWorker(JOB, {
+      timeoutMs: 5000,
+      maxMemoryMb: 512,
+      reapWaitMs: 600,
+      createWorker: workerThat({ ok: true, warnings: [...texts, "50 more warnings are not shown"] }),
+      reapDeps: STUCK,
+    });
+    expect(out.warnings).toHaveLength(101);
+    expect(out.warnings?.[0]).toContain("cleanup of the render job failed");
+    expect(out.warnings?.slice(1)).toEqual([...texts.slice(0, 99), "51 more warnings are not shown"]);
   });
 
   test("a render that reaps clean has no cause and no added warning", async () => {

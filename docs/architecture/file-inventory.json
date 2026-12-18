@@ -509,7 +509,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 193
+      "loc": 217
     },
     {
       "file": "src/dmn/backend-json.ts",
@@ -915,21 +915,21 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 184
+      "loc": 248
     },
     {
       "file": "src/graph/dot.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 171
+      "loc": 176
     },
     {
       "file": "src/graph/image.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 290
+      "loc": 291
     },
     {
       "file": "src/graph/index.ts",
@@ -1034,7 +1034,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 26
+      "loc": 27
     },
     {
       "file": "src/ipynb/document.ts",
@@ -1083,7 +1083,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 25
+      "loc": 26
     },
     {
       "file": "src/markdown/blocks.ts",
@@ -2616,7 +2616,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 291
+      "loc": 292
     },
     {
       "file": "src/worker/thrown.ts",
@@ -4100,7 +4100,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 102
+      "loc": 117
     },
     {
       "file": "test/unit/bpmn-corpus.test.ts",
@@ -4429,7 +4429,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 137
+      "loc": 151
     },
     {
       "file": "test/unit/cmmn-corpus.test.ts",
@@ -4772,7 +4772,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 218
+      "loc": 285
     },
     {
       "file": "test/unit/graph-dot.test.ts",
@@ -4786,7 +4786,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 163
+      "loc": 169
     },
     {
       "file": "test/unit/graph-large.test.ts",
@@ -5472,7 +5472,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 203
+      "loc": 214
     },
     {
       "file": "test/unit/network-backends.test.ts",
@@ -5878,7 +5878,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 135
+      "loc": 139
     },
     {
       "file": "test/unit/scxml-corpus.test.ts",
@@ -6291,7 +6291,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 138
+      "loc": 167
     },
     {
       "file": "test/unit/warning-text.test.ts",
@@ -6361,7 +6361,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 294
+      "loc": 310
     },
     {
       "file": "test/unit/worker-run.test.ts",

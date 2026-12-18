@@ -10,14 +10,14 @@
 |--------|-------|
 | Total Source Files | 380 |
 | Total Test Files | 395 |
-| Source Files with Tests | 292 |
-| Source Files without Tests | 88 |
-| Coverage (raw, direct-import) | **76.8%** |
+| Source Files with Tests | 293 |
+| Source Files without Tests | 87 |
+| Coverage (raw, direct-import) | **77.1%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 88 source files are not directly imported by any test file:
+The following 87 source files are not directly imported by any test file:
 
 ### bpmn/
 
@@ -72,7 +72,6 @@ The following 88 source files are not directly imported by any test file:
 
 ### graph/
 
-- `src/graph/dot-nesting.ts`
 - `src/graph/index.ts`
 
 ### html/
@@ -298,6 +297,7 @@ The following 88 source files are not directly imported by any test file:
 | `graph/backend-pdf.ts` | `graph-dot-nesting.test.ts` |
 | `graph/backend-png.ts` | `graph-dot-nesting.test.ts`, `graph-png.test.ts`, `svg-stage-png.test.ts` |
 | `graph/backend-svg.ts` | `graph-svg-backend.test.ts`, `structure-json.test.ts` |
+| `graph/dot-nesting.ts` | `graph-dot-nesting.test.ts` |
 | `graph/dot.ts` | `dmn-dot.test.ts`, `graph-corpus.test.ts`, `graph-dot-nesting.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-nop-state.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `network-backends.test.ts`, `raster-warnings.test.ts`, `scxml-dot.test.ts` |
 | `graph/image.ts` | `graph-image.test.ts` |
 | `graph/structure.ts` | `structure-write.test.ts` |
@@ -669,7 +669,7 @@ The following 88 source files are not directly imported by any test file:
 | `unit/geojson-wkt.test.ts` | 3 files |
 | `unit/glb-writer.test.ts` | 2 files |
 | `unit/graph-corpus.test.ts` | 1 files |
-| `unit/graph-dot-nesting.test.ts` | 13 files |
+| `unit/graph-dot-nesting.test.ts` | 14 files |
 | `unit/graph-dot.test.ts` | 2 files |
 | `unit/graph-image.test.ts` | 1 files |
 | `unit/graph-large.test.ts` | 0 files |

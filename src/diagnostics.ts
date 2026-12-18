@@ -151,37 +151,61 @@ export function returnedDiagnostic(diagnostic: Diagnostic): Diagnostic {
   return { ...diagnostic, message: returnedText(diagnostic.message, limit) };
 }
 
+/** The count line of a capped list: `N more warnings are not shown`, or `1 more warning is not shown`. */
+const COUNT_LINE = /^(\d+) more (?:warnings are|warning is) not shown$/;
+
+/** The text of the count line for n removed warnings. */
+const countText = (n: number): string => (n === 1 ? "1 more warning is not shown" : `${n} more warnings are not shown`);
+
 /**
- * Caps the warnings of a list. A list with MAX_RETURNED_WARNINGS + 1 warnings or fewer does not change: a count in place
- * of the last warning does not make the list shorter. A longer list keeps each item that is not a warning, and its first
- * MAX_RETURNED_WARNINGS warnings. Directly after the last kept warning, one item from `countItem` gives the text
- * `N more warnings are not shown`, where N is the number of the warnings that the cap removed. N is 2 or more. A capped
- * list holds MAX_RETURNED_WARNINGS + 1 warnings, so a second pass does not change it.
+ * Caps the warnings of a list. A count line of an earlier cap is not a warning: its number adds to the count, and the
+ * line goes away. A list with MAX_RETURNED_WARNINGS + 1 warnings or fewer and no count line does not change: a count in
+ * place of the last warning does not make the list shorter. Another list keeps each item that is not a warning, and its
+ * first MAX_RETURNED_WARNINGS warnings. Directly after the last kept warning, one item from `countItem` gives the text
+ * `N more warnings are not shown`, where N is the number of the warnings that the caps removed. A capped list holds
+ * MAX_RETURNED_WARNINGS + 1 warnings or fewer, so a second pass does not change it.
  */
-function capped<T>(items: readonly T[], isWarning: (item: T) => boolean, countItem: (text: string) => T): T[] {
+function capped<T>(items: readonly T[], isWarning: (item: T) => boolean, countItem: (text: string) => T, textOf: (item: T) => string): T[] {
   let total = 0;
-  for (const item of items) if (isWarning(item)) total += 1;
-  if (total <= MAX_RETURNED_WARNINGS + 1) return [...items];
+  let earlier = 0;
+  for (const item of items) {
+    if (!isWarning(item)) continue;
+    const count = COUNT_LINE.exec(textOf(item));
+    if (count === null) total += 1;
+    else earlier += Number(count[1]);
+  }
+  if (earlier === 0 && total <= MAX_RETURNED_WARNINGS + 1) return [...items];
+  const keep = Math.min(total, MAX_RETURNED_WARNINGS);
+  const removed = total - keep + earlier;
   const out: T[] = [];
   let kept = 0;
   for (const item of items) {
     if (!isWarning(item)) {
       out.push(item);
-    } else if (kept < MAX_RETURNED_WARNINGS) {
+    } else if (kept < keep && !COUNT_LINE.test(textOf(item))) {
       out.push(item);
       kept += 1;
-      if (kept === MAX_RETURNED_WARNINGS) out.push(countItem(`${total - MAX_RETURNED_WARNINGS} more warnings are not shown`));
+      if (kept === keep) out.push(countItem(countText(removed)));
     }
   }
+  if (keep === 0) out.push(countItem(countText(removed)));
   return out;
 }
 
 /**
- * The warning texts of a render with the cap of the engine. The worker applies it before it posts its result, and the API
- * boundary applies it again after it adds the warnings of a failed cleanup.
+ * The warning texts of a render with the cap of the engine. The worker applies it before it posts its result. The parent
+ * adds the warnings of a failed cleanup with `withAddedWarnings`, and the API boundary applies the cap again.
  */
 export function cappedWarnings(warnings: readonly string[]): string[] {
-  return capped(warnings, () => true, (text) => text);
+  return capped(warnings, () => true, (text) => text, (text) => text);
+}
+
+/**
+ * The warnings of a capped list and the warnings that a later step adds, with the cap of the engine. The added warnings
+ * come first, so that the cap does not remove them, and the count includes the warnings that the earlier cap removed.
+ */
+export function withAddedWarnings(capped: readonly string[], added: readonly string[]): string[] {
+  return cappedWarnings([...added, ...capped]);
 }
 
 /**
@@ -189,5 +213,5 @@ export function cappedWarnings(warnings: readonly string[]): string[] {
  * stays. The count is a `W_STAGE` diagnostic with no line.
  */
 export function cappedDiagnostics(diagnostics: readonly Diagnostic[]): Diagnostic[] {
-  return capped(diagnostics, (diagnostic) => diagnostic.severity === "warning", warningDiagnostic);
+  return capped(diagnostics, (diagnostic) => diagnostic.severity === "warning", warningDiagnostic, (diagnostic) => diagnostic.message);
 }
