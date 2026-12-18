@@ -75,7 +75,7 @@ The codebase is organized into the following modules:
 - **dxf**: 11 files
 - **fits**: 16 files
 - **geojson**: 13 files
-- **graph**: 9 files
+- **graph**: 10 files
 - **html**: 7 files
 - **entry**: 1 file
 - **ipynb**: 9 files
@@ -484,7 +484,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `./dot.ts` | `bpmnToDot` | Import |
 | `./model.ts` | `readBpmn` | Import |
@@ -1342,7 +1342,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `./dot.ts` | `cmmnToDot` | Import |
 | `./model.ts` | `readCmmn` | Import |
 
@@ -1530,7 +1530,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `../options.ts` | `DECISION_MAX, DMN_VIEWS` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `../xml/strict.ts` | `shownName` | Import |
@@ -2356,6 +2356,19 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/graph/dot-nesting.ts` - The nesting scan of a DOT source (design section "The nesting limit of a DOT source"). Graphviz WASM has a small
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../nesting.ts` | `nestingError` | Import |
+
+**Exports:**
+- Functions: `scanDotNesting`
+- Constants: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`
+
+---
+
 ### `src/graph/dot.ts` - The Graphviz module of the engine `nop`, apart from the module of each drawing. The engine `nop` sets a global flag
 
 **Internal Dependencies:**
@@ -2364,13 +2377,14 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe` | Import |
 | `../structure/types.ts` | `GraphStructure` | Import (type-only) |
+| `./dot-nesting.ts` | `scanDotNesting` | Import |
 | `./image.ts` | `stripImageAttributes` | Import |
 | `./structure.ts` | `graphOfDotJson` | Import |
 
 **Exports:**
 - Interfaces: `DotSvgResult`, `DotGraphResult`
 - Types: `LayoutEngine`
-- Functions: `checkDot`, `dotToGraph`, `dotToSvg`
+- Functions: `checkDot`, `dotToGraph`, `dotToSvg`, `modelDotToSvg`
 
 ---
 
@@ -3363,7 +3377,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `./class.ts` | `classToDot, parseClassDiagram` | Import |
 | `./common.ts` | `prepare` | Import |
@@ -4396,7 +4410,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `./dot.ts` | `modelicaToDot` | Import |
 | `./parse.ts` | `parseModelica` | Import |
@@ -4851,7 +4865,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `./dot.ts` | `networkToDot` | Import |
 | `./gexf.ts` | `readGexf` | Import |
 | `./graphml.ts` | `readGraphml` | Import |
@@ -5417,7 +5431,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `./dot.ts` | `scxmlToDot` | Import |
 | `./model.ts` | `readScxml` | Import |
 
@@ -5627,7 +5641,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/dot.ts` | `dotToSvg` | Import |
+| `../graph/dot.ts` | `modelDotToSvg` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `./parse.ts` | `parseSysml` | Import |
 | `./views.ts` | `readSysmlOptions, sysmlToDot` | Import |
@@ -6675,10 +6689,10 @@ The codebase is organized into the following modules:
 | `src/browser/backend-svg-image` | 27 files | 1 file |
 | `src/graph/backend-png` | 8 files | 19 files |
 | `src/mesh/backend-glb` | 12 files | 12 files |
+| `src/nesting` | 1 file | 22 files |
 | `src/structure/types` | 0 files | 23 files |
-| `src/nesting` | 1 file | 21 files |
+| `src/graph/dot` | 6 files | 16 files |
 | `src/browser/render` | 12 files | 9 files |
-| `src/graph/dot` | 5 files | 16 files |
 | `src/structure/write` | 3 files | 18 files |
 | `src/mesh/index` | 20 files | 0 files |
 | `src/mesh/read` | 3 files | 17 files |
@@ -6874,299 +6888,300 @@ graph TD
         N105[backend-pdf]
         N106[backend-png]
         N107[backend-svg]
-        N108[dot]
-        N109[image]
-        N110[index]
-        N111[structure]
-        N112[text]
+        N108[dot-nesting]
+        N109[dot]
+        N110[image]
+        N111[index]
+        N112[structure]
+        N113[text]
     end
 
     subgraph Html
-        N113[address]
-        N114[backend-md]
-        N115[convert]
-        N116[fetch-image]
-        N117[images]
-        N118[index]
-        N119[md]
+        N114[address]
+        N115[backend-md]
+        N116[convert]
+        N117[fetch-image]
+        N118[images]
+        N119[index]
+        N120[md]
     end
 
     subgraph Entry
-        N120[index]
+        N121[index]
     end
 
     subgraph Ipynb
-        N121[ansi]
-        N122[backend-html]
-        N123[backend-md]
-        N124[backend-pdf]
-        N125[document]
-        N126[image]
-        N127[markdown]
-        N128[plan]
-        N129[reader]
+        N122[ansi]
+        N123[backend-html]
+        N124[backend-md]
+        N125[backend-pdf]
+        N126[document]
+        N127[image]
+        N128[markdown]
+        N129[plan]
+        N130[reader]
     end
 
     subgraph Markdown
-        N130[backend-html]
-        N131[backend-pdf]
-        N132[blocks]
-        N133[document]
-        N134[inline-svg]
-        N135[inline]
-        N136[reader]
+        N131[backend-html]
+        N132[backend-pdf]
+        N133[blocks]
+        N134[document]
+        N135[inline-svg]
+        N136[inline]
+        N137[reader]
     end
 
     subgraph Math
-        N137[backend-mathml-pdf]
-        N138[backend-mathml-png]
-        N139[backend-mathml-svg]
-        N140[backend-mathml]
-        N141[backend-pdf]
-        N142[backend-png]
-        N143[backend-svg]
-        N144[font-ranges]
-        N145[index]
-        N146[mathml-draw]
-        N147[...5 more]
+        N138[backend-mathml-pdf]
+        N139[backend-mathml-png]
+        N140[backend-mathml-svg]
+        N141[backend-mathml]
+        N142[backend-pdf]
+        N143[backend-png]
+        N144[backend-svg]
+        N145[font-ranges]
+        N146[index]
+        N147[mathml-draw]
+        N148[...5 more]
     end
 
     subgraph Mermaid
-        N148[backend-json]
-        N149[backend-pdf]
-        N150[backend-png]
-        N151[backend-svg]
-        N152[browser]
-        N153[class]
-        N154[common]
-        N155[diagrams]
-        N156[index]
-        N157[line-reader]
-        N158[...5 more]
+        N149[backend-json]
+        N150[backend-pdf]
+        N151[backend-png]
+        N152[backend-svg]
+        N153[browser]
+        N154[class]
+        N155[common]
+        N156[diagrams]
+        N157[index]
+        N158[line-reader]
+        N159[...5 more]
     end
 
     subgraph Mesh
-        N159[backend-3mf]
-        N160[backend-dfm]
-        N161[backend-dxf]
-        N162[backend-glb]
-        N163[backend-html]
-        N164[backend-json]
-        N165[backend-pdf]
-        N166[backend-png]
-        N167[backend-stl]
-        N168[backend-svg]
-        N169[...39 more]
+        N160[backend-3mf]
+        N161[backend-dfm]
+        N162[backend-dxf]
+        N163[backend-glb]
+        N164[backend-html]
+        N165[backend-json]
+        N166[backend-pdf]
+        N167[backend-png]
+        N168[backend-stl]
+        N169[backend-svg]
+        N170[...39 more]
     end
 
     subgraph Modelica
-        N170[annotation]
-        N171[backend-json]
-        N172[backend-pdf]
-        N173[backend-png]
-        N174[backend-svg]
-        N175[dot]
-        N176[index]
-        N177[layout]
-        N178[parse]
-        N179[render]
-        N180[...2 more]
+        N171[annotation]
+        N172[backend-json]
+        N173[backend-pdf]
+        N174[backend-png]
+        N175[backend-svg]
+        N176[dot]
+        N177[index]
+        N178[layout]
+        N179[parse]
+        N180[render]
+        N181[...2 more]
     end
 
     subgraph Molecule
-        N181[backend-json]
-        N182[bonds]
-        N183[build]
-        N184[cell]
-        N185[elements]
-        N186[index]
-        N187[model]
-        N188[read-cif]
-        N189[read-pdb]
-        N190[read-xyz]
-        N191[...3 more]
+        N182[backend-json]
+        N183[bonds]
+        N184[build]
+        N185[cell]
+        N186[elements]
+        N187[index]
+        N188[model]
+        N189[read-cif]
+        N190[read-pdb]
+        N191[read-xyz]
+        N192[...3 more]
     end
 
     subgraph Network
-        N192[backend-json]
-        N193[backend-pdf]
-        N194[backend-png]
-        N195[backend-svg]
-        N196[dot]
-        N197[gexf]
-        N198[graphml]
-        N199[index]
-        N200[labels]
-        N201[model]
-        N202[...3 more]
+        N193[backend-json]
+        N194[backend-pdf]
+        N195[backend-png]
+        N196[backend-svg]
+        N197[dot]
+        N198[gexf]
+        N199[graphml]
+        N200[index]
+        N201[labels]
+        N202[model]
+        N203[...3 more]
     end
 
     subgraph Newick
-        N203[backend-json]
-        N204[backend-pdf]
-        N205[backend-png]
-        N206[backend-svg]
-        N207[draw]
-        N208[index]
-        N209[reader]
-        N210[render]
+        N204[backend-json]
+        N205[backend-pdf]
+        N206[backend-png]
+        N207[backend-svg]
+        N208[draw]
+        N209[index]
+        N210[reader]
+        N211[render]
     end
 
     subgraph Plot
-        N211[backend-html]
-        N212[backend-json]
-        N213[backend-pdf]
-        N214[backend-png]
-        N215[backend-svg]
-        N216[control]
-        N217[index]
-        N218[jcamp]
-        N219[plotter]
-        N220[reader]
-        N221[...4 more]
+        N212[backend-html]
+        N213[backend-json]
+        N214[backend-pdf]
+        N215[backend-png]
+        N216[backend-svg]
+        N217[control]
+        N218[index]
+        N219[jcamp]
+        N220[plotter]
+        N221[reader]
+        N222[...4 more]
     end
 
     subgraph Raster
-        N222[index]
-        N223[warnings]
+        N223[index]
+        N224[warnings]
     end
 
     subgraph Scxml
-        N224[backend-json]
-        N225[backend-pdf]
-        N226[backend-png]
-        N227[backend-svg]
-        N228[dot]
-        N229[index]
-        N230[model]
-        N231[render]
-        N232[structure]
+        N225[backend-json]
+        N226[backend-pdf]
+        N227[backend-png]
+        N228[backend-svg]
+        N229[dot]
+        N230[index]
+        N231[model]
+        N232[render]
+        N233[structure]
     end
 
     subgraph Structure
-        N233[schemas]
-        N234[types]
-        N235[write]
+        N234[schemas]
+        N235[types]
+        N236[write]
     end
 
     subgraph Svg
-        N236[safe]
+        N237[safe]
     end
 
     subgraph Sysml
-        N237[backend-json]
-        N238[backend-pdf]
-        N239[backend-png]
-        N240[backend-svg]
-        N241[index]
-        N242[parse]
-        N243[render]
-        N244[structure]
-        N245[tokens]
-        N246[views]
+        N238[backend-json]
+        N239[backend-pdf]
+        N240[backend-png]
+        N241[backend-svg]
+        N242[index]
+        N243[parse]
+        N244[render]
+        N245[structure]
+        N246[tokens]
+        N247[views]
     end
 
     subgraph Tex
-        N247[backend-pdf]
-        N248[backend-png]
-        N249[backend-svg]
-        N250[bundles]
-        N251[detect]
-        N252[dvi]
-        N253[fontmap]
-        N254[host]
-        N255[index]
-        N256[preamble]
-        N257[...8 more]
+        N248[backend-pdf]
+        N249[backend-png]
+        N250[backend-svg]
+        N251[bundles]
+        N252[detect]
+        N253[dvi]
+        N254[fontmap]
+        N255[host]
+        N256[index]
+        N257[preamble]
+        N258[...8 more]
     end
 
     subgraph Vcd
-        N258[backend-json]
-        N259[backend-pdf]
-        N260[backend-png]
-        N261[backend-svg]
-        N262[index]
-        N263[reader]
-        N264[render]
-        N265[sample]
-        N266[structure]
+        N259[backend-json]
+        N260[backend-pdf]
+        N261[backend-png]
+        N262[backend-svg]
+        N263[index]
+        N264[reader]
+        N265[render]
+        N266[sample]
+        N267[structure]
     end
 
     subgraph Wavedrom
-        N267[annotations]
-        N268[backend-pdf]
-        N269[backend-png]
-        N270[backend-svg]
-        N271[draw]
-        N272[index]
-        N273[overlay]
-        N274[reader]
-        N275[render]
+        N268[annotations]
+        N269[backend-pdf]
+        N270[backend-png]
+        N271[backend-svg]
+        N272[draw]
+        N273[index]
+        N274[overlay]
+        N275[reader]
+        N276[render]
     end
 
     subgraph Worker
-        N276[entry]
-        N277[heap-flags]
-        N278[protocol]
-        N279[run]
-        N280[thrown]
-        N281[wasm-limit]
+        N277[entry]
+        N278[heap-flags]
+        N279[protocol]
+        N280[run]
+        N281[thrown]
+        N282[wasm-limit]
     end
 
     subgraph Xml
-        N282[strict]
+        N283[strict]
     end
 
     subgraph Trials/t1-graph
-        N283[compare-layout.mjs]
-        N284[make-sources.mjs]
-        N285[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N284[compare-layout.mjs]
+        N285[make-sources.mjs]
         N286[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N287[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N287[index.cjs]
+        N288[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N288[pinned.js]
-        N289[measure.mjs]
+        N289[pinned.js]
+        N290[measure.mjs]
     end
 
     subgraph Trials/t7-universal-fit
-        N290[check]
-        N291[core]
-        N292[gen-cad]
-        N293[gen-opts]
-        N294[gen]
-        N295[keys]
-        N296[mappings]
-        N297[sanity]
-        N298[stats]
-        N299[v]
-        N300[...1 more]
+        N291[check]
+        N292[core]
+        N293[gen-cad]
+        N294[gen-opts]
+        N295[gen]
+        N296[keys]
+        N297[mappings]
+        N298[sanity]
+        N299[stats]
+        N300[v]
+        N301[...1 more]
     end
 
     N0 --> N5
-    N11 --> N152
-    N11 --> N112
-    N11 --> N278
+    N11 --> N153
+    N11 --> N113
+    N11 --> N279
     N11 --> N18
     N12 --> N106
-    N12 --> N112
-    N12 --> N278
+    N12 --> N113
+    N12 --> N279
     N12 --> N18
-    N13 --> N278
-    N13 --> N112
+    N13 --> N279
+    N13 --> N113
     N13 --> N18
-    N14 --> N282
+    N14 --> N283
     N14 --> N17
-    N15 --> N112
+    N15 --> N113
     N15 --> N17
-    N16 --> N282
+    N16 --> N283
     N16 --> N17
     N16 --> N14
     N16 --> N19
@@ -7174,43 +7189,43 @@ graph TD
     N16 --> N18
     N17 --> N5
     N17 --> N14
-    N17 --> N282
-    N18 --> N108
-    N18 --> N236
+    N17 --> N283
+    N18 --> N109
+    N18 --> N237
     N18 --> N15
     N18 --> N17
     N18 --> N19
-    N19 --> N236
+    N19 --> N237
     N19 --> N14
     N19 --> N17
-    N20 --> N278
+    N20 --> N279
     N20 --> N27
-    N21 --> N278
+    N21 --> N279
     N21 --> N27
     N22 --> N106
-    N22 --> N112
+    N22 --> N113
     N22 --> N5
-    N22 --> N152
-    N22 --> N154
-    N22 --> N278
+    N22 --> N153
+    N22 --> N155
+    N22 --> N279
     N22 --> N27
     N22 --> N107
-    N22 --> N151
-    N22 --> N143
-    N22 --> N249
-    N22 --> N215
+    N22 --> N152
+    N22 --> N144
+    N22 --> N250
+    N22 --> N216
     N22 --> N45
-    N22 --> N240
-    N22 --> N270
-    N22 --> N261
+    N22 --> N241
+    N22 --> N271
+    N22 --> N262
     N22 --> N13
-    N22 --> N227
+    N22 --> N228
     N22 --> N54
-    N22 --> N174
-    N22 --> N206
+    N22 --> N175
+    N22 --> N207
     N22 --> N64
-    N22 --> N139
-    N22 --> N195
+    N22 --> N140
+    N22 --> N196
     N22 --> N96
     N22 --> N74
     N23 --> N5
@@ -7220,8 +7235,8 @@ graph TD
     N26 --> N25
     N27 --> N5
     N31 --> N5
-    N31 --> N235
-    N31 --> N278
+    N31 --> N236
+    N31 --> N279
     N31 --> N35
     N31 --> N36
     N31 --> N37
@@ -7234,17 +7249,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 955 |
+| Total Source Files | 957 |
 | Subsystems | 39 |
-| Total Lines of Code | 141737 |
-| Total Exports | 3018 |
+| Total Lines of Code | 142165 |
+| Total Exports | 3022 |
 | Total Re-exports | 850 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1045 |
+| Total Functions | 1047 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
-| Type-only Imports | 368 |
+| Type-only Imports | 369 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |

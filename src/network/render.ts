@@ -1,4 +1,4 @@
-import { dotToSvg } from "../graph/dot.ts";
+import { modelDotToSvg } from "../graph/dot.ts";
 import { networkToDot } from "./dot.ts";
 import { readGexf } from "./gexf.ts";
 import { readGraphml } from "./graphml.ts";
@@ -32,6 +32,6 @@ export async function renderNetworkSvg(format: NetworkFormat, source: string, op
   const labelAttribute = selectLabel(graph, settings.label);
   checkLayoutLimits(graph.nodeCount, graph.edges.length, settings.layout);
   const written = networkToDot(graph, { layout: settings.layout, labelAttribute, rankdir: settings.rankdir });
-  const drawn = await dotToSvg(written.dot, undefined, settings.layout);
+  const drawn = await modelDotToSvg(written.dot, settings.layout);
   return { svg: drawn.svg, warnings: [...graph.warnings, ...written.warnings, ...drawn.warnings] };
 }

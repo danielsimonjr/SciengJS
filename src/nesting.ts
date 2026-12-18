@@ -7,10 +7,14 @@ import { RenderError } from "./errors.ts";
  */
 export const MAX_NESTING = 256;
 
-/** The E_LIMIT error of a source that nests deeper than MAX_NESTING. The text names the construct and the bound. The position is the line and the column of the construct that passes the bound, when the caller knows them. */
-export function nestingError(what: string, line?: number, column?: number): RenderError {
+/**
+ * The E_LIMIT error of a source that nests deeper than its bound: MAX_NESTING, or the bound that the caller gives. The
+ * text names the construct and the bound. The position is the line and the column of the construct that passes the
+ * bound, when the caller knows them.
+ */
+export function nestingError(what: string, line?: number, column?: number, bound: number = MAX_NESTING): RenderError {
   const position = line === undefined ? {} : column === undefined ? { line } : { line, column };
-  return new RenderError("E_LIMIT", `the ${what} nests deeper than ${MAX_NESTING} levels`, position);
+  return new RenderError("E_LIMIT", `the ${what} nests deeper than ${bound} levels`, position);
 }
 
 /** The text of the RangeError that V8 and JavaScriptCore throw when the call stack is full. */

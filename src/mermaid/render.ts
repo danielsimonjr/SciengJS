@@ -1,4 +1,4 @@
-import { dotToSvg } from "../graph/dot.ts";
+import { modelDotToSvg } from "../graph/dot.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import { classToDot, parseClassDiagram } from "./class.ts";
 import { prepare } from "./common.ts";
@@ -19,11 +19,11 @@ export interface MermaidSvg {
 export async function renderMermaidSvg(source: string, options: Record<string, unknown>): Promise<MermaidSvg> {
   const src = prepare(source, options);
   if (src.kind === "class") {
-    const dot = await dotToSvg(classToDot(parseClassDiagram(src)));
+    const dot = await modelDotToSvg(classToDot(parseClassDiagram(src)));
     return { svg: dot.svg, warnings: [...src.warnings, ...dot.warnings] };
   }
   if (src.kind === "state") {
-    const dot = await dotToSvg(stateToDot(parseStateDiagram(src)));
+    const dot = await modelDotToSvg(stateToDot(parseStateDiagram(src)));
     return { svg: dot.svg, warnings: [...src.warnings, ...dot.warnings] };
   }
   const clean = sanitizeSvg(layoutSequence(parseSequenceDiagram(src)));

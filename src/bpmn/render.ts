@@ -1,4 +1,4 @@
-import { dotToSvg } from "../graph/dot.ts";
+import { modelDotToSvg } from "../graph/dot.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import { bpmnToDot } from "./dot.ts";
 import { readBpmn } from "./model.ts";
@@ -18,7 +18,7 @@ export interface BpmnSvg {
 export async function renderBpmnSvg(source: string): Promise<BpmnSvg> {
   const model = readBpmn(source);
   if (model.diagram === undefined) {
-    const dot = await dotToSvg(bpmnToDot(model));
+    const dot = await modelDotToSvg(bpmnToDot(model));
     return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings] };
   }
   const drawing = drawBpmn(model);

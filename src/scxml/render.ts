@@ -1,4 +1,4 @@
-import { dotToSvg } from "../graph/dot.ts";
+import { modelDotToSvg } from "../graph/dot.ts";
 import { scxmlToDot } from "./dot.ts";
 import { readScxml } from "./model.ts";
 
@@ -14,6 +14,6 @@ export interface ScxmlSvg {
  */
 export async function renderScxmlSvg(source: string): Promise<ScxmlSvg> {
   const model = readScxml(source);
-  const dot = await dotToSvg(scxmlToDot(model));
+  const dot = await modelDotToSvg(scxmlToDot(model));
   return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings] };
 }

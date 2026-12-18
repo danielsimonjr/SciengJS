@@ -1188,7 +1188,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -4011,7 +4011,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -4603,7 +4603,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -7482,6 +7482,32 @@
           "render"
         ]
       },
+      "src/graph/dot-nesting.ts": {
+        "description": "The nesting scan of a DOT source (design section \"The nesting limit of a DOT source\"). Graphviz WASM has a small",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DOT_MAX_NESTING",
+          "DOT_MAX_RECORD_NESTING",
+          "scanDotNesting"
+        ],
+        "functions": [
+          "scanDotNesting"
+        ],
+        "constants": [
+          "DOT_MAX_NESTING",
+          "DOT_MAX_RECORD_NESTING"
+        ]
+      },
       "src/graph/dot.ts": {
         "description": "The Graphviz module of the engine `nop`, apart from the module of each drawing. The engine `nop` sets a global flag",
         "externalDependencies": [],
@@ -7509,6 +7535,12 @@
             "typeOnly": true
           },
           {
+            "file": "./dot-nesting.ts",
+            "imports": [
+              "scanDotNesting"
+            ]
+          },
+          {
             "file": "./image.ts",
             "imports": [
               "stripImageAttributes"
@@ -7525,7 +7557,8 @@
         "exports": [
           "checkDot",
           "dotToGraph",
-          "dotToSvg"
+          "dotToSvg",
+          "modelDotToSvg"
         ],
         "interfaces": [
           "DotSvgResult",
@@ -7534,7 +7567,8 @@
         "functions": [
           "checkDot",
           "dotToGraph",
-          "dotToSvg"
+          "dotToSvg",
+          "modelDotToSvg"
         ]
       },
       "src/graph/image.ts": {
@@ -10742,7 +10776,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -14047,7 +14081,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -15614,7 +15648,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -17390,7 +17424,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -17970,7 +18004,7 @@
           {
             "file": "../graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ]
           },
           {
@@ -21276,6 +21310,7 @@
         "src/graph/backend-pdf.ts",
         "src/graph/backend-png.ts",
         "src/graph/backend-svg.ts",
+        "src/graph/dot-nesting.ts",
         "src/graph/dot.ts",
         "src/graph/image.ts",
         "src/graph/index.ts",

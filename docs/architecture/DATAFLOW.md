@@ -25,14 +25,14 @@
 1. The registry names the backend `graph/viz+raster/resvg` for `dot` to `png`. The module is `src/graph/backend-png.ts`.
 2. The backend checks the options. Only `scale` is allowed. The scale is a finite number above zero.
 3. The backend reads the raster font. It reads the file named by `rasterFont`, or the bundled font. A file that cannot be read rejects the render. A file with no font signature also rejects the render.
-4. `dotToSvg` in `src/graph/dot.ts` removes each `image` attribute and reports one warning for each. It renders the source with the viz library. It then removes each SVG image element of the output.
+4. `dotToSvg` in `src/graph/dot.ts` removes each `image` attribute and reports one warning for each. The nesting scan of `src/graph/dot-nesting.ts` rejects a deep source with `E_LIMIT`. It renders the source with the viz library. It then removes each SVG image element of the output.
 5. `svgToPng` in `src/raster/index.ts` loads resvg once for the process. It checks the pixel buffer against `maxMemoryMb` before it renders. It renders the SVG at the scale and returns the PNG bytes.
 
 ## A Mermaid render
 
 1. The registry names the backend `mermaid/native` for `mermaid` to `svg`. The module is `src/mermaid/backend-svg.ts`. For `mermaid` to `png`, the registry names `mermaid/native+raster/resvg`. The module is `src/mermaid/backend-png.ts`.
 2. `prepare` in `src/mermaid/common.ts` reads the front matter, the directives and the comment lines. It reads the header line. A type that the native layouts do not draw rejects with `E_UNSUPPORTED`. It reads the option `lenient`. Any other option rejects with `E_INPUT`.
-3. A class diagram goes to `parseClassDiagram` and `classToDot`. A state diagram goes to `parseStateDiagram` and `stateToDot`. Each DOT source goes to `dotToSvg` in `src/graph/dot.ts`.
+3. A class diagram goes to `parseClassDiagram` and `classToDot`. A state diagram goes to `parseStateDiagram` and `stateToDot`. Each DOT source goes to `modelDotToSvg` in `src/graph/dot.ts`.
 4. A sequence diagram goes to `parseSequenceDiagram`. `layoutSequence` in `src/mermaid/sequence-layout.ts` writes the SVG. The viz library does not run for a sequence diagram.
 5. A line outside the grammar rejects the render with `E_INPUT` in strict mode. In lenient mode, the parser skips the line and adds one warning.
 6. The PNG backend renders the SVG with `svgDocumentToPng` in `src/graph/backend-png.ts`. The PNG backend uses the same font rule as the DOT render.
@@ -41,7 +41,7 @@
 ## The SVG sanitiser
 
 1. A stage builds SVG text. It escapes each text that comes from the source with `escapeXml` or `xmlSafe` of `src/svg/safe.ts`. A character that XML 1.0 forbids becomes U+FFFD.
-2. Five render paths pass the SVG text through `sanitizeSvg`. The paths are `dotToSvg` of `src/graph/dot.ts` and the sequence render of `src/mermaid/render.ts`. The other paths are the browser route of `src/mermaid/backend-svg.ts`, the plotter of `src/plot/plotter.ts` and `renderTex` of `src/tex/render.ts`. The sysml stage reaches `sanitizeSvg` through `dotToSvg`.
+2. Five render paths pass the SVG text through `sanitizeSvg`. The paths are `drawDot` of `src/graph/dot.ts`, under `dotToSvg` and `modelDotToSvg`, and the sequence render of `src/mermaid/render.ts`. The other paths are the browser route of `src/mermaid/backend-svg.ts`, the plotter of `src/plot/plotter.ts` and `renderTex` of `src/tex/render.ts`. The sysml stage reaches `sanitizeSvg` through `modelDotToSvg`.
 3. `sanitizeSvg` reads the text as strict XML 1.0. A text that is not well-formed rejects with `E_INPUT`. A root other than `svg` and a DOCTYPE with an internal subset also reject.
 4. It keeps the elements, attributes, links, resource references and CSS of its allow-lists. A link is http, https, mailto, a fragment or a relative path. A resource reference is a fragment, or a png, jpeg, gif or webp data URL on an `image` element. A CSS `url()` names a fragment.
 5. `sanitizeSvg` removes anything else and adds one warning for each removal. The removed parts include an element outside the list, with its content, and an `on*` attribute. The sanitiser also removes an unsafe `style` and a processing instruction other than the XML declaration.

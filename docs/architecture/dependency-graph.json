@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 955,
+    "totalFiles": 957,
     "totalModules": 3,
-    "totalExports": 3018
+    "totalExports": 3022
   },
   "modules": {
     "tools": {
@@ -1357,7 +1357,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -3695,7 +3695,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -4408,7 +4408,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -6828,6 +6828,24 @@
           "render"
         ]
       },
+      "src/graph/dot-nesting.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/nesting.ts",
+            "imports": [
+              "nestingError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "DOT_MAX_NESTING",
+          "DOT_MAX_RECORD_NESTING",
+          "scanDotNesting"
+        ]
+      },
       "src/graph/dot.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -6856,6 +6874,13 @@
             "typeOnly": true
           },
           {
+            "file": "src/graph/dot-nesting.ts",
+            "imports": [
+              "scanDotNesting"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/graph/image.ts",
             "imports": [
               "stripImageAttributes"
@@ -6876,7 +6901,8 @@
           "checkDot",
           "DotGraphResult",
           "dotToGraph",
-          "dotToSvg"
+          "dotToSvg",
+          "modelDotToSvg"
         ]
       },
       "src/graph/image.ts": {
@@ -9397,7 +9423,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -12239,7 +12265,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -13572,7 +13598,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -15318,7 +15344,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -15805,7 +15831,7 @@
           {
             "file": "src/graph/dot.ts",
             "imports": [
-              "dotToSvg"
+              "modelDotToSvg"
             ],
             "typeOnly": false
           },
@@ -28362,6 +28388,69 @@
         ],
         "exports": []
       },
+      "test/unit/graph-dot-nesting.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "check",
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "checkDot",
+              "dotToGraph",
+              "dotToSvg",
+              "modelDotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/backend-pdf.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/backend-png.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/rejections.ts",
+            "imports": [
+              "rejectionOf",
+              "resolved"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/graph-dot.test.ts": {
         "externalDependencies": [
           "@viz-js/viz",
@@ -38903,21 +38992,21 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 955,
-    "totalSourceFiles": 955,
+    "totalTypeScriptFiles": 957,
+    "totalSourceFiles": 957,
     "totalModules": 3,
-    "totalLinesOfCode": 141737,
-    "totalExports": 3018,
-    "entryRoots": 361,
-    "reachableFiles": 362,
+    "totalLinesOfCode": 142165,
+    "totalExports": 3022,
+    "entryRoots": 362,
+    "reachableFiles": 363,
     "dormantFiles": 18,
     "orphanedFiles": 18,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 3,
-    "totalTypeOnlyImports": 368,
+    "totalTypeOnlyImports": 369,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 150,
+    "unusedExportsCount": 151,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
@@ -38925,10 +39014,10 @@
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
     "totalInterfaces": 503,
-    "totalFunctions": 1045,
+    "totalFunctions": 1047,
     "totalTypeGuards": 24,
     "totalEnums": 0,
-    "totalConstants": 480,
+    "totalConstants": 482,
     "totalReExports": 850
   },
   "reachability": {
@@ -39065,6 +39154,7 @@
       "src/graph/backend-pdf.ts",
       "src/graph/backend-png.ts",
       "src/graph/backend-svg.ts",
+      "src/graph/dot-nesting.ts",
       "src/graph/dot.ts",
       "src/graph/image.ts",
       "src/graph/structure.ts",
@@ -39295,7 +39385,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 362,
+    "reachableCount": 363,
     "dormantCount": 18,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

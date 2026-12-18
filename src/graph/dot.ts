@@ -1,6 +1,7 @@
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../svg/safe.ts";
 import type { GraphStructure } from "../structure/types.ts";
+import { scanDotNesting } from "./dot-nesting.ts";
 import { stripImageAttributes } from "./image.ts";
 import { graphOfDotJson } from "./structure.ts";
 
@@ -57,13 +58,18 @@ interface VizMessage {
   message: string;
 }
 
-/** The text that Graphviz reads, and the warnings of the steps before Graphviz. */
-function prepareDot(source: string): { text: string; warnings: string[] } {
+/**
+ * The text that Graphviz reads, and the warnings of the steps before Graphviz. For a source of the user, the nesting
+ * scan then reads that text and rejects a deep source with E_LIMIT. The DOT text that a stage writes from its model
+ * skips the scan, because the reader of the stage bounds the nesting of the model.
+ */
+function prepareDot(source: string, scan: boolean): { text: string; warnings: string[] } {
   const warnings: string[] = [];
   const safe = xmlSafe(source);
   if (safe !== source) warnings.push(FORBIDDEN_CHAR_WARNING);
   const stripped = stripImageAttributes(safe);
   for (const removed of stripped.removed) warnings.push(removalWarning(removed.key, removed.line, removed.file));
+  if (scan) scanDotNesting(stripped.source);
   return { text: stripped.source, warnings };
 }
 
@@ -88,11 +94,12 @@ const NO_LAYOUT_MESSAGE = /has no position$|^as required by the -n flag$/;
 
 /**
  * Checks a DOT source with the parser of Graphviz and returns the warnings. The engine `nop` does no layout, so the
- * cost of the check does not grow with the cost of a layout. A syntax error rejects with E_INPUT, as in a render. The
+ * cost of the check does not grow with the cost of a layout. A source that nests deeper than its bounds rejects with
+ * E_LIMIT before Graphviz runs, as in a render. A syntax error rejects with E_INPUT, as in a render. The
  * parser stops at its first error. A warning that only a layout gives, for example an unknown arrow type, is not found.
  */
 export async function checkDot(source: string, getViz: () => Promise<Viz> = nopInstance): Promise<string[]> {
-  const { text, warnings } = prepareDot(source);
+  const { text, warnings } = prepareDot(source, true);
   const viz = await getViz();
   const result = viz.render(text, { format: "canon", engine: "nop" });
   if (result.status === "failure") throw failure(result.errors);
@@ -116,11 +123,11 @@ export interface DotGraphResult {
  * Reads a DOT source as a graph: its nodes, its edges and its subgraphs. Graphviz parses the source with the engine
  * `nop`, which does no layout, and writes its `dot_json` format. The function maps that text to the graph schema. The
  * source goes through the same steps as before a drawing, so the removed attributes and the warnings are the same.
- * A syntax error rejects with E_INPUT. A warning that only a layout gives is not found, and a warning about the width
- * of a character is dropped.
+ * A source that nests deeper than its bounds rejects with E_LIMIT before Graphviz runs. A syntax error rejects with
+ * E_INPUT. A warning that only a layout gives is not found, and a warning about the width of a character is dropped.
  */
 export async function dotToGraph(source: string, getViz: () => Promise<Viz> = nopInstance): Promise<DotGraphResult> {
-  const { text, warnings } = prepareDot(source);
+  const { text, warnings } = prepareDot(source, true);
   const viz = await getViz();
   const result = viz.render(text, { format: "dot_json", engine: "nop" });
   if (result.status === "failure") throw failure(result.errors);
@@ -130,14 +137,9 @@ export async function dotToGraph(source: string, getViz: () => Promise<Viz> = no
   return { graph: graphOfDotJson(result.output), warnings };
 }
 
-/**
- * Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and
- * stylesheet attributes and unsafe font names are removed before layout, and the SVG goes through the output sanitiser.
- * A syntax error rejects with E_INPUT. The viz instance is a parameter so that a test can fail it. The layout engine is
- * `dot`, and only the network stage passes another engine.
- */
-export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizInstance, engine: LayoutEngine = "dot"): Promise<DotSvgResult> {
-  const { text, warnings } = prepareDot(source);
+/** Draws the text of a DOT source with Graphviz, then sanitises the SVG. The nesting scan runs when `scan` is true. */
+async function drawDot(source: string, getViz: () => Promise<Viz>, engine: LayoutEngine, scan: boolean): Promise<DotSvgResult> {
+  const { text, warnings } = prepareDot(source, scan);
   const viz = await getViz();
   const result = viz.render(text, { format: "svg", engine });
   if (result.status === "failure") throw failure(result.errors);
@@ -146,4 +148,24 @@ export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizI
   const clean = sanitizeSvg(result.output);
   for (const warning of clean.warnings) if (!warnings.includes(warning)) warnings.push(warning);
   return { svg: clean.svg, warnings };
+}
+
+/**
+ * Renders a DOT source to SVG with the viz library. Each character that XML 1.0 forbids becomes U+FFFD first. Image and
+ * stylesheet attributes and unsafe font names are removed before layout, and the SVG goes through the output sanitiser.
+ * A source that nests deeper than its bounds rejects with E_LIMIT before Graphviz runs. A syntax error rejects with
+ * E_INPUT. The viz instance is a parameter so that a test can fail it. The layout engine is `dot`, and only the network
+ * stage passes another engine.
+ */
+export async function dotToSvg(source: string, getViz: () => Promise<Viz> = vizInstance, engine: LayoutEngine = "dot"): Promise<DotSvgResult> {
+  return drawDot(source, getViz, engine, true);
+}
+
+/**
+ * Renders the DOT text that a stage writes from its model, as `dotToSvg` does but with no nesting scan. The reader of
+ * each such stage bounds the nesting of its model (invariant I3). The design section "The nesting limit of a DOT
+ * source" gives the measured margin of that bound.
+ */
+export async function modelDotToSvg(source: string, engine: LayoutEngine = "dot"): Promise<DotSvgResult> {
+  return drawDot(source, vizInstance, engine, false);
 }

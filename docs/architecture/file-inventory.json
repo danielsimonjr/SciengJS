@@ -1,8 +1,8 @@
 {
-  "totalFiles": 956,
+  "totalFiles": 957,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 362,
+    "build-entry": 363,
     "test-only": 0,
     "orphan": 18,
     "test": 527,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 380,
+    "src": 381,
     "tests": 527
   },
   "byPackage": {
     "(root)": 594,
-    "@danielsimonjr/sciengjs": 362
+    "@danielsimonjr/sciengjs": 363
   },
   "files": [
     {
@@ -911,11 +911,18 @@
       "loc": 14
     },
     {
+      "file": "src/graph/dot-nesting.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 184
+    },
+    {
       "file": "src/graph/dot.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 149
+      "loc": 171
     },
     {
       "file": "src/graph/image.ts",
@@ -1846,7 +1853,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 28
+      "loc": 32
     },
     {
       "file": "src/network/backend-json.ts",
@@ -2238,7 +2245,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 627
+      "loc": 591
     },
     {
       "file": "src/sysml/backend-json.ts",
@@ -3984,13 +3991,6 @@
       "loc": 171
     },
     {
-      "file": "test/support/xml-label.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 14
-    },
-    {
       "file": "test/support/xml-wellformed.ts",
       "package": "(root)",
       "area": "tests",
@@ -4733,6 +4733,13 @@
       "loc": 47
     },
     {
+      "file": "test/unit/graph-dot-nesting.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 218
+    },
+    {
       "file": "test/unit/graph-dot.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -4835,7 +4842,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 237
+      "loc": 209
     },
     {
       "file": "test/unit/image-formats.test.ts",
@@ -5913,14 +5920,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 274
+      "loc": 224
     },
     {
       "file": "test/unit/svg-sanitize.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 581
+      "loc": 453
     },
     {
       "file": "test/unit/svg-stage-png.test.ts",
@@ -6109,7 +6116,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 107
+      "loc": 105
     },
     {
       "file": "test/unit/tex-tfm.test.ts",

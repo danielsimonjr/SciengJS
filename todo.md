@@ -1,5 +1,8 @@
 # TODO
 
+- [x] DOT nesting limit (issue 285). A scan before Graphviz counts the subgraphs, the HTML elements and the record fields. A deeper source rejects with `E_LIMIT` at the position of its brace or element. The bounds are 100 and 1000 levels. A binary search on Bun and Node found the failure depths. The DOT text of the other stages skips the scan. 22 of the 26 new tests failed first. The other 4 tests guard the text that adds no level. The 46 new mutants are killed, and 2 stale mutant texts follow the new call.
+- five-axis (DOT nesting limit). Speed: one linear scan before Graphviz. Stability: a source with more than 100 nested subgraphs now rejects. Reliability: no deep source reaches Graphviz, so the module memory stays sound. Security: a deep source no longer gives a WASM trap or a wrong output. Maintainability: one scan module, one flag in the shared preparation and 26 tests.
+
 - [x] USD identifiers in linear time (issue 294). The `usda` and `usdz` writers keep a map beside each set of used identifiers. The map gives the next number to try for each base name. The identifiers stay the same. A property test compares the new function with the old search on random names. Three new tests failed first. The 8 new mutants are killed, and u-33 follows the new code.
 - five-axis (USD identifiers in linear time). Speed: `glb` to `usda` with 33000 meshes of one name takes 0.9 s, not 203.7 s. Stability: each USD output of the corpus keeps its bytes. Reliability: a test counts the set lookups of 10000 names. Security: a model of many meshes of one name no longer reaches the time limit. Maintainability: one map for each parent and five tests.
 

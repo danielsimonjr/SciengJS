@@ -593,6 +593,8 @@
       "scaleBar"
     ],
     "graph": [
+      "DOT_MAX_NESTING",
+      "DOT_MAX_RECORD_NESTING",
       "DotGraphResult",
       "DotSvgResult",
       "LayoutEngine",
@@ -602,11 +604,13 @@
       "escapeDot",
       "escapeRecord",
       "graphOfDotJson",
+      "modelDotToSvg",
       "readCappedScale",
       "readScale",
       "render",
       "renderPng",
       "renderSvgStageToPng",
+      "scanDotNesting",
       "sourceText",
       "stripImageAttributes",
       "svgDocumentToPng"
