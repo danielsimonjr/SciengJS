@@ -21,6 +21,7 @@ import {
   loadRequirements,
   readBundleUrl,
   readTarEntries,
+  registryViewArgs,
   runGuard,
 } from "../../scripts/release-guard.mjs";
 
@@ -844,4 +845,23 @@ describe("--build-only makes no network call", () => {
     expect(spawned.length).toBeGreaterThan(0);
     for (const command of spawned) expect(command).toMatch(/^npm pack --dry-run /);
   }, 120000);
+});
+
+describe("the reads of the registry", () => {
+  // npm can serve its cached copy of the registry entry for some minutes. A read just after a publish must not see
+  // the copy from before the publish, so every read asks the registry again.
+  test("each read asks the registry again and prints errors only", () => {
+    const reads = [
+      registryViewArgs("@danielsimonjr/sciengjs", "versions", true),
+      registryViewArgs("@danielsimonjr/sciengjs@1.3.2", "dist", true),
+      registryViewArgs("@danielsimonjr/sciengjs", "dist-tags.latest", false),
+    ];
+    for (const args of reads) {
+      expect(args.slice(0, 1)).toEqual(["view"]);
+      expect(args).toContain("--prefer-online");
+      expect(args).toContain("--loglevel=error");
+    }
+    expect(reads[0]).toEqual(["view", "@danielsimonjr/sciengjs", "versions", "--json", "--prefer-online", "--loglevel=error"]);
+    expect(reads[2]).not.toContain("--json");
+  });
 });
