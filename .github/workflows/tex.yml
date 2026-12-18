@@ -167,6 +167,11 @@ jobs:
           for b in /usr/bin/google-chrome "C:/Program Files/Google/Chrome/Application/chrome.exe" "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; do
             if [ -e "$b" ]; then export SCIENG_BROWSER="$b"; break; fi
           done
+          # The first browser start of a fresh runner can use most of the time budget of a test. This one start pays
+          # that cost before the tests, and its times go into the job summary. No time limit changes.
+          if [ -n "${SCIENG_BROWSER:-}" ]; then
+            bun scripts/browser-soak.mjs --starts=1 --label="warm-up" --summary="$GITHUB_STEP_SUMMARY"
+          fi
           SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/tex-special-markup.test.ts
           # The lifetime gate: a tikz to pdf render that ends at a time limit leaves no browser process and no folder.
           SCIENG_TEX_BUNDLE_DIR=.tex-build/bundles bun test test/integration/browser-lifetime.test.ts
