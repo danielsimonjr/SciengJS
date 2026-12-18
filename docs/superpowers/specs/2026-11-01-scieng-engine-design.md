@@ -4362,7 +4362,7 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 
 ### SVG output
 
-The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A page can hold an SVG inline, and then an HTML parser reads the SVG. So the output must give the same elements to an XML reader and to an HTML parser. The HTML parser reads the content of a `foreignObject` in the insertion mode of the host element of the page. So the output must give the same elements in each host element. An SVG with only allowed markup and no CDATA section comes out with the same bytes. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
+The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-formed XML rejects with `E_INPUT`; the sanitiser never repairs markup. A page can hold an SVG inline, and then an HTML parser reads the SVG. So the output must give the same elements to an XML reader and to an HTML parser. The HTML parser reads the content of a `foreignObject` in the insertion mode of the host element of the page. So the output must give the same elements in each host element. An SVG with only allowed markup comes out with the same bytes when none of the five changes below applies to it. The sanitiser removes each item that is not on its allow-lists, and it gives one warning for each kind of removal:
 
 - An element that is not an SVG drawing element or an animation element (for example `script`, `iframe` or `set`), with its content. The animation elements are `animate`, `animateTransform` and `animateMotion`. In a `foreignObject`, only plain XHTML text elements stay. They are `div`, `span`, `p`, `br`, `b`, `i`, `em`, `strong`, `u`, `s`, `sub`, `sup`, `small`, `code`, `pre`, `ul`, `ol`, `li` and `hr`. Each other XHTML element goes, for example `img`, `form`, `video`, `audio`, `object`, `embed`, `table` and its parts, and `a`.
   - A table and its parts go, because an HTML parser in a table of the page reads them by the rules of the table. No stage of the engine writes a table in a `foreignObject`.
@@ -4383,19 +4383,26 @@ The output sanitiser reads the SVG as strict XML 1.0. Text that is not well-form
   - A `br` or an `hr` has no end tag. An HTML parser reads the end tag `</br>` as one more `br`.
   - A `p` holds only the phrasing elements, at each depth: `span`, `br`, `b`, `i`, `em`, `strong`, `u`, `s`, `sub`, `sup`, `small` and `code`. An HTML parser closes the `p` at each other element.
   - An `li` is a child of a `ul` or an `ol`. An HTML parser closes the open `li` at such a start tag.
-- A processing instruction other than the XML declaration. An XML declaration that does not follow the XML 1.0 grammar rejects with `E_INPUT`. A DOCTYPE with an internal subset rejects too.
+- An element with an `xmlns` attribute of another namespace, with its content. In a `foreignObject`, the namespace must be XHTML. In each other place, the namespace must be SVG. An element with a prefix is not on the allow-lists, so it goes too. An `xmlns:xlink` attribute must have the XLink namespace, and only an SVG element can hold it. Each other `xmlns:` attribute goes.
+- A processing instruction other than the XML declaration. The XML declaration is only at the start of the text. A declaration in another place is a processing instruction, also after a byte order mark. An XML declaration that does not follow the XML 1.0 grammar rejects with `E_INPUT`. A DOCTYPE with an internal subset rejects too.
 - A comment that holds `--`, or that ends with `-` as in `<!--a--->`, rejects with `E_INPUT`. XML 1.0 forbids both, so an XML reader does not read such a file.
 
-The sanitiser also changes two items that an HTML parser reads in another way:
+The sanitiser also changes five items. After the change, each reader reads the same text and the same elements:
 
-- Each CDATA section becomes escaped text.
+- Each CDATA section becomes escaped text. An HTML parser reads a CDATA section in another way.
 - In a `foreignObject`, each empty element other than `br` and `hr` gets an end tag. An HTML parser keeps such an element open.
+- The root of the output is an `svg` element with no prefix and the attribute `xmlns="http://www.w3.org/2000/svg"`. When the root has no `xmlns` attribute, the sanitiser adds the attribute. Without the attribute, an XML reader puts each element in no namespace, but an HTML parser puts each element in the SVG namespace. A root with a prefix, or with an `xmlns` attribute of another value, rejects with `E_INPUT`.
+- An `xlink:` attribute needs a declaration of the prefix `xlink` on its element or on an element that holds its element. When an `xlink:` attribute stays with no such declaration, the root gets the attribute `xmlns:xlink="http://www.w3.org/1999/xlink"`. Without the declaration, an XML reader with namespaces refuses the output.
+- The encoding label of the XML declaration stays only when the label is `UTF-8` or `utf8`, in any case. The sanitiser changes each other label to `UTF-8`, with a warning. Each caller writes the output as UTF-8 bytes. A reader that obeys another label can read other characters than the characters that the sanitiser checked. The WHATWG Encoding Standard and libxml2 read `utf8` as UTF-8. A reader that does not know `utf8` refuses the file, so that reader reads no other characters.
 
 A test reads each output of the corpus and of each test case with the XML reader of the engine and with `parse5`. `parse5` reads each output in fifteen host elements: `body`, `div`, `p`, `li`, `a`, `b`, `td`, `th`, `caption`, `table`, `tbody`, `thead`, `tfoot`, `tr` and `colgroup`. The test reads the output as a fragment in the context of the host, and in a page with the host open. In each reading, the HTML parser must find one `svg` element. The tree of its elements must be the tree of the XML reader: the same namespaces, names and attribute names.
 
 - In a page, HTML permits no `svg` in a `table`, a `tbody`, a `thead`, a `tfoot`, a `tr` or a `colgroup`. The HTML parser moves the `svg` to the place before the table. The test finds the `svg` there, and the table holds only the elements that open the host.
 - A fragment parser in the context of a `colgroup` drops each tag and each text of the `svg`. The test checks that no element and no text stays.
 - In a page link, the text after the `svg` stays in the link.
+- The test cases include a root with no `xmlns` attribute, a root in another namespace and a root with a prefix. The cases also include an inner element that changes the default namespace or declares a prefix, and an inner element with a prefix.
+
+A second test writes each output as UTF-8 bytes. The test decodes the bytes with the label of the XML declaration and with UTF-8, and the two texts must be the same. The test reads the output of the sanitiser and each SVG image that the `md` output of the `html` input saves.
 
 The warnings of one pass have limits:
 
