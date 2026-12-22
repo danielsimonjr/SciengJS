@@ -29,7 +29,7 @@ describe("DOT corpus", () => {
 
   test("the expected files come from the pinned @viz-js/viz version", () => {
     const pkg = JSON.parse(readFileSync(PACKAGE_JSON, "utf8")) as { dependencies: Record<string, string> };
-    expect(pkg.dependencies["@viz-js/viz"]).toBe("3.31.0");
+    expect(pkg.dependencies["@viz-js/viz"]).toBe("3.32.0");
   });
 
   for (const file of sources) {

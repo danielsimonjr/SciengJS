@@ -249,3 +249,13 @@ describe("the architecture documents", () => {
     expect([...missing].sort()).toEqual([]);
   });
 });
+
+describe("the Graphviz version", () => {
+  test("each version that the README and the notices name is the version of the installed engine", async () => {
+    const { instance } = await import("@viz-js/viz");
+    const want = (await instance()).graphvizVersion;
+    const named = [readme, notices].flatMap((text) => [...text.matchAll(/Graphviz (\d+\.\d+\.\d+)/g)].map((m) => m[1]));
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter((version) => version !== want)).toEqual([]);
+  });
+});

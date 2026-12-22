@@ -522,7 +522,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/build-changelog.test.mjs` | (root) | tests | test | 423 |
 | `test/scripts/check-installed.test.mjs` | (root) | tests | test | 128 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 107 |
-| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 251 |
+| `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 261 |
 | `test/scripts/embedded-version-lib.test.mjs` | (root) | tests | test | 41 |
 | `test/scripts/embedded-versions.test.mjs` | (root) | tests | test | 69 |
 | `test/scripts/mermaid-licenses.test.mjs` | (root) | tests | test | 79 |

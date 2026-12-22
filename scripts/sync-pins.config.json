@@ -4,12 +4,13 @@
   "notices": [
     {
       "file": "THIRD_PARTY_NOTICES.md",
-      "packages": ["occt-import-js", "manifold-3d", "@resvg/resvg-wasm", "parse5", "entities", "three", "mermaid", "plotly.js-dist-min"]
+      "packages": ["@viz-js/viz", "occt-import-js", "manifold-3d", "@resvg/resvg-wasm", "parse5", "entities", "three", "mermaid", "plotly.js-dist-min"]
     }
   ],
   "texts": [
     { "file": "README.md", "package": "plotly.js-dist-min", "pattern": "Plotly (\\d+\\.\\d+\\.\\d+), the pinned build" },
-    { "file": "README.md", "package": "mermaid", "pattern": "The pinned Mermaid (\\d+\\.\\d+\\.\\d+) build" }
+    { "file": "README.md", "package": "mermaid", "pattern": "The pinned Mermaid (\\d+\\.\\d+\\.\\d+) build" },
+    { "file": "THIRD_PARTY_NOTICES.md", "package": "@viz-js/viz", "pattern": "tag `release-viz-(\\d+\\.\\d+\\.\\d+)`" }
   ],
   "constants": [
     { "file": "src/browser/pinned.ts", "name": "MERMAID_VERSION", "package": "mermaid", "kind": "version" },
