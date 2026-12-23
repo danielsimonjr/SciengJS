@@ -47,7 +47,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 154
+      "loc": 158
     },
     {
       "file": "scripts/check-temp-leaks.mjs",
@@ -3358,7 +3358,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 128
+      "loc": 133
     },
     {
       "file": "test/scripts/ci-coverage.test.mjs",

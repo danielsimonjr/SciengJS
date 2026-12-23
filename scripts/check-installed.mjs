@@ -50,7 +50,11 @@ export function checkProbe(result, version, coreBundle) {
   return problems;
 }
 
-const firstLine = (message) => String(message).split("\n")[0];
+/** The lines of a failure: the label with the first line of the message, then each other line that is not blank, indented. */
+function failureLines(label, message) {
+  const [first, ...rest] = String(message).split(/\r?\n/);
+  return [`FAIL  ${label}: ${first}`, ...rest.filter((line) => line.trim() !== "").map((line) => `      ${line}`)];
+}
 
 /**
  * Runs the check with the given io. The io makes the folder, installs, runs the probe, waits and removes the folder.
@@ -78,14 +82,14 @@ export async function runCheck({ argv, io }) {
       }
     }
     if (lastError !== undefined) {
-      return { ok: false, lines: [`FAIL  install: npm install ${spec} failed ${ATTEMPTS} times; the last error: ${firstLine(lastError.message)}`] };
+      return { ok: false, lines: failureLines("install", `npm install ${spec} failed ${ATTEMPTS} times; the last error: ${lastError.message}`) };
     }
     const lines = [`ok    install: npm installed ${spec} in an empty folder`];
     let result;
     try {
       result = io.probe(folder, path.join(folder, "cache"));
     } catch (error) {
-      return { ok: false, lines: [...lines, `FAIL  render: ${firstLine(error.message)}`] };
+      return { ok: false, lines: [...lines, ...failureLines("render", error.message)] };
     }
     const problems = checkProbe(result, version, CORE_BUNDLE);
     if (problems.length > 0) return { ok: false, lines: [...lines, ...problems.map((problem) => `FAIL  render: ${problem}`)] };

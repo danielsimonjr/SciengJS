@@ -101,21 +101,26 @@ describe("the check", () => {
     expect(io.calls.sleep).toEqual([30000, 30000]);
   });
 
-  test("an install that fails four times fails the check with the first line of the last error, and no probe runs", async () => {
+  test("an install that fails four times fails the check with the last error, and no probe runs", async () => {
     const io = fakeIo({ installs: ["E404 one", "E404 two", "E404 three", "E404 four", true] });
     const result = await runCheck({ argv: ["1.3.0"], io });
-    expect(result).toEqual({ ok: false, lines: ["FAIL  install: npm install @danielsimonjr/sciengjs@1.3.0 failed 4 times; the last error: E404 four"] });
+    expect(result).toEqual({ ok: false, lines: ["FAIL  install: npm install @danielsimonjr/sciengjs@1.3.0 failed 4 times; the last error: E404 four", "      second line"] });
     expect(io.calls.install).toHaveLength(4);
     expect(io.calls.sleep).toEqual([30000, 30000, 30000]);
     expect(io.calls.probe).toEqual([]);
     expect(io.calls.remove).toEqual(["/tmp/app"]);
   });
 
-  test("a probe that throws fails the check with the first line of its error", async () => {
-    const io = fakeIo({ probeError: "E_NETWORK: the bundle did not load\nstack" });
+  test("a probe that throws fails the check with each line of its error, because the first line can hold only the place in the code", async () => {
+    const io = fakeIo({ probeError: "node probe.mjs exited with 1: file:///app/core.js:309\r\n    throw error;\n\nRenderError: the bundle did not load\n  code: E_NETWORK" });
     const result = await runCheck({ argv: ["1.3.0"], io });
     expect(result.ok).toBe(false);
-    expect(result.lines.at(-1)).toBe("FAIL  render: E_NETWORK: the bundle did not load");
+    expect(result.lines.slice(1)).toEqual([
+      "FAIL  render: node probe.mjs exited with 1: file:///app/core.js:309",
+      "          throw error;",
+      "      RenderError: the bundle did not load",
+      "        code: E_NETWORK",
+    ]);
     expect(io.calls.remove).toEqual(["/tmp/app"]);
   });
 
