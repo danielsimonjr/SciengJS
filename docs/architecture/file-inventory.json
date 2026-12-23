@@ -1419,7 +1419,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1039
+      "loc": 1058
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -1573,7 +1573,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 226
+      "loc": 224
     },
     {
       "file": "src/mesh/stl.ts",
@@ -4268,7 +4268,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 252
+      "loc": 270
     },
     {
       "file": "test/unit/cad-deep-nesting.test.ts",
@@ -4296,7 +4296,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 484
+      "loc": 502
     },
     {
       "file": "test/unit/cad-walk-order.test.ts",
@@ -5318,7 +5318,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 174
+      "loc": 175
     },
     {
       "file": "test/unit/mesh-unit-scan.test.ts",

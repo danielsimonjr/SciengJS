@@ -24862,7 +24862,8 @@
               "drawCadViews",
               "drawMeshes",
               "buildCad",
-              "measureCad"
+              "measureCad",
+              "loadManifold"
             ],
             "typeOnly": false
           },
@@ -39332,7 +39333,7 @@
     "totalTypeScriptFiles": 965,
     "totalSourceFiles": 965,
     "totalModules": 3,
-    "totalLinesOfCode": 143587,
+    "totalLinesOfCode": 143641,
     "totalExports": 3041,
     "entryRoots": 362,
     "reachableFiles": 363,
