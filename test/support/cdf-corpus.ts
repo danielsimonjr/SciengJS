@@ -22,6 +22,7 @@ import {
   CDF_UINT1,
   CDF_UINT2,
   CDF_UINT4,
+  type CdfSpec,
   patch32,
   patch64,
 } from "./cdf-files.ts";
@@ -30,6 +31,8 @@ import {
 export interface GoodCdf {
   bytes: Uint8Array;
   options: CdfPlotOptions;
+  /** The description of a file with compressed records. The bytes of those records depend on the zlib of the runtime. */
+  spec?: CdfSpec;
 }
 
 /** A file that the reader must reject: its bytes, the error code and the message. */
@@ -119,12 +122,13 @@ const types = buildCdf({
 
 /** Two gzip variables: an index of two levels, and one row of records that the file stores with no compression. */
 const wave = Array.from({ length: 600 }, (_v, k) => [Math.round(1000 * Math.sin(k / 25))]);
-const gzip = buildCdf({
+const gzipSpec: CdfSpec = {
   variables: [
     { name: "t", type: CDF_DOUBLE, records: Array.from({ length: 600 }, (_v, k) => [k * 0.004]), compression: 5 },
     { name: "wave", type: CDF_INT2, records: wave, compression: 5, ranges: [[0, 199], [200, 399], [400, 599]], levels: true, plain: [1] },
   ],
-});
+};
+const gzip = buildCdf(gzipSpec);
 
 /** A CDF_EPOCH16 time with a step of 250 microseconds. */
 const fine = buildCdf({
@@ -168,7 +172,7 @@ export const GOOD_CDF: Record<string, GoodCdf> = {
   "scalar-date.cdf": { bytes: scalar.bytes, options: { y: "density", x: "Epoch", time: "date" } },
   "vector.cdf": { bytes: vector.bytes, options: { y: "B_gse", x: "Epoch", time: "date" } },
   "types.cdf": { bytes: types.bytes, options: { y: "pair,i1,byte,i2,i4,i8,u1,u2,u4,r4,float,r8,double" } },
-  "gzip.cdf": { bytes: gzip.bytes, options: { y: "wave", x: "t" } },
+  "gzip.cdf": { bytes: gzip.bytes, options: { y: "wave", x: "t" }, spec: gzipSpec },
   "epoch16.cdf": { bytes: fine.bytes, options: { y: "counts", x: "Epoch" } },
   "matrix.cdf": { bytes: matrix.bytes, options: { y: "m,gap,energy" } },
   "attributes.cdf": { bytes: attributes.bytes, options: { y: "none" } },
