@@ -1,8 +1,13 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { findUncovered, jobBlock, kindOf, staleReferences } from "../support/ci-coverage.mjs";
+import { LIMITS } from "../support/limits.ts";
+
+// Each test of the repository files runs git and reads each test file. That took 0.1 s alone, and 6.3 s in a loaded
+// run of the full suite, which is more than the bun default of 5 s.
+setDefaultTimeout(LIMITS.lightFileDefaultMs);
 
 const root = resolve(import.meta.dir, "..", "..");
 const config = JSON.parse(readFileSync(join(root, "test/support/ci-coverage.json"), "utf8"));
