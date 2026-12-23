@@ -39,9 +39,28 @@ export function makeOwnJobFolder(): string {
   return mkdtempSync(join(tmpdir(), JOB_PREFIX));
 }
 
-/** Creates a new empty profile folder in `root`, else in the profile root, else in the temporary folder of the system. */
+/** The milliseconds from 1601-01-01, the start of the time of Chrome on Windows, to 1970-01-01. */
+const WINDOWS_EPOCH_MS = 11644473600000;
+
+/**
+ * Writes the first preferences of a new profile. Only Windows needs one.
+ *
+ * Chrome on Windows tests if the password of the user is blank: it logs on with an empty password. It does this once
+ * for each profile that does not know when the password changed. The logon fails, and Windows counts it for the lockout
+ * of the account. Ten renders in ten minutes could lock the user out. The preference says that the password was not
+ * blank at this moment, so Chrome makes no logon. The preference is in the temporary profile of the render only.
+ */
+export function seedProfile(profile: string, platform: NodeJS.Platform = process.platform, nowMs: number = Date.now()): void {
+  if (platform !== "win32") return;
+  const changed = String((nowMs + WINDOWS_EPOCH_MS) * 1000);
+  writeFileSync(join(profile, "Local State"), JSON.stringify({ password_manager: { os_password_blank: false, os_password_last_changed: changed } }));
+}
+
+/** Creates a new profile folder in `root`, else in the profile root, else in the temporary folder of the system. */
 export function makeProfile(root: string | undefined = profileRoot): string {
-  return mkdtempSync(join(root ?? tmpdir(), PROFILE_PREFIX));
+  const profile = mkdtempSync(join(root ?? tmpdir(), PROFILE_PREFIX));
+  seedProfile(profile);
+  return profile;
 }
 
 /** The id of a browser that a job started, with the image name of its executable, as the worker records it. */

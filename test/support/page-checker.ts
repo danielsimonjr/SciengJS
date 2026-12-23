@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { forcedBrowserFlags } from "../../src/browser/flags.ts";
+import { seedProfile } from "../../src/browser/profile.ts";
 import { startRefusingProxy, type RefusingProxy } from "../../src/browser/proxy.ts";
 
 export interface PageCheckOptions {
@@ -246,6 +247,7 @@ export async function checkPage(options: PageCheckOptions): Promise<PageCheckRes
   const stopTimeoutMs = options.stopTimeoutMs ?? DEFAULT_STOP_TIMEOUT_MS;
   const problems: string[] = [];
   const profile = mkdtempSync(join(tmpdir(), PROFILE_PREFIX));
+  seedProfile(profile);
   options.onProfile?.(profile);
   let child: ChildProcess | undefined;
   let port: number | undefined;

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { forgetBrowser, readBrowserRecords, recordBrowser, removeProfile, setProfileRoot } from "../../src/browser/profile.ts";
+import { forgetBrowser, makeProfile, readBrowserRecords, recordBrowser, removeProfile, seedProfile, setProfileRoot } from "../../src/browser/profile.ts";
 import { rejectionOf } from "../support/rejections.ts";
 
 const roots: string[] = [];
@@ -14,6 +14,44 @@ const root = (): string => {
 afterEach(() => {
   setProfileRoot(undefined);
   for (const folder of roots.splice(0)) rmSync(folder, { recursive: true, force: true });
+});
+
+describe("the logon check of Chrome on Windows", () => {
+  // Chrome logs on with an empty password when its profile does not know that the password is older than its last check.
+  // Each such logon fails and counts for the lockout of the account, so ten renders could lock the account of the user.
+  const NOW = Date.UTC(2026, 11, 23, 5, 0, 0);
+
+  test("a new profile on Windows says that the password was checked now, in microseconds since 1601", () => {
+    const folder = root();
+    seedProfile(folder, "win32", NOW);
+    expect(readdirSync(folder)).toEqual(["Local State"]);
+    expect(JSON.parse(readFileSync(join(folder, "Local State"), "utf8"))).toEqual({
+      password_manager: { os_password_blank: false, os_password_last_changed: "13442475600000000" },
+    });
+  });
+
+  test("a new profile on another system stays empty", () => {
+    for (const platform of ["linux", "darwin"] as const) {
+      const folder = root();
+      seedProfile(folder, platform, NOW);
+      expect(readdirSync(folder)).toEqual([]);
+    }
+  });
+
+  test("each profile of a render has the check of this moment on Windows, and each render has its own folder", () => {
+    const folder = root();
+    const before = Date.now();
+    const profiles = Array.from({ length: 12 }, () => makeProfile(folder));
+    expect(new Set(profiles).size).toBe(12);
+    for (const profile of profiles) {
+      if (process.platform !== "win32") {
+        expect(readdirSync(profile)).toEqual([]);
+        continue;
+      }
+      const state = JSON.parse(readFileSync(join(profile, "Local State"), "utf8")) as { password_manager: { os_password_last_changed: string } };
+      expect(Number(state.password_manager.os_password_last_changed) / 1000 - 11644473600000).toBeGreaterThanOrEqual(before - 1);
+    }
+  });
 });
 
 describe("the record of a browser id", () => {

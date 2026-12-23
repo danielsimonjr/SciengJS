@@ -264,7 +264,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 148
+      "loc": 167
     },
     {
       "file": "src/browser/proxy.ts",
@@ -3778,7 +3778,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 416
+      "loc": 418
     },
     {
       "file": "test/support/pdf-inspect.ts",
@@ -4240,7 +4240,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 125
+      "loc": 163
     },
     {
       "file": "test/unit/browser-proxy.test.ts",

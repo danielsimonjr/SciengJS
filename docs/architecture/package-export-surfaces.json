@@ -135,6 +135,7 @@
       "renderHtmlPage",
       "scriptData",
       "scriptJson",
+      "seedProfile",
       "serveLaunch",
       "setBrowserLauncher",
       "setProfileRoot",

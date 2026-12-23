@@ -611,6 +611,7 @@ The measurements (issue 285):
 - The client speaks the Chrome DevTools Protocol over the built-in `WebSocket` of Node 22 and Bun. The client has no npm dependency.
 - The browser path comes from `SCIENG_BROWSER`, else the `browser` key of the configuration file. The client does not search for a browser. A missing path rejects with `E_STAGE_MISSING`.
 - Each render starts the browser with a new temporary profile, headless, with no extensions.
+- On Windows, the new profile holds the preference `password_manager.os_password_last_changed`, with the time of the render. Without this preference, the browser logs on one time with an empty password, to test if the password is blank. Windows counts each failed logon for the lockout of the account.
 - Each render starts the browser with these forced flags. Each flag closes one route off the host:
   - `--proxy-server` names a proxy in the engine process. The proxy refuses every connection, records each attempt and forwards nothing.
   - `--proxy-bypass-list=<-loopback>` sends loopback connections through the same proxy.

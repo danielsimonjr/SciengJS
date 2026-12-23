@@ -4,7 +4,7 @@ metadata:
   language: typescript
   totalFiles: 966
   totalModules: 3
-  totalExports: 3043
+  totalExports: 3044
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1420,6 +1420,7 @@ modules:
         - setProfileRoot
         - hasProfileRoot
         - makeOwnJobFolder
+        - seedProfile
         - makeProfile
         - BrowserRecord
         - UnreadableRecord
@@ -15753,6 +15754,10 @@ modules:
           imports:
             - forcedBrowserFlags
           typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - seedProfile
+          typeOnly: false
         - file: src/browser/proxy.ts
           imports:
             - startRefusingProxy
@@ -16796,9 +16801,11 @@ modules:
         - file: src/browser/profile.ts
           imports:
             - forgetBrowser
+            - makeProfile
             - readBrowserRecords
             - recordBrowser
             - removeProfile
+            - seedProfile
             - setProfileRoot
           typeOnly: false
         - file: test/support/rejections.ts
@@ -26172,8 +26179,8 @@ statistics:
   totalTypeScriptFiles: 966
   totalSourceFiles: 966
   totalModules: 3
-  totalLinesOfCode: 143898
-  totalExports: 3043
+  totalLinesOfCode: 143957
+  totalExports: 3044
   entryRoots: 362
   reachableFiles: 363
   dormantFiles: 18
@@ -26191,7 +26198,7 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1066
+  totalFunctions: 1067
   totalTypeGuards: 24
   totalEnums: 0
   totalConstants: 485
