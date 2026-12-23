@@ -3547,14 +3547,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 252
+      "loc": 256
     },
     {
       "file": "test/support/cdf-files.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 330
+      "loc": 347
     },
     {
       "file": "test/support/ci-coverage.mjs",
@@ -4324,7 +4324,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 71
+      "loc": 94
     },
     {
       "file": "test/unit/cdf-figure.test.ts",
