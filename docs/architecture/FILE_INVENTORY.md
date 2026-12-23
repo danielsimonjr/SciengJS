@@ -724,7 +724,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/graph-corpus.test.ts` | (root) | tests | test | 47 |
 | `test/unit/graph-dot-nesting.test.ts` | (root) | tests | test | 285 |
 | `test/unit/graph-dot.test.ts` | (root) | tests | test | 79 |
-| `test/unit/graph-image.test.ts` | (root) | tests | test | 169 |
+| `test/unit/graph-image.test.ts` | (root) | tests | test | 181 |
 | `test/unit/graph-large.test.ts` | (root) | tests | test | 27 |
 | `test/unit/graph-network.test.ts` | (root) | tests | test | 100 |
 | `test/unit/graph-nop-state.test.ts` | (root) | tests | test | 28 |

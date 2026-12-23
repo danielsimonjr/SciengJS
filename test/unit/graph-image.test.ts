@@ -39,6 +39,18 @@ describe("stripImageAttributes", () => {
     expect(r.removed).toEqual([{ key: "image", line: 1, file: "n.png" }]);
   });
 
+  test("removes a stylesheet attribute, which also names an external file", () => {
+    const r = stripImageAttributes('digraph G { stylesheet="x.css"; a -> b }');
+    expect(r.source).not.toContain("x.css");
+    expect(r.removed).toEqual([{ key: "stylesheet", line: 1, file: "x.css" }]);
+  });
+
+  test("removes an image key that the source writes as two joined strings", () => {
+    const r = stripImageAttributes('digraph G { a ["ima" + "ge"="x.png"] }');
+    expect(r.source).not.toContain("x.png");
+    expect(r.removed).toEqual([{ key: "image", line: 1, file: "x.png" }]);
+  });
+
   test("removes a quoted image key", () => {
     const r = stripImageAttributes('digraph G { a ["image"="q.png"] }');
     expect(r.source).not.toContain("image");
