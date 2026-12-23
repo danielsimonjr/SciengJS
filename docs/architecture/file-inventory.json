@@ -1,11 +1,11 @@
 {
-  "totalFiles": 966,
+  "totalFiles": 968,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 363,
     "test-only": 0,
     "orphan": 18,
-    "test": 536,
+    "test": 538,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 381,
-    "tests": 536
+    "tests": 538
   },
   "byPackage": {
-    "(root)": 603,
+    "(root)": 605,
     "@danielsimonjr/sciengjs": 363
   },
   "files": [
@@ -2875,7 +2875,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 162
+      "loc": 166
     },
     {
       "file": "test/integration/browser-navigation.test.ts",
@@ -3562,6 +3562,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 75
+    },
+    {
+      "file": "test/support/crash-handler.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 26
     },
     {
       "file": "test/support/dxf.ts",
@@ -4479,6 +4486,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 124
+    },
+    {
+      "file": "test/unit/crash-handler-wait.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
     },
     {
       "file": "test/unit/declared-imports.test.ts",

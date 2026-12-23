@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 966
+  totalFiles: 968
   totalModules: 3
-  totalExports: 3044
+  totalExports: 3046
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -13348,6 +13348,10 @@ modules:
             - JOB_PREFIX
             - runInWorker
           typeOnly: false
+        - file: test/support/crash-handler.ts
+          imports:
+            - withoutEndingHandlers
+          typeOnly: false
         - file: test/support/settings.ts
           imports:
             - testSettings
@@ -15223,6 +15227,17 @@ modules:
         - jobBlock
         - findUncovered
         - staleReferences
+    test/support/crash-handler.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/timer.ts
+          imports:
+            - sleep
+          typeOnly: false
+      exports:
+        - HANDLER_END_MS
+        - withoutEndingHandlers
     test/support/dxf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -17960,6 +17975,16 @@ modules:
           imports:
             - INPUT_TYPES
             - InputType
+          typeOnly: false
+      exports: []
+    test/unit/crash-handler-wait.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/crash-handler.ts
+          imports:
+            - withoutEndingHandlers
           typeOnly: false
       exports: []
     test/unit/declared-imports.test.ts:
@@ -26176,11 +26201,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 966
-  totalSourceFiles: 966
+  totalTypeScriptFiles: 968
+  totalSourceFiles: 968
   totalModules: 3
-  totalLinesOfCode: 143957
-  totalExports: 3044
+  totalLinesOfCode: 144029
+  totalExports: 3046
   entryRoots: 362
   reachableFiles: 363
   dormantFiles: 18
@@ -26198,10 +26223,10 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1067
+  totalFunctions: 1068
   totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 485
+  totalConstants: 486
   totalReExports: 849
 reachability:
   roots:

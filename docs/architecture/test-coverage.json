@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 380,
-    "totalTestFiles": 396,
+    "totalTestFiles": 397,
     "testedCount": 293,
     "untestedCount": 87,
     "coveragePercent": "77.1",
@@ -3527,6 +3527,7 @@
       "src/pairs.ts",
       "src/types.ts"
     ],
+    "test/unit/crash-handler-wait.test.ts": [],
     "test/unit/declared-imports.test.ts": [],
     "test/unit/dmn-backends.test.ts": [
       "src/dmn/model.ts",
