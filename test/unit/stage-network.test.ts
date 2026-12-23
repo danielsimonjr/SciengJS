@@ -1,9 +1,10 @@
-import { describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { PAIRS, type PairSpec } from "../../src/pairs.ts";
 import { DEFAULT_REGISTRY, registryKey } from "../../src/registry.ts";
 import type { BackendOutput, WorkerJob } from "../../src/worker/protocol.ts";
+import { makeAssetsFolder, makeScratch, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { blockNetwork } from "../support/network-guard.ts";
 import { testSettings } from "../support/settings.ts";
 
@@ -13,6 +14,11 @@ import { testSettings } from "../support/settings.ts";
  * worker would hide each call from the guard, because the guard replaces the functions of this thread only. A pair is
  * in the list by the rule of `exclusion`, or it has a sample here, so a new pair cannot skip the check.
  */
+
+// The build fills assets/, and the tests can run before the build. So each render takes its assets from this folder.
+const scratch = makeScratch("network");
+const ASSETS = makeAssetsFolder(scratch, "assets", realFiles());
+afterAll(() => removeScratch(scratch));
 
 const CORPUS = fileURLToPath(new URL("../corpus/", import.meta.url));
 const text = (path: string): string => readFileSync(`${CORPUS}${path}`, "utf8");
@@ -133,7 +139,7 @@ function jobOf(pair: PairSpec, options: Record<string, unknown> = {}): WorkerJob
     source: sample(),
     // A figure of a CDF file needs the option y.
     options: pair.type === "cdf" && pair.format !== "json" ? { y: "density", ...options } : options,
-    settings: testSettings({ allowNetwork: "none" }),
+    settings: testSettings({ allowNetwork: "none", assetsUrl: ASSETS }),
   };
 }
 

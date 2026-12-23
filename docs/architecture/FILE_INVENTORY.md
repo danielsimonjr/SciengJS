@@ -886,7 +886,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/scxml-model.test.ts` | (root) | tests | test | 477 |
 | `test/unit/scxml-structure.test.ts` | (root) | tests | test | 160 |
 | `test/unit/source-bytes.test.ts` | (root) | tests | test | 109 |
-| `test/unit/stage-network.test.ts` | (root) | tests | test | 205 |
+| `test/unit/stage-network.test.ts` | (root) | tests | test | 211 |
 | `test/unit/structure-json.test.ts` | (root) | tests | test | 526 |
 | `test/unit/structure-write.test.ts` | (root) | tests | test | 258 |
 | `test/unit/svg-animation.test.ts` | (root) | tests | test | 256 |

@@ -36491,6 +36491,16 @@
             "typeOnly": true
           },
           {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "test/support/network-guard.ts",
             "imports": [
               "blockNetwork"
@@ -39322,7 +39332,7 @@
     "totalTypeScriptFiles": 965,
     "totalSourceFiles": 965,
     "totalModules": 3,
-    "totalLinesOfCode": 143581,
+    "totalLinesOfCode": 143587,
     "totalExports": 3041,
     "entryRoots": 362,
     "reachableFiles": 363,

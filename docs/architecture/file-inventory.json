@@ -5920,7 +5920,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 205
+      "loc": 211
     },
     {
       "file": "test/unit/structure-json.test.ts",
