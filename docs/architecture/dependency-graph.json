@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 965,
     "totalModules": 3,
-    "totalExports": 3041
+    "totalExports": 3042
   },
   "modules": {
     "tools": {
@@ -22115,6 +22115,7 @@
               "CDF_UINT1",
               "CDF_UINT2",
               "CDF_UINT4",
+              "CdfSpec",
               "patch32",
               "patch64"
             ],
@@ -22165,6 +22166,7 @@
           "encodeValues",
           "patch32",
           "patch64",
+          "packedBlocks",
           "buildCdf"
         ]
       },
@@ -25129,7 +25131,8 @@
         ],
         "nodeDependencies": [
           "node:fs",
-          "node:url"
+          "node:url",
+          "node:zlib"
         ],
         "internalDependencies": [
           {
@@ -25155,6 +25158,14 @@
               "figureSummary",
               "structureSummary",
               "svgLabels"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/cdf-files.ts",
+            "imports": [
+              "buildCdf",
+              "packedBlocks"
             ],
             "typeOnly": false
           },
@@ -39322,8 +39333,8 @@
     "totalTypeScriptFiles": 965,
     "totalSourceFiles": 965,
     "totalModules": 3,
-    "totalLinesOfCode": 143581,
-    "totalExports": 3041,
+    "totalLinesOfCode": 143625,
+    "totalExports": 3042,
     "entryRoots": 362,
     "reachableFiles": 363,
     "dormantFiles": 18,
@@ -39341,7 +39352,7 @@
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
     "totalInterfaces": 503,
-    "totalFunctions": 1064,
+    "totalFunctions": 1065,
     "totalTypeGuards": 24,
     "totalEnums": 0,
     "totalConstants": 485,

@@ -4,7 +4,7 @@ metadata:
   language: typescript
   totalFiles: 965
   totalModules: 3
-  totalExports: 3041
+  totalExports: 3042
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -15148,6 +15148,7 @@ modules:
             - CDF_UINT1
             - CDF_UINT2
             - CDF_UINT4
+            - CdfSpec
             - patch32
             - patch64
           typeOnly: false
@@ -15192,6 +15193,7 @@ modules:
         - encodeValues
         - patch32
         - patch64
+        - packedBlocks
         - buildCdf
     test/support/ci-coverage.mjs:
       externalDependencies: []
@@ -17199,6 +17201,7 @@ modules:
       nodeDependencies:
         - node:fs
         - node:url
+        - node:zlib
       internalDependencies:
         - file: src/core.ts
           imports:
@@ -17216,6 +17219,11 @@ modules:
             - figureSummary
             - structureSummary
             - svgLabels
+          typeOnly: false
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - packedBlocks
           typeOnly: false
         - file: test/support/rejections.ts
           imports:
@@ -26111,8 +26119,8 @@ statistics:
   totalTypeScriptFiles: 965
   totalSourceFiles: 965
   totalModules: 3
-  totalLinesOfCode: 143581
-  totalExports: 3041
+  totalLinesOfCode: 143625
+  totalExports: 3042
   entryRoots: 362
   reachableFiles: 363
   dormantFiles: 18
@@ -26130,7 +26138,7 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 13
   totalInterfaces: 503
-  totalFunctions: 1064
+  totalFunctions: 1065
   totalTypeGuards: 24
   totalEnums: 0
   totalConstants: 485
