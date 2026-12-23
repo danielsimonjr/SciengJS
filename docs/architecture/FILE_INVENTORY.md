@@ -47,7 +47,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/browser-soak.mjs` | (root) | tools | tool | 250 |
 | `scripts/build-changelog.mjs` | (root) | tools | tool | 220 |
 | `scripts/check-audit.mjs` | (root) | tools | tool | 150 |
-| `scripts/check-installed.mjs` | (root) | tools | tool | 154 |
+| `scripts/check-installed.mjs` | (root) | tools | tool | 158 |
 | `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 117 |
 | `scripts/embedded-versions.mjs` | (root) | tools | tool | 24 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 73 |
@@ -520,7 +520,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/audit-gate.test.mjs` | (root) | tests | test | 157 |
 | `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 204 |
 | `test/scripts/build-changelog.test.mjs` | (root) | tests | test | 423 |
-| `test/scripts/check-installed.test.mjs` | (root) | tests | test | 128 |
+| `test/scripts/check-installed.test.mjs` | (root) | tests | test | 133 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 112 |
 | `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 261 |
 | `test/scripts/embedded-version-lib.test.mjs` | (root) | tests | test | 41 |

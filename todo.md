@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.
+- [x] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.
 
 - [x] Release 1.3.2. The release holds two security entries and six fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.2 and `check:installed` passes.
 
