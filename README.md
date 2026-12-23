@@ -14,7 +14,7 @@ This release holds 46 input types, 15 output formats and 316 pairs. The section 
 
 | Input | Output | Engine |
 |---|---|---|
-| DOT | SVG | Graphviz 16.1.0, compiled to WASM (`@viz-js/viz`) |
+| DOT | SVG | Graphviz 16.1.3, compiled to WASM (`@viz-js/viz`) |
 | DOT | PNG | Graphviz, then resvg compiled to WASM (`@resvg/resvg-wasm`), with a bundled font |
 | Mermaid (class, state, sequence) | SVG | The engine's own parsers and layouts. Class and state diagrams go through Graphviz. |
 | Mermaid (class, state, sequence) | PNG | The same SVG, then resvg compiled to WASM (`@resvg/resvg-wasm`), with a bundled font |

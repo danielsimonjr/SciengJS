@@ -3372,7 +3372,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 251
+      "loc": 261
     },
     {
       "file": "test/scripts/embedded-version-lib.test.mjs",
