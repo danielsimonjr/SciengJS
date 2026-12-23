@@ -166,7 +166,6 @@ export function patch64(bytes: Uint8Array, at: number, value: number | bigint): 
   return out;
 }
 
-/** Builds one CDF file of version 3 in one file. */
 function gzip(raw: Uint8Array): Uint8Array {
   const packed = new Uint8Array(gzipSync(raw));
   // Byte 9 of a gzip header names the operating system of the writer: zlib writes 3 on Linux and macOS and 10 on
@@ -185,6 +184,7 @@ export function packedBlocks(file: Uint8Array): Uint8Array[] {
   return blocks;
 }
 
+/** Builds one CDF file of version 3 in one file. */
 export function buildCdf(spec: CdfSpec = {}): CdfBuilt {
   const encoding = spec.encoding ?? 6;
   const little = LITTLE.includes(encoding);
