@@ -1,4 +1,5 @@
 import { THREE_MAIN_URL, THREE_MODULES } from "../browser/pinned.ts";
+import { escapeHtmlText } from "../svg/safe.ts";
 import { VIEWER_SCRIPT } from "./viewer-script.ts";
 
 /** The options of a viewer page. */
@@ -10,11 +11,6 @@ export interface ViewerOptions {
 }
 
 const PAGE_STYLE = "html,body{margin:0;height:100%;overflow:hidden;background:#f2f4f7}";
-
-/** Escapes text for an HTML element body. */
-function escapeHtmlText(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
 
 /**
  * The JSON text of a value for the body of a script element. Each < becomes the six characters backslash, u, 0, 0, 3 and

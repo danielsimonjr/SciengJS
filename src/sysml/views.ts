@@ -58,9 +58,12 @@ export function attributeText(a: Attribute): string {
   return `${a.name}${a.type === undefined ? "" : ` : ${a.type}`}${a.value === undefined ? "" : ` = ${a.value}`}`;
 }
 
+/** The text of a record field. Graphviz reads an entity reference in a label, so each `&` goes in as `&amp;`. */
+const field = (text: string): string => escapeRecord(text).replace(/&/g, "&amp;");
+
 /** A record label: the head, then one compartment for each non-empty list of lines. */
 function record(head: string, ...compartments: string[][]): string {
-  const fields = [head, ...compartments.filter((c) => c.length > 0).map((c) => c.map((l) => `${escapeRecord(l)}\\l`).join(""))];
+  const fields = [head, ...compartments.filter((c) => c.length > 0).map((c) => c.map((l) => `${field(l)}\\l`).join(""))];
   return `{${fields.join("|")}}`;
 }
 
@@ -71,9 +74,12 @@ function defHead(kind: string, name: string): string {
 /** The colour of an inherited attribute row: lighter than the black of an own row. */
 const INHERITED_COLOR = "gray50";
 
-/** The text of a label that Graphviz reads as HTML: the three characters that start markup or an entity. */
+/**
+ * The text of a label that Graphviz reads as HTML: the three characters that start markup or an entity are escaped.
+ * Graphviz also reads a backslash escape in this label, so each backslash goes in as two.
+ */
 function htmlText(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return text.replace(/\\/g, "\\\\").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /**

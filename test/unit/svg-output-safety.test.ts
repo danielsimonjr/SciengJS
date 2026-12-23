@@ -6,6 +6,7 @@ import { svgToPng } from "../../src/raster/index.ts";
 import { makeAssetsFolder, makeScratch, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { invariantFaults, PAYLOADS } from "../support/svg-invariant.ts";
 import { LIMITS } from "../support/limits.ts";
+import { svgLabels } from "../support/svg-labels.ts";
 
 // The output safety invariant: every stage that writes SVG from untrusted text gives well-formed XML 1.0 with only
 // allow-listed elements and attributes, no script, no event handler, no remote or file reference, no script URL and
@@ -377,6 +378,35 @@ describe("F15: one rule for a character that XML 1.0 forbids, in every stage", (
         expect(err.code).toBe("E_UNSUPPORTED");
         expect(err.message).toContain("the math font holds no glyph for");
       }
+    });
+  }
+});
+
+describe("the drawing shows the text of the source", () => {
+  // An entity reference, a markup symbol, a record symbol and a Graphviz escape (\N, \G, \\) of the source are text.
+  const TEXT = String.raw`&lt;b&gt; &#65; &amp; & <i> {a|b} \N \G \\ z`;
+  const literal = sysmlString(TEXT);
+  const v = xmlValue(TEXT);
+  const cases: Array<[string, { type: string; source: string; options?: Record<string, unknown> }, string]> = [
+    ["sysml bdd", { type: "sysml", source: `part def A { attribute k = ${literal}; }` }, `k = ${literal}`],
+    ["sysml bdd, inherited", { type: "sysml", source: `part def A { attribute k = ${literal}; } part def B :> A;` }, `k = ${literal} (from A)`],
+    ["sysml requirements", { type: "sysml", source: `requirement def R { attribute k = ${literal}; }`, options: { view: "requirements" } }, `k = ${literal}`],
+    ["mermaid sequence", { type: "mermaid", source: `sequenceDiagram\nA->>B: ${TEXT}` }, TEXT],
+    ["bpmn", { type: "bpmn", source: `<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"><process id="p"><task id="t" name="${v}"/></process></definitions>` }, TEXT],
+    ["dmn", { type: "dmn", source: `<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"><inputData id="i" name="${v}"/></definitions>`, options: { view: "diagram" } }, TEXT],
+    ["cmmn", { type: "cmmn", source: `<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case><casePlanModel name="${v}"><planItem definitionRef="m"/><milestone id="m" name="m"/></casePlanModel></case></definitions>` }, TEXT],
+    ["scxml", { type: "scxml", source: `<scxml xmlns="http://www.w3.org/2005/07/scxml" name="${v}"><state id="a"/></scxml>` }, TEXT],
+    ["graphml", { type: "graphml", source: `<graphml xmlns="http://graphml.graphdrawing.org/xmlns"><graph edgedefault="directed"><node id="${v}"/></graph></graphml>` }, TEXT],
+    ["gexf", { type: "gexf", source: `<gexf xmlns="http://gexf.net/1.3"><graph><nodes><node id="a" label="${v}"/></nodes></graph></gexf>` }, TEXT],
+    ["newick", { type: "newick", source: `('${TEXT}':1,b:2);` }, TEXT],
+    ["geojson", { type: "geojson", source: JSON.stringify({ type: "Feature", properties: { name: TEXT }, geometry: { type: "Point", coordinates: [1, 2] } }), options: { label: "name" } }, TEXT],
+    ["wavedrom", { type: "wavedrom", source: JSON.stringify({ signal: [{ name: TEXT, wave: "0" }] }) }, TEXT],
+    ["plot", { type: "plot", source: JSON.stringify({ data: [{ type: "scatter", x: [1], y: [1] }], layout: { title: { text: TEXT } } }) }, TEXT],
+  ];
+  for (const [stage, req, shown] of cases) {
+    test(`${stage}: an entity reference, a record symbol and a backslash stay as written`, async () => {
+      const out = await render({ type: req.type, format: "svg", source: req.source, options: req.options } as never);
+      expect(svgLabels(dec.decode(out.bytes))).toContain(shown);
     });
   }
 });

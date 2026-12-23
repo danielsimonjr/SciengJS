@@ -701,6 +701,11 @@ The codebase is organized into the following modules:
 
 ### `src/browser/page.ts` - A page that loads the pinned Plotly build with its Subresource Integrity value and draws one figure.
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../svg/safe.ts` | `escapeHtmlText` | Import |
+
 **Exports:**
 - Functions: `scriptJson`, `scriptData`, `plotlyPageHtml`, `svgPageHtml`, `mermaidPageHtml`
 - Constants: `SVG_PAGE_POLICY`
@@ -4233,6 +4238,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../browser/pinned.ts` | `THREE_MAIN_URL, THREE_MODULES` | Import |
+| `../svg/safe.ts` | `escapeHtmlText` | Import |
 | `./viewer-script.ts` | `VIEWER_SCRIPT` | Import |
 
 **Exports:**
@@ -5053,6 +5059,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../browser/page.ts` | `plotlyPageHtml` | Import |
 | `../browser/pinned.ts` | `PLOTLY_CDN_URL, PLOTLY_SRI` | Import |
+| `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-svg.ts` | `plotInput` | Import |
 | `./reader.ts` | `readPlotFigure` | Import |
@@ -5532,7 +5539,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `SanitizeResult`
-- Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `linkUrlAllowed`, `imageUrlAllowed`, `cssSafe`, `sanitizeSvg`
+- Functions: `xmlSafe`, `holdsForbiddenChar`, `escapeXml`, `escapeHtmlText`, `linkUrlAllowed`, `imageUrlAllowed`, `cssSafe`, `sanitizeSvg`
 - Constants: `FORBIDDEN_CHAR_WARNING`, `ANIMATED_ATTRIBUTES`, `SVG_ATTRIBUTES`
 
 ---
@@ -6695,7 +6702,7 @@ The codebase is organized into the following modules:
 | `src/errors` | 0 files | 168 files |
 | `src/worker/protocol` | 4 files | 115 files |
 | `src/graph/text` | 1 file | 76 files |
-| `src/svg/safe` | 1 file | 42 files |
+| `src/svg/safe` | 1 file | 45 files |
 | `src/check/stages` | 40 files | 2 files |
 | `src/mermaid/browser` | 6 files | 23 files |
 | `src/options` | 13 files | 16 files |
@@ -7247,12 +7254,12 @@ graph TD
     N26 --> N23
     N26 --> N25
     N27 --> N5
+    N29 --> N237
     N31 --> N5
     N31 --> N236
     N31 --> N279
     N31 --> N35
     N31 --> N36
-    N31 --> N37
 ```
 
 ---
@@ -7262,14 +7269,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 965 |
+| Total Source Files | 966 |
 | Subsystems | 39 |
-| Total Lines of Code | 143697 |
-| Total Exports | 3042 |
+| Total Lines of Code | 143889 |
+| Total Exports | 3043 |
 | Total Re-exports | 849 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1065 |
+| Total Functions | 1066 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 373 |

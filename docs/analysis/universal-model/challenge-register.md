@@ -328,7 +328,7 @@ Each theme gives its members, its evidence, the failure, the decision with its r
 
 ### R1-12 Names have no grammar: Unicode tricks and unescaped keys
 
-- Status: mitigated in the design (round 1); writer tests open (N6).
+- Status: mitigated in the design (round 1); the writers have tests (N6).
 - Round 2: partly closed (security). R2-02 replaces rule 2 with ASCII ids and exact keys.
 - Members: H-18 (medium), H-20 (medium), H-24 (low).
 - Reviewers: 1 (hacker). Evidence: proven. The ids `a` and `a\u200b` are both accepted. A data key `dot:"><script>...\u0000\u202e` is accepted. `graph@01` is accepted as `graph@1`.
@@ -724,7 +724,7 @@ These items exist today, with or without the model. PR #279 already fixed two of
 | N3 | C-05 | `json` outputs whose content-changing options are not recorded: `csv` and `tsv` (`x`, `y`, `type`, `header`, `title`), `touchstone` (`ports`, `view`, `params`, `title`), `graphml` and `gexf` (`label`), `mermaid` and `plot` (`lenient`). | Record each content-changing option in the `json` output. Give a warning for each `lenient` skip. | Open, issue #282. |
 | N4 | V-05 | decision.md "Findings for the engine now" said that `gpx` gives no warning. | Correct the line. | Fixed by PR #279: `gpx` warns for the elevation and the time of a point. The rewritten record states the current fact. |
 | N5 | P-03 | 140 commits and 60 change fragments wait for the next release. The 13 schemas and the `json` format were never released. | Ship `json` and `./schemas/*` as experimental (Q1). | Decided. Issue #283 marks the README and the design file. |
-| N6 | H-18, H-20, C-10 | The XML, HTML and DOT writers may not escape every key, C0 control and lone surrogate (unverified against each writer). | Add an escaping test for each writer with hostile keys and text. | Open, issue #284. |
+| N6 | H-18, H-20, C-10 | The XML, HTML and DOT writers may not escape every key, C0 control and lone surrogate (unverified against each writer). | Add an escaping test for each writer with hostile keys and text. | Done: the payload matrices of `test/unit/svg-output-safety.test.ts` and `test/unit/html-output-safety.test.ts`. |
 | N7 | P-20 | The roadmap gates differ from the plan gates. Roadmap P3 has no array gate, and roadmap P5 has no render gate. | Replace the roadmap gate cells with links to the plan. | Done in the R1 documents PR. |
 | N8 | H-02, H-03, C-07 | The prototype validator in `trials/t7-universal-fit/` crashes on prototype names and deep nesting. | No fix in the trial. P1 writes a new validator under R1-02 and R1-03. Mark the trial "not for reuse" in its README. | The note is in `core.ts` of the trial. The new validator comes in P1. |
 
