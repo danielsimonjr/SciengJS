@@ -1,0 +1,36 @@
+{
+  "mutants": [
+    {
+      "id": "chw-1",
+      "file": "test/support/crash-handler.ts",
+      "test": "test/unit/crash-handler-wait.test.ts",
+      "original": "commandLines.every(",
+      "replacement": "commandLines.some(",
+      "equivalent": null
+    },
+    {
+      "id": "chw-2",
+      "file": "test/support/crash-handler.ts",
+      "test": "test/unit/crash-handler-wait.test.ts",
+      "original": "commandLines.length > 0 && ",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "chw-3",
+      "file": "test/support/crash-handler.ts",
+      "test": "test/unit/crash-handler-wait.test.ts",
+      "original": "Date.now() >= deadline",
+      "replacement": "Date.now() < deadline",
+      "equivalent": null
+    },
+    {
+      "id": "chw-4",
+      "file": "test/support/crash-handler.ts",
+      "test": "test/unit/crash-handler-wait.test.ts",
+      "original": "if (!onlyHandlers || Date.now() >= deadline)",
+      "replacement": "if (true)",
+      "equivalent": null
+    }
+  ]
+}

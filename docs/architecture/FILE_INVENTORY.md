@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 966
+**Total files**: 968
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 363 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 18 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 536 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 538 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **966** | |
+| **Total** | **968** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 381 |
-| `tests` | 536 |
+| `tests` | 538 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 603 |
+| `(root)` | 605 |
 | `@danielsimonjr/sciengjs` | 363 |
 
 ## All files
@@ -451,7 +451,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-wavedrom.ts` | (root) | tests | test | 16 |
 | `test/integration/browser-egress.test.ts` | (root) | tests | test | 171 |
 | `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
-| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 162 |
+| `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 166 |
 | `test/integration/browser-navigation.test.ts` | (root) | tests | test | 55 |
 | `test/integration/browser-render.test.ts` | (root) | tests | test | 196 |
 | `test/integration/browser-svg-page-policy.test.ts` | (root) | tests | test | 39 |
@@ -550,6 +550,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/cdf-corpus.ts` | (root) | tests | test | 256 |
 | `test/support/cdf-files.ts` | (root) | tests | test | 347 |
 | `test/support/ci-coverage.mjs` | (root) | tests | test | 75 |
+| `test/support/crash-handler.ts` | (root) | tests | test | 26 |
 | `test/support/dxf.ts` | (root) | tests | test | 19 |
 | `test/support/edge-parts.ts` | (root) | tests | test | 62 |
 | `test/support/entry-points.mjs` | (root) | tests | test | 63 |
@@ -681,6 +682,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/config-assets.test.ts` | (root) | tests | test | 111 |
 | `test/unit/config.test.ts` | (root) | tests | test | 382 |
 | `test/unit/corpus-coverage.test.ts` | (root) | tests | test | 124 |
+| `test/unit/crash-handler-wait.test.ts` | (root) | tests | test | 42 |
 | `test/unit/declared-imports.test.ts` | (root) | tests | test | 67 |
 | `test/unit/dmn-backends.test.ts` | (root) | tests | test | 123 |
 | `test/unit/dmn-corpus.test.ts` | (root) | tests | test | 158 |

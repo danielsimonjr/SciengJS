@@ -6,6 +6,7 @@ import { render } from "../../src/index.ts";
 import { PROFILE_PREFIX } from "../../src/browser/profile.ts";
 import { isRunning, listProcesses } from "../../src/browser/processes.ts";
 import { JOB_PREFIX, runInWorker } from "../../src/worker/run.ts";
+import { withoutEndingHandlers } from "../support/crash-handler.ts";
 import { testSettings } from "../support/settings.ts";
 import { texConfig } from "../support/tikz-corpus.ts";
 
@@ -96,6 +97,9 @@ describe.skipIf(!haveBrowser)("browser lifetime: every end of a render leaves no
     };
     const code = await codeOf(runInWorker(job, { timeoutMs: 60000, maxMemoryMb: 512, reapDeps: { listHolding: failingListing } }));
     expect(code).toBe("E_INTERNAL");
+    // The crash handler is not in the process group of the browser, and the failed listing hides it from the reap. It ends by
+    // itself after the browser. No other process can be left, and no folder.
+    expect(await withoutEndingHandlers(() => leftovers().processes)).toEqual([]);
     expect(leftovers()).toEqual({ folders: [], processes: [] });
   }, 90000);
 

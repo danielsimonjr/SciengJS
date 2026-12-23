@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 380 |
-| Total Test Files | 396 |
+| Total Test Files | 397 |
 | Source Files with Tests | 293 |
 | Source Files without Tests | 87 |
 | Coverage (raw, direct-import) | **77.1%** |
@@ -628,6 +628,7 @@ The following 87 source files are not directly imported by any test file:
 | `unit/config-assets.test.ts` | 3 files |
 | `unit/config.test.ts` | 1 files |
 | `unit/corpus-coverage.test.ts` | 2 files |
+| `unit/crash-handler-wait.test.ts` | 0 files |
 | `unit/declared-imports.test.ts` | 0 files |
 | `unit/dmn-backends.test.ts` | 2 files |
 | `unit/dmn-corpus.test.ts` | 6 files |
