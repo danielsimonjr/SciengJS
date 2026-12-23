@@ -87,10 +87,10 @@ describe("PartEdges", () => {
       ["a ring with a slot", m.CrossSection.circle(10, 48).subtract(m.CrossSection.circle(9.5, 48)).subtract(slot)],
       ["a plate with a hole", m.CrossSection.square([20, 10], true).subtract(m.CrossSection.circle(3, 32))],
       ["two blocks", m.CrossSection.square([4, 4], false).add(m.CrossSection.square([3, 2], false).translate([5, 1]))],
-      ["a notch with a sharp apex", m.CrossSection.ofPolygons([[[0, 0], [10, 0], [10, 10], [5.15, 10], [5, 2], [4.85, 10], [0, 10]]])],
+      ["a notch with a sharp apex", new m.CrossSection([[[0, 0], [10, 0], [10, 10], [5.15, 10], [5, 2], [4.85, 10], [0, 10]]])],
     ];
     for (const noise of [1e-9, 1e-8, 1e-7, 1e-6]) {
-      out.push([`a block with an edge that leans by ${noise}`, m.CrossSection.ofPolygons([[[-10, -5], [10, -5], [10, 5], [-10 - noise, 5]]])]);
+      out.push([`a block with an edge that leans by ${noise}`, new m.CrossSection([[[-10, -5], [10, -5], [10, 5], [-10 - noise, 5]]])]);
     }
     return out;
   };
@@ -117,7 +117,8 @@ describe("PartEdges", () => {
         if (kind === 3) [cx, cy] = [p[0]! + (next() < 0.5 ? h : -h), p[1]! + (next() < 0.5 ? h : -h)];
         if (kind === 4) [cx, cy] = [p[0]! + (next() - 0.5) * 2 * h, p[1]! + (next() - 0.5) * 2 * h];
         const square = m.CrossSection.square([2 * h, 2 * h], true).translate([cx, cy]);
-        const expected = square.intersect(part).area() > 0;
+        // The engine keeps a sliver that PartEdges counts as no area: one narrower than 1.5 units of the 2^-27 grid.
+        const expected = square.intersect(part).area() > h * 1.5 * 2 ** -27;
         if (edges.meetsSquare(cx, cy, h) !== expected) throw new Error(`${name}: the square at (${cx}, ${cy}) differs from the intersection (${expected})`);
         checked += 1;
         if (expected) held += 1;

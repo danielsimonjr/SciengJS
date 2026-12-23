@@ -4,7 +4,7 @@
 // to a solid whose output holds only finite numbers, in every reader of the stage. No row gives E_INTERNAL.
 import { describe, expect, test } from "bun:test";
 import { RenderError } from "../../src/errors.ts";
-import { drawCad, drawCadViews, drawMeshes, buildCad, measureCad } from "../../src/mesh/cad-build.ts";
+import { drawCad, drawCadViews, drawMeshes, buildCad, measureCad, loadManifold } from "../../src/mesh/cad-build.ts";
 import type { CadMesh } from "../../src/mesh/read.ts";
 import { checkCadDocument, MAX_LENGTH, MIN_LENGTH, parseCadDocument } from "../../src/mesh/cad-document.ts";
 import type { CadDocument } from "../../src/mesh/cad-document.ts";
@@ -427,12 +427,30 @@ describe("a cone with its apex at the bottom", () => {
 });
 
 describe("the solid operations and the contract of an imported mesh", () => {
-  test("a WASM failure in a reader is E_INPUT, not E_INTERNAL, when a caller skips the check of the document", async () => {
-    const unchecked = { version: 1, model: { type: "cube", size: 1e12 } } as unknown as CadDocument;
-    for (const reader of [() => drawCad(unchecked, LIMITS.maxFacets), () => drawCadViews(unchecked, LIMITS.maxFacets)]) {
-      const error = await rejectionOf(reader());
-      expect(error.code).toBe("E_INPUT");
-      expect(error.message).toMatch(/^the solid operations failed: the solid engine stopped with code \d+$/);
+  test("a failure of the solid engine in a reader is E_INPUT, not E_INTERNAL", async () => {
+    // The engine reports a failure as a bare number or as a ManifoldError. No document gives one on demand, so the
+    // test makes the projection of the engine throw each of them.
+    const m = await loadManifold();
+    const probe = m.Manifold.cube([1, 1, 1], false);
+    const prototype = Object.getPrototypeOf(probe) as { project: () => unknown };
+    probe.delete();
+    const project = prototype.project;
+    const box = { version: 1, model: { type: "cube", size: 1 } } as unknown as CadDocument;
+    const failures: [unknown, string][] = [
+      [12, "the solid engine stopped with code 12"],
+      [new m.ManifoldError("InvalidConstruction"), "Manifold constructed with invalid parameters"],
+    ];
+    try {
+      for (const [failure, reason] of failures) {
+        prototype.project = () => { throw failure; };
+        for (const reader of [() => drawCad(box, LIMITS.maxFacets), () => drawCadViews(box, LIMITS.maxFacets)]) {
+          const error = await rejectionOf(reader());
+          expect(error.code).toBe("E_INPUT");
+          expect(error.message).toBe(`the solid operations failed: ${reason}`);
+        }
+      }
+    } finally {
+      prototype.project = project;
     }
   });
 

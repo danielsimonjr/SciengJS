@@ -243,7 +243,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/mesh/backend-usda.ts` | @danielsimonjr/sciengjs | src | build-entry | 34 |
 | `src/mesh/backend-usdz.ts` | @danielsimonjr/sciengjs | src | build-entry | 11 |
-| `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 1039 |
+| `src/mesh/cad-build.ts` | @danielsimonjr/sciengjs | src | build-entry | 1058 |
 | `src/mesh/cad-builder.ts` | @danielsimonjr/sciengjs | src | build-entry | 126 |
 | `src/mesh/cad-document.ts` | @danielsimonjr/sciengjs | src | build-entry | 647 |
 | `src/mesh/dfm.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
@@ -265,7 +265,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/mesh/read-stl.ts` | @danielsimonjr/sciengjs | src | build-entry | 201 |
 | `src/mesh/read-usd.ts` | @danielsimonjr/sciengjs | src | build-entry | 35 |
 | `src/mesh/read.ts` | @danielsimonjr/sciengjs | src | build-entry | 125 |
-| `src/mesh/section-index.ts` | @danielsimonjr/sciengjs | src | build-entry | 226 |
+| `src/mesh/section-index.ts` | @danielsimonjr/sciengjs | src | build-entry | 224 |
 | `src/mesh/stl.ts` | @danielsimonjr/sciengjs | src | build-entry | 66 |
 | `src/mesh/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 45 |
 | `src/mesh/threemf-model.ts` | @danielsimonjr/sciengjs | src | build-entry | 506 |
@@ -650,11 +650,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-proxy.test.ts` | (root) | tests | test | 51 |
 | `test/unit/browser-stage.test.ts` | (root) | tests | test | 64 |
 | `test/unit/browser-wait-exit.test.ts` | (root) | tests | test | 45 |
-| `test/unit/cad-build.test.ts` | (root) | tests | test | 252 |
+| `test/unit/cad-build.test.ts` | (root) | tests | test | 270 |
 | `test/unit/cad-deep-nesting.test.ts` | (root) | tests | test | 182 |
 | `test/unit/cad-document.test.ts` | (root) | tests | test | 163 |
 | `test/unit/cad-names.test.ts` | (root) | tests | test | 250 |
-| `test/unit/cad-numeric-contract.test.ts` | (root) | tests | test | 484 |
+| `test/unit/cad-numeric-contract.test.ts` | (root) | tests | test | 502 |
 | `test/unit/cad-walk-order.test.ts` | (root) | tests | test | 79 |
 | `test/unit/capability-routes.test.ts` | (root) | tests | test | 179 |
 | `test/unit/cdf-backends.test.ts` | (root) | tests | test | 219 |
@@ -800,7 +800,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-read-glb.test.ts` | (root) | tests | test | 641 |
 | `test/unit/mesh-read-obj.test.ts` | (root) | tests | test | 340 |
 | `test/unit/mesh-read-stl.test.ts` | (root) | tests | test | 258 |
-| `test/unit/mesh-section-index.test.ts` | (root) | tests | test | 174 |
+| `test/unit/mesh-section-index.test.ts` | (root) | tests | test | 175 |
 | `test/unit/mesh-unit-scan.test.ts` | (root) | tests | test | 211 |
 | `test/unit/mesh-units.test.ts` | (root) | tests | test | 217 |
 | `test/unit/mesh-unzip.test.ts` | (root) | tests | test | 485 |
