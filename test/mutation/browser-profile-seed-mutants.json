@@ -1,0 +1,44 @@
+{
+  "mutants": [
+    {
+      "id": "bps-1",
+      "file": "src/browser/profile.ts",
+      "test": "test/unit/browser-profile.test.ts",
+      "original": "if (platform !== \"win32\") return;",
+      "replacement": "return;",
+      "equivalent": null
+    },
+    {
+      "id": "bps-2",
+      "file": "src/browser/profile.ts",
+      "test": "test/unit/browser-profile.test.ts",
+      "original": "if (platform !== \"win32\") return;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "bps-3",
+      "file": "src/browser/profile.ts",
+      "test": "test/unit/browser-profile.test.ts",
+      "original": "(nowMs + WINDOWS_EPOCH_MS) * 1000",
+      "replacement": "nowMs * 1000",
+      "equivalent": null
+    },
+    {
+      "id": "bps-4",
+      "file": "src/browser/profile.ts",
+      "test": "test/unit/browser-profile.test.ts",
+      "original": "os_password_blank: false",
+      "replacement": "os_password_blank: true",
+      "equivalent": null
+    },
+    {
+      "id": "bps-5",
+      "file": "src/browser/profile.ts",
+      "test": "test/unit/browser-profile.test.ts",
+      "original": "  seedProfile(profile);\n",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

@@ -78,7 +78,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/page.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
 | `src/browser/pinned.ts` | @danielsimonjr/sciengjs | src | build-entry | 63 |
 | `src/browser/processes.ts` | @danielsimonjr/sciengjs | src | build-entry | 250 |
-| `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 148 |
+| `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 167 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 139 |
 | `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 1017 |
@@ -580,7 +580,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/obj-3mf-summary.ts` | (root) | tests | test | 21 |
 | `test/support/obj-files.ts` | (root) | tests | test | 48 |
 | `test/support/own-temp-child.mjs` | (root) | tests | test | 23 |
-| `test/support/page-checker.ts` | (root) | tests | test | 416 |
+| `test/support/page-checker.ts` | (root) | tests | test | 418 |
 | `test/support/pdf-inspect.ts` | (root) | tests | test | 100 |
 | `test/support/png-decode.ts` | (root) | tests | test | 114 |
 | `test/support/private-tmp.ts` | (root) | tests | test | 73 |
@@ -646,7 +646,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/browser-page.test.ts` | (root) | tests | test | 47 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
 | `test/unit/browser-pinned.test.ts` | (root) | tests | test | 99 |
-| `test/unit/browser-profile.test.ts` | (root) | tests | test | 125 |
+| `test/unit/browser-profile.test.ts` | (root) | tests | test | 163 |
 | `test/unit/browser-proxy.test.ts` | (root) | tests | test | 51 |
 | `test/unit/browser-stage.test.ts` | (root) | tests | test | 64 |
 | `test/unit/browser-wait-exit.test.ts` | (root) | tests | test | 45 |

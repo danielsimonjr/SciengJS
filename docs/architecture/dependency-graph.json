@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 966,
     "totalModules": 3,
-    "totalExports": 3043
+    "totalExports": 3044
   },
   "modules": {
     "tools": {
@@ -2023,6 +2023,7 @@
           "setProfileRoot",
           "hasProfileRoot",
           "makeOwnJobFolder",
+          "seedProfile",
           "makeProfile",
           "BrowserRecord",
           "UnreadableRecord",
@@ -22938,6 +22939,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/browser/profile.ts",
+            "imports": [
+              "seedProfile"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/browser/proxy.ts",
             "imports": [
               "startRefusingProxy",
@@ -24476,9 +24484,11 @@
             "file": "src/browser/profile.ts",
             "imports": [
               "forgetBrowser",
+              "makeProfile",
               "readBrowserRecords",
               "recordBrowser",
               "removeProfile",
+              "seedProfile",
               "setProfileRoot"
             ],
             "typeOnly": false
@@ -39420,8 +39430,8 @@
     "totalTypeScriptFiles": 966,
     "totalSourceFiles": 966,
     "totalModules": 3,
-    "totalLinesOfCode": 143889,
-    "totalExports": 3043,
+    "totalLinesOfCode": 143948,
+    "totalExports": 3044,
     "entryRoots": 362,
     "reachableFiles": 363,
     "dormantFiles": 18,
@@ -39439,7 +39449,7 @@
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
     "totalInterfaces": 503,
-    "totalFunctions": 1066,
+    "totalFunctions": 1067,
     "totalTypeGuards": 24,
     "totalEnums": 0,
     "totalConstants": 485,

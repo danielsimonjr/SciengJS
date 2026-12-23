@@ -774,8 +774,8 @@ The codebase is organized into the following modules:
 - Functions:
 
   ```text
-  setProfileRoot, hasProfileRoot, makeOwnJobFolder, makeProfile, recordBrowser, forgetBrowser,
-  readBrowserRecords, singletonFolder, removeProfile
+  setProfileRoot, hasProfileRoot, makeOwnJobFolder, seedProfile, makeProfile, recordBrowser,
+  forgetBrowser, readBrowserRecords, singletonFolder, removeProfile
   ```
 
 - Constants: `JOB_PREFIX`, `PROFILE_PREFIX`
@@ -7271,12 +7271,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 966 |
 | Subsystems | 39 |
-| Total Lines of Code | 143889 |
-| Total Exports | 3043 |
+| Total Lines of Code | 143948 |
+| Total Exports | 3044 |
 | Total Re-exports | 849 |
 | Total Classes | 13 |
 | Total Interfaces | 503 |
-| Total Functions | 1066 |
+| Total Functions | 1067 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 373 |
