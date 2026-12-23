@@ -547,8 +547,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/support/cad-deep.ts` | (root) | tests | test | 84 |
 | `test/support/cad-small-stack.mjs` | (root) | tests | test | 36 |
 | `test/support/cad-units.ts` | (root) | tests | test | 156 |
-| `test/support/cdf-corpus.ts` | (root) | tests | test | 252 |
-| `test/support/cdf-files.ts` | (root) | tests | test | 330 |
+| `test/support/cdf-corpus.ts` | (root) | tests | test | 256 |
+| `test/support/cdf-files.ts` | (root) | tests | test | 347 |
 | `test/support/ci-coverage.mjs` | (root) | tests | test | 75 |
 | `test/support/dxf.ts` | (root) | tests | test | 19 |
 | `test/support/edge-parts.ts` | (root) | tests | test | 62 |
@@ -658,7 +658,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/cad-walk-order.test.ts` | (root) | tests | test | 79 |
 | `test/unit/capability-routes.test.ts` | (root) | tests | test | 179 |
 | `test/unit/cdf-backends.test.ts` | (root) | tests | test | 219 |
-| `test/unit/cdf-corpus.test.ts` | (root) | tests | test | 71 |
+| `test/unit/cdf-corpus.test.ts` | (root) | tests | test | 94 |
 | `test/unit/cdf-figure.test.ts` | (root) | tests | test | 279 |
 | `test/unit/cdf-records.test.ts` | (root) | tests | test | 455 |
 | `test/unit/cdf-time.test.ts` | (root) | tests | test | 143 |

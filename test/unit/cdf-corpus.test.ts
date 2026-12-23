@@ -5,10 +5,12 @@
  */
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { checkWithDeps, renderWithRegistry } from "../../src/core.ts";
 import { DEFAULT_REGISTRY } from "../../src/registry.ts";
 import { BAD_CDF, GOOD_CDF, figureSummary, structureSummary, svgLabels } from "../support/cdf-corpus.ts";
+import { buildCdf, packedBlocks } from "../support/cdf-files.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
 
@@ -20,12 +22,33 @@ const bad = json("bad/expected.json");
 const render = (source: Uint8Array, format: "json" | "svg", options: Record<string, unknown> = {}) =>
   renderWithRegistry({ type: "cdf", source, format, options }, {}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
 
+/**
+ * The bytes of a good file as the table gives them. A file with compressed records takes each compressed block from
+ * the file in git, after a check that the block holds the data of the table. The compressed bytes depend on the zlib
+ * of the runtime, so a second compression does not give them again on each runtime.
+ */
+function tableBytes(name: string): Uint8Array {
+  const { bytes, spec } = GOOD_CDF[name]!;
+  if (spec === undefined) return bytes;
+  const blocks = packedBlocks(file(name));
+  const built = buildCdf({
+    ...spec,
+    pack: (raw) => {
+      const block = blocks.shift()!;
+      expect(Buffer.from(gunzipSync(block)).equals(Buffer.from(raw))).toBe(true);
+      return block;
+    },
+  });
+  expect(blocks).toEqual([]);
+  return built.bytes;
+}
+
 describe("the cdf corpus", () => {
   test("the files in git are the files of the table, and each file has an approved entry", () => {
     const good = readdirSync(CORPUS).filter((name) => name.endsWith(".cdf")).sort();
     expect(good).toEqual(Object.keys(GOOD_CDF).sort());
     expect(Object.keys(expected).sort()).toEqual(good);
-    for (const name of good) expect(Buffer.from(file(name)).equals(Buffer.from(GOOD_CDF[name]!.bytes))).toBe(true);
+    for (const name of good) expect(Buffer.from(file(name)).equals(Buffer.from(tableBytes(name)))).toBe(true);
     const badFiles = readdirSync(`${CORPUS}bad`).filter((name) => name.endsWith(".cdf")).sort();
     expect(badFiles).toEqual(Object.keys(BAD_CDF).sort());
     expect(Object.keys(bad).sort()).toEqual(badFiles);

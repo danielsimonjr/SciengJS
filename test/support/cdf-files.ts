@@ -58,6 +58,8 @@ export interface CdfSpec {
   extraFlags?: number;
   attributes?: AttributeSpec[];
   variables?: VariableSpec[];
+  /** The compressor of the compressed records. Without it, the writer uses gzip. */
+  pack?: (raw: Uint8Array) => Uint8Array;
 }
 
 /** The bytes of a file, and the offset of each record. */
@@ -162,6 +164,24 @@ export function patch64(bytes: Uint8Array, at: number, value: number | bigint): 
   const out = bytes.slice();
   new DataView(out.buffer).setBigInt64(at, BigInt(value));
   return out;
+}
+
+function gzip(raw: Uint8Array): Uint8Array {
+  const packed = new Uint8Array(gzipSync(raw));
+  // Byte 9 of a gzip header names the operating system of the writer: zlib writes 3 on Linux and macOS and 10 on
+  // Windows. The writer keeps the value 3 of the files in git on each system.
+  packed[9] = 3;
+  return packed;
+}
+
+/** The compressed blocks of a file: the data of each compressed value record (type 13), in file order. */
+export function packedBlocks(file: Uint8Array): Uint8Array[] {
+  const view = new DataView(file.buffer, file.byteOffset, file.byteLength);
+  const blocks: Uint8Array[] = [];
+  for (let at = 8; at < file.byteLength; at += Number(view.getBigUint64(at))) {
+    if (view.getInt32(at + 8) === 13) blocks.push(file.subarray(at + 24, at + 24 + Number(view.getBigUint64(at + 16))));
+  }
+  return blocks;
 }
 
 /** Builds one CDF file of version 3 in one file. */
@@ -291,10 +311,7 @@ export function buildCdf(spec: CdfSpec = {}): CdfBuilt {
           fill += part.length;
         }
         if (variable.compression !== 5 || variable.plain?.includes(position) === true) return add(record(7, [{ b: raw }]));
-        const packed = new Uint8Array(gzipSync(raw));
-        // Byte 9 of a gzip header names the operating system of the writer: zlib writes 3 on Linux and macOS and 10 on
-        // Windows. The corpus is compared byte for byte on each system, so the writer keeps the value 3 of the files in git.
-        packed[9] = 3;
+        const packed = (spec.pack ?? gzip)(raw);
         return add(record(13, [{ w: 0 }, { q: packed.length }, { b: packed }]));
       });
       offsets.data[variable.name] = data;
