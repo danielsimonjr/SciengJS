@@ -17,6 +17,10 @@ import type { Box } from "./section-index.ts";
 interface ManifoldModule {
   Manifold: ManifoldStatic;
   CrossSection: CrossSectionStatic;
+  /** A quality that gives exactly `divisions` divisions over a sweep of `degrees`. */
+  forDivisions(divisions: number, degrees: number): CircularQuality;
+  /** The error that a call of the module throws for an input it cannot use. */
+  ManifoldError: new (code: string) => Error;
   setup(): void;
 }
 
@@ -29,8 +33,9 @@ interface Solid {
   mirror(v: number[]): Solid;
   asOriginal(): Solid;
   originalID(): number;
-  calculateNormals(normalIdx: number, minSharpAngle: number): Solid;
-  getMesh(normalIdx?: number): ManifoldMesh;
+  calculateNormals(minSharpAngle: number): Solid;
+  getMesh(): ManifoldMesh;
+  removeDegenerates(): Solid;
   numTri(): number;
   volume(): number;
   surfaceArea(): number;
@@ -58,15 +63,19 @@ interface Section {
 
 interface Profile {
   extrude(height: number, divisions: number, twist: number, scaleTop: number[], center: boolean): Solid;
-  revolve(segments: number, degrees: number): Solid;
+  revolve(quality: CircularQuality, degrees: number): Solid;
   delete(): void;
 }
 
+/** The segment count rule of manifold-3d for one call. forDivisions of the module makes it. */
+type CircularQuality = object;
+
 interface ManifoldStatic {
+  /** Imports a mesh. A mesh that is not a closed solid throws. Degenerate triangles stay. */
+  new (mesh: unknown): Solid;
   cube(size: number[] | number, center: boolean): Solid;
   cylinder(height: number, radiusLow: number, radiusHigh: number, segments: number, center: boolean): Solid;
   sphere(radius: number, segments: number): Solid;
-  ofMesh(mesh: unknown): Solid;
   union(list: Solid[]): Solid;
   difference(list: Solid[]): Solid;
   intersection(list: Solid[]): Solid;
@@ -75,7 +84,7 @@ interface ManifoldStatic {
 interface CrossSectionStatic {
   square(size: number[] | number, center: boolean): Profile & Section;
   circle(radius: number, segments: number): Profile;
-  ofPolygons(contours: number[][][]): Profile;
+  new (contours: number[][][]): Profile;
 }
 
 interface ManifoldMesh {
@@ -86,9 +95,9 @@ interface ManifoldMesh {
   runOriginalID?: Uint32Array;
 }
 
-/** A manifold-3d Mesh input. merge() welds the vertices that share a position. */
+/** A manifold-3d Mesh input. merge() gives a copy with the vertices that share a position welded. */
 interface MeshInput {
-  merge(): boolean;
+  merge(): MeshInput;
 }
 
 /** The constructor of a manifold-3d Mesh. */
@@ -116,11 +125,8 @@ export function loadManifold(): Promise<ManifoldModule & { Mesh: MeshCtor }> {
 /** The angle in degrees above which the build keeps an edge sharp in the normals. */
 const SHARP_ANGLE = 60;
 
-/** The normal channel of manifold-3d: channel 0 is the first property after x, y and z. */
-const NORMAL_CHANNEL = 0;
-
-/** The property index of the first normal component in the output mesh. */
-const NORMAL_OFFSET = 3 + NORMAL_CHANNEL;
+/** The property index of the first normal component in the output mesh. manifold-3d puts the normals after x, y and z. */
+const NORMAL_OFFSET = 3;
 
 const vec3 = (v: number | number[]): number[] => (typeof v === "number" ? [v, v, v] : v);
 
@@ -199,7 +205,7 @@ class Build {
       case "circle":
         return this.keep(CrossSection.circle(node.radius, node.segments ?? this.segments));
       default:
-        return this.keep(CrossSection.ofPolygons([node.points]));
+        return this.keep(new CrossSection([node.points]));
     }
   }
 
@@ -277,11 +283,14 @@ class Build {
         // manifold-3d 3.2.1 reads a number scaleTop as [n, 0]: always pass both components.
         const scale = typeof node.scale === "number" ? [node.scale, node.scale] : (node.scale ?? [1, 1]);
         const solid = this.profile(node.child).extrude(node.height, node.divisions ?? 0, node.twist ?? 0, scale, node.center ?? false);
-        return this.primitive(this.keep(solid), profileColor, profileName);
+        return this.primitive(this.swept(solid), profileColor, profileName);
       }
       case "revolve": {
-        const solid = this.profile(node.child).revolve(node.segments ?? this.segments, node.degrees ?? 360);
-        return this.primitive(this.keep(solid), node.child.color ?? color, this.nameOf(node.child, name));
+        const degrees = node.degrees ?? 360;
+        // segments is the number of divisions of the sweep, also for a partial revolve.
+        const quality = this.m.forDivisions(node.segments ?? this.segments, degrees);
+        const solid = this.profile(node.child).revolve(quality, degrees);
+        return this.primitive(this.swept(solid), node.child.color ?? color, this.nameOf(node.child, name));
       }
     }
   }
@@ -314,6 +323,15 @@ class Build {
     return node.name === undefined || node.name === "" ? inherited : node.name;
   }
 
+  /** The solid of an extrude or a revolve. manifold-3d gives an empty solid for a profile with no area to sweep. */
+  private swept(solid: Solid): Solid {
+    this.keep(solid);
+    if (solid.numTri() === 0) {
+      throw new RenderError("E_INPUT", "the profile gives no solid; give polygon points counter-clockwise, and give a revolved profile points with x > 0");
+    }
+    return solid;
+  }
+
   /** Builds a polyhedron. The build splits each face into a fan of triangles. */
   private polyhedron(points: number[][], faces: number[][]): Solid {
     const triVerts: number[] = [];
@@ -323,7 +341,7 @@ class Build {
     const mesh = new this.m.Mesh({ numProp: 3, vertProperties: Float32Array.from(points.flat()), triVerts: Uint32Array.from(triVerts) });
     let solid: Solid;
     try {
-      solid = this.keep(this.m.Manifold.ofMesh(mesh));
+      solid = this.keep(this.keep(new this.m.Manifold(mesh)).removeDegenerates());
     } catch (error) {
       throw new RenderError("E_INPUT", `the polyhedron is not a closed solid: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -346,8 +364,8 @@ export interface CadBuildResult {
  */
 export function buildCad(document: CadDocument, maxFacets: number): Promise<CadBuildResult> {
   return withSolid(document, maxFacets, (solid, build) => {
-    const shaded = build.keep(solid.calculateNormals(NORMAL_CHANNEL, SHARP_ANGLE));
-    const out = shaded.getMesh(NORMAL_CHANNEL);
+    const shaded = build.keep(solid.calculateNormals(SHARP_ANGLE));
+    const out = shaded.getMesh();
     return { mesh: toCadMesh(out, build.colors, build.names, document.model.name ?? "model"), volume: solid.volume() };
   });
 }
@@ -427,17 +445,17 @@ function checkMeshExtent(meshes: CadMesh[]): void {
 
 /**
  * Reads each mesh as a closed solid and joins the solids by a union. A mesh with no closed volume rejects with E_INPUT.
- * Manifold.ofMesh throws on every status other than NoError. withSolidOf checks the status and the facets of the union.
+ * The Manifold constructor throws on a mesh that is no closed solid. withSolidOf checks the status and the facets of the union.
  */
 function importedSolid(build: Build, meshes: CadMesh[]): Solid {
   const { Manifold, Mesh } = build.m;
   const parts = meshes.map((mesh, index) => {
     const name = meshLabel(mesh, index);
     const input = new Mesh({ numProp: 3, vertProperties: mesh.positions, triVerts: mesh.indices });
-    input.merge();
+    const welded = input.merge();
     let solid: Solid;
     try {
-      solid = build.keep(Manifold.ofMesh(input));
+      solid = build.keep(build.keep(new Manifold(welded)).removeDegenerates());
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
       throw new RenderError("E_INPUT", `mesh ${name} is not a closed solid: its vertices could not be welded into a closed solid (${reason})`);
@@ -1004,8 +1022,9 @@ async function withSolidOf<T>(
     try {
       return read(solid, build);
     } catch (error) {
-      // The WASM engine throws a bare number, never an Error. That is a failure of the solid operations on this model.
+      // The WASM engine throws a bare number or a ManifoldError. Each is a failure of the solid operations on this model.
       if (typeof error === "number") throw new RenderError("E_INPUT", `the solid operations failed: the solid engine stopped with code ${error}`);
+      if (error instanceof build.m.ManifoldError) throw new RenderError("E_INPUT", `the solid operations failed: ${error.message}`);
       throw error;
     }
   } finally {

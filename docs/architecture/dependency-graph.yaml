@@ -17036,6 +17036,7 @@ modules:
             - drawMeshes
             - buildCad
             - measureCad
+            - loadManifold
           typeOnly: false
         - file: src/mesh/read.ts
           imports:
@@ -26119,7 +26120,7 @@ statistics:
   totalTypeScriptFiles: 965
   totalSourceFiles: 965
   totalModules: 3
-  totalLinesOfCode: 143625
+  totalLinesOfCode: 143679
   totalExports: 3042
   entryRoots: 362
   reachableFiles: 363
