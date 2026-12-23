@@ -127,17 +127,15 @@ export class BoxIndex {
   }
 }
 
-/** The grid of a Manifold cross section: each coordinate is a multiple of 2^-27 after a boolean operation. */
+/** The grid of the square check: each coordinate rounds to a multiple of 2^-27. */
 const GRID = 2 ** 27;
 
-/** A coordinate on the grid of the cross sections, in grid units. A tie rounds away from zero, as the cross sections do. */
+/** A coordinate on the grid, in grid units. A tie rounds away from zero. */
 const snap = (x: number): number => (x < 0 ? -Math.round(-x * GRID) : Math.round(x * GRID));
 
 /**
- * The depth in grid units that an edge must reach into a square to share an area with it. An intersection rounds the
- * points that it makes to the grid, so a sliver that is narrower than the grid goes away. A test of 14400 and then
- * 36000 squares against the intersection, with edges that lean by 0 to 1e-6 and squares that touch the part at a
- * vertex, gave 325, 56, 18, 0 and 1 different answers for a depth of 0, 0.5, 1, 1.5 and 2 grid units.
+ * The depth in grid units that an edge must reach into a square to share an area with it. An edge that reaches less
+ * deep is numeric noise. A manifold-3d intersection keeps such a sliver.
  */
 const SLIVER = 1.5;
 
