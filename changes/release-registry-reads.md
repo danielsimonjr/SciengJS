@@ -1,3 +1,0 @@
-kind: Fixed
-
-The release workflow reads the registry again before each read and before the publish. Before, the release of 1.3.2 failed two times after a correct publish. First, the guard read a cached copy of the registry entry for 5 minutes after the publish, and the read gave E404. Now each `npm view` of the guard and of the workflow uses `--prefer-online`. Second, a rerun of the failed jobs did not run the guard job again. The publish job used the old output and published again, and npm gave E403. Now the publish job reads the registry itself and does not publish a version that the registry already has.
