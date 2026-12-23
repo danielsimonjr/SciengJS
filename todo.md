@@ -1,6 +1,8 @@
 # TODO
 
-- [ ] Release 1.3.2. The release holds two security entries and six fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.2 and `check:installed` passes.
+- [ ] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.
+
+- [x] Release 1.3.2. The release holds two security entries and six fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.2 and `check:installed` passes.
 
 - [x] DOT nesting follow-up (review of issue 285). The scan counts record braces in HTML strings and in joins. The scan reads byte order marks and quoted values in a tag. Model DOT gets a bound of 128 levels. A second warning cap keeps a true count and the added warnings. An image scan reads a `#` anywhere as a comment. Each new test failed first. Each new mutant is killed.
 - five-axis (DOT nesting follow-up). Speed: the scan stays linear. Stability: an SCXML chart or a CMMN chain deeper than 128 levels now rejects. Reliability: no known DOT construct breaks the Graphviz module. Security: deep model drawings give E_LIMIT, not E_INTERNAL. Maintainability: one scan with two sets of limits.

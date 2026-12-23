@@ -4,6 +4,18 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-22
+
+### Changed
+
+- The DOT engine is now Graphviz 16.1.3, from `@viz-js/viz` 3.32.0. The version comment of each SVG that this engine writes names the new version.
+- The solid engine is now `manifold-3d` 4.0.0. It installs no other package. A CAD document gives the same solid, and a profile with no area to sweep still gives E_INPUT. The new engine gives its own error text for a solid that it cannot build.
+
+### Fixed
+
+- The release workflow reads the registry again before each read and before the publish. Before, the release of 1.3.2 failed two times after a correct publish. First, the guard read a cached copy of the registry entry for 5 minutes after the publish, and the read gave E404. Now each `npm view` of the guard and of the workflow uses `--prefer-online`. Second, a rerun of the failed jobs did not run the guard job again. The publish job used the old output and published again, and npm gave E403. Now the publish job reads the registry itself and does not publish a version that the registry already has.
+- A SysML drawing now shows the text of an attribute value as the source gives it. Before, the view `requirements` changed an entity reference such as `&#65;` into its character, and the view `bdd` dropped one backslash of each pair. The title of a plot page now shows U+FFFD, with a warning, for a character that XML 1.0 forbids.
+
 ## [1.3.2] - 2026-12-18
 
 ### Fixed
