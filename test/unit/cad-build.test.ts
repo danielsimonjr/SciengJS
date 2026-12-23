@@ -130,6 +130,24 @@ describe("the build output", () => {
   test("a clockwise polygon profile rejects with E_INPUT", async () => {
     const err = await rejectionOf(buildCad({ version: 1, model: cad.extrude(cad.polygon([[0, 0], [0, 1], [1, 0]]), 1) }, LIMITS.maxFacets));
     expect(err.code).toBe("E_INPUT");
+    expect(err.message).toContain("counter-clockwise");
+  });
+
+  test("a revolved profile with no point at x > 0 rejects with E_INPUT", async () => {
+    const left = cad.polygon([[-3, 0], [-1, 0], [-2, 1]]);
+    const err = await rejectionOf(buildCad({ version: 1, model: cad.revolve(left) }, LIMITS.maxFacets));
+    expect(err.code).toBe("E_INPUT");
+    expect(err.message).toContain("x > 0");
+  });
+
+  test("a partial revolve has as many divisions as segments says", async () => {
+    const model = cad.revolve(cad.polygon([[10, 0], [20, 0], [20, 5], [10, 5]]), { segments: 30, degrees: 90 });
+    const { mesh } = await buildCad({ version: 1, model }, LIMITS.maxFacets);
+    const angles = new Set<number>();
+    for (let v = 0; v < mesh.positions.length / 3; v++) {
+      angles.add(Math.round((Math.atan2(mesh.positions[v * 3 + 1]!, mesh.positions[v * 3]!) * 180) / Math.PI * 1000));
+    }
+    expect(angles.size).toBe(31);
   });
 
   test("the colour of a profile colours its extrusion and its revolution", async () => {
