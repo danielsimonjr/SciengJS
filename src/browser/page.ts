@@ -1,3 +1,5 @@
+import { escapeHtmlText } from "../svg/safe.ts";
+
 /** The style of every page. An inline svg leaves room for the text descent below it, so a pdf that has the page size of the svg spills onto a second page. A block svg leaves no such room. */
 const PAGE_STYLE = "html,body{margin:0;background:#fff}#sciengjs-diagram svg{display:block}";
 
@@ -14,11 +16,6 @@ export function scriptData(value: unknown): string {
 /** Escapes the characters that could end a script element or break a line in JavaScript source. */
 function escapeScriptText(text: string): string {
   return text.replace(/[<>&\u2028\u2029]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
-}
-
-/** Escapes text for an HTML element body. */
-function escapeHtmlText(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /**

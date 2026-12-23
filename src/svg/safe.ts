@@ -40,6 +40,11 @@ export function escapeXml(text: string): string {
     .replace(/'/g, "&apos;");
 }
 
+/** Escapes text for the body of an HTML element: XML-safe, with the three characters that start markup or a reference escaped. */
+export function escapeHtmlText(text: string): string {
+  return xmlSafe(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const XHTML_NS = "http://www.w3.org/1999/xhtml";
 const XLINK_NS = "http://www.w3.org/1999/xlink";

@@ -76,8 +76,8 @@
    "id": "bi-10",
    "file": "src/sysml/views.ts",
    "test": "test/unit/sysml-bdd-inherited.test.ts",
-   "original": ".replace(/&/g, \"&amp;\")",
-   "replacement": "",
+   "original": ".replace(/&/g, \"&amp;\").replace(/</g",
+   "replacement": ".replace(/</g",
    "equivalent": null
   },
   {

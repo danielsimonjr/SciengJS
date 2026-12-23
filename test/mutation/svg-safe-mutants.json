@@ -1,7 +1,7 @@
 {
   "mutants": [
     {"id":"sv-1","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"\\u{20}-\\u{D7FF}\\u{E000}-\\u{FFFD}","replacement":"\\u{20}-\\u{D7FF}\\u{E000}-\\u{FFFF}","equivalent":null},
-    {"id":"sv-2","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":".replace(/&/g, \"&amp;\")","replacement":".replace(/&/g, \"&\")","equivalent":null},
+    {"id":"sv-2","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"    .replace(/&/g, \"&amp;\")","replacement":"    .replace(/&/g, \"&\")","equivalent":null},
     {"id":"sv-3","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":".replace(/'/g, \"&apos;\")","replacement":"","equivalent":null},
     {"id":"sv-4","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (m === null) fail(","replacement":"if (m === null) { out += \"&\"; i = amp + 1; continue; } if (false) fail(","equivalent":null},
     {"id":"sv-5","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (!isXmlChar(cp)) fail(","replacement":"if (false) fail(","equivalent":null},

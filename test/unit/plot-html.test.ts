@@ -67,7 +67,7 @@ describe("plot to html", () => {
     const hostile = "</script><script>alert(1)</script>";
     const html = await renderHtml(figureWith(hostile));
     expect(html).not.toContain("</script><script>alert");
-    expect(html).toContain("\u003c/script\u003e");
+    expect(html).toContain("\\u003c/script\\u003e\\u003cscript\\u003e");
     const match = /const fig = (\{.*\}); Plotly\.newPlot/.exec(html);
     expect(JSON.parse(match![1]!).layout.title.text).toBe(hostile);
   });
@@ -77,6 +77,12 @@ describe("the head of the plot page", () => {
   test("the page title is the figure title, escaped", async () => {
     const html = await renderHtml(figureWith("a < b & c"));
     expect(html).toContain("<title>a &lt; b &amp; c</title>");
+  });
+
+  test("a character that XML forbids shows as U+FFFD in the page title, with one warning", async () => {
+    const out = await renderWithRegistry({ type: "plot", format: "html", source: figureWith("a\u0001b"), options: {} }, {}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
+    expect(new TextDecoder().decode(out.bytes)).toContain("<title>a\ufffdb</title>");
+    expect(out.warnings).toEqual(["each character outside the XML 1.0 range is shown as U+FFFD"]);
   });
 
   test("a figure with no title gives the page title plot", async () => {

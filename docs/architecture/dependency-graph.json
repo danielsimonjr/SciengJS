@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 965,
+    "totalFiles": 966,
     "totalModules": 3,
-    "totalExports": 3042
+    "totalExports": 3043
   },
   "modules": {
     "tools": {
@@ -1914,7 +1914,15 @@
       "src/browser/page.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeHtmlText"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": [
           "scriptJson",
           "scriptData",
@@ -11840,6 +11848,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeHtmlText"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/viewer-script.ts",
             "imports": [
               "VIEWER_SCRIPT"
@@ -14295,6 +14310,14 @@
             "typeOnly": false
           },
           {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -15570,6 +15593,7 @@
           "xmlSafe",
           "holdsForbiddenChar",
           "escapeXml",
+          "escapeHtmlText",
           "ANIMATED_ATTRIBUTES",
           "SVG_ATTRIBUTES",
           "SanitizeResult",
@@ -21547,6 +21571,13 @@
               "jobBlock",
               "kindOf",
               "staleReferences"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -29088,6 +29119,44 @@
             "file": "test/support/xml-label.ts",
             "imports": [
               "readAsLabelled"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/html-output-safety.test.ts": {
+        "externalDependencies": [
+          "bun:test",
+          "parse5"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-invariant.ts",
+            "imports": [
+              "PAYLOADS"
             ],
             "typeOnly": false
           }
@@ -36861,6 +36930,13 @@
               "LIMITS"
             ],
             "typeOnly": false
+          },
+          {
+            "file": "test/support/svg-labels.ts",
+            "imports": [
+              "svgLabels"
+            ],
+            "typeOnly": false
           }
         ],
         "exports": []
@@ -39341,11 +39417,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 965,
-    "totalSourceFiles": 965,
+    "totalTypeScriptFiles": 966,
+    "totalSourceFiles": 966,
     "totalModules": 3,
-    "totalLinesOfCode": 143697,
-    "totalExports": 3042,
+    "totalLinesOfCode": 143889,
+    "totalExports": 3043,
     "entryRoots": 362,
     "reachableFiles": 363,
     "dormantFiles": 18,
@@ -39363,7 +39439,7 @@
     "typeOnlyFilesInCycles": 5,
     "totalClasses": 13,
     "totalInterfaces": 503,
-    "totalFunctions": 1065,
+    "totalFunctions": 1066,
     "totalTypeGuards": 24,
     "totalEnums": 0,
     "totalConstants": 485,

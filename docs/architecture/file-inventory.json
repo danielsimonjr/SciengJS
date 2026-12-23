@@ -1,11 +1,11 @@
 {
-  "totalFiles": 965,
+  "totalFiles": 966,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 363,
     "test-only": 0,
     "orphan": 18,
-    "test": 535,
+    "test": 536,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 381,
-    "tests": 535
+    "tests": 536
   },
   "byPackage": {
-    "(root)": 602,
+    "(root)": 603,
     "@danielsimonjr/sciengjs": 363
   },
   "files": [
@@ -243,7 +243,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 83
+      "loc": 80
     },
     {
       "file": "src/browser/pinned.ts",
@@ -1657,7 +1657,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 60
+      "loc": 56
     },
     {
       "file": "src/mesh/wall-clearance.ts",
@@ -2021,7 +2021,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 14
+      "loc": 17
     },
     {
       "file": "src/plot/backend-json.ts",
@@ -2245,7 +2245,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 627
+      "loc": 632
     },
     {
       "file": "src/sysml/backend-json.ts",
@@ -2315,7 +2315,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 199
+      "loc": 205
     },
     {
       "file": "src/tex/backend-pdf.ts",
@@ -3365,7 +3365,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 107
+      "loc": 112
     },
     {
       "file": "test/scripts/docs-truth.test.mjs",
@@ -4880,6 +4880,13 @@
       "loc": 237
     },
     {
+      "file": "test/unit/html-output-safety.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 144
+    },
+    {
       "file": "test/unit/image-formats.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -5640,7 +5647,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 91
+      "loc": 97
     },
     {
       "file": "test/unit/plot-jcamp-corpus.test.ts",
@@ -5962,7 +5969,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 411
+      "loc": 441
     },
     {
       "file": "test/unit/svg-sanitize-html.test.ts",

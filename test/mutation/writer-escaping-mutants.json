@@ -1,0 +1,10 @@
+{
+  "mutants": [
+    { "id": "we-1", "file": "src/sysml/views.ts", "test": "test/unit/svg-output-safety.test.ts", "original": "escapeRecord(text).replace(/&/g, \"&amp;\")", "replacement": "escapeRecord(text)", "equivalent": null },
+    { "id": "we-2", "file": "src/sysml/views.ts", "test": "test/unit/svg-output-safety.test.ts", "original": "return text.replace(/\\\\/g, \"\\\\\\\\\").replace(/&/g, \"&amp;\")", "replacement": "return text.replace(/&/g, \"&amp;\")", "equivalent": null },
+    { "id": "we-3", "file": "src/svg/safe.ts", "test": "test/unit/html-output-safety.test.ts", "original": "return xmlSafe(text).replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\")", "replacement": "return text.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\")", "equivalent": null },
+    { "id": "we-4", "file": "src/svg/safe.ts", "test": "test/unit/plot-html.test.ts", "original": "return xmlSafe(text).replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\")", "replacement": "return xmlSafe(text).replace(/&/g, \"&amp;\")", "equivalent": null },
+    { "id": "we-5", "file": "src/plot/backend-html.ts", "test": "test/unit/plot-html.test.ts", "original": "holdsForbiddenChar(title) ? [FORBIDDEN_CHAR_WARNING] : []", "replacement": "[]", "equivalent": null },
+    { "id": "we-6", "file": "src/browser/page.ts", "test": "test/unit/plot-html.test.ts", "original": "text.replace(/[<>&\\u2028\\u2029]/g", "replacement": "text.replace(/[>&\\u2028\\u2029]/g", "equivalent": null }
+  ]
+}

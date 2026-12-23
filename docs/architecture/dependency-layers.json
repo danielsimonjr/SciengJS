@@ -1840,7 +1840,14 @@
         "description": "A page that loads the pinned Plotly build with its Subresource Integrity value and draws one figure.",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeHtmlText"
+            ]
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "scriptJson",
@@ -13513,6 +13520,12 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeHtmlText"
+            ]
+          },
+          {
             "file": "./viewer-script.ts",
             "imports": [
               "VIEWER_SCRIPT"
@@ -16202,6 +16215,13 @@
             ]
           },
           {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "FORBIDDEN_CHAR_WARNING",
+              "holdsForbiddenChar"
+            ]
+          },
+          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -17653,6 +17673,7 @@
           "xmlSafe",
           "holdsForbiddenChar",
           "escapeXml",
+          "escapeHtmlText",
           "ANIMATED_ATTRIBUTES",
           "SVG_ATTRIBUTES",
           "linkUrlAllowed",
@@ -17667,6 +17688,7 @@
           "xmlSafe",
           "holdsForbiddenChar",
           "escapeXml",
+          "escapeHtmlText",
           "linkUrlAllowed",
           "imageUrlAllowed",
           "cssSafe",
