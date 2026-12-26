@@ -4695,3 +4695,12 @@ The reader checks each address and size before use. The depth limit is 32 for gr
 The limits are 4096 objects, 65536 messages, links or chunks, 10 dimensions per dataset and 16 MiB per chunk.
 The total size of the data in chunks after filter removal cannot exceed the smaller of 128 MiB and
 the memory limit of the request. The limits of the source and the worker apply.
+
+### PLY summary schema (issue 296, V10-02)
+
+The PLY JSON output keeps its two fields. The object `elements` holds the count of each element in the header.
+The count of `vertex` is positive. Each other count is a whole number of zero or more.
+The field `triangles` counts triangles after the split of each face. A point cloud gives zero.
+Use the input type to select `STRUCTURE_SCHEMAS.ply` or `schemas/ply.schema.json`.
+The root exports the type `PlySummary` separately from the tagged union `Structure`.
+The summary has no tags for schema, source or version.
