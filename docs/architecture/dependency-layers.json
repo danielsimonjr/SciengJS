@@ -303,6 +303,8 @@
           "returnedError",
           "returnedDiagnostic",
           "addWarning",
+          "addSkip",
+          "numberedSkips",
           "WarningKinds",
           "addFault",
           "cappedWarnings",
@@ -323,6 +325,8 @@
           "returnedError",
           "returnedDiagnostic",
           "addWarning",
+          "addSkip",
+          "numberedSkips",
           "addFault",
           "cappedWarnings",
           "withAddedWarnings",
@@ -470,6 +474,13 @@
             "file": "./fits/stretch.ts",
             "imports": [
               "STRETCHES"
+            ]
+          },
+          {
+            "file": "./mesh/las.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
             ]
           },
           {
@@ -1143,6 +1154,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
           {
             "file": "../diagnostics.ts",
             "imports": [
@@ -3067,6 +3084,12 @@
             ]
           },
           {
+            "file": "../dxf/binary.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../mesh/cad-document.ts",
             "imports": [
               "*"
@@ -3097,6 +3120,12 @@
             ]
           },
           {
+            "file": "../mesh/las.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../cdf/records.ts",
             "imports": [
               "*"
@@ -3104,6 +3133,12 @@
           },
           {
             "file": "../mesh/usdz-read.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/read-ply.ts",
             "imports": [
               "*"
             ]
@@ -4577,6 +4612,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
             "file": "../diagnostics.ts",
             "imports": [
               "addWarning",
@@ -4786,12 +4827,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
@@ -4851,12 +4886,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../mermaid/browser.ts",
             "imports": [
               "drawSvgToPdf"
@@ -4899,12 +4928,6 @@
             ]
           },
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4934,12 +4957,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4961,6 +4978,41 @@
         ],
         "functions": [
           "render"
+        ]
+      },
+      "src/dxf/binary.ts": {
+        "description": "binary module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError",
+              "RenderErrorCode"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "DxfGroup"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DxfByteError",
+          "atByteOffset",
+          "binaryGroups"
+        ],
+        "classes": [
+          "DxfByteError"
+        ],
+        "functions": [
+          "atByteOffset",
+          "binaryGroups"
         ]
       },
       "src/dxf/draw.ts": {
@@ -5026,6 +5078,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "atByteOffset"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -5112,7 +5170,7 @@
         ]
       },
       "src/dxf/index.ts": {
-        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII DXF, the block expansion, the arc",
+        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII and binary DXF, the block expansion, the arc",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5331,10 +5389,17 @@
         ]
       },
       "src/dxf/reader.ts": {
-        "description": "The reader of ASCII DXF of the design section \"DXF\". The reader is one loop across the lines of the source, with no",
+        "description": "The reader of text and binary DXF of the design section \"DXF\". The reader is one loop across the lines of the source, wi",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "atByteOffset",
+              "binaryGroups"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -6752,6 +6817,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -8221,6 +8292,8 @@
               "FitsUnitStructure",
               "CdfAttributeStructure",
               "CdfEntryStructure",
+              "LasHeader",
+              "LasStructure",
               "CdfStructure",
               "CdfVariableStructure",
               "GraphStructure",
@@ -8332,6 +8405,8 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
           "CdfStructure",
           "CdfVariableStructure",
           "GraphStructure",
@@ -8425,6 +8500,8 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
           "CdfStructure",
           "CdfVariableStructure",
           "GraphStructure",
@@ -10275,6 +10352,12 @@
             ]
           },
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -10603,6 +10686,7 @@
             "file": "../diagnostics.ts",
             "imports": [
               "addFault",
+              "addSkip",
               "addWarning"
             ]
           },
@@ -11327,6 +11411,12 @@
             ]
           },
           {
+            "file": "./las.ts",
+            "imports": [
+              "lasPoints"
+            ]
+          },
+          {
             "file": "./read-3mf.ts",
             "imports": [
               "read3mf"
@@ -11336,6 +11426,12 @@
             "file": "./read-glb.ts",
             "imports": [
               "readGlb"
+            ]
+          },
+          {
+            "file": "./backend-ply.ts",
+            "imports": [
+              "readPlyRequest"
             ]
           },
           {
@@ -11488,6 +11584,52 @@
           "render"
         ]
       },
+      "src/mesh/backend-las.ts": {
+        "description": "backend-las module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./las.ts",
+            "imports": [
+              "lasHeader"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mesh/backend-pdf.ts": {
         "description": "Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the",
         "externalDependencies": [],
@@ -11558,6 +11700,43 @@
         ],
         "functions": [
           "cadDrawingSvg",
+          "render"
+        ]
+      },
+      "src/mesh/backend-ply.ts": {
+        "description": "backend-ply module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readPlyRequest",
+          "render"
+        ],
+        "functions": [
+          "readPlyRequest",
           "render"
         ]
       },
@@ -12364,7 +12543,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 51 symbols)",
+        "description": "Package entry point for mesh (re-exports 53 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -12393,6 +12572,14 @@
             "file": "./read-obj.ts",
             "imports": [
               "readObj"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
             ],
             "reExport": true
           },
@@ -12602,6 +12789,8 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
           "readUsda",
           "UsdaResult",
@@ -12654,6 +12843,8 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
           "readUsda",
           "UsdaResult",
@@ -12701,6 +12892,48 @@
           "cad",
           "solidNodes",
           "molecule"
+        ]
+      },
+      "src/mesh/las.ts": {
+        "description": "las module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "LasHeader"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "lasHeader",
+          "lasPoints"
+        ],
+        "functions": [
+          "lasHeader",
+          "lasPoints"
+        ],
+        "constants": [
+          "LAS_LIMIT",
+          "LAS_COLORS"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -12921,6 +13154,36 @@
           "OBJ_FAN_WARNING",
           "OBJ_MATERIAL_WARNING",
           "OBJ_LINES_WARNING"
+        ]
+      },
+      "src/mesh/read-ply.ts": {
+        "description": "read-ply module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readPly"
+        ],
+        "interfaces": [
+          "PlyFile"
+        ],
+        "functions": [
+          "readPly"
         ]
       },
       "src/mesh/read-stl.ts": {
@@ -16330,6 +16593,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -16942,7 +17211,7 @@
             "file": "../diagnostics.ts",
             "imports": [
               "addFault",
-              "addWarning"
+              "addSkip"
             ]
           },
           {
@@ -17499,6 +17768,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
             "file": "../diagnostics.ts",
             "imports": [
               "WarningKinds"
@@ -17641,7 +17916,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -17694,7 +17969,9 @@
           "DrawingLayer",
           "DrawingBox",
           "DrawingKindCount",
-          "DrawingStructure"
+          "DrawingStructure",
+          "LasHeader",
+          "LasStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -17804,6 +18081,12 @@
             "file": "../graph/text.ts",
             "imports": [
               "sourceText"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
             ]
           },
           {
@@ -18081,7 +18364,7 @@
           {
             "file": "../diagnostics.ts",
             "imports": [
-              "addWarning"
+              "addSkip"
             ]
           },
           {
@@ -20613,6 +20896,27 @@
       }
     },
     "xml": {
+      "src/xml/omissions.ts": {
+        "description": "Counts omitted elements in document order. Each reader supplies a fixed set of warning names. The strict XML",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./strict.ts",
+            "imports": [
+              "XmlElement"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "omittedElements"
+        ],
+        "functions": [
+          "omittedElements"
+        ]
+      },
       "src/xml/strict.ts": {
         "description": "The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,",
         "externalDependencies": [],
@@ -20883,12 +21187,6 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          },
-          {
             "module": "fs",
             "imports": [
               "readFileSync",
@@ -20937,17 +21235,23 @@
           "noCheating"
         ]
       },
+      "trials/t7-universal-fit/controls.ts": {
+        "description": "controls module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "cases"
+        ],
+        "constants": [
+          "cases"
+        ]
+      },
       "trials/t7-universal-fit/core.ts": {
         "description": "An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -21100,14 +21404,7 @@
       "trials/t7-universal-fit/mappings.ts": {
         "description": "toCore and fromCore for each of the 13 schemas of the json output.",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "./core.ts",
@@ -21166,6 +21463,12 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./controls.ts",
+            "imports": [
+              "cases"
+            ]
+          },
           {
             "file": "./core.ts",
             "imports": [
@@ -21277,7 +21580,20 @@
       },
       {
         "members": [
+          "src/dxf/binary.ts",
+          "src/dxf/reader.ts"
+        ],
+        "cycle": [
+          "src/dxf/binary.ts",
+          "src/dxf/reader.ts",
+          "src/dxf/binary.ts"
+        ]
+      },
+      {
+        "members": [
           "src/geojson/project.ts",
+          "src/mesh/las.ts",
+          "src/mesh/read.ts",
           "src/options.ts",
           "src/types.ts"
         ],
@@ -21419,6 +21735,7 @@
         "src/dxf/backend-pdf.ts",
         "src/dxf/backend-png.ts",
         "src/dxf/backend-svg.ts",
+        "src/dxf/binary.ts",
         "src/dxf/draw.ts",
         "src/dxf/expand.ts",
         "src/dxf/geometry.ts",
@@ -21575,7 +21892,9 @@
         "src/mesh/backend-glb.ts",
         "src/mesh/backend-html.ts",
         "src/mesh/backend-json.ts",
+        "src/mesh/backend-las.ts",
         "src/mesh/backend-pdf.ts",
+        "src/mesh/backend-ply.ts",
         "src/mesh/backend-png.ts",
         "src/mesh/backend-stl.ts",
         "src/mesh/backend-svg.ts",
@@ -21594,12 +21913,14 @@
         "src/mesh/grow.ts",
         "src/mesh/holes.ts",
         "src/mesh/index.ts",
+        "src/mesh/las.ts",
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
         "src/mesh/read-3mf.ts",
         "src/mesh/read-glb.ts",
         "src/mesh/read-obj.ts",
+        "src/mesh/read-ply.ts",
         "src/mesh/read-stl.ts",
         "src/mesh/read-usd.ts",
         "src/mesh/read.ts",
@@ -21820,6 +22141,7 @@
     {
       "name": "Xml",
       "files": [
+        "src/xml/omissions.ts",
         "src/xml/strict.ts"
       ]
     },
@@ -21854,6 +22176,7 @@
       "name": "Trials/t7-universal-fit",
       "files": [
         "trials/t7-universal-fit/check.ts",
+        "trials/t7-universal-fit/controls.ts",
         "trials/t7-universal-fit/core.ts",
         "trials/t7-universal-fit/gen-cad.ts",
         "trials/t7-universal-fit/gen-opts.ts",

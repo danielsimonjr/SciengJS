@@ -98,7 +98,7 @@ describe("the GPX mapper: the elements", () => {
     expect(data.positions).toBe(5);
     // The waypoint has an elevation and a time, and one track point has an elevation. The time of the metadata is not
     // the time of a point.
-    expect(data.warnings).toEqual([DROPPED(2)]);
+    expect(data.warnings).toEqual([DROPPED(2), "the reader ignores metadata name (1 in the file)", "the reader ignores metadata link (1 in the file)", "the reader ignores metadata time (1 in the file)", "the reader ignores metadata bounds (1 in the file)", "the reader ignores extensions (3 in the file)"]);
     expect(JSON.stringify(data)).not.toContain("1234.5");
     expect(JSON.stringify(data)).not.toContain("example.invalid");
   });
@@ -108,7 +108,7 @@ describe("the GPX mapper: the elements", () => {
       `${pt("wpt", 1, 1, "<ele>5</ele>")}${pt("wpt", 2, 2, "<time>2026-01-01T00:00:00Z</time>")}${pt("wpt", 3, 3)}` +
       `<rte>${pt("rtept", 1, 1, "<ele>1</ele><time>2026-01-01T00:00:00Z</time>")}${pt("rtept", 2, 2)}</rte>` +
       `<trk><trkseg>${pt("trkpt", 1, 1, "<ele>1</ele>")}${pt("trkpt", 2, 2, "<extensions><ele>9</ele></extensions>")}</trkseg></trk>`;
-    expect(readGpx(gpx(body)).warnings).toEqual([DROPPED(4)]);
+    expect(readGpx(gpx(body)).warnings).toEqual([DROPPED(4), "the reader ignores extensions (1 in the file)"]);
     // An elevation of another namespace does not count, a point of a short line counts, and with no such point there is no warning.
     expect(readGpx(`<gpx xmlns="${NS}" xmlns:x="urn:other">${pt("wpt", 1, 1, "<x:ele>5</x:ele>")}<rte>${pt("rtept", 1, 1, "<ele>2</ele>")}</rte></gpx>`).warnings).toEqual([SHORT(1), DROPPED(1)]);
     expect(readGpx(gpx(`${pt("wpt", 1, 1, "<name>A</name>")}`)).warnings).toEqual([]);

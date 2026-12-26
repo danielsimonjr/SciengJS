@@ -128,7 +128,7 @@ describe("the SCXML mapper: the states", () => {
     const model = readScxml(chart(body));
     expect(flat(model.states).map((state) => state.id)).toEqual(["a", "f"]);
     expect(model.transitions).toEqual([]);
-    expect(model.warnings).toEqual([]);
+    expect(model.warnings).toEqual(["the reader ignores onentry content (1 in the file)", "the reader ignores datamodel (1 in the file)", "the reader ignores script without execution (1 in the file)"]);
   });
 
   test("an element that the mapper does not draw gives one warning for its kind, with the count and the first line", () => {

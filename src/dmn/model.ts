@@ -4,6 +4,7 @@
  * and the local name of an element, never its prefix. The mapper copies the text of a FEEL expression and never
  * evaluates it. Each limit of a table applies here, before a layout.
  */
+import { omittedElements } from "../xml/omissions.ts";
 import { addWarning, WarningKinds } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
@@ -367,5 +368,6 @@ export function readDmn(source: string): DmnModel {
   });
   const summary = unknown.summary();
   if (summary !== undefined) warnings.push(summary);
+  warnings.push(...omittedElements(root, ({ local }) => local === "description" ? local : undefined));
   return { version, name: xmlAttribute(root, "name") ?? "", nodes, requirements, warnings };
 }

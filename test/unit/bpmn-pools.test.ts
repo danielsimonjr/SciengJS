@@ -105,6 +105,8 @@ describe("readBpmn: pools", () => {
       "line 2: the engine does not draw the element group (1 in the collaboration)",
       "line 3: the engine does not draw the element participant (1 in the collaboration)",
       "line 4: the engine does not draw the element dataObject (1 in the process)",
+      "the reader ignores documentation (1 in the file)",
+      "the reader ignores extensionElements (1 in the file)",
     ]);
   });
 

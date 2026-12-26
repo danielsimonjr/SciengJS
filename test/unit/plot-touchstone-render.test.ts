@@ -127,7 +127,7 @@ describe("the touchstone pairs", () => {
     expect(value).toEqual({
       schema: "plot",
       version: 1,
-      source: "touchstone",
+      source: "touchstone", params: "S21,S11",
       title: "Filter",
       traces: [
         { type: "scatter", name: "S21", mode: "lines", points: 2, xaxis: "x", yaxis: "y" },
