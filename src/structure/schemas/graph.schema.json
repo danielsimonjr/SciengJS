@@ -68,6 +68,12 @@
       "items": {
         "$ref": "#/$defs/group"
       }
+    },
+    "label": {
+      "type": "string"
+    },
+    "lenient": {
+      "type": "boolean"
     }
   },
   "$defs": {

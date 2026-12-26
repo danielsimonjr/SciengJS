@@ -2,11 +2,12 @@
  * The reader of a USD package (design section "USD input", part "USD packages"). A `usdz` file is a ZIP archive with
  * stored entries only. The ZIP reader of the mesh stage (`unzip.ts`) reads the archive with its rules and its limits,
  * and this module adds the rules of a package. The reader copies no entry data. It reads the first entry only, which
- * must be a USD text file. The reader extracts no file and opens no path.
+ * must be a text or binary USD file. The reader extracts no file and opens no path.
  */
 import { RenderError } from "../errors.ts";
 import { DESCRIPTOR_FLAG, readZipDirectory, shown } from "./unzip.ts";
 import { crc32 } from "./zip.ts";
+import { readUsdc } from "./usdc.ts";
 import { readUsda, type UsdaResult } from "./usda-mesh.ts";
 
 /** The first bytes of a binary USD file. */
@@ -19,10 +20,13 @@ export interface UsdzEntry {
   crc: number;
 }
 
-/** The first USD text file of a package, with the number of the other entries. */
+/** The first USD file of a package, with the number of the other entries. */
 export interface UsdzLayer {
   name: string;
+  /** Empty for a binary layer. */
   text: string;
+  /** A view of the crate bytes, present for a binary layer. */
+  binary?: Uint8Array;
   others: number;
 }
 
@@ -54,8 +58,8 @@ export function readUsdzEntries(bytes: Uint8Array): UsdzEntry[] {
 }
 
 /**
- * Reads the first entry of a USD package as a USD text file. The first entry is the root layer of the package. A
- * first entry in the binary form `usdc` rejects with E_UNSUPPORTED. A first entry that is not a USD file, data that
+ * Reads the first entry of a USD package as a USD file. The first entry is the root layer of the package. The
+ * binary form gives the bytes of the crate. A first entry that is not a USD file, data that
  * does not agree with the CRC-32 of the directory, and text that is not valid UTF-8 reject with E_INPUT. The reader
  * removes one byte order mark from the text.
  */
@@ -66,13 +70,13 @@ export function readUsdzLayer(bytes: Uint8Array): UsdzLayer {
   const entry = `the first entry ${shown(first.name)}`;
   const lower = first.name.toLowerCase();
   const { data } = first;
-  const binary = unsupported(`has ${entry}, which is a usdc file; the reader does not read the binary form of USD`);
-  if (lower.endsWith(".usdc") || startsWith(data, USDC_MAGIC)) throw binary;
-  if (!lower.endsWith(".usda") && !lower.endsWith(".usd")) throw input(`has ${entry}, which is not a USD file; the first entry must be a usda file`);
+  const binary = lower.endsWith(".usdc") || (lower.endsWith(".usd") && startsWith(data, USDC_MAGIC));
+  if (!binary && !lower.endsWith(".usda") && !lower.endsWith(".usd")) throw input(`has ${entry}, which is not a USD file; the first entry must be a usda or usdc file`);
   const found = crc32(data);
   if (found !== first.crc) {
     throw input(`has ${entry} with the CRC-32 ${found.toString(16).padStart(8, "0")}, but the directory gives ${first.crc.toString(16).padStart(8, "0")}`);
   }
+  if (binary) return { name: first.name, text: "", binary: data, others: entries.length - 1 };
   let text: string;
   try {
     text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(data);
@@ -88,7 +92,7 @@ export function readUsdzLayer(bytes: Uint8Array): UsdzLayer {
  */
 export function readUsdz(bytes: Uint8Array, maxFacets: number, maxTokens?: number): UsdaResult {
   const layer = readUsdzLayer(bytes);
-  const { meshes, warnings } = readUsda(layer.text, maxFacets, maxTokens);
+  const { meshes, warnings } = layer.binary ? readUsdc(layer.binary, maxFacets) : readUsda(layer.text, maxFacets, maxTokens);
   if (layer.others > 0) {
     warnings.push(`the package holds ${layer.others === 1 ? "1 other entry" : `${layer.others} other entries`}; the reader reads the first entry only`);
   }

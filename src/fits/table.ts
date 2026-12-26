@@ -128,7 +128,7 @@ export interface FitsTable {
   columns: FitsColumn[];
 }
 
-/** Whether the unit is a tile-compressed image: a binary table with ZIMAGE of T. The engine does not read that convention. */
+/** Whether the unit is a tile-compressed image: a binary table with ZIMAGE of T. */
 export function isTileImage(unit: FitsUnit): boolean {
   return unit.kind === "bintable" && findCard(unit.cards, "ZIMAGE")?.value === true;
 }

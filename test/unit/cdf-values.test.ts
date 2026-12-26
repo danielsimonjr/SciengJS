@@ -184,9 +184,9 @@ describe("readValues: gzip", () => {
   test("a gzip variable can hold a VVR", () => {
     expect(numbers(one({ type: CDF_REAL8, dims: [2], records, compression: 5, ranges: [[0, 99], [100, 399]], plain: [1] }))).toEqual(records.flat());
   });
-  test("a compression other than gzip rejects with its name", () => {
-    const names = [1, 2, 3, 16, 9].map((compression) => reject(buildCdf(one({ type: CDF_INT4, records: [[1]], compression })).bytes));
-    expect(names).toEqual(["rle", "huffman", "adaptive-huffman", "zstd", "unknown"].map((name) => `E_UNSUPPORTED: the variable v has the compression ${name}; the reader reads gzip only`));
+  test("an unsupported compression rejects with its name", () => {
+    const names = [16, 9].map((compression) => reject(buildCdf(one({ type: CDF_INT4, records: [[1]], compression })).bytes));
+    expect(names).toEqual(["zstd", "unknown"].map((name) => `E_UNSUPPORTED: the variable v has the compression ${name}; the reader reads RLE, Huffman, adaptive Huffman and gzip`));
     // The compression type 0 in a CPR is no compression: the VVR is read.
     expect(numbers(one({ type: CDF_INT4, records: [[1]], compression: 0 }))).toEqual([1]);
   });
@@ -236,4 +236,15 @@ describe("readValues: gzip", () => {
     expect(reject(out)).toBe("E_INPUT: the gzip stream of the records 0 to 0 of the variable v does not expand to the 4 bytes of its records");
     expect(process.memoryUsage().arrayBuffers - before).toBeLessThan(8 * 1024 * 1024);
   });
+});
+
+test("an empty column-major variable needs no row map", () => {
+  const { bytes } = buildCdf(one({ type: CDF_INT1, dims: [2, 2], records: [] }, { majority: "column" }));
+  const file = readCdf(bytes);
+  const variable = { ...file.variables[0]!, dims: [4096, 4097] };
+  expect(readValues(bytes, file, variable).values.numbers.byteLength).toBe(0);
+});
+
+test("the CDF row map rejects a record over the value limit", () => {
+  expect(() => rowPositions([4096, 4097])).toThrow(expect.objectContaining({ code: "E_LIMIT" }));
 });

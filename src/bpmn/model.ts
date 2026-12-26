@@ -5,6 +5,7 @@
  * of `di.ts`, the positions of the file. The mapper compares the namespace URI and the local name of an element, never
  * its prefix.
  */
+import { omittedElements } from "../xml/omissions.ts";
 import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { BPMNDI_NAMESPACE, readDiagram, type BpmnDiagram, type DiagramTarget } from "./di.ts";
@@ -337,6 +338,7 @@ export function readBpmn(source: string): BpmnModel {
 
   const summary = unknown.summary();
   if (summary !== undefined) warnings.push(summary);
+  warnings.push(...omittedElements(root, ({ local }) => local === "documentation" || local === "extensionElements" ? local : undefined));
   const model: BpmnModel = { name, nodes, flows, attachments, warnings };
   if (frames.length > 0) model.frames = frames;
   if (pooled) model.messages = messages;

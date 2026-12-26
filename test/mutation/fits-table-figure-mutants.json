@@ -484,7 +484,7 @@
       "id": "fg-61",
       "file": "src/check/stages.ts",
       "test": "test/unit/fits-table-backends.test.ts",
-      "original": "(await import(\"../fits/table.ts\")).checkTables(file);",
+      "original": "checkTables(file);",
       "replacement": "void file;",
       "equivalent": null
     }
