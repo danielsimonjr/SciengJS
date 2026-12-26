@@ -1,0 +1,132 @@
+{
+  "mutants": [
+    {
+      "id": "tiles-0",
+      "file": "src/fits/rice.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "const delta = (folded >>> 1) ^ -(folded & 1);",
+      "replacement": "const delta = folded >>> 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-1",
+      "file": "src/fits/rice.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "(previous + delta) | 0",
+      "replacement": "(previous - delta) | 0",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-2",
+      "file": "src/fits/rice.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "previous & 255",
+      "replacement": "previous & 127",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-3",
+      "file": "src/fits/rice.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "end - bit >= 8 || take(end - bit) !== 0",
+      "replacement": "end - bit >= 8",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-4",
+      "file": "src/fits/rice.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "if (code === direct) folded = take(bits);",
+      "replacement": "if (code === direct) folded = take(bits) ^ 1;",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-5",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "raw[j * count + i]!",
+      "replacement": "raw[i * size + j]!",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-6",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "(plane - 1) % td",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-7",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "x * tw + i % w",
+      "replacement": "x * tw + 0",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-8",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "seed = (16807 * seed)",
+      "replacement": "seed = (16808 * seed)",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-9",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "stored - random() + 0.5",
+      "replacement": "stored + random() - 0.5",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-10",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "stored === -2147483647",
+      "replacement": "stored === -2147483646",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-11",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "stored === missing",
+      "replacement": "stored !== missing",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-12",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "const tileBytes = maxSamples *",
+      "replacement": "const tileBytes = 0 *",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-13",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "offset + length > view.byteLength - heap",
+      "replacement": "offset + length > view.byteLength",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-14",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "grid.reduce((a, b) => a * b, 1) !== table.rows",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "tiles-15",
+      "file": "src/fits/tiles.ts",
+      "test": "test/unit/fits-tiles.test.ts",
+      "original": "if (raw.length !== need)",
+      "replacement": "if (raw.length > need)",
+      "equivalent": null
+    }
+  ]
+}

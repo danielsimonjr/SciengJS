@@ -34,7 +34,7 @@
       ],
       "properties": {
         "version": {
-          "const": 3
+          "enum": [2, 3]
         },
         "release": {
           "type": "integer"

@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 8 |
+| **TRUE_DUPLICATE** (actionable) | 9 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 8 |
+| _Total flagged names_ | 9 |
 
 ## Summary — types (interface/type/enum)
 
@@ -47,6 +47,7 @@ A name is listed here when two or more distinct files across the monorepo define
 | `loadConfig` | function | `src/config.ts` (unknown, public, PLAIN)<br>`src/index.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `nodeLabel` | function | `src/network/labels.ts` (unknown, public, PLAIN)<br>`src/wavedrom/overlay.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `tokenize` | function | `src/modelica/tokens.ts` (unknown, public, PLAIN)<br>`src/sysml/tokens.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `unsupported` | function | `src/hdf5/objects.ts` (unknown, public, PLAIN)<br>`src/mesh/usdc-tables.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 
 ### DISPATCH_VARIANT — distinct public typed-dispatch surfaces
 

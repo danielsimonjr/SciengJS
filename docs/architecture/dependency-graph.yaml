@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1011
+  totalFiles: 1022
   totalModules: 3
-  totalExports: 3105
+  totalExports: 3127
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1607,6 +1607,18 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/cdf/compression.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - MAX_EXPANDED_BYTES
+        - expandCdf
     src/cdf/figure.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1747,6 +1759,21 @@ modules:
         - MAX_CDF_TRACES
         - CdfPlotOptions
         - cdfStructure
+    src/cdf/legacy.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/cdf/compression.ts
+          imports:
+            - expandCdf
+          typeOnly: false
+      exports:
+        - expandFile
+        - widenFile
     src/cdf/plot-input.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1774,6 +1801,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/cdf/legacy.ts
+          imports:
+            - expandFile
+            - widenFile
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -1795,6 +1827,7 @@ modules:
         - CdfAttribute
         - CdfSegment
         - CdfVariable
+        - indexedBytes
         - CdfFile
         - readCdf
     src/cdf/source.ts:
@@ -1842,6 +1875,14 @@ modules:
       nodeDependencies:
         - node:zlib
       internalDependencies:
+        - file: src/cdf/records.ts
+          imports:
+            - indexedBytes
+          typeOnly: false
+        - file: src/cdf/compression.ts
+          imports:
+            - expandCdf
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -2030,6 +2071,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/fits/tiles.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: src/mesh/usda-mesh.ts
           imports:
             - '*'
@@ -2059,6 +2104,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/hdf5/reader.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mesh/usdc.ts
           imports:
             - '*'
           typeOnly: false
@@ -3995,6 +4044,15 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/fits/table.ts
+          imports:
+            - isTileImage
+          typeOnly: false
+        - file: src/fits/tiles.ts
+          imports:
+            - readTiles
+            - tileAxes
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4212,6 +4270,14 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/fits/table.ts
+          imports:
+            - isTileImage
+          typeOnly: false
+        - file: src/fits/tiles.ts
+          imports:
+            - tileWork
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4243,6 +4309,16 @@ modules:
         - FitsPng
         - readImageOptions
         - renderFitsPng
+    src/fits/rice.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - decodeRice
     src/fits/source.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -4368,6 +4444,39 @@ modules:
         - checkDrawable
         - readColumn
         - checkTables
+    src/fits/tiles.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - BITPIX_VALUES
+            - findCard
+            - FitsUnit
+          typeOnly: false
+        - file: src/fits/table.ts
+          imports:
+            - describeTable
+            - FitsColumn
+          typeOnly: false
+        - file: src/fits/rice.ts
+          imports:
+            - decodeRice
+          typeOnly: false
+        - file: src/fits/image.ts
+          imports:
+            - PlaneValues
+          typeOnly: true
+      exports:
+        - tileAxes
+        - tileWork
+        - checkTiles
+        - readTiles
     src/geojson/backend-json.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7899,6 +8008,10 @@ modules:
           imports:
             - read3mf
           typeOnly: false
+        - file: src/mesh/usdc.ts
+          imports:
+            - readUsdc
+          typeOnly: false
         - file: src/mesh/usda-mesh.ts
           imports:
             - readUsda
@@ -8021,6 +8134,7 @@ modules:
         - readPly
         - PlyFile
         - read3mf
+        - readUsdc
         - readUsda
         - UsdaResult
         - readUsdz
@@ -8258,6 +8372,10 @@ modules:
           imports:
             - CadMesh
           typeOnly: true
+        - file: src/mesh/usdc.ts
+          imports:
+            - readUsdc
+          typeOnly: false
         - file: src/mesh/usda-mesh.ts
           imports:
             - readUsda
@@ -8494,6 +8612,7 @@ modules:
         - file: src/mesh/usda-parse.ts
           imports:
             - parseUsda
+            - UsdaLayer
             - UsdaMesh
             - UsdaPosition
             - UsdaPrim
@@ -8501,6 +8620,7 @@ modules:
       exports:
         - UsdaResult
         - readUsda
+        - buildUsdMeshes
     src/mesh/usda-parse.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -8556,6 +8676,53 @@ modules:
         - usdaScanner
         - nextToken
         - decodeUsdaString
+    src/mesh/usdc-tables.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - invalid
+        - unsupported
+        - cap
+        - decodeLz4
+        - CrateCursor
+        - differences
+        - CratePath
+        - crateTables
+    src/mesh/usdc.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/usda-mesh.ts
+          imports:
+            - buildUsdMeshes
+            - UsdaResult
+          typeOnly: false
+        - file: src/mesh/usda-parse.ts
+          imports:
+            - UsdaLayer
+            - UsdaPrim
+          typeOnly: true
+        - file: src/mesh/usdc-tables.ts
+          imports:
+            - cap
+            - CrateCursor
+            - crateTables
+            - invalid
+            - unsupported
+            - CratePath
+          typeOnly: false
+      exports:
+        - readUsdc
     src/mesh/usdz-read.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -8573,6 +8740,10 @@ modules:
         - file: src/mesh/zip.ts
           imports:
             - crc32
+          typeOnly: false
+        - file: src/mesh/usdc.ts
+          imports:
+            - readUsdc
           typeOnly: false
         - file: src/mesh/usda-mesh.ts
           imports:
@@ -16054,6 +16225,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: test/support/fits-tiles.ts
+          imports:
+            - tiled
+          typeOnly: false
         - file: test/support/fits-png.ts
           imports:
             - decodeGreyPng
@@ -16144,6 +16319,22 @@ modules:
         - binaryTable
         - AsciiColumn
         - asciiTable
+    test/support/fits-tiles.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: test/support/fits-files.ts
+          imports:
+            - arrayData
+            - card
+            - extensionCards
+            - join
+            - primaryCards
+            - unit
+          typeOnly: false
+      exports:
+        - tiled
     test/support/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -18137,6 +18328,26 @@ modules:
             - rejection
           typeOnly: false
       exports: []
+    test/unit/cdf-nasa.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/cdf/index.ts
+          imports:
+            - readCdf
+            - readValues
+          typeOnly: false
+        - file: src/cdf/compression.ts
+          imports:
+            - expandCdf
+          typeOnly: false
+        - file: src/cdf/legacy.ts
+          imports:
+            - widenFile
+          typeOnly: false
+      exports: []
     test/unit/cdf-records.test.ts:
       externalDependencies:
         - bun:test
@@ -19943,6 +20154,46 @@ modules:
         - file: test/support/rejections.ts
           imports:
             - rejection
+          typeOnly: false
+      exports: []
+    test/unit/fits-tiles.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/fits/image.ts
+          imports:
+            - chooseImage
+            - readPlane
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
+          typeOnly: false
+        - file: src/fits/rice.ts
+          imports:
+            - decodeRice
+          typeOnly: false
+        - file: test/support/fits-files.ts
+          imports:
+            - imageFile
+          typeOnly: false
+        - file: test/support/fits-tiles.ts
+          imports:
+            - tiled
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - renderIsolated
           typeOnly: false
       exports: []
     test/unit/gallery-page.test.ts:
@@ -26711,6 +26962,42 @@ modules:
             - UsdaToken
           typeOnly: false
       exports: []
+    test/unit/usdc-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - check
+            - render
+          typeOnly: false
+      exports: []
+    test/unit/usdc.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/mesh/usda-mesh.ts
+          imports:
+            - readUsda
+          typeOnly: false
+        - file: src/mesh/usdz-read.ts
+          imports:
+            - readUsdz
+          typeOnly: false
+        - file: src/mesh/usdc.ts
+          imports:
+            - readUsdc
+          typeOnly: false
+        - file: src/mesh/usdc-tables.ts
+          imports:
+            - decodeLz4
+            - differences
+          typeOnly: false
+      exports: []
     test/unit/usdz-read.test.ts:
       externalDependencies:
         - bun:test
@@ -27308,33 +27595,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1011
-  totalSourceFiles: 1011
+  totalTypeScriptFiles: 1022
+  totalSourceFiles: 1022
   totalModules: 3
-  totalLinesOfCode: 147796
-  totalExports: 3105
-  entryRoots: 378
-  reachableFiles: 379
+  totalLinesOfCode: 149237
+  totalExports: 3127
+  entryRoots: 384
+  reachableFiles: 385
   dormantFiles: 19
   orphanedFiles: 14
   testOnlyFiles: 5
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 7
-  totalTypeOnlyImports: 387
+  typeOnlyCircularDeps: 8
+  totalTypeOnlyImports: 389
   noImporterFileCount: 15
   unusedExportsCount: 152
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
-  typeOnlyCyclicComponents: 4
+  typeOnlyCyclicComponents: 5
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 12
-  totalClasses: 17
-  totalInterfaces: 515
-  totalFunctions: 1100
+  typeOnlyFilesInCycles: 14
+  totalClasses: 18
+  totalInterfaces: 516
+  totalFunctions: 1118
   totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 490
-  totalReExports: 856
+  totalConstants: 491
+  totalReExports: 857
 reachability:
   roots:
     - src/index.ts
@@ -27388,7 +27675,9 @@ reachability:
     - src/browser/reap.ts
     - src/browser/render.ts
     - src/cdf/backend-json.ts
+    - src/cdf/compression.ts
     - src/cdf/figure.ts
+    - src/cdf/legacy.ts
     - src/cdf/plot-input.ts
     - src/cdf/records.ts
     - src/cdf/source.ts
@@ -27453,11 +27742,13 @@ reachability:
     - src/fits/png.ts
     - src/fits/reader.ts
     - src/fits/render.ts
+    - src/fits/rice.ts
     - src/fits/source.ts
     - src/fits/stretch.ts
     - src/fits/structure.ts
     - src/fits/table-figure.ts
     - src/fits/table.ts
+    - src/fits/tiles.ts
     - src/geojson/backend-json.ts
     - src/geojson/backend-pdf.ts
     - src/geojson/backend-png.ts
@@ -27579,6 +27870,8 @@ reachability:
     - src/mesh/usda-mesh.ts
     - src/mesh/usda-parse.ts
     - src/mesh/usda-tokens.ts
+    - src/mesh/usdc-tables.ts
+    - src/mesh/usdc.ts
     - src/mesh/usdz-read.ts
     - src/mesh/viewer-script.ts
     - src/mesh/viewer.ts
@@ -27715,7 +28008,7 @@ reachability:
     - src/worker/wasm-limit.ts
     - src/xml/omissions.ts
     - src/xml/strict.ts
-  reachableCount: 379
+  reachableCount: 385
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

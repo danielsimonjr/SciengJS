@@ -980,48 +980,48 @@
       "id": "cr-123",
       "file": "src/cdf/records.ts",
       "test": "test/unit/cdf-records.test.ts",
-      "original": "if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
-      "replacement": "if (magic !== 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "original": "const classic = magic === 0xcdf26002 || magic === 0x0000ffff;",
+      "replacement": "const classic = magic !== 0xcdf26002 || magic === 0x0000ffff;",
       "equivalent": null
     },
     {
       "id": "cr-124",
       "file": "src/cdf/records.ts",
       "test": "test/unit/cdf-records.test.ts",
-      "original": "if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
-      "replacement": "if (magic === 0xcdf26002 || magic !== 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "original": "const classic = magic === 0xcdf26002 || magic === 0x0000ffff;",
+      "replacement": "const classic = magic === 0xcdf26002 || magic !== 0x0000ffff;",
       "equivalent": null
     },
     {
       "id": "cr-125",
       "file": "src/cdf/records.ts",
       "test": "test/unit/cdf-records.test.ts",
-      "original": "if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
-      "replacement": "if (magic === 0xcdf26002 && magic === 0x0000ffff) throw unsupported(\"the file is a CDF file of version 2; the reader reads version 3\");",
+      "original": "const classic = magic === 0xcdf26002 || magic === 0x0000ffff;",
+      "replacement": "const classic = magic === 0xcdf26002 && magic === 0x0000ffff;",
       "equivalent": null
     },
     {
       "id": "cr-126",
       "file": "src/cdf/records.ts",
       "test": "test/unit/cdf-records.test.ts",
-      "original": "if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
-      "replacement": "if (magic !== 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "original": "const packed = (classic || magic === 0xcdf30001) && second === 0xcccc0001;",
+      "replacement": "const packed = (classic || magic !== 0xcdf30001) && second === 0xcccc0001;",
       "equivalent": null
     },
     {
       "id": "cr-127",
       "file": "src/cdf/records.ts",
       "test": "test/unit/cdf-records.test.ts",
-      "original": "if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
-      "replacement": "if (magic === 0xcdf30001 && second !== 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "original": "const packed = (classic || magic === 0xcdf30001) && second === 0xcccc0001;",
+      "replacement": "const packed = (classic || magic === 0xcdf30001) && second !== 0xcccc0001;",
       "equivalent": null
     },
     {
       "id": "cr-128",
       "file": "src/cdf/records.ts",
       "test": "test/unit/cdf-records.test.ts",
-      "original": "if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
-      "replacement": "if (magic === 0xcdf30001 || second === 0xcccc0001) throw unsupported(\"the file has compression of the whole file; the reader reads a file with no such compression\");",
+      "original": "const packed = (classic || magic === 0xcdf30001) && second === 0xcccc0001;",
+      "replacement": "const packed = (classic || magic === 0xcdf30001) || second === 0xcccc0001;",
       "equivalent": null
     },
     {

@@ -325,7 +325,24 @@
     "options": {},
     "png": {
       "code": "E_UNSUPPORTED",
-      "message": "unit 1 holds a tile-compressed image; the engine does not read the tile compression convention"
+      "message": "unit 1 holds a tile-compressed image without ZNAXIS"
+    }
+  },
+  "rice.fits": {
+    "units": [
+      "0 image: BITPIX 8, axes [], 0 data bytes, 3 cards",
+      "1 bintable: BITPIX 8, axes [8, 1], 15 data bytes, 21 cards"
+    ],
+    "jsonWarnings": [],
+    "options": {},
+    "png": {
+      "width": 2,
+      "height": 2,
+      "rows": [
+        "aa ff",
+        "00 55"
+      ],
+      "warnings": []
     }
   }
 }

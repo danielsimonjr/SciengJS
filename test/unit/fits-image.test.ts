@@ -105,8 +105,8 @@ describe("chooseImage", () => {
     expect(fault(() => choose(bytes, { hdu: 4 }))).toBe("E_INPUT: unit 4 has 4 axes; an image output needs 2 or 3");
     expect(fault(() => choose(bytes))).toBe("E_INPUT: the file holds no image of two or three axes");
   });
-  test("a tile-compressed image and random groups are not supported", () => {
-    const message = "E_UNSUPPORTED: unit 1 holds a tile-compressed image; the engine does not read the tile compression convention";
+  test("an incomplete tile header and random groups are not supported", () => {
+    const message = "E_UNSUPPORTED: unit 1 holds a tile-compressed image without ZNAXIS";
     expect(fault(() => choose(join(empty, tiles), { hdu: 1 }))).toBe(message);
     expect(fault(() => choose(join(empty, tiles)))).toBe(message);
     expect(choose(join(empty, tiles, image)).index).toBe(2);

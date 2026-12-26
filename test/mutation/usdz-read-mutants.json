@@ -68,24 +68,24 @@
       "id": "uz-107",
       "file": "src/mesh/usdz-read.ts",
       "test": "test/unit/usdz-read.test.ts",
-      "original": "  if (!lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
-      "replacement": "  if (!lower.endsWith(\".usda\")) throw",
+      "original": "  if (!binary && !lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
+      "replacement": "  if (!binary && !lower.endsWith(\".usda\")) throw",
       "equivalent": null
     },
     {
       "id": "uz-108",
       "file": "src/mesh/usdz-read.ts",
       "test": "test/unit/usdz-read.test.ts",
-      "original": "  if (!lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
-      "replacement": "  if (!lower.endsWith(\".usd\")) throw",
+      "original": "  if (!binary && !lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
+      "replacement": "  if (!binary && !lower.endsWith(\".usd\")) throw",
       "equivalent": null
     },
     {
       "id": "uz-109",
       "file": "src/mesh/usdz-read.ts",
       "test": "test/unit/usdz-read.test.ts",
-      "original": "  if (!lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
-      "replacement": "  if (!lower.includes(\".usda\") && !lower.includes(\".usd\")) throw",
+      "original": "  if (!binary && !lower.endsWith(\".usda\") && !lower.endsWith(\".usd\")) throw",
+      "replacement": "  if (!binary && !lower.includes(\".usda\") && !lower.includes(\".usd\")) throw",
       "equivalent": null
     },
     {
@@ -124,8 +124,8 @@
       "id": "uz-116",
       "file": "src/mesh/usdz-read.ts",
       "test": "test/unit/usdz-read.test.ts",
-      "original": "others: entries.length - 1 };",
-      "replacement": "others: entries.length };",
+      "original": "text, others: entries.length - 1 };",
+      "replacement": "text, others: entries.length };",
       "equivalent": null
     },
     {
@@ -148,16 +148,16 @@
       "id": "uz-119",
       "file": "src/mesh/usdz-read.ts",
       "test": "test/unit/usdz-read.test.ts",
-      "original": "  const { meshes, warnings } = readUsda(layer.text, maxFacets, maxTokens);",
-      "replacement": "  const { meshes, warnings } = readUsda(layer.text, maxFacets);",
+      "original": "  const { meshes, warnings } = layer.binary ? readUsdc(layer.binary, maxFacets) : readUsda(layer.text, maxFacets, maxTokens);",
+      "replacement": "  const { meshes, warnings } = layer.binary ? readUsdc(layer.binary, maxFacets) : readUsda(layer.text, maxFacets);",
       "equivalent": null
     },
     {
       "id": "uz-120",
       "file": "src/mesh/usdz-read.ts",
       "test": "test/unit/usdz-read.test.ts",
-      "original": "  const { meshes, warnings } = readUsda(layer.text, maxFacets, maxTokens);",
-      "replacement": "  const { meshes, warnings } = readUsda(layer.text, maxFacets + 1, maxTokens);",
+      "original": "  const { meshes, warnings } = layer.binary ? readUsdc(layer.binary, maxFacets) : readUsda(layer.text, maxFacets, maxTokens);",
+      "replacement": "  const { meshes, warnings } = layer.binary ? readUsdc(layer.binary, maxFacets) : readUsda(layer.text, maxFacets + 1, maxTokens);",
       "equivalent": null
     },
     {

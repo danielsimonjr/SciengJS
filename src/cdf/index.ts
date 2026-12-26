@@ -1,5 +1,5 @@
 /**
- * The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 3, the value
+ * The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 2 or 3, the value
  * reader of a variable, the time conversions, the mapper to a figure of the plot stage and the structure output.
  */
 export {

@@ -110,6 +110,9 @@
       "ScreenshotRequest",
       "StepRecord"
     ],
+    "src/cdf/compression.ts": [
+      "MAX_EXPANDED_BYTES"
+    ],
     "src/check/stages.ts": [
       "CheckLimits"
     ],
@@ -242,7 +245,6 @@
     "src/mesh/usda-parse.ts": [
       "MAX_USDA_OPS",
       "UsdaArray",
-      "UsdaLayer",
       "UsdaOp",
       "UsdaOpOrder",
       "UsdaPrimType"

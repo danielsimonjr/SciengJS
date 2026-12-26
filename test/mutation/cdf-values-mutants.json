@@ -172,24 +172,24 @@
       "id": "cv-22",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "if (variable.compression !== \"none\" && variable.compression !== \"gzip\") {",
-      "replacement": "if (variable.compression === \"none\" && variable.compression !== \"gzip\") {",
+      "original": "if (variable.compression === \"unknown\" || variable.compression === \"zstd\") {",
+      "replacement": "if (variable.compression !== \"unknown\" || variable.compression === \"zstd\") {",
       "equivalent": null
     },
     {
       "id": "cv-23",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "if (variable.compression !== \"none\" && variable.compression !== \"gzip\") {",
-      "replacement": "if (variable.compression !== \"none\" && variable.compression === \"gzip\") {",
+      "original": "if (variable.compression === \"unknown\" || variable.compression === \"zstd\") {",
+      "replacement": "if (variable.compression === \"unknown\" || variable.compression !== \"zstd\") {",
       "equivalent": null
     },
     {
       "id": "cv-24",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "if (variable.compression !== \"none\" && variable.compression !== \"gzip\") {",
-      "replacement": "if (variable.compression !== \"none\" || variable.compression !== \"gzip\") {",
+      "original": "if (variable.compression === \"unknown\" || variable.compression === \"zstd\") {",
+      "replacement": "if (variable.compression === \"unknown\" && variable.compression === \"zstd\") {",
       "equivalent": null
     },
     {

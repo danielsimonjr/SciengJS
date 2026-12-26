@@ -1,15 +1,15 @@
 {
   "binary-first.usdz": {
-    "code": "E_UNSUPPORTED",
-    "message": "the usdz file has the first entry \"scene.usdc\", which is a usdc file; the reader does not read the binary form of USD"
+    "code": "E_INPUT",
+    "message": "usdc: invalid table address"
   },
   "binary-in-usd.usdz": {
-    "code": "E_UNSUPPORTED",
-    "message": "the usdz file has the first entry \"scene.usd\", which is a usdc file"
+    "code": "E_INPUT",
+    "message": "usdc: invalid table address"
   },
   "picture-first.usdz": {
     "code": "E_INPUT",
-    "message": "the usdz file has the first entry \"textures/skin.png\", which is not a USD file; the first entry must be a usda file"
+    "message": "the usdz file has the first entry \"textures/skin.png\", which is not a USD file; the first entry must be a usda or usdc file"
   },
   "compressed.usdz": {
     "code": "E_UNSUPPORTED",

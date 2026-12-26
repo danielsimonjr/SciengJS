@@ -1,3 +1,5 @@
+import { isTileImage } from "./table.ts";
+import { tileWork } from "./tiles.ts";
 import { RenderError } from "../errors.ts";
 import { checkImageMemory, chooseImage, readPlane } from "./image.ts";
 import { writeGreyPng } from "./png.ts";
@@ -85,7 +87,7 @@ export function renderFitsPng(bytes: Uint8Array, rawOptions: Record<string, unkn
   const file = readFits(bytes);
   const choice = chooseImage(file, options);
   const { width, height } = choice;
-  checkImageMemory(width, height, maxMemoryMb);
+  checkImageMemory(width, height, maxMemoryMb, isTileImage(choice.unit) ? tileWork(choice.unit) : 0);
   const warnings = [...file.warnings, ...choice.warnings];
   const plane = readPlane(bytes, choice);
   if (plane.blank > 0) warnings.push(blankWarning(plane.blank));

@@ -5,6 +5,7 @@ export { readGlb } from "./read-glb.ts";
 export { readObj } from "./read-obj.ts";
 export { readPly, type PlyFile } from "./read-ply.ts";
 export { read3mf } from "./read-3mf.ts";
+export { readUsdc } from "./usdc.ts";
 export { readUsda } from "./usda-mesh.ts";
 export type { UsdaResult } from "./usda-mesh.ts";
 export { readUsdz } from "./usdz-read.ts";

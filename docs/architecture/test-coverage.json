@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 397,
-    "totalTestFiles": 417,
-    "testedCount": 306,
-    "untestedCount": 91,
-    "coveragePercent": "77.1",
+    "totalSourceFiles": 403,
+    "totalTestFiles": 421,
+    "testedCount": 313,
+    "untestedCount": 90,
+    "coveragePercent": "77.7",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 397,
-      "testedActive": 306,
-      "activeUntested": 91,
+      "activeFiles": 403,
+      "testedActive": 313,
+      "activeUntested": 90,
       "excludedTotal": 0,
-      "percent": "77.1",
+      "percent": "77.7",
       "breakdown": {
-        "active_untested": 91
+        "active_untested": 90
       }
     }
   },
@@ -23,9 +23,7 @@
     "src/bpmn/backend-svg.ts",
     "src/bpmn/index.ts",
     "src/browser/index.ts",
-    "src/cdf/index.ts",
     "src/cdf/plot-input.ts",
-    "src/cdf/structure.ts",
     "src/check/backend.ts",
     "src/cmmn/backend-pdf.ts",
     "src/cmmn/backend-png.ts",
@@ -41,6 +39,7 @@
     "src/dxf/index.ts",
     "src/fits/index.ts",
     "src/fits/structure.ts",
+    "src/fits/tiles.ts",
     "src/geojson/backend-png.ts",
     "src/geojson/collect.ts",
     "src/geojson/index.ts",
@@ -134,9 +133,13 @@
     "src/browser/reap.ts",
     "src/browser/render.ts",
     "src/cdf/backend-json.ts",
+    "src/cdf/compression.ts",
     "src/cdf/figure.ts",
+    "src/cdf/index.ts",
+    "src/cdf/legacy.ts",
     "src/cdf/records.ts",
     "src/cdf/source.ts",
+    "src/cdf/structure.ts",
     "src/cdf/time.ts",
     "src/cdf/values.ts",
     "src/check/stages.ts",
@@ -188,6 +191,7 @@
     "src/fits/png.ts",
     "src/fits/reader.ts",
     "src/fits/render.ts",
+    "src/fits/rice.ts",
     "src/fits/source.ts",
     "src/fits/stretch.ts",
     "src/fits/table-figure.ts",
@@ -298,6 +302,8 @@
     "src/mesh/usda-mesh.ts",
     "src/mesh/usda-parse.ts",
     "src/mesh/usda-tokens.ts",
+    "src/mesh/usdc-tables.ts",
+    "src/mesh/usdc.ts",
     "src/mesh/usdz-read.ts",
     "src/mesh/viewer-script.ts",
     "src/mesh/viewer.ts",
@@ -565,23 +571,37 @@
     "src/cdf/backend-json.ts": [
       "test/unit/cdf-backends.test.ts"
     ],
-    "src/cdf/figure.ts": [
-      "test/unit/cdf-figure.test.ts"
+    "src/cdf/compression.ts": [
+      "test/unit/cdf-nasa.test.ts"
     ],
-    "src/cdf/index.ts": [],
+    "src/cdf/figure.ts": [
+      "test/unit/cdf-figure.test.ts",
+      "test/unit/cdf-nasa.test.ts"
+    ],
+    "src/cdf/index.ts": [
+      "test/unit/cdf-nasa.test.ts"
+    ],
+    "src/cdf/legacy.ts": [
+      "test/unit/cdf-nasa.test.ts"
+    ],
     "src/cdf/plot-input.ts": [],
     "src/cdf/records.ts": [
+      "test/unit/cdf-nasa.test.ts",
       "test/unit/cdf-records.test.ts",
       "test/unit/cdf-values.test.ts"
     ],
     "src/cdf/source.ts": [
       "test/unit/cdf-backends.test.ts"
     ],
-    "src/cdf/structure.ts": [],
+    "src/cdf/structure.ts": [
+      "test/unit/cdf-nasa.test.ts"
+    ],
     "src/cdf/time.ts": [
+      "test/unit/cdf-nasa.test.ts",
       "test/unit/cdf-time.test.ts"
     ],
     "src/cdf/values.ts": [
+      "test/unit/cdf-nasa.test.ts",
       "test/unit/cdf-values.test.ts"
     ],
     "src/check/backend.ts": [],
@@ -593,6 +613,7 @@
       "test/unit/dicom.test.ts",
       "test/unit/dxf-backends.test.ts",
       "test/unit/fits-backends.test.ts",
+      "test/unit/fits-tiles.test.ts",
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-map-types.test.ts",
       "test/unit/las.test.ts",
@@ -749,6 +770,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -877,6 +899,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
@@ -1058,6 +1081,7 @@
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
       "test/unit/usda-tokens.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts",
       "test/unit/worker-reap.test.ts",
@@ -1084,7 +1108,8 @@
     ],
     "src/fits/image.ts": [
       "test/unit/array-budgets.test.ts",
-      "test/unit/fits-image.test.ts"
+      "test/unit/fits-image.test.ts",
+      "test/unit/fits-tiles.test.ts"
     ],
     "src/fits/index.ts": [],
     "src/fits/png.ts": [
@@ -1096,10 +1121,15 @@
       "test/unit/fits-table-backends.test.ts",
       "test/unit/fits-table-corpus.test.ts",
       "test/unit/fits-table-figure.test.ts",
-      "test/unit/fits-table.test.ts"
+      "test/unit/fits-table.test.ts",
+      "test/unit/fits-tiles.test.ts"
     ],
     "src/fits/render.ts": [
-      "test/unit/fits-image.test.ts"
+      "test/unit/fits-image.test.ts",
+      "test/unit/fits-tiles.test.ts"
+    ],
+    "src/fits/rice.ts": [
+      "test/unit/fits-tiles.test.ts"
     ],
     "src/fits/source.ts": [
       "test/unit/fits-backends.test.ts"
@@ -1115,6 +1145,7 @@
     "src/fits/table.ts": [
       "test/unit/fits-table.test.ts"
     ],
+    "src/fits/tiles.ts": [],
     "src/geojson/backend-json.ts": [
       "test/unit/geojson-backends.test.ts",
       "test/unit/geojson-corpus.test.ts",
@@ -1306,6 +1337,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -1796,7 +1828,8 @@
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
       "test/unit/usd-source-render.test.ts",
-      "test/unit/usda-mesh.test.ts"
+      "test/unit/usda-mesh.test.ts",
+      "test/unit/usdc.test.ts"
     ],
     "src/mesh/usda-parse.ts": [
       "test/unit/usda-parse.test.ts"
@@ -1804,12 +1837,24 @@
     "src/mesh/usda-tokens.ts": [
       "test/unit/usda-tokens.test.ts"
     ],
+    "src/mesh/usdc-tables.ts": [
+      "test/unit/usdc.test.ts"
+    ],
+    "src/mesh/usdc.ts": [
+      "test/integration/mesh-viewer.test.ts",
+      "test/unit/mesh-file-render.test.ts",
+      "test/unit/mesh-usd.test.ts",
+      "test/unit/obj-3mf-render.test.ts",
+      "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc.test.ts"
+    ],
     "src/mesh/usdz-read.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc.test.ts",
       "test/unit/usdz-read.test.ts"
     ],
     "src/mesh/viewer-script.ts": [
@@ -2147,6 +2192,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -2380,6 +2426,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -2502,6 +2549,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -2573,6 +2621,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -2793,6 +2842,7 @@
       "test/unit/svg-output-safety.test.ts",
       "test/unit/tex-detect-scale.test.ts",
       "test/unit/usd-source-render.test.ts",
+      "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts"
     ],
@@ -3246,6 +3296,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-ply.ts",
       "src/mesh/read-3mf.ts",
+      "src/mesh/usdc.ts",
       "src/mesh/usda-mesh.ts",
       "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
@@ -3626,6 +3677,16 @@
       "src/cdf/figure.ts",
       "src/plot/reader.ts"
     ],
+    "test/unit/cdf-nasa.test.ts": [
+      "src/cdf/index.ts",
+      "src/cdf/records.ts",
+      "src/cdf/values.ts",
+      "src/cdf/time.ts",
+      "src/cdf/figure.ts",
+      "src/cdf/structure.ts",
+      "src/cdf/compression.ts",
+      "src/cdf/legacy.ts"
+    ],
     "test/unit/cdf-records.test.ts": [
       "src/cdf/records.ts"
     ],
@@ -3938,6 +3999,13 @@
     "test/unit/fits-table.test.ts": [
       "src/fits/reader.ts",
       "src/fits/table.ts"
+    ],
+    "test/unit/fits-tiles.test.ts": [
+      "src/check/stages.ts",
+      "src/fits/image.ts",
+      "src/fits/reader.ts",
+      "src/fits/render.ts",
+      "src/fits/rice.ts"
     ],
     "test/unit/gallery-page.test.ts": [
       "src/index.ts",
@@ -4513,6 +4581,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-ply.ts",
       "src/mesh/read-3mf.ts",
+      "src/mesh/usdc.ts",
       "src/mesh/usda-mesh.ts",
       "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
@@ -4652,6 +4721,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-ply.ts",
       "src/mesh/read-3mf.ts",
+      "src/mesh/usdc.ts",
       "src/mesh/usda-mesh.ts",
       "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
@@ -4926,6 +4996,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-ply.ts",
       "src/mesh/read-3mf.ts",
+      "src/mesh/usdc.ts",
       "src/mesh/usda-mesh.ts",
       "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
@@ -5424,6 +5495,7 @@
       "src/mesh/read-obj.ts",
       "src/mesh/read-ply.ts",
       "src/mesh/read-3mf.ts",
+      "src/mesh/usdc.ts",
       "src/mesh/usda-mesh.ts",
       "src/mesh/usdz-read.ts",
       "src/mesh/glb.ts",
@@ -5465,6 +5537,23 @@
     "test/unit/usda-tokens.test.ts": [
       "src/errors.ts",
       "src/mesh/usda-tokens.ts"
+    ],
+    "test/unit/usdc-render.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/unit/usdc.test.ts": [
+      "src/mesh/usda-mesh.ts",
+      "src/mesh/usdz-read.ts",
+      "src/mesh/usdc.ts",
+      "src/mesh/usdc-tables.ts"
     ],
     "test/unit/usdz-read.test.ts": [
       "src/mesh/read.ts",
@@ -5613,15 +5702,7 @@
       "category": null
     },
     {
-      "file": "src/cdf/index.ts",
-      "category": null
-    },
-    {
       "file": "src/cdf/plot-input.ts",
-      "category": null
-    },
-    {
-      "file": "src/cdf/structure.ts",
       "category": null
     },
     {
@@ -5682,6 +5763,10 @@
     },
     {
       "file": "src/fits/structure.ts",
+      "category": null
+    },
+    {
+      "file": "src/fits/tiles.ts",
       "category": null
     },
     {

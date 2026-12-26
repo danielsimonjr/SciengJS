@@ -4,12 +4,12 @@
     "message": "the source is not a CDF file: it starts with 89504e47 0000ffff"
   },
   "version-2.cdf": {
-    "code": "E_UNSUPPORTED",
-    "message": "the file is a CDF file of version 2; the reader reads version 3"
+    "code": "E_INPUT",
+    "message": "the CDF version 2 record layout is invalid"
   },
   "file-compression.cdf": {
-    "code": "E_UNSUPPORTED",
-    "message": "the file has compression of the whole file; the reader reads a file with no such compression"
+    "code": "E_INPUT",
+    "message": "the compressed CDF file has an invalid CCR or CPR"
   },
   "multi-file.cdf": {
     "code": "E_UNSUPPORTED",

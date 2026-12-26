@@ -272,7 +272,7 @@ describe("cdfToFigure: the options and the rejections", () => {
   });
   test("a fault of the value reader and of the record reader rejects", () => {
     expect(reject({ y: "v" }, file([{ name: "v", type: CDF_INT4, records: [[1]], sparse: 1 }]))).toBe("E_UNSUPPORTED: the variable v has sparse records; the reader does not read them");
-    expect(reject({ y: "v" }, file([{ name: "v", type: CDF_INT4, records: [[1]], compression: 1 }]))).toBe("E_UNSUPPORTED: the variable v has the compression rle; the reader reads gzip only");
+    expect(reject({ y: "v" }, file([{ name: "v", type: CDF_INT4, records: [[1]], compression: 16 }]))).toBe("E_UNSUPPORTED: the variable v has the compression zstd; the reader reads RLE, Huffman, adaptive Huffman and gzip");
     expect(reject({ y: "v" }, new Uint8Array(4))).toBe("E_INPUT: a CDF file has 8 bytes or more; the source has 4");
     expect(figure({ y: "v" }, file([{ name: "v", type: CDF_INT4, records: [[1], [2]], compression: 5 }])).figure.data[0]!.y).toEqual([1, 2]);
   });

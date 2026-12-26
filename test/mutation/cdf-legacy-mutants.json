@@ -1,0 +1,252 @@
+{
+  "mutants": [
+    {
+      "id": "cl-1",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "size > MAX_EXPANDED_BYTES",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "cl-2",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "bytes.length === size",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "cl-3",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "if (cursor !== size)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-4",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "data[i]! + 1",
+      "replacement": "data[i]! + 2",
+      "equivalent": null
+    },
+    {
+      "id": "cl-5",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "out[cursor++] = value",
+      "replacement": "out[cursor++] = 0",
+      "equivalent": null
+    },
+    {
+      "id": "cl-6",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "7 - (at & 7)",
+      "replacement": "at & 7",
+      "equivalent": null
+    },
+    {
+      "id": "cl-7",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "weight[END] = 1",
+      "replacement": "weight[END] = 2",
+      "equivalent": null
+    },
+    {
+      "id": "cl-8",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "|| b - a",
+      "replacement": "|| a - b",
+      "equivalent": null
+    },
+    {
+      "id": "cl-9",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "const bits = new Bits(data, at)",
+      "replacement": "const bits = new Bits(data, 0)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-10",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "Math.ceil(leaf.weight / 2)",
+      "replacement": "Math.floor(leaf.weight / 2)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-11",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "weight <= weight",
+      "replacement": "weight < weight",
+      "equivalent": null
+    },
+    {
+      "id": "cl-12",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": ">= 32768",
+      "replacement": ">= 999999",
+      "equivalent": null
+    },
+    {
+      "id": "cl-13",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "symbol * 2 + bits.bit()",
+      "replacement": "symbol + bits.bit()",
+      "equivalent": null
+    },
+    {
+      "id": "cl-14",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "if (known.has(symbol))",
+      "replacement": "if (!known.has(symbol))",
+      "equivalent": null
+    },
+    {
+      "id": "cl-15",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "nodes[0]!.weight++;",
+      "replacement": "nodes[0]!.weight += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "cl-16",
+      "file": "src/cdf/compression.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "out[i] = symbol",
+      "replacement": "out[i] = 0",
+      "equivalent": null
+    },
+    {
+      "id": "cl-17",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "classic ? 4 : 8",
+      "replacement": "8",
+      "equivalent": null
+    },
+    {
+      "id": "cl-18",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "3 * width + 8",
+      "replacement": "3 * width + 7",
+      "equivalent": null
+    },
+    {
+      "id": "cl-19",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "word(12 + 2 * width)",
+      "replacement": "word(8 + 2 * width)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-20",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "out.set(payload, 8)",
+      "replacement": "out.set(payload, 7)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-21",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "view.getInt32(20) !== 2",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "cl-22",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "view.getInt32(24) < 5",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "cl-23",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "records.size >= maxRecords",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "cl-24",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "length += 4 * entries",
+      "replacement": "length += 0",
+      "equivalent": null
+    },
+    {
+      "id": "cl-25",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "BigInt(target.offset)",
+      "replacement": "BigInt(old)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-26",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "copy(12, 20, 8);",
+      "replacement": "copy(12, 20, 4);",
+      "equivalent": null
+    },
+    {
+      "id": "cl-27",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "copy(64 + extra, 84, 64)",
+      "replacement": "copy(64 + extra, 84, 1)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-28",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "copy(52, 68, 64)",
+      "replacement": "copy(52, 68, 2)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-29",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "link(36, 48)",
+      "replacement": "link(8, 48)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-30",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "copy(16, 24)",
+      "replacement": "copy(17, 24)",
+      "equivalent": null
+    },
+    {
+      "id": "cl-31",
+      "file": "src/cdf/legacy.ts",
+      "test": "test/unit/cdf-nasa.test.ts",
+      "original": "copy(8, 12)",
+      "replacement": "copy(9, 12)",
+      "equivalent": null
+    }
+  ]
+}

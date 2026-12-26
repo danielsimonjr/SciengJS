@@ -244,8 +244,8 @@
       "id": "fi-31",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const need = width * height * WORK_BYTES_PER_PIXEL;",
-      "replacement": "const need = width * WORK_BYTES_PER_PIXEL;",
+      "original": "const need = width * height * WORK_BYTES_PER_PIXEL + scratch;",
+      "replacement": "const need = width * WORK_BYTES_PER_PIXEL + scratch;",
       "equivalent": null
     },
     {
@@ -604,7 +604,7 @@
       "id": "fi-76",
       "file": "src/fits/render.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "  checkImageMemory(width, height, maxMemoryMb);\n",
+      "original": "  checkImageMemory(width, height, maxMemoryMb, isTileImage(choice.unit) ? tileWork(choice.unit) : 0);\n",
       "replacement": "",
       "equivalent": null
     },
