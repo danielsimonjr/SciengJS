@@ -1,3 +1,4 @@
+import { expandFile, widenFile } from "./legacy.ts";
 import { RenderError } from "../errors.ts";
 
 /** The largest number of records of all types that the reader reads in one file. */
@@ -111,6 +112,14 @@ export interface CdfVariable {
   attributes: CdfVariableEntry[];
 }
 
+/** The backing store of a converted file, held as long as its parsed index. */
+const expandedFiles = new WeakMap<CdfFile, Uint8Array>();
+
+/** The bytes that the offsets of the index address, after expansion or conversion of a legacy source. */
+export function indexedBytes(file: CdfFile, source: Uint8Array): Uint8Array {
+  return expandedFiles.get(file) ?? source;
+}
+
 /** The content of a file with no value of a variable, and the warnings of the reader. */
 export interface CdfFile {
   version: number;
@@ -171,7 +180,7 @@ interface Opened {
 }
 
 /**
- * Reads the records of a CDF file of version 3 in one file: the CDR, the GDR, each VDR with its index and each ADR
+ * Reads the records of a CDF file of version 2 or 3 in one file: the CDR, the GDR, each VDR with its index and each ADR
  * with its entries. The reader reads no value of a variable. Each offset and each size is checked against the byte
  * length before a read, each record is read one time only, and the counts have limits. So a loop of offsets and an
  * offset outside the file reject with E_INPUT. A file that the reader does not support rejects with E_UNSUPPORTED.
@@ -182,8 +191,16 @@ export function readCdf(bytes: Uint8Array): CdfFile {
   const view = new DataView(bytes.buffer, bytes.byteOffset, total);
   const magic = view.getUint32(0);
   const second = view.getUint32(4);
-  if (magic === 0xcdf26002 || magic === 0x0000ffff) throw unsupported("the file is a CDF file of version 2; the reader reads version 3");
-  if (magic === 0xcdf30001 && second === 0xcccc0001) throw unsupported("the file has compression of the whole file; the reader reads a file with no such compression");
+  const classic = magic === 0xcdf26002 || magic === 0x0000ffff;
+  const packed = (classic || magic === 0xcdf30001) && second === 0xcccc0001;
+  if (packed || (classic && second === 0x0000ffff)) {
+    const source = packed ? expandFile(bytes, classic) : bytes;
+    const indexed = classic ? widenFile(source, MAX_FILE_RECORDS) : source;
+    const file = readCdf(indexed);
+    if (classic) file.version = 2;
+    expandedFiles.set(file, indexed);
+    return file;
+  }
   if (magic !== 0xcdf30001 || second !== 0x0000ffff) {
     const hex = (value: number) => value.toString(16).padStart(8, "0");
     throw input(`the source is not a CDF file: it starts with ${hex(magic)} ${hex(second)}`);

@@ -224,9 +224,9 @@ describe("readCdf: the start of a file", () => {
     expect(reject(built.bytes.subarray(0, 8))).toBe("E_INPUT: the file start: the offset 8 is outside the source of 8 bytes");
     expect(reject(start(0x89, 0x50, 0x4e, 0x47))).toBe("E_INPUT: the source is not a CDF file: it starts with 89504e47 0000ffff");
     expect(reject(start(0xcd, 0xf3, 0, 1, 0, 0, 0xff, 0xfe))).toBe("E_INPUT: the source is not a CDF file: it starts with cdf30001 0000fffe");
-    expect(reject(start(0xcd, 0xf3, 0, 1, 0xcc, 0xcc, 0, 1))).toBe("E_UNSUPPORTED: the file has compression of the whole file; the reader reads a file with no such compression");
-    expect(reject(start(0xcd, 0xf2, 0x60, 0x02))).toBe("E_UNSUPPORTED: the file is a CDF file of version 2; the reader reads version 3");
-    expect(reject(start(0, 0, 0xff, 0xff))).toBe("E_UNSUPPORTED: the file is a CDF file of version 2; the reader reads version 3");
+    expect(reject(start(0xcd, 0xf3, 0, 1, 0xcc, 0xcc, 0, 1))).toBe("E_INPUT: the compressed CDF file has an invalid CCR or CPR");
+    expect(reject(start(0xcd, 0xf2, 0x60, 0x02))).toBe("E_INPUT: the CDF version 2 record layout is invalid");
+    expect(reject(start(0, 0, 0xff, 0xff))).toBe("E_INPUT: the CDF version 2 record layout is invalid");
   });
   test("a CDR with a wrong version, a multi-file flag or an unknown encoding rejects", () => {
     expect(reject(patch32(built.bytes, 8 + 20, 4))).toBe("E_UNSUPPORTED: the CDR gives the version 4; the reader reads version 3");

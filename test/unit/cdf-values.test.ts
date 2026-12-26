@@ -184,9 +184,9 @@ describe("readValues: gzip", () => {
   test("a gzip variable can hold a VVR", () => {
     expect(numbers(one({ type: CDF_REAL8, dims: [2], records, compression: 5, ranges: [[0, 99], [100, 399]], plain: [1] }))).toEqual(records.flat());
   });
-  test("a compression other than gzip rejects with its name", () => {
-    const names = [1, 2, 3, 16, 9].map((compression) => reject(buildCdf(one({ type: CDF_INT4, records: [[1]], compression })).bytes));
-    expect(names).toEqual(["rle", "huffman", "adaptive-huffman", "zstd", "unknown"].map((name) => `E_UNSUPPORTED: the variable v has the compression ${name}; the reader reads gzip only`));
+  test("an unsupported compression rejects with its name", () => {
+    const names = [16, 9].map((compression) => reject(buildCdf(one({ type: CDF_INT4, records: [[1]], compression })).bytes));
+    expect(names).toEqual(["zstd", "unknown"].map((name) => `E_UNSUPPORTED: the variable v has the compression ${name}; the reader reads RLE, Huffman, adaptive Huffman and gzip`));
     // The compression type 0 in a CPR is no compression: the VVR is read.
     expect(numbers(one({ type: CDF_INT4, records: [[1]], compression: 0 }))).toEqual([1]);
   });

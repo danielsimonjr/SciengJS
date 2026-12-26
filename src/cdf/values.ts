@@ -1,3 +1,5 @@
+import { indexedBytes } from "./records.ts";
+import { expandCdf } from "./compression.ts";
 import { gunzipSync } from "node:zlib";
 import { RenderError } from "../errors.ts";
 import type { CdfFile, CdfSegment, CdfVariable } from "./records.ts";
@@ -49,15 +51,16 @@ export function rowPositions(sizes: readonly number[]): Int32Array {
 
 /**
  * Reads the values of one variable of a file that `readCdf` read. The stored size is checked against MAX_VALUE_BYTES
- * before an array exists. A gzip stream expands to the byte count of its records at most, because that count is the
+ * before an array exists. A compressed stream expands to the byte count of its records at most, because that count is the
  * output limit of the call. The result holds the values in row order.
  */
 export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariable): { values: CdfValues; warnings: string[] } {
+  bytes = indexedBytes(file, bytes);
   const { name, type } = variable;
   if (type.kind === "char") throw new RenderError("E_INPUT", `the variable ${name} has the string type ${type.name}; the value reader reads the number types and the time types`);
   if (variable.sparse) throw new RenderError("E_UNSUPPORTED", `the variable ${name} has sparse records; the reader does not read them`);
-  if (variable.compression !== "none" && variable.compression !== "gzip") {
-    throw new RenderError("E_UNSUPPORTED", `the variable ${name} has the compression ${variable.compression}; the reader reads gzip only`);
+  if (variable.compression === "unknown" || variable.compression === "zstd") {
+    throw new RenderError("E_UNSUPPORTED", `the variable ${name} has the compression ${variable.compression}; the reader reads RLE, Huffman, adaptive Huffman and gzip`);
   }
   const perRecord = valuesInRecord(variable);
   const inRecord = perRecord * variable.elements;
@@ -88,7 +91,9 @@ export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariab
     const rows = segment.last - segment.first + 1;
     const need = rows * recordBytes;
     let data: Uint8Array;
-    if (segment.compressed) {
+    if (segment.compressed && ["rle", "huffman", "adaptive-huffman"].includes(variable.compression)) {
+      data = expandCdf(bytes.subarray(segment.offset, segment.offset + segment.bytes), variable.compression, need);
+    } else if (segment.compressed) {
       if (variable.compression !== "gzip") throw new RenderError("E_INPUT", `the variable ${name} has a CVVR and no gzip compression`);
       const fault = new RenderError("E_INPUT", `the gzip stream of the records ${segment.first} to ${segment.last} of the variable ${name} does not expand to the ${need} bytes of its records`);
       try {

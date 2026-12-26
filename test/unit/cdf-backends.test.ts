@@ -65,6 +65,15 @@ describe("the cdf input type", () => {
   });
 });
 
+test("a NASA CDF of version 2 with whole-file compression gives the schema and a plot", async () => {
+  const bytes = new Uint8Array(readFileSync(new URL("../corpus/cdf/nasa/v2-file-huff.cdf", import.meta.url)));
+  const value = JSON.parse(new TextDecoder().decode((await render(bytes, "json")).bytes));
+  expect(value.format.version).toBe(2);
+  expect(validate(STRUCTURE_SCHEMAS.cdf as Schema, value)).toEqual([]);
+  const svg = await render(bytes, "svg", { y: "density" });
+  expect(new TextDecoder().decode(svg.bytes)).toContain("density");
+});
+
 describe("cdf to json", () => {
   test("the output is the cdf schema with each variable and each attribute", async () => {
     const out = await render(built.bytes, "json");
