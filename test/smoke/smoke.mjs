@@ -88,6 +88,7 @@ try {
   const noWasmUrl = pathToFileURL(noWasmFolder).href + "/";
 
   // The mesh check reads a BREP sample of the corpus. The tarball does not hold the corpus, so the sample goes into the app folder.
+  copyFileSync(join(repo, "test", "corpus", "cmmndi", "layout.cmmn"), join(app, "layout.cmmn"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -284,6 +285,8 @@ const scxmlCheck = await check({ type: "scxml", source: scxmlSource.replace('tar
 if (scxmlCheck.diagnostics.length !== 1 || scxmlCheck.diagnostics[0].code !== "E_INPUT" || scxmlCheck.diagnostics[0].line !== 2 || scxmlCheck.diagnostics[0].column !== 17) throw new Error("the check of a scxml source returned no position");
 const cmmn = await import("@danielsimonjr/sciengjs/cmmn");
 if (typeof cmmn.readCmmn !== "function" || typeof cmmn.renderCmmnSvg !== "function") throw new Error("the cmmn subpath did not load");
+const positioned = await cmmn.renderCmmnSvg(readFileSync("layout.cmmn", "utf8"));
+if (!positioned.svg.includes("124,70 280,70")) throw new Error("missing CMMN waypoints");
 const cmmnSource = '<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case><casePlanModel id="plan" name="Claim">\\n<planItem id="a" definitionRef="t"/><planItem id="b" definitionRef="s"><entryCriterion sentryRef="y"/></planItem><task id="t" name="Review"/><stage id="s"><planItem definitionRef="t"/></stage>\\n<sentry id="y"><planItemOnPart sourceRef="a"><standardEvent>complete</standardEvent></planItemOnPart><ifPart><condition>ok</condition></ifPart></sentry></casePlanModel></case></definitions>';
 const cmmnSvg = await render({ type: "cmmn", source: cmmnSource, format: "svg" }, {});
 if (!new TextDecoder().decode(cmmnSvg.bytes).includes(">complete [ok]</text>")) throw new Error("cmmn to svg returned no arrow label");

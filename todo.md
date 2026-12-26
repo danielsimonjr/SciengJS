@@ -1,5 +1,8 @@
 # TODO
 
+- [x] CMMN positions (issue 261). A complete diagram sets the layout.
+- five-axis (CMMN). Speed: one pass over the shapes. Stability: the old layout stays for a file with no diagram. Reliability: a partial diagram gives a warning. Security: each coordinate has a limit. Maintainability: the reader uses the decimal rule of BPMN.
+
 - [x] Warnings for omitted content (issue 281). GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML give counts for content that the reader ignores.
 - five-axis (omitted content). Speed: the HTML and STL readers count in the same pass. Stability: assertions kill the 25 mutants of the new checks. Reliability: the corpus keeps the warnings of each file. Security: a script gives a count and no source text. Maintainability: four readers share one walk of the XML elements.
 

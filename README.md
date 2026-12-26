@@ -1492,7 +1492,7 @@ const { bytes, warnings } = await render({ type: "scxml", source, format: "svg" 
 
 ## CMMN
 
-The `cmmn` input draws the case plan model of a CMMN 1.1 file. The output formats are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`. The graph stage sets the layout, from the top to the bottom. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) gives the subset and the limits.
+The `cmmn` input draws the case plan model of a CMMN 1.1 file. The output formats are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`. A complete CMMN diagram sets the layout. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) gives the subset and the limits.
 
 ```js
 import { render } from "@danielsimonjr/sciengjs";
@@ -1546,7 +1546,7 @@ const { bytes, warnings } = await render({ type: "cmmn", source, format: "svg" }
 - A stage that no plan item names is not in the drawing. A warning gives the count.
 - The limits are 500 items, 1000 arrows, 256 characters in an `id` and 256 characters in a name, an event or a condition. More rejects with `E_LIMIT`.
 - The strict XML reader of the section "BPMN" reads the file. Thus a DOCTYPE and an entity declaration reject, and its limits apply.
-- The engine does not use the positions of the `CMMNDI` part. The planning table and the discretionary items give a warning.
+- Each shape of the first `CMMNDiagram` needs bounds. Each edge needs two or more points. Without a complete diagram, the graph stage sets the layout. Partial positions give one warning. The planning table and the discretionary items give a warning.
 - `format: "json"` gives the items, the arrows and the frames as data, in the `graph` schema.
 
 ## Modelica
