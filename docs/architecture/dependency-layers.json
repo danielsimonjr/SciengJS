@@ -19246,6 +19246,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../ipynb/image.ts",
+            "imports": [
+              "checkImage"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"

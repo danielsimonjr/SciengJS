@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1040,
+  "totalFiles": 1042,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 392,
     "test-only": 5,
     "orphan": 14,
-    "test": 580,
+    "test": 582,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 411,
-    "tests": 580
+    "tests": 582
   },
   "byPackage": {
-    "(root)": 648,
+    "(root)": 650,
     "@danielsimonjr/sciengjs": 392
   },
   "files": [
@@ -2441,7 +2441,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 632
+      "loc": 691
     },
     {
       "file": "src/sysml/backend-json.ts",
@@ -4003,6 +4003,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 57
+    },
+    {
+      "file": "test/support/model-numeric-samples.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 73
     },
     {
       "file": "test/support/network-fixture.ts",
@@ -5804,6 +5811,13 @@
       "loc": 88
     },
     {
+      "file": "test/unit/model-numeric-parity.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 51
+    },
+    {
       "file": "test/unit/model-plan.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -6466,7 +6480,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 581
+      "loc": 615
     },
     {
       "file": "test/unit/svg-stage-png.test.ts",

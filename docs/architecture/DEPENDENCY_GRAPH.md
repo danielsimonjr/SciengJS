@@ -6058,6 +6058,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../ipynb/image.ts` | `checkImage` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
@@ -7240,7 +7241,7 @@ The codebase is organized into the following modules:
 | `src/worker/protocol` | 4 files | 124 files |
 | `src/graph/text` | 1 file | 72 files |
 | `src/check/stages` | 48 files | 2 files |
-| `src/svg/safe` | 1 file | 48 files |
+| `src/svg/safe` | 2 files | 48 files |
 | `src/diagnostics` | 1 file | 30 files |
 | `src/mermaid/browser` | 6 files | 25 files |
 | `src/options` | 15 files | 16 files |
@@ -7837,14 +7838,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1040 |
+| Total Source Files | 1042 |
 | Subsystems | 43 |
-| Total Lines of Code | 150942 |
-| Total Exports | 3143 |
+| Total Lines of Code | 151159 |
+| Total Exports | 3144 |
 | Total Re-exports | 859 |
 | Total Classes | 19 |
 | Total Interfaces | 519 |
-| Total Functions | 1128 |
+| Total Functions | 1129 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 398 |
