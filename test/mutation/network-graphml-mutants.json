@@ -12,24 +12,24 @@
       "id": "ng-2",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\", \"default\"]);",
-      "replacement": "const QUIET: ReadonlySet<string> = new Set([\"data\", \"default\"]);",
+      "original": "    else builder.ignore(`the element",
+      "replacement": "    else if (child.local !== \"desc\") builder.ignore(`the element",
       "equivalent": null
     },
     {
       "id": "ng-3",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\", \"default\"]);",
-      "replacement": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"default\"]);",
+      "original": "const DATA: ReadonlySet<string> = new Set([\"data\"]);",
+      "replacement": "const DATA: ReadonlySet<string> = new Set();",
       "equivalent": null
     },
     {
       "id": "ng-4",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\", \"default\"]);",
-      "replacement": "const QUIET: ReadonlySet<string> = new Set([\"desc\", \"data\"]);",
+      "original": "if (child !== value || classes.length === 0) skip(child, NONE);",
+      "replacement": "skip(child, NONE);",
       "equivalent": null
     },
     {
@@ -140,16 +140,16 @@
       "id": "ng-18",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "    else if (!QUIET.has(child.local)) builder.ignore(`the element",
-      "replacement": "    else if (QUIET.has(child.local)) builder.ignore(`the element",
+      "original": "    else builder.ignore(`the element",
+      "replacement": "    else if (child.local === \"desc\") builder.ignore(`the element",
       "equivalent": null
     },
     {
       "id": "ng-19",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "    else if (!QUIET.has(child.local)) builder.ignore(`the element",
-      "replacement": "    else builder.ignore(`the element",
+      "original": "    else builder.ignore(`the element",
+      "replacement": "    else if (child.local !== \"data\") builder.ignore(`the element",
       "equivalent": null
     },
     {
@@ -196,7 +196,7 @@
       "id": "ng-25",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "    for (const child of key.children) skip(child, NONE);",
+      "original": "      if (child !== value || classes.length === 0) skip(child, NONE);",
       "replacement": "",
       "equivalent": null
     },
@@ -260,16 +260,16 @@
       "id": "ng-33",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "key.children.find((child) => isGraphml(child, \"default\"))?.text.trim();",
-      "replacement": "key.children.find((child) => isGraphml(child, \"default\"))?.text;",
+      "original": "const fallback = value?.text.trim();",
+      "replacement": "const fallback = value?.text;",
       "equivalent": null
     },
     {
       "id": "ng-34",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "key.children.find((child) => isGraphml(child, \"default\"))?.text.trim();",
-      "replacement": "key.children.find((child) => isGraphml(child, \"desc\"))?.text.trim();",
+      "original": "key.children.find((child) => isGraphml(child, \"default\"));",
+      "replacement": "key.children.find((child) => isGraphml(child, \"desc\"));",
       "equivalent": null
     },
     {
@@ -332,8 +332,8 @@
       "id": "ng-42",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "      if (classes.length === 0) continue;",
-      "replacement": "      if (classes.length === 1) continue;",
+      "original": "      if (classes.length === 0) {",
+      "replacement": "      if (classes.length === 1) {",
       "equivalent": null
     },
     {
@@ -436,8 +436,8 @@
       "id": "ng-55",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "  const NODE_CHILDREN: ReadonlySet<string> = new Set([\"graph\"]);",
-      "replacement": "  const NODE_CHILDREN: ReadonlySet<string> = new Set([\"graph\", \"node\"]);",
+      "original": "  const NODE_CHILDREN: ReadonlySet<string> = new Set([\"graph\", \"data\"]);",
+      "replacement": "  const NODE_CHILDREN: ReadonlySet<string> = new Set([\"graph\", \"data\", \"node\"]);",
       "equivalent": null
     },
     {
@@ -588,7 +588,7 @@
       "id": "ng-74",
       "file": "src/network/graphml.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "      for (const inner of child.children) skip(inner, NONE);\n      const own",
+      "original": "      for (const inner of child.children) skip(inner, DATA);\n      const own",
       "replacement": " const own",
       "equivalent": null
     },
@@ -884,8 +884,8 @@
       "id": "ng-111",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "      if (entry === undefined) ignored.set(kind, { element, count: 1 });",
-      "replacement": "      if (entry === undefined) ignored.set(kind, { element, count: 0 });",
+      "original": "      if (entry === undefined) ignored.add(kind, { element, count: 1 });",
+      "replacement": "      if (entry === undefined) ignored.add(kind, { element, count: 0 });",
       "equivalent": null
     },
     {
@@ -956,16 +956,16 @@
       "id": "ng-120",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
-      "replacement": "const kinds = [...ignored.entries()];",
+      "original": "const kinds = [...ignored.kept.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
+      "replacement": "const kinds = [...ignored.kept.entries()];",
       "equivalent": null
     },
     {
       "id": "ng-121",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
-      "replacement": "const kinds = [...ignored.entries()].sort((a, b) => b[1].element.offset - a[1].element.offset);",
+      "original": "const kinds = [...ignored.kept.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
+      "replacement": "const kinds = [...ignored.kept.entries()].sort((a, b) => b[1].element.offset - a[1].element.offset);",
       "equivalent": null
     },
     {

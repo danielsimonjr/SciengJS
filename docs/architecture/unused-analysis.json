@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 152,
+    "unusedExportCount": 150,
     "unreferencedAnywhereCount": 7,
-    "referencedInModuleCount": 145,
+    "referencedInModuleCount": 143,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 15
   },
@@ -144,10 +144,6 @@
       "DOT_MAX_NESTING",
       "DOT_MAX_RECORD_NESTING",
       "MODEL_DOT_MAX_NESTING"
-    ],
-    "src/graph/image.ts": [
-      "ImageRemoval",
-      "StripResult"
     ],
     "src/html/address.ts": [
       "BlockedRange"

@@ -3,6 +3,7 @@
  * The two readers build the model with the builder of this file, so the limits, the rejections and the warnings of the
  * two formats are the same.
  */
+import { WarningKinds } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { shownName, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
 
@@ -113,7 +114,7 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
   const keys = new Map<string, number>();
   const placed: { element: XmlElement; item: { line: number } }[] = [];
   const pending: PendingEdge[] = [];
-  const ignored = new Map<string, { element: XmlElement; count: number }>();
+  const ignored = new WarningKinds<{ element: XmlElement; count: number }>();
 
   const reject = (code: "E_INPUT" | "E_LIMIT", element: XmlElement, message: string): never => {
     const position = xmlPosition(source, element.offset);
@@ -152,8 +153,8 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
       placed.push({ element, item: edge });
     },
     ignore(kind, element) {
-      const entry = ignored.get(kind);
-      if (entry === undefined) ignored.set(kind, { element, count: 1 });
+      const entry = ignored.kept.get(kind);
+      if (entry === undefined) ignored.add(kind, { element, count: 1 });
       else entry.count += 1;
     },
     values(target, given) {
@@ -179,11 +180,13 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
         entry.item.line = lines[index]!;
       });
       // A reader can find a kind in a declaration that comes after the graph, so the kinds are put in the order of the file.
-      const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);
+      const kinds = [...ignored.kept.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);
       const kindLines = xmlLines(source, kinds.map(([, entry]) => entry.element.offset));
       kinds.forEach(([kind, entry], index) => {
         warnings.push(`line ${kindLines[index]}: the engine ignores ${kind} (${entry.count} in the file)`);
       });
+      const summary = ignored.summary();
+      if (summary !== undefined) warnings.push(summary);
       return { format, direction, nodes, nodeCount: keys.size, edges: pending.map((entry) => entry.edge), nodeAttributes, edgeAttributes, warnings };
     },
   };

@@ -4,8 +4,8 @@
       "id": "mw-1",
       "file": "src/mesh/backend-glb.ts",
       "test": "test/unit/mesh-file-render.test.ts",
-      "original": "(request.source, request.settings.maxCadFacets);",
-      "replacement": "(request.source, request.settings.maxCadNodes);",
+      "original": "(request.source, request.settings.maxCadFacets, warnings);",
+      "replacement": "(request.source, request.settings.maxCadNodes, warnings);",
       "equivalent": null
     },
     {

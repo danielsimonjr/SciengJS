@@ -1,5 +1,5 @@
 import { isRenderError, RenderError } from "../errors.ts";
-import { errorDiagnostic, isSourceFault, warningDiagnostic, type Diagnostic } from "../diagnostics.ts";
+import { addFault, errorDiagnostic, isSourceFault, warningDiagnostic, type Diagnostic } from "../diagnostics.ts";
 import type { InputType } from "../types.ts";
 
 /** The limits of the stages that a check reads from the configuration. */
@@ -100,7 +100,7 @@ const checkSdfSource: StageCheck = async (source, _limits, findings) => {
       checkSdfRecord(record);
     } catch (error) {
       if (!isRenderError(error) || !isSourceFault(error)) throw error;
-      findings.errors.push(error);
+      addFault(findings.errors, error);
     }
   }
 };

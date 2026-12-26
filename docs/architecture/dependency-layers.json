@@ -302,9 +302,17 @@
           "returnedText",
           "returnedError",
           "returnedDiagnostic",
+          "addWarning",
+          "addSkip",
+          "numberedSkips",
+          "WarningKinds",
+          "addFault",
           "cappedWarnings",
           "withAddedWarnings",
           "cappedDiagnostics"
+        ],
+        "classes": [
+          "WarningKinds"
         ],
         "interfaces": [
           "Diagnostic"
@@ -316,6 +324,10 @@
           "returnedText",
           "returnedError",
           "returnedDiagnostic",
+          "addWarning",
+          "addSkip",
+          "numberedSkips",
+          "addFault",
           "cappedWarnings",
           "withAddedWarnings",
           "cappedDiagnostics"
@@ -1142,6 +1154,18 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -2871,6 +2895,7 @@
           {
             "file": "../diagnostics.ts",
             "imports": [
+              "addFault",
               "errorDiagnostic",
               "isSourceFault",
               "warningDiagnostic",
@@ -3983,6 +4008,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "inputError",
@@ -4574,6 +4605,19 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning",
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -6744,6 +6788,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -7548,6 +7598,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -7834,6 +7890,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -7997,6 +8059,13 @@
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning",
+              "cappedWarnings"
+            ]
+          },
           {
             "file": "./convert.ts",
             "imports": [
@@ -10253,6 +10322,12 @@
             ]
           },
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -10577,6 +10652,14 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addFault",
+              "addSkip",
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -13298,6 +13381,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -13571,6 +13660,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -15791,6 +15886,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -16462,6 +16563,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -17071,6 +17178,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addFault",
+              "addSkip"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -17208,6 +17322,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -17618,6 +17738,18 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "inputError",
@@ -17922,6 +18054,12 @@
             ]
           },
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -18193,6 +18331,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addSkip"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -19685,6 +19829,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "inputError",
@@ -19873,6 +20023,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -20263,6 +20419,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -20704,6 +20866,27 @@
       }
     },
     "xml": {
+      "src/xml/omissions.ts": {
+        "description": "Counts omitted elements in document order. Each reader supplies a fixed set of warning names. The strict XML",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./strict.ts",
+            "imports": [
+              "XmlElement"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "omittedElements"
+        ],
+        "functions": [
+          "omittedElements"
+        ]
+      },
       "src/xml/strict.ts": {
         "description": "The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,",
         "externalDependencies": [],
@@ -20974,12 +21157,6 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          },
-          {
             "module": "fs",
             "imports": [
               "readFileSync",
@@ -21028,17 +21205,23 @@
           "noCheating"
         ]
       },
+      "trials/t7-universal-fit/controls.ts": {
+        "description": "controls module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "cases"
+        ],
+        "constants": [
+          "cases"
+        ]
+      },
       "trials/t7-universal-fit/core.ts": {
         "description": "An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -21191,14 +21374,7 @@
       "trials/t7-universal-fit/mappings.ts": {
         "description": "toCore and fromCore for each of the 13 schemas of the json output.",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "./core.ts",
@@ -21257,6 +21433,12 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./controls.ts",
+            "imports": [
+              "cases"
+            ]
+          },
           {
             "file": "./core.ts",
             "imports": [
@@ -21917,6 +22099,7 @@
     {
       "name": "Xml",
       "files": [
+        "src/xml/omissions.ts",
         "src/xml/strict.ts"
       ]
     },
@@ -21951,6 +22134,7 @@
       "name": "Trials/t7-universal-fit",
       "files": [
         "trials/t7-universal-fit/check.ts",
+        "trials/t7-universal-fit/controls.ts",
         "trials/t7-universal-fit/core.ts",
         "trials/t7-universal-fit/gen-cad.ts",
         "trials/t7-universal-fit/gen-opts.ts",

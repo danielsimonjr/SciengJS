@@ -572,8 +572,8 @@
       "id": "wr-72",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "if (!SIGNAL_KEYS.includes(key)) state.warnings.push",
-      "replacement": "if (SIGNAL_KEYS.includes(key)) state.warnings.push",
+      "original": "if (!SIGNAL_KEYS.includes(key)) addWarning(state.warnings,",
+      "replacement": "if (SIGNAL_KEYS.includes(key)) addWarning(state.warnings,",
       "equivalent": null
     },
     {
@@ -860,8 +860,8 @@
       "id": "wr-108",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "    if (spare > 0) state.warnings.push",
-      "replacement": "    if (spare >= 0) state.warnings.push",
+      "original": "    if (spare > 0) addWarning(state.warnings,",
+      "replacement": "    if (spare >= 0) addWarning(state.warnings,",
       "equivalent": null
     },
     {
@@ -1060,8 +1060,8 @@
       "id": "wr-133",
       "file": "src/wavedrom/reader.ts",
       "test": "test/unit/wavedrom-reader.test.ts",
-      "original": "if (!TOP_KEYS.includes(key)) state.warnings.push",
-      "replacement": "if (TOP_KEYS.includes(key)) state.warnings.push",
+      "original": "if (!TOP_KEYS.includes(key)) addWarning(state.warnings,",
+      "replacement": "if (TOP_KEYS.includes(key)) addWarning(state.warnings,",
       "equivalent": null
     },
     {

@@ -1,0 +1,92 @@
+{
+  "mutants": [
+    {
+      "id": "options-0",
+      "file": "src/diagnostics.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "record.total++;",
+      "replacement": "record.total += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "options-1",
+      "file": "src/diagnostics.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "if (warnings.length <= MAX_RETURNED_WARNINGS) record.indices.push(warnings.length);",
+      "replacement": "if (warnings.length < 99) record.indices.push(warnings.length);",
+      "equivalent": null
+    },
+    {
+      "id": "options-2",
+      "file": "src/diagnostics.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "if (!COUNT_LINE.test(out[index]!))",
+      "replacement": "if (true)",
+      "equivalent": null
+    },
+    {
+      "id": "options-3",
+      "file": "src/plot/backend-json.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "Object.assign(structure, { x, y, type: trace, header });",
+      "replacement": "Object.assign(structure, { x, y, type: trace });",
+      "equivalent": null
+    },
+    {
+      "id": "options-4",
+      "file": "src/plot/backend-json.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "Object.assign(structure, { ports, view, params });",
+      "replacement": "Object.assign(structure, { ports, params });",
+      "equivalent": null
+    },
+    {
+      "id": "options-5",
+      "file": "src/plot/backend-json.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "structure.lenient = lenient;",
+      "replacement": "structure.lenient = true;",
+      "equivalent": null
+    },
+    {
+      "id": "options-6",
+      "file": "src/network/backend-json.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "if (options.label !== undefined) structure.label",
+      "replacement": "if (options.label === undefined) structure.label",
+      "equivalent": null
+    },
+    {
+      "id": "options-7",
+      "file": "src/sysml/backend-json.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "structure.lenient = options.lenient;",
+      "replacement": "structure.lenient = true;",
+      "equivalent": null
+    },
+    {
+      "id": "options-8",
+      "file": "src/mermaid/backend-json.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "result.structure.lenient = request.options.lenient === true;",
+      "replacement": "result.structure.lenient = true;",
+      "equivalent": null
+    },
+    {
+      "id": "options-9",
+      "file": "trials/t7-universal-fit/mappings.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "if (s[key] !== undefined) options",
+      "replacement": "if (s[key]) options",
+      "equivalent": null
+    },
+    {
+      "id": "options-10",
+      "file": "trials/t7-universal-fit/mappings.ts",
+      "test": "test/fit/options.test.ts",
+      "original": "if (value !== undefined) options[key]",
+      "replacement": "if (value) options[key]",
+      "equivalent": null
+    }
+  ]
+}

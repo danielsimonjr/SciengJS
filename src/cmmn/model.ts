@@ -4,6 +4,7 @@
  * name of an element, never its prefix. It reads the text of an event and of the condition of a sentry as label text
  * only, and it reads no other expression, so the engine never evaluates a text of the file.
  */
+import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
@@ -166,7 +167,7 @@ export function readCmmn(source: string): CmmnModel {
   const stages: Definition[] = [];
   const allPlanItems: PlanItem[] = [];
   const references: (() => void)[] = [];
-  const unknown = new Map<string, { element: XmlElement; count: number }>();
+  const unknown = new WarningKinds<{ element: XmlElement; count: number }>();
   /** Each element whose line goes into the model, with the function that stores the line. */
   const lines: { offset: number; set: (line: number) => void }[] = [];
   let itemCount = 0;
@@ -306,8 +307,8 @@ export function readCmmn(source: string): CmmnModel {
         rootCriteria.push(readCriterion(child, true));
       } else if (!known || !NO_SHAPE.has(local)) {
         const name = `{${child.namespace}}${local}`;
-        const entry = unknown.get(name);
-        if (entry === undefined) unknown.set(name, { element: child, count: 1 });
+        const entry = unknown.kept.get(name);
+        if (entry === undefined) unknown.add(name, { element: child, count: 1 });
         else entry.count += 1;
       }
     }
@@ -406,7 +407,9 @@ export function readCmmn(source: string): CmmnModel {
     lines.push({ offset: element.offset, set: (line) => (warnings[at] = `line ${line}: ${text}`) });
   };
   if (cases.length > 1) warn(cases[1]!, `the file holds ${cases.length} cases; the engine draws the first case`);
-  for (const { element, count } of unknown.values()) warn(element, `the engine does not draw the element ${shownName(element.local)} (${count} in the case)`);
+  for (const { element, count } of unknown.kept.values()) warn(element, `the engine does not draw the element ${shownName(element.local)} (${count} in the case)`);
+  const summary = unknown.summary();
+  if (summary !== undefined) warnings.push(summary);
   if (hidden !== undefined) warn(hidden.element, `the engine does not draw an on part whose source is not in the drawing (${hidden.count} in the case)`);
   const unnamed = stages.filter((stage) => stage.planItem === undefined);
   if (unnamed.length > 0) warn(unnamed[0]!.element, `the engine does not draw a stage that no plan item names (${unnamed.length} in the case)`);

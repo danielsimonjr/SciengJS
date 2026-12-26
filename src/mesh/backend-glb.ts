@@ -52,7 +52,7 @@ function checkGlbLimit(meshes: CadMesh[], maxMemoryMb: number): void {
 const FORMATS: readonly CadFormat[] = ["step", "iges", "brep"];
 
 /** The readers of the mesh file inputs. Each reader takes the bytes and the triangle limit. */
-const FILE_READERS: Readonly<Record<string, (bytes: Uint8Array, maxFacets: number) => CadMesh[]>> = { stl: readStl, glb: readGlb };
+const FILE_READERS: Readonly<Record<string, (bytes: Uint8Array, maxFacets: number, warnings: string[]) => CadMesh[]>> = { stl: readStl, glb: readGlb };
 
 /** Reads an OBJ file, which is text, or a 3MF file, which is bytes. A source of the other kind rejects with E_INPUT. */
 function readWarningFile(type: "obj" | "3mf", source: string | Uint8Array, maxFacets: number): MeshFile {
@@ -105,7 +105,7 @@ export function readCadRequest(request: WorkerJob["request"]): CadDocument {
  * An STL file and a glTF binary file are bytes, read by the readers of the engine against the facet limit. They take no
  * option. An OBJ file is text and a 3MF file is bytes. They take no option. A USD text file (`usda`) is text and
  * takes no option. A source with no triangles rejects with E_INPUT. An XYZ, PDB or CIF source is text, read and built
- * by the molecule code. The warnings of the reader of an OBJ, 3MF, USD, XYZ, PDB or CIF source go into `warnings`, in
+ * by the molecule code. The warnings of the reader of an STL, OBJ, 3MF, USD, XYZ, PDB or CIF source go into `warnings`, in
  * the order of the reader. Each output of the source gives them.
  */
 export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}, warnings: string[] = []): Promise<CadMesh[]> {
@@ -127,7 +127,7 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
       throw new RenderError("E_INPUT", `${request.type} takes bytes, not text`);
     }
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `${request.type} takes no option ${key}`);
-    meshes = FILE_READERS[request.type]!(request.source, request.settings.maxCadFacets);
+    meshes = FILE_READERS[request.type]!(request.source, request.settings.maxCadFacets, warnings);
   } else if (isMoleculeType(request.type)) {
     const built = moleculeMeshes(request);
     warnings.push(...built.warnings);

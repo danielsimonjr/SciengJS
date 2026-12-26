@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 980
+  totalFiles: 987
   totalModules: 3
-  totalExports: 3062
+  totalExports: 3069
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -936,6 +936,14 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -1876,6 +1884,7 @@ modules:
           typeOnly: false
         - file: src/diagnostics.ts
           imports:
+            - addFault
             - errorDiagnostic
             - isSourceFault
             - warningDiagnostic
@@ -2531,6 +2540,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -2750,6 +2763,11 @@ modules:
         - returnedText
         - returnedError
         - returnedDiagnostic
+        - addWarning
+        - addSkip
+        - numberedSkips
+        - WarningKinds
+        - addFault
         - cappedWarnings
         - withAddedWarnings
         - cappedDiagnostics
@@ -3028,6 +3046,15 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4313,6 +4340,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4784,6 +4815,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4933,6 +4968,10 @@ modules:
         - parse5
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -5012,6 +5051,11 @@ modules:
         - parse5
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+            - cappedWarnings
+          typeOnly: false
         - file: src/html/convert.ts
           imports:
             - checkHtmlDepth
@@ -6236,6 +6280,10 @@ modules:
           imports:
             - sourceText
           typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - numberedSkips
+          typeOnly: false
         - file: src/structure/write.ts
           imports:
             - joinWarnings
@@ -6432,6 +6480,12 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addFault
+            - addSkip
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -8009,6 +8063,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -8164,6 +8222,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -9455,6 +9517,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -9965,6 +10031,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - numberedSkips
+          typeOnly: false
         - file: src/structure/write.ts
           imports:
             - joinWarnings
@@ -10324,6 +10394,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addFault
+            - addSkip
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -10393,6 +10468,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -10681,6 +10760,14 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -10860,6 +10947,10 @@ modules:
           imports:
             - sourceText
           typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - numberedSkips
+          typeOnly: false
         - file: src/structure/write.ts
           imports:
             - joinWarnings
@@ -11019,6 +11110,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addSkip
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -11921,6 +12016,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -12034,6 +12133,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -12263,6 +12366,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -12498,6 +12605,16 @@ modules:
       exports:
         - WasmLimit
         - installWasmLimit
+    src/xml/omissions.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/xml/strict.ts
+          imports:
+            - XmlElement
+          typeOnly: true
+      exports:
+        - omittedElements
     src/xml/strict.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -12589,7 +12706,6 @@ modules:
       externalDependencies: []
       nodeDependencies:
         - node:fs
-        - node:path
         - node:util
       internalDependencies:
         - file: trials/t7-universal-fit/core.ts
@@ -12613,10 +12729,15 @@ modules:
           typeOnly: false
       exports:
         - noCheating
+    trials/t7-universal-fit/controls.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - cases
     trials/t7-universal-fit/core.ts:
       externalDependencies: []
-      nodeDependencies:
-        - node:path
+      nodeDependencies: []
       internalDependencies: []
       exports:
         - Scalar
@@ -12684,8 +12805,7 @@ modules:
       exports: []
     trials/t7-universal-fit/mappings.ts:
       externalDependencies: []
-      nodeDependencies:
-        - node:path
+      nodeDependencies: []
       internalDependencies:
         - file: trials/t7-universal-fit/core.ts
           imports:
@@ -12715,6 +12835,10 @@ modules:
         - node:fs
         - node:util
       internalDependencies:
+        - file: trials/t7-universal-fit/controls.ts
+          imports:
+            - cases
+          typeOnly: false
         - file: trials/t7-universal-fit/core.ts
           imports:
             - validate
@@ -13416,6 +13540,114 @@ modules:
         - file: src/wavedrom/render.ts
           imports:
             - renderWavedromSvg
+          typeOnly: false
+      exports: []
+    test/fit/controls.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: trials/t7-universal-fit/core.ts
+          imports:
+            - validate
+          typeOnly: false
+        - file: trials/t7-universal-fit/mappings.ts
+          imports:
+            - MAPPINGS
+          typeOnly: false
+        - file: trials/t7-universal-fit/vocab.ts
+          imports:
+            - VOCABS
+          typeOnly: false
+        - file: trials/t7-universal-fit/check.ts
+          imports:
+            - noCheating
+          typeOnly: false
+        - file: trials/t7-universal-fit/controls.ts
+          imports:
+            - cases
+          typeOnly: false
+      exports: []
+    test/fit/model.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: trials/t7-universal-fit/core.ts
+          imports:
+            - validate
+          typeOnly: false
+        - file: trials/t7-universal-fit/mappings.ts
+          imports:
+            - MAPPINGS
+            - schemaOf
+          typeOnly: false
+        - file: trials/t7-universal-fit/vocab.ts
+          imports:
+            - VOCABS
+          typeOnly: false
+        - file: trials/t7-universal-fit/check.ts
+          imports:
+            - noCheating
+          typeOnly: false
+      exports: []
+    test/fit/options.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/plot/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/network/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mermaid/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/sysml/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: trials/t7-universal-fit/core.ts
+          imports:
+            - validate
+          typeOnly: false
+        - file: trials/t7-universal-fit/mappings.ts
+          imports:
+            - MAPPINGS
+          typeOnly: false
+        - file: trials/t7-universal-fit/vocab.ts
+          imports:
+            - VOCABS
+          typeOnly: false
+        - file: trials/t7-universal-fit/check.ts
+          imports:
+            - noCheating
           typeOnly: false
       exports: []
     test/integration/browser-egress.test.ts:
@@ -24193,6 +24425,45 @@ modules:
             - removeScratch
           typeOnly: false
       exports: []
+    test/unit/reader-losses.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/bpmn/model.ts
+          imports:
+            - BPMN_NAMESPACE
+            - readBpmn
+          typeOnly: false
+        - file: src/dmn/model.ts
+          imports:
+            - DMN_NAMESPACES
+            - readDmn
+          typeOnly: false
+        - file: src/geojson/gpx.ts
+          imports:
+            - GPX_NAMESPACE
+            - readGpx
+          typeOnly: false
+        - file: src/html/convert.ts
+          imports:
+            - convertHtml
+          typeOnly: false
+        - file: src/mesh/read-stl.ts
+          imports:
+            - readStl
+          typeOnly: false
+        - file: src/network/graphml.ts
+          imports:
+            - GRAPHML_NAMESPACE
+            - readGraphml
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - SCXML_NAMESPACE
+            - readScxml
+          typeOnly: false
+      exports: []
     test/unit/readme-config.test.ts:
       externalDependencies:
         - bun:test
@@ -24646,6 +24917,28 @@ modules:
           imports:
             - ISOLATED_CONFIG_DEPS
             - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/stage-bounds.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/vcd/reader.ts
+          imports:
+            - readVcd
+          typeOnly: false
+        - file: src/wavedrom/reader.ts
+          imports:
+            - readWaveJson
+          typeOnly: false
+        - file: src/graph/image.ts
+          imports:
+            - '*'
           typeOnly: false
       exports: []
     test/unit/stage-network.test.ts:
@@ -26450,32 +26743,32 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 980
-  totalSourceFiles: 980
+  totalTypeScriptFiles: 987
+  totalSourceFiles: 987
   totalModules: 3
-  totalLinesOfCode: 144855
-  totalExports: 3062
-  entryRoots: 366
-  reachableFiles: 367
-  dormantFiles: 18
-  orphanedFiles: 18
-  testOnlyFiles: 0
+  totalLinesOfCode: 145361
+  totalExports: 3069
+  entryRoots: 367
+  reachableFiles: 368
+  dormantFiles: 19
+  orphanedFiles: 14
+  testOnlyFiles: 5
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 4
-  totalTypeOnlyImports: 378
+  totalTypeOnlyImports: 379
   noImporterFileCount: 15
-  unusedExportsCount: 152
+  unusedExportsCount: 150
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 2
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 7
-  totalClasses: 13
+  totalClasses: 14
   totalInterfaces: 506
-  totalFunctions: 1075
+  totalFunctions: 1080
   totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 488
+  totalConstants: 489
   totalReExports: 853
 reachability:
   roots:
@@ -26844,9 +27137,10 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
+    - src/xml/omissions.ts
     - src/xml/strict.ts
-  reachableCount: 367
-  dormantCount: 18
+  reachableCount: 368
+  dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
@@ -26855,16 +27149,17 @@ reachability:
     - trials/t3-tex/shim/index.cjs
     - trials/t4-browser/assets/pinned.js
     - trials/t4-browser/measure.mjs
-    - trials/t7-universal-fit/check.ts
-    - trials/t7-universal-fit/core.ts
     - trials/t7-universal-fit/gen-cad.ts
     - trials/t7-universal-fit/gen-opts.ts
     - trials/t7-universal-fit/gen.ts
     - trials/t7-universal-fit/keys.ts
-    - trials/t7-universal-fit/mappings.ts
     - trials/t7-universal-fit/sanity.ts
     - trials/t7-universal-fit/stats.ts
     - trials/t7-universal-fit/v.ts
+  testOnly:
+    - trials/t7-universal-fit/check.ts
+    - trials/t7-universal-fit/controls.ts
+    - trials/t7-universal-fit/core.ts
+    - trials/t7-universal-fit/mappings.ts
     - trials/t7-universal-fit/vocab.ts
-  testOnly: []
 warnings: []

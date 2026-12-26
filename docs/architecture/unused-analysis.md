@@ -7,12 +7,12 @@
 ## Summary
 
 - **Files with no in-repo importer**: 15
-- **Dormant files**: 18
-  - **Orphaned (reachable from nothing)**: 18
-  - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 152
+- **Dormant files**: 19
+  - **Orphaned (reachable from nothing)**: 14
+  - **Test-only (only a test reaches them)**: 5
+- **Potentially unused exports**: 150
   - **Unreferenced anywhere**: 7
-  - **Referenced in their own module**: 145
+  - **Referenced in their own module**: 143
   - **Not classified**: 0
 
 ## Caveats
@@ -34,23 +34,23 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `trials/t3-tex/shim/index.cjs`
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
-- `trials/t7-universal-fit/check.ts`
-- `trials/t7-universal-fit/core.ts`
 - `trials/t7-universal-fit/gen-cad.ts`
 - `trials/t7-universal-fit/gen-opts.ts`
 - `trials/t7-universal-fit/gen.ts`
 - `trials/t7-universal-fit/keys.ts`
-- `trials/t7-universal-fit/mappings.ts`
 - `trials/t7-universal-fit/sanity.ts`
 - `trials/t7-universal-fit/stats.ts`
 - `trials/t7-universal-fit/v.ts`
-- `trials/t7-universal-fit/vocab.ts`
 
 ## Dormant files: test-only
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-_None._
+- `trials/t7-universal-fit/check.ts`
+- `trials/t7-universal-fit/controls.ts`
+- `trials/t7-universal-fit/core.ts`
+- `trials/t7-universal-fit/mappings.ts`
+- `trials/t7-universal-fit/vocab.ts`
 
 ## Files with no in-repo importer
 
@@ -121,7 +121,6 @@ No other file imports these names, but their own module uses them.
 - `src/geojson/backend-png.ts`: `render`
 - `src/geojson/collect.ts`: `MapCounts`
 - `src/graph/dot-nesting.ts`: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`, `MODEL_DOT_MAX_NESTING`
-- `src/graph/image.ts`: `ImageRemoval`, `StripResult`
 - `src/html/address.ts`: `BlockedRange`
 - `src/html/backend-md.ts`: `render`
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`

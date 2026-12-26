@@ -1,0 +1,28 @@
+{
+  "mutants": [
+    {
+      "id": "fit-0",
+      "file": "trials/t7-universal-fit/core.ts",
+      "test": "test/fit/controls.test.ts",
+      "original": "return { errors, localDims, axisDims };",
+      "replacement": "return { errors: [], localDims, axisDims };",
+      "equivalent": null
+    },
+    {
+      "id": "fit-1",
+      "file": "trials/t7-universal-fit/check.ts",
+      "test": "test/fit/controls.test.ts",
+      "original": "counts.unaccounted++;",
+      "replacement": "counts.unaccounted += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "fit-2",
+      "file": "trials/t7-universal-fit/check.ts",
+      "test": "test/fit/controls.test.ts",
+      "original": "problems.push(`${path}: a JSON text in a string`)",
+      "replacement": "void 0",
+      "equivalent": null
+    }
+  ]
+}
