@@ -1676,8 +1676,9 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - a second `process` in a file with no collaboration: the engine draws the first process only;
   - a `laneSet` in a sub-process: the engine draws no lane of a sub-process;
   - each kind of element in a process or a sub-process that the table does not list. The warning names the kind, the count and the first line.
+- The mapper gives one warning with a count for each kind of element that it ignores from this list: `documentation`, `extensionElements`.
 - The mapper ignores some elements with no warning, because they have no shape:
-  - `documentation`, `extensionElements`, `incoming`, `outgoing`, `ioSpecification` and `property`;
+  - `incoming`, `outgoing`, `ioSpecification` and `property`;
   - `dataInputAssociation`, `dataOutputAssociation`, `multiInstanceLoopCharacteristics` and `standardLoopCharacteristics`;
   - `conditionExpression`, `script` and each event definition.
 - The mapper ignores each other child of `definitions` with no warning. Examples are `message`, `signal`, `error`, `itemDefinition` and `import`. The engine opens no file that an `import` names.
@@ -1709,7 +1710,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - Each `messageFlow` of the collaboration is a dashed arrow with an open arrowhead and a small circle at its start. Its name is its label.
   - Each end of a message flow is a drawn element of a pool, or a participant. An end at a participant stops at the border of the pool.
   - A message flow does not change the rank of an element in the layout.
-- The mapper gives one warning for each kind of other element in the collaboration, with its count and its first line. The mapper ignores `documentation` and `extensionElements` there.
+- The mapper gives one warning for each kind of other element in the collaboration, with its count and its first line. The count of `documentation` and `extensionElements` includes these elements in the collaboration.
 - Each rejection below gives `E_INPUT` with the line and the column of the element:
   - a `participant` with a `processRef` that names no process of the file;
   - two participants that name one process, and an `id` that two participants share;
@@ -1811,7 +1812,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The default transition of a `history` is an arrow from the history circle to each target.
 - A state that holds an `onentry` element shows the fixed row `entry / ...` below its id. A state that holds an `onexit` element shows the fixed row `exit / ...`.
   - The rows show no text of the file.
-- The mapper ignores these elements and their content with no warning: `onentry`, `onexit`, `datamodel`, `invoke`, `script` and `donedata`.
+- The mapper counts each `datamodel`, each `script` and each `onentry` with content. One warning for each kind gives its count. The mapper ignores `onexit`, `invoke` and `donedata` with no warning.
   - Thus the mapper reads no `script`, `assign`, `send`, `raise`, `log`, `if` and `foreach` element. Their text reaches no output.
 - Each other kind of element in the root or in a state gives one warning. The warning names the kind, the count and the first line.
   - Examples are an element of a tool in another namespace, a `final` in a `parallel` and a `transition` in a `final`.
@@ -2389,7 +2390,8 @@ A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPOR
   - a `DMNDI` element: the engine does not use the positions of the file;
   - a decision whose logic is not a decision table, for example a `literalExpression`. The warning names the kind, the count and the first line;
   - each other kind of child of `definitions` in the namespace of the root that the lists do not name. The warning names the kind, the count and the first line.
-- The mapper ignores these children of `definitions` with no warning: `description`, `extensionElements`, `import`, `itemDefinition`, `elementCollection`, `performanceIndicator` and `organizationUnit`. The engine opens no file that an `import` names.
+- One warning gives the count of the `description` elements that the mapper ignores in the file.
+- The mapper ignores these children of `definitions` with no warning: `extensionElements`, `import`, `itemDefinition`, `elementCollection`, `performanceIndicator` and `organizationUnit`. The engine opens no file that an `import` names.
 - The mapper ignores each element of another namespace with no warning, apart from `DMNDI`.
 - Each name of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string, as in the BPMN stage. The DOT identifiers are numbers of the engine, never text of the file.
 
@@ -2690,7 +2692,7 @@ A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPOR
   - a `hyperedge`;
   - a `port`, and an edge end that names a port with `sourceport` or `targetport`;
   - an element of another namespace, for example the shapes and the positions of yEd in the prefix `y:`. A `data` element that holds such an element has no value;
-  - each other element of the GraphML namespace that the table does not list, except `desc`. An example is `locator`. The engine opens no file that a `locator` names.
+  - each other element of the GraphML namespace that the table does not list, including `desc`. The reader also reports each `data` and `default` outside the attributes of nodes and edges. An example is `locator`. The engine opens no file that a `locator` names.
 
 #### The GEXF subset
 
@@ -2967,6 +2969,7 @@ The type `gpx` reads a GPX 1.1 document. The strict XML reader reads the text. T
 
 - The root element is `gpx` in the namespace `http://www.topografix.com/GPX/1/1`. Another root rejects with `E_INPUT`.
 - A root `gpx` in the namespace `http://www.topografix.com/GPX/1/0` rejects with `E_UNSUPPORTED`.
+- One warning for each kind gives the count of the ignored elements `name`, `link`, `time` and `bounds` of `metadata`. The mapper also counts the names of route points and each `extensions` element.
 - The mapper reads the elements `wpt`, `rte`, `rtept`, `trk`, `trkseg`, `trkpt` and `name` of the GPX namespace. The mapper ignores each other element and each other attribute, with no fault.
 - A `wpt` child of the root gives one feature with one point. The count is one `Point`.
 - A `rte` child of the root gives one feature. Its `rtept` children give one line, in their sequence. The count is one `LineString`.
@@ -3200,7 +3203,7 @@ STL:
 - A binary file has a header of 80 bytes, a facet count of 4 bytes and 50 bytes for each facet. The numbers are little-endian.
 - The reader first reads the file as binary. A file is binary when its length is exactly 84 bytes plus 50 bytes for each facet of its count. The reader does not trust the first word, because the header of a binary file can start with `solid`.
 - A file that is not binary and starts with the word `solid` is ASCII. Blanks before the word are permitted. Any other file rejects with `E_INPUT`, and the message gives the byte length and the facet count.
-- The reader ignores the header and the attribute word of each facet of a binary file. The mesh has the name `model`.
+- The reader ignores the header and the attribute word of each facet of a binary file. The mesh has the name `model`. One warning for each kind gives the count of headers, normals and attribute words that have a nonzero value.
 - An ASCII file holds one or more solids. Each solid is one mesh, with the name of the solid, or `model` when the solid has no name. A name keeps its first 256 characters.
 - The ASCII grammar of a solid is `solid` and a name, then the facets, then `endsolid`. A facet is `facet normal` and three numbers, `outer loop`, three `vertex` lines of three numbers each, `endloop` and `endfacet`. The key words are read without regard to the case of the letters.
 - An ASCII number is a decimal number with an optional sign, fraction and exponent. Any other token, such as `nan`, `inf` or a hexadecimal number, rejects with `E_INPUT`.
@@ -4004,6 +4007,8 @@ Each layout of this section is not verified against the specification text. Each
 - The values of the `y` variables are never times.
 
 ### HTML
+
+The Markdown converter counts the HTML elements `title`, `style` and `script` that it ignores. One warning for each kind gives the count. The converter runs no script.
 
 - HTML to PNG and HTML to PDF use the browser stage, with the network block of that stage.
 - HTML to PNG takes the options `width`, `height` and `scale`, and the option `selector`. The option `selector` is a CSS selector of 1 to 512 characters. The PNG then shows the box of the first element that matches the selector, at the device scale `scale`, and not the page.
