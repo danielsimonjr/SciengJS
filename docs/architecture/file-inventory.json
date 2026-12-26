@@ -3071,7 +3071,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 93
+      "loc": 103
     },
     {
       "file": "test/integration/tikz-corpus.test.ts",
@@ -5192,7 +5192,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 57
+      "loc": 70
     },
     {
       "file": "test/unit/mesh-dfm.test.ts",

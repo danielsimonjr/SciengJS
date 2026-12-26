@@ -479,7 +479,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/integration/tex-latin-modern.test.ts` | (root) | tests | test | 85 |
 | `test/integration/tex-libraries.test.ts` | (root) | tests | test | 174 |
 | `test/integration/tex-render.test.ts` | (root) | tests | test | 61 |
-| `test/integration/tex-special-markup.test.ts` | (root) | tests | test | 93 |
+| `test/integration/tex-special-markup.test.ts` | (root) | tests | test | 103 |
 | `test/integration/tikz-corpus.test.ts` | (root) | tests | test | 80 |
 | `test/integration/tikz-render.test.ts` | (root) | tests | test | 75 |
 | `test/integration/usd-browser.test.ts` | (root) | tests | test | 97 |
@@ -782,7 +782,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-dfm-cost.test.ts` | (root) | tests | test | 93 |
 | `test/unit/mesh-dfm-curved.test.ts` | (root) | tests | test | 89 |
 | `test/unit/mesh-dfm-orientation.test.ts` | (root) | tests | test | 235 |
-| `test/unit/mesh-dfm-reach.test.ts` | (root) | tests | test | 57 |
+| `test/unit/mesh-dfm-reach.test.ts` | (root) | tests | test | 70 |
 | `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 681 |
 | `test/unit/mesh-drawing-limit.test.ts` | (root) | tests | test | 114 |
 | `test/unit/mesh-drawing-svg.test.ts` | (root) | tests | test | 160 |
