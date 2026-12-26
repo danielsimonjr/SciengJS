@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 991
+  totalFiles: 993
   totalModules: 3
-  totalExports: 3072
+  totalExports: 3075
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2471,6 +2471,42 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/cmmn/di.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/bpmn/di.ts
+          imports:
+            - MAX_BPMN_COORDINATE
+            - MAX_BPMN_PAGE
+            - readDecimal
+            - BpmnBounds
+            - BpmnPoint
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - xmlAttribute
+            - XmlElement
+          typeOnly: false
+        - file: src/cmmn/dot.ts
+          imports:
+            - arrowLabel
+            - markerRow
+          typeOnly: false
+        - file: src/cmmn/model.ts
+          imports:
+            - CmmnModel
+            - CmmnItem
+          typeOnly: true
+      exports:
+        - Layout
+        - readLayout
+        - drawLayout
     src/cmmn/dot.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2544,6 +2580,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/cmmn/di.ts
+          imports:
+            - readLayout
+            - Layout
+          typeOnly: false
         - file: src/diagnostics.ts
           imports:
             - WarningKinds
@@ -2583,6 +2624,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/cmmn/di.ts
+          imports:
+            - drawLayout
+          typeOnly: false
         - file: src/graph/dot.ts
           imports:
             - modelDotToSvg
@@ -18343,6 +18388,21 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/cmmndi.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/cmmn/model.ts
+          imports:
+            - readCmmn
+          typeOnly: false
+        - file: src/cmmn/render.ts
+          imports:
+            - renderCmmnSvg
+          typeOnly: false
+      exports: []
     test/unit/config-assets.test.ts:
       externalDependencies:
         - bun:test
@@ -26791,29 +26851,29 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 991
-  totalSourceFiles: 991
+  totalTypeScriptFiles: 993
+  totalSourceFiles: 993
   totalModules: 3
-  totalLinesOfCode: 145652
-  totalExports: 3072
-  entryRoots: 368
-  reachableFiles: 369
+  totalLinesOfCode: 145819
+  totalExports: 3075
+  entryRoots: 369
+  reachableFiles: 370
   dormantFiles: 19
   orphanedFiles: 14
   testOnlyFiles: 5
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 5
-  totalTypeOnlyImports: 380
+  typeOnlyCircularDeps: 7
+  totalTypeOnlyImports: 381
   noImporterFileCount: 15
   unusedExportsCount: 150
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
-  typeOnlyCyclicComponents: 3
+  typeOnlyCyclicComponents: 4
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 9
+  typeOnlyFilesInCycles: 12
   totalClasses: 15
-  totalInterfaces: 506
-  totalFunctions: 1082
+  totalInterfaces: 507
+  totalFunctions: 1084
   totalTypeGuards: 24
   totalEnums: 0
   totalConstants: 489
@@ -26892,6 +26952,7 @@ reachability:
     - src/cmmn/backend-pdf.ts
     - src/cmmn/backend-png.ts
     - src/cmmn/backend-svg.ts
+    - src/cmmn/di.ts
     - src/cmmn/dot.ts
     - src/cmmn/model.ts
     - src/cmmn/render.ts
@@ -27188,7 +27249,7 @@ reachability:
     - src/worker/wasm-limit.ts
     - src/xml/omissions.ts
     - src/xml/strict.ts
-  reachableCount: 369
+  reachableCount: 370
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

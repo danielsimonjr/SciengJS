@@ -258,8 +258,10 @@
       "arrowLabel",
       "cmmnToDot",
       "cmmnToGraph",
+      "drawLayout",
       "markerRow",
       "readCmmn",
+      "readLayout",
       "render",
       "renderCmmnSvg"
     ],

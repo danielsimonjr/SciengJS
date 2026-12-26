@@ -1,3 +1,4 @@
+import { drawLayout } from "./di.ts";
 import { modelDotToSvg } from "../graph/dot.ts";
 import { cmmnToDot } from "./dot.ts";
 import { readCmmn } from "./model.ts";
@@ -14,6 +15,7 @@ export interface CmmnSvg {
  */
 export async function renderCmmnSvg(source: string): Promise<CmmnSvg> {
   const model = readCmmn(source);
+  if (model.layout) return drawLayout(model, model.layout);
   const dot = await modelDotToSvg(cmmnToDot(model));
   return { svg: dot.svg, warnings: [...model.warnings, ...dot.warnings] };
 }

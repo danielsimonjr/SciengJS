@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 387 |
-| Total Test Files | 409 |
+| Total Source Files | 388 |
+| Total Test Files | 410 |
 | Source Files with Tests | 301 |
-| Source Files without Tests | 86 |
-| Coverage (raw, direct-import) | **77.8%** |
+| Source Files without Tests | 87 |
+| Coverage (raw, direct-import) | **77.6%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 86 source files are not directly imported by any test file:
+The following 87 source files are not directly imported by any test file:
 
 ### bpmn/
 
@@ -45,6 +45,7 @@ The following 86 source files are not directly imported by any test file:
 - `src/cmmn/backend-pdf.ts`
 - `src/cmmn/backend-png.ts`
 - `src/cmmn/backend-svg.ts`
+- `src/cmmn/di.ts`
 - `src/cmmn/index.ts`
 
 ### dmn/
@@ -247,8 +248,8 @@ The following 86 source files are not directly imported by any test file:
 | `chem/source.ts` | `chem-render.test.ts`, `chem-sdf-render.test.ts`, `chem-sdf.test.ts`, `chem-source.test.ts` |
 | `cmmn/backend-json.ts` | `cmmn-structure.test.ts` |
 | `cmmn/dot.ts` | `cmmn-dot.test.ts` |
-| `cmmn/model.ts` | `cmmn-backends.test.ts`, `cmmn-corpus.test.ts`, `cmmn-dot.test.ts`, `cmmn-model.test.ts`, `cmmn-structure.test.ts` |
-| `cmmn/render.ts` | `cmmn-corpus.test.ts`, `cmmn-dot.test.ts` |
+| `cmmn/model.ts` | `cmmn-backends.test.ts`, `cmmn-corpus.test.ts`, `cmmn-dot.test.ts`, `cmmn-model.test.ts`, `cmmn-structure.test.ts`, `cmmndi.test.ts` |
+| `cmmn/render.ts` | `cmmn-corpus.test.ts`, `cmmn-dot.test.ts`, `cmmndi.test.ts` |
 | `cmmn/structure.ts` | `cmmn-corpus.test.ts`, `cmmn-structure.test.ts` |
 | `src/config.ts` | `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `release-requirements.test.mjs`, `assets.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `config-assets.test.ts`, `config.test.ts`, `dxf-binary-render.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `heap-floor-bun.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-large.test.ts`, `mesh-ply-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `readme-config.test.ts`, `render-all.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `capability-routes.test.ts`, `cdf-backends.test.ts`, `cdf-corpus.test.ts`, `check.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `fits-corpus.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `image-formats.test.ts`, `las.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-corpus.test.ts`, `mesh-file-corpus.test.ts`, `mesh-file-render.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `mesh-viewer.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `plot-html.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `render-all.test.ts`, `render-bom.test.ts`, `render.test.ts`, `returned-error.test.ts`, `source-bytes.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-wiring.test.ts`, `tex-core-preload.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
@@ -639,6 +640,7 @@ The following 86 source files are not directly imported by any test file:
 | `unit/cmmn-dot.test.ts` | 3 files |
 | `unit/cmmn-model.test.ts` | 2 files |
 | `unit/cmmn-structure.test.ts` | 4 files |
+| `unit/cmmndi.test.ts` | 2 files |
 | `unit/config-assets.test.ts` | 3 files |
 | `unit/config.test.ts` | 1 files |
 | `unit/corpus-coverage.test.ts` | 2 files |

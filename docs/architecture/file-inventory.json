@@ -1,11 +1,11 @@
 {
-  "totalFiles": 991,
+  "totalFiles": 993,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 369,
+    "build-entry": 370,
     "test-only": 5,
     "orphan": 14,
-    "test": 554,
+    "test": 555,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 388,
-    "tests": 554
+    "src": 389,
+    "tests": 555
   },
   "byPackage": {
-    "(root)": 622,
-    "@danielsimonjr/sciengjs": 369
+    "(root)": 623,
+    "@danielsimonjr/sciengjs": 370
   },
   "files": [
     {
@@ -456,6 +456,13 @@
       "loc": 9
     },
     {
+      "file": "src/cmmn/di.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 119
+    },
+    {
       "file": "src/cmmn/dot.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -474,14 +481,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 421
+      "loc": 428
     },
     {
       "file": "src/cmmn/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 19
+      "loc": 21
     },
     {
       "file": "src/cmmn/structure.ts",
@@ -3596,7 +3603,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 730
+      "loc": 733
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -4563,6 +4570,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 104
+    },
+    {
+      "file": "test/unit/cmmndi.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 36
     },
     {
       "file": "test/unit/config-assets.test.ts",

@@ -1,5 +1,7 @@
 # TODO
 
+- [x] CMMN positions (issue 261). A complete diagram sets the layout.
+- five-axis (CMMN). Speed: one pass over the shapes. Stability: the old layout stays for a file with no diagram. Reliability: a partial diagram gives a warning. Security: each coordinate has a limit. Maintainability: the reader uses the decimal rule of BPMN.
 - [x] PLY files (issue 247). The engine reads ASCII and binary files. It draws a mesh or a point cloud and gives the counts as data.
 - five-axis (PLY files). Speed: two linear passes. Stability: a short record rejects. Reliability: tests cover both byte orders. Security: counts and indices get a check before allocation. Maintainability: one reader for the check and each output.
 - [x] LAS point clouds (issue 252).

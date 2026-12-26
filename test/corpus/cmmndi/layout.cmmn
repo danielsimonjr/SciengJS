@@ -1,0 +1,18 @@
+<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"
+ xmlns:d="http://www.omg.org/spec/CMMN/20151109/CMMNDI"
+ xmlns:c="http://www.omg.org/spec/CMMN/20151109/DC"
+ xmlns:i="http://www.omg.org/spec/CMMN/20151109/DI">
+ <case><casePlanModel id="plan" name="Review">
+  <planItem id="a" definitionRef="read"/>
+  <planItem id="b" definitionRef="end"><entryCriterion sentryRef="when"/></planItem>
+  <task id="read" name="A &amp; B"/>
+  <milestone id="end" name="Done"/>
+  <sentry id="when"><planItemOnPart id="on" sourceRef="a"><standardEvent>complete</standardEvent></planItemOnPart></sentry>
+ </casePlanModel></case>
+ <d:CMMNDI><d:CMMNDiagram>
+  <d:CMMNShape cmmnElementRef="plan"><c:Bounds x="-10" y="-20" width="430" height="160"/></d:CMMNShape>
+  <d:CMMNShape cmmnElementRef="a"><c:Bounds x="24" y="40" width="100" height="60"/></d:CMMNShape>
+  <d:CMMNShape cmmnElementRef="b"><c:Bounds x="280" y="40" width="100" height="60"/></d:CMMNShape>
+  <d:CMMNEdge cmmnElementRef="on"><i:waypoint x="124" y="70"/><i:waypoint x="280" y="70"/></d:CMMNEdge>
+ </d:CMMNDiagram></d:CMMNDI>
+</definitions>

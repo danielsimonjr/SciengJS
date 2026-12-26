@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 387,
-    "totalTestFiles": 409,
+    "totalSourceFiles": 388,
+    "totalTestFiles": 410,
     "testedCount": 301,
-    "untestedCount": 86,
-    "coveragePercent": "77.8",
+    "untestedCount": 87,
+    "coveragePercent": "77.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 387,
+      "activeFiles": 388,
       "testedActive": 301,
-      "activeUntested": 86,
+      "activeUntested": 87,
       "excludedTotal": 0,
-      "percent": "77.8",
+      "percent": "77.6",
       "breakdown": {
-        "active_untested": 86
+        "active_untested": 87
       }
     }
   },
@@ -30,6 +30,7 @@
     "src/cmmn/backend-pdf.ts",
     "src/cmmn/backend-png.ts",
     "src/cmmn/backend-svg.ts",
+    "src/cmmn/di.ts",
     "src/cmmn/index.ts",
     "src/dmn/backend-pdf.ts",
     "src/dmn/backend-png.ts",
@@ -641,6 +642,7 @@
     "src/cmmn/backend-pdf.ts": [],
     "src/cmmn/backend-png.ts": [],
     "src/cmmn/backend-svg.ts": [],
+    "src/cmmn/di.ts": [],
     "src/cmmn/dot.ts": [
       "test/unit/cmmn-dot.test.ts"
     ],
@@ -650,11 +652,13 @@
       "test/unit/cmmn-corpus.test.ts",
       "test/unit/cmmn-dot.test.ts",
       "test/unit/cmmn-model.test.ts",
-      "test/unit/cmmn-structure.test.ts"
+      "test/unit/cmmn-structure.test.ts",
+      "test/unit/cmmndi.test.ts"
     ],
     "src/cmmn/render.ts": [
       "test/unit/cmmn-corpus.test.ts",
-      "test/unit/cmmn-dot.test.ts"
+      "test/unit/cmmn-dot.test.ts",
+      "test/unit/cmmndi.test.ts"
     ],
     "src/cmmn/structure.ts": [
       "test/unit/cmmn-corpus.test.ts",
@@ -3662,6 +3666,10 @@
       "src/cmmn/structure.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/cmmndi.test.ts": [
+      "src/cmmn/model.ts",
+      "src/cmmn/render.ts"
+    ],
     "test/unit/config-assets.test.ts": [
       "src/config.ts",
       "src/errors.ts",
@@ -5527,6 +5535,10 @@
     },
     {
       "file": "src/cmmn/backend-svg.ts",
+      "category": null
+    },
+    {
+      "file": "src/cmmn/di.ts",
       "category": null
     },
     {

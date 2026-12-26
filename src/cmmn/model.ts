@@ -4,6 +4,7 @@
  * name of an element, never its prefix. It reads the text of an event and of the condition of a sentry as label text
  * only, and it reads no other expression, so the engine never evaluates a text of the file.
  */
+import { readLayout, type Layout } from "./di.ts";
 import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
@@ -75,6 +76,8 @@ export interface CmmnArrow {
 
 /** The model of one case plan model. */
 export interface CmmnModel {
+  /** The positions of a complete diagram. */
+  layout?: Layout;
   /** The case plan model. Its children are the case file items, then its plan items. */
   plan: CmmnItem;
   arrows: CmmnArrow[];
@@ -378,13 +381,14 @@ export function readCmmn(source: string): CmmnModel {
   plan.children = [...fileItems, ...rootStage.planItems.map((planItem) => build(planItem, 1))];
   plan.last = keys - 1;
 
+  const parts: string[] = [];
   const arrows: CmmnArrow[] = [];
   let hidden: { element: XmlElement; count: number } | undefined;
   for (const { item, criteria } of drawn) {
     for (const criterion of criteria) {
       const sentry = criterion.sentry!;
       const sources = sentry.onParts.length === 0 ? [{ event: "", source: (): CmmnItem | undefined => undefined, none: true }] : sentry.onParts.map((part) => ({ event: part.event, source: part.source, none: false }));
-      for (const part of sources) {
+      for (const [index, part] of sources.entries()) {
         const from = part.source();
         if (from === undefined && !part.none) {
           hidden ??= { element: criterion.element, count: 0 };
@@ -395,6 +399,7 @@ export function readCmmn(source: string): CmmnModel {
         const arrow: CmmnArrow = { target: item.key, exit: criterion.exit, event: part.event, condition: sentry.condition, sentry: sentry.id, line: 0 };
         if (from !== undefined) arrow.source = from.key;
         lines.push({ offset: criterion.element.offset, set: (line) => (arrow.line = line) });
+        parts.push(part.none ? "" : xmlAttribute(sentry.onParts[index]!.element, "id") ?? "");
         arrows.push(arrow);
       }
     }
@@ -417,5 +422,7 @@ export function readCmmn(source: string): CmmnModel {
   // One pass of the source gives each line, because the offsets are in ascending order after the sort.
   lines.sort((a, b) => a.offset - b.offset);
   xmlLines(source, lines.map((entry) => entry.offset)).forEach((line, index) => lines[index]!.set(line));
-  return { plan, arrows, warnings };
+  const model = { plan, arrows, warnings };
+  readLayout(root, model, parts, fail, overLimit);
+  return model;
 }

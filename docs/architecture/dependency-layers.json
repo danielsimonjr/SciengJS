@@ -3888,6 +3888,64 @@
           "render"
         ]
       },
+      "src/cmmn/di.ts": {
+        "description": "di module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../bpmn/di.ts",
+            "imports": [
+              "MAX_BPMN_COORDINATE",
+              "MAX_BPMN_PAGE",
+              "readDecimal",
+              "BpmnBounds",
+              "BpmnPoint"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "xmlAttribute",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "arrowLabel",
+              "markerRow"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "CmmnModel",
+              "CmmnItem"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readLayout",
+          "drawLayout"
+        ],
+        "interfaces": [
+          "Layout"
+        ],
+        "functions": [
+          "readLayout",
+          "drawLayout"
+        ]
+      },
       "src/cmmn/dot.ts": {
         "description": "The DOT writer of the CMMN stage. Each identifier of the DOT text is a number of the engine. Each name and each",
         "externalDependencies": [],
@@ -4014,6 +4072,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./di.ts",
+            "imports": [
+              "readLayout",
+              "Layout"
+            ]
+          },
+          {
             "file": "../diagnostics.ts",
             "imports": [
               "WarningKinds"
@@ -4075,6 +4140,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./di.ts",
+            "imports": [
+              "drawLayout"
+            ]
+          },
           {
             "file": "../graph/dot.ts",
             "imports": [
@@ -21580,6 +21651,18 @@
       },
       {
         "members": [
+          "src/cmmn/di.ts",
+          "src/cmmn/dot.ts",
+          "src/cmmn/model.ts"
+        ],
+        "cycle": [
+          "src/cmmn/di.ts",
+          "src/cmmn/model.ts",
+          "src/cmmn/di.ts"
+        ]
+      },
+      {
+        "members": [
           "src/dxf/binary.ts",
           "src/dxf/reader.ts"
         ],
@@ -21704,6 +21787,7 @@
         "src/cmmn/backend-pdf.ts",
         "src/cmmn/backend-png.ts",
         "src/cmmn/backend-svg.ts",
+        "src/cmmn/di.ts",
         "src/cmmn/dot.ts",
         "src/cmmn/index.ts",
         "src/cmmn/model.ts",
