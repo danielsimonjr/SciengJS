@@ -1878,7 +1878,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - The owner asked for the feature. That request is the record of the demand.
   - The strict XML reader (section "The XML reader") reads the file. Thus each rejection and each limit of that reader applies.
   - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
-  - The graph stage sets the layout. The engine does not read the positions of the `CMMNDI` part of the file.
+  - The first `CMMNDiagram` of the first `CMMNDI` gives the layout when it has all positions. Without a diagram, the graph stage sets the layout.
   - The graph stage cannot put a shape on the border of another shape. Thus the diamond of a criterion is the head of its arrow, which touches the border of the element.
   - Each marker is ASCII text, because the raster stage has one font with no symbol glyphs.
   - One stage has one plan item at most. A second plan item of the same stage rejects, because the drawing would show the content of the stage two times.
@@ -1943,7 +1943,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The mapper ignores these children of a stage or of the case plan model with no warning: `documentation`, `extensionElements` and `defaultControl`.
 - Each other kind of element in a stage or in the case plan model gives one warning. The warning names the kind, the count and the first line.
   - Examples are a `planningTable`, an `exitCriterion` in a `stage` element and an element of a tool in another namespace.
-- The mapper reads only the first `case` of the root. Thus the `CMMNDI` part of the file gives no warning.
+- The mapper reads only the first `case` of the root. A diagram with only some positions gives one warning and uses the graph stage.
 - The mapper does not read the `definitionRef` of a case file item, and the `processRef`, `caseRef` and `decisionRef` of a task.
   - Such a reference can name an element of another file.
 - The mapper reads no child of a task, a milestone or a listener, except `defaultControl`. Thus no expression of such an element reaches an output.
@@ -1994,7 +1994,10 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - A criterion of a sentry with no on part is an edge from its element to the same element. Its attribute `onPart` has the value `none`.
   - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
 - The check mode runs the XML reader and the mapper with its reference checks. It draws nothing.
-- Left for later: the positions of the `CMMNDI` part. A drawing at the positions of the file needs an own layout and an own SVG writer, because the graph stage sets each position itself.
+- A `CMMNShape` names an item by `cmmnElementRef`. Its `Bounds` give x, y, width and height. Both sizes must be positive.
+- A `CMMNEdge` names an on part or a sentry of one arrow. Each edge has 2 to 1000 points. The diagram has at most 20000 points.
+- The decimal rules of BPMN apply. The largest absolute coordinate is 1000000. Each side of the page is at most 20000 units. An unknown or repeated target gives `E_INPUT`. A number over a limit gives `E_LIMIT`.
+- Each drawn item needs a shape and each arrow needs an edge. The SVG writer uses the bounds and the points. It escapes each label and checks the SVG. Label positions and styles of the diagram have no effect. The graph JSON stays independent of the layout.
 
 ### Modelica
 
