@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "ply-1",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "index >= vertex.rows",
+      "replacement": "index > vertex.rows",
+      "equivalent": null
+    },
+    {
+      "id": "ply-2",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "input.next(p.count)",
+      "replacement": "3",
+      "equivalent": null
+    },
+    {
+      "id": "ply-3",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "triangles + n - 2",
+      "replacement": "triangles + n - 3",
+      "equivalent": null
+    },
+    {
+      "id": "ply-4",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "byte / 255",
+      "replacement": "byte / 200",
+      "equivalent": null
+    },
+    {
+      "id": "ply-5",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "first, previous, index",
+      "replacement": "first, index, previous",
+      "equivalent": null
+    },
+    {
+      "id": "ply-6",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "view.getFloat32(p, little)",
+      "replacement": "view.getFloat32(p, true)",
+      "equivalent": null
+    },
+    {
+      "id": "ply-7",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "offset !== bytes.length",
+      "replacement": "offset > bytes.length",
+      "equivalent": null
+    },
+    {
+      "id": "ply-8",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "value >= min + range",
+      "replacement": "value > min + range",
+      "equivalent": null
+    },
+    {
+      "id": "ply-9",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "limit(vertex.rows, maxFacets",
+      "replacement": "limit(vertex.rows, Infinity",
+      "equivalent": null
+    },
+    {
+      "id": "ply-10",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "maxMemoryMb * 1048576",
+      "replacement": "Infinity",
+      "equivalent": null
+    }
+  ]
+}

@@ -477,6 +477,13 @@
             ]
           },
           {
+            "file": "./mesh/las.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ]
+          },
+          {
             "file": "./cdf/figure.ts",
             "imports": [
               "CDF_TIMES",
@@ -3107,6 +3114,12 @@
             ]
           },
           {
+            "file": "../mesh/las.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../cdf/records.ts",
             "imports": [
               "*"
@@ -3114,6 +3127,12 @@
           },
           {
             "file": "../mesh/usdz-read.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/read-ply.ts",
             "imports": [
               "*"
             ]
@@ -8243,6 +8262,8 @@
               "FitsUnitStructure",
               "CdfAttributeStructure",
               "CdfEntryStructure",
+              "LasHeader",
+              "LasStructure",
               "CdfStructure",
               "CdfVariableStructure",
               "GraphStructure",
@@ -8354,6 +8375,8 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
           "CdfStructure",
           "CdfVariableStructure",
           "GraphStructure",
@@ -8447,6 +8470,8 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
           "CdfStructure",
           "CdfVariableStructure",
           "GraphStructure",
@@ -11356,6 +11381,12 @@
             ]
           },
           {
+            "file": "./las.ts",
+            "imports": [
+              "lasPoints"
+            ]
+          },
+          {
             "file": "./read-3mf.ts",
             "imports": [
               "read3mf"
@@ -11365,6 +11396,12 @@
             "file": "./read-glb.ts",
             "imports": [
               "readGlb"
+            ]
+          },
+          {
+            "file": "./backend-ply.ts",
+            "imports": [
+              "readPlyRequest"
             ]
           },
           {
@@ -11517,6 +11554,52 @@
           "render"
         ]
       },
+      "src/mesh/backend-las.ts": {
+        "description": "backend-las module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./las.ts",
+            "imports": [
+              "lasHeader"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mesh/backend-pdf.ts": {
         "description": "Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the",
         "externalDependencies": [],
@@ -11587,6 +11670,43 @@
         ],
         "functions": [
           "cadDrawingSvg",
+          "render"
+        ]
+      },
+      "src/mesh/backend-ply.ts": {
+        "description": "backend-ply module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readPlyRequest",
+          "render"
+        ],
+        "functions": [
+          "readPlyRequest",
           "render"
         ]
       },
@@ -12393,7 +12513,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 51 symbols)",
+        "description": "Package entry point for mesh (re-exports 53 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -12422,6 +12542,14 @@
             "file": "./read-obj.ts",
             "imports": [
               "readObj"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
             ],
             "reExport": true
           },
@@ -12631,6 +12759,8 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
           "readUsda",
           "UsdaResult",
@@ -12683,6 +12813,8 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
           "readUsda",
           "UsdaResult",
@@ -12730,6 +12862,48 @@
           "cad",
           "solidNodes",
           "molecule"
+        ]
+      },
+      "src/mesh/las.ts": {
+        "description": "las module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "LasHeader"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "lasHeader",
+          "lasPoints"
+        ],
+        "functions": [
+          "lasHeader",
+          "lasPoints"
+        ],
+        "constants": [
+          "LAS_LIMIT",
+          "LAS_COLORS"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -12950,6 +13124,36 @@
           "OBJ_FAN_WARNING",
           "OBJ_MATERIAL_WARNING",
           "OBJ_LINES_WARNING"
+        ]
+      },
+      "src/mesh/read-ply.ts": {
+        "description": "read-ply module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readPly"
+        ],
+        "interfaces": [
+          "PlyFile"
+        ],
+        "functions": [
+          "readPly"
         ]
       },
       "src/mesh/read-stl.ts": {
@@ -17682,7 +17886,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -17735,7 +17939,9 @@
           "DrawingLayer",
           "DrawingBox",
           "DrawingKindCount",
-          "DrawingStructure"
+          "DrawingStructure",
+          "LasHeader",
+          "LasStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -21345,6 +21551,8 @@
       {
         "members": [
           "src/geojson/project.ts",
+          "src/mesh/las.ts",
+          "src/mesh/read.ts",
           "src/options.ts",
           "src/types.ts"
         ],
@@ -21642,7 +21850,9 @@
         "src/mesh/backend-glb.ts",
         "src/mesh/backend-html.ts",
         "src/mesh/backend-json.ts",
+        "src/mesh/backend-las.ts",
         "src/mesh/backend-pdf.ts",
+        "src/mesh/backend-ply.ts",
         "src/mesh/backend-png.ts",
         "src/mesh/backend-stl.ts",
         "src/mesh/backend-svg.ts",
@@ -21661,12 +21871,14 @@
         "src/mesh/grow.ts",
         "src/mesh/holes.ts",
         "src/mesh/index.ts",
+        "src/mesh/las.ts",
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
         "src/mesh/read-3mf.ts",
         "src/mesh/read-glb.ts",
         "src/mesh/read-obj.ts",
+        "src/mesh/read-ply.ts",
         "src/mesh/read-stl.ts",
         "src/mesh/read-usd.ts",
         "src/mesh/read.ts",

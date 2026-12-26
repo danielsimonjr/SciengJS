@@ -83,7 +83,7 @@ function pad4(bytes: Uint8Array, fill: number): Uint8Array {
  * Writes meshes as one glTF 2.0 binary file. Each mesh is one glTF mesh. Its triangles are grouped
  * by face colour, and each colour is one primitive with one material. Faces without a colour use a
  * default grey material. The positions and the normals are shared by the primitives of one mesh.
- * A mesh without triangles is left out. Input with no triangle at all rejects with E_INPUT, because a
+ * A point cloud uses the POINTS mode. Input with no point or triangle rejects with E_INPUT, because a
  * glTF buffer cannot have zero bytes. A position or a normal that is not finite rejects with E_INPUT. The message
  * names the output format, which is "glb" unless the caller writes the glb for the page of another format.
  */
@@ -109,9 +109,8 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
   const nodes: unknown[] = [];
 
   for (const mesh of meshes) {
-    // A mesh with no triangle gets no accessor, so that the file holds no unused accessor.
     const groups = triangleGroups(mesh);
-    if (groups.length === 0) continue;
+    if (groups.length === 0 && !(mesh.points && mesh.positions.length)) continue;
     const positions = Float32Array.from(mesh.positions);
     assertFinite(format, `mesh "${mesh.name}" positions`, positions);
     const vertexCount = positions.length / 3;
@@ -131,7 +130,13 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
       attributes.NORMAL = addAccessor({ bytes: bytesOf(normals), componentType: COMPONENT_FLOAT32, type: "VEC3", count: normals.length / 3 });
     }
 
+    if (mesh.colors !== undefined) {
+      assertFinite(format, `mesh "${mesh.name}" colours`, mesh.colors);
+      attributes.COLOR_0 = addAccessor({ bytes: bytesOf(mesh.colors), componentType: COMPONENT_FLOAT32, type: "VEC3", count: vertexCount });
+    }
+
     const primitives: unknown[] = [];
+    if (mesh.points) primitives.push({ attributes, mode: 0 });
     for (const group of groups) {
       const indices = new Uint32Array(group.triangles.length * 3);
       group.triangles.forEach((t, n) => {
@@ -140,7 +145,7 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
         indices[n * 3 + 2] = mesh.indices[t * 3 + 2]!;
       });
       const indexAccessor = addAccessor({ bytes: bytesOf(indices), componentType: COMPONENT_UINT32, type: "SCALAR", count: indices.length });
-      primitives.push({ attributes, indices: indexAccessor, material: materialOf(group), mode: MODE_TRIANGLES });
+      primitives.push({ attributes, indices: indexAccessor, ...(mesh.colors ? {} : { material: materialOf(group) }), mode: MODE_TRIANGLES });
     }
     nodes.push({ mesh: gltfMeshes.length, name: mesh.name });
     gltfMeshes.push({ name: mesh.name, primitives });
@@ -172,7 +177,7 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
     scenes: [{ nodes: nodes.map((_, i) => i) }],
     nodes,
     meshes: gltfMeshes,
-    materials: materials.map((m) => ({
+    materials: materials.length === 0 ? undefined : materials.map((m) => ({
       name: m.name,
       pbrMetallicRoughness: { baseColorFactor: [...m.colour, 1], metallicFactor: 0, roughnessFactor: 1 },
     })),

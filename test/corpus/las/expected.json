@@ -1,0 +1,13 @@
+{
+  "tile.las": {
+    "lasVersion": "1.4",
+    "pointFormat": 7,
+    "pointSize": 37,
+    "pointCount": 5,
+    "pointOffset": 430,
+    "scale": [0.5, 0.5, 0.5],
+    "offset": [10, 10, 10],
+    "min": [9, 10, 11],
+    "max": [11, 12, 13]
+  }
+}

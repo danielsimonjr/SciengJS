@@ -419,7 +419,7 @@ function checkImported(meshes: CadMesh[], maxFacets: number): boolean {
     throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`);
   }
   checkMeshExtent(meshes);
-  return meshes.some((mesh) => mesh.faces.some((face) => face.color !== null));
+  return meshes.some((mesh) => mesh.colors !== undefined || mesh.faces.some((face) => face.color !== null));
 }
 
 /** The name of an imported mesh in a message: the name in quotes, or the index when the name is empty. */

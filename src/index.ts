@@ -41,6 +41,8 @@ export {
   type FitsUnitStructure,
   type CdfAttributeStructure,
   type CdfEntryStructure,
+  type LasHeader,
+  type LasStructure,
   type CdfStructure,
   type CdfVariableStructure,
   type GraphStructure,

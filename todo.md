@@ -1,5 +1,10 @@
 # TODO
 
+- [x] PLY files (issue 247). The engine reads ASCII and binary files. It draws a mesh or a point cloud and gives the counts as data.
+- five-axis (PLY files). Speed: two linear passes. Stability: a short record rejects. Reliability: tests cover both byte orders. Security: counts and indices get a check before allocation. Maintainability: one reader for the check and each output.
+- [x] LAS point clouds (issue 252).
+- five-axis (LAS). Speed: read only selected points. Stability: the same input gives the same selection. Reliability: check the record sizes. Security: bound the point arrays. Maintainability: use the common viewer.
+
 - [x] Warnings for omitted content (issue 281). GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML give counts for content that the reader ignores.
 - five-axis (omitted content). Speed: the HTML and STL readers count in the same pass. Stability: assertions kill the 25 mutants of the new checks. Reliability: the corpus keeps the warnings of each file. Security: a script gives a count and no source text. Maintainability: four readers share one walk of the XML elements.
 

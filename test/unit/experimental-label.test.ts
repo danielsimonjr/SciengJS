@@ -30,7 +30,7 @@ describe("the experimental label of the json output and the schema exports", () 
   });
 
   test("the README table of input types labels the json row", () => {
-    expect(README).toContain("| Each input type with a `json` pair (27 types) | JSON (experimental) |");
+    expect(README).toContain("| Each input type with a `json` pair (29 types) | JSON (experimental) |");
   });
 
   test("the design section Structure output holds the label and its meaning", () => {

@@ -1,0 +1,7 @@
+{
+  "tetrahedron.ply": { "elements": { "vertex": 4, "face": 4 }, "triangles": 4 },
+  "square.ply": { "elements": { "vertex": 4, "face": 1 }, "triangles": 2 },
+  "big.ply": { "elements": { "vertex": 4, "face": 1 }, "triangles": 2 },
+  "little.ply": { "elements": { "vertex": 4, "face": 1 }, "triangles": 2 },
+  "points.ply": { "elements": { "vertex": 4 }, "triangles": 0 }
+}

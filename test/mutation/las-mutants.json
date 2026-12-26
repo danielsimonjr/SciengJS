@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "las-0",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "d.getUint32(0) !==",
+      "replacement": "d.getUint32(0) ===",
+      "equivalent": null
+    },
+    {
+      "id": "las-1",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "start > end",
+      "replacement": "start >= end",
+      "equivalent": null
+    },
+    {
+      "id": "las-2",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "Number.isFinite))",
+      "replacement": "Number.isInteger))",
+      "equivalent": null
+    },
+    {
+      "id": "las-3",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "d.getInt32(p + 4 * j",
+      "replacement": "d.getUint32(p + 4 * j",
+      "equivalent": null
+    },
+    {
+      "id": "las-4",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "Math.ceil(h.pointCount / maxPoints)",
+      "replacement": "Math.floor(h.pointCount / maxPoints)",
+      "equivalent": null
+    },
+    {
+      "id": "las-5",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "i * stride * h.pointSize",
+      "replacement": "i * h.pointSize",
+      "equivalent": null
+    },
+    {
+      "id": "las-6",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "h.pointFormat < 6",
+      "replacement": "h.pointFormat > 6",
+      "equivalent": null
+    },
+    {
+      "id": "las-7",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": " / 65535",
+      "replacement": " / 65536",
+      "equivalent": null
+    },
+    {
+      "id": "las-8",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "colors[k + 2] = 1 - t",
+      "replacement": "colors[k + 2] = t",
+      "equivalent": null
+    },
+    {
+      "id": "las-9",
+      "file": "src/mesh/las.ts",
+      "test": "test/unit/las.test.ts",
+      "original": "maxPoints > LAS_LIMIT",
+      "replacement": "maxPoints > LAS_LIMIT + 1",
+      "equivalent": null
+    }
+  ]
+}

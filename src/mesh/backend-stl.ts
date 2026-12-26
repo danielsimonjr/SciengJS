@@ -16,7 +16,7 @@ export async function render(request: WorkerJob["request"], deps: Partial<GlbDep
   if (needed > limitBytes) {
     throw new RenderError("E_LIMIT", "the stl output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
   }
-  const colored = meshes.some((m) => m.faces.some((f) => f.color !== null));
+  const colored = meshes.some((m) => m.colors !== undefined || m.faces.some((f) => f.color !== null));
   const warnings = [...fromReader, ...(colored ? ["stl holds no colour; the colours of the model are dropped"] : [])];
   return { bytes: writeStl(meshes), warnings: warnings.length > 0 ? warnings : undefined };
 }

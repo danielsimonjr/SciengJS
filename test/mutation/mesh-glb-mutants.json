@@ -260,7 +260,7 @@
    "id": "glb-33",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "if (groups.length === 0) continue;",
+   "original": "if (groups.length === 0 && !(mesh.points && mesh.positions.length)) continue;",
    "replacement": "",
    "equivalent": null
   },
@@ -380,8 +380,8 @@
    "id": "lim-5",
    "file": "src/mesh/backend-glb.ts",
    "test": "test/unit/mesh-limit.test.ts",
-   "original": "4 * (m.positions.length + (m.normals?.length ?? 0) + m.indices.length)",
-   "replacement": "4 * (m.positions.length + m.indices.length)",
+   "original": "4 * (m.positions.length + (m.colors?.length ?? 0) + (m.normals?.length ?? 0) + m.indices.length)",
+   "replacement": "4 * (m.positions.length + (m.colors?.length ?? 0) + m.indices.length)",
    "equivalent": null
   },
   {

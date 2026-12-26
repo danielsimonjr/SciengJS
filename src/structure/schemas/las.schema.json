@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/las.schema.json",
+  "title": "The LAS header of a tile",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "lasVersion",
+    "pointFormat",
+    "pointSize",
+    "pointCount",
+    "pointOffset",
+    "scale",
+    "offset",
+    "min",
+    "max"
+  ],
+  "properties": {
+    "schema": {
+      "const": "las"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "const": "las"
+    },
+    "lasVersion": {
+      "enum": [
+        "1.2",
+        "1.3",
+        "1.4"
+      ]
+    },
+    "pointFormat": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ]
+    },
+    "pointSize": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pointCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pointOffset": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scale": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "offset": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "min": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "max": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

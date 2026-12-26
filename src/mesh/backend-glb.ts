@@ -4,8 +4,10 @@ import { writeGlb } from "./glb.ts";
 import { buildCad } from "./cad-build.ts";
 import { parseCadDocument, type CadDocument } from "./cad-document.ts";
 import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit, type MeshFile } from "./read.ts";
+import { lasPoints } from "./las.ts";
 import { read3mf } from "./read-3mf.ts";
 import { readGlb } from "./read-glb.ts";
+import { readPlyRequest } from "./backend-ply.ts";
 import { readObj } from "./read-obj.ts";
 import { readStl } from "./read-stl.ts";
 import { isMoleculeType, moleculeMeshes } from "../molecule/render.ts";
@@ -23,9 +25,9 @@ export const GLB_COPIES = 4;
 /** The largest glb file: the header holds the file length as a 32-bit unsigned integer. */
 const MAX_GLB_BYTES = 0xffffffff;
 
-/** The bytes of one copy of the geometry: positions, normals and indices, four bytes per value. */
+/** The bytes of one copy of the geometry: positions, normals, colours and indices, four bytes per value. */
 function geometryBytes(meshes: CadMesh[]): number {
-  return meshes.reduce((n, m) => n + 4 * (m.positions.length + (m.normals?.length ?? 0) + m.indices.length), 0);
+  return meshes.reduce((n, m) => n + 4 * (m.positions.length + (m.colors?.length ?? 0) + (m.normals?.length ?? 0) + m.indices.length), 0);
 }
 
 /** Estimates the peak memory of the glb output of the meshes, in bytes, with all copies. */
@@ -112,6 +114,12 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
   if (request.type === "cad") {
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `cad takes no option ${key}`);
     meshes = [(await d.buildCad(readCadRequest(request), request.settings.maxCadFacets)).mesh];
+  } else if (request.type === "ply") {
+    const file = readPlyRequest(request);
+    warnings.push(...file.warnings);
+    meshes = [file.mesh];
+  } else if (request.type === "las") {
+    meshes = [lasPoints(request.source, request.options, request.settings.maxMemoryMb, warnings)];
   } else if (USD_SOURCE_TYPES.includes(request.type)) {
     meshes = readUsdRequest(request, warnings);
   } else if (Object.hasOwn(FILE_READERS, request.type)) {
@@ -142,7 +150,7 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
     meshes = await d.readCad(format, request.source, linearUnit);
   }
   const triangles = meshes.reduce((n, m) => n + m.indices.length / 3, 0);
-  if (triangles === 0) {
+  if (triangles === 0 && !meshes.some(m => m.points)) {
     throw new RenderError("E_INPUT", `the ${request.type} source holds no triangles`);
   }
   return meshes;
