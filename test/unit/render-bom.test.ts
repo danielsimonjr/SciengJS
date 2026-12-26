@@ -50,6 +50,7 @@ const FORMAT: Record<InputType, OutputFormat> = {
   "3mf": "glb",
   ply: "glb",
   usda: "glb",
+  usdc: "glb",
   usdz: "glb",
   fits: "json",
   cdf: "json",

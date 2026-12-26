@@ -3275,7 +3275,7 @@ The input type `usda` reads a Universal Scene Description (USD) file as text. Th
 #### USD input decisions
 
 - The owner asked for the feature in issue 218, so the demand is recorded. The owner can change each decision of this list.
-- The reader reads a stated subset of the text form. The binary form `usdc` is out of scope, because it needs a new runtime dependency or a large port.
+- The reader reads a stated subset of the text and binary forms.
 - The reader opens no file and makes no network request. A USD file can name other files in four ways. Each way has one rule, and no rule opens a path or an address.
 - A composition arc rejects with `E_UNSUPPORTED`, because the shape of the model is then in another file. The message names the arc.
 - An asset path in an attribute or in other stage data does not change the shape. The reader ignores it and gives one warning with the count.
@@ -3283,7 +3283,27 @@ The input type `usda` reads a Universal Scene Description (USD) file as text. Th
 - A face with more than three points becomes a fan of triangles. The reader gives a warning only when a face is not convex.
 - The reader reads no normals, no texture, no material, no animation and no instance.
 - A file does not go to its own format: there is no pair `usda` to `usda`. The rule is that of the `stl` and `glb` inputs.
-- A package with a binary first entry rejects. Most packages in use hold the binary form, so a user can read the rejection as a fault of the engine. The message names the binary form to prevent that.
+- A package can have a text or binary root layer.
+
+#### Binary USD input
+
+Issue 253 records the demand for the binary form. The `usdc` input takes bytes and has the outputs and
+options of `usda`. A check runs the reader. The reader accepts the compressed crate layout of versions
+0.7 and 0.8. The reference is the OpenUSD source in `pxr/usd/sdf`, in particular `crateFile.cpp`,
+`crateDataTypes.h` and `integerCoding.cpp`. The engine has its own implementation. The tests use files
+from the OpenUSD writer. The tests cover version 0.7 and version 0.8.
+
+The layer has the signature `PXR-USDC` and a little-endian table offset.
+The reader checks the range and separation of each section before decompression.
+The six tables are TOKENS, STRINGS, FIELDS, FIELDSETS, PATHS and SPECS.
+A single LZ4 block holds compressed data. An integer stream has a common difference,
+two bits per code and the signed differences. A code can select the common value or one, two or four bytes.
+The reader accepts the numeric arrays of mesh points, faces and colours.
+The stage scale, axis, visibility, orientation and transforms have the rules of the text form. Composition and time samples reject.
+The mesh builder of the text form uses the result. The reader never opens a path.
+
+The limits are 64 sections, 262144 entries per table, 8 MiB of token bytes and 128 levels of paths.
+The decoded data cannot exceed 64 MiB per block and 128 MiB in total. The facet limits of the text form apply.
 
 #### USD input pairs, options and limits
 
@@ -3391,9 +3411,9 @@ The input type `usdz` reads a USD package. The source is the file bytes. A packa
 - The reader is the code of the engine. The ZIP reader of section "OBJ and 3MF" (`src/mesh/unzip.ts`) reads the archive, with its rules and its limits. The package reader in `src/mesh/usdz-read.ts` adds the rules of this part.
 - Pairs: `usdz` goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `dxf`, `svg` and `pdf`. There is no pair `usdz` to `usdz`. The options are those of a `usda` source.
 - A source that is text rejects with `E_INPUT`.
-- The reader reads the first entry of the directory only. That entry must be a USD text file of the subset of this section. Each rule of a `usda` source applies to its text.
-- A first entry with a name that ends in `.usdc`, or with data that starts with `PXR-USDC`, rejects with `E_UNSUPPORTED`. The message says that the reader does not read the binary form.
-- A first entry with a name that ends in `.usda` or `.usd` is read as text. The letter case of the ending is not read. Any other first entry rejects with `E_INPUT`.
+- The reader reads the first entry of the directory only. That entry must be a USD file of the subset of this section. Each rule of a `usda` source applies to its text.
+- A first entry that ends in `.usdc`, or a `.usd` file that starts with `PXR-USDC`, goes to the binary reader.
+- A first entry with a name that ends in `.usda` or a text file with the ending `.usd` is read as text. The letter case of the ending is not read. Any other first entry rejects with `E_INPUT`.
 - A package with more entries gives one warning with their count. The reader reads no texture and no second file. The text of the first entry cannot open them, because the text rules reject each arc.
 - The reader extracts no file and writes nothing to a disk. An entry name is never a path that the engine opens.
 

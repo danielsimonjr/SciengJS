@@ -94,6 +94,7 @@ try {
   copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
   copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
   copyFileSync(join(repo, "test", "corpus", "fits", "rice.fits"), join(app, "rice.fits"));
+  copyFileSync(join(repo, "test", "corpus", "usdc", "box-quads.usdc"), join(app, "box-quads.usdc"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -178,6 +179,8 @@ if (mfText !== "E_INPUT") throw new Error("a text source of a 3mf render must re
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
 const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
 if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
+const crateStl = await render({ type: "usdc", source: readFileSync("box-quads.usdc"), format: "stl" });
+if (crateStl.bytes.length !== 84 + 50 * 12) throw new Error("wrong number of triangles from the crate");
 const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
 const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);

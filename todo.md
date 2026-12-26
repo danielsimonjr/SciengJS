@@ -11,6 +11,8 @@
 - five-axis (LAS). Speed: read only selected points. Stability: the same input gives the same selection. Reliability: check the record sizes. Security: bound the point arrays. Maintainability: use the common viewer.
 - [x] Compressed FITS tiles (issue 248). Read Gzip and Rice tiles of images and cubes.
 - five-axis (FITS tiles). Speed: decode only the tiles of the selected plane. Stability: use the fixed random sequence of FITS. Reliability: compare decoded values with CFITSIO. Security: check each heap offset and limit the size of inflation. Maintainability: use the existing table and image code.
+- [x] Binary USD (issue 253). The reader accepts a crate or a package with a binary root.
+- five-axis (binary USD). Speed: one pass over the tables. Stability: checks of all section ranges before decompression. Reliability: OpenUSD files match the text meshes. Security: each copy has a byte limit. Maintainability: both layer forms use the same mesh builder.
 
 - [x] Warnings for omitted content (issue 281). GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML give counts for content that the reader ignores.
 - five-axis (omitted content). Speed: the HTML and STL readers count in the same pass. Stability: assertions kill the 25 mutants of the new checks. Reliability: the corpus keeps the warnings of each file. Security: a script gives a count and no source text. Maintainability: four readers share one walk of the XML elements.

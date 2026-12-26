@@ -6,11 +6,12 @@
 import { RenderError } from "../errors.ts";
 import type { WorkerJob } from "../worker/protocol.ts";
 import type { CadMesh } from "./read.ts";
+import { readUsdc } from "./usdc.ts";
 import { readUsda } from "./usda-mesh.ts";
 import { readUsdz } from "./usdz-read.ts";
 
 /** The input types that this module reads. */
-export const USD_SOURCE_TYPES: readonly string[] = ["usda", "usdz"];
+export const USD_SOURCE_TYPES: readonly string[] = ["usda", "usdc", "usdz"];
 
 /**
  * Reads the meshes of a render request with a USD source. A `usda` source is text: bytes reject with E_INPUT. A `usdz`
@@ -22,6 +23,12 @@ export function readUsdRequest(request: WorkerJob["request"], warnings: string[]
   for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `${request.type} takes no option ${key}`);
   const { source } = request;
   const { maxCadFacets } = request.settings;
+  if (request.type === "usdc") {
+    if (typeof source === "string") throw new RenderError("E_INPUT", "usdc takes bytes, not text");
+    const file = readUsdc(source, maxCadFacets);
+    warnings.push(...file.warnings);
+    return file.meshes;
+  }
   if (request.type === "usdz") {
     if (typeof source === "string") throw new RenderError("E_INPUT", "usdz takes bytes, not text");
     const file = readUsdz(source, maxCadFacets);

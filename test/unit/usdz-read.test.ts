@@ -289,13 +289,12 @@ describe("the first entry of a package", () => {
     expect(layer([{ name: "root.usda", data: bytesOf("#usda 1.0\n") }, A])).toEqual({ name: "root.usda", text: "#usda 1.0\n", others: 1 });
   });
 
-  test("a binary first entry rejects with E_UNSUPPORTED, by its name or by its first bytes", () => {
-    const message = (name: string): string => `E_UNSUPPORTED: the usdz file has the first entry "${name}", which is a usdc file; the reader does not read the binary form of USD`;
-    expect(fails([{ name: "scene.usdc", data: USDC }, B])).toBe(message("scene.usdc"));
-    expect(fails([{ name: "scene.USDC", data: A.data }])).toBe(message("scene.USDC"));
-    expect(fails([{ name: "scene.usd", data: USDC }])).toBe(message("scene.usd"));
-    expect(fails([{ name: "scene.usda", data: USDC }])).toBe(message("scene.usda"));
-    expect(fails([{ name: "scene.bin", data: USDC }])).toBe(message("scene.bin"));
+  test("a binary first entry gives its bytes by extension or signature", () => {
+    expect(layer([{ name: "scene.usdc", data: USDC }, B]).binary).toEqual(USDC);
+    expect(layer([{ name: "scene.USDC", data: A.data }]).binary).toEqual(A.data);
+    expect(layer([{ name: "scene.usd", data: USDC }]).binary).toEqual(USDC);
+    expect(layer([{ name: "scene.usda", data: USDC }]).binary).toBeUndefined();
+    expect(fails([{ name: "scene.bin", data: USDC }])).toContain("E_INPUT");
     // The first bytes of a binary file, cut, are not the mark of a binary file.
     expect(layer([{ name: "scene.usda", data: bytesOf("PXR-USD") }]).text).toBe("PXR-USD");
     expect(layer([{ name: "scene.usda", data: bytesOf("QXR-USDC") }]).text).toBe("QXR-USDC");
@@ -305,7 +304,7 @@ describe("the first entry of a package", () => {
   });
 
   test("a first entry that is not a USD file rejects with E_INPUT", () => {
-    const message = (name: string): string => `E_INPUT: the usdz file has the first entry "${name}", which is not a USD file; the first entry must be a usda file`;
+    const message = (name: string): string => `E_INPUT: the usdz file has the first entry "${name}", which is not a USD file; the first entry must be a usda or usdc file`;
     expect(fails([B, A])).toBe(message("textures/b.png"));
     expect(fails([{ name: "usda", data: A.data }])).toBe(message("usda"));
     expect(fails([{ name: "a.usda.txt", data: A.data }])).toBe(message("a.usda.txt"));
