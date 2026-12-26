@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 971
+  totalFiles: 975
   totalModules: 3
-  totalExports: 3050
+  totalExports: 3053
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2756,6 +2756,8 @@ modules:
         - returnedError
         - returnedDiagnostic
         - addWarning
+        - addSkip
+        - numberedSkips
         - WarningKinds
         - addFault
         - cappedWarnings
@@ -6266,6 +6268,10 @@ modules:
           imports:
             - sourceText
           typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - numberedSkips
+          typeOnly: false
         - file: src/structure/write.ts
           imports:
             - joinWarnings
@@ -6465,6 +6471,7 @@ modules:
         - file: src/diagnostics.ts
           imports:
             - addFault
+            - addSkip
             - addWarning
           typeOnly: false
         - file: src/errors.ts
@@ -9908,6 +9915,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - numberedSkips
+          typeOnly: false
         - file: src/structure/write.ts
           imports:
             - joinWarnings
@@ -10270,7 +10281,7 @@ modules:
         - file: src/diagnostics.ts
           imports:
             - addFault
-            - addWarning
+            - addSkip
           typeOnly: false
         - file: src/errors.ts
           imports:
@@ -10818,6 +10829,10 @@ modules:
           imports:
             - sourceText
           typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - numberedSkips
+          typeOnly: false
         - file: src/structure/write.ts
           imports:
             - joinWarnings
@@ -10979,7 +10994,7 @@ modules:
       internalDependencies:
         - file: src/diagnostics.ts
           imports:
-            - addWarning
+            - addSkip
           typeOnly: false
         - file: src/errors.ts
           imports:
@@ -12573,7 +12588,6 @@ modules:
       externalDependencies: []
       nodeDependencies:
         - node:fs
-        - node:path
         - node:util
       internalDependencies:
         - file: trials/t7-universal-fit/core.ts
@@ -12597,10 +12611,15 @@ modules:
           typeOnly: false
       exports:
         - noCheating
+    trials/t7-universal-fit/controls.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - cases
     trials/t7-universal-fit/core.ts:
       externalDependencies: []
-      nodeDependencies:
-        - node:path
+      nodeDependencies: []
       internalDependencies: []
       exports:
         - Scalar
@@ -12668,8 +12687,7 @@ modules:
       exports: []
     trials/t7-universal-fit/mappings.ts:
       externalDependencies: []
-      nodeDependencies:
-        - node:path
+      nodeDependencies: []
       internalDependencies:
         - file: trials/t7-universal-fit/core.ts
           imports:
@@ -12699,6 +12717,10 @@ modules:
         - node:fs
         - node:util
       internalDependencies:
+        - file: trials/t7-universal-fit/controls.ts
+          imports:
+            - cases
+          typeOnly: false
         - file: trials/t7-universal-fit/core.ts
           imports:
             - validate
@@ -13384,6 +13406,114 @@ modules:
         - file: src/wavedrom/render.ts
           imports:
             - renderWavedromSvg
+          typeOnly: false
+      exports: []
+    test/fit/controls.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: trials/t7-universal-fit/core.ts
+          imports:
+            - validate
+          typeOnly: false
+        - file: trials/t7-universal-fit/mappings.ts
+          imports:
+            - MAPPINGS
+          typeOnly: false
+        - file: trials/t7-universal-fit/vocab.ts
+          imports:
+            - VOCABS
+          typeOnly: false
+        - file: trials/t7-universal-fit/check.ts
+          imports:
+            - noCheating
+          typeOnly: false
+        - file: trials/t7-universal-fit/controls.ts
+          imports:
+            - cases
+          typeOnly: false
+      exports: []
+    test/fit/model.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: trials/t7-universal-fit/core.ts
+          imports:
+            - validate
+          typeOnly: false
+        - file: trials/t7-universal-fit/mappings.ts
+          imports:
+            - MAPPINGS
+            - schemaOf
+          typeOnly: false
+        - file: trials/t7-universal-fit/vocab.ts
+          imports:
+            - VOCABS
+          typeOnly: false
+        - file: trials/t7-universal-fit/check.ts
+          imports:
+            - noCheating
+          typeOnly: false
+      exports: []
+    test/fit/options.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/plot/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/network/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/mermaid/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/sysml/backend-json.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - undeclaredFields
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: trials/t7-universal-fit/core.ts
+          imports:
+            - validate
+          typeOnly: false
+        - file: trials/t7-universal-fit/mappings.ts
+          imports:
+            - MAPPINGS
+          typeOnly: false
+        - file: trials/t7-universal-fit/vocab.ts
+          imports:
+            - VOCABS
+          typeOnly: false
+        - file: trials/t7-universal-fit/check.ts
+          imports:
+            - noCheating
           typeOnly: false
       exports: []
     test/integration/browser-egress.test.ts:
@@ -26364,16 +26494,16 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 971
-  totalSourceFiles: 971
+  totalTypeScriptFiles: 975
+  totalSourceFiles: 975
   totalModules: 3
-  totalLinesOfCode: 144287
-  totalExports: 3050
+  totalLinesOfCode: 144535
+  totalExports: 3053
   entryRoots: 363
   reachableFiles: 364
-  dormantFiles: 18
-  orphanedFiles: 18
-  testOnlyFiles: 0
+  dormantFiles: 19
+  orphanedFiles: 14
+  testOnlyFiles: 5
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
   totalTypeOnlyImports: 374
@@ -26386,10 +26516,10 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 14
   totalInterfaces: 503
-  totalFunctions: 1071
+  totalFunctions: 1073
   totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 486
+  totalConstants: 487
   totalReExports: 849
 reachability:
   roots:
@@ -26757,7 +26887,7 @@ reachability:
     - src/xml/omissions.ts
     - src/xml/strict.ts
   reachableCount: 364
-  dormantCount: 18
+  dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
@@ -26766,16 +26896,17 @@ reachability:
     - trials/t3-tex/shim/index.cjs
     - trials/t4-browser/assets/pinned.js
     - trials/t4-browser/measure.mjs
-    - trials/t7-universal-fit/check.ts
-    - trials/t7-universal-fit/core.ts
     - trials/t7-universal-fit/gen-cad.ts
     - trials/t7-universal-fit/gen-opts.ts
     - trials/t7-universal-fit/gen.ts
     - trials/t7-universal-fit/keys.ts
-    - trials/t7-universal-fit/mappings.ts
     - trials/t7-universal-fit/sanity.ts
     - trials/t7-universal-fit/stats.ts
     - trials/t7-universal-fit/v.ts
+  testOnly:
+    - trials/t7-universal-fit/check.ts
+    - trials/t7-universal-fit/controls.ts
+    - trials/t7-universal-fit/core.ts
+    - trials/t7-universal-fit/mappings.ts
     - trials/t7-universal-fit/vocab.ts
-  testOnly: []
 warnings: []

@@ -102,7 +102,7 @@ The codebase is organized into the following modules:
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
 - **trials/t4-browser**: 2 files
-- **trials/t7-universal-fit**: 11 files
+- **trials/t7-universal-fit**: 12 files
 
 ---
 
@@ -199,7 +199,7 @@ The codebase is organized into the following modules:
 
   ```text
   isSourceFault, errorDiagnostic, warningDiagnostic, returnedText, returnedError, returnedDiagnostic,
-  addWarning, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
+  addWarning, addSkip, numberedSkips, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
   ```
 
 - Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`, `MAX_ERROR_CODE_POINTS`, `MAX_RETURNED_WARNINGS`
@@ -3235,6 +3235,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./structure.ts` | `mermaidStructure` | Import |
@@ -3340,7 +3341,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addFault, addWarning` | Import |
+| `../diagnostics.ts` | `addFault, addSkip, addWarning` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
 | `./diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS, DiagramKind` | Import |
@@ -5088,6 +5089,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-svg.ts` | `plotInput` | Import |
@@ -5244,7 +5246,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addFault, addWarning` | Import |
+| `../diagnostics.ts` | `addFault, addSkip` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
@@ -5572,6 +5574,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./parse.ts` | `parseSysml` | Import |
@@ -5655,7 +5658,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addWarning` | Import |
+| `../diagnostics.ts` | `addSkip` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
@@ -6564,7 +6567,6 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `path` | `join` |
 | `fs` | `readFileSync, writeFileSync` |
 | `util` | `isDeepStrictEqual` |
 
@@ -6580,12 +6582,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
+### `trials/t7-universal-fit/controls.ts` - controls module
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
+**Exports:**
+- Constants: `cases`
+
+---
+
+### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
 
 **Exports:**
 - Interfaces:
@@ -6658,11 +6662,6 @@ The codebase is organized into the following modules:
 
 ### `trials/t7-universal-fit/mappings.ts` - toCore and fromCore for each of the 13 schemas of the json output.
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
-
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
@@ -6687,6 +6686,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./controls.ts` | `cases` | Import |
 | `./core.ts` | `validate` | Import |
 | `./mappings.ts` | `MAPPINGS` | Import |
 | `./vocab.ts` | `VOCABS` | Import |
@@ -6738,10 +6738,10 @@ The codebase is organized into the following modules:
 | `src/graph/text` | 1 file | 76 files |
 | `src/svg/safe` | 1 file | 45 files |
 | `src/check/stages` | 40 files | 2 files |
+| `src/diagnostics` | 1 file | 30 files |
 | `src/mermaid/browser` | 6 files | 23 files |
 | `src/options` | 13 files | 16 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
-| `src/diagnostics` | 1 file | 27 files |
 | `src/graph/backend-png` | 8 files | 19 files |
 | `src/mesh/backend-glb` | 12 files | 12 files |
 | `src/graph/dot` | 7 files | 16 files |
@@ -7208,16 +7208,16 @@ graph TD
 
     subgraph Trials/t7-universal-fit
         N292[check]
-        N293[core]
-        N294[gen-cad]
-        N295[gen-opts]
-        N296[gen]
-        N297[keys]
-        N298[mappings]
-        N299[sanity]
-        N300[stats]
-        N301[v]
-        N302[...1 more]
+        N293[controls]
+        N294[core]
+        N295[gen-cad]
+        N296[gen-opts]
+        N297[gen]
+        N298[keys]
+        N299[mappings]
+        N300[sanity]
+        N301[stats]
+        N302[...2 more]
     end
 
     N0 --> N5
@@ -7304,14 +7304,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 971 |
+| Total Source Files | 975 |
 | Subsystems | 39 |
-| Total Lines of Code | 144287 |
-| Total Exports | 3050 |
+| Total Lines of Code | 144535 |
+| Total Exports | 3053 |
 | Total Re-exports | 849 |
 | Total Classes | 14 |
 | Total Interfaces | 503 |
-| Total Functions | 1071 |
+| Total Functions | 1073 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 374 |
