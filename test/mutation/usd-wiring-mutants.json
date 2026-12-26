@@ -172,8 +172,8 @@
       "id": "uw-26",
       "file": "src/check/stages.ts",
       "test": "test/unit/usd-source-render.test.ts",
-      "original": "cdf: checkCdfSource, usdz: checkUsdzSource };",
-      "replacement": "cdf: checkCdfSource, usdz: checkFitsSource };",
+      "original": "cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdz: checkUsdzSource };",
+      "replacement": "cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdz: checkFitsSource };",
       "equivalent": null
     }
   ]
