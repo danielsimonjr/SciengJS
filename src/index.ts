@@ -45,6 +45,8 @@ export {
   type LasStructure,
   type DicomStructure,
   type CdfStructure,
+  type DatasetStructure,
+  type DatasetAttribute,
   type CdfVariableStructure,
   type GraphStructure,
   type PlotAxis,

@@ -119,6 +119,7 @@
     "./schemas/fits.schema.json": "./dist/structure/schemas/fits.schema.json",
     "./schemas/las.schema.json": "./dist/structure/schemas/las.schema.json",
     "./schemas/dicom.schema.json": "./dist/structure/schemas/dicom.schema.json",
+    "./schemas/dataset.schema.json": "./dist/structure/schemas/dataset.schema.json",
     "./schemas/cdf.schema.json": "./dist/structure/schemas/cdf.schema.json",
     "./schemas/map.schema.json": "./dist/structure/schemas/map.schema.json",
     "./schemas/decision.schema.json": "./dist/structure/schemas/decision.schema.json",

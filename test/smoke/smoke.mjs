@@ -92,6 +92,7 @@ try {
   copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
   copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
   copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
+  copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -110,6 +111,11 @@ const plot = await import("@danielsimonjr/sciengjs/plot");
 if (typeof plot.bode !== "function" || typeof plot.rootLocus !== "function") throw new Error("the plot subpath did not load");
 const mesh = await import("@danielsimonjr/sciengjs/mesh");
 if (typeof mesh.readCad !== "function" || typeof mesh.writeGlb !== "function") throw new Error("the mesh subpath did not load");
+for (const type of ["netcdf4", "hdf5"]) {
+  const header = await render({ type, source: readFileSync("example.nc"), format: "json" });
+  const first = JSON.parse(new TextDecoder().decode(header.bytes)).variables[0];
+  if (first.name !== "temperature" || first.dimensions.join(",") !== "row,column") throw new Error(type + " lost dimension names");
+}
 const brep = new Uint8Array(readFileSync(new URL("./cylinder1.brep", import.meta.url)));
 const glb = await render({ type: "brep", source: brep, format: "glb" }, {});
 const glbView = new DataView(glb.bytes.buffer, glb.bytes.byteOffset, glb.bytes.byteLength);
@@ -486,6 +492,13 @@ const dicomSource = new Uint8Array(readFileSync(new URL("./grey.dcm", import.met
 const dicomOut = await render({ type: "dicom", source: dicomSource, format: "json" }, {});
 const dicomJson = new TextDecoder().decode(dicomOut.bytes);
 if (JSON.parse(dicomJson).columns !== 2 || dicomJson.includes("PRIVATE")) throw new Error("incorrect DICOM header");
+// A classic netCDF file with three one-byte records, made with libnetcdf.
+const classicBytes = Uint8Array.from([67, 68, 70, 1, 0, 0, 0, 3, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 4, 116, 105, 109, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 0, 0, 0, 5, 115, 109, 97, 108, 108, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 84, 7, 8, 9]);
+const classicHeader = JSON.parse(new TextDecoder().decode((await render({ type: "netcdf", source: classicBytes, format: "json" }, {})).bytes));
+if (classicHeader.schema !== "dataset" || classicHeader.variables[0].name !== "small" || classicHeader.dimensions[0].length !== 3) throw new Error("the netCDF header is wrong");
+const classicPlot = await render({ type: "netcdf", source: classicBytes, format: "svg" }, {});
+if (!new TextDecoder().decode(classicPlot.bytes).includes("small")) throw new Error("the netCDF plot has no variable name");
+
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.

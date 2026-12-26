@@ -204,6 +204,13 @@ const DICOM = {
   windowCenter: num({}, "The centre of the grey window. Give the width also."),
   windowWidth: num({ min: 1 }, "The width of the grey window. Give the centre also."),
 } as const;
+/** The options of a classic netCDF array. */
+const NETCDF = {
+  variable: str(1, 256, "The numeric variable to draw. The default is the first array other than a coordinate."),
+  x: str(1, 256, "The horizontal coordinate of a plot. The default is the coordinate of the last dimension, then the index."),
+  slice: num({ integer: true, min: 0 }, "The row of a plot or the plane of an image, from 0. The default is 0."),
+} as const;
+
 /** The options of a figure of a CDF file. */
 const CDF = {
   x: str(1, CDF_X_MAX, "The variable of the horizontal axis. Without it, the horizontal value is the record number, from 0."),
@@ -545,6 +552,27 @@ export const OPTION_TABLE = freezeDeep({
   "las:jpeg": { ...MODEL_PNG, ...LAS, quality: QUALITY },
   "las:glb": LAS,
   "las:json": NONE,
+  "netcdf:svg": NETCDF,
+  "netcdf:png": NETCDF,
+  "netcdf:webp": { ...NETCDF, quality: QUALITY },
+  "netcdf:jpeg": { ...NETCDF, quality: QUALITY },
+  "netcdf:pdf": NETCDF,
+  "netcdf:html": NETCDF,
+  "netcdf:json": NONE,
+  "hdf5:svg": NETCDF,
+  "hdf5:png": NETCDF,
+  "hdf5:webp": { ...NETCDF, quality: QUALITY },
+  "hdf5:jpeg": { ...NETCDF, quality: QUALITY },
+  "hdf5:pdf": NETCDF,
+  "hdf5:html": NETCDF,
+  "hdf5:json": NONE,
+  "netcdf4:svg": NETCDF,
+  "netcdf4:png": NETCDF,
+  "netcdf4:webp": { ...NETCDF, quality: QUALITY },
+  "netcdf4:jpeg": { ...NETCDF, quality: QUALITY },
+  "netcdf4:pdf": NETCDF,
+  "netcdf4:html": NETCDF,
+  "netcdf4:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
   "cad:webp": { ...MODEL_PNG, quality: QUALITY },

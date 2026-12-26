@@ -397,7 +397,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | DatasetStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -585,4 +585,22 @@ export interface DicomStructure {
   bitsStored: number;
   pixelRepresentation: number;
   planarConfiguration?: number;
+}
+
+/** A dataset attribute. A large integer or a number that is not finite uses text. */
+export interface DatasetAttribute {
+  name: string;
+  type: string;
+  values: (string | number)[];
+}
+
+/** The dataset schema gives the dimensions, variables and attributes of a file without its data arrays. */
+export interface DatasetStructure {
+  schema: "dataset";
+  version: 1;
+  source: "netcdf" | "hdf5" | "netcdf4";
+  format: string;
+  dimensions: { name: string; length: number; unlimited: boolean }[];
+  attributes: DatasetAttribute[];
+  variables: { name: string; type: string; dimensions: string[]; shape: number[]; attributes: DatasetAttribute[] }[];
 }

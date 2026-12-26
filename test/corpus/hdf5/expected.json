@@ -1,0 +1,11 @@
+{
+  "v0.h5": { "scan/image": [3, 4] },
+  "v1.h5": { "data": [3, 4] },
+  "v2.h5": { "scan/image": [3, 4] },
+  "v3.h5": { "scan/image": [3, 4] },
+  "single.h5": { "packed": [3, 4], "raw": [3, 4] },
+  "example.nc": { "temperature": [3, 4] },
+  "cycle.h5": { "code": "E_INPUT" },
+  "filter.h5": { "code": "E_UNSUPPORTED" },
+  "external.h5": { "code": "E_UNSUPPORTED" }
+}

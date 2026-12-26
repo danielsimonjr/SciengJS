@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 49 input types, 15 output formats and 335 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. A **WKT** text and a **GPX** file give a map on the same stage. An **SCXML** file gives the drawing of a state chart. A **CMMN** file gives the drawing of a case plan model. A **Modelica** text (a subset) gives the connection diagram of a model. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII), **glTF binary** (`glb`), **Wavefront OBJ**, **PLY** and **3MF**. A **LAS** tile gives a point cloud. A **USD text** file (`usda`) and a **USD package** (`usdz`) with a text file are mesh file input types too. An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. A **CDF** file of space physics data gives a plot of its variables, and the list of its variables as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 52 input types, 15 output formats and 356 pairs. The section "Supported pairs" lists each pair. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. A **WKT** text and a **GPX** file give a map on the same stage. An **SCXML** file gives the drawing of a state chart. A **CMMN** file gives the drawing of a case plan model. A **Modelica** text (a subset) gives the connection diagram of a model. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII), **glTF binary** (`glb`), **Wavefront OBJ**, **PLY** and **3MF**. A **LAS** tile gives a point cloud. A **USD text** file (`usda`) and a **USD package** (`usdz`) with a text file are mesh file input types too. An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. A **CDF** file of space physics data gives a plot of its variables, and the list of its variables as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -36,6 +36,8 @@ This release holds 49 input types, 15 output formats and 335 pairs. The section 
 | LAS point cloud (`las`) | HTML, PNG, WEBP, JPEG, GLB, JSON | LAS 1.2 to 1.4, formats 0 to 3 and 6 to 8. Use small files or tiles within `maxSourceBytes`. No LAZ. |
 | DICOM image (`dicom`) | PNG, WEBP, JPEG, JSON | Local preview of one grey or RGB frame. See the section "DICOM images". |
 | CDF file (`cdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine's own reader of CDF version 3, with no other package; the plotter for a figure of the variables; WEBP, JPEG and PDF through the browser stage. See the section "CDF files". |
+| HDF5 (`hdf5`) and netCDF-4 (`netcdf4`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine reads a subset of numeric datasets. See "HDF5 and netCDF-4 files". |
+| Classic netCDF (`netcdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine reads the classic formats CDF-1, CDF-2 and CDF-5. This input differs from NASA CDF (`cdf`). |
 | CAD document | GLB, STL, 3MF, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the engine's own USD writer; the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | VCD value change dump (four-state) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader samples a window of the dump; the WaveDrom stage draws it. See the section "VCD". |
 | SCXML state chart | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own mapper on its strict XML reader, then Graphviz. The engine never runs the chart. See the section "SCXML". |
@@ -53,7 +55,7 @@ This release holds 49 input types, 15 output formats and 335 pairs. The section 
 | GraphML, GEXF network graph | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers on its strict XML reader, then Graphviz. See the section "GraphML and GEXF". |
 | GeoJSON, WKT, GPX | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers and its own projections, with no background tiles and no network request. See the sections "GeoJSON" and "WKT and GPX". |
 | DXF drawing (ASCII or binary) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own SVG writer. See the section "DXF". |
-| Each input type with a `json` pair (30 types) | JSON (experimental) | The parsed source as data, with no drawing. The section "Supported pairs" lists the types, and the section "Structure output" gives the schemas. |
+| Each input type with a `json` pair (33 types) | JSON (experimental) | The parsed source as data, with no drawing. The section "Supported pairs" lists the types, and the section "Structure output" gives the schemas. |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
 
@@ -114,6 +116,9 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `las` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
 | `dicom` | `png`, `webp`, `jpeg`, `json` |
 | `cdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `hdf5` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `netcdf4` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `netcdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
 | `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `xyz` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
 | `pdb` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
@@ -267,7 +272,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `fits:png`, `fits:webp`, `fits:jpeg` | `plane` | a whole number of at least 1 | The plane of a cube, from 1. The default is 1. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `ports` | a whole number from 1 to 4 | The port count of the file. Without it, the count comes from the first data line. |
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf`, `geojson:json`, `wkt:svg`, `wkt:png`, `wkt:webp`, `wkt:jpeg`, `wkt:pdf`, `wkt:json`, `gpx:svg`, `gpx:png`, `gpx:webp`, `gpx:jpeg`, `gpx:pdf`, `gpx:json` | `projection` | equirectangular or mercator | The projection of the map. `equirectangular` scales the longitude by the cosine of the middle latitude of the data. `mercator` cuts a latitude beyond 85.05113 degrees. The default is `equirectangular`. |
-| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `scxml:webp`, `scxml:jpeg`, `cmmn:webp`, `cmmn:jpeg`, `modelica:webp`, `modelica:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `graphml:webp`, `graphml:jpeg`, `gexf:webp`, `gexf:jpeg`, `geojson:webp`, `geojson:jpeg`, `wkt:webp`, `wkt:jpeg`, `gpx:webp`, `gpx:jpeg`, `dxf:webp`, `dxf:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `usda:webp`, `usda:jpeg`, `usdz:webp`, `usdz:jpeg`, `obj:webp`, `obj:jpeg`, `ply:webp`, `ply:jpeg`, `3mf:webp`, `3mf:jpeg`, `fits:webp`, `fits:jpeg`, `dicom:webp`, `dicom:jpeg`, `cdf:webp`, `cdf:jpeg`, `las:webp`, `las:jpeg`, `cad:webp`, `cad:jpeg`, `xyz:webp`, `xyz:jpeg`, `pdb:webp`, `pdb:jpeg`, `cif:webp`, `cif:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
+| `dot:webp`, `dot:jpeg`, `mermaid:webp`, `mermaid:jpeg`, `math:webp`, `math:jpeg`, `tikz:webp`, `tikz:jpeg`, `plot:webp`, `plot:jpeg`, `csv:webp`, `csv:jpeg`, `tsv:webp`, `tsv:jpeg`, `jcamp:webp`, `jcamp:jpeg`, `smiles:webp`, `smiles:jpeg`, `mol:webp`, `mol:jpeg`, `sdf:webp`, `sdf:jpeg`, `sysml:webp`, `sysml:jpeg`, `wavedrom:webp`, `wavedrom:jpeg`, `vcd:webp`, `vcd:jpeg`, `bpmn:webp`, `bpmn:jpeg`, `scxml:webp`, `scxml:jpeg`, `cmmn:webp`, `cmmn:jpeg`, `modelica:webp`, `modelica:jpeg`, `touchstone:webp`, `touchstone:jpeg`, `newick:webp`, `newick:jpeg`, `dmn:webp`, `dmn:jpeg`, `mathml:webp`, `mathml:jpeg`, `graphml:webp`, `graphml:jpeg`, `gexf:webp`, `gexf:jpeg`, `geojson:webp`, `geojson:jpeg`, `wkt:webp`, `wkt:jpeg`, `gpx:webp`, `gpx:jpeg`, `dxf:webp`, `dxf:jpeg`, `step:webp`, `step:jpeg`, `iges:webp`, `iges:jpeg`, `brep:webp`, `brep:jpeg`, `stl:webp`, `stl:jpeg`, `glb:webp`, `glb:jpeg`, `usda:webp`, `usda:jpeg`, `usdz:webp`, `usdz:jpeg`, `obj:webp`, `obj:jpeg`, `ply:webp`, `ply:jpeg`, `3mf:webp`, `3mf:jpeg`, `fits:webp`, `fits:jpeg`, `dicom:webp`, `dicom:jpeg`, `cdf:webp`, `cdf:jpeg`, `las:webp`, `las:jpeg`, `netcdf:webp`, `netcdf:jpeg`, `hdf5:webp`, `hdf5:jpeg`, `netcdf4:webp`, `netcdf4:jpeg`, `cad:webp`, `cad:jpeg`, `xyz:webp`, `xyz:jpeg`, `pdb:webp`, `pdb:jpeg`, `cif:webp`, `cif:jpeg`, `html:webp`, `html:jpeg` | `quality` | a whole number from 1 to 100 | The quality of the image. A larger number gives a larger file with less loss. The default is 90. |
 | `graphml:svg`, `graphml:png`, `graphml:webp`, `graphml:jpeg`, `graphml:pdf`, `gexf:svg`, `gexf:png`, `gexf:webp`, `gexf:jpeg`, `gexf:pdf` | `rankdir` | TB, LR, BT or RL | The direction of the ranks. The option is permitted only with the layout `dot`. |
 | `sdf:svg`, `sdf:png`, `sdf:webp`, `sdf:jpeg`, `sdf:pdf` | `record` | a whole number from 1 to 1000 | The number of the record to draw. The default is 1. It cannot be used with `columns`. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `root` | a string of at least 1 character | The name of the part definition that the ibd view draws. The ibd view needs it. Other views reject it. |
@@ -276,6 +281,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `geojson:svg`, `geojson:png`, `geojson:webp`, `geojson:jpeg`, `geojson:pdf`, `wkt:svg`, `wkt:png`, `wkt:webp`, `wkt:jpeg`, `wkt:pdf`, `gpx:svg`, `gpx:png`, `gpx:webp`, `gpx:jpeg`, `gpx:pdf` | `scaleBar` | true or false | Draws a scale bar of a round length in km. Only the projection `equirectangular` has a scale bar. The default is false. |
 | `html:png`, `html:webp`, `html:jpeg` | `selector` | a string of 1 to 512 characters | A CSS selector. The image shows the box of the first element that matches it, not the page. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `signals` | a string of 1 to 16384 characters | The signals to show, as a comma list of names or of paths such as `top.cpu.clk`: 64 at most. The default is the first 8 signals of the dump. |
+| `netcdf:svg`, `netcdf:png`, `netcdf:webp`, `netcdf:jpeg`, `netcdf:pdf`, `netcdf:html`, `hdf5:svg`, `hdf5:png`, `hdf5:webp`, `hdf5:jpeg`, `hdf5:pdf`, `hdf5:html`, `netcdf4:svg`, `netcdf4:png`, `netcdf4:webp`, `netcdf4:jpeg`, `netcdf4:pdf`, `netcdf4:html` | `slice` | a whole number of at least 0 | The row of a plot or the plane of an image, from 0. The default is 0. |
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `step` | a whole number from 1 to 9007199254740991 | The time of one cell. The default is the smallest time between two changes of the signals in the window. |
 | `fits:png`, `fits:webp`, `fits:jpeg` | `stretch` | linear, log, sqrt or asinh | The curve from a pixel value to a grey level. The default is `linear`. |
 | `ipynb:html`, `ipynb:pdf` | `strict` | true or false | Rejects the render when a diagram block, an image or a formula fails. Without it, the fault becomes a warning and a fallback. |
@@ -288,6 +294,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `to` | a whole number from 1 to 9007199254740991 | The time where the window ends. The default is 32 steps after `from`, and not after the last time of the dump plus 1 step. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
 | `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `type` | line, scatter or bar | For a table: the trace type. The default is `line`. |
+| `netcdf:svg`, `netcdf:png`, `netcdf:webp`, `netcdf:jpeg`, `netcdf:pdf`, `netcdf:html`, `hdf5:svg`, `hdf5:png`, `hdf5:webp`, `hdf5:jpeg`, `hdf5:pdf`, `hdf5:html`, `netcdf4:svg`, `netcdf4:png`, `netcdf4:webp`, `netcdf4:jpeg`, `netcdf4:pdf`, `netcdf4:html` | `variable` | a string of 1 to 256 characters | The numeric variable to draw. The default is the first array other than a coordinate. |
 | `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `view` | auto, diagram or table | The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram. |
 | `modelica:svg`, `modelica:png`, `modelica:webp`, `modelica:jpeg`, `modelica:pdf`, `modelica:json` | `view` | connections, inheritance or package | The view to draw. The default is `connections`. |
 | `sysml:svg`, `sysml:png`, `sysml:webp`, `sysml:jpeg`, `sysml:pdf`, `sysml:json` | `view` | bdd, ibd or requirements | The view to draw. |
@@ -301,6 +308,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `cdf:svg`, `cdf:png`, `cdf:webp`, `cdf:jpeg`, `cdf:pdf`, `cdf:html` | `x` | a string of 1 to 256 characters | The variable of the horizontal axis. Without it, the horizontal value is the record number, from 0. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `x` | a string of at least 1 character | The column of the horizontal axis: a column name, or a column number from 1. Without it, the value is the record number. |
 | `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `x` | a string of at least 1 character | For a table: the column of the horizontal axis, as a column name or a column number from 1. Without it, the value is the row number. |
+| `netcdf:svg`, `netcdf:png`, `netcdf:webp`, `netcdf:jpeg`, `netcdf:pdf`, `netcdf:html`, `hdf5:svg`, `hdf5:png`, `hdf5:webp`, `hdf5:jpeg`, `hdf5:pdf`, `hdf5:html`, `netcdf4:svg`, `netcdf4:png`, `netcdf4:webp`, `netcdf4:jpeg`, `netcdf4:pdf`, `netcdf4:html` | `x` | a string of 1 to 256 characters | The horizontal coordinate of a plot. The default is the coordinate of the last dimension, then the index. |
 | `cdf:svg`, `cdf:png`, `cdf:webp`, `cdf:jpeg`, `cdf:pdf`, `cdf:html` | `y` | a string of 1 to 1000 characters | One or more variables to draw, with a comma between the names. A render needs this option. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `y` | a string of at least 1 character | One or more columns to draw, as one CSV record. Without it, the figure shows each column that is not the `x` column. |
 | `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `y` | a string of at least 1 character | For a table: one or more columns to draw, as one CSV record. Without it, the figure shows each number column that is not the `x` column. |
@@ -333,6 +341,9 @@ These pairs take no option:
 - `dicom:json`
 - `cdf:json`
 - `las:json`
+- `netcdf:json`
+- `hdf5:json`
+- `netcdf4:json`
 - `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:json`
 - `xyz:json`
 - `pdb:json`
@@ -395,7 +406,7 @@ The list of codes is a public contract, and the constant `DIAGNOSTIC_CODES` hold
 |---|---|
 | `mermaid` (class, state, sequence) | each fault: the reader continues after a bad line |
 | `plot` | each fault of a key or a value |
-| `dot`, `jcamp`, `sysml`, `bpmn`, `scxml`, `cmmn`, `modelica`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `geojson`, `wkt`, `gpx`, `dxf`, `cad`, `math`, `mathml`, `fits`, `cdf`, `las`, `dicom`, `xyz`, `pdb`, `cif` | the first fault: the reader stops there |
+| `dot`, `jcamp`, `sysml`, `bpmn`, `scxml`, `cmmn`, `modelica`, `dmn`, `graphml`, `gexf`, `touchstone`, `newick`, `wavedrom`, `vcd`, `geojson`, `wkt`, `gpx`, `dxf`, `cad`, `math`, `mathml`, `fits`, `cdf`, `las`, `dicom`, `netcdf`, `hdf5`, `netcdf4`, `xyz`, `pdb`, `cif` | the first fault: the reader stops there |
 | `sdf` | the first fault of the record reader, or one fault for each record with a bad Molfile |
 | `tikz`, `html`, `step`, `iges`, `brep`, the other Mermaid types | none: one `I_NO_CHECK` diagnostic |
 
@@ -449,6 +460,8 @@ Each output is one object of one schema. The field `schema` names the schema, th
 | `las` | `las` | The header of the tile. The check also verifies the record sizes. The reader skips coordinate system records. |
 | `dicom` | `dicom` | The permitted tags of the image, with no patient or study fields. |
 | `cdf` | `cdf` | `format`, `encoding`, `majority`, `attributes` (the global attributes) and `variables`, each with its type, its sizes and its attribute entries |
+| `hdf5`, `netcdf4` | `dataset` | The header, dimensions, variables and fixed attributes. |
+| `netcdf` | `dataset` | `format`, `dimensions`, `attributes` and `variables`, without the array data |
 | `map` | `geojson`, `wkt`, `gpx` | `projection`, `bounds`, `features`, `positions` and `geometries` (the count of each geometry type) |
 | `decision` | `dmn` | `nodes` and `edges` (the requirements graph), and `tables`: each decision table with its hit policy, columns and rules |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms` with the element and the position of each atom, `bonds` as pairs of atom positions, `counts`, and the `cell` of a crystal |
@@ -472,7 +485,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - The `molecule` output gives each atom of an XYZ, PDB or CIF source. A bond is a pair of positions in `atoms`, counted from 0. The explicit bonds of a PDB file are first, and `counts.explicitBonds` gives their number. Each other bond is computed from a distance. The output takes no option.
 - Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The schema files are experimental. Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `dicom`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `CdfStructure`, `LasStructure`, `DicomStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
+The package ships each schema as a JSON Schema file (draft 2020-12). The schema files are experimental. Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `dicom`, `dataset`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `CdfStructure`, `LasStructure`, `DicomStructure`, `DatasetStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
 
 The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 
@@ -2242,6 +2255,34 @@ The `json` output gives only these fields. It gives the transfer syntax, rows, c
 interpretation. The other fields are samples per pixel, bits allocated, bits stored, pixel representation and
 planar configuration (RGB only). A check verifies the element lengths and all frames.
 The reader makes no network request and gives no tag value in a warning or an error.
+## HDF5 and netCDF-4 files
+
+Give file bytes to `hdf5` or `netcdf4`. Both use the same TypeScript reader.
+Set `variable` to the path of a numeric dataset from the root, for example `scan/image`.
+For `svg`, `pdf` or `html`, `slice` selects a row from zero and `x` selects the coordinate variable.
+For `png`, `webp` and `jpeg`, a dataset with two or more dimensions gives an image.
+The last two dimensions give the height and width. The `slice` option selects the plane from zero.
+The `json` header has the names and shapes of the variables. The check reads the object graph and the chunks.
+
+The reader accepts superblocks 0 to 3 with eight-byte addresses and sizes at the start of the file.
+It reads groups with a symbol table or compact links. The storage of an array can be contiguous or compact.
+For chunks, the reader accepts a version 1 B-tree, a single chunk or a fixed array without pages.
+The filters are shuffle and deflate. Each chunk can hold up to 16 MiB.
+The reader uses `_Netcdf4Dimid` and `_Netcdf4Coordinates` for the dimensions of a netCDF-4 file.
+The subset excludes dense groups, repeated links, external files, sparse chunks, virtual data and other filters.
+The reader does not verify the checksums of the metadata. It never opens a path in a file.
+
+## Classic netCDF files
+
+The `netcdf` input reads the classic formats CDF-1, CDF-2 and CDF-5. Give the file as bytes. Use `json` to list the dimensions, attributes and variables. Use `cdf` for NASA CDF files.
+
+```ts
+const header = await render({ type: "netcdf", source, format: "json" }, {});
+const plot = await render({ type: "netcdf", source, format: "svg", options: { variable: "temperature", x: "time" } }, {});
+const plane = await render({ type: "netcdf", source, format: "png", options: { variable: "grid", slice: 0 } }, {});
+```
+
+SVG, HTML and PDF show a plot of the last dimension. A vector also gives a PNG plot. With two or more dimensions, PNG, WEBP and JPEG show the last two dimensions as an image. The first row is at the top. Blue shows the minimum and red shows the maximum. A missing value gives no point or a black pixel. The option `slice` selects a row or a plane from 0. The axis titles use `long_name` and `units`. Time stays in the numeric units of the file.
 
 ## CDF files
 
@@ -2331,7 +2372,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
-| Binary formats: FITS tile compression, CDF version 2, netCDF classic, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 32 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#248](https://github.com/danielsimonjr/sciengjs/issues/248) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
+| Binary formats: FITS tile compression, CDF version 2 and `usdc` | — | planned: ranks 32 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#248](https://github.com/danielsimonjr/sciengjs/issues/248) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
 | 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | planned: ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
 | Universal model: one model of the input types, as the hub of the engine | each stage | research first, then six build phases: ranks 42 to 48 of the [roadmap file](docs/ROADMAP.md), umbrella issue [#276](https://github.com/danielsimonjr/sciengjs/issues/276) |
 
