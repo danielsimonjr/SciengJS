@@ -80,6 +80,7 @@ test("U3D accepts an exact budget and keeps vertex normals in each model", () =>
   const model = { ...cube, normals: new Float32Array(cube.positions.length).map((_, i) => (i % 3 === 2 ? 1 : 0)) };
   const bytes = writeU3d([model, model], 1);
   const exact = bytes.length / 1048576;
+  expect(() => writeU3d([model, model], exact)).not.toThrow();
   expect(writeU3d([model, model], exact)).toEqual(bytes);
   expect(() => writeU3d([model, model], exact - 1 / 1048576)).toThrow(/limit/);
   const models = blocks(Buffer.from(bytes)).filter((v) => v.type === 0xffffff3b);
