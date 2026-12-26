@@ -56,7 +56,7 @@ describe("the name dxf is an input type and an output format", () => {
 
   test("the pairs of the input type and the pairs of the output format are two sets", () => {
     expect(PAIRS.filter((pair) => pair.type === "dxf").map((pair) => pair.format)).toEqual(["svg", "png", "webp", "jpeg", "pdf", "json"]);
-    expect(PAIRS.filter((pair) => pair.format === "dxf").map((pair) => pair.type)).toEqual(["step", "iges", "brep", "stl", "glb", "usda", "usdz", "obj", "3mf", "cad"]);
+    expect(PAIRS.filter((pair) => pair.format === "dxf").map((pair) => pair.type)).toEqual(["step", "iges", "brep", "stl", "glb", "usda", "usdc", "usdz", "obj", "3mf", "cad"]);
   });
 
   test("a request from dxf to dxf rejects with E_UNSUPPORTED", async () => {
