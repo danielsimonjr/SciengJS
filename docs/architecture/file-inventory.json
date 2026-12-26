@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1022,
+  "totalFiles": 1037,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 385,
+    "build-entry": 392,
     "test-only": 5,
     "orphan": 14,
-    "test": 569,
+    "test": 577,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 404,
-    "tests": 569
+    "src": 411,
+    "tests": 577
   },
   "byPackage": {
-    "(root)": 637,
-    "@danielsimonjr/sciengjs": 385
+    "(root)": 645,
+    "@danielsimonjr/sciengjs": 392
   },
   "files": [
     {
@@ -523,7 +523,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 427
+      "loc": 430
     },
     {
       "file": "src/dataset/render.ts",
@@ -1097,7 +1097,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 133
+      "loc": 134
     },
     {
       "file": "src/ipynb/ansi.ts",
@@ -1478,6 +1478,13 @@
       "loc": 79
     },
     {
+      "file": "src/mesh/backend-pdf3d.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 48
+    },
+    {
       "file": "src/mesh/backend-ply.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1492,6 +1499,13 @@
       "loc": 44
     },
     {
+      "file": "src/mesh/backend-prc.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 27
+    },
+    {
       "file": "src/mesh/backend-stl.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1504,6 +1518,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 17
+    },
+    {
+      "file": "src/mesh/backend-u3d.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 14
     },
     {
       "file": "src/mesh/backend-usda.ts",
@@ -1608,7 +1629,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 31
+      "loc": 32
     },
     {
       "file": "src/mesh/las.ts",
@@ -1632,11 +1653,32 @@
       "loc": 144
     },
     {
+      "file": "src/mesh/pdf3d.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 90
+    },
+    {
       "file": "src/mesh/pinned-three.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
       "loc": 22
+    },
+    {
+      "file": "src/mesh/prc-bits.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 105
+    },
+    {
+      "file": "src/mesh/prc.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 292
     },
     {
       "file": "src/mesh/read-3mf.ts",
@@ -1685,7 +1727,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 129
+      "loc": 146
     },
     {
       "file": "src/mesh/section-index.ts",
@@ -1721,6 +1763,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 156
+    },
+    {
+      "file": "src/mesh/u3d.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 237
     },
     {
       "file": "src/mesh/unzip.ts",
@@ -2154,14 +2203,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 710
+      "loc": 744
     },
     {
       "file": "src/pairs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 431
+      "loc": 464
     },
     {
       "file": "src/plot/backend-html.ts",
@@ -2287,7 +2336,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 422
+      "loc": 455
     },
     {
       "file": "src/sarif.ts",
@@ -2371,14 +2420,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 39
+      "loc": 41
     },
     {
       "file": "src/structure/types.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 606
+      "loc": 612
     },
     {
       "file": "src/structure/write.ts",
@@ -3722,7 +3771,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 764
+      "loc": 778
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -4038,6 +4087,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 114
+    },
+    {
+      "file": "test/support/prc-reader.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 56
     },
     {
       "file": "test/support/private-tmp.ts",
@@ -5643,6 +5699,20 @@
       "loc": 16
     },
     {
+      "file": "test/unit/mesh-prc-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
+    },
+    {
+      "file": "test/unit/mesh-prc.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 99
+    },
+    {
       "file": "test/unit/mesh-read-3mf.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -5962,7 +6032,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 546
+      "loc": 579
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -5977,6 +6047,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 148
+    },
+    {
+      "file": "test/unit/pdf3d-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 33
+    },
+    {
+      "file": "test/unit/pdf3d.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 51
     },
     {
       "file": "test/unit/plot-control.test.ts",
@@ -6103,6 +6187,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 581
+    },
+    {
+      "file": "test/unit/ply-schema.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 37
     },
     {
       "file": "test/unit/process-group.test.ts",
@@ -6586,6 +6677,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 64
+    },
+    {
+      "file": "test/unit/u3d-render.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 37
+    },
+    {
+      "file": "test/unit/u3d.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 97
     },
     {
       "file": "test/unit/usd-corpus.test.ts",

@@ -21,3 +21,13 @@ test.skipIf(!browser)("the public PDF contains the model and its poster", async 
   expect(pdf).toContain("/Subtype /Image");
   expect(pdf).toContain("/Subtype /3D");
 }, 65000);
+
+test.skipIf(!browser)("the PRC option embeds the standalone model with its poster", async () => {
+  const options = { modelFormat: "prc" };
+  const result = await renderWithRegistry({ ...request, options }, { browser, timeoutMs: 60000 }, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
+  const standalone = await renderWithRegistry({ type: "stl", source, format: "prc" }, {}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
+  const pdf = Buffer.from(result.bytes);
+  expect(pdf.includes(standalone.bytes)).toBe(true);
+  expect(pdf.includes("/Subtype /PRC")).toBe(true);
+  expect(pdf.includes("/Subtype /Image")).toBe(true);
+}, 65000);

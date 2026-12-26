@@ -8948,6 +8948,7 @@
               "CdfEntryStructure",
               "LasHeader",
               "LasStructure",
+              "PlySummary",
               "DicomStructure",
               "CdfStructure",
               "DatasetStructure",
@@ -9064,6 +9065,7 @@
           "CdfEntryStructure",
           "LasHeader",
           "LasStructure",
+          "PlySummary",
           "DicomStructure",
           "CdfStructure",
           "DatasetStructure",
@@ -9162,6 +9164,7 @@
           "CdfEntryStructure",
           "LasHeader",
           "LasStructure",
+          "PlySummary",
           "DicomStructure",
           "CdfStructure",
           "DatasetStructure",
@@ -12128,6 +12131,7 @@
         "exports": [
           "GLB_COPIES",
           "estimateGlbBytes",
+          "checkGlbLimit",
           "readMeshOptions",
           "readCadRequest",
           "readMeshes",
@@ -12138,6 +12142,7 @@
         ],
         "functions": [
           "estimateGlbBytes",
+          "checkGlbLimit",
           "readMeshOptions",
           "readCadRequest",
           "readMeshes",
@@ -12366,6 +12371,103 @@
           "render"
         ]
       },
+      "src/mesh/backend-pdf3d.ts": {
+        "description": "backend-pdf3d module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./backend-prc.ts",
+            "imports": [
+              "prcScene"
+            ]
+          },
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ]
+          },
+          {
+            "file": "../browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "checkGlbLimit",
+              "readMeshes"
+            ]
+          },
+          {
+            "file": "./glb.ts",
+            "imports": [
+              "writeGlb"
+            ]
+          },
+          {
+            "file": "./pdf3d.ts",
+            "imports": [
+              "writePdf3d"
+            ]
+          },
+          {
+            "file": "./pinned-three.ts",
+            "imports": [
+              "pinnedThree"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "LinearUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./u3d.ts",
+            "imports": [
+              "writeU3d"
+            ]
+          },
+          {
+            "file": "./usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT"
+            ]
+          },
+          {
+            "file": "./viewer.ts",
+            "imports": [
+              "viewerPageHtml"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mesh/backend-ply.ts": {
         "description": "backend-ply module",
         "externalDependencies": [],
@@ -12459,6 +12561,63 @@
           "render"
         ]
       },
+      "src/mesh/backend-prc.ts": {
+        "description": "backend-prc module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "GlbDeps",
+              "readMeshes"
+            ]
+          },
+          {
+            "file": "./prc.ts",
+            "imports": [
+              "writePrc"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "readCad",
+              "CadProduct",
+              "LinearUnit"
+            ]
+          },
+          {
+            "file": "./usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "prcScene",
+          "render"
+        ],
+        "functions": [
+          "prcScene",
+          "render"
+        ]
+      },
       "src/mesh/backend-stl.ts": {
         "description": "Renders a CAD document or a glTF binary file to a binary STL file. The worker calls this function. STL holds no colour a",
         "externalDependencies": [],
@@ -12531,6 +12690,54 @@
             "file": "./backend-pdf.ts",
             "imports": [
               "cadDrawingSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/mesh/backend-u3d.ts": {
+        "description": "backend-u3d module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./backend-glb.ts",
+            "imports": [
+              "GlbDeps",
+              "readMeshes"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "LinearUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./u3d.ts",
+            "imports": [
+              "writeU3d"
+            ]
+          },
+          {
+            "file": "./usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT"
             ]
           }
         ],
@@ -13206,7 +13413,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 54 symbols)",
+        "description": "Package entry point for mesh (re-exports 55 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -13335,6 +13542,13 @@
             "imports": [
               "writeUsda",
               "writeUsdz"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./u3d.ts",
+            "imports": [
+              "writeU3d"
             ],
             "reExport": true
           },
@@ -13478,6 +13692,7 @@
           "write3mf",
           "writeUsda",
           "writeUsdz",
+          "writeU3d",
           "UsdOptions",
           "writeDxf",
           "DFM_DEFAULTS",
@@ -13533,6 +13748,7 @@
           "write3mf",
           "writeUsda",
           "writeUsdz",
+          "writeU3d",
           "UsdOptions",
           "writeDxf",
           "DFM_DEFAULTS",
@@ -13641,6 +13857,29 @@
           "PART_WORLD"
         ]
       },
+      "src/mesh/pdf3d.ts": {
+        "description": "pdf3d module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "writePdf3d"
+        ],
+        "interfaces": [
+          "SceneBounds"
+        ],
+        "functions": [
+          "writePdf3d"
+        ]
+      },
       "src/mesh/pinned-three.ts": {
         "description": "Reads the pinned Three.js files from the assets folder and checks the SHA-256 of each. A missing file rejects with",
         "externalDependencies": [],
@@ -13685,6 +13924,87 @@
         ],
         "functions": [
           "pinnedThree"
+        ]
+      },
+      "src/mesh/prc-bits.ts": {
+        "description": "Wire values for the binary exponents -149 through 127 of single precision inputs.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "PrcBits"
+        ],
+        "classes": [
+          "PrcBits"
+        ]
+      },
+      "src/mesh/prc.ts": {
+        "description": "prc module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "crypto",
+            "imports": [
+              "createHash"
+            ]
+          },
+          {
+            "module": "zlib",
+            "imports": [
+              "deflateSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
+            "file": "./glb.ts",
+            "imports": [
+              "DEFAULT_COLOUR",
+              "triangleGroups",
+              "TriangleGroup"
+            ]
+          },
+          {
+            "file": "./prc-bits.ts",
+            "imports": [
+              "PrcBits"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh",
+              "CadProduct"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "writePrc"
+        ],
+        "functions": [
+          "writePrc"
         ]
       },
       "src/mesh/read-3mf.ts": {
@@ -13979,7 +14299,8 @@
         "interfaces": [
           "CadFace",
           "CadMesh",
-          "MeshFile"
+          "MeshFile",
+          "CadProduct"
         ],
         "functions": [
           "readCad"
@@ -14203,6 +14524,39 @@
           "escapeAttribute",
           "threemfByteLength",
           "write3mf"
+        ]
+      },
+      "src/mesh/u3d.ts": {
+        "description": "u3d module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./finite.ts",
+            "imports": [
+              "assertFinite"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "writeU3d"
+        ],
+        "functions": [
+          "writeU3d"
         ]
       },
       "src/mesh/unzip.ts": {
@@ -18760,7 +19114,7 @@
     },
     "structure": {
       "src/structure/schemas.ts": {
-        "description": "The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the",
+        "description": "The JSON Schema (draft 2020-12) for each JSON output. PLY uses the input type as its key. Other outputs give a field `sc",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -18773,7 +19127,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.",
+        "description": "The types of the JSON output. PLY gives a summary. Each other output has a schema field.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -18831,7 +19185,8 @@
           "LasStructure",
           "DicomStructure",
           "DatasetAttribute",
-          "DatasetStructure"
+          "DatasetStructure",
+          "PlySummary"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -22804,10 +23159,13 @@
         "src/mesh/backend-json.ts",
         "src/mesh/backend-las.ts",
         "src/mesh/backend-pdf.ts",
+        "src/mesh/backend-pdf3d.ts",
         "src/mesh/backend-ply.ts",
         "src/mesh/backend-png.ts",
+        "src/mesh/backend-prc.ts",
         "src/mesh/backend-stl.ts",
         "src/mesh/backend-svg.ts",
+        "src/mesh/backend-u3d.ts",
         "src/mesh/backend-usda.ts",
         "src/mesh/backend-usdz.ts",
         "src/mesh/cad-build.ts",
@@ -22826,7 +23184,10 @@
         "src/mesh/las.ts",
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
+        "src/mesh/pdf3d.ts",
         "src/mesh/pinned-three.ts",
+        "src/mesh/prc-bits.ts",
+        "src/mesh/prc.ts",
         "src/mesh/read-3mf.ts",
         "src/mesh/read-glb.ts",
         "src/mesh/read-obj.ts",
@@ -22839,6 +23200,7 @@
         "src/mesh/structure.ts",
         "src/mesh/threemf-model.ts",
         "src/mesh/threemf.ts",
+        "src/mesh/u3d.ts",
         "src/mesh/unzip.ts",
         "src/mesh/usd.ts",
         "src/mesh/usda-mesh.ts",

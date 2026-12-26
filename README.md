@@ -267,6 +267,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `fits:png`, `fits:webp`, `fits:jpeg` | `min` | a finite number | The pixel value that draws black. The default is a percentile of the pixel values. |
 | `cad:md` | `minGap` | a finite number greater than 0 | The narrowest gap that the check accepts, in millimeters. |
 | `cad:md` | `minWall` | a finite number greater than 0 | The thinnest wall that the check accepts, in millimeters. |
+| `step:pdf3d`, `iges:pdf3d`, `brep:pdf3d`, `stl:pdf3d`, `glb:pdf3d`, `usda:pdf3d`, `usdc:pdf3d`, `usdz:pdf3d`, `obj:pdf3d`, `3mf:pdf3d`, `cad:pdf3d` | `modelFormat` | u3d or prc | The model in the PDF. The default is `u3d`. |
 | `ipynb:html`, `ipynb:pdf`, `ipynb:md` | `outputs` | true or false | Shows the stored outputs of the code cells. The default is true. With false, the result holds no output. |
 | `cad:md` | `overhang` | a finite number greater than 0 and less than 90 | The overhang angle in degrees. A face that leans more than this angle needs support. |
 | `touchstone:svg`, `touchstone:png`, `touchstone:webp`, `touchstone:jpeg`, `touchstone:pdf`, `touchstone:html`, `touchstone:json` | `params` | a string of 1 to 200 characters | The parameters to draw, with a comma between them, such as `S11,S21`. Without it, the figure shows each parameter of the view. |
@@ -331,15 +332,15 @@ These pairs take no option:
 - `newick:json`
 - `mathml:svg`, `mathml:pdf`
 - `dxf:json`
-- `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`, `brep:u3d`, `brep:pdf3d`, `brep:prc`
-- `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`, `stl:u3d`, `stl:pdf3d`, `stl:prc`
-- `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`, `glb:u3d`, `glb:pdf3d`, `glb:prc`
-- `usda:html`, `usda:glb`, `usda:stl`, `usda:usdz`, `usda:u3d`, `usda:pdf3d`, `usda:prc`
-- `usdc:html`, `usdc:glb`, `usdc:stl`, `usdc:usdz`, `usdc:u3d`, `usdc:pdf3d`, `usdc:prc`
-- `usdz:html`, `usdz:glb`, `usdz:stl`, `usdz:usda`, `usdz:u3d`, `usdz:pdf3d`, `usdz:prc`
-- `obj:html`, `obj:glb`, `obj:stl`, `obj:usda`, `obj:usdz`, `obj:u3d`, `obj:pdf3d`, `obj:prc`
+- `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`, `brep:u3d`, `brep:prc`
+- `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`, `stl:u3d`, `stl:prc`
+- `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`, `glb:u3d`, `glb:prc`
+- `usda:html`, `usda:glb`, `usda:stl`, `usda:usdz`, `usda:u3d`, `usda:prc`
+- `usdc:html`, `usdc:glb`, `usdc:stl`, `usdc:usdz`, `usdc:u3d`, `usdc:prc`
+- `usdz:html`, `usdz:glb`, `usdz:stl`, `usdz:usda`, `usdz:u3d`, `usdz:prc`
+- `obj:html`, `obj:glb`, `obj:stl`, `obj:usda`, `obj:usdz`, `obj:u3d`, `obj:prc`
 - `ply:html`, `ply:glb`, `ply:stl`, `ply:json`
-- `3mf:html`, `3mf:glb`, `3mf:stl`, `3mf:usda`, `3mf:usdz`, `3mf:u3d`, `3mf:pdf3d`, `3mf:prc`
+- `3mf:html`, `3mf:glb`, `3mf:stl`, `3mf:usda`, `3mf:usdz`, `3mf:u3d`, `3mf:prc`
 - `fits:json`
 - `dicom:json`
 - `cdf:json`
@@ -347,7 +348,7 @@ These pairs take no option:
 - `netcdf:json`
 - `hdf5:json`
 - `netcdf4:json`
-- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:u3d`, `cad:pdf3d`, `cad:prc`, `cad:json`
+- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:u3d`, `cad:prc`, `cad:json`
 - `xyz:json`
 - `pdb:json`
 - `cif:json`
@@ -1335,7 +1336,7 @@ const print = await render({ type: "3mf", source: new Uint8Array(readFileSync("p
 console.log(print.warnings);
 ```
 
-- Each type goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg` and `pdf`, with the options of an `stl` source.
+- Each type goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg` and `pdf`. The `stl` options apply.
 - A warning of a reader is a warning of each output of the file.
 - The limits are `maxSourceBytes` for the file and `maxCadFacets` for the triangles. A vertex count over three times `maxCadFacets` also rejects with `E_LIMIT`.
 - The functions `readObj` and `read3mf` of `@danielsimonjr/sciengjs/mesh` give the meshes and the warnings of a file.
@@ -1364,6 +1365,10 @@ OBJ:
 - The reader keeps the colour and the name of each base material. Each other property is ignored with one warning.
 - An extension is ignored with one warning for its namespace. A model with a required extension rejects with `E_UNSUPPORTED`.
 - An index out of range rejects with `E_INPUT` and the line in the model part. A cycle of components rejects too.
+
+### Interactive 3D PDF
+
+The experimental `pdf3d` format writes a PDF 1.6 page with an embedded U3D model by default. Set `modelFormat` to `prc` for a PDF 1.7 page with Adobe extension level 3 and a PRC 8137 model. The browser draws a poster of the same model. A viewer without 3D support shows that poster. A compatible viewer can activate the model on request. The views are isometric, front, top and right. The file has no script. This output has no PDF/E certification. The `pdf` format keeps the flat drawing.
 
 ### Experimental U3D output
 
@@ -2441,8 +2446,3 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Report a security problem as [`SECURIT
 ## Licence
 
 MIT. See [`LICENSE`](LICENSE). Each borrowed engine keeps its own licence. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists them: Graphviz (EPL-2.0), resvg (MPL-2.0) and Liberation Serif (SIL Open Font License 1.1).
-
-
-### Interactive 3D PDF
-
-The experimental `pdf3d` format writes a PDF 1.6 page with an embedded U3D model. The browser draws a poster of the same model. A viewer without 3D support shows that poster. A compatible viewer can activate the model on request. The views are isometric, front, top and right. The file has no script. This output has no PDF/E certification. The `pdf` format keeps the flat drawing.

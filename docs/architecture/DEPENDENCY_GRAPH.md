@@ -89,7 +89,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 15 files
 - **mermaid**: 15 files
-- **mesh**: 55 files
+- **mesh**: 62 files
 - **modelica**: 12 files
 - **molecule**: 13 files
 - **netcdf**: 2 files
@@ -2857,7 +2857,7 @@ The codebase is organized into the following modules:
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
-| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure, DicomStructure, CdfStructure, DatasetStructure, DatasetAttribute, CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
+| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure, PlySummary, DicomStructure, CdfStructure, DatasetStructure, DatasetAttribute, CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `SciengConfig, NetworkPolicy` | Re-export (type-only) |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
@@ -2873,7 +2873,7 @@ The codebase is organized into the following modules:
   StringSpec, STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput,
   DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer,
   DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure,
-  FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure,
+  FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure, PlySummary,
   DicomStructure, CdfStructure, DatasetStructure, DatasetAttribute, CdfVariableStructure,
   GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor,
   SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode,
@@ -3812,7 +3812,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `GlbDeps`
-- Functions: `estimateGlbBytes`, `readMeshOptions`, `readCadRequest`, `readMeshes`, `render`
+- Functions: `estimateGlbBytes`, `checkGlbLimit`, `readMeshOptions`, `readCadRequest`, `readMeshes`, `render`
 - Constants: `GLB_COPIES`
 
 ---
@@ -3885,6 +3885,30 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/backend-pdf3d.ts` - backend-pdf3d module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./backend-prc.ts` | `prcScene` | Import |
+| `../browser/input.ts` | `blockedWarnings, browserPathOf` | Import |
+| `../browser/render.ts` | `renderHtmlPage` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `checkGlbLimit, readMeshes` | Import |
+| `./glb.ts` | `writeGlb` | Import |
+| `./pdf3d.ts` | `writePdf3d` | Import |
+| `./pinned-three.ts` | `pinnedThree` | Import |
+| `./read.ts` | `LinearUnit` | Import (type-only) |
+| `./u3d.ts` | `writeU3d` | Import |
+| `./usd.ts` | `USD_METERS_PER_UNIT` | Import |
+| `./viewer.ts` | `viewerPageHtml` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/mesh/backend-ply.ts` - backend-ply module
 
 **Internal Dependencies:**
@@ -3916,6 +3940,23 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/backend-prc.ts` - backend-prc module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `GlbDeps, readMeshes` | Import |
+| `./prc.ts` | `writePrc` | Import |
+| `./read.ts` | `readCad, CadProduct, LinearUnit` | Import |
+| `./usd.ts` | `USD_METERS_PER_UNIT` | Import |
+
+**Exports:**
+- Functions: `prcScene`, `render`
+
+---
+
 ### `src/mesh/backend-stl.ts` - Renders a CAD document or a glTF binary file to a binary STL file. The worker calls this function. STL holds no colour a
 
 **Internal Dependencies:**
@@ -3940,6 +3981,22 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `GlbDeps` | Import (type-only) |
 | `./backend-pdf.ts` | `cadDrawingSvg` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/mesh/backend-u3d.ts` - backend-u3d module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./backend-glb.ts` | `GlbDeps, readMeshes` | Import |
+| `./read.ts` | `LinearUnit` | Import (type-only) |
+| `./u3d.ts` | `writeU3d` | Import |
+| `./usd.ts` | `USD_METERS_PER_UNIT` | Import |
 
 **Exports:**
 - Functions: `render`
@@ -4161,7 +4218,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 54 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 55 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4183,6 +4240,7 @@ The codebase is organized into the following modules:
 | `./stl.ts` | `writeStl` | Re-export |
 | `./threemf.ts` | `write3mf` | Re-export |
 | `./usd.ts` | `writeUsda, writeUsdz` | Re-export |
+| `./u3d.ts` | `writeU3d` | Re-export |
 | `./usd.ts` | `UsdOptions` | Re-export (type-only) |
 | `./dxf.ts` | `writeDxf` | Re-export |
 | `./dfm.ts` | `DFM_DEFAULTS, supportArea, writeDfmReport` | Re-export |
@@ -4203,11 +4261,12 @@ The codebase is organized into the following modules:
   ```text
   readCad, readStl, readGlb, readObj, readPly, PlyFile, read3mf, readUsdc, readUsda, UsdaResult,
   readUsdz, ThreeMfLimits, CadFormat, CadFace, CadMesh, LinearUnit, MeshFile, writeGlb,
-  readMeshOptions, writeStl, write3mf, writeUsda, writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS,
-  supportArea, writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS,
-  MAX_SEGMENTS, MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad, drawCadViews,
-  drawMeshes, measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize,
-  CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad, solidNodes, molecule
+  readMeshOptions, writeStl, write3mf, writeUsda, writeUsdz, writeU3d, UsdOptions, writeDxf,
+  DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument,
+  DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad,
+  drawCadViews, drawMeshes, measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing,
+  CadMeasures, CadSize, CadViews, ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad,
+  solidNodes, molecule
   ```
 
 
@@ -4249,6 +4308,19 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/pdf3d.ts` - pdf3d module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Interfaces: `SceneBounds`
+- Functions: `writePdf3d`
+
+---
+
 ### `src/mesh/pinned-three.ts` - Reads the pinned Three.js files from the assets folder and checks the SHA-256 of each. A missing file rejects with
 
 **Node.js Built-in Dependencies:**
@@ -4266,6 +4338,40 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `pinnedThree`
+
+---
+
+### `src/mesh/prc-bits.ts` - Wire values for the binary exponents -149 through 127 of single precision inputs.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Classes: `PrcBits`
+
+---
+
+### `src/mesh/prc.ts` - prc module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `crypto` | `createHash` |
+| `zlib` | `deflateSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./finite.ts` | `assertFinite` | Import |
+| `./glb.ts` | `DEFAULT_COLOUR, triangleGroups, TriangleGroup` | Import |
+| `./prc-bits.ts` | `PrcBits` | Import |
+| `./read.ts` | `CadMesh, CadProduct` | Import (type-only) |
+
+**Exports:**
+- Functions: `writePrc`
 
 ---
 
@@ -4371,7 +4477,7 @@ The codebase is organized into the following modules:
 | `./file-unit.ts` | `checkFileUnit` | Import |
 
 **Exports:**
-- Interfaces: `CadFace`, `CadMesh`, `MeshFile`
+- Interfaces: `CadFace`, `CadMesh`, `MeshFile`, `CadProduct`
 - Types: `CadFormat`, `LinearUnit`
 - Functions: `readCad`
 - Constants: `MESH_NAME_MAX`
@@ -4451,6 +4557,20 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `escapeAttribute`, `threemfByteLength`, `write3mf`
+
+---
+
+### `src/mesh/u3d.ts` - u3d module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./finite.ts` | `assertFinite` | Import |
+| `./read.ts` | `CadMesh` | Import (type-only) |
+
+**Exports:**
+- Functions: `writeU3d`
 
 ---
 
@@ -5880,14 +6000,14 @@ The codebase is organized into the following modules:
 
 ## Structure Dependencies
 
-### `src/structure/schemas.ts` - The JSON Schema (draft 2020-12) of each structure output, by the value of its field `schema`. The package ships the
+### `src/structure/schemas.ts` - The JSON Schema (draft 2020-12) for each JSON output. PLY uses the input type as its key. Other outputs give a field `sc
 
 **Exports:**
 - Constants: `STRUCTURE_SCHEMAS`
 
 ---
 
-### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.
+### `src/structure/types.ts` - The types of the JSON output. PLY gives a summary. Each other output has a schema field.
 
 **Exports:**
 - Interfaces:
@@ -5901,7 +6021,7 @@ The codebase is organized into the following modules:
   MapStructure, DecisionNode, DecisionEdge, DecisionInput, DecisionOutput, DecisionRule,
   DecisionTable, DecisionStructure, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure,
   DrawingLayer, DrawingBox, DrawingKindCount, DrawingStructure, LasHeader, LasStructure,
-  DicomStructure, DatasetAttribute, DatasetStructure
+  DicomStructure, DatasetAttribute, DatasetStructure, PlySummary
   ```
 
 - Types: `Structure`
@@ -7116,26 +7236,26 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 186 files |
-| `src/worker/protocol` | 4 files | 121 files |
+| `src/errors` | 0 files | 192 files |
+| `src/worker/protocol` | 4 files | 124 files |
 | `src/graph/text` | 1 file | 72 files |
 | `src/check/stages` | 48 files | 2 files |
 | `src/svg/safe` | 1 file | 48 files |
 | `src/diagnostics` | 1 file | 30 files |
 | `src/mermaid/browser` | 6 files | 25 files |
 | `src/options` | 15 files | 16 files |
+| `src/mesh/backend-glb` | 14 files | 15 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
 | `src/graph/backend-png` | 8 files | 19 files |
+| `src/mesh/read` | 3 files | 24 files |
 | `src/structure/types` | 0 files | 27 files |
-| `src/mesh/backend-glb` | 14 files | 12 files |
 | `src/structure/write` | 3 files | 22 files |
 | `src/graph/dot` | 7 files | 16 files |
+| `src/mesh/index` | 23 files | 0 files |
 | `src/nesting` | 1 file | 22 files |
-| `src/mesh/index` | 22 files | 0 files |
-| `src/mesh/read` | 3 files | 19 files |
-| `src/browser/render` | 12 files | 9 files |
+| `src/browser/render` | 12 files | 10 files |
+| `src/browser/input` | 1 file | 20 files |
 | `src/xml/strict` | 3 files | 18 files |
-| `src/browser/input` | 1 file | 19 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/fits/content` | 13 files | 3 files |
 | `src/mermaid/common` | 4 files | 12 files |
@@ -7149,13 +7269,13 @@ The codebase is organized into the following modules:
 | `src/geojson/reader` | 2 files | 11 files |
 | `src/index` | 10 files | 3 files |
 | `src/markdown/blocks` | 11 files | 2 files |
+| `src/mesh/backend-pdf3d` | 13 files | 0 files |
 | `src/network/render` | 7 files | 6 files |
 | `src/types` | 3 files | 10 files |
 | `src/cmmn/model` | 5 files | 7 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
 | `src/geojson/render` | 7 files | 5 files |
-| `src/ipynb/document` | 10 files | 2 files |
 
 ---
 
@@ -7431,9 +7551,9 @@ graph TD
         N175[backend-json]
         N176[backend-las]
         N177[backend-pdf]
-        N178[backend-ply]
-        N179[backend-png]
-        N180[...45 more]
+        N178[backend-pdf3d]
+        N179[backend-ply]
+        N180[...52 more]
     end
 
     subgraph Modelica
@@ -7717,17 +7837,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1022 |
+| Total Source Files | 1037 |
 | Subsystems | 43 |
-| Total Lines of Code | 149237 |
-| Total Exports | 3127 |
-| Total Re-exports | 857 |
-| Total Classes | 18 |
-| Total Interfaces | 516 |
-| Total Functions | 1118 |
+| Total Lines of Code | 150677 |
+| Total Exports | 3143 |
+| Total Re-exports | 859 |
+| Total Classes | 19 |
+| Total Interfaces | 519 |
+| Total Functions | 1128 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
-| Type-only Imports | 389 |
+| Type-only Imports | 397 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 5 |
 | Files in Runtime Cycles | 0 |

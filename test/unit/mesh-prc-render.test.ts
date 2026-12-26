@@ -14,6 +14,7 @@ test("each PRC input pairs the file structure UUID with the root occurrence", as
     ["obj", "obj/quads-groups.obj", 2, 3],
     ["3mf", "3mf/assembly-inch.3mf", 3, 4],
     ["usda", "usda/colours.usda", 2, 3],
+    ["usdc", "usdc/box-quads.usdc", 1, 1],
     ["usdz", "usdz/box.usdz", 1, 1],
   ] as const) {
     const data = readFileSync(new URL("../corpus/" + file, import.meta.url));
