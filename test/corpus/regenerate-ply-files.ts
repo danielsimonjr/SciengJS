@@ -43,3 +43,7 @@ for (const little of [true, false]) {
   write(order, out);
   if (little) write("bad/short", out.slice(0, -1));
 }
+// The SVG drawing stage needs a closed surface with outward face normals.
+write("tetrahedron", header.replace("an original square", "a closed solid").replace("face 1", "face 4")
+  + rows.replace("128 128 128 0 0 1", "128 128 128 1 0 0")
+  + "3 0 2 1\n3 0 1 3\n3 1 2 3\n3 2 0 3\n");
