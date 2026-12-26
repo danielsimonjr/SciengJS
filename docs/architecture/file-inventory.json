@@ -2840,7 +2840,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 45
+      "loc": 49
     },
     {
       "file": "test/corpus/regenerate-scxml.ts",

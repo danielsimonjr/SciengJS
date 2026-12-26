@@ -446,7 +446,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-network.ts` | (root) | tests | test | 25 |
 | `test/corpus/regenerate-newick.ts` | (root) | tests | test | 22 |
 | `test/corpus/regenerate-obj-3mf-files.ts` | (root) | tests | test | 29 |
-| `test/corpus/regenerate-ply-files.ts` | (root) | tests | test | 45 |
+| `test/corpus/regenerate-ply-files.ts` | (root) | tests | test | 49 |
 | `test/corpus/regenerate-scxml.ts` | (root) | tests | test | 16 |
 | `test/corpus/regenerate-sysml.ts` | (root) | tests | test | 46 |
 | `test/corpus/regenerate-table.ts` | (root) | tests | test | 21 |

@@ -1692,8 +1692,8 @@
       "id": "mf-212",
       "file": "src/mesh/backend-glb.ts",
       "test": "test/unit/obj-3mf-render.test.ts",
-      "original": "    warnings.push(...file.warnings);\n",
-      "replacement": "\n",
+      "original": "    warnings.push(...file.warnings);\n    meshes = file.meshes;",
+      "replacement": "    meshes = file.meshes;",
       "equivalent": null
     },
     {
