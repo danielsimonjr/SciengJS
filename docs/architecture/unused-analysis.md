@@ -110,6 +110,7 @@ No other file imports these names, but their own module uses them.
 - `src/browser/processes.ts`: `ProcStat`
 - `src/browser/profile.ts`: `UnreadableRecord`
 - `src/browser/render.ts`: `CaptureTimeoutFacts`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `PortWait`, `REMOVE_PEER_INTERFACES`, `RenderDeps`, `ScreenshotRequest`, `StepRecord`
+- `src/cdf/compression.ts`: `MAX_EXPANDED_BYTES`
 - `src/check/stages.ts`: `CheckLimits`
 - `src/chem/draw.ts`: `ChemCanvas`
 - `src/chem/sdf-draw.ts`: `SdfGridCell`
@@ -147,7 +148,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/threemf-model.ts`: `THREEMF_CORE_NAMESPACE`
 - `src/mesh/threemf.ts`: `escapeAttribute`
 - `src/mesh/unzip.ts`: `ZipDirectoryEntry`
-- `src/mesh/usda-parse.ts`: `MAX_USDA_OPS`, `UsdaArray`, `UsdaLayer`, `UsdaOp`, `UsdaOpOrder`, `UsdaPrimType`
+- `src/mesh/usda-parse.ts`: `MAX_USDA_OPS`, `UsdaArray`, `UsdaOp`, `UsdaOpOrder`, `UsdaPrimType`
 - `src/mesh/usda-tokens.ts`: `UsdaTokenKind`
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
