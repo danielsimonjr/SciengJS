@@ -10,6 +10,7 @@ const bytes = (name: string) => new Uint8Array(readFileSync(new URL("../corpus/n
 
 for (const [name, entry] of Object.entries(expected)) {
   test(name + " matches the official netCDF library writer", () => {
+    expect(() => readNetcdf(bytes(name))).not.toThrow();
     const file = readNetcdf(bytes(name));
     expect(file.header.format).toBe(entry.format);
     expect(file.header.variables).toHaveLength(entry.variables);
@@ -24,6 +25,7 @@ for (const [name, entry] of Object.entries(expected)) {
     expect(values("temperature")).toEqual([280, NaN, 300]);
     expect(values("x")).toEqual([4, 5, 6]);
     expect(values("grid", 9)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    for (const array of file.variables) expect(() => array.value(0)).not.toThrow();
     for (const variable of file.variables.filter((v) => v.name.startsWith("type"))) expect(values(variable.name)).toEqual([10, 20, 30]);
     expect(file.variables.some((v) => v.name === "code")).toBe(false);
   });
@@ -53,4 +55,30 @@ test("the worker gives the header, a labeled plot, a plane and check mode", asyn
   expect([...plane.bytes.subarray(16, 24)]).toEqual([0, 0, 0, 3, 0, 0, 0, 3]);
   expect(await checkSource("netcdf", source, settings)).toEqual([]);
   expect((await checkSource("netcdf", source.subarray(0, 16), settings))[0]?.code).toBe("E_INPUT");
+});
+
+test("wide counts, bad names, missing values and offset views", () => {
+  const wide = bytes("classic5.nc");
+  wide.fill(255, 4, 12);
+  expect(() => readNetcdf(wide)).toThrow(/exact integer range/);
+  const file = bytes("single.nc");
+  file[20] = 0;
+  expect(() => readNetcdf(file)).toThrow(/name/);
+  const clean = bytes("single.nc");
+  const padded = new Uint8Array(clean.length + 12);
+  padded.set(clean, 4);
+  padded[4 + 84] = 129;
+  expect(() => readNetcdf(padded.subarray(4, -8))).not.toThrow();
+  expect(readNetcdf(padded.subarray(4, -8)).variables[0]!.value(0)).toBeNaN();
+});
+
+test("forged offsets, absent-list counts and a second unlimited dimension reject", () => {
+  for (const [at, n] of [[32, 1], [76, 7], [80, 85]] as const) {
+    const file = bytes("single.nc");
+    new DataView(file.buffer).setUint32(at, n);
+    expect(() => readNetcdf(file)).toThrow();
+  }
+  const file = bytes("classic1.nc");
+  new DataView(file.buffer).setUint32(36, 0);
+  expect(() => readNetcdf(file)).toThrow(/unlimited/);
 });

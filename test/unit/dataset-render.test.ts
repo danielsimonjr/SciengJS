@@ -9,6 +9,7 @@ const run = (format: "png" | "svg", options = {}, variables = [axis, grid]) =>
   renderDataset({ type: "fits", source: new Uint8Array(), format, options, settings: testSettings() }, variables, []);
 
 test("the plot uses the coordinate, axis titles and selected row", async () => {
+  await expect(run("svg", { slice: 1 })).resolves.toMatchObject({ warnings: ["the plot omits 1 missing point(s)"] });
   const out = await run("svg", { slice: 1 });
   const text = new TextDecoder().decode(out.bytes);
   expect(text).toContain("Heat (K)");
@@ -31,4 +32,11 @@ test("invalid options, slice, coordinate and dimensions reject", async () => {
   }
   await expect(run("png", { x: "x" })).rejects.toMatchObject({ code: "E_INPUT" });
   await expect(run("svg", {}, [{ ...grid, shape: [100001] }])).rejects.toMatchObject({ code: "E_LIMIT" });
+});
+
+test("a constant plane distinguishes a finite value from a missing pixel", async () => {
+  const plane = { ...grid, shape: [1, 2], value: (index: number) => index === 0 ? 20 : NaN };
+  const out = await run("png", {}, [plane]);
+  expect([...inflateSync(out.bytes.subarray(41, -16))]).toEqual([0, 0, 255, 0, 0, 0, 0]);
+  await expect(run("png", { slice: 1 }, [plane])).rejects.toThrow("slice must be");
 });
