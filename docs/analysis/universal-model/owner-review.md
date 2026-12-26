@@ -4,6 +4,9 @@ This worksheet supports [issue 270](https://github.com/danielsimonjr/SciengJS/is
 It records no signature. The [plan](../../superpowers/plans/2026-12-17-universal-model-plan.md#signatures)
 gives the rules for each act of the owner.
 
+The [P1 decision](signatures/kill.md) accepts chat approval for the core phase only.
+Use the following checks for the work after P1.
+
 ## Independent review (Q23)
 
 Keep the evidence of access in the repository settings. Keep credentials and private keys out of the review.
@@ -15,7 +18,7 @@ Keep the evidence of access in the repository settings. Keep credentials and pri
 5. Restrict changes of `v*` tags to the owner. Block changes and deletion of `model-snapshot-*` tags. For creation, check the identity of the approved workflow on `main` and require an owner review of its environment. A general exception for an app cannot identify one workflow. Test that a job in another workflow cannot create a tag. Check that a skipped run cannot leave a gap in the history.
 6. Check the `npm` environment of `release.yml`. Require the owner as reviewer. Permit only tags that match `v*`. For trusted publishing, verify the same environment and workflow at the registry. Check that releases are immutable or that only the release workflow can write the release and its assets.
 7. List the installed apps and their permissions for the owner. Check that no app can write settings, environments, secrets or workflows. Check that no deploy key has write access. Verify the checks, the tags and the releases with the access of the lead.
-8. Record the results and any missing controls. Before P1 the owner verifies the controls and merges the separate signature pull request. The lead cannot merge that request.
+8. Record the results and any missing controls. After P1 the owner verifies the controls and merges each separate signature pull request. The lead cannot merge that request.
 
 ### Required pull request checks
 

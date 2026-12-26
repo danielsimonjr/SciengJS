@@ -1,6 +1,6 @@
 # Decision record: the structure of the universal model
 
-**Status:** The owner accepted the record on 2026-12-17. Round 10 of [#296](https://github.com/danielsimonjr/sciengjs/issues/296) meets the stop rule of Q13. The five reviews found 0 critical, 0 high, 9 medium and 7 low findings. Each review confirmed the change for I9-01. The owner accepted the defaults of Q15, Q16 and Q22. P1 waits for the owner controls of Q23 and the signature of the kill criterion. The section "History" lists each change. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
+**Status:** The owner accepted the record on 2026-12-17. Round 10 of [#296](https://github.com/danielsimonjr/sciengjs/issues/296) meets the stop rule of Q13. The five reviews found 0 critical, 0 high, 9 medium and 7 low findings. Each review confirmed the change for I9-01. The owner accepted the defaults of Q15, Q16 and Q22. The owner approved P1 in chat. The separate account requirement resumes after P1. The section "History" lists each change. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
 
 **Research issue:** [#269](https://github.com/danielsimonjr/sciengjs/issues/269). **Adversarial review:** [#278](https://github.com/danielsimonjr/sciengjs/issues/278). **Specification:** [`../../superpowers/specs/2026-12-17-universal-model-research.md`](../../superpowers/specs/2026-12-17-universal-model-research.md). **Plan:** [`../../superpowers/plans/2026-12-17-universal-model-plan.md`](../../superpowers/plans/2026-12-17-universal-model-plan.md).
 
@@ -935,7 +935,7 @@ The example has no `losses` and no `request`, because a writer omits an empty li
 
 - **Who writes the model:** the owner decided on 2026-12-17. People, model hosts and tools write the model. Thus the text form must stay readable, and the container form holds large arrays.
 - **A specification apart from the engine:** the owner decided on 2026-12-17. A separate specification does not come before phase P6. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
-- **Owner decisions.** The owner accepted the defaults of Q15, Q16 and Q22. The owner must still set up the controls of Q23. Q15 replaces the default of Q3. The other lead defaults stay as in the challenge register.
+- **Owner decisions.** The owner accepted the defaults of Q15, Q16 and Q22. The controls of Q23 apply after P1. Q15 replaces the default of Q3. The other lead defaults stay as in the challenge register.
 
 ## Open risks
 
@@ -1006,7 +1006,7 @@ No current schema holds levels, the container form, loss records, embedded sourc
 
 ## Next step
 
-The owner accepted the defaults of Q15, Q16 and Q22. The owner must still set up the controls of Q23. The owner signs the kill criterion in `signatures/kill.md` before P1 starts. Phase P1 then starts with the design of the core in the design file, in its own commit. After P1, the plan gives this order. The second fit check, the security gates and the risky slice come first. The pilot, the go or no-go and the core freeze follow.
+The owner accepted the defaults of Q15, Q16 and Q22. The controls of Q23 apply after P1. The file [kill.md](signatures/kill.md) records the P1 approval and the stop criteria. Phase P1 then starts with the design of the core in the design file, in its own commit. After P1, the plan gives this order. The second fit check, the security gates and the risky slice come first. The pilot, the go or no-go and the core freeze follow.
 
 ## History
 
