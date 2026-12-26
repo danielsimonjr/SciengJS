@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
- * The package ships the same thirteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.
+ * The package ships the same fourteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the thirteen schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the fourteen schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -380,7 +380,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure | DatasetStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -532,4 +532,22 @@ export interface DrawingStructure {
   skipped: DrawingKindCount[];
   /** The box of the geometry of each layer, after the block expansion. A drawing with no geometry has none. */
   bounds?: DrawingBox;
+}
+
+/** A dataset attribute. A large integer or a number that is not finite uses text. */
+export interface DatasetAttribute {
+  name: string;
+  type: string;
+  values: (string | number)[];
+}
+
+/** The dataset schema gives the dimensions, variables and attributes of a file without its data arrays. */
+export interface DatasetStructure {
+  schema: "dataset";
+  version: 1;
+  source: "netcdf" | "hdf5" | "netcdf4";
+  format: string;
+  dimensions: { name: string; length: number; unlimited: boolean }[];
+  attributes: DatasetAttribute[];
+  variables: { name: string; type: string; dimensions: string[]; shape: number[]; attributes: DatasetAttribute[] }[];
 }
