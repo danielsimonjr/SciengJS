@@ -285,6 +285,8 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "usdc:glb": [],
   "usdc:stl": [],
   "usdc:usdz": [],
+  "usdc:u3d": [],
+  "usdc:pdf3d": [],
   "usdc:dxf": ["z"],
   "usdc:svg": ["title"],
   "usdc:pdf": ["title"],

@@ -278,6 +278,8 @@ export const DEFAULT_REGISTRY: Registry = {
   "usdc:stl": { backend: "mesh/usdc+stl", moduleUrl: backendUrl("mesh/backend-stl") },
   "usdc:html": { backend: "mesh/usdc+viewer", moduleUrl: backendUrl("mesh/backend-html") },
   "usdc:usdz": { backend: "mesh/usdc+usdz", moduleUrl: backendUrl("mesh/backend-usdz") },
+  "usdc:u3d": { backend: "mesh/usdc+u3d", moduleUrl: backendUrl("mesh/backend-u3d") },
+  "usdc:pdf3d": { backend: "mesh/usdc+pdf3d/browser/chromium", moduleUrl: backendUrl("mesh/backend-pdf3d") },
   "usdc:dxf": { backend: "mesh/usdc+manifold+dxf", moduleUrl: backendUrl("mesh/backend-dxf") },
   "usdc:png": { backend: "mesh/usdc+viewer+browser/chromium", moduleUrl: backendUrl("mesh/backend-png") },
   "usdc:svg": { backend: "mesh/usdc+manifold+drawing", moduleUrl: backendUrl("mesh/backend-svg") },

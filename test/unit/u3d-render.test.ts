@@ -14,6 +14,7 @@ const sources = {
   obj: "obj/box.obj",
   cad: "cad/plate-bore.json",
   usda: "usda/box-quads.usda",
+  usdc: "usdc/box-quads.usdc",
   usdz: "usdz/box.usdz",
 };
 

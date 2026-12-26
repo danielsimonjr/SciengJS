@@ -292,6 +292,8 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "usdc", format: "glb", stage: "mesh" },
   { type: "usdc", format: "stl", stage: "mesh" },
   { type: "usdc", format: "usdz", stage: "mesh" },
+  { type: "usdc", format: "u3d", stage: "mesh" },
+  { type: "usdc", format: "pdf3d", stage: "browser" },
   { type: "usdc", format: "dxf", stage: "mesh" },
   { type: "usdc", format: "svg", stage: "mesh" },
   { type: "usdc", format: "pdf", stage: "browser" },

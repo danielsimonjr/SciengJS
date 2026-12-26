@@ -502,6 +502,8 @@ export const OPTION_TABLE = freezeDeep({
   "usdc:glb": NONE,
   "usdc:stl": NONE,
   "usdc:usdz": NONE,
+  "usdc:u3d": NONE,
+  "usdc:pdf3d": NONE,
   "usdc:dxf": { z: Z },
   "usdc:svg": DRAWING,
   "usdc:pdf": DRAWING,
