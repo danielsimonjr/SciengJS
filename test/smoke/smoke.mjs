@@ -88,6 +88,7 @@ try {
   const noWasmUrl = pathToFileURL(noWasmFolder).href + "/";
 
   // The mesh check reads a BREP sample of the corpus. The tarball does not hold the corpus, so the sample goes into the app folder.
+  copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -106,6 +107,11 @@ const plot = await import("@danielsimonjr/sciengjs/plot");
 if (typeof plot.bode !== "function" || typeof plot.rootLocus !== "function") throw new Error("the plot subpath did not load");
 const mesh = await import("@danielsimonjr/sciengjs/mesh");
 if (typeof mesh.readCad !== "function" || typeof mesh.writeGlb !== "function") throw new Error("the mesh subpath did not load");
+for (const type of ["netcdf4", "hdf5"]) {
+  const header = await render({ type, source: readFileSync("example.nc"), format: "json" });
+  const first = JSON.parse(new TextDecoder().decode(header.bytes)).variables[0];
+  if (first.name !== "temperature" || first.dimensions.join(",") !== "row,column") throw new Error(type + " lost dimension names");
+}
 const brep = new Uint8Array(readFileSync(new URL("./cylinder1.brep", import.meta.url)));
 const glb = await render({ type: "brep", source: brep, format: "glb" }, {});
 const glbView = new DataView(glb.bytes.buffer, glb.bytes.byteOffset, glb.bytes.byteLength);

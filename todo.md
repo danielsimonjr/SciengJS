@@ -1,5 +1,8 @@
 # TODO
 
+- [x] HDF5 and netCDF-4 (issue 254). The TypeScript reader gives a dataset header, a plot or a plane of a numeric array.
+- five-axis (HDF5). Speed: one walk of each index. Stability: tests cover four versions of the superblock. Reliability: the corpus uses the HDF5 and netCDF writers. Security: the reader rejects cycles and limits chunk sizes. Maintainability: both inputs use the same reader.
+
 - [x] Release 1.3.4. The release holds one fixed entry: the browser stage on Windows makes no failed logon. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.4 and `check:installed` passes.
 
 - [x] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.

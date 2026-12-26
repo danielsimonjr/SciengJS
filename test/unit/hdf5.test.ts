@@ -25,7 +25,7 @@ test("netCDF-4 dimension scales name the axes of the variable", () => {
   expect(variable.value(11)).toBe(11);
 });
 test("HDF5 rejects cycles, external links, unknown filters and over-budget chunks", () => {
-  expect(() => readHdf5(load("cycle.h5"))).toThrow(/cycle/);
+  expect(() => readHdf5(load("cycle.h5"))).toThrow(/object cycle/);
   expect(() => readHdf5(load("external.h5"))).toThrow(/link/);
   expect(() => readHdf5(load("filter.h5"))).toThrow(/filter/);
   expect(() => readHdf5(load("v2.h5"), 0)).toThrow(/limit/);
@@ -49,4 +49,32 @@ test("HDF5 reads the version 1 superblock and both fixed and single chunk addres
     expect(variable.value(10)).toBe(10);
     expect(() => variable.value(12)).toThrow(/index/);
   }
+});
+
+test("HDF5 checks the compressed payload, record offsets and fixed array index", () => {
+  const bytes = load("v3.h5");
+  const header = bytes.indexOf("FAHD");
+  const index = bytes.indexOf("FADB");
+  const data = Number(bytes.readBigUInt64LE(index + 14));
+  for (const offset of [header, index, index + 6, data]) {
+    const bad = Buffer.from(bytes);
+    bad[offset] ^= 255;
+    expect(() => readHdf5(bad)).toThrow(/HDF5/);
+  }
+  const legacy = load("v0.h5");
+  const tree = legacy.indexOf("TREE");
+  legacy[tree + 5] = 1;
+  legacy.writeBigUInt64LE(BigInt(tree), tree + 32);
+  expect(() => readHdf5(legacy)).toThrow(/cycle/);
+});
+
+test("the chunk reader charges all chunks to the same budget", () => {
+  const source = load("v2.h5");
+  expect(() => readHdf5(source, 15 / 1048576)).toThrow(/limit/);
+});
+
+test("the superblock cannot claim more bytes than the file contains", () => {
+  const source = load("v2.h5");
+  source.writeBigUInt64LE(BigInt(source.length + 1), 28);
+  expect(() => readHdf5(source)).toThrow(/file length/);
 });

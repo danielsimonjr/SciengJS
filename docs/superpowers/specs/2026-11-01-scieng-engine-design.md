@@ -4525,7 +4525,7 @@ The storage can be compact, contiguous or in chunks with a version 1 B-tree, one
 The filters are shuffle and deflate. A filter mask can omit a filter for one chunk.
 For netCDF-4, the attributes `_Netcdf4Dimid` and `_Netcdf4Coordinates` give the dimension names.
 The subset excludes external links and files, virtual data, dense links, other filters and other chunk indices.
-The reader opens no file and loads no filter. It does not verify the metadata checksums.
+The reader opens no file and loads no filter. The reader does not verify the metadata checksums.
 
 The reader checks each address and size before use. The depth limit is 32 for groups and 16 for indices.
 The limits are 4096 objects, 65536 messages, links or chunks, 10 dimensions per dataset and 16 MiB per chunk.

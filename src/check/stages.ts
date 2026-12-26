@@ -4,6 +4,8 @@ import type { InputType } from "../types.ts";
 
 /** The limits of the stages that a check reads from the configuration. */
 export interface CheckLimits {
+  /** The allocation limit of a check, in MiB. */
+  maxMemoryMb?: number;
   /** The cap of the length of one math source, in characters. */
   maxMathChars: number;
   /** The cap of the sum of the \ce and \pu argument lengths of one math source, in characters. */
@@ -15,10 +17,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "netcdf", "usda", "usdz"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "netcdf", "hdf5", "netcdf4", "usda", "usdz"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf" | "netcdf" | "usdz";
+type ByteCheckedType = "fits" | "cdf" | "netcdf" | "hdf5" | "netcdf4" | "usdz";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -252,7 +254,13 @@ const checkUsdzSource: ByteCheck = async (source, limits, findings) => {
   findings.warnings.push(...readUsdz(source, limits.maxCadFacets).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, netcdf: checkNetcdfSource, usdz: checkUsdzSource };
+/** Checks the object graph, filters and data locations of an HDF5 source. */
+const checkHdf: ByteCheck = async (source, limits, findings) => {
+  const { readHdf5 } = await import("../hdf5/reader.ts");
+  findings.warnings.push(...readHdf5(source, limits.maxMemoryMb).warnings);
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdz: checkUsdzSource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {
