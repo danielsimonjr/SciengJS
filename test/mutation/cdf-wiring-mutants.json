@@ -132,8 +132,8 @@
       "id": "cw-17",
       "file": "src/check/stages.ts",
       "test": "test/unit/cdf-backends.test.ts",
-      "original": "const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource };",
-      "replacement": "const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkFitsSource, usdz: checkUsdzSource, ply: checkPlySource };",
+      "original": "const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource };",
+      "replacement": "const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkFitsSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource };",
       "equivalent": null
     },
     {

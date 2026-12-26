@@ -464,6 +464,17 @@ const fitsImagePng = await render({ type: "fits", source: fitsTable, format: "pn
 if (fitsImagePng.backend !== "fits/png") throw new Error("fits to png with no hdu did not draw the first image");
 const fitsTableJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsTable, format: "json" }, {})).bytes));
 if (JSON.stringify(fitsTableJson.units[1].columns) !== '[{"name":"STEP","format":"B"},{"name":"LEVEL","format":"I","unit":"adu"}]') throw new Error("fits to json returned the columns " + JSON.stringify(fitsTableJson.units[1].columns));
+const las = new Uint8Array(247);
+const lasView = new DataView(las.buffer);
+las.set([76, 65, 83, 70]);
+las.set([1, 2], 24);
+lasView.setUint16(94, 227, true);
+lasView.setUint32(96, 227, true);
+lasView.setUint16(105, 20, true);
+lasView.setUint32(107, 1, true);
+for (const at of [131, 139, 147]) lasView.setFloat64(at, 1, true);
+const lasOutput = await render({ type: "las", source: las, format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(lasOutput.bytes)).pointCount !== 1) throw new Error("the LAS point count is wrong");
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.

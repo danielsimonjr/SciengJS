@@ -4,6 +4,7 @@ import { writeGlb } from "./glb.ts";
 import { buildCad } from "./cad-build.ts";
 import { parseCadDocument, type CadDocument } from "./cad-document.ts";
 import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit, type MeshFile } from "./read.ts";
+import { lasPoints } from "./las.ts";
 import { read3mf } from "./read-3mf.ts";
 import { readGlb } from "./read-glb.ts";
 import { readPlyRequest } from "./backend-ply.ts";
@@ -117,6 +118,8 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
     const file = readPlyRequest(request);
     warnings.push(...file.warnings);
     meshes = [file.mesh];
+  } else if (request.type === "las") {
+    meshes = [lasPoints(request.source, request.options, request.settings.maxMemoryMb, warnings)];
   } else if (USD_SOURCE_TYPES.includes(request.type)) {
     meshes = readUsdRequest(request, warnings);
   } else if (Object.hasOwn(FILE_READERS, request.type)) {

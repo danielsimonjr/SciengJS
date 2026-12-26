@@ -1764,16 +1764,16 @@
       "id": "mf-221",
       "file": "src/types.ts",
       "test": "test/unit/obj-3mf-render.test.ts",
-      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\"];",
-      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"ply\", \"usdz\", \"fits\", \"cdf\"];",
+      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\"];",
+      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\"];",
       "equivalent": null
     },
     {
       "id": "mf-222",
       "file": "src/types.ts",
       "test": "test/unit/obj-3mf-render.test.ts",
-      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\"];",
-      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"obj\"];",
+      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\"];",
+      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\", \"obj\"];",
       "equivalent": null
     },
     {

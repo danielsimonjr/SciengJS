@@ -15,10 +15,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz", "ply"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz", "ply", "las"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf" | "usdz" | "ply";
+type ByteCheckedType = "fits" | "cdf" | "usdz" | "ply" | "las";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -234,6 +234,12 @@ const checkUsdaSource: StageCheck = async (source, limits, findings) => {
   const { readUsda } = await import("../mesh/usda-mesh.ts");
   findings.warnings.push(...readUsda(source, limits.maxCadFacets).warnings);
 };
+/** Checks LAS record boundaries without any point allocation. */
+const checkLasSource: ByteCheck = async source => {
+  const { lasHeader } = await import("../mesh/las.ts");
+  lasHeader(source);
+};
+
 /** The reader of the CDF stage reads the records and the index of each variable. It reads no value of a variable and stops at the first fault. */
 const checkCdfSource: ByteCheck = async (source, _limits, findings) => {
   const { readCdf } = await import("../cdf/records.ts");
@@ -252,7 +258,7 @@ const checkPlySource: ByteCheck = async (source, limits, findings) => {
   findings.warnings.push(...readPly(source, limits.maxCadFacets).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource };
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {

@@ -9,6 +9,7 @@ import { MAX_PROPERTY_NAME_CHARS } from "./geojson/reader.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
 import { MAX_UNITS } from "./fits/reader.ts";
 import { STRETCHES } from "./fits/stretch.ts";
+import { LAS_COLORS, LAS_LIMIT } from "./mesh/las.ts";
 import { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "./cdf/figure.ts";
 import type { RenderOptions } from "./types.ts";
 
@@ -190,6 +191,11 @@ const VCD = {
   from: num({ ...TIME, min: 0 }, "The first time of the window, in the time units of the dump. The default is the first time of the dump."),
   to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
   step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
+} as const;
+/** The point selection and colour of a LAS tile. */
+const LAS = {
+  color: oneOf(LAS_COLORS, "The colour method of the points. The default is `class`. The method `rgb` needs a colour in the file."),
+  maxPoints: num({ integer: true, min: 1, max: LAS_LIMIT }, "The maximum number of points to draw. The default is 100000."),
 } as const;
 /** The options of a figure of a CDF file. */
 const CDF = {
@@ -522,6 +528,12 @@ export const OPTION_TABLE = freezeDeep({
   "cdf:pdf": CDF,
   "cdf:html": CDF,
   "cdf:json": NONE,
+  "las:html": LAS,
+  "las:png": { ...MODEL_PNG, ...LAS },
+  "las:webp": { ...MODEL_PNG, ...LAS, quality: QUALITY },
+  "las:jpeg": { ...MODEL_PNG, ...LAS, quality: QUALITY },
+  "las:glb": LAS,
+  "las:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
   "cad:webp": { ...MODEL_PNG, quality: QUALITY },
