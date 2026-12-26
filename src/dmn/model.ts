@@ -6,7 +6,7 @@
  */
 import { omittedElements } from "../xml/omissions.ts";
 import { addWarning, WarningKinds } from "../diagnostics.ts";
-import { RenderError } from "../errors.ts";
+import { stageError, type ErrorLimit } from "../errors.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
 
 /** The namespace of the model elements of each DMN version that the mapper reads. */
@@ -197,12 +197,12 @@ const NOT_LOGIC: ReadonlySet<string> = new Set([
 export function readDmn(source: string): DmnModel {
   const document = readXml(source);
   const warnings = [...document.warnings];
-  const failWith = (code: "E_INPUT" | "E_LIMIT", element: XmlElement, message: string): never => {
+  const failWith = (code: "E_INPUT" | ErrorLimit, element: XmlElement, message: string): never => {
     const position = xmlPosition(source, element.offset);
-    throw new RenderError(code, `line ${position.line}: ${message}`, position);
+    throw stageError(code, `line ${position.line}: ${message}`, position);
   };
   const fail = (element: XmlElement, message: string): never => failWith("E_INPUT", element, message);
-  const overLimit = (element: XmlElement, message: string): never => failWith("E_LIMIT", element, message);
+  const overLimit = (element: XmlElement, message: string): never => failWith("unregistered", element, message);
 
   const root = document.root;
   const version = (Object.keys(DMN_NAMESPACES) as DmnVersion[]).find((key) => DMN_NAMESPACES[key] === root.namespace);

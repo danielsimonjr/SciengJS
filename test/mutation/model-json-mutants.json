@@ -1,0 +1,164 @@
+{
+  "mutants": [
+    {
+      "id": "model-json-1",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "if (duplicate !== Infinity)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-2",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "parseInt(hex, 16)",
+      "replacement": "parseInt(hex, 10)",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-3",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "if (!ascii && LONE.test(result))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-4",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "Buffer.byteLength(result) > limits.maxStringBytes",
+      "replacement": "result.length > limits.maxStringBytes",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-5",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "++count > limits.maxJsonValues",
+      "replacement": "++count >= limits.maxJsonValues",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-6",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "stack.length >= LIMITS.maxJsonDepth.default",
+      "replacement": "stack.length > LIMITS.maxJsonDepth.default",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-7",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "bytes > limits.maxModelBytes",
+      "replacement": "bytes >= limits.maxModelBytes",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-8",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "value === 0 && /[1-9]/",
+      "replacement": "value === 1 && /[1-9]/",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-9",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "ignoreBOM: true",
+      "replacement": "ignoreBOM: false",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-10",
+      "file": "src/model/json.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "Object.keys(value).sort()",
+      "replacement": "Object.keys(value)",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-11",
+      "file": "src/model/numbers.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "p <= 9",
+      "replacement": "p <= 8",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-12",
+      "file": "src/model/numbers.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "value !== 0 && rounded === 0",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-13",
+      "file": "src/model/numbers.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "integer) !== integer :",
+      "replacement": "integer) === integer :",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-14",
+      "file": "src/model/numbers.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "value > high",
+      "replacement": "value >= high",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-15",
+      "file": "src/model/numbers.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "Math.abs(b), scale",
+      "replacement": "Math.abs(b), 0",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-16",
+      "file": "src/model/names.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "path.length <= 1024",
+      "replacement": "path.length < 1024",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-17",
+      "file": "src/model/names.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "!RESERVED.has(name)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-18",
+      "file": "src/model/names.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "keySpace && !copy",
+      "replacement": "keySpace",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-19",
+      "file": "src/model/names.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "while (this.used.has(candidate))",
+      "replacement": "if (this.used.has(candidate))",
+      "equivalent": null
+    },
+    {
+      "id": "model-json-20",
+      "file": "src/model/names.ts",
+      "test": "test/unit/model-json.test.ts",
+      "original": "[...name].length <= 256",
+      "replacement": "name.length <= 256",
+      "equivalent": null
+    }
+  ]
+}

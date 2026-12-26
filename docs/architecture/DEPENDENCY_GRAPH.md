@@ -35,31 +35,32 @@ This document provides a comprehensive dependency graph of all files, components
 21. [Math Dependencies](#math-dependencies)
 22. [Mermaid Dependencies](#mermaid-dependencies)
 23. [Mesh Dependencies](#mesh-dependencies)
-24. [Modelica Dependencies](#modelica-dependencies)
-25. [Molecule Dependencies](#molecule-dependencies)
-26. [Netcdf Dependencies](#netcdf-dependencies)
-27. [Network Dependencies](#network-dependencies)
-28. [Newick Dependencies](#newick-dependencies)
-29. [Plot Dependencies](#plot-dependencies)
-30. [Raster Dependencies](#raster-dependencies)
-31. [Scxml Dependencies](#scxml-dependencies)
-32. [Structure Dependencies](#structure-dependencies)
-33. [Svg Dependencies](#svg-dependencies)
-34. [Sysml Dependencies](#sysml-dependencies)
-35. [Tex Dependencies](#tex-dependencies)
-36. [Vcd Dependencies](#vcd-dependencies)
-37. [Wavedrom Dependencies](#wavedrom-dependencies)
-38. [Worker Dependencies](#worker-dependencies)
-39. [Xml Dependencies](#xml-dependencies)
-40. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
-41. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
-42. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
-43. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
-44. [Trials/t7 universal fit Dependencies](#trials-t7-universal-fit-dependencies)
-45. [Dependency Matrix](#dependency-matrix)
-46. [Circular Dependency Analysis](#circular-dependency-analysis)
-47. [Visual Dependency Graph](#visual-dependency-graph)
-48. [Summary Statistics](#summary-statistics)
+24. [Model Dependencies](#model-dependencies)
+25. [Modelica Dependencies](#modelica-dependencies)
+26. [Molecule Dependencies](#molecule-dependencies)
+27. [Netcdf Dependencies](#netcdf-dependencies)
+28. [Network Dependencies](#network-dependencies)
+29. [Newick Dependencies](#newick-dependencies)
+30. [Plot Dependencies](#plot-dependencies)
+31. [Raster Dependencies](#raster-dependencies)
+32. [Scxml Dependencies](#scxml-dependencies)
+33. [Structure Dependencies](#structure-dependencies)
+34. [Svg Dependencies](#svg-dependencies)
+35. [Sysml Dependencies](#sysml-dependencies)
+36. [Tex Dependencies](#tex-dependencies)
+37. [Vcd Dependencies](#vcd-dependencies)
+38. [Wavedrom Dependencies](#wavedrom-dependencies)
+39. [Worker Dependencies](#worker-dependencies)
+40. [Xml Dependencies](#xml-dependencies)
+41. [Trials/t1 graph Dependencies](#trials-t1-graph-dependencies)
+42. [Trials/t2 mesh Dependencies](#trials-t2-mesh-dependencies)
+43. [Trials/t3 tex Dependencies](#trials-t3-tex-dependencies)
+44. [Trials/t4 browser Dependencies](#trials-t4-browser-dependencies)
+45. [Trials/t7 universal fit Dependencies](#trials-t7-universal-fit-dependencies)
+46. [Dependency Matrix](#dependency-matrix)
+47. [Circular Dependency Analysis](#circular-dependency-analysis)
+48. [Visual Dependency Graph](#visual-dependency-graph)
+49. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -68,7 +69,7 @@ This document provides a comprehensive dependency graph of all files, components
 
 The codebase is organized into the following modules:
 
-- **root**: 16 files
+- **root**: 17 files
 - **bpmn**: 9 files
 - **browser**: 16 files
 - **cdf**: 11 files
@@ -90,6 +91,7 @@ The codebase is organized into the following modules:
 - **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 62 files
+- **model**: 13 files
 - **modelica**: 12 files
 - **molecule**: 13 files
 - **netcdf**: 2 files
@@ -177,7 +179,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./batch.ts` | `runBounded` | Import |
 | `./config.ts` | `loadConfig, MAX_BATCH_REQUESTS, ConfigDeps, SciengConfig` | Import |
-| `./errors.ts` | `isRenderError, RenderError` | Import |
+| `./errors.ts` | `isRenderError, RenderError, copyError` | Import |
 | `./options.ts` | `checkOptions` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
 | `./registry.ts` | `CHECK_MODULE_URL, registryKey, Registry` | Import |
@@ -197,7 +199,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./errors.ts` | `RenderError` | Import |
+| `./errors.ts` | `RenderError, copyError, ErrorLimit` | Import |
 
 **Exports:**
 - Classes: `WarningKinds`
@@ -216,12 +218,31 @@ The codebase is organized into the following modules:
 
 ### `src/errors.ts` - The one-based source column, when the stage knows it. The column counts UTF-16 code units from the start of the line
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./limits.ts` | `LimitId` | Import (type-only) |
+
 **Exports:**
 - Classes: `RenderError`
 - Interfaces: `RenderErrorPosition`
-- Types: `RenderErrorCode`
-- Functions: `isRenderError`, `withCleanupFailure`, `inputError`
+- Types: `RenderErrorCode`, `ErrorLimit`
+- Functions: `limitError`, `stageError`, `copyError`, `isRenderError`, `withCleanupFailure`, `inputError`
 - Constants: `RENDER_ERROR_CODES`
+
+---
+
+### `src/limits.ts` - Only these limits are configurable in the internal model validator.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./errors.ts` | `limitError, RenderError` | Import |
+
+**Exports:**
+- Types: `LimitId`, `ModelLimits`
+- Functions: `modelHeapMb`, `modelLimits`
+- Constants: `LIMITS`
 
 ---
 
@@ -1261,7 +1282,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `../errors.ts` | `isRenderError, RenderError, copyError, stageError, ErrorLimit` | Import |
 | `./source.ts` | `checkMolfile, rejectControlChars, ChemSource` | Import |
 
 **Exports:**
@@ -1668,7 +1689,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `addWarning, WarningKinds` | Import |
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `stageError, ErrorLimit` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
 
 **Exports:**
@@ -1795,7 +1816,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `isRenderError, RenderError, RenderErrorCode` | Import |
+| `../errors.ts` | `isRenderError, RenderError, RenderErrorCode, ErrorLimit` | Import |
 | `./reader.ts` | `DxfGroup` | Import (type-only) |
 
 **Exports:**
@@ -2354,7 +2375,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../xml/omissions.ts` | `omittedElements` | Import |
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `stageError, ErrorLimit` | Import |
 | `../xml/strict.ts` | `readXml, xmlAttribute, xmlPosition, XmlElement` | Import |
 | `./collect.ts` | `addPosition, addSpan, finishMap, newCounts, rangeMessage` | Import |
 | `./reader.ts` | `MAX_FEATURES, MAX_LINE_POSITIONS, MAX_POSITIONS, GeoData, GeoFeature, GeoShape` | Import |
@@ -2424,7 +2445,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `RenderError, stageError, ErrorLimit` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 
 **Exports:**
@@ -2475,7 +2496,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `stageError, ErrorLimit` | Import |
 | `../scan-work.ts` | `count` | Import |
 | `../xml/strict.ts` | `shownName` | Import |
 | `./collect.ts` | `addPosition, addSpan, finishMap, newCounts, rangeMessage` | Import |
@@ -2958,7 +2979,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `../errors.ts` | `isRenderError, RenderError, copyError` | Import |
 | `../markdown/blocks.ts` | `drawBlock, DiagramLanguage, DrawBlock` | Import |
 | `../markdown/document.ts` | `BLOCK_ERROR_CODES, bodyHtml, diagramBlocks, MAX_DIAGRAM_BLOCKS, MAX_DOCUMENT_BYTES, pageHtml, sourceAttributes, DocumentPage` | Import |
 | `../markdown/inline-svg.ts` | `inlineSvg` | Import |
@@ -3009,7 +3030,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `../errors.ts` | `isRenderError, RenderError, copyError` | Import |
 | `../markdown/reader.ts` | `MAX_DOCUMENT_WARNINGS` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `./ansi.ts` | `stripAnsi` | Import |
@@ -3108,7 +3129,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../browser/page.ts` | `SVG_PAGE_POLICY` | Import |
-| `../errors.ts` | `isRenderError, RenderError, RenderErrorCode` | Import |
+| `../errors.ts` | `isRenderError, RenderError, RenderErrorCode, copyError` | Import |
 | `../nesting.ts` | `stackOverflowError` | Import |
 | `../svg/safe.ts` | `escapeXml` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
@@ -3401,7 +3422,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../xml/strict.ts` | `readXml, xmlPosition, XmlElement` | Import |
-| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `../errors.ts` | `isRenderError, RenderError, stageError, ErrorLimit` | Import |
 
 **Exports:**
 - Interfaces: `CheckedMathml`
@@ -4381,7 +4402,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `RenderError, copyError` | Import |
 | `../xml/strict.ts` | `readXml, xmlAttribute, XmlElement` | Import |
 | `./read.ts` | `MeshFile` | Import (type-only) |
 | `./threemf-model.ts` | `MAX_3MF_COPIES, read3mfModel` | Import |
@@ -4532,7 +4553,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../diagnostics.ts` | `WarningKinds` | Import |
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `RenderError, stageError, ErrorLimit` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../xml/strict.ts` | `readXml, xmlAttribute, xmlPosition, XmlElement` | Import |
 | `./grow.ts` | `withRoom` | Import |
@@ -4618,7 +4639,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `RenderError, inputError` | Import |
+| `../errors.ts` | `RenderError, inputError, stageError, ErrorLimit` | Import |
 | `./read.ts` | `MESH_NAME_MAX, CadFace, CadMesh` | Import |
 | `./usda-parse.ts` | `parseUsda, UsdaLayer, UsdaMesh, UsdaPosition, UsdaPrim` | Import |
 
@@ -4634,7 +4655,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../diagnostics.ts` | `WarningKinds` | Import |
-| `../errors.ts` | `RenderError, inputError, RenderErrorCode` | Import |
+| `../errors.ts` | `RenderError, inputError, ErrorLimit, stageError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./usda-tokens.ts` | `decodeUsdaString, nextToken, usdaScanner, UsdaScanner, UsdaToken` | Import |
 
@@ -4680,7 +4701,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `../errors.ts` | `isRenderError, copyError` | Import |
 | `./usda-mesh.ts` | `buildUsdMeshes, UsdaResult` | Import |
 | `./usda-parse.ts` | `UsdaLayer, UsdaPrim` | Import (type-only) |
 | `./usdc-tables.ts` | `cap, CrateCursor, crateTables, invalid, unsupported, CratePath` | Import |
@@ -4749,6 +4770,211 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `ZipEntry`
 - Functions: `crc32`, `writeStoredZip`
+
+---
+
+<a id="model-dependencies"></a>
+
+## Model Dependencies
+
+### `src/model/arrays.ts` - The same checks apply to an axis at a scope root and to a sibling declaration.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError` | Import |
+| `../limits.ts` | `ModelLimits` | Import (type-only) |
+| `./fields.ts` | `count, fields, invalid, list, object, text, unsupported, Fields` | Import |
+| `./names.ts` | `validId` | Import |
+| `./numbers.ts` | `readNumber, NumericType` | Import |
+| `./json.ts` | `writeModelJson` | Import |
+| `./vocabulary.ts` | `UNITS` | Import |
+
+**Exports:**
+- Interfaces: `Axes`
+- Functions: `checkAxis`, `checkTable`, `axisScope`, `checkTick`, `checkArray`
+
+---
+
+### `src/model/container.ts` - The model scanner has already excluded cycles. Keep deep unknown fields off the call stack.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `crypto` | `createHash` |
+| `zlib` | `inflateSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError, RenderError` | Import |
+| `../limits.ts` | `ModelLimits` | Import (type-only) |
+| `./json.ts` | `writeModelJson` | Import |
+| `./fields.ts` | `count, object, Fields` | Import |
+
+**Exports:**
+- Interfaces: `ChunkUse`
+- Functions: `collectChunkUses`, `readContainer`, `writeContainer`
+
+---
+
+### `src/model/digest.ts` - Each pass uses bounded storage, independent of the number of values.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `crypto` | `createHash` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `isRenderError` | Import |
+| `./fields.ts` | `object, own, Fields` | Import |
+| `./json.ts` | `streamModelJson` | Import |
+| `./numbers.ts` | `readNumber, numberValue, NumericType` | Import |
+| `./reader.ts` | `Checked, Element, Model` | Import (type-only) |
+| `./vocabulary.ts` | `BASE, CORE` | Import |
+
+**Exports:**
+- Functions: `modelDigest`
+
+---
+
+### `src/model/expand.ts` - Copy the element tree first, then remap links. Data buffers stay shared and read-only.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError` | Import |
+| `./fields.ts` | `count, fields, invalid, list, object, text` | Import |
+| `./names.ts` | `IdScope` | Import |
+| `./reader.ts` | `Checked, Element` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `Placement`
+- Functions: `checkExpansion`, `expandUses`
+
+---
+
+### `src/model/fields.ts` - fields module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Types: `Fields`
+- Functions: `invalid`, `unsupported`, `object`, `fields`, `count`, `list`, `text`, `own`
+
+---
+
+### `src/model/json.ts` - json module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `inputError, limitError, RenderError` | Import |
+| `../limits.ts` | `LIMITS, modelLimits, ModelLimits` | Import |
+
+**Exports:**
+- Functions: `parseModelJson`, `writeModelJson`, `streamModelJson`
+
+---
+
+### `src/model/keys.ts` - keys module
+
+**Exports:**
+- Constants: `entryKeys`
+
+---
+
+### `src/model/manifest.ts` - The first column is permanent. Names and wire types may change under the version rules.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./vocabulary.ts` | `BASE, CORE, UNITS, Vocabulary` | Import |
+| `../limits.ts` | `LIMITS` | Import |
+| `./keys.ts` | `entryKeys` | Import |
+
+**Exports:**
+- Interfaces: `Entry`, `Part`
+- Functions: `manifest`
+
+---
+
+### `src/model/names.ts` - names module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `crypto` | `createHash` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Classes: `IdScope`
+- Interfaces: `IdParts`
+- Functions: `validFixedName`, `validPrefix`, `validVersion`, `validId`, `validOpenName`, `axisName`, `makeId`
+
+---
+
+### `src/model/numbers.ts` - numbers module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Types: `NumericType`
+- Functions: `readNumber`, `numberValue`, `equalDerived`, `equal`
+
+---
+
+### `src/model/reader.ts` - reader module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError` | Import |
+| `../limits.ts` | `modelLimits, ModelLimits` | Import |
+| `./arrays.ts` | `axisScope, checkArray, checkAxis, checkTable, checkTick, Axes` | Import |
+| `./container.ts` | `collectChunkUses, readContainer` | Import |
+| `./expand.ts` | `checkExpansion` | Import |
+| `./fields.ts` | `count, fields, invalid, list, object, own, text, unsupported, Fields` | Import |
+| `./json.ts` | `parseModelJson` | Import |
+| `./names.ts` | `validFixedName, validId, validOpenName, validPrefix, validVersion` | Import |
+| `./vocabulary.ts` | `BASE, CORE, UNITS, Kind, Vocabulary` | Import |
+
+**Exports:**
+- Interfaces: `Element`, `Model`, `Checked`
+- Functions: `readModel`, `readModelContainer`
+
+---
+
+### `src/model/schema.ts` - schema module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./vocabulary.ts` | `BASE, CORE, Vocabulary` | Import |
+
+**Exports:**
+- Functions: `modelSchema`
+- Constants: `engineChecks`
+
+---
+
+### `src/model/vocabulary.ts` - vocabulary module
+
+**Exports:**
+- Interfaces: `Kind`, `Vocabulary`
+- Constants: `UNITS`, `BASE`, `CORE`
 
 ---
 
@@ -5368,7 +5594,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../diagnostics.ts` | `WarningKinds` | Import |
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `stageError, ErrorLimit` | Import |
 | `../xml/strict.ts` | `shownName, xmlLines, xmlPosition, XmlElement` | Import |
 
 **Exports:**
@@ -6306,7 +6532,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
-| `../errors.ts` | `isRenderError, RENDER_ERROR_CODES, RenderError, RenderErrorCode` | Import |
+| `../errors.ts` | `isRenderError, RENDER_ERROR_CODES, RenderError, RenderErrorCode, copyError, ErrorLimit` | Import |
 | `../timer.ts` | `timeoutSignal` | Import |
 | `./detect.ts` | `BundleName` | Import (type-only) |
 
@@ -6484,7 +6710,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `RenderError, copyError` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
 | `./bundles.ts` | `findBundle, loadBundleBytes, loadBundles, requestBundles, unpackBundle, BundlePort, BundleSettings` | Import |
 | `./detect.ts` | `detectBundles, sanitize, BundleName` | Import |
@@ -6633,7 +6859,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../diagnostics.ts` | `WarningKinds` | Import |
-| `../errors.ts` | `inputError, RenderError` | Import |
+| `../errors.ts` | `inputError, RenderError, stageError` | Import |
 | `../scan-work.ts` | `countRead` | Import |
 
 **Exports:**
@@ -6884,8 +7110,9 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../limits.ts` | `ModelLimits` | Import (type-only) |
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
-| `../errors.ts` | `RenderErrorCode` | Import (type-only) |
+| `../errors.ts` | `RenderErrorCode, ErrorLimit` | Import (type-only) |
 | `../diagnostics.ts` | `Diagnostic` | Import (type-only) |
 | `../types.ts` | `InputType, OutputFormat, RenderAsset, RenderOptions` | Import (type-only) |
 
@@ -6912,7 +7139,8 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./heap-flags.ts` | `hostHeapFlags, startUnderOwnLimit` | Import |
-| `../errors.ts` | `RenderError, withCleanupFailure` | Import |
+| `../errors.ts` | `RenderError, withCleanupFailure, copyError, limitError` | Import |
+| `../limits.ts` | `modelHeapMb, modelLimits, ModelLimits` | Import |
 | `../timer.ts` | `checkDelay, startTimer` | Import |
 | `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
 | `./thrown.ts` | `describeThrown` | Import |
@@ -6969,7 +7197,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `RenderError` | Import |
+| `../errors.ts` | `RenderError, stageError, ErrorLimit` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `count, indexFrom` | Import |
 
@@ -7238,8 +7466,8 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 192 files |
-| `src/worker/protocol` | 4 files | 124 files |
+| `src/errors` | 1 file | 202 files |
+| `src/worker/protocol` | 5 files | 124 files |
 | `src/graph/text` | 1 file | 72 files |
 | `src/check/stages` | 48 files | 2 files |
 | `src/svg/safe` | 2 files | 48 files |
@@ -7284,10 +7512,10 @@ The codebase is organized into the following modules:
 <a id="circular-dependency-analysis"></a>
 ## Circular Dependency Analysis
 
-**5 cyclic components detected** (strongly connected components of the import graph):
+**7 cyclic components detected** (strongly connected components of the import graph):
 
 - **Runtime components**: 0 (0 files; require attention)
-- **Type-only components**: 5 (14 files; a type-only import closes each cycle)
+- **Type-only components**: 7 (18 files; a type-only import closes each cycle)
 
 ### Type-Only Cyclic Components
 
@@ -7299,10 +7527,14 @@ Each component needs a type-only import to close its cycle. Type imports are era
   - Members (3): `src/cmmn/di.ts`, `src/cmmn/dot.ts`, `src/cmmn/model.ts`
 - src/dxf/binary.ts -> src/dxf/reader.ts -> src/dxf/binary.ts
   - Members (2): `src/dxf/binary.ts`, `src/dxf/reader.ts`
+- src/errors.ts -> src/limits.ts -> src/errors.ts
+  - Members (2): `src/errors.ts`, `src/limits.ts`
 - src/fits/image.ts -> src/fits/tiles.ts -> src/fits/image.ts
   - Members (2): `src/fits/image.ts`, `src/fits/tiles.ts`
 - src/geojson/project.ts -> src/options.ts -> src/geojson/project.ts
   - Members (5): `src/geojson/project.ts`, `src/mesh/las.ts`, `src/mesh/read.ts`, `src/options.ts`, `src/types.ts`
+- src/model/expand.ts -> src/model/reader.ts -> src/model/expand.ts
+  - Members (2): `src/model/expand.ts`, `src/model/reader.ts`
 
 ---
 
@@ -7318,11 +7550,11 @@ graph TD
         N3[core]
         N4[diagnostics]
         N5[errors]
-        N6[nesting]
-        N7[options]
-        N8[pairs]
-        N9[range]
-        N10[...6 more]
+        N6[limits]
+        N7[nesting]
+        N8[options]
+        N9[pairs]
+        N10[...7 more]
     end
 
     subgraph Bpmn
@@ -7558,266 +7790,280 @@ graph TD
         N180[...52 more]
     end
 
+    subgraph Model
+        N181[arrays]
+        N182[container]
+        N183[digest]
+        N184[expand]
+        N185[fields]
+        N186[json]
+        N187[keys]
+        N188[manifest]
+        N189[names]
+        N190[numbers]
+        N191[...3 more]
+    end
+
     subgraph Modelica
-        N181[annotation]
-        N182[backend-json]
-        N183[backend-pdf]
-        N184[backend-png]
-        N185[backend-svg]
-        N186[dot]
-        N187[index]
-        N188[layout]
-        N189[parse]
-        N190[render]
-        N191[...2 more]
+        N192[annotation]
+        N193[backend-json]
+        N194[backend-pdf]
+        N195[backend-png]
+        N196[backend-svg]
+        N197[dot]
+        N198[index]
+        N199[layout]
+        N200[parse]
+        N201[render]
+        N202[...2 more]
     end
 
     subgraph Molecule
-        N192[backend-json]
-        N193[bonds]
-        N194[build]
-        N195[cell]
-        N196[elements]
-        N197[index]
-        N198[model]
-        N199[read-cif]
-        N200[read-pdb]
-        N201[read-xyz]
-        N202[...3 more]
+        N203[backend-json]
+        N204[bonds]
+        N205[build]
+        N206[cell]
+        N207[elements]
+        N208[index]
+        N209[model]
+        N210[read-cif]
+        N211[read-pdb]
+        N212[read-xyz]
+        N213[...3 more]
     end
 
     subgraph Netcdf
-        N203[backend]
-        N204[reader]
+        N214[backend]
+        N215[reader]
     end
 
     subgraph Network
-        N205[backend-json]
-        N206[backend-pdf]
-        N207[backend-png]
-        N208[backend-svg]
-        N209[dot]
-        N210[gexf]
-        N211[graphml]
-        N212[index]
-        N213[labels]
-        N214[model]
-        N215[...3 more]
-    end
-
-    subgraph Newick
         N216[backend-json]
         N217[backend-pdf]
         N218[backend-png]
         N219[backend-svg]
-        N220[draw]
-        N221[index]
-        N222[reader]
-        N223[render]
+        N220[dot]
+        N221[gexf]
+        N222[graphml]
+        N223[index]
+        N224[labels]
+        N225[model]
+        N226[...3 more]
+    end
+
+    subgraph Newick
+        N227[backend-json]
+        N228[backend-pdf]
+        N229[backend-png]
+        N230[backend-svg]
+        N231[draw]
+        N232[index]
+        N233[reader]
+        N234[render]
     end
 
     subgraph Plot
-        N224[backend-html]
-        N225[backend-json]
-        N226[backend-pdf]
-        N227[backend-png]
-        N228[backend-svg]
-        N229[control]
-        N230[index]
-        N231[jcamp]
-        N232[plotter]
-        N233[reader]
-        N234[...4 more]
+        N235[backend-html]
+        N236[backend-json]
+        N237[backend-pdf]
+        N238[backend-png]
+        N239[backend-svg]
+        N240[control]
+        N241[index]
+        N242[jcamp]
+        N243[plotter]
+        N244[reader]
+        N245[...4 more]
     end
 
     subgraph Raster
-        N235[index]
-        N236[warnings]
+        N246[index]
+        N247[warnings]
     end
 
     subgraph Scxml
-        N237[backend-json]
-        N238[backend-pdf]
-        N239[backend-png]
-        N240[backend-svg]
-        N241[dot]
-        N242[index]
-        N243[model]
-        N244[render]
-        N245[structure]
+        N248[backend-json]
+        N249[backend-pdf]
+        N250[backend-png]
+        N251[backend-svg]
+        N252[dot]
+        N253[index]
+        N254[model]
+        N255[render]
+        N256[structure]
     end
 
     subgraph Structure
-        N246[schemas]
-        N247[types]
-        N248[write]
+        N257[schemas]
+        N258[types]
+        N259[write]
     end
 
     subgraph Svg
-        N249[safe]
+        N260[safe]
     end
 
     subgraph Sysml
-        N250[backend-json]
-        N251[backend-pdf]
-        N252[backend-png]
-        N253[backend-svg]
-        N254[index]
-        N255[parse]
-        N256[render]
-        N257[structure]
-        N258[tokens]
-        N259[views]
+        N261[backend-json]
+        N262[backend-pdf]
+        N263[backend-png]
+        N264[backend-svg]
+        N265[index]
+        N266[parse]
+        N267[render]
+        N268[structure]
+        N269[tokens]
+        N270[views]
     end
 
     subgraph Tex
-        N260[backend-pdf]
-        N261[backend-png]
-        N262[backend-svg]
-        N263[bundles]
-        N264[detect]
-        N265[dvi]
-        N266[fontmap]
-        N267[host]
-        N268[index]
-        N269[preamble]
-        N270[...8 more]
+        N271[backend-pdf]
+        N272[backend-png]
+        N273[backend-svg]
+        N274[bundles]
+        N275[detect]
+        N276[dvi]
+        N277[fontmap]
+        N278[host]
+        N279[index]
+        N280[preamble]
+        N281[...8 more]
     end
 
     subgraph Vcd
-        N271[backend-json]
-        N272[backend-pdf]
-        N273[backend-png]
-        N274[backend-svg]
-        N275[index]
-        N276[reader]
-        N277[render]
-        N278[sample]
-        N279[structure]
+        N282[backend-json]
+        N283[backend-pdf]
+        N284[backend-png]
+        N285[backend-svg]
+        N286[index]
+        N287[reader]
+        N288[render]
+        N289[sample]
+        N290[structure]
     end
 
     subgraph Wavedrom
-        N280[annotations]
-        N281[backend-pdf]
-        N282[backend-png]
-        N283[backend-svg]
-        N284[draw]
-        N285[index]
-        N286[overlay]
-        N287[reader]
-        N288[render]
+        N291[annotations]
+        N292[backend-pdf]
+        N293[backend-png]
+        N294[backend-svg]
+        N295[draw]
+        N296[index]
+        N297[overlay]
+        N298[reader]
+        N299[render]
     end
 
     subgraph Worker
-        N289[entry]
-        N290[heap-flags]
-        N291[protocol]
-        N292[run]
-        N293[thrown]
-        N294[wasm-limit]
+        N300[entry]
+        N301[heap-flags]
+        N302[protocol]
+        N303[run]
+        N304[thrown]
+        N305[wasm-limit]
     end
 
     subgraph Xml
-        N295[omissions]
-        N296[strict]
+        N306[omissions]
+        N307[strict]
     end
 
     subgraph Trials/t1-graph
-        N297[compare-layout.mjs]
-        N298[make-sources.mjs]
-        N299[measure.mjs]
+        N308[compare-layout.mjs]
+        N309[make-sources.mjs]
+        N310[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N300[measure.mjs]
+        N311[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N301[index.cjs]
+        N312[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N302[pinned.js]
-        N303[measure.mjs]
+        N313[pinned.js]
+        N314[measure.mjs]
     end
 
     subgraph Trials/t7-universal-fit
-        N304[check]
-        N305[controls]
-        N306[core]
-        N307[gen-cad]
-        N308[gen-opts]
-        N309[gen]
-        N310[keys]
-        N311[mappings]
-        N312[sanity]
-        N313[stats]
-        N314[...2 more]
+        N315[check]
+        N316[controls]
+        N317[core]
+        N318[gen-cad]
+        N319[gen-opts]
+        N320[gen]
+        N321[keys]
+        N322[mappings]
+        N323[sanity]
+        N324[stats]
+        N325[...2 more]
     end
 
     N0 --> N5
     N11 --> N163
     N11 --> N119
-    N11 --> N291
+    N11 --> N302
     N11 --> N18
     N12 --> N112
     N12 --> N119
-    N12 --> N291
+    N12 --> N302
     N12 --> N18
-    N13 --> N291
+    N13 --> N302
     N13 --> N119
     N13 --> N18
-    N14 --> N296
+    N14 --> N307
     N14 --> N17
     N15 --> N119
     N15 --> N17
-    N16 --> N296
+    N16 --> N307
     N16 --> N17
     N16 --> N14
     N16 --> N19
     N16 --> N15
     N16 --> N18
-    N17 --> N295
+    N17 --> N306
     N17 --> N4
     N17 --> N5
     N17 --> N14
-    N17 --> N296
+    N17 --> N307
     N18 --> N115
-    N18 --> N249
+    N18 --> N260
     N18 --> N15
     N18 --> N17
     N18 --> N19
-    N19 --> N249
+    N19 --> N260
     N19 --> N14
     N19 --> N17
-    N20 --> N291
+    N20 --> N302
     N20 --> N27
-    N21 --> N291
+    N21 --> N302
     N21 --> N27
     N22 --> N112
     N22 --> N119
     N22 --> N5
     N22 --> N163
     N22 --> N165
-    N22 --> N291
+    N22 --> N302
     N22 --> N27
     N22 --> N113
     N22 --> N162
     N22 --> N154
-    N22 --> N262
-    N22 --> N228
+    N22 --> N273
+    N22 --> N239
     N22 --> N47
-    N22 --> N253
-    N22 --> N283
-    N22 --> N274
+    N22 --> N264
+    N22 --> N294
+    N22 --> N285
     N22 --> N13
-    N22 --> N240
+    N22 --> N251
     N22 --> N56
-    N22 --> N185
-    N22 --> N219
+    N22 --> N196
+    N22 --> N230
     N22 --> N70
     N22 --> N150
-    N22 --> N208
+    N22 --> N219
     N22 --> N102
     N22 --> N80
     N23 --> N5
@@ -7826,10 +8072,10 @@ graph TD
     N26 --> N23
     N26 --> N25
     N27 --> N5
-    N29 --> N249
+    N29 --> N260
     N31 --> N5
-    N31 --> N248
-    N31 --> N291
+    N31 --> N259
+    N31 --> N302
 ```
 
 ---
@@ -7839,21 +8085,21 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1042 |
-| Subsystems | 43 |
-| Total Lines of Code | 151216 |
-| Total Exports | 3144 |
+| Total Source Files | 1083 |
+| Subsystems | 44 |
+| Total Lines of Code | 157060 |
+| Total Exports | 3247 |
 | Total Re-exports | 859 |
-| Total Classes | 19 |
-| Total Interfaces | 519 |
-| Total Functions | 1129 |
-| Total Type Guards | 24 |
+| Total Classes | 20 |
+| Total Interfaces | 540 |
+| Total Functions | 1190 |
+| Total Type Guards | 27 |
 | Total Enums | 0 |
-| Type-only Imports | 398 |
+| Type-only Imports | 411 |
 | Runtime Cyclic Components | 0 |
-| Type-only Cyclic Components | 5 |
+| Type-only Cyclic Components | 7 |
 | Files in Runtime Cycles | 0 |
-| Files in Type-only Cycles | 14 |
+| Files in Type-only Cycles | 18 |
 
 ---
 

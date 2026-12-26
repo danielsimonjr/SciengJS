@@ -30,7 +30,7 @@ for (const [type, source] of [
     const result = await checkSource(type, source, limits);
     expect(result).toHaveLength(101);
     expect(result[99]?.code).toBe("E_INPUT");
-    expect(result[100]).toEqual({ code: "E_LIMIT", severity: "error", message: "the check stopped after 100 errors" });
+    expect(result[100]).toEqual({ code: "E_LIMIT", limit: "maxCheckErrors", severity: "error", message: "the check stopped after 100 errors" });
   });
 }
 

@@ -137,7 +137,7 @@ export class TexHost {
   private charge(n: number): void {
     this.outputBytes += n;
     if (this.outputBytes > this.maxOutputBytes) {
-      throw new RenderError("E_LIMIT", `the TeX run wrote more than ${this.maxOutputBytes} bytes`);
+      throw new RenderError("E_LIMIT", `the TeX run wrote more than ${this.maxOutputBytes} bytes`, { limit: "unregistered" });
     }
   }
 

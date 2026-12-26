@@ -4,3 +4,7 @@ src/version.ts text eol=lf
 assets/** -text
 # The corpus files are compared byte for byte, so git keeps them as stored on every system.
 test/corpus/** -text
+
+# Pin the model contract and vectors on all runners.
+test/model/manifests/** text eol=lf
+test/model/vectors/** text eol=lf

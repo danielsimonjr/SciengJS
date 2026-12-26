@@ -316,8 +316,8 @@
       "id": "mp-40",
       "file": "src/modelica/parse.ts",
       "test": "test/unit/modelica-parse.test.ts",
-      "original": "characters`, { line: token.line, column: token.column });",
-      "replacement": "characters`, { line: token.line });",
+      "original": "characters`, { limit: \"unregistered\", line: token.line, column: token.column });",
+      "replacement": "characters`, { limit: \"unregistered\", line: token.line });",
       "equivalent": null
     },
     {

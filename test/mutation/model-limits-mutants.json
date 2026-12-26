@@ -1,0 +1,92 @@
+{
+  "mutants": [
+    {
+      "id": "model-limits-1",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "Math.floor(maxMemoryMb / 4)",
+      "replacement": "Math.ceil(maxMemoryMb / 4)",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-2",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "if (maxMemoryMb - mb <",
+      "replacement": "if (maxMemoryMb - mb <=",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-3",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "Math.ceil(reserve(maxMemoryMb, maxArrayBytes) / MIB)",
+      "replacement": "Math.floor(reserve(maxMemoryMb, maxArrayBytes) / MIB)",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-4",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "Math.ceil(requested / MIB) >",
+      "replacement": "Math.ceil(requested / MIB) >=",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-5",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "value > maximum",
+      "replacement": "value >= maximum",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-6",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "value < minimum",
+      "replacement": "value <= minimum",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-7",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "!Number.isSafeInteger(value)",
+      "replacement": "!Number.isFinite(value)",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-8",
+      "file": "src/limits.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "!Object.hasOwn(model, key)",
+      "replacement": "!(key in model)",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-9",
+      "file": "src/worker/entry.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "limit: err.limit, message: err.message",
+      "replacement": "message: err.message",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-10",
+      "file": "src/worker/run.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "limits.model === undefined ? undefined : modelLimits(limits.model, limits.maxMemoryMb)",
+      "replacement": "undefined",
+      "equivalent": null
+    },
+    {
+      "id": "model-limits-11",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/model-limits.test.ts",
+      "original": "if (error.limit !== undefined) out.limit = error.limit;",
+      "replacement": "if (false) out.limit = error.limit;",
+      "equivalent": null
+    }
+  ]
+}

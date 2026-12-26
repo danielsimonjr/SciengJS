@@ -224,7 +224,7 @@ describe("the check of a molecule source", () => {
   });
 
   test("a limit and an unsupported file give their codes", async () => {
-    expect(await checkSource("xyz", "100001\n\nH 0 0 0\n", LIMITS)).toEqual([{ code: "E_LIMIT", severity: "error", message: "line 1: the source has more than 100000 atoms", line: 1 }]);
+    expect(await checkSource("xyz", "100001\n\nH 0 0 0\n", LIMITS)).toEqual([{ code: "E_LIMIT", limit: "unregistered", severity: "error", message: "line 1: the source has more than 100000 atoms", line: 1 }]);
     expect(await checkSource("cif", read("bad/mmcif.cif"), LIMITS)).toEqual([{ code: "E_UNSUPPORTED", severity: "error", message: "line 3: the tag _atom_site.group_pdb is mmCIF; the engine reads the core CIF dictionary only", line: 3 }]);
   });
 
@@ -247,7 +247,7 @@ describe("the check of a molecule source", () => {
   test("each bad source of the corpus gives one error diagnostic with its code, its message and its line", async () => {
     const bad = JSON.parse(read("bad/expected.json")) as Record<string, { code: string; message: string; line?: number }>;
     for (const [file, fault] of Object.entries(bad)) {
-      expect({ file, out: await checkSource(typeOf(file), read(`bad/${file}`), LIMITS) }).toEqual({ file, out: [{ severity: "error", ...fault }] as never });
+      expect({ file, out: await checkSource(typeOf(file), read(`bad/${file}`), LIMITS) }).toEqual({ file, out: [{ severity: "error", ...fault, ...(fault.code === "E_LIMIT" ? { limit: "unregistered" } : {}) }] as never });
     }
   });
 

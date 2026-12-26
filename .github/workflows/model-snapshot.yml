@@ -1,0 +1,134 @@
+name: Model snapshot preflight
+
+# Preflight only. This workflow has no write permission and cannot create a tag.
+# The owner must select the mechanism for tag creation under Q23 before publication.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Next model snapshot tag to check
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: model-snapshot
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require a successful push run of CI at the selected main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          api="repos/$GITHUB_REPOSITORY"
+          runs=$(gh api "$api/actions/workflows/ci.yml/runs?event=push&branch=main&head_sha=$GITHUB_SHA")
+          run=$(jq -er --arg sha "$GITHUB_SHA" '
+            .workflow_runs | max_by(.run_number) |
+            select(.head_sha == $sha and .event == "push" and .head_branch == "main" and .conclusion == "success") | .id
+          ' <<< "$runs")
+          gh api "$api/actions/runs/$run/jobs?filter=latest&per_page=100" |
+            jq -e '
+              ["ubuntu-latest", "windows-latest", "macos-latest"] as $os |
+              ["Model history", "Architecture docs", "built package under Node 24",
+                ($os[] | "bun test (\(.))", "built package smoke test (\(.))",
+                  "browser gates (\(.), bun)", "browser gates (\(.), node)")] as $required |
+              ($required - [.jobs[] | select(.conclusion == "success") | .name]) == []
+            '
+          # Resolve main once. All later steps use the same immutable SHA.
+          [[ "$(gh api "$api/git/ref/heads/main" --jq .object.sha)" == "$GITHUB_SHA" ]]
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the next snapshot in the order of kill.md
+        id: order
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          names=(model-snapshot-p1 model-snapshot-p1b model-snapshot-slice-end-{01..99})
+          from=ffa0234dc6a8503ee363b5f3bc47f8b64da376bd
+          i=0
+          existing=$(git tag --sort=refname --list 'model-snapshot-*')
+          while read -r tag; do
+            [[ -n "$tag" ]] || continue
+            [[ "$tag" == "${names[i]}" ]]
+            sha=$(git rev-parse "refs/tags/$tag^{commit}")
+            [[ "$sha" != "$from" ]]
+            git merge-base --is-ancestor "$from" "$sha"
+            from=$sha
+            i=$((i + 1))
+          done <<< "$existing"
+          [[ "$TAG" == "${names[i]}" && "$from" != "$GITHUB_SHA" ]]
+          git merge-base --is-ancestor "$from" "$GITHUB_SHA"
+          echo "from=$from" >> "$GITHUB_OUTPUT"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      - name: Check the live snapshot and all changes and links in the range
+        env:
+          FROM: ${{ steps.order.outputs.from }}
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+          bun test test/model/manifest.test.ts
+          bun test/model/history.ts --range "$FROM" "$GITHUB_SHA"
+
+      # Check the protection first. A job that references an absent environment could create it.
+      - name: Require the owner as sole reviewer and verify the snapshot tag rules
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          gh api "$api/environments/model-snapshot" |
+            jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
+              [.protection_rules[] | select(.type == "required_reviewers") | .reviewers[]] |
+              length == 1 and .[0].type == "User" and (.[0].reviewer.login | ascii_downcase) == ($owner | ascii_downcase)
+            '
+          ids=$(gh api --paginate "$api/rulesets" --jq '.[] | select(.target == "tag" and .enforcement == "active") | .id')
+          [[ -n "$ids" ]]
+          for id in $ids; do
+            gh api "$api/rulesets/$id"
+          done | jq -se '
+            [.[] | select(.target == "tag" and .enforcement == "active" and .bypass_actors == []) |
+              select(.conditions.ref_name.exclude == [] and
+                any(.conditions.ref_name.include[]; . == "refs/tags/model-snapshot-*" or . == "~ALL")) |
+              .rules[].type] as $rules |
+            (["creation", "update", "deletion"] - $rules) == []
+          '
+
+  review:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: model-snapshot
+    steps:
+      - name: Require the recorded approval of the owner for this environment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
+              any(.[]; .state == "approved" and (.user.login | ascii_downcase) == ($owner | ascii_downcase)
+                and any(.environments[]; .name == "model-snapshot"))
+            '
+          echo "Preflight only. Checked $TAG at $GITHUB_SHA. No tag was created." >> "$GITHUB_STEP_SUMMARY"
+          echo "Publication remains blocked until the owner selects a mechanism under Q23." >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-import { isRenderError, RenderError } from "../errors.ts";
+import { isRenderError, RenderError, copyError } from "../errors.ts";
 import { drawBlock, type DiagramLanguage, type DrawBlock } from "../markdown/blocks.ts";
 import { BLOCK_ERROR_CODES, bodyHtml, diagramBlocks, MAX_DIAGRAM_BLOCKS, MAX_DOCUMENT_BYTES, pageHtml, sourceAttributes, type DocumentPage } from "../markdown/document.ts";
 import { inlineSvg } from "../markdown/inline-svg.ts";
@@ -57,7 +57,7 @@ function partHtml(part: Exclude<Part, { kind: "markdown" | "formula" }>, languag
 }
 
 function limitError(bytes: number): RenderError {
-  return new RenderError("E_LIMIT", `the page is more than ${bytes} bytes; the limit is ${MAX_DOCUMENT_BYTES} (MAX_DOCUMENT_BYTES)`);
+  return new RenderError("E_LIMIT", `the page is more than ${bytes} bytes; the limit is ${MAX_DOCUMENT_BYTES} (MAX_DOCUMENT_BYTES)`, { limit: "unregistered" });
 }
 
 /**
@@ -83,7 +83,7 @@ export async function buildNotebook(source: string, options: NotebookOptions, se
         document = readMarkdown(part.source);
       } catch (error) {
         if (!isRenderError(error)) throw error;
-        throw new RenderError(error.code, `cell ${part.cell}: ${error.message}`);
+        throw copyError(error, `cell ${part.cell}: ${error.message}`);
       }
       for (const warning of document.warnings) warnings.warn(`cell ${part.cell}: ${warning}`);
       warnings.hide(document.hidden);
@@ -98,7 +98,7 @@ export async function buildNotebook(source: string, options: NotebookOptions, se
   }
   if (jobs.length > MAX_DIAGRAM_BLOCKS) {
     const over = (jobs[MAX_DIAGRAM_BLOCKS] as Job).cell;
-    throw new RenderError("E_LIMIT", `cell ${over}: the notebook holds ${jobs.length} diagram blocks and formulas; the limit is ${MAX_DIAGRAM_BLOCKS} (MAX_DIAGRAM_BLOCKS)`);
+    throw new RenderError("E_LIMIT", `cell ${over}: the notebook holds ${jobs.length} diagram blocks and formulas; the limit is ${MAX_DIAGRAM_BLOCKS} (MAX_DIAGRAM_BLOCKS)`, { limit: "unregistered" });
   }
 
   let bytes = 0;
@@ -116,7 +116,7 @@ export async function buildNotebook(source: string, options: NotebookOptions, se
       // A full call stack in a block is a limit of that block, as at the worker boundary.
       const err = stackOverflowError(thrown) ?? thrown;
       if (!isRenderError(err) || !BLOCK_ERROR_CODES.includes(err.code)) throw err;
-      if (options.strict) throw new RenderError(err.code, `${where} failed: ${err.message}`);
+      if (options.strict) throw copyError(err, `${where} failed: ${err.message}`);
       warnings.warn(`${where} failed: ${err.code}: ${err.message}`);
       html =
         formula !== undefined

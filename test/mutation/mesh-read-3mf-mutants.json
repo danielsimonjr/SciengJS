@@ -1420,7 +1420,7 @@
       "id": "mf-178",
       "file": "src/mesh/read-3mf.ts",
       "test": "test/unit/mesh-read-3mf.test.ts",
-      "original": "if (error instanceof RenderError) throw new RenderError(error.code, `the part ${name} of the 3mf file: ${error.message}`);\n",
+      "original": "if (error instanceof RenderError) throw copyError(error, `the part ${name} of the 3mf file: ${error.message}`);\n",
       "replacement": "",
       "equivalent": null
     },

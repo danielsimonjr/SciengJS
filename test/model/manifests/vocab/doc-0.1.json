@@ -1,0 +1,132 @@
+{
+  "part": "doc",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "doc-001",
+      "name": "doc:document",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "doc:paragraph",
+          "doc:heading",
+          "doc:code",
+          "core:embed",
+          "core:error"
+        ]
+      }
+    },
+    {
+      "key": "doc-002",
+      "name": "doc:document.title",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "doc-003",
+      "name": "doc:paragraph",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "doc:text",
+          "core:embed"
+        ]
+      }
+    },
+    {
+      "key": "doc-004",
+      "name": "doc:paragraph.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "doc-005",
+      "name": "doc:text",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "doc-006",
+      "name": "doc:text.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "doc-007",
+      "name": "doc:heading",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "doc-008",
+      "name": "doc:heading.depth",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "doc-009",
+      "name": "doc:heading.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "doc-010",
+      "name": "doc:code",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "doc-011",
+      "name": "doc:code.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "doc-012",
+      "name": "doc:code.language",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

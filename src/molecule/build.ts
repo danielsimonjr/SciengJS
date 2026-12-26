@@ -71,7 +71,7 @@ export function chooseDetail(spheres: number, cylinders: number, maxFacets: numb
     const triangles = spheres * DETAIL_LEVELS[level]!.sphere + cylinders * DETAIL_LEVELS[level]!.cylinder;
     if (triangles <= maxFacets && (triangles <= DETAIL_BUDGET || level === coarsest)) return level;
     if (level === coarsest) {
-      throw new RenderError("E_LIMIT", `the molecule mesh needs ${triangles} triangles at the coarsest detail; the limit maxCadFacets is ${maxFacets}`);
+      throw new RenderError("E_LIMIT", `the molecule mesh needs ${triangles} triangles at the coarsest detail; the limit maxCadFacets is ${maxFacets}`, { limit: "maxCadFacets" });
     }
   }
   return coarsest;

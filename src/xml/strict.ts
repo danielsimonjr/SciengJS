@@ -6,7 +6,7 @@
  * adds each character that it reads to the step count of `src/scan-work.ts`. Each limit applies before the reader copies
  * the text that the limit bounds.
  */
-import { RenderError } from "../errors.ts";
+import { RenderError, stageError, type ErrorLimit } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { count, indexFrom } from "../scan-work.ts";
 
@@ -198,15 +198,15 @@ export function readXml(source: string, options: XmlReadOptions = {}): XmlDocume
   let root: XmlElement | undefined;
   let elements = 0;
 
-  const error = (code: "E_INPUT" | "E_LIMIT", offset: number, message: string): RenderError => {
+  const error = (code: "E_INPUT" | ErrorLimit, offset: number, message: string): RenderError => {
     const position = xmlPosition(source, offset);
-    return new RenderError(code, `line ${position.line}: ${message}`, position);
+    return stageError(code, `line ${position.line}: ${message}`, position);
   };
   const reject = (offset: number, message: string): never => {
     throw error("E_INPUT", offset, message);
   };
   const overLimit = (offset: number, message: string): never => {
-    throw error("E_LIMIT", offset, message);
+    throw error("unregistered", offset, message);
   };
 
   /** Rejects each character that XML 1.0 does not permit. A surrogate needs its partner. */

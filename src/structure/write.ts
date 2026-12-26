@@ -54,7 +54,7 @@ export function writeStructure(structure: Structure, maxMemoryMb: number): Struc
   const limitBytes = Math.floor(maxMemoryMb * 1048576);
   const size = Buffer.byteLength(text, "utf8");
   if (size > limitBytes) {
-    throw new RenderError("E_LIMIT", `the json output needs ${size} bytes; the limit of maxMemoryMb is ${limitBytes} bytes`);
+    throw new RenderError("E_LIMIT", `the json output needs ${size} bytes; the limit of maxMemoryMb is ${limitBytes} bytes`, { limit: "maxMemoryMb" });
   }
   return { bytes: new TextEncoder().encode(text), warnings: walk.changed ? [FORBIDDEN_CHAR_WARNING] : [] };
 }

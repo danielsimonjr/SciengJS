@@ -380,7 +380,7 @@
       "id": "wkt-48",
       "file": "src/geojson/wkt.ts",
       "test": "test/unit/geojson-wkt.test.ts",
-      "original": "`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`, \"E_LIMIT\");",
+      "original": "`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`, \"unregistered\");",
       "replacement": "`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`);",
       "equivalent": null
     },
@@ -516,16 +516,16 @@
       "id": "wkt-65",
       "file": "src/geojson/wkt.ts",
       "test": "test/unit/geojson-wkt.test.ts",
-      "original": "if (counts.positions > MAX_POSITIONS) failAt(\"E_LIMIT\", atLine, atColumn,",
-      "replacement": "if (counts.positions >= MAX_POSITIONS) failAt(\"E_LIMIT\", atLine, atColumn,",
+      "original": "if (counts.positions > MAX_POSITIONS) failAt(\"unregistered\", atLine, atColumn,",
+      "replacement": "if (counts.positions >= MAX_POSITIONS) failAt(\"unregistered\", atLine, atColumn,",
       "equivalent": null
     },
     {
       "id": "wkt-66",
       "file": "src/geojson/wkt.ts",
       "test": "test/unit/geojson-wkt.test.ts",
-      "original": "failAt(\"E_LIMIT\", atLine, atColumn, `the source has more than ${MAX_POSITIONS} positions`);",
-      "replacement": "fail(`the source has more than ${MAX_POSITIONS} positions`, \"E_LIMIT\");",
+      "original": "failAt(\"unregistered\", atLine, atColumn, `the source has more than ${MAX_POSITIONS} positions`);",
+      "replacement": "fail(`the source has more than ${MAX_POSITIONS} positions`, \"unregistered\");",
       "equivalent": null
     },
     {
@@ -564,7 +564,7 @@
       "id": "wkt-71",
       "file": "src/geojson/wkt.ts",
       "test": "test/unit/geojson-wkt.test.ts",
-      "original": "`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`, \"E_LIMIT\");",
+      "original": "`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`, \"unregistered\");",
       "replacement": "`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`);",
       "equivalent": null
     },
@@ -780,7 +780,7 @@
       "id": "wkt-98",
       "file": "src/geojson/wkt.ts",
       "test": "test/unit/geojson-wkt.test.ts",
-      "original": "`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`, \"E_LIMIT\");",
+      "original": "`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`, \"unregistered\");",
       "replacement": "`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`);",
       "equivalent": null
     },
@@ -948,7 +948,7 @@
       "id": "wkt-119",
       "file": "src/geojson/wkt.ts",
       "test": "test/unit/geojson-wkt.test.ts",
-      "original": "`the source has more than ${MAX_FEATURES} geometries`, \"E_LIMIT\");",
+      "original": "`the source has more than ${MAX_FEATURES} geometries`, \"unregistered\");",
       "replacement": "`the source has more than ${MAX_FEATURES} geometries`);",
       "equivalent": null
     },

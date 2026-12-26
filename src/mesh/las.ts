@@ -83,7 +83,7 @@ export function lasPoints(source: string | Uint8Array, options: Record<string, u
   const d = view(source);
   const stride = Math.ceil(h.pointCount / maxPoints);
   const count = Math.ceil(h.pointCount / stride);
-  if (count * 24 * 4 > memoryMb * 1048576) throw new RenderError("E_LIMIT", "LAS points exceed the memory limit");
+  if (count * 24 * 4 > memoryMb * 1048576) throw new RenderError("E_LIMIT", "LAS points exceed the memory limit", { limit: "maxMemoryMb" });
   if (stride > 1) warnings.push(`LAS output keeps ${count} of ${h.pointCount} points`);
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);

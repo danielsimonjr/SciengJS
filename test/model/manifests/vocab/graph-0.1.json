@@ -1,0 +1,263 @@
+{
+  "part": "graph",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "graph-001",
+      "name": "graph:graph",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "graph:node",
+          "graph:edge",
+          "graph:group",
+          "graph:membership"
+        ]
+      }
+    },
+    {
+      "key": "graph-002",
+      "name": "graph:graph.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-003",
+      "name": "graph:graph.directed",
+      "type": "bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-004",
+      "name": "graph:graph.diagram",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-005",
+      "name": "graph:node",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "portNames": true,
+        "children": [
+          "graph:node",
+          "data:table"
+        ]
+      }
+    },
+    {
+      "key": "graph-006",
+      "name": "graph:node.key",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-007",
+      "name": "graph:node.label",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-008",
+      "name": "graph:node.kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-009",
+      "name": "graph:node.members",
+      "type": "array:string",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-010",
+      "name": "graph:node.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-011",
+      "name": "graph:node.length",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-012",
+      "name": "graph:edge",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "graph-013",
+      "name": "graph:edge.label",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-014",
+      "name": "graph:edge.kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-015",
+      "name": "graph:edge.tailLabel",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-016",
+      "name": "graph:edge.headLabel",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-017",
+      "name": "graph:edge.role.tail",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-018",
+      "name": "graph:edge.role.head",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-019",
+      "name": "graph:group",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "graph-020",
+      "name": "graph:group.key",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-021",
+      "name": "graph:group.label",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-022",
+      "name": "graph:membership",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "graph-023",
+      "name": "graph:membership.role.group",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-024",
+      "name": "graph:membership.role.parent",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-025",
+      "name": "graph:membership.role.member",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "graph-026",
+      "name": "graph:tree",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "graph:node"
+        ]
+      }
+    }
+  ]
+}

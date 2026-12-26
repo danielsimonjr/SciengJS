@@ -44,8 +44,8 @@
       "id": "gr-6",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "return new RenderError(code, path === \"\" ? message : `${path}: ${message}`);",
-      "replacement": "return new RenderError(code, path !== \"\" ? message : `${path}: ${message}`);",
+      "original": "return stageError(code, path === \"\" ? message : `${path}: ${message}`);",
+      "replacement": "return stageError(code, path !== \"\" ? message : `${path}: ${message}`);",
       "equivalent": null
     },
     {

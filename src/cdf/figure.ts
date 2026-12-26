@@ -51,7 +51,7 @@ function select(file: CdfFile, name: string, option: "x" | "y"): CdfVariable {
   if (variable === undefined) throw input(`option ${option}: the file has no variable ${name}`);
   if (variable.type.kind === "char") throw input(`option ${option}: the variable ${name} has the string type ${variable.type.name}`);
   if (variable.elements !== 1) throw input(`option ${option}: the variable ${name} has ${variable.elements} elements in a value; the figure needs 1`);
-  if (variable.records > MAX_CDF_PLOT_RECORDS) throw new RenderError("E_LIMIT", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`);
+  if (variable.records > MAX_CDF_PLOT_RECORDS) throw new RenderError("E_LIMIT", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`, { limit: "unregistered" });
   return variable;
 }
 
@@ -157,7 +157,7 @@ export function cdfToFigure(bytes: Uint8Array, options: CdfPlotOptions = {}): { 
     traces += valuesInRecord(variable);
     selected.push(variable);
   }
-  if (traces > MAX_CDF_TRACES) throw new RenderError("E_LIMIT", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`);
+  if (traces > MAX_CDF_TRACES) throw new RenderError("E_LIMIT", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`, { limit: "unregistered" });
 
   // The variable of the horizontal axis.
   const asDate = options.time === "date";

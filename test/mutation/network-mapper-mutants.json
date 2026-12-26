@@ -76,7 +76,7 @@
       "id": "nm-10",
       "file": "src/network/labels.ts",
       "test": "test/unit/network-dot.test.ts",
-      "original": "longer than ${MAX_NETWORK_LABEL} characters`, { line });",
+      "original": "longer than ${MAX_NETWORK_LABEL} characters`, { limit: \"unregistered\", line });",
       "replacement": "longer than ${MAX_NETWORK_LABEL} characters`);",
       "equivalent": null
     },

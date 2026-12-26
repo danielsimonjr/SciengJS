@@ -108,7 +108,7 @@ export function readScxml(source: string): ScxmlModel {
   };
   const overLimit = (element: XmlElement, message: string): never => {
     const position = xmlPosition(source, element.offset);
-    throw new RenderError("E_LIMIT", `line ${position.line}: ${message}`, position);
+    throw new RenderError("E_LIMIT", `line ${position.line}: ${message}`, { ...position, limit: "unregistered" });
   };
   const isScxml = (element: XmlElement, local: string): boolean => element.namespace === SCXML_NAMESPACE && element.local === local;
 

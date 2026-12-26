@@ -3,7 +3,7 @@
  * source. It reads the header, selects the signals, and keeps only the changes of those signals inside the window.
  */
 import { WarningKinds } from "../diagnostics.ts";
-import { inputError, RenderError } from "../errors.ts";
+import { inputError, RenderError, stageError } from "../errors.ts";
 import { countRead } from "../scan-work.ts";
 
 /** The deepest nesting of the scopes, in levels. */
@@ -142,9 +142,9 @@ interface Header {
 }
 
 const plainError = (message: string): RenderError => new RenderError("E_INPUT", message);
-const plainLimit = (message: string): RenderError => new RenderError("E_LIMIT", message);
+const plainLimit = (message: string): RenderError => new RenderError("E_LIMIT", message, { limit: "unregistered" });
 const faultAt = (word: Word, message: string): RenderError => inputError(word.line, message, word.column);
-const limitAt = (word: Word, message: string): RenderError => new RenderError("E_LIMIT", `line ${word.line}: ${message}`, { line: word.line, column: word.column });
+const limitAt = (word: Word, message: string): RenderError => new RenderError("E_LIMIT", `line ${word.line}: ${message}`, { limit: "unregistered", line: word.line, column: word.column });
 
 /** Whether the character code is a blank between two words: a space, a tab, a line feed or a carriage return. */
 function isBlank(code: number): boolean {
@@ -331,7 +331,7 @@ function checkShown(variable: VcdVariable): void {
   }
   if (variable.size < 1 || variable.size > MAX_VCD_VECTOR_BITS) {
     const message = `line ${variable.line}: the variable ${variable.path} has ${variable.size} bits; the diagram shows a variable of 1 to ${MAX_VCD_VECTOR_BITS} bits`;
-    throw new RenderError(variable.size < 1 ? "E_INPUT" : "E_LIMIT", message, { line: variable.line });
+    throw stageError(variable.size < 1 ? "E_INPUT" : "unregistered", message, { line: variable.line });
   }
 }
 

@@ -12,7 +12,7 @@ import { fitsBytes } from "./source.ts";
 /** The SVG that shows one PNG at its pixel size. The PNG is a `data:` image, so the page loads no resource. */
 export function pngInSvg(png: Uint8Array, width: number, height: number): string {
   if (png.byteLength > MAX_IMAGE_BYTES || width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE || width * height > MAX_IMAGE_PIXELS) {
-    throw new RenderError("E_LIMIT", "the PNG exceeds the SVG image limits for a browser capture");
+    throw new RenderError("E_LIMIT", "the PNG exceeds the SVG image limits for a browser capture", { limit: "unregistered" });
   }
   const data = Buffer.from(png.buffer, png.byteOffset, png.byteLength).toString("base64");
   return (

@@ -80,12 +80,14 @@ export function checkElementReport(selector: string, report: unknown, scale: num
     throw new RenderError(
       "E_LIMIT",
       `the element for the selector ${quoted} is ${clip.width} by ${clip.height} CSS pixels; a side must not be more than ${MAX_SIDE}`,
+      { limit: "unregistered" },
     );
   }
   if (clip.width * scale * (clip.height * scale) > MAX_DEVICE_PIXELS) {
     throw new RenderError(
       "E_LIMIT",
       `the png of the element for the selector ${quoted} must not have more than ${MAX_DEVICE_PIXELS} device pixels; the element is ${clip.width} by ${clip.height} CSS pixels at scale ${scale}`,
+      { limit: "unregistered" },
     );
   }
   const warnings = count > 1 ? [`the selector ${quoted} matches ${count} elements; the png shows the first one`] : [];

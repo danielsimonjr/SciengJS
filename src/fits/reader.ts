@@ -209,7 +209,7 @@ export function readFits(bytes: Uint8Array): FitsFile {
   let offset = 0;
   for (;;) {
     const index = units.length;
-    if (index >= MAX_UNITS) throw new RenderError("E_LIMIT", `the file has more than ${MAX_UNITS} units`);
+    if (index >= MAX_UNITS) throw new RenderError("E_LIMIT", `the file has more than ${MAX_UNITS} units`, { limit: "unregistered" });
     const header = readHeader(bytes, offset, index);
     for (const card of header.unread) unread.push({ keyword: card.keyword, unit: index });
     const cards = header.cards.map(plain);

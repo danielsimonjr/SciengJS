@@ -1,0 +1,352 @@
+{
+  "part": "data",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "data-001",
+      "name": "data:axis",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "data-002",
+      "name": "data:axis.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-003",
+      "name": "data:axis.length",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-004",
+      "name": "data:axis.symbol",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-005",
+      "name": "data:axis.coordinates",
+      "type": "array",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-006",
+      "name": "data:axis.start",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-007",
+      "name": "data:axis.step",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-008",
+      "name": "data:axis.unit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-009",
+      "name": "data:axis.epoch",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-010",
+      "name": "data:axis.calendar",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-011",
+      "name": "data:table",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:axis",
+          "data:column"
+        ]
+      }
+    },
+    {
+      "key": "data-012",
+      "name": "data:table.rowAxis",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-013",
+      "name": "data:column",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "data-014",
+      "name": "data:column.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-015",
+      "name": "data:column.label",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-016",
+      "name": "data:column.role",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-017",
+      "name": "data:column.unit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-018",
+      "name": "data:column.expression",
+      "type": "opaque",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-019",
+      "name": "data:column.values",
+      "type": "array",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-020",
+      "name": "data:field",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "data-021",
+      "name": "data:field.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-022",
+      "name": "data:field.value",
+      "type": "text|number|bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-023",
+      "name": "data:field.comment",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-024",
+      "name": "data:records",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:record"
+        ]
+      }
+    },
+    {
+      "key": "data-025",
+      "name": "data:record",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:field"
+        ]
+      }
+    },
+    {
+      "key": "data-026",
+      "name": "data:record.number",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-027",
+      "name": "data:record.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-028",
+      "name": "data:attribute",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:value"
+        ]
+      }
+    },
+    {
+      "key": "data-029",
+      "name": "data:attribute.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-030",
+      "name": "data:attribute.value",
+      "type": "text|array",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-031",
+      "name": "data:value",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "data-032",
+      "name": "data:value.index",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-033",
+      "name": "data:value.value",
+      "type": "text|array",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "data-034",
+      "name": "data:variable",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:axis",
+          "data:attribute"
+        ]
+      }
+    },
+    {
+      "key": "data-035",
+      "name": "data:variable.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { isRenderError, RenderError } from "../errors.ts";
+import { isRenderError, copyError } from "../errors.ts";
 import { buildUsdMeshes, type UsdaResult } from "./usda-mesh.ts";
 import type { UsdaLayer, UsdaPrim } from "./usda-parse.ts";
 import { cap, CrateCursor, crateTables, invalid, unsupported, type CratePath } from "./usdc-tables.ts";
@@ -154,6 +154,6 @@ export function readUsdc(bytes: Uint8Array, maxFacets: number): UsdaResult {
     return buildUsdMeshes(layer, maxFacets);
   } catch (error) {
     if (!isRenderError(error)) throw error;
-    throw new RenderError(error.code, "usdc: " + error.message.replace(/^line 1: /, ""));
+    throw copyError(error, "usdc: " + error.message.replace(/^line 1: /, ""));
   }
 }

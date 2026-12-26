@@ -34,7 +34,7 @@ export function valuesInRecord(variable: CdfVariable): number {
  */
 export function rowPositions(sizes: readonly number[]): Int32Array {
   const count = sizes.reduce((product, size) => product * size, 1);
-  if (!Number.isSafeInteger(count) || count > MAX_VALUE_BYTES) throw new RenderError("E_LIMIT", "the CDF row map exceeds the value limit");
+  if (!Number.isSafeInteger(count) || count > MAX_VALUE_BYTES) throw new RenderError("E_LIMIT", "the CDF row map exceeds the value limit", { limit: "unregistered" });
   const map = new Int32Array(count);
   const index = sizes.map(() => 0);
   for (let position = 0; position < count; position++) {
@@ -68,7 +68,7 @@ export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariab
   const recordBytes = inRecord * type.bytes;
   const records = variable.recordVariance ? variable.records : Math.min(variable.records, 1);
   const stored = records * recordBytes;
-  if (stored > MAX_VALUE_BYTES) throw new RenderError("E_LIMIT", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`);
+  if (stored > MAX_VALUE_BYTES) throw new RenderError("E_LIMIT", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`, { limit: "unregistered" });
 
   const segments: CdfSegment[] = [...variable.segments].sort((a, b) => a.first - b.first);
   let next = 0;

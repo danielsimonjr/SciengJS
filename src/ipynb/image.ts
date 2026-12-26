@@ -71,7 +71,7 @@ export function readBase64(text: string, maxBytes: number, limitName?: string): 
       last = bits;
       if (characters > mostCharacters) {
         count(at);
-        throw new RenderError("E_LIMIT", `the image has more than ${maxBytes} bytes; ${limit}`);
+        throw new RenderError("E_LIMIT", `the image has more than ${maxBytes} bytes; ${limit}`, { limit: "unregistered" });
       }
     }
   }
@@ -80,7 +80,7 @@ export function readBase64(text: string, maxBytes: number, limitName?: string): 
   if (padding > 2 || (characters + padding) % 4 !== 0) throw fault("the base64 text has more than 2 padding characters or a bad length");
   if ((padding === 1 && (last & 3) !== 0) || (padding === 2 && (last & 15) !== 0)) throw fault("the last base64 character has bits that are not zero");
   const size = ((characters + padding) / 4) * 3 - padding;
-  if (size > maxBytes) throw new RenderError("E_LIMIT", `the image has ${size} bytes; ${limit}`);
+  if (size > maxBytes) throw new RenderError("E_LIMIT", `the image has ${size} bytes; ${limit}`, { limit: "unregistered" });
   const base64 = breaks ? text.replace(/[\r\n]/g, "") : text;
   return { base64, bytes: Buffer.from(base64, "base64") };
 }
@@ -153,7 +153,7 @@ export function checkImage(mime: ImageMime, text: string): CheckedImage {
   const { width, height } = mime === "image/png" ? pngSize(decoded.bytes) : jpegSize(decoded.bytes);
   const size = `the image has a size of ${width} by ${height} pixels`;
   if (width < 1 || height < 1) throw fault(size);
-  if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw new RenderError("E_LIMIT", `${size}; the limit of a side is ${MAX_IMAGE_SIDE} (MAX_IMAGE_SIDE)`);
-  if (width * height > MAX_IMAGE_PIXELS) throw new RenderError("E_LIMIT", `the image has ${width * height} pixels; the limit is ${MAX_IMAGE_PIXELS} (MAX_IMAGE_PIXELS)`);
+  if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) throw new RenderError("E_LIMIT", `${size}; the limit of a side is ${MAX_IMAGE_SIDE} (MAX_IMAGE_SIDE)`, { limit: "maxImageSide" });
+  if (width * height > MAX_IMAGE_PIXELS) throw new RenderError("E_LIMIT", `the image has ${width * height} pixels; the limit is ${MAX_IMAGE_PIXELS} (MAX_IMAGE_PIXELS)`, { limit: "maxImagePixels" });
   return { mime, base64: decoded.base64, bytes: decoded.bytes.length, width, height };
 }

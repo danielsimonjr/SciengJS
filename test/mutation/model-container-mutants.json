@@ -1,0 +1,172 @@
+{
+  "mutants": [
+    {
+      "id": "scng-1",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "magic.every",
+      "replacement": "magic.some",
+      "equivalent": null
+    },
+    {
+      "id": "scng-2",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "h.getUint16(10, true) !== 1",
+      "replacement": "h.getUint16(10, true) !== 2",
+      "equivalent": null
+    },
+    {
+      "id": "scng-3",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "h.getUint32(12, true) === 0",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-4",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "u64(16) === 64n",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-5",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "!u64(48)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-6",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "Number(start) - end < 64",
+      "replacement": "Number(start) - end <= 64",
+      "equivalent": null
+    },
+    {
+      "id": "scng-7",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "start + u64(40) === BigInt(input.length)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-8",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "value.length === 1",
+      "replacement": "value.length > 0",
+      "equivalent": null
+    },
+    {
+      "id": "scng-9",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "field.offset >= end",
+      "replacement": "field.offset >= 0",
+      "equivalent": null
+    },
+    {
+      "id": "scng-10",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "input[i] === 0",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-11",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "offset === end",
+      "replacement": "offset <= end",
+      "equivalent": null
+    },
+    {
+      "id": "scng-12",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "part.ref.checksum === checksum(bytes)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-13",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "result.engine.bytesWritten === stored.length",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-14",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "use.strings ?? 0) * 96",
+      "replacement": "use.strings ?? 0) * 95",
+      "equivalent": null
+    },
+    {
+      "id": "scng-15",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "if (part.copy) bytes",
+      "replacement": "if (false) bytes",
+      "equivalent": null
+    },
+    {
+      "id": "scng-16",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "if (part.compressed || part.copy)",
+      "replacement": "if (part.copy)",
+      "equivalent": null
+    },
+    {
+      "id": "scng-17",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "bytes.every(v => v <= 1)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-18",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "bytes[bytes.length - 1] < 2 ** (use.maskBits % 8)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "scng-19",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "decoder.decode(data.subarray(start, end))",
+      "replacement": "decoder.decode(data)",
+      "equivalent": null
+    },
+    {
+      "id": "scng-20",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "if (big && field.width > 1)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "scng-21",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "if (parts.length >= limits.maxChunks)",
+      "replacement": "if (parts.length > limits.maxChunks)",
+      "equivalent": null
+    }
+  ]
+}

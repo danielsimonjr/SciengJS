@@ -1,4 +1,4 @@
-import { RenderError } from "../errors.ts";
+import { RenderError, copyError } from "../errors.ts";
 import type { BackendSettings } from "../worker/protocol.ts";
 import { findBundle, loadBundleBytes, loadBundles, requestBundles, unpackBundle, type BundlePort, type BundleSettings } from "./bundles.ts";
 import { detectBundles, sanitize, type BundleName } from "./detect.ts";
@@ -34,7 +34,7 @@ export async function loadCore(
   settings: BundleSettings & Pick<BackendSettings, "texCore" | "texCoreError">,
 ): Promise<LoadedCore> {
   if (settings.texCore !== undefined) return coreOf(settings.texCore);
-  if (settings.texCoreError !== undefined) throw new RenderError(settings.texCoreError.code, settings.texCoreError.message);
+  if (settings.texCoreError !== undefined) throw copyError(settings.texCoreError, settings.texCoreError.message);
   const entry = findBundle("core");
   if (loadedCore?.sha256 === entry.sha256) return loadedCore.value;
   const value = await coreOf(unpackBundle(await loadBundleBytes(entry, settings)));

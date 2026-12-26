@@ -86,9 +86,11 @@ describe("the cdf corpus", () => {
         const err = await rejectionOf(render(file(`bad/${name}`), format));
         expect({ code: err.code as string, message: err.message }).toEqual(entry);
         expect(err.line).toBeUndefined();
+        if (entry.code === "E_LIMIT") expect(err.limit).toBe("unregistered");
       }
       const checked = await checkWithDeps({ type: "cdf", source: file(`bad/${name}`) }, {}, ISOLATED_CONFIG_DEPS);
-      expect(checked.diagnostics as unknown[]).toEqual([{ code: entry.code, severity: "error", message: entry.message }]);
+      const limit = entry.code === "E_LIMIT" ? { limit: "unregistered" } : {};
+      expect(checked.diagnostics as unknown[]).toEqual([{ ...entry, ...limit, severity: "error" }]);
     });
   }
 });

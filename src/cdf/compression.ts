@@ -136,7 +136,7 @@ function adaptiveHuffman(data: Uint8Array, out: Uint8Array): void {
 /** Expands one CDF block to exactly the byte count of its records. */
 export function expandCdf(data: Uint8Array, method: string, size: number): Uint8Array {
   if (!Number.isSafeInteger(size) || size <= 0) throw invalid();
-  if (size > MAX_EXPANDED_BYTES) throw new RenderError("E_LIMIT", "the expanded CDF file exceeds 64 MiB");
+  if (size > MAX_EXPANDED_BYTES) throw new RenderError("E_LIMIT", "the expanded CDF file exceeds 64 MiB", { limit: "unregistered" });
   if (method === "gzip") {
     try {
       const bytes = gunzipSync(data, { maxOutputLength: size });

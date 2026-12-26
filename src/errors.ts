@@ -1,3 +1,5 @@
+import type { LimitId } from "./limits.ts";
+
 /** The error codes of a render. Each code names one class of failure. */
 export const RENDER_ERROR_CODES = [
   "E_INPUT",
@@ -25,6 +27,9 @@ export interface RenderErrorPosition {
   column?: number;
 }
 
+/** A registered bound, or a native site on the list for migration. */
+export type ErrorLimit = LimitId | "unregistered";
+
 /** The only error type that the engine rejects with. */
 export class RenderError extends Error {
   readonly code: RenderErrorCode;
@@ -33,13 +38,38 @@ export class RenderError extends Error {
   /** The one-based column on `line`, in UTF-16 code units, or undefined. */
   readonly column: number | undefined;
 
-  constructor(code: RenderErrorCode, message: string, position: RenderErrorPosition = {}) {
+  /** The failed bound of an E_LIMIT error. */
+  readonly limit?: ErrorLimit;
+
+  constructor(code: Exclude<RenderErrorCode, "E_LIMIT">, message: string, position?: RenderErrorPosition);
+  constructor(code: RenderErrorCode, message: string, position: RenderErrorPosition & { limit: ErrorLimit });
+  constructor(code: RenderErrorCode, message: string, position: RenderErrorPosition & { limit?: ErrorLimit } = {}) {
     super(message);
     this.name = "RenderError";
     this.code = code;
     this.line = position.line;
     this.column = position.column;
+    if (code === "E_LIMIT") this.limit = position.limit ?? "unregistered";
   }
+}
+
+/** A failure of a registered bound. */
+export function limitError(limit: LimitId, message: string, position: RenderErrorPosition = {}): RenderError {
+  return new RenderError("E_LIMIT", message, { ...position, limit });
+}
+
+/** An error from a stage helper. The caller supplies an id for a limit and a code for each other failure. */
+export function stageError(code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, message: string, position: RenderErrorPosition = {}): RenderError {
+  return code === "E_INPUT" || code === "E_UNSUPPORTED"
+    ? new RenderError(code, message, position)
+    : new RenderError("E_LIMIT", message, { ...position, limit: code });
+}
+
+/** Copy the code and limit of a render error when the caller changes the message or the position. */
+export function copyError(error: { code: RenderErrorCode; limit?: ErrorLimit }, message: string, position: RenderErrorPosition = {}): RenderError {
+  return error.code === "E_LIMIT"
+    ? new RenderError(error.code, message, { ...position, limit: error.limit ?? "unregistered" })
+    : new RenderError(error.code, message, position);
 }
 
 /**

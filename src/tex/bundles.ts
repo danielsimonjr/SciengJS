@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import type { NetworkPolicy } from "../config.ts";
-import { isRenderError, RENDER_ERROR_CODES, RenderError, type RenderErrorCode } from "../errors.ts";
+import { isRenderError, RENDER_ERROR_CODES, RenderError, type RenderErrorCode, copyError, type ErrorLimit } from "../errors.ts";
 import { timeoutSignal } from "../timer.ts";
 import list from "./bundles.json" with { type: "json" };
 import type { BundleName } from "./detect.ts";
@@ -281,7 +281,7 @@ interface BundleRequest {
 interface BundleReply {
   id?: number;
   files?: BundleFiles;
-  error?: { code: RenderErrorCode; message: string };
+  error?: { code: RenderErrorCode; limit?: ErrorLimit; message: string };
 }
 
 /** The service of one render job: the port of the worker, and the call that ends the service. */
@@ -305,7 +305,7 @@ function readRequest(message: unknown): BundleRequest | undefined {
 /** The error of a failed load, in the form that goes over the port. Any thrown value that is not a render error is internal. */
 function replyError(id: number | undefined, err: unknown): BundleReply {
   return isRenderError(err)
-    ? { id, error: { code: err.code, message: err.message } }
+    ? { id, error: { code: err.code, message: err.message, ...(err.limit === undefined ? {} : { limit: err.limit }) } }
     : { id, error: { code: "E_INTERNAL", message: `the TeX bundle service failed: ${err instanceof Error ? err.message : String(err)}` } };
 }
 
@@ -362,7 +362,7 @@ export function requestBundles(port: BundlePort, names: readonly BundleName[]): 
       done();
       if (reply.error !== undefined) {
         const code = (RENDER_ERROR_CODES as readonly string[]).includes(reply.error.code) ? reply.error.code : "E_INTERNAL";
-        reject(new RenderError(code, reply.error.message));
+        reject(copyError({ code, limit: reply.error.limit }, reply.error.message));
       } else if (reply.files === undefined) {
         reject(new RenderError("E_INTERNAL", "an answer of the TeX bundle service holds no files"));
       } else {

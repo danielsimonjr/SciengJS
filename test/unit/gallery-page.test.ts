@@ -336,7 +336,7 @@ describe("renderFixture", () => {
     "gives the code of a render error, and E_INTERNAL for any other throw",
     withDir(async () => {
       const path = source("a.dot");
-      const a = await renderFixture(entry({ path }), {}, fake([], undefined, new RenderError("E_LIMIT", "too big")));
+      const a = await renderFixture(entry({ path }), {}, fake([], undefined, new RenderError("E_LIMIT", "too big", { limit: "maxSourceBytes" })));
       expect(a.status === "rejected" && [a.code, a.message]).toEqual(["E_LIMIT", "too big"]);
       const b = await renderFixture(entry({ path }), {}, fake([], undefined, new TypeError("boom")));
       expect(b.status === "rejected" && [b.code, b.message]).toEqual(["E_INTERNAL", "boom"]);

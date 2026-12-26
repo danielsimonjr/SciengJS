@@ -8,11 +8,11 @@
 
 - **Files with no in-repo importer**: 15
 - **Dormant files**: 19
-  - **Orphaned (reachable from nothing)**: 14
-  - **Test-only (only a test reaches them)**: 5
-- **Potentially unused exports**: 155
+  - **Orphaned (reachable from nothing)**: 19
+  - **Test-only (only a test reaches them)**: 0
+- **Potentially unused exports**: 157
   - **Unreferenced anywhere**: 10
-  - **Referenced in their own module**: 145
+  - **Referenced in their own module**: 147
   - **Not classified**: 0
 
 ## Caveats
@@ -34,23 +34,24 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `trials/t3-tex/shim/index.cjs`
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
+- `trials/t7-universal-fit/check.ts`
+- `trials/t7-universal-fit/controls.ts`
+- `trials/t7-universal-fit/core.ts`
 - `trials/t7-universal-fit/gen-cad.ts`
 - `trials/t7-universal-fit/gen-opts.ts`
 - `trials/t7-universal-fit/gen.ts`
 - `trials/t7-universal-fit/keys.ts`
+- `trials/t7-universal-fit/mappings.ts`
 - `trials/t7-universal-fit/sanity.ts`
 - `trials/t7-universal-fit/stats.ts`
 - `trials/t7-universal-fit/v.ts`
+- `trials/t7-universal-fit/vocab.ts`
 
 ## Dormant files: test-only
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-- `trials/t7-universal-fit/check.ts`
-- `trials/t7-universal-fit/controls.ts`
-- `trials/t7-universal-fit/core.ts`
-- `trials/t7-universal-fit/mappings.ts`
-- `trials/t7-universal-fit/vocab.ts`
+_None._
 
 ## Files with no in-repo importer
 
@@ -158,6 +159,8 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`
+- `src/model/container.ts`: `ChunkUse`
+- `src/model/expand.ts`: `Placement`
 - `src/modelica/backend-pdf.ts`: `render`
 - `src/modelica/backend-png.ts`: `render`
 - `src/molecule/bonds.ts`: `MIN_CELL`

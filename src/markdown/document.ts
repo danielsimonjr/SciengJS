@@ -1,5 +1,5 @@
 import { SVG_PAGE_POLICY } from "../browser/page.ts";
-import { isRenderError, RenderError, type RenderErrorCode } from "../errors.ts";
+import { isRenderError, RenderError, type RenderErrorCode, copyError } from "../errors.ts";
 import { stackOverflowError } from "../nesting.ts";
 import { escapeXml } from "../svg/safe.ts";
 import type { BackendSettings } from "../worker/protocol.ts";
@@ -163,7 +163,7 @@ export function sourceAttributes(language: DiagramLanguage, source: string): str
 }
 
 function limitError(bytes: number): RenderError {
-  return new RenderError("E_LIMIT", `the page is more than ${bytes} bytes; the limit is ${MAX_DOCUMENT_BYTES} (MAX_DOCUMENT_BYTES)`);
+  return new RenderError("E_LIMIT", `the page is more than ${bytes} bytes; the limit is ${MAX_DOCUMENT_BYTES} (MAX_DOCUMENT_BYTES)`, { limit: "unregistered" });
 }
 
 /**
@@ -186,7 +186,7 @@ export async function buildDocument(source: string, strict: boolean, settings: B
   const diagrams = diagramBlocks(document.blocks);
   if (diagrams.length > MAX_DIAGRAM_BLOCKS) {
     const over = (diagrams[MAX_DIAGRAM_BLOCKS] as { block: CodeBlock }).block.line;
-    throw new RenderError("E_LIMIT", `line ${over}: the document holds ${diagrams.length} diagram blocks; the limit is ${MAX_DIAGRAM_BLOCKS} (MAX_DIAGRAM_BLOCKS)`, { line: over });
+    throw new RenderError("E_LIMIT", `line ${over}: the document holds ${diagrams.length} diagram blocks; the limit is ${MAX_DIAGRAM_BLOCKS} (MAX_DIAGRAM_BLOCKS)`, { limit: "unregistered", line: over });
   }
 
   const drawn = new Map<CodeBlock, string>();
@@ -202,7 +202,7 @@ export async function buildDocument(source: string, strict: boolean, settings: B
       // A full call stack in a block is a limit of that block, as at the worker boundary.
       const err = stackOverflowError(thrown) ?? thrown;
       if (!isRenderError(err) || !BLOCK_ERROR_CODES.includes(err.code)) throw err;
-      if (strict) throw new RenderError(err.code, `${where} failed: ${err.message}`, { line: block.line });
+      if (strict) throw copyError(err, `${where} failed: ${err.message}`, { line: block.line });
       warn(`${where} failed: ${err.code}: ${err.message}`);
       html =
         `<div class="diagram-error" role="alert" ${sourceAttributes(language, block.text)}>` +

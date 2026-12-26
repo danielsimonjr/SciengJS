@@ -524,7 +524,7 @@
       "id": "nr-66",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "  const limit = (index: number, message: string): RenderError => new RenderError(\"E_LIMIT\", message, where(index));",
+      "original": "  const limit = (index: number, message: string): RenderError => new RenderError(\"E_LIMIT\", message, { ...where(index), limit: \"unregistered\" });",
       "replacement": "  const limit = (index: number, message: string): RenderError => new RenderError(\"E_INPUT\", message, where(index));",
       "equivalent": null
     },

@@ -1,0 +1,108 @@
+{
+  "part": "container",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "c01",
+      "name": "magic",
+      "type": "signature",
+      "required": true,
+      "default": "8953434e470d0a1a",
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c02",
+      "name": "header",
+      "type": "bytes",
+      "required": true,
+      "default": 64,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c03",
+      "name": "alignment",
+      "type": "bytes",
+      "required": true,
+      "default": 64,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c04",
+      "name": "flags",
+      "type": "u32le",
+      "required": true,
+      "default": 0,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c05",
+      "name": "regions",
+      "type": "u64le",
+      "required": true,
+      "default": [
+        "json",
+        "binary",
+        "trailer"
+      ],
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c06",
+      "name": "checkOrder",
+      "type": "sequence",
+      "required": true,
+      "default": [
+        "header",
+        "regions",
+        "utf8",
+        "core",
+        "coverage",
+        "cost",
+        "decode",
+        "checksum",
+        "endian"
+      ],
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c07",
+      "name": "padding",
+      "type": "bytes",
+      "required": true,
+      "default": {
+        "json": 32,
+        "binary": 0,
+        "max": 63
+      },
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "c08",
+      "name": "precount",
+      "type": "bytes",
+      "required": true,
+      "default": null,
+      "formula": "file + copies + decoded + strings × stringCharge",
+      "since": "0.1"
+    },
+    {
+      "key": "c09",
+      "name": "version",
+      "type": "u16le",
+      "required": true,
+      "default": [
+        0,
+        1
+      ],
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

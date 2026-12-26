@@ -49,7 +49,7 @@ export class PrcBits {
   /** Writes up to 22 bits. */
   bits(value: number, width: number): void {
     if (this.offset + width > this.data.length * 8) {
-      if (this.offset + width > this.limit * 8) throw new RenderError("E_LIMIT", "the PRC section exceeds the byte limit");
+      if (this.offset + width > this.limit * 8) throw new RenderError("E_LIMIT", "the PRC section exceeds the byte limit", { limit: "unregistered" });
       const next = new Uint8Array(Math.min(this.limit, this.data.length * 2));
       next.set(this.data);
       this.data = next;
@@ -75,7 +75,7 @@ export class PrcBits {
 
   /** Writes a UTF-8 string with its byte count. */
   text(value: string): void {
-    if (value.length > this.limit) throw new RenderError("E_LIMIT", "the PRC name exceeds the byte limit");
+    if (value.length > this.limit) throw new RenderError("E_LIMIT", "the PRC name exceeds the byte limit", { limit: "unregistered" });
     const bytes = new TextEncoder().encode(value);
     this.bits(bytes.length ? 1 : 0, 1);
     if (bytes.length) this.uint(bytes.length);

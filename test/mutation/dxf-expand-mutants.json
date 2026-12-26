@@ -612,8 +612,8 @@
       "id": "de-77",
       "file": "src/dxf/expand.ts",
       "test": "test/unit/dxf-expand.test.ts",
-      "original": "    if (work > MAX_DXF_EXPANSION) throw new RenderError(\"E_LIMIT\", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { line });",
-      "replacement": "    if (work >= MAX_DXF_EXPANSION) throw new RenderError(\"E_LIMIT\", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { line });",
+      "original": "    if (work > MAX_DXF_EXPANSION) throw new RenderError(\"E_LIMIT\", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { limit: \"unregistered\", line });",
+      "replacement": "    if (work >= MAX_DXF_EXPANSION) throw new RenderError(\"E_LIMIT\", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { limit: \"unregistered\", line });",
       "equivalent": null
     },
     {
@@ -828,8 +828,8 @@
       "id": "de-104",
       "file": "src/dxf/expand.ts",
       "test": "test/unit/dxf-expand.test.ts",
-      "original": "        if (depth >= MAX_DXF_DEPTH) throw new RenderError(\"E_LIMIT\", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { line: entity.line });",
-      "replacement": "        if (depth > MAX_DXF_DEPTH) throw new RenderError(\"E_LIMIT\", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { line: entity.line });",
+      "original": "        if (depth >= MAX_DXF_DEPTH) throw new RenderError(\"E_LIMIT\", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { limit: \"unregistered\", line: entity.line });",
+      "replacement": "        if (depth > MAX_DXF_DEPTH) throw new RenderError(\"E_LIMIT\", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { limit: \"unregistered\", line: entity.line });",
       "equivalent": null
     },
     {

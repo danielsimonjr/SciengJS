@@ -1,0 +1,17 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "__proto__": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "core:comment"
+  }
+}

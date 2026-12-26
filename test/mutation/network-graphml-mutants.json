@@ -724,15 +724,15 @@
       "id": "ng-91",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "    throw new RenderError(code, `line ${position.line}: ${message}`, position);",
-      "replacement": "    throw new RenderError(code, `line ${position.line}: ${message}`, { line: position.line });",
+      "original": "    throw stageError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "    throw stageError(code, `line ${position.line}: ${message}`, { line: position.line });",
       "equivalent": null
     },
     {
       "id": "ng-92",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "    throw new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "original": "    throw stageError(code, `line ${position.line}: ${message}`, position);",
       "replacement": "    throw new RenderError(\"E_INPUT\", `line ${position.line}: ${message}`, position);",
       "equivalent": null
     },
@@ -740,8 +740,8 @@
       "id": "ng-93",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "    throw new RenderError(code, `line ${position.line}: ${message}`, position);",
-      "replacement": "    throw new RenderError(code, message, position);",
+      "original": "    throw stageError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "    throw stageError(code, message, position);",
       "equivalent": null
     },
     {

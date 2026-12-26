@@ -1,0 +1,21 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "graph": {
+      "version": "0.1",
+      "minVersion": "0.1",
+      "id": "graph",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "graph:graph",
+    "props": {
+      "directed": true,
+      "unknown": true
+    }
+  }
+}

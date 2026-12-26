@@ -247,12 +247,17 @@ if (new TextDecoder().decode(smilesSvg.bytes).split(">N</text>").length !== 5) t
 const molSource = "ethanol\\n\\n\\n  3  2  0  0  0  0  0  0  0  0999 V2000\\n    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\\n    1.2990    0.7500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\\n    2.5981    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\\n  1  2  1  0  0  0  0\\n  2  3  1  0  0  0  0\\nM  END\\n";
 const molPng = await render({ type: "mol", source: molSource, format: "png" }, {});
 if (molPng.bytes[1] !== 0x50 || molPng.bytes[2] !== 0x4e) throw new Error("mol to png returned no png");
+const limited = await check({ type: "dot", source: "digraph {}" }, { maxSourceBytes: 3 });
+if (limited.diagnostics[0]?.code !== "E_LIMIT" || limited.diagnostics[0].limit !== "maxSourceBytes") {
+  throw new Error("check did not report the source byte limit");
+}
 let smilesCode = "none";
 try {
   await render({ type: "smiles", source: "C".repeat(501), format: "svg" }, {});
 } catch (err) {
   if (!(err instanceof RenderError)) throw err;
   smilesCode = err.code;
+  if (!err.limit) throw new Error("SMILES did not report the limit id");
 }
 if (smilesCode !== "E_LIMIT") throw new Error("a SMILES text over the atom limit must reject with E_LIMIT, got " + smilesCode);
 if (typeof chem.readSdf !== "function" || typeof chem.sdfToSvg !== "function") throw new Error("the chem subpath did not export the SD file reader");

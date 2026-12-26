@@ -304,7 +304,7 @@ describe("geojson: the check runs the reader and gives the path of the fault", (
   });
 
   test("a source over a limit and a source with a crs member give one diagnostic with the code of the fault", async () => {
-    expect(await checkSource("geojson", `{"a":${"[".repeat(300)}`, LIMITS)).toEqual([{ code: "E_LIMIT", severity: "error", message: "the GeoJSON source nests deeper than 256 levels" }]);
+    expect(await checkSource("geojson", `{"a":${"[".repeat(300)}`, LIMITS)).toEqual([{ code: "E_LIMIT", limit: "maxNesting", severity: "error", message: "the GeoJSON source nests deeper than 256 levels" }]);
     expect(await checkSource("geojson", '{"type":"Topology"}', LIMITS)).toEqual([
       { code: "E_UNSUPPORTED", severity: "error", message: "type: the source is TopoJSON, and TopoJSON is not GeoJSON" },
     ]);

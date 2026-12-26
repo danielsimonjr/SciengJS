@@ -742,7 +742,7 @@ async function fitPageToDiagram(cdp: CdpConnection, s: string): Promise<void> {
   const box = await diagramBox(cdp, s);
   if (box === undefined) return;
   if (box.width > MAX_SIDE || box.height > MAX_SIDE) {
-    throw new RenderError("E_LIMIT", `the diagram is ${box.width} by ${box.height} CSS pixels; a pdf page side must not be more than ${MAX_SIDE}`);
+    throw new RenderError("E_LIMIT", `the diagram is ${box.width} by ${box.height} CSS pixels; a pdf page side must not be more than ${MAX_SIDE}`, { limit: "unregistered" });
   }
   const css = `@page { size: ${box.width}px ${box.height}px; margin: 0 }`;
   await cdp.send(

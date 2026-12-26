@@ -5,7 +5,8 @@ import { mkdtempSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { RenderError, withCleanupFailure } from "../errors.ts";
+import { RenderError, withCleanupFailure, copyError, limitError } from "../errors.ts";
+import { modelHeapMb, modelLimits, type ModelLimits } from "../limits.ts";
 import { checkDelay, startTimer } from "../timer.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { describeThrown } from "./thrown.ts";
@@ -25,6 +26,8 @@ export interface WorkerLimits {
    * and does not enforce it, so the limit holds only under Node, the release runtime.
    */
   maxMemoryMb: number;
+  /** Reserve array storage before starting the internal model validator. Other routes keep the full heap. */
+  model?: Partial<ModelLimits>;
   /** Called once the worker has exited, before the render settles. Tests use it to prove the exit. */
   onWorkerExit?: (exit: WorkerExit) => void;
   /** The longest wait for the worker to stop after the render settles, in milliseconds. */
@@ -178,12 +181,23 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
     const create = limits.createWorker ?? createDefaultWorker;
     // A bad time limit rejects before any folder or worker exists.
     checkDelay(limits.timeoutMs);
+    const model = limits.model === undefined ? undefined : modelLimits(limits.model, limits.maxMemoryMb);
+    if (model) {
+      const source = job.request.source;
+      if (typeof source === "string") {
+        if (Buffer.byteLength(source) > model.maxModelBytes) throw limitError("maxModelBytes", "model text too large");
+      } else if (source.byteLength > model.maxArrayBytes) {
+        throw limitError("maxArrayBytes", "model container too large");
+      }
+    }
+    const heapMb = model === undefined ? limits.maxMemoryMb : modelHeapMb(limits.maxMemoryMb, model.maxArrayBytes);
+    const request = model === undefined ? job.request : { ...job.request, settings: { ...job.request.settings, model } };
     // The parent owns the job folder, so it outlives a worker that ends at any point: a time limit, a heap
     // exhaustion, a crash or an error. The worker puts each browser profile in it.
     const jobDir = mkdtempSync(join(tmpdir(), JOB_PREFIX));
     let worker: Worker;
     try {
-      worker = create(entryUrl(), { ...job, jobDir, maxMemoryMb: limits.maxMemoryMb }, limits.maxMemoryMb);
+      worker = create(entryUrl(), { ...job, request, jobDir, maxMemoryMb: limits.maxMemoryMb }, heapMb);
     } catch (err) {
       // No worker exists, so the folder is empty and goes now.
       rmdirSync(jobDir);
@@ -272,14 +286,14 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
           });
         } else {
           const code = msg.code as RenderError["code"];
-          reject(withReapProblems(new RenderError(code, msg.message, { line: msg.line, column: msg.column }), problems));
+          reject(withReapProblems(copyError({ code, limit: msg.limit }, msg.message, { line: msg.line, column: msg.column }), problems));
         }
       }, !msg.ok);
     };
     worker.once("error", (err: unknown) => {
       settle((problems) => {
         if ((err as { code?: unknown } | null)?.code === "ERR_WORKER_OUT_OF_MEMORY") {
-          reject(withReapProblems(new RenderError("E_LIMIT", `render exceeded the heap limit of ${limits.maxMemoryMb} MB`), problems));
+          reject(withReapProblems(new RenderError("E_LIMIT", `render exceeded the heap limit of ${heapMb} MB`, { limit: "maxMemoryMb" }), problems));
         } else {
           reject(withReapProblems(new RenderError("E_INTERNAL", `render worker failed: ${messageOf(err)}`), problems));
         }

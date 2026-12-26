@@ -330,7 +330,7 @@ describe("the check of a vcd source", () => {
       { code: "W_STAGE", severity: "warning", message: "the header keyword $odd is not in the subset; the reader skips its section" },
     ]);
     expect((await check("$scope module a $end\n".repeat(33))).diagnostics).toEqual([
-      { code: "E_LIMIT", severity: "error", message: "line 33: the scopes nest deeper than 32 levels", line: 33, column: 1 },
+      { code: "E_LIMIT", limit: "unregistered", severity: "error", message: "line 33: the scopes nest deeper than 32 levels", line: 33, column: 1 },
     ]);
   });
 });

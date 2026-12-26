@@ -299,14 +299,14 @@ interface Walk {
 function countNode(walk: Walk): void {
   walk.nodes += 1;
   if (walk.nodes > walk.limits.maxNodes) {
-    throw new RenderError("E_LIMIT", `the document has more than ${walk.limits.maxNodes} nodes`);
+    throw new RenderError("E_LIMIT", `the document has more than ${walk.limits.maxNodes} nodes`, { limit: "maxCadNodes" });
   }
 }
 
 function addFacets(walk: Walk, facets: number): void {
   walk.facets += facets;
   if (walk.facets > walk.limits.maxFacets) {
-    throw new RenderError("E_LIMIT", `the model needs more than ${walk.limits.maxFacets} facets`);
+    throw new RenderError("E_LIMIT", `the model needs more than ${walk.limits.maxFacets} facets`, { limit: "maxCadFacets" });
   }
 }
 

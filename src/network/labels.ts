@@ -24,7 +24,7 @@ export function edgeLabel(edge: NetworkEdge): string | undefined {
 /** Rejects with E_LIMIT when a label is longer than the limit. */
 function checkLength(what: string, text: string, line: number): void {
   if (text.length > MAX_NETWORK_LABEL) {
-    throw new RenderError("E_LIMIT", `line ${line}: the label of the ${what} is longer than ${MAX_NETWORK_LABEL} characters`, { line });
+    throw new RenderError("E_LIMIT", `line ${line}: the label of the ${what} is longer than ${MAX_NETWORK_LABEL} characters`, { limit: "unregistered", line });
   }
 }
 

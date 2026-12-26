@@ -764,8 +764,8 @@
       "id": "bd-96",
       "file": "src/bpmn/model.ts",
       "test": "test/unit/bpmn-di.test.ts",
-      "original": "    throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, position);",
-      "replacement": "    throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { line: position.line });",
+      "original": "    throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { ...position, limit: \"unregistered\" });",
+      "replacement": "    throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { limit: \"unregistered\", line: position.line });",
       "equivalent": null
     }
   ]

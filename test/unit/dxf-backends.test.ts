@@ -379,7 +379,7 @@ describe("dxf: the check runs the reader and the block expansion", () => {
 
   test("a source over a limit gives one E_LIMIT diagnostic", async () => {
     const bomb = dxfFile(section("BLOCKS", 0, "BLOCK", 2, "b", 0, "ENDBLK"), section("ENTITIES", 0, "INSERT", 2, "b", 10, 0, 20, 0, 70, 30000, 71, 30000));
-    expect(await checkSource("dxf", bomb, LIMITS)).toEqual([{ code: "E_LIMIT", severity: "error", message: "the expansion of the drawing is over the limit of 500000", line: 17 }]);
+    expect(await checkSource("dxf", bomb, LIMITS)).toEqual([{ code: "E_LIMIT", limit: "unregistered", severity: "error", message: "the expansion of the drawing is over the limit of 500000", line: 17 }]);
   });
 
   test("a binary marker in a string gives one E_UNSUPPORTED diagnostic", async () => {

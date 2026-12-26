@@ -228,8 +228,8 @@
       "id": "cv-29",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "if (stored > MAX_VALUE_BYTES) throw new RenderError(\"E_LIMIT\", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`);",
-      "replacement": "if (stored >= MAX_VALUE_BYTES) throw new RenderError(\"E_LIMIT\", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`);",
+      "original": "if (stored > MAX_VALUE_BYTES) throw new RenderError(\"E_LIMIT\", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`, { limit: \"unregistered\" });",
+      "replacement": "if (stored >= MAX_VALUE_BYTES) throw new RenderError(\"E_LIMIT\", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`, { limit: \"unregistered\" });",
       "equivalent": null
     },
     {

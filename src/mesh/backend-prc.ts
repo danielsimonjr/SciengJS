@@ -14,7 +14,7 @@ export async function prcScene(request: WorkerJob["request"], deps: Partial<GlbD
     readCad: (format, bytes, unit) => (deps.readCad ?? readCad)(format, bytes, unit, (tree) => { root = tree; }),
   }, warnings);
   const count = meshes.reduce((sum, m) => sum + m.indices.length / 3, 0);
-  if (count > request.settings.maxCadFacets) throw new RenderError("E_LIMIT", "the PRC input exceeds the triangle limit");
+  if (count > request.settings.maxCadFacets) throw new RenderError("E_LIMIT", "the PRC input exceeds the triangle limit", { limit: "maxCadFacets" });
   const unit = (request.options.linearUnit ?? "millimeter") as LinearUnit;
   const bytes = writePrc(meshes, USD_METERS_PER_UNIT[unit] * 1000, Math.floor(request.settings.maxMemoryMb * 1048576), root);
   return { bytes, meshes, warnings };

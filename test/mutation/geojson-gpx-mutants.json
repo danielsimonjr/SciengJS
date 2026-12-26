@@ -84,8 +84,8 @@
       "id": "gpx-11",
       "file": "src/geojson/gpx.ts",
       "test": "test/unit/geojson-gpx.test.ts",
-      "original": "throw new RenderError(code, `line ${position.line}: ${message}`, position);",
-      "replacement": "throw new RenderError(code, `line ${position.line}: ${message}`, { line: position.line });",
+      "original": "throw stageError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "throw stageError(code, `line ${position.line}: ${message}`, { line: position.line });",
       "equivalent": null
     },
     {
@@ -212,7 +212,7 @@
       "id": "gpx-27",
       "file": "src/geojson/gpx.ts",
       "test": "test/unit/geojson-gpx.test.ts",
-      "original": "fail(owner, \"E_LIMIT\", `a route or a track segment has",
+      "original": "fail(owner, \"unregistered\", `a route or a track segment has",
       "replacement": "fail(owner, \"E_INPUT\", `a route or a track segment has",
       "equivalent": null
     },
@@ -276,7 +276,7 @@
       "id": "gpx-35",
       "file": "src/geojson/gpx.ts",
       "test": "test/unit/geojson-gpx.test.ts",
-      "original": "fail(owner, \"E_LIMIT\", `the source has more than ${MAX_POSITIONS} points`);",
+      "original": "fail(owner, \"unregistered\", `the source has more than ${MAX_POSITIONS} points`);",
       "replacement": "fail(owner, \"E_INPUT\", `the source has more than ${MAX_POSITIONS} points`);",
       "equivalent": null
     },
@@ -340,7 +340,7 @@
       "id": "gpx-43",
       "file": "src/geojson/gpx.ts",
       "test": "test/unit/geojson-gpx.test.ts",
-      "original": "fail(child, \"E_LIMIT\", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);",
+      "original": "fail(child, \"unregistered\", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);",
       "replacement": "fail(child, \"E_INPUT\", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);",
       "equivalent": null
     },
@@ -348,15 +348,15 @@
       "id": "gpx-44",
       "file": "src/geojson/gpx.ts",
       "test": "test/unit/geojson-gpx.test.ts",
-      "original": "if (counts.positions >= MAX_POSITIONS) fail(child, \"E_LIMIT\",",
-      "replacement": "if (counts.positions > MAX_POSITIONS) fail(child, \"E_LIMIT\",",
+      "original": "if (counts.positions >= MAX_POSITIONS) fail(child, \"unregistered\",",
+      "replacement": "if (counts.positions > MAX_POSITIONS) fail(child, \"unregistered\",",
       "equivalent": null
     },
     {
       "id": "gpx-45",
       "file": "src/geojson/gpx.ts",
       "test": "test/unit/geojson-gpx.test.ts",
-      "original": "if (counts.positions >= MAX_POSITIONS) fail(child, \"E_LIMIT\", `the source has more than ${MAX_POSITIONS} points`);",
+      "original": "if (counts.positions >= MAX_POSITIONS) fail(child, \"unregistered\", `the source has more than ${MAX_POSITIONS} points`);",
       "replacement": "if (counts.positions >= MAX_POSITIONS) fail(child, \"E_INPUT\", `the source has more than ${MAX_POSITIONS} points`);",
       "equivalent": null
     },

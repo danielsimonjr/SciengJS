@@ -692,7 +692,7 @@
       "id": "md-dc-10",
       "file": "src/markdown/document.ts",
       "test": "test/unit/markdown-document.test.ts",
-      "original": "if (strict) throw new RenderError(err.code,",
+      "original": "if (strict) throw copyError(err,",
       "replacement": "if (strict) throw new RenderError(\"E_INPUT\",",
       "equivalent": null
     },

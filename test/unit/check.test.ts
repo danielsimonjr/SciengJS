@@ -88,7 +88,7 @@ describe("the public call check", () => {
   test("a source over maxSourceBytes gives one E_LIMIT diagnostic and starts no worker", async () => {
     const before = readdirSync(tmpdir()).length;
     const out = await check({ type: "dot", source: "digraph { a -> b }" }, { maxSourceBytes: 5, timeoutMs: 1 });
-    expect(out).toEqual({ diagnostics: [{ code: "E_LIMIT", severity: "error", message: "source is 18 bytes; the limit is 5" }] });
+    expect(out).toEqual({ diagnostics: [{ code: "E_LIMIT", limit: "maxSourceBytes", severity: "error", message: "source is 18 bytes; the limit is 5" }] });
     expect(readdirSync(tmpdir()).length).toBe(before);
   });
 

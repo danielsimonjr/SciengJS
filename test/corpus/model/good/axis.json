@@ -1,0 +1,51 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [
+      {
+        "type": "core:axis",
+        "props": {
+          "name": "time",
+          "length": 2,
+          "tick": {
+            "unit": "ms",
+            "ratio": [
+              1,
+              1000
+            ]
+          }
+        }
+      },
+      {
+        "type": "test:node",
+        "props": {
+          "values": {
+            "dtype": "float64",
+            "shape": [
+              2
+            ],
+            "dims": [
+              "time"
+            ],
+            "values": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

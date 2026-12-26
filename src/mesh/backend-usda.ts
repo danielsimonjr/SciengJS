@@ -20,7 +20,7 @@ export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["req
   const needed = byteLength(meshes);
   const limitBytes = Math.floor(request.settings.maxMemoryMb * 1048576);
   if (needed > limitBytes) {
-    throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
+    throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
   return { bytes: write(meshes, { metersPerUnit: USD_METERS_PER_UNIT[unit] }), warnings: warnings.length > 0 ? warnings : undefined };
 }

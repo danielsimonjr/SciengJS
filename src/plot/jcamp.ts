@@ -157,7 +157,7 @@ function inputError(message: string, line?: number): RenderError {
 }
 
 function limitError(message: string, line: number): RenderError {
-  return new RenderError("E_LIMIT", message, { line });
+  return new RenderError("E_LIMIT", message, { limit: "unregistered", line });
 }
 
 function unsupported(message: string, line: number): RenderError {

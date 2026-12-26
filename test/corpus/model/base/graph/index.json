@@ -1,0 +1,22 @@
+[
+  {
+    "id": "graph-good",
+    "path": "good.json",
+    "entry": "graph:graph",
+    "results": {
+      "stored": "sha256:691522bba348204c3cac05f769bc6b8db172b11b324c7c733fc3955553781244",
+      "model": "sha256:691522bba348204c3cac05f769bc6b8db172b11b324c7c733fc3955553781244",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:e88602dc7beacceca3a46b86d4415e2c4735a662f43943e56768c1c3e24d0088",
+      "digest": "sha256:d750c3ec7b506de050115af13e09c59f3707ff0e5fa71b859dda688f9d1fec29"
+    }
+  },
+  {
+    "id": "graph-bad",
+    "path": "bad.json",
+    "entry": "graph:graph",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

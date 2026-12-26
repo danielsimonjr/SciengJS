@@ -179,7 +179,7 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
   if (disk === MARK16 || directoryDisk === MARK16 || here === MARK16 || count === MARK16 || directorySize === MARK32 || directoryOffset === MARK32) throw zip64();
   const disks = (): RenderError => new RenderError("E_UNSUPPORTED", "the ZIP archive has more than one disk; the reader reads one file only");
   if (disk !== 0 || directoryDisk !== 0 || here !== count) throw disks();
-  if (count > limits.maxEntries) throw new RenderError("E_LIMIT", `the ZIP archive has ${count} entries; the limit is ${limits.maxEntries}`);
+  if (count > limits.maxEntries) throw new RenderError("E_LIMIT", `the ZIP archive has ${count} entries; the limit is ${limits.maxEntries}`, { limit: "unregistered" });
   if (count === 0) throw input("the ZIP archive has no entry");
   const directoryEnd = directoryOffset + directorySize;
   if (directoryEnd !== end) {
@@ -206,7 +206,7 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
     const offset = view.getUint32(at + 42, true);
     if (nameLength === 0) throw input(`the entry ${n} of the ZIP archive has no name`);
     if (nameLength > limits.maxNameBytes) {
-      throw new RenderError("E_LIMIT", `the name of the entry ${n} of the ZIP archive has ${nameLength} bytes; the limit is ${limits.maxNameBytes}`);
+      throw new RenderError("E_LIMIT", `the name of the entry ${n} of the ZIP archive has ${nameLength} bytes; the limit is ${limits.maxNameBytes}`, { limit: "unregistered" });
     }
     const nameStart = at + CENTRAL_BYTES;
     const next = nameStart + nameLength + extraLength + commentLength;
@@ -234,7 +234,7 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
     if (offset < freeFrom) throw input(`the entry ${shown(name)} of the ZIP archive starts at the offset ${offset}, before the end of the entry before it at the offset ${freeFrom}`);
     total += size;
     if (total > limits.maxTotalBytes) {
-      throw new RenderError("E_LIMIT", `the entries of the ZIP archive expand to more than ${limits.maxTotalBytes} bytes; the limit is ${limits.maxTotalBytes}`);
+      throw new RenderError("E_LIMIT", `the entries of the ZIP archive expand to more than ${limits.maxTotalBytes} bytes; the limit is ${limits.maxTotalBytes}`, { limit: "unregistered" });
     }
     const entry: ZipDirectoryEntry = { name, method, flags, crc, compressedSize, size, offset, dataOffset: 0 };
     freeFrom = checkLocal(bytes, view, entry, nameBytes, directoryOffset);
@@ -255,7 +255,7 @@ export function readZipEntry(bytes: Uint8Array, directory: ZipDirectory, name: s
   const entry = directory.entries.get(name);
   if (entry === undefined) throw input(`the ZIP archive has no entry ${shown(name)}`);
   const label = `the entry ${shown(name)} of the ZIP archive`;
-  if (entry.size > maxBytes) throw new RenderError("E_LIMIT", `${label} expands to ${entry.size} bytes; the limit is ${maxBytes}`);
+  if (entry.size > maxBytes) throw new RenderError("E_LIMIT", `${label} expands to ${entry.size} bytes; the limit is ${maxBytes}`, { limit: "unregistered" });
   const data = bytes.subarray(entry.dataOffset, entry.dataOffset + entry.compressedSize);
   let out = data;
   if (entry.method === 8) {

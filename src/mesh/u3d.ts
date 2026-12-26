@@ -42,7 +42,7 @@ class Stream {
     const start = this.offset;
     contents();
     const size = this.offset - start;
-    if (size > 0xffffffff) throw new RenderError("E_LIMIT", "U3D block size exceeds U32");
+    if (size > 0xffffffff) throw new RenderError("E_LIMIT", "U3D block size exceeds U32", { limit: "unregistered" });
     this.data?.setUint32(start - 8, size, true);
     this.align();
   }
@@ -193,7 +193,7 @@ function camera(s: Stream, center: number[], radius: number): void {
 export function writeU3d(meshes: CadMesh[], maxMemoryMb: number, metersPerUnit = 0.001): Uint8Array {
   if (!meshes.length) throw new RenderError("E_INPUT", "U3D needs a triangle mesh");
   if (!(metersPerUnit > 0) || !Number.isFinite(metersPerUnit)) throw new RenderError("E_INPUT", "invalid U3D unit scale");
-  if (!Number.isFinite(maxMemoryMb)) throw new RenderError("E_LIMIT", "invalid U3D memory limit");
+  if (!Number.isFinite(maxMemoryMb)) throw new RenderError("E_LIMIT", "invalid U3D memory limit", { limit: "maxMemoryMb" });
   const min = [Infinity, Infinity, Infinity],
     max = [-Infinity, -Infinity, -Infinity];
   for (const mesh of meshes) {
@@ -222,7 +222,7 @@ export function writeU3d(meshes: CadMesh[], maxMemoryMb: number, metersPerUnit =
     });
     camera(s, center, radius);
     meshes.forEach((mesh, i) => declare(s, mesh, "Model" + i));
-    if (s.offset > 0xffffffff) throw new RenderError("E_LIMIT", "U3D declaration size exceeds U32");
+    if (s.offset > 0xffffffff) throw new RenderError("E_LIMIT", "U3D declaration size exceeds U32", { limit: "unregistered" });
     s.data?.setUint32(20, s.offset, true);
     meshes.forEach((mesh, i) => baseMesh(s, mesh, "Model" + i));
     s.data?.setBigUint64(24, BigInt(s.offset), true);
@@ -230,7 +230,7 @@ export function writeU3d(meshes: CadMesh[], maxMemoryMb: number, metersPerUnit =
   }
   const size = file(new Stream());
   const limit = Math.floor(maxMemoryMb * 1048576);
-  if (size > limit) throw new RenderError("E_LIMIT", "U3D output needs " + size + " bytes, limit " + limit);
+  if (size > limit) throw new RenderError("E_LIMIT", "U3D output needs " + size + " bytes, limit " + limit, { limit: "unregistered" });
   const bytes = new Uint8Array(size);
   file(new Stream(new DataView(bytes.buffer)));
   return bytes;

@@ -30,7 +30,7 @@ function posterData(png: Uint8Array) {
 
 /** Write decimal PDF numbers without exponent notation. */
 function decimal(n: number): string {
-  if (!Number.isFinite(n) || Math.abs(n) > 1e15) throw new RenderError("E_LIMIT", "3D camera extent outside the supported range");
+  if (!Number.isFinite(n) || Math.abs(n) > 1e15) throw new RenderError("E_LIMIT", "3D camera extent outside the supported range", { limit: "unregistered" });
   return n.toFixed(9).replace(/\.?0+$/, "");
 }
 
@@ -50,7 +50,7 @@ export function writePdf3d(model: Uint8Array, png: Uint8Array, scene: SceneBound
   let size = 0;
   const append = (bytes: Uint8Array) => {
     size += bytes.length;
-    if (size > limit || size > 9999999999) throw new RenderError("E_LIMIT", "the 3D PDF exceeds the byte limit");
+    if (size > limit || size > 9999999999) throw new RenderError("E_LIMIT", "the 3D PDF exceeds the byte limit", { limit: "unregistered" });
     chunks.push(bytes);
   };
   const object = (body: string, parts?: Uint8Array[]) => {

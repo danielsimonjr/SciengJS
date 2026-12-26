@@ -17,6 +17,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     throw new RenderError(
       "E_LIMIT",
       `the pdf page of a figure is at most ${MAX_SIDE} CSS pixels on each side; this figure has width ${plot.width} and height ${plot.height}`,
+      { limit: "unregistered" },
     );
   }
   const draw = await drawSvgToPdf(plot.svg, request.settings);

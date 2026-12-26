@@ -1,6 +1,6 @@
 import { runBounded } from "./batch.ts";
 import { loadConfig, MAX_BATCH_REQUESTS, type ConfigDeps, type SciengConfig } from "./config.ts";
-import { isRenderError, RenderError } from "./errors.ts";
+import { isRenderError, RenderError, copyError } from "./errors.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
 import { CHECK_MODULE_URL, registryKey, type Registry } from "./registry.ts";
@@ -109,7 +109,7 @@ export async function renderAllWithRegistry(
     }
     const cfg = await loadConfig(options, configDeps);
     if (count > cfg.maxBatchRequests) {
-      throw new RenderError("E_LIMIT", `the call has ${count} requests; the limit maxBatchRequests is ${cfg.maxBatchRequests}`);
+      throw new RenderError("E_LIMIT", `the call has ${count} requests; the limit maxBatchRequests is ${cfg.maxBatchRequests}`, { limit: "maxBatchRequests" });
     }
     return await runBounded(list, cfg.batchConcurrency, async (request): Promise<RenderSettled> => {
       try {
@@ -215,7 +215,7 @@ function readSource(type: InputType, raw: unknown): { source: string | Uint8Arra
 
 /** The E_LIMIT error of a source that is larger than `maxSourceBytes`. */
 function sourceSizeError(sourceBytes: number, maxSourceBytes: number): RenderError {
-  return new RenderError("E_LIMIT", `source is ${sourceBytes} bytes; the limit is ${maxSourceBytes}`);
+  return new RenderError("E_LIMIT", `source is ${sourceBytes} bytes; the limit is ${maxSourceBytes}`, { limit: "maxSourceBytes" });
 }
 
 /** The values of the configuration that go to a worker. */
@@ -306,7 +306,7 @@ async function checkRead(
   } catch (err) {
     if (!isRenderError(err) || !isSourceFault(err)) throw err;
     const message = err.code === "E_TIMEOUT" ? `check did not finish within ${cfg.timeoutMs} ms` : err.message;
-    return [errorDiagnostic(new RenderError(err.code, message, { line: err.line, column: err.column }))];
+    return [errorDiagnostic(copyError(err, message, { line: err.line, column: err.column }))];
   }
 }
 
@@ -350,7 +350,7 @@ async function renderChecked(
       const preloaded = await entry.preload(settings, source);
       if (preloaded !== undefined) settings.texCore = preloaded;
     } catch (e) {
-      if (isRenderError(e)) settings.texCoreError = { code: e.code, message: e.message };
+      if (isRenderError(e)) settings.texCoreError = { code: e.code, message: e.message, ...(e.limit === undefined ? {} : { limit: e.limit }) };
     }
   }
   const remainingMs = Math.floor(cfg.timeoutMs - (performance.now() - started));

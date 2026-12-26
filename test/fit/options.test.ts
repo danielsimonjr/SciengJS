@@ -7,10 +7,10 @@ import { render as sysml } from "../../src/sysml/backend-json.ts";
 import { STRUCTURE_SCHEMAS } from "../../src/structure/schemas.ts";
 import { undeclaredFields, validate as checkSchema, type Schema } from "../support/json-schema.ts";
 import { testSettings } from "../support/settings.ts";
-import { validate } from "../../trials/t7-universal-fit/core.ts";
-import { MAPPINGS } from "../../trials/t7-universal-fit/mappings.ts";
-import { VOCABS } from "../../trials/t7-universal-fit/vocab.ts";
-import { noCheating } from "../../trials/t7-universal-fit/check.ts";
+import { validate } from "./core.ts";
+import { MAPPINGS } from "./mappings.ts";
+import { VOCABS } from "./vocab.ts";
+import { noCheating } from "./check.ts";
 
 const backends = { csv: plot, tsv: plot, touchstone: plot, plot, graphml: network, gexf: network, sysml, mermaid };
 const file = (path: string) => readFileSync(new URL("../corpus/" + path, import.meta.url), "utf8");

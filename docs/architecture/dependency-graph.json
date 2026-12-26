@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1042,
+    "totalFiles": 1083,
     "totalModules": 3,
-    "totalExports": 3144
+    "totalExports": 3247
   },
   "modules": {
     "tools": {
@@ -3480,7 +3480,10 @@
             "file": "src/errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError",
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -4060,7 +4063,8 @@
             "file": "src/errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -4260,7 +4264,9 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "copyError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           }
@@ -4816,7 +4822,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -5141,7 +5148,8 @@
             "imports": [
               "isRenderError",
               "RenderError",
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -5556,12 +5564,24 @@
       "src/errors.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LimitId"
+            ],
+            "typeOnly": true
+          }
+        ],
         "exports": [
           "RENDER_ERROR_CODES",
           "RenderErrorCode",
           "RenderErrorPosition",
+          "ErrorLimit",
           "RenderError",
+          "limitError",
+          "stageError",
+          "copyError",
           "isRenderError",
           "withCleanupFailure",
           "inputError"
@@ -6767,7 +6787,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -7026,7 +7047,9 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -7161,7 +7184,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -8452,7 +8476,8 @@
             "file": "src/errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -8605,7 +8630,8 @@
             "file": "src/errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -8703,6 +8729,27 @@
           "Notebook",
           "jsonPosition",
           "readNotebook"
+        ]
+      },
+      "src/limits.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "LIMITS",
+          "LimitId",
+          "ModelLimits",
+          "modelHeapMb",
+          "modelLimits"
         ]
       },
       "src/markdown/backend-html.ts": {
@@ -8907,7 +8954,8 @@
             "imports": [
               "isRenderError",
               "RenderError",
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -9539,7 +9587,9 @@
             "file": "src/errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           }
@@ -12353,7 +12403,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -12700,7 +12751,9 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -12928,7 +12981,9 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderError",
-              "inputError"
+              "inputError",
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -12975,7 +13030,8 @@
             "imports": [
               "RenderError",
               "inputError",
-              "RenderErrorCode"
+              "ErrorLimit",
+              "stageError"
             ],
             "typeOnly": false
           },
@@ -13066,7 +13122,7 @@
             "file": "src/errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -13238,6 +13294,500 @@
           "crc32",
           "ZipEntry",
           "writeStoredZip"
+        ]
+      },
+      "src/model/arrays.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "ModelLimits"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "count",
+              "fields",
+              "invalid",
+              "list",
+              "object",
+              "text",
+              "unsupported",
+              "Fields"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/names.ts",
+            "imports": [
+              "validId"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "readNumber",
+              "NumericType"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "UNITS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "Axes",
+          "checkAxis",
+          "checkTable",
+          "axisScope",
+          "checkTick",
+          "checkArray"
+        ]
+      },
+      "src/model/container.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:zlib"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "ModelLimits"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "count",
+              "object",
+              "Fields"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "ChunkUse",
+          "collectChunkUses",
+          "readContainer",
+          "writeContainer"
+        ]
+      },
+      "src/model/digest.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "object",
+              "own",
+              "Fields"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "streamModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "readNumber",
+              "numberValue",
+              "NumericType"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "Checked",
+              "Element",
+              "Model"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "modelDigest"
+        ]
+      },
+      "src/model/expand.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "count",
+              "fields",
+              "invalid",
+              "list",
+              "object",
+              "text"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/names.ts",
+            "imports": [
+              "IdScope"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "Checked",
+              "Element"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "checkExpansion",
+          "Placement",
+          "expandUses"
+        ]
+      },
+      "src/model/fields.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "Fields",
+          "invalid",
+          "unsupported",
+          "object",
+          "fields",
+          "count",
+          "list",
+          "text",
+          "own"
+        ]
+      },
+      "src/model/json.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "inputError",
+              "limitError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS",
+              "modelLimits",
+              "ModelLimits"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "parseModelJson",
+          "writeModelJson",
+          "streamModelJson"
+        ]
+      },
+      "src/model/keys.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "entryKeys"
+        ]
+      },
+      "src/model/manifest.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE",
+              "UNITS",
+              "Vocabulary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/keys.ts",
+            "imports": [
+              "entryKeys"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "Entry",
+          "Part",
+          "manifest"
+        ]
+      },
+      "src/model/names.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "validFixedName",
+          "validPrefix",
+          "validVersion",
+          "validId",
+          "validOpenName",
+          "axisName",
+          "IdParts",
+          "makeId",
+          "IdScope"
+        ]
+      },
+      "src/model/numbers.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "NumericType",
+          "readNumber",
+          "numberValue",
+          "equalDerived",
+          "equal"
+        ]
+      },
+      "src/model/reader.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits",
+              "ModelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/arrays.ts",
+            "imports": [
+              "axisScope",
+              "checkArray",
+              "checkAxis",
+              "checkTable",
+              "checkTick",
+              "Axes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "collectChunkUses",
+              "readContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/expand.ts",
+            "imports": [
+              "checkExpansion"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "count",
+              "fields",
+              "invalid",
+              "list",
+              "object",
+              "own",
+              "text",
+              "unsupported",
+              "Fields"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/names.ts",
+            "imports": [
+              "validFixedName",
+              "validId",
+              "validOpenName",
+              "validPrefix",
+              "validVersion"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE",
+              "UNITS",
+              "Kind",
+              "Vocabulary"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "Element",
+          "Model",
+          "Checked",
+          "readModel",
+          "readModelContainer"
+        ]
+      },
+      "src/model/schema.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE",
+              "Vocabulary"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "engineChecks",
+          "modelSchema"
+        ]
+      },
+      "src/model/vocabulary.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "Kind",
+          "Vocabulary",
+          "UNITS",
+          "BASE",
+          "CORE"
         ]
       },
       "src/modelica/annotation.ts": {
@@ -15005,7 +15555,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -17675,7 +18226,9 @@
               "isRenderError",
               "RENDER_ERROR_CODES",
               "RenderError",
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "copyError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -18189,7 +18742,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "copyError"
             ],
             "typeOnly": false
           },
@@ -18643,7 +19197,8 @@
             "file": "src/errors.ts",
             "imports": [
               "inputError",
-              "RenderError"
+              "RenderError",
+              "stageError"
             ],
             "typeOnly": false
           },
@@ -19306,6 +19861,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/limits.ts",
+            "imports": [
+              "ModelLimits"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "src/config.ts",
             "imports": [
               "NetworkPolicy"
@@ -19315,7 +19877,8 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "ErrorLimit"
             ],
             "typeOnly": true
           },
@@ -19368,7 +19931,18 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderError",
-              "withCleanupFailure"
+              "withCleanupFailure",
+              "copyError",
+              "limitError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelHeapMb",
+              "modelLimits",
+              "ModelLimits"
             ],
             "typeOnly": false
           },
@@ -19505,7 +20079,9 @@
           {
             "file": "src/errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ],
             "typeOnly": false
           },
@@ -20921,51 +21497,7 @@
         ],
         "exports": []
       },
-      "test/fit/controls.test.ts": {
-        "externalDependencies": [
-          "bun:test"
-        ],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "trials/t7-universal-fit/core.ts",
-            "imports": [
-              "validate"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "trials/t7-universal-fit/mappings.ts",
-            "imports": [
-              "MAPPINGS"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "trials/t7-universal-fit/vocab.ts",
-            "imports": [
-              "VOCABS"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "trials/t7-universal-fit/check.ts",
-            "imports": [
-              "noCheating"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "trials/t7-universal-fit/controls.ts",
-            "imports": [
-              "cases"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
-      "test/fit/model.test.ts": {
+      "test/fit/additional.test.ts": {
         "externalDependencies": [
           "bun:test"
         ],
@@ -20982,14 +21514,246 @@
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/core.ts",
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/check.ts",
+            "imports": [
+              "noCheating"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/mappings.ts",
+            "imports": [
+              "MAPPINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/vocab.ts",
+            "imports": [
+              "VOCABS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/core.ts",
+            "imports": [
+              "CoreDoc"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": []
+      },
+      "test/fit/check.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/fit/core.ts",
+            "imports": [
+              "isArray",
+              "isQuantity",
+              "isOpaque",
+              "CoreDoc",
+              "CoreNode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/vocab.ts",
+            "imports": [
+              "VOCABS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "noCheating"
+        ]
+      },
+      "test/fit/controls.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/fit/core.ts",
             "imports": [
               "validate"
             ],
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/mappings.ts",
+            "file": "test/fit/mappings.ts",
+            "imports": [
+              "MAPPINGS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/vocab.ts",
+            "imports": [
+              "VOCABS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/check.ts",
+            "imports": [
+              "noCheating"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/controls.ts",
+            "imports": [
+              "cases"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/fit/controls.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "cases"
+        ]
+      },
+      "test/fit/core.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "Vocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "Scalar",
+          "Quantity",
+          "DType",
+          "DTYPES",
+          "InlineArray",
+          "OpaqueField",
+          "End",
+          "Value",
+          "Point",
+          "Position",
+          "CoreNode",
+          "Loss",
+          "CoreDoc",
+          "isQuantity",
+          "isArray",
+          "isOpaque",
+          "validate"
+        ]
+      },
+      "test/fit/mappings.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/fit/core.ts",
+            "imports": [
+              "CoreDoc",
+              "CoreNode",
+              "DType",
+              "End",
+              "InlineArray",
+              "Quantity",
+              "Value"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/fit/core.ts",
+            "imports": [
+              "isArray",
+              "isQuantity"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/names.ts",
+            "imports": [
+              "IdScope"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "schemaOf",
+          "MAPPINGS"
+        ]
+      },
+      "test/fit/model.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "BINARY_INPUT_TYPES",
+              "InputType"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/core.ts",
+            "imports": [
+              "validate"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/fit/mappings.ts",
             "imports": [
               "MAPPINGS",
               "schemaOf"
@@ -20997,14 +21761,14 @@
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/vocab.ts",
+            "file": "test/fit/vocab.ts",
             "imports": [
               "VOCABS"
             ],
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/check.ts",
+            "file": "test/fit/check.ts",
             "imports": [
               "noCheating"
             ],
@@ -21073,28 +21837,28 @@
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/core.ts",
+            "file": "test/fit/core.ts",
             "imports": [
               "validate"
             ],
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/mappings.ts",
+            "file": "test/fit/mappings.ts",
             "imports": [
               "MAPPINGS"
             ],
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/vocab.ts",
+            "file": "test/fit/vocab.ts",
             "imports": [
               "VOCABS"
             ],
             "typeOnly": false
           },
           {
-            "file": "trials/t7-universal-fit/check.ts",
+            "file": "test/fit/check.ts",
             "imports": [
               "noCheating"
             ],
@@ -21102,6 +21866,23 @@
           }
         ],
         "exports": []
+      },
+      "test/fit/vocab.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "BASE",
+              "Vocabulary"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "VOCABS"
+        ]
       },
       "test/integration/browser-egress.test.ts": {
         "externalDependencies": [
@@ -22867,6 +23648,658 @@
               "watchViewer"
             ],
             "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/anchors.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/anchors.ts",
+            "imports": [
+              "sections"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/anchors.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "sections"
+        ]
+      },
+      "test/model/benchmark.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS",
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/digest.ts",
+            "imports": [
+              "modelDigest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/deep.ts",
+            "imports": [
+              "nested",
+              "options",
+              "registry"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/conformance-paths.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "collectChunkUses",
+              "readContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/digest.ts",
+            "imports": [
+              "modelDigest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/expand.ts",
+            "imports": [
+              "expandUses"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "object",
+              "Fields"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "streamModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "readNumber",
+              "NumericType"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "Checked",
+              "Model"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "conformancePaths",
+          "containerPaths"
+        ]
+      },
+      "test/model/conformance.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/conformance-paths.ts",
+            "imports": [
+              "conformancePaths",
+              "containerPaths"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/schema.ts",
+            "imports": [
+              "modelSchema",
+              "engineChecks"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "BASE",
+              "UNITS",
+              "Vocabulary"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "validate"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/deep.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "registry",
+          "options",
+          "nested",
+          "opaqueText"
+        ]
+      },
+      "test/model/digest-depth.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/digest-vectors.ts",
+            "imports": [
+              "cost",
+              "deepVectors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/digest-vectors.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:worker_threads"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/digest.ts",
+            "imports": [
+              "modelDigest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "writeContainer",
+              "collectChunkUses"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "equal"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel",
+              "readModelContainer",
+              "Model"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/deep.ts",
+            "imports": [
+              "registry",
+              "options",
+              "nested",
+              "opaqueText"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "cost",
+          "deepVectors"
+        ]
+      },
+      "test/model/digest.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/digest.ts",
+            "imports": [
+              "modelDigest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel",
+              "readModelContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "collectChunkUses",
+              "writeContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/history.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/history.ts",
+            "imports": [
+              "changes",
+              "cover",
+              "Snapshot"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "manifest"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/history.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:child_process",
+          "node:crypto"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/anchors.ts",
+            "imports": [
+              "sections"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/manifest.ts",
+            "imports": [
+              "canonical"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "Entry",
+              "Part"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "Snapshot",
+          "changes",
+          "cover"
+        ]
+      },
+      "test/model/json-vectors.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/names.ts",
+            "imports": [
+              "IdScope",
+              "makeId",
+              "IdParts"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "numberValue",
+              "readNumber"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "runVectors"
+        ]
+      },
+      "test/model/limits-child.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:child_process",
+          "node:url",
+          "node:worker_threads"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "ownSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "writeContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel",
+              "readModelContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/digest.ts",
+            "imports": [
+              "modelDigest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "runInWorker"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/deep.ts",
+            "imports": [
+              "registry",
+              "options",
+              "nested",
+              "opaqueText"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "test/model/manifest.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "manifest",
+              "Entry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/manifest.ts",
+            "imports": [
+              "lint"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/manifest.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "manifest",
+              "Entry"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "canonical",
+          "lint"
+        ]
+      },
+      "test/model/reader.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/expand.ts",
+            "imports": [
+              "expandUses"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/vectors.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/digest.ts",
+            "imports": [
+              "modelDigest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/expand.ts",
+            "imports": [
+              "expandUses"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel",
+              "readModelContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "Vocabulary"
+            ],
+            "typeOnly": true
           }
         ],
         "exports": []
@@ -24668,6 +26101,20 @@
             "file": "src/mesh/read-ply.ts",
             "imports": [
               "readPly"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/expand.ts",
+            "imports": [
+              "expandUses"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
             ],
             "typeOnly": false
           },
@@ -35586,6 +37033,48 @@
         ],
         "exports": []
       },
+      "test/unit/model-container.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:zlib"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "collectChunkUses",
+              "readContainer",
+              "writeContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModelContainer"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/model-inventory.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -35642,6 +37131,154 @@
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/model-json-fuzz.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "isRenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/model-json.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "parseModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "equal",
+              "equalDerived",
+              "numberValue",
+              "readNumber"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/names.ts",
+            "imports": [
+              "axisName",
+              "IdScope",
+              "makeId",
+              "validFixedName",
+              "validId",
+              "validOpenName",
+              "validPrefix",
+              "validVersion"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/json-vectors.ts",
+            "imports": [
+              "runVectors"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/model-limits.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/diagnostics.ts",
+            "imports": [
+              "errorDiagnostic",
+              "returnedError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "checkWithDeps",
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS",
+              "renderIsolated",
+              "TEST_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS",
+              "modelHeapMb",
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "runInWorker"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
             ],
             "typeOnly": false
           }
@@ -42505,32 +44142,32 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1042,
-    "totalSourceFiles": 1042,
+    "totalTypeScriptFiles": 1083,
+    "totalSourceFiles": 1083,
     "totalModules": 3,
-    "totalLinesOfCode": 151216,
-    "totalExports": 3144,
-    "entryRoots": 391,
-    "reachableFiles": 392,
+    "totalLinesOfCode": 157060,
+    "totalExports": 3247,
+    "entryRoots": 405,
+    "reachableFiles": 406,
     "dormantFiles": 19,
-    "orphanedFiles": 14,
-    "testOnlyFiles": 5,
+    "orphanedFiles": 19,
+    "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
-    "typeOnlyCircularDeps": 8,
-    "totalTypeOnlyImports": 398,
+    "typeOnlyCircularDeps": 10,
+    "totalTypeOnlyImports": 411,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 155,
+    "unusedExportsCount": 157,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
-    "typeOnlyCyclicComponents": 5,
+    "typeOnlyCyclicComponents": 7,
     "runtimeFilesInCycles": 0,
-    "typeOnlyFilesInCycles": 14,
-    "totalClasses": 19,
-    "totalInterfaces": 519,
-    "totalFunctions": 1129,
-    "totalTypeGuards": 24,
+    "typeOnlyFilesInCycles": 18,
+    "totalClasses": 20,
+    "totalInterfaces": 540,
+    "totalFunctions": 1190,
+    "totalTypeGuards": 27,
     "totalEnums": 0,
-    "totalConstants": 491,
+    "totalConstants": 503,
     "totalReExports": 859
   },
   "reachability": {
@@ -42700,6 +44337,7 @@
       "src/ipynb/markdown.ts",
       "src/ipynb/plan.ts",
       "src/ipynb/reader.ts",
+      "src/limits.ts",
       "src/markdown/backend-html.ts",
       "src/markdown/backend-pdf.ts",
       "src/markdown/blocks.ts",
@@ -42795,6 +44433,19 @@
       "src/mesh/viewer.ts",
       "src/mesh/wall-clearance.ts",
       "src/mesh/zip.ts",
+      "src/model/arrays.ts",
+      "src/model/container.ts",
+      "src/model/digest.ts",
+      "src/model/expand.ts",
+      "src/model/fields.ts",
+      "src/model/json.ts",
+      "src/model/keys.ts",
+      "src/model/manifest.ts",
+      "src/model/names.ts",
+      "src/model/numbers.ts",
+      "src/model/reader.ts",
+      "src/model/schema.ts",
+      "src/model/vocabulary.ts",
       "src/modelica/annotation.ts",
       "src/modelica/backend-json.ts",
       "src/modelica/backend-pdf.ts",
@@ -42927,7 +44578,7 @@
       "src/xml/omissions.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 392,
+    "reachableCount": 406,
     "dormantCount": 19,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",
@@ -42937,21 +44588,20 @@
       "trials/t3-tex/shim/index.cjs",
       "trials/t4-browser/assets/pinned.js",
       "trials/t4-browser/measure.mjs",
+      "trials/t7-universal-fit/check.ts",
+      "trials/t7-universal-fit/controls.ts",
+      "trials/t7-universal-fit/core.ts",
       "trials/t7-universal-fit/gen-cad.ts",
       "trials/t7-universal-fit/gen-opts.ts",
       "trials/t7-universal-fit/gen.ts",
       "trials/t7-universal-fit/keys.ts",
+      "trials/t7-universal-fit/mappings.ts",
       "trials/t7-universal-fit/sanity.ts",
       "trials/t7-universal-fit/stats.ts",
-      "trials/t7-universal-fit/v.ts"
-    ],
-    "testOnly": [
-      "trials/t7-universal-fit/check.ts",
-      "trials/t7-universal-fit/controls.ts",
-      "trials/t7-universal-fit/core.ts",
-      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/v.ts",
       "trials/t7-universal-fit/vocab.ts"
-    ]
+    ],
+    "testOnly": []
   },
   "warnings": []
 }

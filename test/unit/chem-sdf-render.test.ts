@@ -295,7 +295,7 @@ describe("the check of an sdf source", () => {
     expect(await checkSource("sdf", corpus("sdf/bad/text-between.sdf"), LIMITS)).toEqual([
       { code: "E_INPUT", severity: "error", message: "SDF line 14: the line is not a data header, an empty line or $$$$", line: 14 },
     ]);
-    expect(await checkSource("sdf", corpus("sdf/bad/many-records.sdf"), LIMITS)).toEqual([{ code: "E_LIMIT", severity: "error", message: "the SD file has more than 1000 records" }]);
+    expect(await checkSource("sdf", corpus("sdf/bad/many-records.sdf"), LIMITS)).toEqual([{ code: "E_LIMIT", limit: "unregistered", severity: "error", message: "the SD file has more than 1000 records" }]);
   });
 
   test("each record with a bad Molfile gives one diagnostic, in the order of the lines", async () => {

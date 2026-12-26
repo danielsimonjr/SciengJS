@@ -42,7 +42,7 @@ export function* cifTokens(source: string): Generator<CifToken> {
       if (!text.startsWith(";")) {
         fieldChars += text.length + 1;
         if (fieldChars > MAX_CIF_TEXT_CHARS) {
-          throw new RenderError("E_LIMIT", `line ${fieldLine}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { line: fieldLine });
+          throw new RenderError("E_LIMIT", `line ${fieldLine}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line: fieldLine });
         }
         field.push(text);
         continue;
@@ -53,7 +53,7 @@ export function* cifTokens(source: string): Generator<CifToken> {
     } else if (text.startsWith(";")) {
       fieldChars = text.length - 1;
       if (fieldChars > MAX_CIF_TEXT_CHARS) {
-        throw new RenderError("E_LIMIT", `line ${line}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { line });
+        throw new RenderError("E_LIMIT", `line ${line}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line });
       }
       field = [text.slice(1)];
       fieldLine = line;
@@ -208,7 +208,7 @@ export function readCif(source: string): Molecule {
       addTag(token.text, token.line);
       if (loop !== undefined && loop.values === 0) {
         if (loop.tags.length === MAX_CIF_LOOP_COLUMNS) {
-          throw new RenderError("E_LIMIT", `line ${token.line}: a loop has more than ${MAX_CIF_LOOP_COLUMNS} columns`, { line: token.line });
+          throw new RenderError("E_LIMIT", `line ${token.line}: a loop has more than ${MAX_CIF_LOOP_COLUMNS} columns`, { limit: "unregistered", line: token.line });
         }
         loop.tags.push(token.text);
         loop.columns.push(KEPT_TAGS.has(token.text) ? [] : undefined);
@@ -235,7 +235,7 @@ export function readCif(source: string): Molecule {
         const column = loop.values % loop.tags.length;
         if (column === 0) {
           if (loop.values / loop.tags.length === MAX_CIF_LOOP_ROWS) {
-            throw new RenderError("E_LIMIT", `line ${token.line}: a loop has more than ${MAX_CIF_LOOP_ROWS} rows`, { line: token.line });
+            throw new RenderError("E_LIMIT", `line ${token.line}: a loop has more than ${MAX_CIF_LOOP_ROWS} rows`, { limit: "unregistered", line: token.line });
           }
           loop.rowLines?.push(token.line);
         }
@@ -305,7 +305,7 @@ export function readCif(source: string): Molecule {
     const [x, y, z] = useFract ? fractionalToCartesian(cell!.vectors, u, v, w) : [u, v, w];
     for (const value of [x, y, z]) {
       if (!(Math.abs(value) <= MAX_COORDINATE)) {
-        throw new RenderError("E_LIMIT", `line ${line}: the position of the atom site is over the limit of ${MAX_COORDINATE}`, { line });
+        throw new RenderError("E_LIMIT", `line ${line}: the position of the atom site is over the limit of ${MAX_COORDINATE}`, { limit: "unregistered", line });
       }
     }
     atoms.push({ element, x, y, z, ...(isAbsent(label) || label.text === "" ? {} : { label: cutText(label.text) }) });

@@ -1,0 +1,36 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:node",
+    "props": {
+      "values": {
+        "dtype": "float64",
+        "shape": [
+          2
+        ],
+        "dims": [
+          "_i"
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "mask": [
+          true,
+          false
+        ]
+      }
+    }
+  }
+}

@@ -272,7 +272,7 @@ describe("newick: the check runs the reader and gives the position of the fault"
 
   test("a source over a limit gives one E_LIMIT diagnostic", async () => {
     expect(await checkSource("newick", "(".repeat(300) + "A;", LIMITS)).toEqual([
-      { code: "E_LIMIT", severity: "error", message: "the Newick tree nests deeper than 256 levels", line: 1, column: 257 },
+      { code: "E_LIMIT", limit: "maxNesting", severity: "error", message: "the Newick tree nests deeper than 256 levels", line: 1, column: 257 },
     ]);
   });
 });

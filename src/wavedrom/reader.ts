@@ -118,7 +118,7 @@ const TOP_KEYS: readonly string[] = ["signal", "edge", "head", "foot", "config"]
 const SIGNAL_KEYS: readonly string[] = ["name", "wave", "data", "period", "phase", "node"];
 
 const inputError = (message: string): RenderError => new RenderError("E_INPUT", message);
-const limitError = (message: string): RenderError => new RenderError("E_LIMIT", message);
+const limitError = (message: string): RenderError => new RenderError("E_LIMIT", message, { limit: "unregistered" });
 
 /** The run that one wave character starts, or undefined for a character outside the subset. */
 function startRun(char: string, start: number): WaveRun | undefined {

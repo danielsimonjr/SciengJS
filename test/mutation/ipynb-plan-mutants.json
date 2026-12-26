@@ -244,7 +244,7 @@
       "id": "np-31",
       "file": "src/ipynb/plan.ts",
       "test": "test/unit/ipynb-document.test.ts",
-      "original": "if (options.strict) throw new RenderError(error.code, `${place}: the ${mime} output failed its checks: ${error.message}`);",
+      "original": "if (options.strict) throw copyError(error, `${place}: the ${mime} output failed its checks: ${error.message}`);",
       "replacement": "if (options.strict) throw new RenderError(\"E_INPUT\", `${place}: the ${mime} output failed its checks: ${error.message}`);",
       "equivalent": null
     },
@@ -252,7 +252,7 @@
       "id": "np-32",
       "file": "src/ipynb/plan.ts",
       "test": "test/unit/ipynb-document.test.ts",
-      "original": "if (options.strict) throw new RenderError(error.code, `${place}: the ${mime} output failed its checks: ${error.message}`);",
+      "original": "if (options.strict) throw copyError(error, `${place}: the ${mime} output failed its checks: ${error.message}`);",
       "replacement": "",
       "equivalent": null
     },
@@ -316,15 +316,15 @@
       "id": "np-40",
       "file": "src/ipynb/plan.ts",
       "test": "test/unit/ipynb-document.test.ts",
-      "original": "if (bytes > MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);",
-      "replacement": "if (bytes >= MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);",
+      "original": "if (bytes > MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`, { limit: \"maxEmbeddedImageBytes\" });",
+      "replacement": "if (bytes >= MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`, { limit: \"maxEmbeddedImageBytes\" });",
       "equivalent": null
     },
     {
       "id": "np-41",
       "file": "src/ipynb/plan.ts",
       "test": "test/unit/ipynb-document.test.ts",
-      "original": "if (bytes > MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);",
+      "original": "if (bytes > MAX_IMAGE_BYTES) throw new RenderError(\"E_LIMIT\", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`, { limit: \"maxEmbeddedImageBytes\" });",
       "replacement": "",
       "equivalent": null
     },

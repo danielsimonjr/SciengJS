@@ -1,10 +1,13 @@
+import type { ModelLimits } from "../limits.ts";
 import type { NetworkPolicy } from "../config.ts";
-import type { RenderErrorCode } from "../errors.ts";
+import type { RenderErrorCode, ErrorLimit } from "../errors.ts";
 import type { Diagnostic } from "../diagnostics.ts";
 import type { InputType, OutputFormat, RenderAsset, RenderOptions } from "../types.ts";
 
 /** The configuration values that a backend reads. */
 export interface BackendSettings {
+  /** The checked limits of a model job, with the array reserve of this worker. */
+  model?: ModelLimits;
   /** The memory limit of one render, in megabytes. */
   maxMemoryMb: number;
   /** The path of the raster font that replaces the bundled font, or undefined for the bundled font. */
@@ -43,7 +46,7 @@ export interface BackendSettings {
    * The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the
    * step where it loads the core bundle, so it does not download the bundle a second time.
    */
-  texCoreError?: { code: RenderErrorCode; message: string };
+  texCoreError?: { code: RenderErrorCode; limit?: ErrorLimit; message: string };
   /**
    * The port of the bundle service of the parent (`serveBundles`). The worker asks it for the extra TeX bundles of a source,
    * so that the parent loads each bundle once for all workers. Only a tex render has it. The port moves to the worker
@@ -88,4 +91,4 @@ export interface BackendOutput {
 /** The one message that a worker sends back. */
 export type WorkerMessage =
   | { ok: true; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[]; diagnostics?: Diagnostic[] }
-  | { ok: false; code: string; message: string; line?: number; column?: number };
+  | { ok: false; code: string; limit?: ErrorLimit; message: string; line?: number; column?: number };

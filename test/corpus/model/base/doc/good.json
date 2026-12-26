@@ -1,0 +1,21 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "doc": {
+      "version": "0.1",
+      "minVersion": "0.1",
+      "id": "doc",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "doc:heading",
+    "props": {
+      "depth": 2,
+      "text": "Heading"
+    }
+  }
+}

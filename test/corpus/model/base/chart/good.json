@@ -1,0 +1,20 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "chart": {
+      "version": "0.1",
+      "minVersion": "0.1",
+      "id": "chart",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "chart:figure",
+    "props": {
+      "title": "Plot"
+    }
+  }
+}

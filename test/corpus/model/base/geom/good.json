@@ -1,0 +1,20 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "geom": {
+      "version": "0.1",
+      "minVersion": "0.1",
+      "id": "geom",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "geom:cube",
+    "props": {
+      "center": true
+    }
+  }
+}

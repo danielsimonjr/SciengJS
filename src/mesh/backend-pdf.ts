@@ -56,7 +56,7 @@ export async function cadDrawingSvg(request: WorkerJob["request"], deps: Partial
   const needed = drawingByteLength(views);
   const limitBytes = Math.floor(request.settings.maxMemoryMb * 1048576);
   if (needed > limitBytes) {
-    throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
+    throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
   const svg = writeCadDrawingSvg(views, { title, format });
   const warnings: string[] = [...fromReader];

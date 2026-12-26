@@ -1,4 +1,4 @@
-import { RenderError } from "./errors.ts";
+import { RenderError, copyError, type ErrorLimit } from "./errors.ts";
 
 /**
  * The codes of a diagnostic. The list is a public contract: the design holds the meaning of each code. A later release
@@ -18,6 +18,8 @@ export interface Diagnostic {
   /** The message of the render error, or the text of the warning, that a render gives for the same finding. */
   message: string;
   severity: DiagnosticSeverity;
+  /** The failed limit of a source, for E_LIMIT. */
+  limit?: ErrorLimit;
   /** The one-based source line, when the stage knows it. */
   line?: number;
   /** The zero-based byte offset of a fault in a binary DXF source. */
@@ -37,6 +39,7 @@ export function isSourceFault(error: RenderError): boolean {
 /** The diagnostic of a render error that describes a fault of the source. It keeps the code, the message and the position. */
 export function errorDiagnostic(error: RenderError): Diagnostic {
   const out: Diagnostic = { code: error.code as DiagnosticCode, severity: "error", message: error.message };
+  if (error.limit !== undefined) out.limit = error.limit;
   if (error.line !== undefined) {
     out.line = error.line;
     if (error.column !== undefined) out.column = error.column;
@@ -139,7 +142,7 @@ export function returnedText(text: string, limit: number): string {
 export function returnedError(error: RenderError): RenderError {
   const message = returnedText(error.message, MAX_ERROR_CODE_POINTS);
   if (message === error.message && error instanceof RenderError) return error;
-  const out = new RenderError(error.code, message, { line: error.line, column: error.column });
+  const out = copyError(error, message, { line: error.line, column: error.column });
   if (error.cause !== undefined) out.cause = error.cause;
   return out;
 }
@@ -221,7 +224,7 @@ const MAX_CHECK_ERRORS = 100;
 
 /** Collect one fault of a reader that can continue after an error. */
 export function addFault<T>(faults: T[], fault: T): void {
-  if (faults.length >= MAX_CHECK_ERRORS) throw new RenderError("E_LIMIT", `the check stopped after ${MAX_CHECK_ERRORS} errors`);
+  if (faults.length >= MAX_CHECK_ERRORS) throw new RenderError("E_LIMIT", `the check stopped after ${MAX_CHECK_ERRORS} errors`, { limit: "maxCheckErrors" });
   faults.push(fault);
 }
 

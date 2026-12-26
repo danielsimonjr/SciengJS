@@ -103,7 +103,7 @@ export function readObj(source: string, maxFacets: number): MeshFile {
   const addVertex = (words: string[], line: number): void => {
     if (words.length < 4) throw inputError(line, `the vertex has ${words.length - 1} coordinates; a vertex has x, y and z`);
     if (vertexCount >= maxVertices) {
-      throw new RenderError("E_LIMIT", `line ${line}: the obj file has more than ${maxVertices} vertices; the limit is three times the facet limit ${maxFacets}`, { line });
+      throw new RenderError("E_LIMIT", `line ${line}: the obj file has more than ${maxVertices} vertices; the limit is three times the facet limit ${maxFacets}`, { limit: "maxCadFacets", line });
     }
     vertices = withRoom(vertices, 3 * vertexCount, 3);
     localOf = withRoom(localOf, vertexCount, 1);
@@ -136,7 +136,7 @@ export function readObj(source: string, maxFacets: number): MeshFile {
     const corners = words.length - 1;
     if (corners < 3) throw inputError(line, `the face has ${corners} vertices; a face has 3 or more`);
     if (triangles + corners - 2 > maxFacets) {
-      throw new RenderError("E_LIMIT", `line ${line}: the obj file has more than ${maxFacets} triangles; the limit is ${maxFacets}`, { line });
+      throw new RenderError("E_LIMIT", `line ${line}: the obj file has more than ${maxFacets} triangles; the limit is ${maxFacets}`, { limit: "maxCadFacets", line });
     }
     if (corners > 3) fan = true;
     const first = localIndex(words[1]!, line);
@@ -187,7 +187,7 @@ export function readObj(source: string, maxFacets: number): MeshFile {
       const joined = source.charCodeAt(to - 1) === BACKSLASH;
       if (joined) to -= 1;
       if (text.length + (to - at) > MAX_OBJ_STATEMENT) {
-        throw new RenderError("E_LIMIT", `line ${first}: a statement of the obj file is longer than ${MAX_OBJ_STATEMENT} characters`, { line: first });
+        throw new RenderError("E_LIMIT", `line ${first}: a statement of the obj file is longer than ${MAX_OBJ_STATEMENT} characters`, { limit: "unregistered", line: first });
       }
       text += source.slice(at, to);
       at = stop + 1;

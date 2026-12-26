@@ -129,11 +129,11 @@ export function checkImageSize(format: RasterFormat, width: number, height: numb
   const needed = width * height * 4;
   const limitBytes = maxMemoryMb * 1048576;
   if (needed > limitBytes) {
-    throw new RenderError("E_LIMIT", `the ${format} needs ${needed} bytes of pixels; the limit is ${limitBytes} bytes`);
+    throw new RenderError("E_LIMIT", `the ${format} needs ${needed} bytes of pixels; the limit is ${limitBytes} bytes`, { limit: "unregistered" });
   }
   const maxSide = format === "webp" ? MAX_WEBP_SIDE : format === "jpeg" ? MAX_JPEG_SIDE : Number.POSITIVE_INFINITY;
   if (width > maxSide || height > maxSide) {
-    throw new RenderError("E_LIMIT", `the ${format} would be ${width} by ${height} pixels; a ${format} side must not be more than ${maxSide} pixels`);
+    throw new RenderError("E_LIMIT", `the ${format} would be ${width} by ${height} pixels; a ${format} side must not be more than ${maxSide} pixels`, { limit: "unregistered" });
   }
 }
 

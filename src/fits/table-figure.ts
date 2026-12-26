@@ -55,7 +55,7 @@ export function fitsTableToFigure(bytes: Uint8Array, unit: FitsUnit, options: Fi
   const table = describeTable(unit);
   const where = `unit ${table.unit}`;
   const rows = table.rows;
-  if (rows > MAX_TABLE_ROWS) throw new RenderError("E_LIMIT", `${where}: the table has ${rows} rows; a figure shows ${MAX_TABLE_ROWS} rows at most`);
+  if (rows > MAX_TABLE_ROWS) throw new RenderError("E_LIMIT", `${where}: the table has ${rows} rows; a figure shows ${MAX_TABLE_ROWS} rows at most`, { limit: "unregistered" });
   if (rows === 0) throw new RenderError("E_INPUT", `${where}: the table has no row`);
   const names = table.columns.map((column) => column.name ?? `column ${column.number}`);
   const xIndex = options.x === undefined ? undefined : columnOf(options.x, names, "x");
@@ -71,9 +71,9 @@ export function fitsTableToFigure(bytes: Uint8Array, unit: FitsUnit, options: Fi
   }
   for (const index of seen) checkDrawable(table, table.columns[index]!);
   const points = rows * yIndexes.length;
-  if (points > MAX_FITS_POINTS) throw new RenderError("E_LIMIT", `${where}: the selected columns hold ${points} points; a figure shows ${MAX_FITS_POINTS} points at most`);
+  if (points > MAX_FITS_POINTS) throw new RenderError("E_LIMIT", `${where}: the selected columns hold ${points} points; a figure shows ${MAX_FITS_POINTS} points at most`, { limit: "unregistered" });
   const bar = options.type === "bar";
-  if (bar && points > MAX_BARS) throw new RenderError("E_LIMIT", `a bar figure of ${points} bars is over the limit of ${MAX_BARS} bars`);
+  if (bar && points > MAX_BARS) throw new RenderError("E_LIMIT", `a bar figure of ${points} bars is over the limit of ${MAX_BARS} bars`, { limit: "unregistered" });
 
   const xValues = xIndex === undefined ? undefined : readColumn(bytes, unit, table, table.columns[xIndex]!);
   const yValues = yIndexes.map((index) => readColumn(bytes, unit, table, table.columns[index]!));

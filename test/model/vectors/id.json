@@ -1,0 +1,231 @@
+[
+  {
+    "input": {
+      "parentId": "#root",
+      "kind": "test:node",
+      "index": 0,
+      "key": "a",
+      "keySpace": true
+    },
+    "expected": "a"
+  },
+  {
+    "input": {
+      "parentId": "#root",
+      "kind": "test:node",
+      "index": 0,
+      "key": "New York",
+      "keySpace": true
+    },
+    "expected": "test.node:New%20York"
+  },
+  {
+    "input": {
+      "parentId": "#root",
+      "kind": "test:node",
+      "index": 0,
+      "key": "__proto__",
+      "keySpace": true
+    },
+    "expected": "test.node:__proto__"
+  },
+  {
+    "input": {
+      "parentId": "#root",
+      "kind": "test:node",
+      "index": 0,
+      "key": "",
+      "keySpace": true
+    },
+    "expected": "test.node:"
+  },
+  {
+    "input": {
+      "parentId": "#root",
+      "kind": "test:edge",
+      "index": 0
+    },
+    "expected": "test.edge#0"
+  },
+  {
+    "input": {
+      "parentId": "f",
+      "kind": "test:axis",
+      "index": 0,
+      "key": "x"
+    },
+    "expected": "f/test.axis:x"
+  },
+  {
+    "input": {
+      "parentId": "f",
+      "kind": "core:axis",
+      "index": 0,
+      "key": "x"
+    },
+    "expected": "f/core.axis:x"
+  },
+  {
+    "input": {
+      "parentId": "t",
+      "kind": "test:trace",
+      "index": 0,
+      "key": "x"
+    },
+    "expected": "t/test.trace:x"
+  },
+  {
+    "input": {
+      "parentId": "t",
+      "kind": "test:trace",
+      "index": 1,
+      "key": "x"
+    },
+    "expected": "t/test.trace:x#1"
+  },
+  {
+    "input": {
+      "parentId": "a",
+      "kind": "test:group",
+      "index": 0,
+      "level": 0
+    },
+    "expected": "a/core.level#0"
+  },
+  {
+    "input": {
+      "parentId": "#root",
+      "kind": "test:group",
+      "index": 0,
+      "key": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+    },
+    "expected": "h:598b914a3568d94b2bb1988b90b5a7d3"
+  },
+  {
+    "input": {
+      "parts": [
+        {
+          "parentId": "a",
+          "kind": "test:group",
+          "index": 0,
+          "level": 0
+        }
+      ],
+      "written": [
+        "a/core.level#0"
+      ],
+      "release": [
+        "a/core.level#0"
+      ],
+      "repeat": 1
+    },
+    "expected": "a/core.level#0"
+  },
+  {
+    "input": {
+      "parts": [
+        {
+          "parentId": "#root",
+          "kind": "test:edge",
+          "index": 0
+        },
+        {
+          "parentId": "#root",
+          "kind": "test:node",
+          "index": 0
+        }
+      ],
+      "written": [
+        "test.edge#0",
+        "test.edge#0~1"
+      ],
+      "release": [],
+      "repeat": 1
+    },
+    "expected": "test.edge#0~2/test.node#0"
+  },
+  {
+    "input": {
+      "parts": [
+        {
+          "parentId": "#root",
+          "kind": "test:edge",
+          "index": 0
+        },
+        {
+          "parentId": "#root",
+          "kind": "test:node",
+          "index": 0
+        }
+      ],
+      "written": [],
+      "release": [],
+      "repeat": 1
+    },
+    "expected": "test.edge#0/test.node#0"
+  },
+  {
+    "input": {
+      "parts": [
+        {
+          "parentId": "a/core.level#0/use",
+          "kind": "test:node",
+          "index": 0,
+          "copy": true,
+          "keySpace": true,
+          "key": "x"
+        }
+      ],
+      "written": [],
+      "release": [],
+      "repeat": 1000
+    },
+    "expected": "a/core.level#0/use/test.node:x~999"
+  },
+  {
+    "input": {
+      "parts": [
+        {
+          "parentId": "#root",
+          "kind": "test:edge",
+          "index": 0,
+          "key": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+        }
+      ],
+      "written": [
+        "test.edge:ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+      ],
+      "release": [],
+      "repeat": 1
+    },
+    "expected": "h:0185478664bb2b6b4a8cdbf561ba7008"
+  },
+  {
+    "input": {
+      "parts": [
+        {
+          "parentId": "#root",
+          "kind": "test:edge",
+          "index": 0,
+          "key": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+        }
+      ],
+      "written": [
+        "test.edge:ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "h:0185478664bb2b6b4a8cdbf561ba7008"
+      ],
+      "release": [],
+      "repeat": 1
+    },
+    "expected": "h:bf8eb3701c3ffd13d55c0036074439b5"
+  },
+  {
+    "input": {
+      "parentId": "a",
+      "kind": "test:group",
+      "index": 0,
+      "level": 2
+    },
+    "expected": "a/core.level#2"
+  }
+]

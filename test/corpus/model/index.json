@@ -1,0 +1,852 @@
+[
+  {
+    "id": "core-good-empty",
+    "path": "good/empty.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:87c89bcf145577211d748f42bb7437b15c237c336bddc6c3d48ff4067ac0d5c5",
+      "model": "sha256:87c89bcf145577211d748f42bb7437b15c237c336bddc6c3d48ff4067ac0d5c5",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:766fa83256217d8a593a2e86383faae0f97f228d0046ad70ef1313574a8a41a3",
+      "digest": "sha256:ff8b3f93ae09456a7f10d3957914b1daa1e1471a7eaad2f449d33102907f268d"
+    }
+  },
+  {
+    "id": "core-good-source-keys",
+    "path": "good/source-keys.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:b2b6b9ddaa41594813fe2e025adb00a43adabb4e9b710cc3519627024185df9b",
+      "model": "sha256:b2b6b9ddaa41594813fe2e025adb00a43adabb4e9b710cc3519627024185df9b",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:871e3eb067c4f2b3cbaf3375c762234990be515e3e578f59b605063c0c1e2c22",
+      "digest": "sha256:f65147fc12d041a8980ced9af99ab2fd3b6004296f205ca7013ffdc3c6ab00ce"
+    }
+  },
+  {
+    "id": "core-good-open-data",
+    "path": "good/open-data.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:770eb6d64208ed7e027d96bcda3f589e9292f3dd6dd8c124b8991930ceeb8e96",
+      "model": "sha256:770eb6d64208ed7e027d96bcda3f589e9292f3dd6dd8c124b8991930ceeb8e96",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:60039f5c442a36fce61398dee13811ad71af83503030fb16597a6c46053b8b0b",
+      "digest": "sha256:7b0e33b120c2ab6ac61d3e1f7dfd0a6317da0e70b02fed3401618e70c7742cc2"
+    }
+  },
+  {
+    "id": "core-good-link",
+    "path": "good/link.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:85bed3c47f15a5c1ff5dbb7d90253bc4768773cf971d940c2f97577a308d316a",
+      "model": "sha256:85bed3c47f15a5c1ff5dbb7d90253bc4768773cf971d940c2f97577a308d316a",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:d0461b67e9be961d0ef4c3f5a2fbb937c4eae7daced4a0d19104ca6f4e0a66f2",
+      "digest": "sha256:00a73c6e49c136e6fc96d208302a822185fb4dccb94ca5453b292f3b8c991f2e"
+    }
+  },
+  {
+    "id": "core-good-definition",
+    "path": "good/definition.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:ade4d3b220f451bc5f7401a4931912e7a553c5818072d141e20b538e8b7024bb",
+      "model": "sha256:ade4d3b220f451bc5f7401a4931912e7a553c5818072d141e20b538e8b7024bb",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:b758ffd3bb16829bdd6d9bb29b0945a3f95efd1d986504c095bb16deab357c27",
+      "digest": "sha256:df01550500e3463c65fd2ed2e16105d38d85e0c1d9f00642bd7d67d575ba71da"
+    }
+  },
+  {
+    "id": "core-good-source-level",
+    "path": "good/source-level.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:aedb5cd96eb640989dceb266a228edd8141dbd2adc6be3a9a12a5fe552607a59",
+      "model": "sha256:aedb5cd96eb640989dceb266a228edd8141dbd2adc6be3a9a12a5fe552607a59",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:bf818bb0b01c14ff040c628bfac3a39625cefef0a0213a9bf9dd44999ca05004",
+      "digest": "sha256:934d0e1fe9dea966e0a773c4aa3ca30eb89475dd25bca5f69e676076d032263a"
+    }
+  },
+  {
+    "id": "core-good-loss",
+    "path": "good/loss.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:d43382bf05645787be4160b459e245651b46c4ba3daa9b68a96b79a52b8a1274",
+      "model": "sha256:d43382bf05645787be4160b459e245651b46c4ba3daa9b68a96b79a52b8a1274",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:64aa651beb8ded72133d8692ad542fc3f3b9dbee0e3b5b184f79c50f385b1617",
+      "digest": "sha256:598e24243d5b03c735ff7b4795ba5c3c3f4b5f4230d8f0ee658667386ab13fc1"
+    }
+  },
+  {
+    "id": "core-good-request",
+    "path": "good/request.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:e88e022af76515eb33ff644b41028606d2ef3dc3f4b840c2cbc9735915cb30fe",
+      "model": "sha256:e88e022af76515eb33ff644b41028606d2ef3dc3f4b840c2cbc9735915cb30fe",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:64aa651beb8ded72133d8692ad542fc3f3b9dbee0e3b5b184f79c50f385b1617",
+      "digest": "sha256:598e24243d5b03c735ff7b4795ba5c3c3f4b5f4230d8f0ee658667386ab13fc1"
+    }
+  },
+  {
+    "id": "core-good-position",
+    "path": "good/position.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:d292a6a6102a8b65659caa35cda75714d8654ec04705e251fb8c5066bb2a2941",
+      "model": "sha256:d292a6a6102a8b65659caa35cda75714d8654ec04705e251fb8c5066bb2a2941",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:6c0ee1b5cd721c93fbbf7541c1fac788d9a13205f81c8643f1bee11653dbe0c3",
+      "digest": "sha256:598e24243d5b03c735ff7b4795ba5c3c3f4b5f4230d8f0ee658667386ab13fc1"
+    }
+  },
+  {
+    "id": "core-good-embed",
+    "path": "good/embed.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:39ee9d2c32c4ae94e832db81318389dbdb8515755783f96a5dfcb62746135f72",
+      "model": "sha256:39ee9d2c32c4ae94e832db81318389dbdb8515755783f96a5dfcb62746135f72",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:b0823bda055b7c94db8ec914ef3a3e10ac1780853d4bce21daff4275b4cd638f",
+      "digest": "sha256:e190d0e04c5ad6fe720b6088ce0ca3395e9e32382bec5f848e14c2b2cd644dfd"
+    }
+  },
+  {
+    "id": "core-good-floats",
+    "path": "good/floats.json",
+    "entry": "model-numbers",
+    "results": {
+      "stored": "sha256:58e2673612275e9daf1a599425f38cb49780a76e22b7743a41117f1f752175ee",
+      "model": "sha256:58e2673612275e9daf1a599425f38cb49780a76e22b7743a41117f1f752175ee",
+      "values": "sha256:a5ab9900903f8884cd272eb27168ee7d249ed96e87d285e109943ab9e0e559ed",
+      "expand": "sha256:51760f4ad8faf1b62d24ff2b8816d5ffa985b15fad7f67bc7abcd530f82345f8",
+      "digest": "sha256:c8dc92375bc313b6743494b7ad57741e6b3a174da88564b0b2ab49a1c8b9c526"
+    }
+  },
+  {
+    "id": "core-good-mask",
+    "path": "good/mask.json",
+    "entry": "model-numbers",
+    "results": {
+      "stored": "sha256:0281c0eeee036af2a255f5ec2ce4288006c686cdd163855672d3ce476b788525",
+      "model": "sha256:0281c0eeee036af2a255f5ec2ce4288006c686cdd163855672d3ce476b788525",
+      "values": "sha256:05f4424fcb82b7fc08fe6b1e15b991fe9e1d347395d6f747d481a588c85eb51b",
+      "expand": "sha256:593d034ff79dcccf078e145dd4bbec2f47f8cbbb7614286828e5a6c2565d7e5c",
+      "digest": "sha256:cc547e6e73cadde0ef2c7bd04da8e294a9afc24e5acf054caf6c3fcd7c9c91fa"
+    }
+  },
+  {
+    "id": "core-good-ints",
+    "path": "good/ints.json",
+    "entry": "model-numbers",
+    "results": {
+      "stored": "sha256:0ce3cd613498170e1a0a816dace12cf7a1f840765359c13a4406f5cafb1255c7",
+      "model": "sha256:0ce3cd613498170e1a0a816dace12cf7a1f840765359c13a4406f5cafb1255c7",
+      "values": "sha256:a4a190034d026a188736427a4734b8c0ebe180ada537ee674e3f165472d01f63",
+      "expand": "sha256:08197bcb78e7952a874837f3742c52c2bf9538a9343bf3b6beeeff93b55ac368",
+      "digest": "sha256:1841e244fc86f63836b5ca7910da9a57bf85570b9f5130fb2f47b7404cd1af24"
+    }
+  },
+  {
+    "id": "core-good-empty-array",
+    "path": "good/empty-array.json",
+    "entry": "model-numbers",
+    "results": {
+      "stored": "sha256:bc4e56e2b5232640f49ead2bbaf9356aad43d35ad995e6244e70b89bd281dc48",
+      "model": "sha256:bc4e56e2b5232640f49ead2bbaf9356aad43d35ad995e6244e70b89bd281dc48",
+      "values": "sha256:53f89186b24c4564ba3e336a55bc2de404777c0ab5a8b597fff4a451b48cefef",
+      "expand": "sha256:e9583531ed3bf0ec27c392234af3fc89967f97618ea2187951cf2d11fad855ee",
+      "digest": "sha256:71c7d680ab67cf32f3e6bd3162fef97388afdce891970bc0b9527e21615d8fde"
+    }
+  },
+  {
+    "id": "core-good-scalar",
+    "path": "good/scalar.json",
+    "entry": "model-numbers",
+    "results": {
+      "stored": "sha256:0af5a236e6e40885ef7b00834887ad372f91b24cf77a775bf11ce384ebbab16b",
+      "model": "sha256:0af5a236e6e40885ef7b00834887ad372f91b24cf77a775bf11ce384ebbab16b",
+      "values": "sha256:5523553ce8c931ca28644d630e91cfd1d4a32c3a7475dd1ffc7316aa5cdc6b0b",
+      "expand": "sha256:d8d2dfaee40c7af6d87d03ba9db69cdf2dfa1479b0ac9f16f673fbceabfb627d",
+      "digest": "sha256:0b6e6ac33bd613f1bba1bc8601bacb72082aaecc5052a3497c6990b7fdce9e4c"
+    }
+  },
+  {
+    "id": "core-good-axis",
+    "path": "good/axis.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:ab3774aae3080169e448abb40c9d599d473d4b263e4d2110b2ef2680b1f33432",
+      "model": "sha256:ab3774aae3080169e448abb40c9d599d473d4b263e4d2110b2ef2680b1f33432",
+      "values": "sha256:573faeec3e069813b68f29eb754966d3f98f47013d1920dbe6775898f8016a09",
+      "expand": "sha256:55be3f11f5e213b4ce4d03c0eca7ea4dd2405151d62ade0e606cbaaceffdf00c",
+      "digest": "sha256:ffeea7ce3f64a49a78b7b01f060310a2d9c29ddff97de24e4e3fd50c4eee84d3"
+    }
+  },
+  {
+    "id": "core-bad-id-constructor",
+    "path": "bad/id-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-kind-constructor",
+    "path": "bad/kind-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-kind",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-property-constructor",
+    "path": "bad/property-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-property",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-ref-constructor",
+    "path": "bad/ref-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-ref",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-dim-constructor",
+    "path": "bad/dim-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-dim",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-constructor",
+    "path": "bad/axis-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-axis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-role-constructor",
+    "path": "bad/role-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-role",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-prefix-constructor",
+    "path": "bad/prefix-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-prefix",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-request-constructor",
+    "path": "bad/request-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-request",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-id-prototype",
+    "path": "bad/id-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-kind-prototype",
+    "path": "bad/kind-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-kind",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-property-prototype",
+    "path": "bad/property-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-property",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-ref-prototype",
+    "path": "bad/ref-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-ref",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-dim-prototype",
+    "path": "bad/dim-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-dim",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-prototype",
+    "path": "bad/axis-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-axis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-role-prototype",
+    "path": "bad/role-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-role",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-prefix-prototype",
+    "path": "bad/prefix-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-prefix",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-request-prototype",
+    "path": "bad/request-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-request",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-id-__proto__",
+    "path": "bad/id-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-kind-__proto__",
+    "path": "bad/kind-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-kind",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-property-__proto__",
+    "path": "bad/property-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-property",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-ref-__proto__",
+    "path": "bad/ref-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-ref",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-dim-__proto__",
+    "path": "bad/dim-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-dim",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-__proto__",
+    "path": "bad/axis-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-axis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-role-__proto__",
+    "path": "bad/role-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-role",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-prefix-__proto__",
+    "path": "bad/prefix-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-prefix",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-request-__proto__",
+    "path": "bad/request-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-request",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-bad-id",
+    "path": "bad/bad-id.json",
+    "entry": "model-names-and-identity",
+    "rule": "id-grammar",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-duplicate-id",
+    "path": "bad/duplicate-id.json",
+    "entry": "model-names-and-identity",
+    "rule": "duplicate-id",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-dangling",
+    "path": "bad/dangling.json",
+    "entry": "model-names-and-identity",
+    "rule": "missing-reference",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-root-id",
+    "path": "bad/root-id.json",
+    "entry": "model-names-and-identity",
+    "rule": "root-only",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-unknown-field",
+    "path": "bad/unknown-field.json",
+    "entry": "model-names-and-identity",
+    "rule": "closed-object",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-bad-type",
+    "path": "bad/bad-type.json",
+    "entry": "model-names-and-identity",
+    "rule": "property-type",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-bad-data",
+    "path": "bad/bad-data.json",
+    "entry": "model-names-and-identity",
+    "rule": "open-key",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "names"
+  },
+  {
+    "id": "core-bad-missing-ends",
+    "path": "bad/missing-ends.json",
+    "entry": "model-names-and-identity",
+    "rule": "missing-ends",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-level-origin",
+    "path": "bad/level-origin.json",
+    "entry": "model-names-and-identity",
+    "rule": "level-origin",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-shape",
+    "path": "bad/shape.json",
+    "entry": "model-numbers",
+    "rule": "array-size",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "shape"
+  },
+  {
+    "id": "core-bad-dimension",
+    "path": "bad/dimension.json",
+    "entry": "model-numbers",
+    "rule": "axis-resolution",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "shape"
+  },
+  {
+    "id": "core-bad-mask",
+    "path": "bad/mask.json",
+    "entry": "model-numbers",
+    "rule": "mask-size",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "shape"
+  },
+  {
+    "id": "core-bad-int-range",
+    "path": "bad/int-range.json",
+    "entry": "model-numbers",
+    "rule": "array-range",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "numeric"
+  },
+  {
+    "id": "core-bad-version",
+    "path": "bad/version.json",
+    "entry": "model-names-and-identity",
+    "rule": "version",
+    "error": "E_UNSUPPORTED",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-rank",
+    "path": "bad/rank.json",
+    "entry": "limits-of-the-model",
+    "rule": "rank",
+    "error": "E_LIMIT",
+    "reserved": []
+  },
+  {
+    "id": "container-vectors-0",
+    "path": "container/vectors.json",
+    "vector": "empty",
+    "entry": "the-container-bytes",
+    "results": {
+      "stored": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  },
+  {
+    "id": "container-vectors-1",
+    "path": "container/vectors.json",
+    "vector": "binary offset zero",
+    "entry": "the-container-bytes",
+    "rule": "container-vectors-1",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-vectors-2",
+    "path": "container/vectors.json",
+    "vector": "64 final spaces",
+    "entry": "the-container-bytes",
+    "rule": "container-vectors-2",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-vectors-3",
+    "path": "container/vectors.json",
+    "vector": "plain",
+    "entry": "the-container-bytes",
+    "results": {
+      "stored": "sha256:3fc5ba618dc9ce5a50c0dc89888eb458ffb1943b908988759943749453914f94"
+    }
+  },
+  {
+    "id": "container-vectors-4",
+    "path": "container/vectors.json",
+    "vector": "zlib",
+    "entry": "the-container-bytes",
+    "results": {
+      "stored": "sha256:cd32d5661eb0d12b57e9c2df872c7153db4553b295ffc3c57c24e77c5ac03ae8"
+    }
+  },
+  {
+    "id": "container-vectors-5",
+    "path": "container/vectors.json",
+    "vector": "two runs",
+    "entry": "the-container-bytes",
+    "rule": "container-vectors-5",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-vectors-6",
+    "path": "container/vectors.json",
+    "vector": "mask tail",
+    "entry": "the-container-bytes",
+    "rule": "container-vectors-6",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-vectors-7",
+    "path": "container/vectors.json",
+    "vector": "record overlap",
+    "entry": "the-container-bytes",
+    "rule": "container-vectors-7",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-vectors-8",
+    "path": "container/vectors.json",
+    "vector": "split UTF-8",
+    "entry": "the-container-bytes",
+    "rule": "container-vectors-8",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-records-0",
+    "path": "container/records.json",
+    "vector": "shared record",
+    "entry": "the-container-bytes",
+    "results": {
+      "stored": "sha256:86a507b87b38401e303e40a047fbff88918361e1740e8cfc71d4cfc793c37cef"
+    }
+  },
+  {
+    "id": "container-records-1",
+    "path": "container/records.json",
+    "vector": "overlapping columns",
+    "entry": "the-container-bytes",
+    "rule": "container-records-1",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "container-records-2",
+    "path": "container/records.json",
+    "vector": "bad record boolean",
+    "entry": "the-container-bytes",
+    "rule": "container-records-2",
+    "reserved": [],
+    "error": "E_INPUT"
+  },
+  {
+    "id": "core-bad-data-constructor",
+    "path": "bad/data-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-data",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "names"
+  },
+  {
+    "id": "core-bad-level-constructor",
+    "path": "bad/level-constructor.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-level",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-data-prototype",
+    "path": "bad/data-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-data",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "names"
+  },
+  {
+    "id": "core-bad-level-prototype",
+    "path": "bad/level-prototype.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-level",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-data-__proto__",
+    "path": "bad/data-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-data",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "names"
+  },
+  {
+    "id": "core-bad-level-__proto__",
+    "path": "bad/level-__proto__.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-level",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-good-part",
+    "path": "good/part.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:0162abf2544139b4ed5a806ed84e05f03285b66249962dbf4cb1699c9609ff1c",
+      "model": "sha256:0162abf2544139b4ed5a806ed84e05f03285b66249962dbf4cb1699c9609ff1c",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:337cfad78127d2d2297ea4ebeefddf3de4d73e9ae832ebb659ffe682dce56757",
+      "digest": "sha256:83cca33471567fdacdb9b3a640a6a5ef1a2224f3c86081fd5a99e13a19923768"
+    }
+  },
+  {
+    "id": "core-bad-part-count",
+    "path": "bad/part-count.json",
+    "entry": "model-names-and-identity",
+    "rule": "part-count",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "shape"
+  },
+  {
+    "id": "core-bad-part-unit",
+    "path": "bad/part-unit.json",
+    "entry": "model-names-and-identity",
+    "rule": "part-unit",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "numeric"
+  },
+  {
+    "id": "core-bad-tick-unreduced",
+    "path": "bad/tick-unreduced.json",
+    "entry": "model-names-and-identity",
+    "rule": "tick-unreduced",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "numeric"
+  },
+  {
+    "id": "core-good-time",
+    "path": "good/time.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:5eaac10daa7c7fc294bc2c2d42ed6f1d785ed9bec6b09cf5dc66ddf2aa4a8324",
+      "model": "sha256:5eaac10daa7c7fc294bc2c2d42ed6f1d785ed9bec6b09cf5dc66ddf2aa4a8324",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:c2670eb71c77348e0642444c0cdfd9329c7a94fc4a2b77712820960c3a1819d1",
+      "digest": "sha256:7239ea62970f93143a25a25943dcdb5f8a330e16fe509609cec5ec1b3eded34d"
+    }
+  },
+  {
+    "id": "core-bad-epoch",
+    "path": "bad/epoch.json",
+    "entry": "model-names-and-identity",
+    "rule": "missing-offset",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "semantics"
+  },
+  {
+    "id": "core-bad-timescale",
+    "path": "bad/timescale.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-timescale",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-conflict",
+    "path": "bad/axis-conflict.json",
+    "entry": "model-names-and-identity",
+    "rule": "axis-conflict",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "shape"
+  },
+  {
+    "id": "core-good-symbol-only",
+    "path": "good/symbol-only.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:7822d02bb74ca047a4af954b3163da04dd9e89b2802412d0ff8aac2c349ea593",
+      "model": "sha256:7822d02bb74ca047a4af954b3163da04dd9e89b2802412d0ff8aac2c349ea593",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:cf33768fda8a7e764b3402bf9b7ebc17d5b81a4247f3169024f93f1ac359d2a0",
+      "digest": "sha256:636222eb5f715f478e0d3734f099d9a5bdcfebd3735ceb3a8136d9aca1be7b3d"
+    }
+  },
+  {
+    "id": "core-bad-axis-negative",
+    "path": "bad/axis-negative.json",
+    "entry": "model-names-and-identity",
+    "rule": "negative-length",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-root",
+    "path": "bad/axis-root.json",
+    "entry": "model-names-and-identity",
+    "rule": "invalid-axis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-version-period",
+    "path": "bad/version-period.json",
+    "entry": "model-names-and-identity",
+    "rule": "period",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-good-quantity",
+    "path": "good/quantity.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:b70bbf5a23dcb0ec0e75a3ca1b63636cfe30df8866dbb62ba97b5b3aba2fd158",
+      "model": "sha256:b70bbf5a23dcb0ec0e75a3ca1b63636cfe30df8866dbb62ba97b5b3aba2fd158",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:50106bc04832ab8f540b4a74baed61cd44f1e4d9bb6ffc60bc8d0e6b0009ae2f",
+      "digest": "sha256:4a2245e794568a649eb370381efd6523ec1d0f9523b0dc0f075e8ccaab084feb"
+    }
+  },
+  {
+    "id": "core-bad-unit-table",
+    "path": "bad/unit-table.json",
+    "entry": "model-names-and-identity",
+    "rule": "unit-override",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "numeric"
+  },
+  {
+    "id": "core-good-array-unit",
+    "path": "good/array-unit.json",
+    "entry": "model-names-and-identity",
+    "results": {
+      "stored": "sha256:6adc9fe304f7f1bb7542ce12e6323f3ee0ef9ee93389190fda88079bfe101f25",
+      "model": "sha256:6adc9fe304f7f1bb7542ce12e6323f3ee0ef9ee93389190fda88079bfe101f25",
+      "values": "sha256:ae8f680e154414046c5929cb751393b85c8844b5fa7d01c6d3828bc420a1e094",
+      "expand": "sha256:1531afd88aacda8edb93370aa1ea0a22e5634f31afe6b3cd27bfe6af1e1b45ee",
+      "digest": "sha256:2a3819ca49d11e46980ff1252eeef7c2d0f518f66f1b2a6f413b1174b532bfa4"
+    }
+  },
+  {
+    "id": "core-bad-array-unit-invalid",
+    "path": "bad/array-unit-invalid.json",
+    "entry": "model-names-and-identity",
+    "rule": "unit-override",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "numeric"
+  }
+]

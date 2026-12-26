@@ -1,0 +1,22 @@
+[
+  {
+    "id": "data-good",
+    "path": "good.json",
+    "entry": "data:column",
+    "results": {
+      "stored": "sha256:23bf79be5183a3c5023ce793cc093b9946f9338c4f6f76b541f2cec3091c279a",
+      "model": "sha256:23bf79be5183a3c5023ce793cc093b9946f9338c4f6f76b541f2cec3091c279a",
+      "values": "sha256:ae8f680e154414046c5929cb751393b85c8844b5fa7d01c6d3828bc420a1e094",
+      "expand": "sha256:a46994f89be73ba66a934a2b55d2ac17e2f64f0e16eed84570a0c5263aca322c",
+      "digest": "sha256:15dc0723e1833d22a8473c85bcf0d06560e59ef5d3cac889f5abfb06ff378a45"
+    }
+  },
+  {
+    "id": "data-bad",
+    "path": "bad.json",
+    "entry": "data:column",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

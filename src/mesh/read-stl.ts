@@ -64,7 +64,7 @@ function meshOf(name: string, positions: Float32Array): CadMesh {
 
 /** The E_LIMIT error of a file with more facets than the limit. */
 function facetLimit(found: string, maxFacets: number, line?: number): RenderError {
-  return new RenderError("E_LIMIT", `the stl file has ${found} facets; the limit is ${maxFacets}`, line === undefined ? {} : { line });
+  return new RenderError("E_LIMIT", `the stl file has ${found} facets; the limit is ${maxFacets}`, { line, limit: "maxCadFacets" });
 }
 
 /** Reads a binary STL file of the given facet count. The count agrees with the byte length, so the allocation is not larger than the file. */

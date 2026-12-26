@@ -18,7 +18,7 @@ describe("withCleanupFailure", () => {
 
   test("keeps a cause that the error of the render already has", () => {
     const first = new Error("first cause");
-    const primary = new RenderError("E_LIMIT", "limit");
+    const primary = new RenderError("E_LIMIT", "limit", { limit: "maxSourceBytes" });
     (primary as { cause?: unknown }).cause = first;
     expect(withCleanupFailure(primary, new Error("later failure"))).toBe(primary);
     expect((primary as { cause?: unknown }).cause).toBe(first);

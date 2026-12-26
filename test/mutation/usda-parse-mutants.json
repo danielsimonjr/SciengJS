@@ -324,8 +324,8 @@
       "id": "up-41",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "return code === \"E_INPUT\" ? inputError(at.line, message, at.column) : new RenderError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });\n}\n\n/** The E_INPUT error of a token",
-      "replacement": "return code === \"E_INPUT\" ? inputError(at.line, message, at.line) : new RenderError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });\n}\n\n/** The E_INPUT error of a token",
+      "original": "return code === \"E_INPUT\" ? inputError(at.line, message, at.column) : stageError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });\n}\n\n/** The E_INPUT error of a token",
+      "replacement": "return code === \"E_INPUT\" ? inputError(at.line, message, at.line) : stageError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });\n}\n\n/** The E_INPUT error of a token",
       "equivalent": null
     },
     {
@@ -820,8 +820,8 @@
       "id": "up-103",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "      if (names.length === MAX_USDA_OPS) throw fault(\"E_LIMIT\", peek(p),",
-      "replacement": "      if (names.length > MAX_USDA_OPS) throw fault(\"E_LIMIT\", peek(p),",
+      "original": "      if (names.length === MAX_USDA_OPS) throw fault(\"unregistered\", peek(p),",
+      "replacement": "      if (names.length > MAX_USDA_OPS) throw fault(\"unregistered\", peek(p),",
       "equivalent": null
     },
     {
