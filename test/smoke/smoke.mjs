@@ -461,6 +461,13 @@ const fitsImagePng = await render({ type: "fits", source: fitsTable, format: "pn
 if (fitsImagePng.backend !== "fits/png") throw new Error("fits to png with no hdu did not draw the first image");
 const fitsTableJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsTable, format: "json" }, {})).bytes));
 if (JSON.stringify(fitsTableJson.units[1].columns) !== '[{"name":"STEP","format":"B"},{"name":"LEVEL","format":"I","unit":"adu"}]') throw new Error("fits to json returned the columns " + JSON.stringify(fitsTableJson.units[1].columns));
+// A classic netCDF file with three one-byte records, made with libnetcdf.
+const classicBytes = Uint8Array.from([67, 68, 70, 1, 0, 0, 0, 3, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 4, 116, 105, 109, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 0, 0, 0, 5, 115, 109, 97, 108, 108, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 84, 7, 8, 9]);
+const classicHeader = JSON.parse(new TextDecoder().decode((await render({ type: "netcdf", source: classicBytes, format: "json" }, {})).bytes));
+if (classicHeader.schema !== "dataset" || classicHeader.variables[0].name !== "small" || classicHeader.dimensions[0].length !== 3) throw new Error("the netCDF header is wrong");
+const classicPlot = await render({ type: "netcdf", source: classicBytes, format: "svg" }, {});
+if (!new TextDecoder().decode(classicPlot.bytes).includes("small")) throw new Error("the netCDF plot has no variable name");
+
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
