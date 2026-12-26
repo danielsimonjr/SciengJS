@@ -55,3 +55,16 @@ describe("the vertex test of the wall check holds the tip of a sharp corner", ()
     }
   }, TIMEOUT_MS);
 });
+
+// A tab joins the block at x = 8. The two corners at x = 12 are one tab width apart.
+// A reach of min/8, min/6 and min/4 gave the same counts for these five widths.
+test.each([[0.15, 43], [0.3, 43], [0.5, 43], [0.7, 43], [0.9, 0]] as const)(
+  "two close corners on a %j mm tab give %j thin sections", async (width, count) => {
+    const lo = 4 - width / 2;
+    const hi = 4 + width / 2;
+    const points = [[0, 0], [8, 0], [8, lo], [12, lo], [12, hi], [8, hi], [8, 8], [0, 8]];
+    const model = { type: "extrude", height: 6, child: { type: "polygon", points } };
+    const md = new TextDecoder().decode((await renderDfm(request(model))).bytes);
+    expect(md).toContain(`| Minimum wall | ${count ? "fail" : "pass"} | ${count} of 96 sections`);
+  }, TIMEOUT_MS,
+);
