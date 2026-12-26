@@ -3403,7 +3403,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 - The engine shows pixels only. The image has no coordinate axes. The reader does not apply the world coordinate system.
 - The default limits of an image come from percentiles of its pixels. The section "FITS image" gives the rule and its cost.
 - The option `hdu` counts from 0, as the common FITS tools do. The option `plane` counts from 1, as an axis of a FITS file does.
-- Not read: the tile compression convention, random groups and a colour image from three files. The engine writes no FITS file.
+- Not read: random groups and a colour image from three files. The engine writes no FITS file.
 
 #### FITS file structure
 
@@ -3479,7 +3479,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 - `check` reads the file with the same reader as the `json` output. It reads the headers and checks the size of each data unit. It reads no pixel.
 - The reader stops at its first fault, so one call gives one fault. A warning of the reader is a `W_STAGE` diagnostic.
 - The check also reads the table keywords of each unit of the kind `table` or `bintable`. The first fault is the fault of the check.
-  - The check does not read the keywords of a tile-compressed image, because the engine does not read that convention.
+  - The check reads the tile descriptors of a compressed image with ZNAXIS. It does not inflate data.
 - The check does not find a fault of an option, for example an `hdu` or a column name. It reads no value of a table.
 
 #### FITS image
@@ -3495,7 +3495,26 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - `percentile` is a number above 50 and not more than 100. The default is 99.5.
 - A unit of `hdu` that is not an image of two or three axes rejects with `E_INPUT`. A file with no such unit rejects with `E_INPUT`.
 - A `plane` with an image of two axes rejects with `E_INPUT`. A `plane` above `NAXIS3` rejects with `E_INPUT`.
-- A binary table with `ZIMAGE` true holds a tile-compressed image. An `hdu` that names it rejects with `E_UNSUPPORTED`, and the message names the convention.
+- A binary table with `ZIMAGE` true holds a tile-compressed image. An image render reads its tile data as follows.
+  - The rules follow FITS 4.0, sections 7.3.5, 10.1, 10.2 and 10.4 and appendix I.
+    `ZNAXIS` is 2 or 3. The lengths are `ZNAXISn`. The tile lengths are `ZTILEn`.
+    The default tile is one row. Axis 1 changes first. An edge tile can have fewer pixels.
+  - The reader checks the count and offset of each P or Q descriptor of `COMPRESSED_DATA`
+    and `GZIP_COMPRESSED_DATA` against the heap at `THEAP` or the end of the fixed rows.
+    The second column supplies a raw Gzip tile when the first descriptor is zero.
+    The JSON output keeps the table header and all cards. It does not unpack tiles.
+  - The methods are `GZIP_1`, `GZIP_2` (one plane per byte) and `RICE_1`.
+    Other methods, including `HCOMPRESS_1` and `PLIO_1`, give `E_UNSUPPORTED` with the method name.
+    The output of inflation has an exact byte limit. A tile has at most 16 MiB of decoded data.
+    The limit of rows is 1000000. The image allocation and the tile work share the memory limit.
+  - Rice uses `BLOCKSIZE` 16 or 32 (default 32) and `BYTEPIX` 1, 2 or 4 (default 4).
+    Table 37 of the standard gives the parameters. It does not specify the packet bits.
+    The starting sample, folded differences, block codes and padding follow test vectors from CFITSIO.
+    The reader does not support Rice with 8-byte integers.
+  - For negative `ZBITPIX`, a quantized tile uses 32-bit integers with `ZSCALE` and `ZZERO`.
+    A `ZBLANK` column takes precedence over the keyword. The default `ZQUANTIZ` is `NO_DITHER`.
+    Both `SUBTRACTIVE_DITHER_1` and `SUBTRACTIVE_DITHER_2` use `ZDITHER0` and the random numbers of appendix I.
+    The second method keeps exact zero. A blank advances the sequence too.
 - A file with such a table and no image that the stage draws rejects the same way, when the request has no `hdu`.
 - The limits. Without `max`, the upper limit is the percentile `percentile` of the finite pixel values. Without `min`, the lower limit is the percentile 100 minus `percentile`.
   - The percentile uses a sorted copy of the values. The rank is the percentile divided by 100, times the count less 1. A rank between two values interpolates linearly.
@@ -3532,7 +3551,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - An image unit with `svg`, `pdf` or `html` rejects with `E_INPUT`. The message says that the unit is an image.
   - Without `hdu`, the pairs `svg`, `pdf` and `html` use the first table unit. A file with no table rejects with `E_INPUT`.
   - Without `hdu`, the pairs `png`, `webp` and `jpeg` use the first image, as before. A file with no image and with a table draws the first table.
-  - A tile-compressed image is not a table for this selection. It rejects with `E_UNSUPPORTED`, as before.
+  - A tile-compressed image is not a table for this selection. A figure format needs a table.
 - The options of a table are `hdu`, `x`, `y`, `type` and `title`, with the rules of the `csv` input. A table has no option `header`.
   - `x` and `y` name a column by its `TTYPEn` value, or by its number from 1. `y` is one CSV record of names.
   - Without `y`, the figure shows each column that the stage can draw and that is not the `x` column.
