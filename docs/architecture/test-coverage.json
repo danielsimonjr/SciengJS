@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 380,
-    "totalTestFiles": 398,
-    "testedCount": 293,
-    "untestedCount": 87,
-    "coveragePercent": "77.1",
+    "totalSourceFiles": 381,
+    "totalTestFiles": 400,
+    "testedCount": 298,
+    "untestedCount": 83,
+    "coveragePercent": "78.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 380,
-      "testedActive": 293,
-      "activeUntested": 87,
+      "activeFiles": 381,
+      "testedActive": 298,
+      "activeUntested": 83,
       "excludedTotal": 0,
-      "percent": "77.1",
+      "percent": "78.2",
       "breakdown": {
-        "active_untested": 87
+        "active_untested": 83
       }
     }
   },
@@ -94,17 +94,13 @@
     "trials/t3-tex/shim/index.cjs",
     "trials/t4-browser/assets/pinned.js",
     "trials/t4-browser/measure.mjs",
-    "trials/t7-universal-fit/check.ts",
-    "trials/t7-universal-fit/core.ts",
     "trials/t7-universal-fit/gen-cad.ts",
     "trials/t7-universal-fit/gen-opts.ts",
     "trials/t7-universal-fit/gen.ts",
     "trials/t7-universal-fit/keys.ts",
-    "trials/t7-universal-fit/mappings.ts",
     "trials/t7-universal-fit/sanity.ts",
     "trials/t7-universal-fit/stats.ts",
-    "trials/t7-universal-fit/v.ts",
-    "trials/t7-universal-fit/vocab.ts"
+    "trials/t7-universal-fit/v.ts"
   ],
   "testedFiles": [
     "src/assets.ts",
@@ -399,7 +395,12 @@
     "src/worker/protocol.ts",
     "src/worker/run.ts",
     "src/worker/thrown.ts",
-    "src/xml/strict.ts"
+    "src/xml/strict.ts",
+    "trials/t7-universal-fit/check.ts",
+    "trials/t7-universal-fit/controls.ts",
+    "trials/t7-universal-fit/core.ts",
+    "trials/t7-universal-fit/mappings.ts",
+    "trials/t7-universal-fit/vocab.ts"
   ],
   "coverageMap": {
     "src/assets.ts": [
@@ -652,6 +653,7 @@
       "test/unit/cmmn-structure.test.ts"
     ],
     "src/config.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -777,6 +779,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/diagnostics.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -917,6 +920,7 @@
       "test/unit/dxf-text.test.ts"
     ],
     "src/errors.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -1176,6 +1180,7 @@
       "test/unit/nesting-scan.test.ts"
     ],
     "src/index.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -1966,6 +1971,7 @@
       "test/unit/newick-draw.test.ts"
     ],
     "src/options.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2206,6 +2212,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/sarif.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2309,6 +2316,7 @@
       "test/unit/scxml-structure.test.ts"
     ],
     "src/structure/schemas.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2381,6 +2389,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/types.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2580,6 +2589,7 @@
       "test/unit/options-contract.test.ts"
     ],
     "src/types.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2800,19 +2810,56 @@
     "trials/t3-tex/shim/index.cjs": [],
     "trials/t4-browser/assets/pinned.js": [],
     "trials/t4-browser/measure.mjs": [],
-    "trials/t7-universal-fit/check.ts": [],
-    "trials/t7-universal-fit/core.ts": [],
+    "trials/t7-universal-fit/check.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts"
+    ],
+    "trials/t7-universal-fit/controls.ts": [
+      "test/fit/controls.test.ts"
+    ],
+    "trials/t7-universal-fit/core.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts"
+    ],
     "trials/t7-universal-fit/gen-cad.ts": [],
     "trials/t7-universal-fit/gen-opts.ts": [],
     "trials/t7-universal-fit/gen.ts": [],
     "trials/t7-universal-fit/keys.ts": [],
-    "trials/t7-universal-fit/mappings.ts": [],
+    "trials/t7-universal-fit/mappings.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts"
+    ],
     "trials/t7-universal-fit/sanity.ts": [],
     "trials/t7-universal-fit/stats.ts": [],
     "trials/t7-universal-fit/v.ts": [],
-    "trials/t7-universal-fit/vocab.ts": []
+    "trials/t7-universal-fit/vocab.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts"
+    ]
   },
   "testToSourceMap": {
+    "test/fit/controls.test.ts": [
+      "trials/t7-universal-fit/core.ts",
+      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/vocab.ts",
+      "trials/t7-universal-fit/check.ts",
+      "trials/t7-universal-fit/controls.ts"
+    ],
+    "test/fit/model.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "trials/t7-universal-fit/core.ts",
+      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/vocab.ts",
+      "trials/t7-universal-fit/check.ts"
+    ],
     "test/integration/browser-egress.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -5590,14 +5637,6 @@
       "category": null
     },
     {
-      "file": "trials/t7-universal-fit/check.ts",
-      "category": null
-    },
-    {
-      "file": "trials/t7-universal-fit/core.ts",
-      "category": null
-    },
-    {
       "file": "trials/t7-universal-fit/gen-cad.ts",
       "category": null
     },
@@ -5614,10 +5653,6 @@
       "category": null
     },
     {
-      "file": "trials/t7-universal-fit/mappings.ts",
-      "category": null
-    },
-    {
       "file": "trials/t7-universal-fit/sanity.ts",
       "category": null
     },
@@ -5627,10 +5662,6 @@
     },
     {
       "file": "trials/t7-universal-fit/v.ts",
-      "category": null
-    },
-    {
-      "file": "trials/t7-universal-fit/vocab.ts",
       "category": null
     }
   ]

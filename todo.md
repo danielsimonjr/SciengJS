@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Fit check in CI (#280). Each of 177 samples goes through the trial model and back.
+- five-axis (Fit check). Speed: the tests read small samples. Stability: the set of inputs is fixed. Reliability: each return must equal the input. Security: only test data goes to the trial. Maintainability: the trial and the tests use the same checks.
+
 - [x] Limits of stage warnings and check errors (issue 299). The readers keep at most 100 names of warning kinds from the source. A check stops at the next fault after 100 errors.
 - five-axis (stage limits). Speed: the DOT scanner reports each removal as it reads. Stability: 13 mutants of the bounds die by an assertion. Reliability: the tests use 10000 faults and an SD file of 1000 records. Security: the count of the other names needs no list of these names. Maintainability: the readers share the limits in `diagnostics.ts`.
 

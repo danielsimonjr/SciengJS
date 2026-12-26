@@ -1,0 +1,67 @@
+{
+ "schema": "graph",
+ "version": 1,
+ "source": "dot",
+ "name": "Clusters",
+ "directed": true,
+ "nodes": [
+  {
+   "id": "lexer"
+  },
+  {
+   "id": "parser"
+  },
+  {
+   "id": "codegen"
+  },
+  {
+   "id": "linker"
+  },
+  {
+   "id": "source"
+  },
+  {
+   "id": "binary"
+  }
+ ],
+ "edges": [
+  {
+   "from": "source",
+   "to": "lexer"
+  },
+  {
+   "from": "lexer",
+   "to": "parser"
+  },
+  {
+   "from": "parser",
+   "to": "codegen"
+  },
+  {
+   "from": "codegen",
+   "to": "linker"
+  },
+  {
+   "from": "linker",
+   "to": "binary"
+  }
+ ],
+ "groups": [
+  {
+   "id": "cluster_front",
+   "label": "Front end",
+   "nodes": [
+    "lexer",
+    "parser"
+   ]
+  },
+  {
+   "id": "cluster_back",
+   "label": "Back end",
+   "nodes": [
+    "codegen",
+    "linker"
+   ]
+  }
+ ]
+}

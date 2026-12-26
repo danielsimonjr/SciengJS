@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 969
+**Total files**: 972
 
 ## Disposition counts
 
@@ -16,28 +16,28 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: | --- |
 | `reachable` | 0 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 363 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
-| `test-only` | 0 | A `src`-area file that only a test reaches. |
-| `orphan` | 18 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 539 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test-only` | 5 | A `src`-area file that only a test reaches. |
+| `orphan` | 14 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 541 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **969** | |
+| **Total** | **972** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
-| `src` | 381 |
-| `tests` | 539 |
+| `src` | 382 |
+| `tests` | 541 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 606 |
+| `(root)` | 609 |
 | `@danielsimonjr/sciengjs` | 363 |
 
 ## All files
@@ -449,6 +449,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/corpus/regenerate-usd-files.ts` | (root) | tests | test | 40 |
 | `test/corpus/regenerate-vcd.ts` | (root) | tests | test | 16 |
 | `test/corpus/regenerate-wavedrom.ts` | (root) | tests | test | 16 |
+| `test/fit/controls.test.ts` | (root) | tests | test | 38 |
+| `test/fit/model.test.ts` | (root) | tests | test | 40 |
 | `test/integration/browser-egress.test.ts` | (root) | tests | test | 171 |
 | `test/integration/browser-element.test.ts` | (root) | tests | test | 154 |
 | `test/integration/browser-lifetime.test.ts` | (root) | tests | test | 166 |
@@ -1002,17 +1004,18 @@ This report lists each source file that the map census finds, with a disposition
 | `trials/t3-tex/tools/tex-engine.mjs` | (root) | tools | tool | 62 |
 | `trials/t4-browser/assets/pinned.js` | (root) | src | orphan | 8 |
 | `trials/t4-browser/measure.mjs` | (root) | src | orphan | 912 |
-| `trials/t7-universal-fit/check.ts` | (root) | src | orphan | 163 |
-| `trials/t7-universal-fit/core.ts` | (root) | src | orphan | 267 |
+| `trials/t7-universal-fit/check.ts` | (root) | src | test-only | 162 |
+| `trials/t7-universal-fit/controls.ts` | (root) | src | test-only | 14 |
+| `trials/t7-universal-fit/core.ts` | (root) | src | test-only | 266 |
 | `trials/t7-universal-fit/gen-cad.ts` | (root) | src | orphan | 14 |
 | `trials/t7-universal-fit/gen-opts.ts` | (root) | src | orphan | 33 |
 | `trials/t7-universal-fit/gen.ts` | (root) | src | orphan | 62 |
 | `trials/t7-universal-fit/keys.ts` | (root) | src | orphan | 12 |
-| `trials/t7-universal-fit/mappings.ts` | (root) | src | orphan | 559 |
-| `trials/t7-universal-fit/sanity.ts` | (root) | src | orphan | 46 |
+| `trials/t7-universal-fit/mappings.ts` | (root) | src | test-only | 558 |
+| `trials/t7-universal-fit/sanity.ts` | (root) | src | orphan | 33 |
 | `trials/t7-universal-fit/stats.ts` | (root) | src | orphan | 29 |
 | `trials/t7-universal-fit/v.ts` | (root) | src | orphan | 14 |
-| `trials/t7-universal-fit/vocab.ts` | (root) | src | orphan | 133 |
+| `trials/t7-universal-fit/vocab.ts` | (root) | src | test-only | 133 |
 
 ## Skipped links
 
