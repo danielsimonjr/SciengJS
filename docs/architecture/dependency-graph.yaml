@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1037
+  totalFiles: 1040
   totalModules: 3
   totalExports: 3143
 modules:
@@ -23678,6 +23678,64 @@ modules:
             - writeStoredZip
           typeOnly: false
       exports: []
+    test/unit/model-inventory.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/mesh/read-ply.ts
+          imports:
+            - readPly
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - INPUT_TYPES
+            - InputType
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/model-plan.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports: []
+    test/unit/model-release.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/config.ts
+          imports:
+            - SciengConfig
+          typeOnly: true
+        - file: src/types.ts
+          imports:
+            - OUTPUT_FORMATS
+          typeOnly: false
+      exports: []
     test/unit/modelica-backends.test.ts:
       externalDependencies:
         - bun:test
@@ -27937,10 +27995,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1037
-  totalSourceFiles: 1037
+  totalTypeScriptFiles: 1040
+  totalSourceFiles: 1040
   totalModules: 3
-  totalLinesOfCode: 150719
+  totalLinesOfCode: 150942
   totalExports: 3143
   entryRoots: 391
   reachableFiles: 392
@@ -27949,7 +28007,7 @@ statistics:
   testOnlyFiles: 5
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 8
-  totalTypeOnlyImports: 397
+  totalTypeOnlyImports: 398
   noImporterFileCount: 15
   unusedExportsCount: 155
   circularDepsTruncated: false

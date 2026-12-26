@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1037
+**Total files**: 1040
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 392 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 5 | A `src`-area file that only a test reaches. |
 | `orphan` | 14 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 577 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 580 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1037** | |
+| **Total** | **1040** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 411 |
-| `tests` | 577 |
+| `tests` | 580 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 645 |
+| `(root)` | 648 |
 | `@danielsimonjr/sciengjs` | 392 |
 
 ## All files
@@ -869,6 +869,9 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-viewer-script.test.ts` | (root) | tests | test | 42 |
 | `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 153 |
 | `test/unit/mesh-zip.test.ts` | (root) | tests | test | 166 |
+| `test/unit/model-inventory.test.ts` | (root) | tests | test | 88 |
+| `test/unit/model-plan.test.ts` | (root) | tests | test | 102 |
+| `test/unit/model-release.test.ts` | (root) | tests | test | 33 |
 | `test/unit/modelica-backends.test.ts` | (root) | tests | test | 303 |
 | `test/unit/modelica-corpus.test.ts` | (root) | tests | test | 86 |
 | `test/unit/modelica-parse.test.ts` | (root) | tests | test | 568 |
