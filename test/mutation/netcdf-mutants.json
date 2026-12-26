@@ -268,7 +268,7 @@
       "id": "nc-34",
       "file": "src/fits/png.ts",
       "test": "test/unit/dataset-render.test.ts",
-      "original": "header[9] = colour;",
+      "original": "header[9] = colorType;",
       "replacement": "header[9] = 0;",
       "equivalent": null
     }
