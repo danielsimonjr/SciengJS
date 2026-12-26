@@ -733,7 +733,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 38
+      "loc": 42
     },
     {
       "file": "src/fits/backend-json.ts",
@@ -4982,7 +4982,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 172
+      "loc": 178
     },
     {
       "file": "test/unit/fits-cards.test.ts",

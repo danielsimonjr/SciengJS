@@ -145,7 +145,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/dxf/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 59 |
 | `src/dxf/text.ts` | @danielsimonjr/sciengjs | src | build-entry | 79 |
 | `src/errors.ts` | @danielsimonjr/sciengjs | src | build-entry | 80 |
-| `src/fits/backend-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 38 |
+| `src/fits/backend-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 42 |
 | `src/fits/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
 | `src/fits/backend-plot.ts` | @danielsimonjr/sciengjs | src | build-entry | 14 |
 | `src/fits/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 16 |
@@ -752,7 +752,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/error-column.test.ts` | (root) | tests | test | 219 |
 | `test/unit/errors.test.ts` | (root) | tests | test | 69 |
 | `test/unit/experimental-label.test.ts` | (root) | tests | test | 41 |
-| `test/unit/fits-backends.test.ts` | (root) | tests | test | 172 |
+| `test/unit/fits-backends.test.ts` | (root) | tests | test | 178 |
 | `test/unit/fits-cards.test.ts` | (root) | tests | test | 128 |
 | `test/unit/fits-corpus.test.ts` | (root) | tests | test | 70 |
 | `test/unit/fits-image.test.ts` | (root) | tests | test | 226 |

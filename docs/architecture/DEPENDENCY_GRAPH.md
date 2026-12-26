@@ -1942,6 +1942,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../browser/input.ts` | `browserPathOf, isImageFormat, readQuality` | Import |
 | `../errors.ts` | `RenderError` | Import |
+| `../ipynb/image.ts` | `MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, MAX_IMAGE_SIDE` | Import |
 | `../mermaid/browser.ts` | `drawSvgToImage` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
@@ -7840,7 +7841,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 1042 |
 | Subsystems | 43 |
-| Total Lines of Code | 151159 |
+| Total Lines of Code | 151169 |
 | Total Exports | 3144 |
 | Total Re-exports | 859 |
 | Total Classes | 19 |

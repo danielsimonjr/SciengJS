@@ -1,6 +1,7 @@
 import { Buffer } from "node:buffer";
 import { browserPathOf, isImageFormat, readQuality } from "../browser/input.ts";
 import { RenderError } from "../errors.ts";
+import { MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, MAX_IMAGE_SIDE } from "../ipynb/image.ts";
 import { drawSvgToImage } from "../mermaid/browser.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
@@ -10,6 +11,9 @@ import { fitsBytes } from "./source.ts";
 
 /** The SVG that shows one PNG at its pixel size. The PNG is a `data:` image, so the page loads no resource. */
 export function pngInSvg(png: Uint8Array, width: number, height: number): string {
+  if (png.byteLength > MAX_IMAGE_BYTES || width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE || width * height > MAX_IMAGE_PIXELS) {
+    throw new RenderError("E_LIMIT", "the PNG exceeds the SVG image limits for a browser capture");
+  }
   const data = Buffer.from(png.buffer, png.byteOffset, png.byteLength).toString("base64");
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +

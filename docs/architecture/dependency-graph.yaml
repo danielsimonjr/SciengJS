@@ -3850,6 +3850,12 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/ipynb/image.ts
+          imports:
+            - MAX_IMAGE_BYTES
+            - MAX_IMAGE_PIXELS
+            - MAX_IMAGE_SIDE
+          typeOnly: false
         - file: src/mermaid/browser.ts
           imports:
             - drawSvgToImage
@@ -28077,7 +28083,7 @@ statistics:
   totalTypeScriptFiles: 1042
   totalSourceFiles: 1042
   totalModules: 3
-  totalLinesOfCode: 151159
+  totalLinesOfCode: 151169
   totalExports: 3144
   entryRoots: 391
   reachableFiles: 392
