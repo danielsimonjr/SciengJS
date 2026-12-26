@@ -3896,24 +3896,24 @@ The input type `cdf` reads a file of the Common Data Format (CDF) of the NASA Go
 - The engine has its own reader in `src/cdf`. The stage adds no dependency. A gzip variable uses `gunzipSync` of `node:zlib`, which Node and Bun both provide.
 - The feature has four parts. Part 1 is the record reader, the `json` output and the check. Part 2 is the value reader.
 - Part 3 is the plot of a variable through the plot stage. Part 4 is the three time encodings as dates on a date axis.
-- The record layout comes from the knowledge of the author about the CDF Internal Format Description of version 3.
-  - The author had no copy of the specification text and no file of the NASA library. So each layout of section "CDF records" is not verified against the specification text.
-  - The corpus comes from an own writer script, which uses the same layout. Thus the tests prove that the reader agrees with the writer. They do not prove that the reader agrees with the NASA library.
-  - A test against a file of the NASA library is necessary before the owner tells a user that the reader is correct.
+- The corpus includes files that NASA CDF 3.9.2 wrote through SpacePy. They cover version 3 and its backward compatibility mode for version 2.
+- The reader accepts RLE, static Huffman, adaptive Huffman and gzip for a variable or a whole file. Each stream must give the exact number of bytes of its records.
+- The expanded file has a limit of 64 MiB. A conversion of version 2 records to the layout of version 3 has a limit of 128 MiB. The same record checks then apply.
+- To update the leap seconds, compare the table in `src/cdf/time.ts` with the NASA CDF table and add a test at the new boundary.
 - The size limit of the source stays `maxSourceBytes`. A file over the limit rejects with `E_LIMIT`, as each source does.
 - The engine never follows a path or a URL in the file. The reader reads the bytes of the source only.
 - A time variable gives seconds from its first value by default. This rule needs no table of leap seconds.
 - The option `time: "date"` gives dates. A `CDF_TIME_TT2000` value then needs the table of leap seconds of section "CDF time".
   - The table is data that becomes old. A value after the end of the table gives one warning, and the engine uses the last entry.
-- Not read: a file of version 2, a multi-file CDF, compression of the whole file, sparse records, and a compression other than gzip. The engine writes no CDF file.
+- The reader rejects a multi-file CDF, sparse records and a compression outside the list. The engine writes no CDF file.
 
 #### CDF records
 
-Each layout of this section is not verified against the specification text. Each field of a record is big-endian. An offset and a record size have 8 bytes. Each other field has 4 bytes.
+The layouts below describe version 3 unless the text names version 2. Each field of a record is big-endian. An offset and a record size have 8 bytes. Each other field has 4 bytes.
 
 - The file starts with two magic numbers of 4 bytes. The first is `CDF30001` in hexadecimal. The second is `0000FFFF`.
-  - A second number of `CCCC0001` is a file with compression of the whole file. It rejects with `E_UNSUPPORTED`.
-  - A first number of `CDF26002` or `0000FFFF` is a file of version 2. It rejects with `E_UNSUPPORTED`.
+  - A second number of `CCCC0001` is a file with compression of the whole file. The CCR gives the size of the expanded records and the offset of the CPR.
+  - A first number of `CDF26002` or `0000FFFF` is a file of version 2. Its record sizes and offsets have 4 bytes. Its names have 64 bytes.
   - Each other start rejects with `E_INPUT`.
 - Each record starts with its size (8 bytes) and its type (4 bytes). The reader knows these types:
 
@@ -3932,7 +3932,7 @@ Each layout of this section is not verified against the specification text. Each
 
 - The CDR is at byte 8. Its fields after the type are: the GDR offset, the version, the release, the encoding, the flags, two spare fields and the increment.
   - Bit 0 of the flags is the majority: 1 is row majority, 0 is column majority. Bit 1 is 1 for a CDF in one file. Bit 2 is 1 for a file with a checksum.
-  - A version that is not 3 rejects with `E_UNSUPPORTED`. A file with bit 1 at 0 is a multi-file CDF and rejects with `E_UNSUPPORTED`.
+  - A version that does not match the magic number rejects with `E_UNSUPPORTED`. A file with bit 1 at 0 is a multi-file CDF and rejects with `E_UNSUPPORTED`.
   - A file with a checksum gives one warning. The reader does not check the checksum.
 - The GDR fields after the type are four offsets: the rVDR list, the zVDR list, the ADR list and the end of file.
   - Then come the count of rVariables, the count of attributes, the last rVariable record, the count of rVariable dimensions and the count of zVariables.
@@ -4035,12 +4035,12 @@ Each layout of this section is not verified against the specification text. Each
   - A record that two entries give rejects with `E_INPUT`.
 - A record that no entry gives has no value. Each of its values is not a number, and the read gives one warning.
 - A VVR must hold the bytes of its records. A shorter VVR rejects with `E_INPUT`.
-- A CVVR holds one gzip stream. Its compressed size must be in the record.
+- A CVVR holds one compressed stream. Its compressed size must be in the record.
   - The reader knows the expanded size before the call: the record count of the entry times the bytes of a record.
-  - The reader gives that size to `gunzipSync` as `maxOutputLength`. Thus the stream cannot expand to more bytes than the limit.
+  - For gzip the reader gives that size to `gunzipSync` as `maxOutputLength`. Each other decoder writes into a fixed array of that size. Thus the stream cannot expand to more bytes than the limit.
   - A stream that fails, and a stream with a different expanded size, reject with `E_INPUT`.
-  - A CVVR in a variable with no gzip compression rejects with `E_INPUT`.
-- A variable with a compression other than gzip rejects with `E_UNSUPPORTED`, and the message names the compression.
+  - A CVVR in a variable with no compression rejects with `E_INPUT`.
+- A variable with an unknown compression or Zstandard rejects with `E_UNSUPPORTED`, and the message names the compression.
 - A variable with sparse records rejects with `E_UNSUPPORTED`. A variable of a string type rejects with `E_INPUT`.
 - The majority of the file gives the order of the values in a record. The reader gives the values in row order.
   - In column majority, the first dimension changes fastest in the file. The reader moves each value to its row position.

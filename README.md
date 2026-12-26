@@ -36,7 +36,7 @@ This release holds 53 input types, 15 output formats and 366 pairs. The section 
 | FITS file (`fits`) | PNG, WEBP, JPEG, JSON, SVG, PDF, HTML | The engine's own reader and its own PNG writer, with no other package; a table through the plot stage; WEBP, JPEG and PDF through the browser stage. See the section "FITS files". |
 | LAS point cloud (`las`) | HTML, PNG, WEBP, JPEG, GLB, JSON | LAS 1.2 to 1.4, formats 0 to 3 and 6 to 8. Use small files or tiles within `maxSourceBytes`. No LAZ. |
 | DICOM image (`dicom`) | PNG, WEBP, JPEG, JSON | Local preview of one grey or RGB frame. See the section "DICOM images". |
-| CDF file (`cdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine's own reader of CDF version 3, with no other package; the plotter for a figure of the variables; WEBP, JPEG and PDF through the browser stage. See the section "CDF files". |
+| CDF file (`cdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine's own reader of CDF versions 2 and 3, with no other package; the plotter for a figure of the variables; WEBP, JPEG and PDF through the browser stage. See the section "CDF files". |
 | HDF5 (`hdf5`) and netCDF-4 (`netcdf4`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine reads a subset of numeric datasets. See "HDF5 and netCDF-4 files". |
 | Classic netCDF (`netcdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine reads the classic formats CDF-1, CDF-2 and CDF-5. This input differs from NASA CDF (`cdf`). |
 | CAD document | GLB, STL, 3MF, USDA, USDZ, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the engine's own USD writer; the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
@@ -2302,7 +2302,7 @@ SVG, HTML and PDF show a plot of the last dimension. A vector also gives a PNG p
 
 The `cdf` input reads a file of the Common Data Format (CDF) of the NASA Goddard Space Flight Center. Missions of space physics give their data in this format. The source is the file bytes, as a `Uint8Array`. The engine has its own reader, so the stage adds no package. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md), section "CDF", holds each rule.
 
-**The reader is not verified against the NASA library.** The record layout comes from the knowledge of the author about the format description of version 3. The author had no copy of that text and no file of the NASA library. The test files come from an own writer that uses the same layout. Compare the output for one of your files with a tool that you trust before you use the numbers.
+The [test files](test/corpus/cdf/nasa/README.md) come from the NASA CDF library 3.9.2 through SpacePy. The tests compare the values of an integer variable and the attributes of files of versions 2 and 3 with each compression.
 
 ```js
 import { readFileSync } from "node:fs";
@@ -2317,8 +2317,8 @@ const plot = await render({ type: "cdf", source, format: "svg", options: { y: "B
 
 - `json` gives the global attributes and each variable, with its type, its sizes and its attribute entries. The output holds no value of a variable. See the section "Structure output".
 - `svg`, `png` and `html` give a plot of one or more variables. `webp`, `jpeg` and `pdf` need the browser stage.
-- The reader reads a CDF of version 3 in one file. It reads each number type, the two byte orders, the row majority and the column majority, and a variable with gzip compression.
-- Six cases reject with `E_UNSUPPORTED`: a file of version 2, a multi-file CDF and compression of the whole file. The other three are the VAX number format, sparse records and a compression other than gzip.
+- The reader reads a CDF of version 2 or 3 in one file. It reads each number type, the two byte orders, the row majority and the column majority. The whole file or a variable can have RLE, Huffman, adaptive Huffman or gzip compression.
+- A CDF in many files, the VAX number format, sparse records and other types of compression reject with `E_UNSUPPORTED`.
 
 The options of a plot:
 
@@ -2339,7 +2339,7 @@ The options of a plot:
 - A whole number of 64 bits becomes a JavaScript number in a plot. A value above 2 to the power 53 can thus lose its last digits. The `json` output gives such a number as a decimal string.
 - Each offset in the file is checked against the size of the source before a read, and a loop of records rejects with `E_INPUT`. The engine never follows a path or a URL in the file.
 - A file has 100000 records, 4096 variables and 4096 attributes at most. The stored values of one variable have 16777216 bytes at most. A variable of a plot has 100000 records at most.
-- A gzip stream cannot expand to more bytes than its records need: the reader gives that count to the decompression as its limit.
+- A stream cannot expand to more bytes than its records need. The limit of a whole file after expansion is 64 MiB. The limit of a version 2 file after the conversion to 64-bit offsets is 128 MiB.
 - A file is at most `maxSourceBytes` (10 megabytes by default), as each source is. Many mission files are over that limit, and are thus out of reach for now.
 - `check` reads the records and the index of each variable. It reads no value, and it gives the first fault.
 
@@ -2382,11 +2382,10 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to svg, png, pdf, html, webp and jpeg through the plot stage: not released yet |
 | LAS | mesh | The browser stage draws png, webp and jpeg. The mesh stage gives glb, html and json. |
 | DICOM images | dicom | The browser stage writes webp and jpeg. The reader writes png and json. |
-| CDF files | cdf, plot | json, svg, png, webp, jpeg, pdf and html: not released yet; webp, jpeg and pdf need the browser stage. The reader is not verified against the NASA library. Version 2 and the compressions other than gzip: planned, see [#249](https://github.com/danielsimonjr/sciengjs/issues/249). Sparse records: not supported |
+| CDF files | cdf, plot | json, svg, png, webp, jpeg, pdf and html: not released yet; webp, jpeg and pdf need the browser stage. Versions 2 and 3 with RLE, Huffman, adaptive Huffman and gzip. Sparse records: not supported |
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
-| Binary formats: CDF version 2 | — | planned: ranks 32 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#248](https://github.com/danielsimonjr/sciengjs/issues/248) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
 | 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | planned: ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
 | Universal model: one model of the input types, as the hub of the engine | each stage | research first, then six build phases: ranks 42 to 48 of the [roadmap file](docs/ROADMAP.md), umbrella issue [#276](https://github.com/danielsimonjr/sciengjs/issues/276) |
 

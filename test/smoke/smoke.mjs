@@ -509,6 +509,11 @@ if (!new TextDecoder().decode(classicPlot.bytes).includes("small")) throw new Er
 
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
+for (const [version, sample] of ${JSON.stringify([2, 3].map(version => [version, readFileSync(join(repo, "test/corpus/cdf/nasa", "v" + version + "-file-gzip.cdf")).toString("base64")]))}) {
+  const bytes = new Uint8Array(Buffer.from(sample, "base64"));
+  const file = cdf.readCdf(bytes);
+  if (file.version !== version || cdf.readValues(bytes, file, file.variables[0]).values.numbers[11] !== 11) throw new Error("compressed CDF version " + version);
+}
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
 const cdfSource = new Uint8Array(816);
 const cdfView = new DataView(cdfSource.buffer);
