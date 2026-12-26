@@ -1,0 +1,276 @@
+{
+  "mutants": [
+    {
+      "id": "nc-1",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "version === 5 ? wide : word",
+      "replacement": "word",
+      "equivalent": null
+    },
+    {
+      "id": "nc-2",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "version === 1 ? word() : wide()",
+      "replacement": "word()",
+      "equivalent": null
+    },
+    {
+      "id": "nc-3",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (!Number.isSafeInteger(n))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-4",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "kind !== tag &&",
+      "replacement": "false &&",
+      "equivalent": null
+    },
+    {
+      "id": "nc-5",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (count > maximum)",
+      "replacement": "if (count >= 1)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-6",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (length > 256)",
+      "replacement": "if (length > 1)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-7",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (rank > 16)",
+      "replacement": "if (rank > 1)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-8",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (length === 0 && unlimited)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-9",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "version !== 5 && code > 6",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "nc-10",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "stored !== padded(slab)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "nc-11",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (first < next || first > end)",
+      "replacement": "if (first > end)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-12",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "parts.length === 1 ? span.slab : padded(span.slab)",
+      "replacement": "padded(span.slab)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-13",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "first + records * stride > end",
+      "replacement": "first + records * stride >= end",
+      "equivalent": null
+    },
+    {
+      "id": "nc-14",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "if (number === fill || missing.has(number))",
+      "replacement": "if (missing.has(number))",
+      "equivalent": null
+    },
+    {
+      "id": "nc-15",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "offset + Math.floor(index / perRecord) * stride",
+      "replacement": "offset + Math.floor(index / perRecord) * slab",
+      "equivalent": null
+    },
+    {
+      "id": "nc-16",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "index % perRecord",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "nc-17",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)",
+      "replacement": "new DataView(bytes.buffer)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-18",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "span.type.name !== \"char\"",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "nc-19",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getFloat32(i)",
+      "replacement": "getFloat32(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-20",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getFloat64(i)",
+      "replacement": "getFloat64(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-21",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getInt16(i)",
+      "replacement": "getInt16(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-22",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getInt32(i)",
+      "replacement": "getInt32(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-23",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getBigInt64(i)",
+      "replacement": "getBigInt64(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-24",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getBigUint64(i)",
+      "replacement": "getBigUint64(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-25",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getUint16(i)",
+      "replacement": "getUint16(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-26",
+      "file": "src/netcdf/reader.ts",
+      "test": "test/unit/netcdf.test.ts",
+      "original": "getUint32(i)",
+      "replacement": "getUint32(i, true)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-27",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "slice >= count",
+      "replacement": "slice > count",
+      "equivalent": null
+    },
+    {
+      "id": "nc-28",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "if (width > MAX_POINTS)",
+      "replacement": "if (width > 2)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-29",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "if (!Number.isFinite(value)) continue;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "nc-30",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "if (Number.isFinite(a) && Number.isFinite(b))",
+      "replacement": "if (Number.isFinite(a))",
+      "equivalent": null
+    },
+    {
+      "id": "nc-31",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "item.shape.length === 1 && item.shape[0] === width",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "nc-32",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "variable.value(slice * width + i)",
+      "replacement": "variable.value(i)",
+      "equivalent": null
+    },
+    {
+      "id": "nc-33",
+      "file": "src/dataset/render.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "variable.units ?",
+      "replacement": "false ?",
+      "equivalent": null
+    },
+    {
+      "id": "nc-34",
+      "file": "src/fits/png.ts",
+      "test": "test/unit/dataset-render.test.ts",
+      "original": "header[9] = colorType;",
+      "replacement": "header[9] = 0;",
+      "equivalent": null
+    }
+  ]
+}

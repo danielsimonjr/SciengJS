@@ -1,0 +1,16 @@
+{
+  "grey.dcm": {
+    "schema": "dicom",
+    "version": 1,
+    "source": "dicom",
+    "transferSyntax": "1.2.840.10008.1.2.1",
+    "rows": 2,
+    "columns": 2,
+    "frames": 1,
+    "photometric": "MONOCHROME2",
+    "samplesPerPixel": 1,
+    "bitsAllocated": 8,
+    "bitsStored": 8,
+    "pixelRepresentation": 0
+  }
+}

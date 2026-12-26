@@ -46,11 +46,26 @@ export function writeGreyPng(width: number, height: number, pixels: Uint8Array):
   }
   const rows = new Uint8Array(height * (width + 1));
   for (let y = 0; y < height; y++) rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);
+  return pngRows(width, height, rows, 0);
+}
+
+/** Writes RGB rows, with eight bits per sample. The output contains no metadata chunks. */
+export function writeRgbPng(width: number, height: number, pixels: Uint8Array): Uint8Array {
+  const stride = width * 3;
+  if (pixels.length !== stride * height) throw new RenderError("E_INTERNAL", "wrong RGB image size");
+  const rows = new Uint8Array(height * (stride + 1));
+  for (let y = 0; y < height; y++) rows.set(pixels.subarray(y * stride, (y + 1) * stride), y * (stride + 1) + 1);
+  return pngRows(width, height, rows, 2);
+}
+
+/** Writes the chunks shared by the grey and RGB writers. */
+function pngRows(width: number, height: number, rows: Uint8Array, colorType: 0 | 2): Uint8Array {
   const data = deflateSync(rows);
   const header = new Uint8Array(IHDR_BYTES);
   const view = new DataView(header.buffer);
   view.setUint32(0, width);
   view.setUint32(4, height);
+  header[9] = colorType;
   header[8] = 8;
   const out = new Uint8Array(SIGNATURE.length + IHDR_BYTES + data.byteLength + 3 * CHUNK_OVERHEAD);
   out.set(SIGNATURE);

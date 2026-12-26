@@ -484,6 +484,12 @@
             ]
           },
           {
+            "file": "./dicom/reader.ts",
+            "imports": [
+              "MAX_FRAMES"
+            ]
+          },
+          {
             "file": "./cdf/figure.ts",
             "imports": [
               "CDF_TIMES",
@@ -3126,6 +3132,18 @@
             ]
           },
           {
+            "file": "../dicom/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../netcdf/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../cdf/records.ts",
             "imports": [
               "*"
@@ -3139,6 +3157,12 @@
           },
           {
             "file": "../mesh/read-ply.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../hdf5/reader.ts",
             "imports": [
               "*"
             ]
@@ -4212,6 +4236,213 @@
         ],
         "functions": [
           "cmmnToGraph"
+        ]
+      }
+    },
+    "dataset": {
+      "src/dataset/render.ts": {
+        "description": "render module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "browserPathOf",
+              "isImageFormat",
+              "readQuality"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../fits/image.ts",
+            "imports": [
+              "checkImageMemory"
+            ]
+          },
+          {
+            "file": "../fits/png.ts",
+            "imports": [
+              "writeRgbPng"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../fits/backend-image.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-png.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-pdf.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-html.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderDataset"
+        ],
+        "interfaces": [
+          "DatasetVariable"
+        ],
+        "functions": [
+          "renderDataset"
+        ]
+      }
+    },
+    "dicom": {
+      "src/dicom/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "browserPathOf",
+              "isImageFormat",
+              "readQuality"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../fits/backend-image.ts",
+            "imports": [
+              "pngInSvg"
+            ]
+          },
+          {
+            "file": "../fits/png.ts",
+            "imports": [
+              "writeGreyPng",
+              "writeRgbPng"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToImage"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readDicom",
+              "imagePixels"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dicom/reader.ts": {
+        "description": "reader module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "DicomStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_FRAMES",
+          "readDicom",
+          "imagePixels"
+        ],
+        "interfaces": [
+          "DicomImage"
+        ],
+        "functions": [
+          "readDicom",
+          "imagePixels"
+        ],
+        "constants": [
+          "MAX_FRAMES"
         ]
       }
     },
@@ -6267,11 +6498,13 @@
         "workspaceDependencies": [],
         "exports": [
           "crc32",
-          "writeGreyPng"
+          "writeGreyPng",
+          "writeRgbPng"
         ],
         "functions": [
           "crc32",
-          "writeGreyPng"
+          "writeGreyPng",
+          "writeRgbPng"
         ]
       },
       "src/fits/reader.ts": {
@@ -7887,6 +8120,158 @@
         ]
       }
     },
+    "hdf5": {
+      "src/hdf5/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dataset/render.ts",
+            "imports": [
+              "renderDataset"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readHdf5"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/hdf5/objects.ts": {
+        "description": "objects module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "bad",
+          "unsupported",
+          "bounded",
+          "Bytes",
+          "HdfFile"
+        ],
+        "classes": [
+          "Bytes",
+          "HdfFile"
+        ],
+        "interfaces": [
+          "Message"
+        ],
+        "functions": [
+          "bad",
+          "unsupported",
+          "bounded"
+        ]
+      },
+      "src/hdf5/reader.ts": {
+        "description": "reader module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./objects.ts",
+            "imports": [
+              "bad",
+              "bounded",
+              "Bytes",
+              "HdfFile",
+              "unsupported",
+              "Message"
+            ]
+          },
+          {
+            "file": "./storage.ts",
+            "imports": [
+              "numeric",
+              "product",
+              "storage"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readHdf5"
+        ],
+        "functions": [
+          "readHdf5"
+        ]
+      },
+      "src/hdf5/storage.ts": {
+        "description": "storage module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "inflateSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "./objects.ts",
+            "imports": [
+              "bad",
+              "bounded",
+              "Bytes",
+              "HdfFile",
+              "unsupported"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "numeric",
+          "product",
+          "storage"
+        ],
+        "interfaces": [
+          "Budget"
+        ],
+        "functions": [
+          "numeric",
+          "product",
+          "storage"
+        ]
+      }
+    },
     "html": {
       "src/html/address.ts": {
         "description": "The one table of the addresses that the image fetcher refuses. It holds the IANA special-purpose ranges of IPv4 and",
@@ -8365,7 +8750,10 @@
               "CdfEntryStructure",
               "LasHeader",
               "LasStructure",
+              "DicomStructure",
               "CdfStructure",
+              "DatasetStructure",
+              "DatasetAttribute",
               "CdfVariableStructure",
               "GraphStructure",
               "PlotAxis",
@@ -8478,7 +8866,10 @@
           "CdfEntryStructure",
           "LasHeader",
           "LasStructure",
+          "DicomStructure",
           "CdfStructure",
+          "DatasetStructure",
+          "DatasetAttribute",
           "CdfVariableStructure",
           "GraphStructure",
           "PlotAxis",
@@ -8573,7 +8964,10 @@
           "CdfEntryStructure",
           "LasHeader",
           "LasStructure",
+          "DicomStructure",
           "CdfStructure",
+          "DatasetStructure",
+          "DatasetAttribute",
           "CdfVariableStructure",
           "GraphStructure",
           "PlotAxis",
@@ -15484,6 +15878,92 @@
         ]
       }
     },
+    "netcdf": {
+      "src/netcdf/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dataset/render.ts",
+            "imports": [
+              "renderDataset"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNetcdf"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/netcdf/reader.ts": {
+        "description": "Reads the three classic formats of netCDF. Counts and offsets are big-endian. The byte cursor checks every",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dataset/render.ts",
+            "imports": [
+              "DatasetVariable"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "DatasetAttribute",
+              "DatasetStructure"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readNetcdf"
+        ],
+        "interfaces": [
+          "NetcdfFile"
+        ],
+        "functions": [
+          "readNetcdf"
+        ]
+      }
+    },
     "network": {
       "src/network/backend-json.ts": {
         "description": "Renders one GraphML or GEXF source to json: the graph schema. The output takes the option label only, and no limit",
@@ -18042,7 +18522,10 @@
           "DrawingKindCount",
           "DrawingStructure",
           "LasHeader",
-          "LasStructure"
+          "LasStructure",
+          "DicomStructure",
+          "DatasetAttribute",
+          "DatasetStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -21796,6 +22279,19 @@
       ]
     },
     {
+      "name": "Dataset",
+      "files": [
+        "src/dataset/render.ts"
+      ]
+    },
+    {
+      "name": "Dicom",
+      "files": [
+        "src/dicom/backend.ts",
+        "src/dicom/reader.ts"
+      ]
+    },
+    {
       "name": "Dmn",
       "files": [
         "src/dmn/backend-json.ts",
@@ -21881,6 +22377,15 @@
         "src/graph/index.ts",
         "src/graph/structure.ts",
         "src/graph/text.ts"
+      ]
+    },
+    {
+      "name": "Hdf5",
+      "files": [
+        "src/hdf5/backend.ts",
+        "src/hdf5/objects.ts",
+        "src/hdf5/reader.ts",
+        "src/hdf5/storage.ts"
       ]
     },
     {
@@ -22058,6 +22563,13 @@
         "src/molecule/read.ts",
         "src/molecule/render.ts",
         "src/molecule/shapes.ts"
+      ]
+    },
+    {
+      "name": "Netcdf",
+      "files": [
+        "src/netcdf/backend.ts",
+        "src/netcdf/reader.ts"
       ]
     },
     {

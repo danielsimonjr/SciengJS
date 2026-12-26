@@ -1,0 +1,124 @@
+{
+  "mutants": [
+    {
+      "id": "dicom-0",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "this.data.getUint32(128) !== 0x4449434d",
+      "replacement": "this.data.getUint32(128) === 0x4449434d",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-1",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "depth > 32",
+      "replacement": "depth > 100",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-2",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "vr && vr !== VR.get(tag)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-3",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "this.values.has(tag) || indefinite",
+      "replacement": "indefinite",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-4",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "this.data.getUint32(table.start + index * 4, true) !== p - first",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-5",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "if (written !== pixels)",
+      "replacement": "if (written === pixels)",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-6",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "const run = code < 0 ? 1 - code",
+      "replacement": "const run = code < 0 ? -code",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-7",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "const stored = raw & (range - 1);",
+      "replacement": "const stored = raw;",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-8",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "stored - range : stored",
+      "replacement": "stored : stored",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-9",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "Number(scaled > center - 0.5)",
+      "replacement": "Number(scaled > center)",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-10",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "value * image.slope + image.intercept",
+      "replacement": "value + image.intercept",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-11",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "255 - grey : grey",
+      "replacement": "grey : grey",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-12",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "data[i + c * n]!",
+      "replacement": "data[i * 3 + c]!",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-13",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "n * 32 > memoryMb * 1048576",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "dicom-14",
+      "file": "src/dicom/reader.ts",
+      "test": "test/unit/dicom.test.ts",
+      "original": "windowWidth < 1",
+      "replacement": "windowWidth < 0",
+      "equivalent": null
+    }
+  ]
+}

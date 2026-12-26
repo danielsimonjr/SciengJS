@@ -91,6 +91,8 @@ try {
   copyFileSync(join(repo, "test", "corpus", "cmmndi", "layout.cmmn"), join(app, "layout.cmmn"));
   copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
   copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
+  copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
+  copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -109,6 +111,11 @@ const plot = await import("@danielsimonjr/sciengjs/plot");
 if (typeof plot.bode !== "function" || typeof plot.rootLocus !== "function") throw new Error("the plot subpath did not load");
 const mesh = await import("@danielsimonjr/sciengjs/mesh");
 if (typeof mesh.readCad !== "function" || typeof mesh.writeGlb !== "function") throw new Error("the mesh subpath did not load");
+for (const type of ["netcdf4", "hdf5"]) {
+  const header = await render({ type, source: readFileSync("example.nc"), format: "json" });
+  const first = JSON.parse(new TextDecoder().decode(header.bytes)).variables[0];
+  if (first.name !== "temperature" || first.dimensions.join(",") !== "row,column") throw new Error(type + " lost dimension names");
+}
 const brep = new Uint8Array(readFileSync(new URL("./cylinder1.brep", import.meta.url)));
 const glb = await render({ type: "brep", source: brep, format: "glb" }, {});
 const glbView = new DataView(glb.bytes.buffer, glb.bytes.byteOffset, glb.bytes.byteLength);
@@ -481,6 +488,17 @@ lasView.setUint32(107, 1, true);
 for (const at of [131, 139, 147]) lasView.setFloat64(at, 1, true);
 const lasOutput = await render({ type: "las", source: las, format: "json" }, {});
 if (JSON.parse(new TextDecoder().decode(lasOutput.bytes)).pointCount !== 1) throw new Error("the LAS point count is wrong");
+const dicomSource = new Uint8Array(readFileSync(new URL("./grey.dcm", import.meta.url)));
+const dicomOut = await render({ type: "dicom", source: dicomSource, format: "json" }, {});
+const dicomJson = new TextDecoder().decode(dicomOut.bytes);
+if (JSON.parse(dicomJson).columns !== 2 || dicomJson.includes("PRIVATE")) throw new Error("incorrect DICOM header");
+// A classic netCDF file with three one-byte records, made with libnetcdf.
+const classicBytes = Uint8Array.from([67, 68, 70, 1, 0, 0, 0, 3, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 4, 116, 105, 109, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 0, 0, 0, 5, 115, 109, 97, 108, 108, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 84, 7, 8, 9]);
+const classicHeader = JSON.parse(new TextDecoder().decode((await render({ type: "netcdf", source: classicBytes, format: "json" }, {})).bytes));
+if (classicHeader.schema !== "dataset" || classicHeader.variables[0].name !== "small" || classicHeader.dimensions[0].length !== 3) throw new Error("the netCDF header is wrong");
+const classicPlot = await render({ type: "netcdf", source: classicBytes, format: "svg" }, {});
+if (!new TextDecoder().decode(classicPlot.bytes).includes("small")) throw new Error("the netCDF plot has no variable name");
+
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
@@ -611,7 +629,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 92) throw new Error("capabilities must report 92 webp and jpeg pairs, got " + images.length);
+if (images.length !== 2 * caps.filter(c => c.format === "png").length) throw new Error("capabilities must report webp and jpeg for each png source, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

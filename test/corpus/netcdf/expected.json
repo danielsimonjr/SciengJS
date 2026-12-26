@@ -1,0 +1,6 @@
+{
+  "classic1.nc": { "format": "CDF-1", "variables": 6 },
+  "classic2.nc": { "format": "CDF-2", "variables": 6 },
+  "classic5.nc": { "format": "CDF-5", "variables": 11 },
+  "single.nc": { "format": "CDF-1", "variables": 1 }
+}

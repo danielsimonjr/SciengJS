@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/dicom.schema.json",
+  "title": "The permitted DICOM image tags",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "transferSyntax",
+    "photometric",
+    "samplesPerPixel",
+    "bitsAllocated",
+    "pixelRepresentation",
+    "rows",
+    "columns",
+    "frames",
+    "bitsStored"
+  ],
+  "properties": {
+    "schema": {
+      "const": "dicom"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "const": "dicom"
+    },
+    "transferSyntax": {
+      "enum": [
+        "1.2.840.10008.1.2",
+        "1.2.840.10008.1.2.1",
+        "1.2.840.10008.1.2.2",
+        "1.2.840.10008.1.2.5"
+      ]
+    },
+    "photometric": {
+      "enum": [
+        "MONOCHROME1",
+        "MONOCHROME2",
+        "RGB"
+      ]
+    },
+    "samplesPerPixel": {
+      "enum": [
+        1,
+        3
+      ]
+    },
+    "bitsAllocated": {
+      "enum": [
+        8,
+        16
+      ]
+    },
+    "pixelRepresentation": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bitsStored": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "planarConfiguration": {
+      "enum": [
+        0,
+        1
+      ]
+    }
+  }
+}

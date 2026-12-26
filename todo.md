@@ -19,6 +19,12 @@
 - five-axis (stage limits). Speed: the DOT scanner reports each removal as it reads. Stability: 13 mutants of the bounds die by an assertion. Reliability: the tests use 10000 faults and an SD file of 1000 records. Security: the count of the other names needs no list of these names. Maintainability: the readers share the limits in `diagnostics.ts`.
 - [x] Binary DXF (issue 246). The reader takes binary files as bytes. A diagnostic gives the byte offset of the fault.
 - five-axis (binary DXF). Speed: one pass over the bytes. Stability: the text reader keeps its line numbers. Reliability: tests cut both example files at each byte. Security: the reader checks the size of each field. Maintainability: both forms use the same entity reader.
+- [x] DICOM previews (issue 251). The request for the roadmap features includes local image previews.
+- five-axis (DICOM). Speed: check the compressed bytes before expansion. Stability: use fixed image limits. Reliability: compare decoded pixels. Security: expose only permitted image tags. Maintainability: share the PNG writer.
+- [x] HDF5 and netCDF-4 (issue 254). The TypeScript reader gives a dataset header, a plot or a plane of a numeric array.
+- five-axis (HDF5). Speed: one walk of each index. Stability: tests cover four versions of the superblock. Reliability: the corpus uses the HDF5 and netCDF writers. Security: the reader rejects cycles and limits chunk sizes. Maintainability: both inputs use the same reader.
+- [x] Classic netCDF (issue 250). The reader takes the three classic formats and gives a plot, an image or the header.
+- five-axis (netCDF). Speed: a render reads values of the selected slice only. Stability: assertions kill all 34 mutants. Reliability: the official netCDF library wrote the four test files. Security: the reader checks the spans of the variable data before it reads a value. Maintainability: the dataset renderer uses the plot stage and the PNG writer of FITS.
 
 - [x] Release 1.3.4. The release holds one fixed entry: the browser stage on Windows makes no failed logon. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.4 and `check:installed` passes.
 

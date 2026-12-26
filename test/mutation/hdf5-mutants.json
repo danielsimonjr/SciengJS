@@ -1,0 +1,124 @@
+{
+  "mutants": [
+    {
+      "id": "hdf-1",
+      "file": "src/hdf5/objects.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "this.version > 3",
+      "replacement": "this.version > 255",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-2",
+      "file": "src/hdf5/objects.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "end !== bytes.length",
+      "replacement": "end < bytes.length",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-3",
+      "file": "src/hdf5/objects.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "if (this.u(base, 8) !== 0)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-4",
+      "file": "src/hdf5/objects.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "if (this.nodes.has(address))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-5",
+      "file": "src/hdf5/objects.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "if ((flags & 8) && body.u(2) !== 0)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-6",
+      "file": "src/hdf5/reader.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "if (seen.has(address))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-7",
+      "file": "src/hdf5/reader.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "i >= count",
+      "replacement": "i > count",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-8",
+      "file": "src/hdf5/reader.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "units: typeof units === \"string\" ? units : undefined",
+      "replacement": "units: undefined",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-9",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "budget.remaining -= cost",
+      "replacement": "budget.remaining -= 0",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-10",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "![1, 2].includes(id)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-11",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "(k % width) * (size / width) + Math.floor(k / width)",
+      "replacement": "k",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-12",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "Math.floor(coordinate / chunk[j])",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-13",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "coordinate % chunk[j]",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-14",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "v.getFloat64(p, little)",
+      "replacement": "v.getFloat64(p, true)",
+      "equivalent": null
+    },
+    {
+      "id": "hdf-15",
+      "file": "src/hdf5/storage.ts",
+      "test": "test/unit/hdf5.test.ts",
+      "original": "file.u(block + 6, 8) !== header",
+      "replacement": "false",
+      "equivalent": null
+    }
+  ]
+}
