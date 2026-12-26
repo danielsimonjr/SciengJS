@@ -88,6 +88,13 @@ try {
   const noWasmUrl = pathToFileURL(noWasmFolder).href + "/";
 
   // The mesh check reads a BREP sample of the corpus. The tarball does not hold the corpus, so the sample goes into the app folder.
+  copyFileSync(join(repo, "test", "corpus", "cmmndi", "layout.cmmn"), join(app, "layout.cmmn"));
+  copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
+  copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
+  copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
+  copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
+  copyFileSync(join(repo, "test", "corpus", "fits", "rice.fits"), join(app, "rice.fits"));
+  copyFileSync(join(repo, "test", "corpus", "usdc", "box-quads.usdc"), join(app, "box-quads.usdc"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -106,6 +113,11 @@ const plot = await import("@danielsimonjr/sciengjs/plot");
 if (typeof plot.bode !== "function" || typeof plot.rootLocus !== "function") throw new Error("the plot subpath did not load");
 const mesh = await import("@danielsimonjr/sciengjs/mesh");
 if (typeof mesh.readCad !== "function" || typeof mesh.writeGlb !== "function") throw new Error("the mesh subpath did not load");
+for (const type of ["netcdf4", "hdf5"]) {
+  const header = await render({ type, source: readFileSync("example.nc"), format: "json" });
+  const first = JSON.parse(new TextDecoder().decode(header.bytes)).variables[0];
+  if (first.name !== "temperature" || first.dimensions.join(",") !== "row,column") throw new Error(type + " lost dimension names");
+}
 const brep = new Uint8Array(readFileSync(new URL("./cylinder1.brep", import.meta.url)));
 const glb = await render({ type: "brep", source: brep, format: "glb" }, {});
 const glbView = new DataView(glb.bytes.buffer, glb.bytes.byteOffset, glb.bytes.byteLength);
@@ -147,6 +159,8 @@ const cifJson = JSON.parse(new TextDecoder().decode((await render({ type: "cif",
 if (cifJson.schema !== "molecule" || cifJson.counts.atoms !== 2 || cifJson.bonds.length !== 1 || cifJson.cell.a !== 5.64 || STRUCTURE_SCHEMAS.molecule.properties.schema.const !== "molecule") throw new Error("cif to json returned " + JSON.stringify(cifJson));
 const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\n" }, {});
 if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
+const ply = await render({ type: "ply", source: readFileSync("points.ply"), format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(ply.bytes)).elements.vertex !== 4) throw new Error("wrong PLY vertex count");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 if (typeof mesh.readObj !== "function" || typeof mesh.read3mf !== "function") throw new Error("the mesh subpath has no reader of an obj or a 3mf file");
@@ -165,6 +179,8 @@ if (mfText !== "E_INPUT") throw new Error("a text source of a 3mf render must re
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
 const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
 if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
+const crateStl = await render({ type: "usdc", source: readFileSync("box-quads.usdc"), format: "stl" });
+if (crateStl.bytes.length !== 84 + 50 * 12) throw new Error("wrong number of triangles from the crate");
 const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
 const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
@@ -284,6 +300,8 @@ const scxmlCheck = await check({ type: "scxml", source: scxmlSource.replace('tar
 if (scxmlCheck.diagnostics.length !== 1 || scxmlCheck.diagnostics[0].code !== "E_INPUT" || scxmlCheck.diagnostics[0].line !== 2 || scxmlCheck.diagnostics[0].column !== 17) throw new Error("the check of a scxml source returned no position");
 const cmmn = await import("@danielsimonjr/sciengjs/cmmn");
 if (typeof cmmn.readCmmn !== "function" || typeof cmmn.renderCmmnSvg !== "function") throw new Error("the cmmn subpath did not load");
+const positioned = await cmmn.renderCmmnSvg(readFileSync("layout.cmmn", "utf8"));
+if (!positioned.svg.includes("124,70 280,70")) throw new Error("missing CMMN waypoints");
 const cmmnSource = '<definitions xmlns="http://www.omg.org/spec/CMMN/20151109/MODEL"><case><casePlanModel id="plan" name="Claim">\\n<planItem id="a" definitionRef="t"/><planItem id="b" definitionRef="s"><entryCriterion sentryRef="y"/></planItem><task id="t" name="Review"/><stage id="s"><planItem definitionRef="t"/></stage>\\n<sentry id="y"><planItemOnPart sourceRef="a"><standardEvent>complete</standardEvent></planItemOnPart><ifPart><condition>ok</condition></ifPart></sentry></casePlanModel></case></definitions>';
 const cmmnSvg = await render({ type: "cmmn", source: cmmnSource, format: "svg" }, {});
 if (!new TextDecoder().decode(cmmnSvg.bytes).includes(">complete [ok]</text>")) throw new Error("cmmn to svg returned no arrow label");
@@ -318,6 +336,8 @@ const newickCheck = await check({ type: "newick", source: "(A,\\n B C);" }, {});
 if (newickCheck.diagnostics.length !== 1 || newickCheck.diagnostics[0].code !== "E_INPUT" || newickCheck.diagnostics[0].line !== 2 || newickCheck.diagnostics[0].column !== 4) throw new Error("check of newick returned " + JSON.stringify(newickCheck));
 const dxf = await import("@danielsimonjr/sciengjs/dxf");
 if (typeof dxf.readDxf !== "function" || typeof dxf.renderDxfSvg !== "function") throw new Error("the dxf subpath did not load");
+const binaryDxf = await render({ type: "dxf", source: readFileSync("r12.dxf"), format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(binaryDxf.bytes)).entities[0].kind !== "LINE") throw new Error("binary DXF lost a line");
 const dxfSource = ["0", "SECTION", "2", "ENTITIES", "0", "LINE", "8", "walls", "10", "0", "20", "0", "11", "100", "21", "50", "0", "TEXT", "10", "0", "20", "60", "40", "5", "1", "45%%d", "0", "HATCH", "0", "ENDSEC", "0", "EOF", ""].join("\\n");
 const dxfSvg = await render({ type: "dxf", source: dxfSource, format: "svg", options: { width: 400, layers: "walls,0" } }, {});
 if (!new TextDecoder().decode(dxfSvg.bytes).includes(">45\\u00b0</text>") || dxfSvg.warnings.length !== 1) throw new Error("dxf to svg returned no text or no warning for the hatch");
@@ -439,6 +459,10 @@ const fitsPng = await render({ type: "fits", source: fitsSource, format: "png", 
 const { inflateSync: fitsInflate } = await import("node:zlib");
 const fitsIdat = fitsInflate(fitsPng.bytes.subarray(41, 41 + new DataView(fitsPng.bytes.buffer, fitsPng.bytes.byteOffset).getUint32(33)));
 if (fitsPng.mime !== "image/png" || [...fitsIdat].join(",") !== "0,170,255,0,0,85") throw new Error("fits to png returned the rows " + [...fitsIdat].join(","));
+const riceSource = new Uint8Array(readFileSync(new URL("./rice.fits", import.meta.url)));
+const riceImage = await render({ type: "fits", source: riceSource, format: "png" }, {});
+const riceRows = fitsInflate(riceImage.bytes.subarray(41, 41 + new DataView(riceImage.bytes.buffer, riceImage.bytes.byteOffset).getUint32(33)));
+if ([...riceRows].join(",") !== "0,170,255,0,0,85") throw new Error("wrong Rice tile pixels");
 const fitsJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsSource, format: "json" }, {})).bytes));
 if (fitsJson.schema !== "fits" || fitsJson.units[0].axes.join(",") !== "2,2" || fitsJson.units[0].cards.length !== 5) throw new Error("fits to json returned " + JSON.stringify(fitsJson));
 const fitsCheck = await check({ type: "fits", source: fitsSource.subarray(0, 2881) }, {});
@@ -461,8 +485,35 @@ const fitsImagePng = await render({ type: "fits", source: fitsTable, format: "pn
 if (fitsImagePng.backend !== "fits/png") throw new Error("fits to png with no hdu did not draw the first image");
 const fitsTableJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsTable, format: "json" }, {})).bytes));
 if (JSON.stringify(fitsTableJson.units[1].columns) !== '[{"name":"STEP","format":"B"},{"name":"LEVEL","format":"I","unit":"adu"}]') throw new Error("fits to json returned the columns " + JSON.stringify(fitsTableJson.units[1].columns));
+const las = new Uint8Array(247);
+const lasView = new DataView(las.buffer);
+las.set([76, 65, 83, 70]);
+las.set([1, 2], 24);
+lasView.setUint16(94, 227, true);
+lasView.setUint32(96, 227, true);
+lasView.setUint16(105, 20, true);
+lasView.setUint32(107, 1, true);
+for (const at of [131, 139, 147]) lasView.setFloat64(at, 1, true);
+const lasOutput = await render({ type: "las", source: las, format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(lasOutput.bytes)).pointCount !== 1) throw new Error("the LAS point count is wrong");
+const dicomSource = new Uint8Array(readFileSync(new URL("./grey.dcm", import.meta.url)));
+const dicomOut = await render({ type: "dicom", source: dicomSource, format: "json" }, {});
+const dicomJson = new TextDecoder().decode(dicomOut.bytes);
+if (JSON.parse(dicomJson).columns !== 2 || dicomJson.includes("PRIVATE")) throw new Error("incorrect DICOM header");
+// A classic netCDF file with three one-byte records, made with libnetcdf.
+const classicBytes = Uint8Array.from([67, 68, 70, 1, 0, 0, 0, 3, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0, 4, 116, 105, 109, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 0, 0, 0, 5, 115, 109, 97, 108, 108, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 84, 7, 8, 9]);
+const classicHeader = JSON.parse(new TextDecoder().decode((await render({ type: "netcdf", source: classicBytes, format: "json" }, {})).bytes));
+if (classicHeader.schema !== "dataset" || classicHeader.variables[0].name !== "small" || classicHeader.dimensions[0].length !== 3) throw new Error("the netCDF header is wrong");
+const classicPlot = await render({ type: "netcdf", source: classicBytes, format: "svg" }, {});
+if (!new TextDecoder().decode(classicPlot.bytes).includes("small")) throw new Error("the netCDF plot has no variable name");
+
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
+for (const [version, sample] of ${JSON.stringify([2, 3].map(version => [version, readFileSync(join(repo, "test/corpus/cdf/nasa", "v" + version + "-file-gzip.cdf")).toString("base64")]))}) {
+  const bytes = new Uint8Array(Buffer.from(sample, "base64"));
+  const file = cdf.readCdf(bytes);
+  if (file.version !== version || cdf.readValues(bytes, file, file.variables[0]).values.numbers[11] !== 11) throw new Error("compressed CDF version " + version);
+}
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
 const cdfSource = new Uint8Array(816);
 const cdfView = new DataView(cdfSource.buffer);
@@ -591,7 +642,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 88) throw new Error("capabilities must report 88 webp and jpeg pairs, got " + images.length);
+if (images.length !== 2 * caps.filter(c => c.format === "png").length) throw new Error("capabilities must report webp and jpeg for each png source, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

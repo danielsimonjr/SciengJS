@@ -190,8 +190,8 @@ const start = (...bytes: number[]) => {
 /** The bad files, by file name. Each file is the file scalar.cdf with one fault. */
 export const BAD_CDF: Record<string, BadCdf> = {
   "not-cdf.cdf": { bytes: start(0x89, 0x50, 0x4e, 0x47), code: "E_INPUT", message: "the source is not a CDF file: it starts with 89504e47 0000ffff" },
-  "version-2.cdf": { bytes: start(0xcd, 0xf2, 0x60, 0x02), code: "E_UNSUPPORTED", message: "the file is a CDF file of version 2; the reader reads version 3" },
-  "file-compression.cdf": { bytes: start(0xcd, 0xf3, 0, 1, 0xcc, 0xcc, 0, 1), code: "E_UNSUPPORTED", message: "the file has compression of the whole file; the reader reads a file with no such compression" },
+  "version-2.cdf": { bytes: start(0xcd, 0xf2, 0x60, 0x02), code: "E_INPUT", message: "the CDF version 2 record layout is invalid" },
+  "file-compression.cdf": { bytes: start(0xcd, 0xf3, 0, 1, 0xcc, 0xcc, 0, 1), code: "E_INPUT", message: "the compressed CDF file has an invalid CCR or CPR" },
   "multi-file.cdf": { bytes: patch32(scalar.bytes, 8 + 32, 1), code: "E_UNSUPPORTED", message: "the file is a part of a multi-file CDF; the reader reads a CDF in one file" },
   "vax-encoding.cdf": { bytes: patch32(scalar.bytes, 8 + 28, 3), code: "E_UNSUPPORTED", message: "the encoding 3 uses the VAX number format" },
   "cut.cdf": { bytes: scalar.bytes.slice(0, vdr.density! + 100), code: "E_INPUT", message: `the zVDR record at offset ${vdr.density} has the size 344; the source has ${vdr.density! + 100} bytes` },

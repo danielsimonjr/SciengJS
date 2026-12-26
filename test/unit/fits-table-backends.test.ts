@@ -100,7 +100,7 @@ describe("fits to svg", () => {
     expect(await fault(render(MIXED, "svg", { hdu: 4 }))).toBe("E_INPUT: option hdu is 4; the file has the units 0 to 3");
     expect(await fault(render(imageFile(8, [2, 2], [1, 2, 3, 4]), "svg"))).toBe("E_INPUT: the file holds no table");
     expect(await fault(render(TILES, "svg"))).toBe("E_INPUT: the file holds no table");
-    expect(await fault(render(TILES, "svg", { hdu: 1 }))).toBe("E_UNSUPPORTED: unit 1 holds a tile-compressed image; the engine does not read the tile compression convention");
+    expect(await fault(render(TILES, "svg", { hdu: 1 }))).toBe("E_UNSUPPORTED: unit 1 holds a tile-compressed image without ZNAXIS");
     const other = join(empty, unit([...extensionCards("FOREIGN", 8, [])]));
     expect(await fault(render(other, "svg", { hdu: 1 }))).toBe("E_INPUT: unit 1 is a other unit, not a table");
   });
@@ -156,7 +156,7 @@ describe("fits to png, webp and jpeg with a table", () => {
     expect([image.backend, isGrey(image.bytes)]).toEqual(["fits/png", true]);
     const table = await render(TABLE_ONLY, "png", {}, { assetsUrl: ASSETS });
     expect([table.backend, isGrey(table.bytes)]).toEqual(["fits/table+plot/svg+raster/resvg", false]);
-    expect(await fault(render(TILES, "png"))).toBe("E_UNSUPPORTED: unit 1 holds a tile-compressed image; the engine does not read the tile compression convention");
+    expect(await fault(render(TILES, "png"))).toBe("E_UNSUPPORTED: unit 1 holds a tile-compressed image without ZNAXIS");
     expect((await render(join(TILES, CURVE), "png", {}, { assetsUrl: ASSETS })).backend).toBe("fits/table+plot/svg+raster/resvg");
   });
   test("an option of the other kind rejects", async () => {

@@ -4,6 +4,8 @@ import type { InputType } from "../types.ts";
 
 /** The limits of the stages that a check reads from the configuration. */
 export interface CheckLimits {
+  /** The allocation limit of a check, in MiB. */
+  maxMemoryMb?: number;
   /** The cap of the length of one math source, in characters. */
   maxMathChars: number;
   /** The cap of the sum of the \ce and \pu argument lengths of one math source, in characters. */
@@ -15,10 +17,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdc", "usdz", "ply", "las", "dicom", "netcdf", "hdf5", "netcdf4"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf" | "usdz";
+type ByteCheckedType = "fits" | "cdf" | "usdc" | "usdz" | "ply" | "las" | "dicom" | "netcdf" | "hdf5" | "netcdf4";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -199,11 +201,18 @@ const checkNetworkSource = (format: "graphml" | "gexf"): StageCheck => async (so
 };
 
 /** The DXF reader and the block expansion read the source, with each layer. The reader stops at the first fault. The check draws nothing. */
-const checkDxfSource: StageCheck = async (source, _limits, findings) => {
+const checkDxfSource = async (source: string | Uint8Array, _limits: CheckLimits, findings: Findings): Promise<Diagnostic | undefined> => {
   const { readDxf } = await import("../dxf/reader.ts");
   const { expandDrawing } = await import("../dxf/expand.ts");
-  const drawing = readDxf(source);
-  findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+  const { DxfByteError } = await import("../dxf/binary.ts");
+  try {
+    const drawing = readDxf(source);
+    findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+  } catch (error) {
+    if (error instanceof DxfByteError) return { ...errorDiagnostic(error), byteOffset: error.byteOffset };
+    throw error;
+  }
+  return undefined;
 };
 
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
@@ -226,7 +235,11 @@ const checkFitsSource: ByteCheck = async (source, _limits, findings) => {
   const { readFits } = await import("../fits/reader.ts");
   const file = readFits(source);
   findings.warnings.push(...file.warnings);
-  (await import("../fits/table.ts")).checkTables(file);
+  const { checkTables, isTileImage } = await import("../fits/table.ts");
+  checkTables(file);
+  for (const unit of file.units) {
+    if (isTileImage(unit) && unit.cards.some(c => c.keyword === "ZNAXIS")) (await import("../fits/tiles.ts")).checkTiles(source, unit);
+  }
 };
 
 /** The USD text reader reads the source and builds each mesh. The reader stops at the first fault. The check draws nothing. */
@@ -234,6 +247,24 @@ const checkUsdaSource: StageCheck = async (source, limits, findings) => {
   const { readUsda } = await import("../mesh/usda-mesh.ts");
   findings.warnings.push(...readUsda(source, limits.maxCadFacets).warnings);
 };
+/** Checks LAS record boundaries without any point allocation. */
+const checkLasSource: ByteCheck = async source => {
+  const { lasHeader } = await import("../mesh/las.ts");
+  lasHeader(source);
+};
+
+/** Checks all DICOM image frames without producing a preview. */
+const checkDicomSource: ByteCheck = async source => {
+  const { readDicom } = await import("../dicom/reader.ts");
+  readDicom(source);
+};
+
+/** Checks the header and each data span of a classic netCDF file. */
+const checkNetcdfSource: ByteCheck = async (source) => {
+  const { readNetcdf } = await import("../netcdf/reader.ts");
+  readNetcdf(source);
+};
+
 /** The reader of the CDF stage reads the records and the index of each variable. It reads no value of a variable and stops at the first fault. */
 const checkCdfSource: ByteCheck = async (source, _limits, findings) => {
   const { readCdf } = await import("../cdf/records.ts");
@@ -246,7 +277,25 @@ const checkUsdzSource: ByteCheck = async (source, limits, findings) => {
   findings.warnings.push(...readUsdz(source, limits.maxCadFacets).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource };
+/** Checks the PLY header, the data and the indices without a writer. */
+const checkPlySource: ByteCheck = async (source, limits, findings) => {
+  const { readPly } = await import("../mesh/read-ply.ts");
+  findings.warnings.push(...readPly(source, limits.maxCadFacets).warnings);
+};
+
+/** Checks the object graph, filters and data locations of an HDF5 source. */
+const checkHdf: ByteCheck = async (source, limits, findings) => {
+  const { readHdf5 } = await import("../hdf5/reader.ts");
+  findings.warnings.push(...readHdf5(source, limits.maxMemoryMb).warnings);
+};
+
+/** Reads the binary layer and builds its meshes without an output writer. */
+const checkUsdcSource: ByteCheck = async (source, limits, findings) => {
+  const { readUsdc } = await import("../mesh/usdc.ts");
+  findings.warnings.push(...readUsdc(source, limits.maxCadFacets).warnings);
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdc: checkUsdcSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {
@@ -305,7 +354,7 @@ function lineOf(error: RenderError): number {
  */
 export async function checkSource(type: InputType, source: string | Uint8Array, limits: CheckLimits): Promise<Diagnostic[]> {
   const textStage = (STAGE_CHECKS as Partial<Record<InputType, StageCheck>>)[type];
-  const byteStage = (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
+  const byteStage = type === "dxf" ? checkDxfSource : (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
   let stage: ((findings: Findings) => Promise<Diagnostic | undefined | void>) | undefined;
   if (typeof source === "string" && textStage !== undefined) stage = (findings) => textStage(source, limits, findings);
   if (typeof source !== "string" && byteStage !== undefined) stage = (findings) => byteStage(source, limits, findings);

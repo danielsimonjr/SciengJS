@@ -303,6 +303,8 @@
           "returnedError",
           "returnedDiagnostic",
           "addWarning",
+          "addSkip",
+          "numberedSkips",
           "WarningKinds",
           "addFault",
           "cappedWarnings",
@@ -323,6 +325,8 @@
           "returnedError",
           "returnedDiagnostic",
           "addWarning",
+          "addSkip",
+          "numberedSkips",
           "addFault",
           "cappedWarnings",
           "withAddedWarnings",
@@ -470,6 +474,19 @@
             "file": "./fits/stretch.ts",
             "imports": [
               "STRETCHES"
+            ]
+          },
+          {
+            "file": "./mesh/las.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ]
+          },
+          {
+            "file": "./dicom/reader.ts",
+            "imports": [
+              "MAX_FRAMES"
             ]
           },
           {
@@ -1143,6 +1160,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
           {
             "file": "../diagnostics.ts",
             "imports": [
@@ -2388,6 +2411,37 @@
           "render"
         ]
       },
+      "src/cdf/compression.ts": {
+        "description": "compression module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "gunzipSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_EXPANDED_BYTES",
+          "expandCdf"
+        ],
+        "functions": [
+          "expandCdf"
+        ],
+        "constants": [
+          "MAX_EXPANDED_BYTES"
+        ]
+      },
       "src/cdf/figure.ts": {
         "description": "Builds a figure of the plot subset from the variables of a CDF file. The option `y` names the variables of the",
         "externalDependencies": [],
@@ -2455,7 +2509,7 @@
         ]
       },
       "src/cdf/index.ts": {
-        "description": "The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 3, the value",
+        "description": "The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 2 or 3, the value",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2619,6 +2673,34 @@
           "cdfStructure"
         ]
       },
+      "src/cdf/legacy.ts": {
+        "description": "Widens the records of a version 2 file to the version 3 layout. The first pass bounds each span and assigns",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./compression.ts",
+            "imports": [
+              "expandCdf"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "expandFile",
+          "widenFile"
+        ],
+        "functions": [
+          "expandFile",
+          "widenFile"
+        ]
+      },
       "src/cdf/plot-input.ts": {
         "description": "Reads the figure and the options of a `cdf` request for a plot backend. The options are x, y, time and title, and",
         "externalDependencies": [],
@@ -2660,10 +2742,17 @@
         ]
       },
       "src/cdf/records.ts": {
-        "description": "Reads the records of a CDF file of version 3 in one file: the CDR, the GDR, each VDR with its index and each ADR",
+        "description": "Reads the records of a CDF file of version 2 or 3 in one file: the CDR, the GDR, each VDR with its index and each ADR",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./legacy.ts",
+            "imports": [
+              "expandFile",
+              "widenFile"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -2680,6 +2769,7 @@
           "MAX_INDEX_DEPTH",
           "MAX_ENTRY_ELEMENTS",
           "CDF_TYPES",
+          "indexedBytes",
           "readCdf"
         ],
         "interfaces": [
@@ -2692,6 +2782,7 @@
           "CdfFile"
         ],
         "functions": [
+          "indexedBytes",
           "readCdf"
         ],
         "constants": [
@@ -2798,6 +2889,18 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./records.ts",
+            "imports": [
+              "indexedBytes"
+            ]
+          },
+          {
+            "file": "./compression.ts",
+            "imports": [
+              "expandCdf"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -3067,6 +3170,12 @@
             ]
           },
           {
+            "file": "../dxf/binary.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../mesh/cad-document.ts",
             "imports": [
               "*"
@@ -3091,7 +3200,31 @@
             ]
           },
           {
+            "file": "../fits/tiles.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../mesh/usda-mesh.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/las.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../dicom/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../netcdf/reader.ts",
             "imports": [
               "*"
             ]
@@ -3104,6 +3237,24 @@
           },
           {
             "file": "../mesh/usdz-read.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/read-ply.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../hdf5/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/usdc.ts",
             "imports": [
               "*"
             ]
@@ -3853,6 +4004,64 @@
           "render"
         ]
       },
+      "src/cmmn/di.ts": {
+        "description": "di module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../bpmn/di.ts",
+            "imports": [
+              "MAX_BPMN_COORDINATE",
+              "MAX_BPMN_PAGE",
+              "readDecimal",
+              "BpmnBounds",
+              "BpmnPoint"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml",
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../xml/strict.ts",
+            "imports": [
+              "xmlAttribute",
+              "XmlElement"
+            ]
+          },
+          {
+            "file": "./dot.ts",
+            "imports": [
+              "arrowLabel",
+              "markerRow"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "CmmnModel",
+              "CmmnItem"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readLayout",
+          "drawLayout"
+        ],
+        "interfaces": [
+          "Layout"
+        ],
+        "functions": [
+          "readLayout",
+          "drawLayout"
+        ]
+      },
       "src/cmmn/dot.ts": {
         "description": "The DOT writer of the CMMN stage. Each identifier of the DOT text is a number of the engine. Each name and each",
         "externalDependencies": [],
@@ -3979,6 +4188,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./di.ts",
+            "imports": [
+              "readLayout",
+              "Layout"
+            ]
+          },
+          {
             "file": "../diagnostics.ts",
             "imports": [
               "WarningKinds"
@@ -4040,6 +4256,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./di.ts",
+            "imports": [
+              "drawLayout"
+            ]
+          },
           {
             "file": "../graph/dot.ts",
             "imports": [
@@ -4106,6 +4328,213 @@
         ],
         "functions": [
           "cmmnToGraph"
+        ]
+      }
+    },
+    "dataset": {
+      "src/dataset/render.ts": {
+        "description": "render module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "browserPathOf",
+              "isImageFormat",
+              "readQuality"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../fits/image.ts",
+            "imports": [
+              "checkImageMemory"
+            ]
+          },
+          {
+            "file": "../fits/png.ts",
+            "imports": [
+              "writeRgbPng"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../fits/backend-image.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-svg.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-png.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-pdf.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../plot/backend-html.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderDataset"
+        ],
+        "interfaces": [
+          "DatasetVariable"
+        ],
+        "functions": [
+          "renderDataset"
+        ]
+      }
+    },
+    "dicom": {
+      "src/dicom/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "browserPathOf",
+              "isImageFormat",
+              "readQuality"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../fits/backend-image.ts",
+            "imports": [
+              "pngInSvg"
+            ]
+          },
+          {
+            "file": "../fits/png.ts",
+            "imports": [
+              "writeGreyPng",
+              "writeRgbPng"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToImage"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readDicom",
+              "imagePixels"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/dicom/reader.ts": {
+        "description": "reader module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION",
+              "DicomStructure"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_FRAMES",
+          "readDicom",
+          "imagePixels"
+        ],
+        "interfaces": [
+          "DicomImage"
+        ],
+        "functions": [
+          "readDicom",
+          "imagePixels"
+        ],
+        "constants": [
+          "MAX_FRAMES"
         ]
       }
     },
@@ -4577,6 +5006,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
             "file": "../diagnostics.ts",
             "imports": [
               "addWarning",
@@ -4786,12 +5221,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
@@ -4851,12 +5280,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../mermaid/browser.ts",
             "imports": [
               "drawSvgToPdf"
@@ -4899,12 +5322,6 @@
             ]
           },
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4934,12 +5351,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4961,6 +5372,41 @@
         ],
         "functions": [
           "render"
+        ]
+      },
+      "src/dxf/binary.ts": {
+        "description": "binary module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError",
+              "RenderErrorCode"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "DxfGroup"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DxfByteError",
+          "atByteOffset",
+          "binaryGroups"
+        ],
+        "classes": [
+          "DxfByteError"
+        ],
+        "functions": [
+          "atByteOffset",
+          "binaryGroups"
         ]
       },
       "src/dxf/draw.ts": {
@@ -5026,6 +5472,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "atByteOffset"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -5112,7 +5564,7 @@
         ]
       },
       "src/dxf/index.ts": {
-        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII DXF, the block expansion, the arc",
+        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII and binary DXF, the block expansion, the arc",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5331,10 +5783,17 @@
         ]
       },
       "src/dxf/reader.ts": {
-        "description": "The reader of ASCII DXF of the design section \"DXF\". The reader is one loop across the lines of the source, with no",
+        "description": "The reader of text and binary DXF of the design section \"DXF\". The reader is one loop across the lines of the source, wi",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "atByteOffset",
+              "binaryGroups"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -5821,6 +6280,19 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./table.ts",
+            "imports": [
+              "isTileImage"
+            ]
+          },
+          {
+            "file": "./tiles.ts",
+            "imports": [
+              "readTiles",
+              "tileAxes"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -6131,11 +6603,13 @@
         "workspaceDependencies": [],
         "exports": [
           "crc32",
-          "writeGreyPng"
+          "writeGreyPng",
+          "writeRgbPng"
         ],
         "functions": [
           "crc32",
-          "writeGreyPng"
+          "writeGreyPng",
+          "writeRgbPng"
         ]
       },
       "src/fits/reader.ts": {
@@ -6190,6 +6664,18 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./table.ts",
+            "imports": [
+              "isTileImage"
+            ]
+          },
+          {
+            "file": "./tiles.ts",
+            "imports": [
+              "tileWork"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -6238,6 +6724,26 @@
         "functions": [
           "readImageOptions",
           "renderFitsPng"
+        ]
+      },
+      "src/fits/rice.ts": {
+        "description": "rice module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "decodeRice"
+        ],
+        "functions": [
+          "decodeRice"
         ]
       },
       "src/fits/source.ts": {
@@ -6463,6 +6969,67 @@
         "constants": [
           "MAX_FIELDS",
           "ELEMENT_BYTES"
+        ]
+      },
+      "src/fits/tiles.ts": {
+        "description": "tiles module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "gunzipSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "BITPIX_VALUES",
+              "findCard",
+              "FitsUnit"
+            ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "describeTable",
+              "FitsColumn"
+            ]
+          },
+          {
+            "file": "./rice.ts",
+            "imports": [
+              "decodeRice"
+            ]
+          },
+          {
+            "file": "./image.ts",
+            "imports": [
+              "PlaneValues"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "tileAxes",
+          "tileWork",
+          "checkTiles",
+          "readTiles"
+        ],
+        "functions": [
+          "tileAxes",
+          "tileWork",
+          "checkTiles",
+          "readTiles"
         ]
       }
     },
@@ -6752,6 +7319,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -7745,6 +8318,158 @@
         ]
       }
     },
+    "hdf5": {
+      "src/hdf5/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dataset/render.ts",
+            "imports": [
+              "renderDataset"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readHdf5"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/hdf5/objects.ts": {
+        "description": "objects module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "bad",
+          "unsupported",
+          "bounded",
+          "Bytes",
+          "HdfFile"
+        ],
+        "classes": [
+          "Bytes",
+          "HdfFile"
+        ],
+        "interfaces": [
+          "Message"
+        ],
+        "functions": [
+          "bad",
+          "unsupported",
+          "bounded"
+        ]
+      },
+      "src/hdf5/reader.ts": {
+        "description": "reader module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./objects.ts",
+            "imports": [
+              "bad",
+              "bounded",
+              "Bytes",
+              "HdfFile",
+              "unsupported",
+              "Message"
+            ]
+          },
+          {
+            "file": "./storage.ts",
+            "imports": [
+              "numeric",
+              "product",
+              "storage"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readHdf5"
+        ],
+        "functions": [
+          "readHdf5"
+        ]
+      },
+      "src/hdf5/storage.ts": {
+        "description": "storage module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "inflateSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "./objects.ts",
+            "imports": [
+              "bad",
+              "bounded",
+              "Bytes",
+              "HdfFile",
+              "unsupported"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "numeric",
+          "product",
+          "storage"
+        ],
+        "interfaces": [
+          "Budget"
+        ],
+        "functions": [
+          "numeric",
+          "product",
+          "storage"
+        ]
+      }
+    },
     "html": {
       "src/html/address.ts": {
         "description": "The one table of the addresses that the image fetcher refuses. It holds the IANA special-purpose ranges of IPv4 and",
@@ -8221,7 +8946,12 @@
               "FitsUnitStructure",
               "CdfAttributeStructure",
               "CdfEntryStructure",
+              "LasHeader",
+              "LasStructure",
+              "DicomStructure",
               "CdfStructure",
+              "DatasetStructure",
+              "DatasetAttribute",
               "CdfVariableStructure",
               "GraphStructure",
               "PlotAxis",
@@ -8332,7 +9062,12 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
+          "DicomStructure",
           "CdfStructure",
+          "DatasetStructure",
+          "DatasetAttribute",
           "CdfVariableStructure",
           "GraphStructure",
           "PlotAxis",
@@ -8425,7 +9160,12 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
+          "DicomStructure",
           "CdfStructure",
+          "DatasetStructure",
+          "DatasetAttribute",
           "CdfVariableStructure",
           "GraphStructure",
           "PlotAxis",
@@ -10275,6 +11015,12 @@
             ]
           },
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -10603,6 +11349,7 @@
             "file": "../diagnostics.ts",
             "imports": [
               "addFault",
+              "addSkip",
               "addWarning"
             ]
           },
@@ -11327,6 +12074,12 @@
             ]
           },
           {
+            "file": "./las.ts",
+            "imports": [
+              "lasPoints"
+            ]
+          },
+          {
             "file": "./read-3mf.ts",
             "imports": [
               "read3mf"
@@ -11336,6 +12089,12 @@
             "file": "./read-glb.ts",
             "imports": [
               "readGlb"
+            ]
+          },
+          {
+            "file": "./backend-ply.ts",
+            "imports": [
+              "readPlyRequest"
             ]
           },
           {
@@ -11488,6 +12247,52 @@
           "render"
         ]
       },
+      "src/mesh/backend-las.ts": {
+        "description": "backend-las module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./las.ts",
+            "imports": [
+              "lasHeader"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
       "src/mesh/backend-pdf.ts": {
         "description": "Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the",
         "externalDependencies": [],
@@ -11558,6 +12363,43 @@
         ],
         "functions": [
           "cadDrawingSvg",
+          "render"
+        ]
+      },
+      "src/mesh/backend-ply.ts": {
+        "description": "backend-ply module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readPlyRequest",
+          "render"
+        ],
+        "functions": [
+          "readPlyRequest",
           "render"
         ]
       },
@@ -12364,7 +13206,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 51 symbols)",
+        "description": "Package entry point for mesh (re-exports 54 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -12397,9 +13239,24 @@
             "reExport": true
           },
           {
+            "file": "./read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./read-3mf.ts",
             "imports": [
               "read3mf"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./usdc.ts",
+            "imports": [
+              "readUsdc"
             ],
             "reExport": true
           },
@@ -12602,7 +13459,10 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
+          "readUsdc",
           "readUsda",
           "UsdaResult",
           "readUsdz",
@@ -12654,7 +13514,10 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
+          "readUsdc",
           "readUsda",
           "UsdaResult",
           "readUsdz",
@@ -12701,6 +13564,48 @@
           "cad",
           "solidNodes",
           "molecule"
+        ]
+      },
+      "src/mesh/las.ts": {
+        "description": "las module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "LasHeader"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "lasHeader",
+          "lasPoints"
+        ],
+        "functions": [
+          "lasHeader",
+          "lasPoints"
+        ],
+        "constants": [
+          "LAS_LIMIT",
+          "LAS_COLORS"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -12923,6 +13828,36 @@
           "OBJ_LINES_WARNING"
         ]
       },
+      "src/mesh/read-ply.ts": {
+        "description": "read-ply module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readPly"
+        ],
+        "interfaces": [
+          "PlyFile"
+        ],
+        "functions": [
+          "readPly"
+        ]
+      },
       "src/mesh/read-stl.ts": {
         "description": "The facet count of a binary STL file, or undefined when the bytes are not a binary file. A file is binary when its",
         "externalDependencies": [],
@@ -12979,6 +13914,12 @@
               "CadMesh"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./usdc.ts",
+            "imports": [
+              "readUsdc"
+            ]
           },
           {
             "file": "./usda-mesh.ts",
@@ -13405,6 +14346,7 @@
             "file": "./usda-parse.ts",
             "imports": [
               "parseUsda",
+              "UsdaLayer",
               "UsdaMesh",
               "UsdaPosition",
               "UsdaPrim"
@@ -13413,13 +14355,15 @@
         ],
         "workspaceDependencies": [],
         "exports": [
-          "readUsda"
+          "readUsda",
+          "buildUsdMeshes"
         ],
         "interfaces": [
           "UsdaResult"
         ],
         "functions": [
-          "readUsda"
+          "readUsda",
+          "buildUsdMeshes"
         ]
       },
       "src/mesh/usda-parse.ts": {
@@ -13513,6 +14457,90 @@
           "MAX_USDA_TOKENS"
         ]
       },
+      "src/mesh/usdc-tables.ts": {
+        "description": "usdc-tables module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "invalid",
+          "unsupported",
+          "cap",
+          "decodeLz4",
+          "CrateCursor",
+          "differences",
+          "crateTables"
+        ],
+        "classes": [
+          "CrateCursor"
+        ],
+        "interfaces": [
+          "CratePath"
+        ],
+        "functions": [
+          "invalid",
+          "unsupported",
+          "cap",
+          "decodeLz4",
+          "differences",
+          "crateTables"
+        ]
+      },
+      "src/mesh/usdc.ts": {
+        "description": "usdc module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./usda-mesh.ts",
+            "imports": [
+              "buildUsdMeshes",
+              "UsdaResult"
+            ]
+          },
+          {
+            "file": "./usda-parse.ts",
+            "imports": [
+              "UsdaLayer",
+              "UsdaPrim"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./usdc-tables.ts",
+            "imports": [
+              "cap",
+              "CrateCursor",
+              "crateTables",
+              "invalid",
+              "unsupported",
+              "CratePath"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readUsdc"
+        ],
+        "functions": [
+          "readUsdc"
+        ]
+      },
       "src/mesh/usdz-read.ts": {
         "description": "The reader of a USD package (design section \"USD input\", part \"USD packages\"). A `usdz` file is a ZIP archive with",
         "externalDependencies": [],
@@ -13536,6 +14564,12 @@
             "file": "./zip.ts",
             "imports": [
               "crc32"
+            ]
+          },
+          {
+            "file": "./usdc.ts",
+            "imports": [
+              "readUsdc"
             ]
           },
           {
@@ -15150,6 +16184,92 @@
         ]
       }
     },
+    "netcdf": {
+      "src/netcdf/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dataset/render.ts",
+            "imports": [
+              "renderDataset"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "readNetcdf"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/netcdf/reader.ts": {
+        "description": "Reads the three classic formats of netCDF. Counts and offsets are big-endian. The byte cursor checks every",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../dataset/render.ts",
+            "imports": [
+              "DatasetVariable"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "DatasetAttribute",
+              "DatasetStructure"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readNetcdf"
+        ],
+        "interfaces": [
+          "NetcdfFile"
+        ],
+        "functions": [
+          "readNetcdf"
+        ]
+      }
+    },
     "network": {
       "src/network/backend-json.ts": {
         "description": "Renders one GraphML or GEXF source to json: the graph schema. The output takes the option label only, and no limit",
@@ -16330,6 +17450,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
+            ]
+          },
+          {
             "file": "../structure/write.ts",
             "imports": [
               "joinWarnings",
@@ -16942,7 +18068,7 @@
             "file": "../diagnostics.ts",
             "imports": [
               "addFault",
-              "addWarning"
+              "addSkip"
             ]
           },
           {
@@ -17499,6 +18625,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../xml/omissions.ts",
+            "imports": [
+              "omittedElements"
+            ]
+          },
+          {
             "file": "../diagnostics.ts",
             "imports": [
               "WarningKinds"
@@ -17641,7 +18773,7 @@
         ]
       },
       "src/structure/types.ts": {
-        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.",
+        "description": "The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -17694,7 +18826,12 @@
           "DrawingLayer",
           "DrawingBox",
           "DrawingKindCount",
-          "DrawingStructure"
+          "DrawingStructure",
+          "LasHeader",
+          "LasStructure",
+          "DicomStructure",
+          "DatasetAttribute",
+          "DatasetStructure"
         ],
         "constants": [
           "STRUCTURE_VERSION"
@@ -17804,6 +18941,12 @@
             "file": "../graph/text.ts",
             "imports": [
               "sourceText"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "numberedSkips"
             ]
           },
           {
@@ -18081,7 +19224,7 @@
           {
             "file": "../diagnostics.ts",
             "imports": [
-              "addWarning"
+              "addSkip"
             ]
           },
           {
@@ -18439,7 +19582,7 @@
             "module": "fs/promises",
             "imports": [
               "mkdir",
-              "readFile",
+              "open",
               "rename",
               "rm",
               "stat",
@@ -20613,6 +21756,27 @@
       }
     },
     "xml": {
+      "src/xml/omissions.ts": {
+        "description": "Counts omitted elements in document order. Each reader supplies a fixed set of warning names. The strict XML",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./strict.ts",
+            "imports": [
+              "XmlElement"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "omittedElements"
+        ],
+        "functions": [
+          "omittedElements"
+        ]
+      },
       "src/xml/strict.ts": {
         "description": "The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,",
         "externalDependencies": [],
@@ -20883,12 +22047,6 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          },
-          {
             "module": "fs",
             "imports": [
               "readFileSync",
@@ -20937,17 +22095,23 @@
           "noCheating"
         ]
       },
+      "trials/t7-universal-fit/controls.ts": {
+        "description": "controls module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "cases"
+        ],
+        "constants": [
+          "cases"
+        ]
+      },
       "trials/t7-universal-fit/core.ts": {
         "description": "An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -21100,14 +22264,7 @@
       "trials/t7-universal-fit/mappings.ts": {
         "description": "toCore and fromCore for each of the 13 schemas of the json output.",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "./core.ts",
@@ -21166,6 +22323,12 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./controls.ts",
+            "imports": [
+              "cases"
+            ]
+          },
           {
             "file": "./core.ts",
             "imports": [
@@ -21277,7 +22440,43 @@
       },
       {
         "members": [
+          "src/cmmn/di.ts",
+          "src/cmmn/dot.ts",
+          "src/cmmn/model.ts"
+        ],
+        "cycle": [
+          "src/cmmn/di.ts",
+          "src/cmmn/model.ts",
+          "src/cmmn/di.ts"
+        ]
+      },
+      {
+        "members": [
+          "src/dxf/binary.ts",
+          "src/dxf/reader.ts"
+        ],
+        "cycle": [
+          "src/dxf/binary.ts",
+          "src/dxf/reader.ts",
+          "src/dxf/binary.ts"
+        ]
+      },
+      {
+        "members": [
+          "src/fits/image.ts",
+          "src/fits/tiles.ts"
+        ],
+        "cycle": [
+          "src/fits/image.ts",
+          "src/fits/tiles.ts",
+          "src/fits/image.ts"
+        ]
+      },
+      {
+        "members": [
           "src/geojson/project.ts",
+          "src/mesh/las.ts",
+          "src/mesh/read.ts",
           "src/options.ts",
           "src/types.ts"
         ],
@@ -21350,8 +22549,10 @@
       "name": "Cdf",
       "files": [
         "src/cdf/backend-json.ts",
+        "src/cdf/compression.ts",
         "src/cdf/figure.ts",
         "src/cdf/index.ts",
+        "src/cdf/legacy.ts",
         "src/cdf/plot-input.ts",
         "src/cdf/records.ts",
         "src/cdf/source.ts",
@@ -21388,11 +22589,25 @@
         "src/cmmn/backend-pdf.ts",
         "src/cmmn/backend-png.ts",
         "src/cmmn/backend-svg.ts",
+        "src/cmmn/di.ts",
         "src/cmmn/dot.ts",
         "src/cmmn/index.ts",
         "src/cmmn/model.ts",
         "src/cmmn/render.ts",
         "src/cmmn/structure.ts"
+      ]
+    },
+    {
+      "name": "Dataset",
+      "files": [
+        "src/dataset/render.ts"
+      ]
+    },
+    {
+      "name": "Dicom",
+      "files": [
+        "src/dicom/backend.ts",
+        "src/dicom/reader.ts"
       ]
     },
     {
@@ -21419,6 +22634,7 @@
         "src/dxf/backend-pdf.ts",
         "src/dxf/backend-png.ts",
         "src/dxf/backend-svg.ts",
+        "src/dxf/binary.ts",
         "src/dxf/draw.ts",
         "src/dxf/expand.ts",
         "src/dxf/geometry.ts",
@@ -21442,11 +22658,13 @@
         "src/fits/png.ts",
         "src/fits/reader.ts",
         "src/fits/render.ts",
+        "src/fits/rice.ts",
         "src/fits/source.ts",
         "src/fits/stretch.ts",
         "src/fits/structure.ts",
         "src/fits/table-figure.ts",
-        "src/fits/table.ts"
+        "src/fits/table.ts",
+        "src/fits/tiles.ts"
       ]
     },
     {
@@ -21480,6 +22698,15 @@
         "src/graph/index.ts",
         "src/graph/structure.ts",
         "src/graph/text.ts"
+      ]
+    },
+    {
+      "name": "Hdf5",
+      "files": [
+        "src/hdf5/backend.ts",
+        "src/hdf5/objects.ts",
+        "src/hdf5/reader.ts",
+        "src/hdf5/storage.ts"
       ]
     },
     {
@@ -21575,7 +22802,9 @@
         "src/mesh/backend-glb.ts",
         "src/mesh/backend-html.ts",
         "src/mesh/backend-json.ts",
+        "src/mesh/backend-las.ts",
         "src/mesh/backend-pdf.ts",
+        "src/mesh/backend-ply.ts",
         "src/mesh/backend-png.ts",
         "src/mesh/backend-stl.ts",
         "src/mesh/backend-svg.ts",
@@ -21594,12 +22823,14 @@
         "src/mesh/grow.ts",
         "src/mesh/holes.ts",
         "src/mesh/index.ts",
+        "src/mesh/las.ts",
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
         "src/mesh/pinned-three.ts",
         "src/mesh/read-3mf.ts",
         "src/mesh/read-glb.ts",
         "src/mesh/read-obj.ts",
+        "src/mesh/read-ply.ts",
         "src/mesh/read-stl.ts",
         "src/mesh/read-usd.ts",
         "src/mesh/read.ts",
@@ -21613,6 +22844,8 @@
         "src/mesh/usda-mesh.ts",
         "src/mesh/usda-parse.ts",
         "src/mesh/usda-tokens.ts",
+        "src/mesh/usdc-tables.ts",
+        "src/mesh/usdc.ts",
         "src/mesh/usdz-read.ts",
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",
@@ -21653,6 +22886,13 @@
         "src/molecule/read.ts",
         "src/molecule/render.ts",
         "src/molecule/shapes.ts"
+      ]
+    },
+    {
+      "name": "Netcdf",
+      "files": [
+        "src/netcdf/backend.ts",
+        "src/netcdf/reader.ts"
       ]
     },
     {
@@ -21820,6 +23060,7 @@
     {
       "name": "Xml",
       "files": [
+        "src/xml/omissions.ts",
         "src/xml/strict.ts"
       ]
     },
@@ -21854,6 +23095,7 @@
       "name": "Trials/t7-universal-fit",
       "files": [
         "trials/t7-universal-fit/check.ts",
+        "trials/t7-universal-fit/controls.ts",
         "trials/t7-universal-fit/core.ts",
         "trials/t7-universal-fit/gen-cad.ts",
         "trials/t7-universal-fit/gen-opts.ts",

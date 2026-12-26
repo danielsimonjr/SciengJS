@@ -9,7 +9,11 @@
     "states": 9,
     "transitions": 8,
     "arrows": 12,
-    "warnings": []
+    "warnings": [
+      "the reader ignores datamodel (1 in the file)",
+      "the reader ignores onentry content (3 in the file)",
+      "the reader ignores script without execution (1 in the file)"
+    ]
   },
   "parallel.scxml": {
     "states": 12,
@@ -24,7 +28,8 @@
     "warnings": [
       "line 4: the engine does not draw the element layout (1 in the chart)",
       "line 30: the engine does not draw the element final (2 in the chart)",
-      "line 35: the engine does not draw the element note (1 in the chart)"
+      "line 35: the engine does not draw the element note (1 in the chart)",
+      "the reader ignores script without execution (1 in the file)"
     ]
   }
 }

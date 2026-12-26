@@ -31,6 +31,10 @@ export interface CadMesh {
   positions: Float32Array;
   /** Vertex normals, three values per vertex, or undefined when the reader gives none. */
   normals: Float32Array | undefined;
+  /** Linear RGB values, three per vertex. */
+  colors?: Float32Array;
+  /** A point cloud has positions and no triangle indices. */
+  points?: boolean;
   /** Triangle vertex indices, three per triangle. */
   indices: Uint32Array;
   faces: CadFace[];

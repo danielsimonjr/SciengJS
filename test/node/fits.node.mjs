@@ -58,7 +58,7 @@ test("node renders each image of the FITS corpus to the approved PNG through ren
     assert.deepEqual({ ...readGreyPng(result.bytes), warnings: result.warnings }, entry.png, name);
     images += 1;
   }
-  assert.equal(images, 8);
+  assert.equal(images, 9);
 });
 
 test("node gives the units of a FITS file as json and checks a bad file", async () => {

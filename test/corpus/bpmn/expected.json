@@ -8,6 +8,7 @@
       "line 21: the engine does not draw the element dataObject (1 in the process)",
       "line 22: the engine does not draw the element textAnnotation (1 in the process)",
       "line 23: the engine does not draw the element association (1 in the process)",
+      "the reader ignores extensionElements (1 in the file)",
       "the diagram of the file gives a position to 2 of 10 drawn elements; the graph stage sets the layout"
     ]
   },
@@ -27,7 +28,9 @@
     "nodes": 8,
     "flows": 8,
     "attachments": 0,
-    "warnings": []
+    "warnings": [
+      "the reader ignores documentation (1 in the file)"
+    ]
   },
   "pools.bpmn": {
     "nodes": 9,
@@ -35,7 +38,8 @@
     "attachments": 0,
     "warnings": [
       "no participant names 1 process of the file; the engine does not draw it",
-      "line 12: the engine does not draw the element textAnnotation (1 in the collaboration)"
+      "line 12: the engine does not draw the element textAnnotation (1 in the collaboration)",
+      "the reader ignores documentation (1 in the file)"
     ]
   },
   "positions-plain.bpmn": {

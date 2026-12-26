@@ -56,7 +56,7 @@ describe("the name dxf is an input type and an output format", () => {
 
   test("the pairs of the input type and the pairs of the output format are two sets", () => {
     expect(PAIRS.filter((pair) => pair.type === "dxf").map((pair) => pair.format)).toEqual(["svg", "png", "webp", "jpeg", "pdf", "json"]);
-    expect(PAIRS.filter((pair) => pair.format === "dxf").map((pair) => pair.type)).toEqual(["step", "iges", "brep", "stl", "glb", "usda", "usdz", "obj", "3mf", "cad"]);
+    expect(PAIRS.filter((pair) => pair.format === "dxf").map((pair) => pair.type)).toEqual(["step", "iges", "brep", "stl", "glb", "usda", "usdc", "usdz", "obj", "3mf", "cad"]);
   });
 
   test("a request from dxf to dxf rejects with E_UNSUPPORTED", async () => {
@@ -177,7 +177,7 @@ describe("dxf through render", () => {
     }
   });
 
-  test("a binary file rejects with E_UNSUPPORTED for each output", async () => {
+  test("a binary marker in a string rejects with E_UNSUPPORTED for each output", async () => {
     for (const format of ["svg", "json"] as const) {
       const err = await rejectionOf(renderIsolated({ type: "dxf", source: "AutoCAD Binary DXF\r\n\u001a\u0000", format }, NONE));
       expect([format, err.code]).toEqual([format, "E_UNSUPPORTED"]);
@@ -382,7 +382,7 @@ describe("dxf: the check runs the reader and the block expansion", () => {
     expect(await checkSource("dxf", bomb, LIMITS)).toEqual([{ code: "E_LIMIT", severity: "error", message: "the expansion of the drawing is over the limit of 500000", line: 17 }]);
   });
 
-  test("a binary file gives one E_UNSUPPORTED diagnostic", async () => {
+  test("a binary marker in a string gives one E_UNSUPPORTED diagnostic", async () => {
     const found = await checkSource("dxf", "AutoCAD Binary DXF\r\n", LIMITS);
     expect(found.map((item) => [item.code, item.severity])).toEqual([["E_UNSUPPORTED", "error"]]);
   });

@@ -1,0 +1,140 @@
+{
+  "mutants": [
+    {
+      "id": "t4-1",
+      "file": "src/mesh/holes.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "diameter: round2(2 * radius)",
+      "replacement": "diameter: round2(radius)",
+      "equivalent": null
+    },
+    {
+      "id": "t4-2",
+      "file": "src/mesh/holes.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "through: floors === 0",
+      "replacement": "through: floors > 0",
+      "equivalent": null
+    },
+    {
+      "id": "t4-3",
+      "file": "src/mesh/holes.ts",
+      "test": "test/unit/mesh-holes.test.ts",
+      "original": "depth: round2(hi - lo)",
+      "replacement": "depth: round2(hi + lo)",
+      "equivalent": null
+    },
+    {
+      "id": "t4-4",
+      "file": "src/mesh/cad-builder.ts",
+      "test": "test/unit/cad-build.test.ts",
+      "original": "type: \"cube\", size,",
+      "replacement": "type: \"cube\", size: [1,1,1],",
+      "equivalent": null
+    },
+    {
+      "id": "t4-5",
+      "file": "src/mesh/cad-builder.ts",
+      "test": "test/unit/cad-build.test.ts",
+      "original": "type: \"sphere\", radius,",
+      "replacement": "type: \"sphere\", radius: radius * 2,",
+      "equivalent": null
+    },
+    {
+      "id": "t4-6",
+      "file": "src/mesh/cad-builder.ts",
+      "test": "test/unit/cad-build.test.ts",
+      "original": "type: \"difference\", children,",
+      "replacement": "type: \"union\", children,",
+      "equivalent": null
+    },
+    {
+      "id": "t4-7",
+      "file": "src/mesh/viewer-script.ts",
+      "test": "test/unit/mesh-viewer-script.test.ts",
+      "original": "@@GLB@@",
+      "replacement": "@@MODEL@@",
+      "equivalent": null
+    },
+    {
+      "id": "t4-8",
+      "file": "src/mesh/viewer-script.ts",
+      "test": "test/unit/mesh-viewer-script.test.ts",
+      "original": "@@ORBIT@@",
+      "replacement": "@@ORBIT@@/extra",
+      "equivalent": null
+    },
+    {
+      "id": "t4-9",
+      "file": "src/tex/host.ts",
+      "test": "test/unit/tex-host-names.test.ts",
+      "original": "key = this.nameKey(raw);",
+      "replacement": "key = treeName(raw);",
+      "equivalent": null
+    },
+    {
+      "id": "t4-10",
+      "file": "src/tex/host.ts",
+      "test": "test/unit/tex-host-names.test.ts",
+      "original": "this.nameKey = o.nameKey ?? treeName;",
+      "replacement": "this.nameKey = () => \"absent\";",
+      "equivalent": null
+    },
+    {
+      "id": "t4-11",
+      "file": "src/tex/fontmap.ts",
+      "test": "test/unit/tex-fontmap.test.ts",
+      "original": "const CODES = 256;",
+      "replacement": "const CODES = 255;",
+      "equivalent": null
+    },
+    {
+      "id": "t4-12",
+      "file": "src/tex/fontmap.ts",
+      "test": "test/unit/tex-fontmap.test.ts",
+      "original": "encoding = file;",
+      "replacement": "encoding = null;",
+      "equivalent": null
+    },
+    {
+      "id": "t4-13",
+      "file": "src/tex/fontmap.ts",
+      "test": "test/unit/tex-fontmap.test.ts",
+      "original": "words[0]!.toLowerCase()",
+      "replacement": "words[1]!.toLowerCase()",
+      "equivalent": null
+    },
+    {
+      "id": "t4-14",
+      "file": "src/tex/vfs.ts",
+      "test": "test/unit/tex-vfs.test.ts",
+      "original": "return written;",
+      "replacement": "return undefined;",
+      "equivalent": null
+    },
+    {
+      "id": "t4-15",
+      "file": "src/tex/vfs.ts",
+      "test": "test/unit/tex-vfs.test.ts",
+      "original": "if (!this.input.has(key))",
+      "replacement": "if (true)",
+      "equivalent": null
+    },
+    {
+      "id": "t4-16",
+      "file": "src/tex/vfs.ts",
+      "test": "test/unit/tex-vfs.test.ts",
+      "original": "return parts[parts.length - 1]!.toLowerCase();",
+      "replacement": "return parts[0]!.toLowerCase();",
+      "equivalent": null
+    },
+    {
+      "id": "t4-17",
+      "file": "src/mermaid/browser.ts",
+      "test": "test/unit/browser-pinned.test.ts",
+      "original": "new RenderError(\"E_INTEGRITY\",",
+      "replacement": "new RenderError(\"E_INPUT\",",
+      "equivalent": null
+    }
+  ]
+}
