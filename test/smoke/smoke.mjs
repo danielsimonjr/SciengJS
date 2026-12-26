@@ -177,6 +177,8 @@ if (mfText !== "E_INPUT") throw new Error("a text source of a 3mf render must re
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
 const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
 if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
+const cadPrc = await render({ type: "cad", source: cadSource, format: "prc" }, {});
+if (cadPrc.mime !== "model/prc" || new TextDecoder().decode(cadPrc.bytes.subarray(0, 3)) !== "PRC" || new DataView(cadPrc.bytes.buffer, cadPrc.bytes.byteOffset).getUint32(99, true) !== cadPrc.bytes.length) throw new Error("cad to prc returned no PRC file");
 const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
 const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
