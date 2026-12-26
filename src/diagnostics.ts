@@ -20,6 +20,8 @@ export interface Diagnostic {
   severity: DiagnosticSeverity;
   /** The one-based source line, when the stage knows it. */
   line?: number;
+  /** The zero-based byte offset of a fault in a binary DXF source. */
+  byteOffset?: number;
   /** The one-based column on `line`, in UTF-16 code units, when the stage knows it. */
   column?: number;
 }

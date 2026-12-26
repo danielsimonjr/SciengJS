@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 975
+  totalFiles: 993
   totalModules: 3
-  totalExports: 3053
+  totalExports: 3075
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2010,6 +2010,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/dxf/binary.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: src/mesh/cad-document.ts
           imports:
             - '*'
@@ -2030,11 +2034,19 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/mesh/las.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: src/cdf/records.ts
           imports:
             - '*'
           typeOnly: false
         - file: src/mesh/usdz-read.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/mesh/read-ply.ts
           imports:
             - '*'
           typeOnly: false
@@ -2459,6 +2471,42 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/cmmn/di.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/bpmn/di.ts
+          imports:
+            - MAX_BPMN_COORDINATE
+            - MAX_BPMN_PAGE
+            - readDecimal
+            - BpmnBounds
+            - BpmnPoint
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - xmlAttribute
+            - XmlElement
+          typeOnly: false
+        - file: src/cmmn/dot.ts
+          imports:
+            - arrowLabel
+            - markerRow
+          typeOnly: false
+        - file: src/cmmn/model.ts
+          imports:
+            - CmmnModel
+            - CmmnItem
+          typeOnly: true
+      exports:
+        - Layout
+        - readLayout
+        - drawLayout
     src/cmmn/dot.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -2532,6 +2580,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/cmmn/di.ts
+          imports:
+            - readLayout
+            - Layout
+          typeOnly: false
         - file: src/diagnostics.ts
           imports:
             - WarningKinds
@@ -2571,6 +2624,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/cmmn/di.ts
+          imports:
+            - drawLayout
+          typeOnly: false
         - file: src/graph/dot.ts
           imports:
             - modelDotToSvg
@@ -3168,10 +3225,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/structure/types.ts
           imports:
             - STRUCTURE_VERSION
@@ -3209,10 +3262,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/mermaid/browser.ts
           imports:
             - drawSvgToPdf
@@ -3238,10 +3287,6 @@ modules:
             - readScale
             - svgDocumentToPng
           typeOnly: false
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -3258,10 +3303,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -3274,6 +3315,24 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/dxf/binary.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+            - RenderError
+            - RenderErrorCode
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - DxfGroup
+          typeOnly: true
+      exports:
+        - DxfByteError
+        - atByteOffset
+        - binaryGroups
     src/dxf/draw.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3309,6 +3368,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - atByteOffset
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -3497,6 +3560,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - atByteOffset
+            - binaryGroups
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -5185,6 +5253,8 @@ modules:
             - FitsUnitStructure
             - CdfAttributeStructure
             - CdfEntryStructure
+            - LasHeader
+            - LasStructure
             - CdfStructure
             - CdfVariableStructure
             - GraphStructure
@@ -5282,6 +5352,8 @@ modules:
         - FitsUnitStructure
         - CdfAttributeStructure
         - CdfEntryStructure
+        - LasHeader
+        - LasStructure
         - CdfStructure
         - CdfVariableStructure
         - GraphStructure
@@ -6911,6 +6983,10 @@ modules:
             - LinearUnit
             - MeshFile
           typeOnly: false
+        - file: src/mesh/las.ts
+          imports:
+            - lasPoints
+          typeOnly: false
         - file: src/mesh/read-3mf.ts
           imports:
             - read3mf
@@ -6918,6 +6994,10 @@ modules:
         - file: src/mesh/read-glb.ts
           imports:
             - readGlb
+          typeOnly: false
+        - file: src/mesh/backend-ply.ts
+          imports:
+            - readPlyRequest
           typeOnly: false
         - file: src/mesh/read-obj.ts
           imports:
@@ -7005,6 +7085,33 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/mesh/backend-las.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - STRUCTURE_VERSION
+          typeOnly: false
+        - file: src/structure/write.ts
+          imports:
+            - writeStructure
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/mesh/las.ts
+          imports:
+            - lasHeader
+          typeOnly: false
+      exports:
+        - render
     src/mesh/backend-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7051,6 +7158,27 @@ modules:
           typeOnly: false
       exports:
         - cadDrawingSvg
+        - render
+    src/mesh/backend-ply.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/mesh/read-ply.ts
+          imports:
+            - readPly
+            - PlyFile
+          typeOnly: false
+      exports:
+        - readPlyRequest
         - render
     src/mesh/backend-png.ts:
       externalDependencies: []
@@ -7539,6 +7667,11 @@ modules:
           imports:
             - readObj
           typeOnly: false
+        - file: src/mesh/read-ply.ts
+          imports:
+            - readPly
+            - PlyFile
+          typeOnly: false
         - file: src/mesh/read-3mf.ts
           imports:
             - read3mf
@@ -7662,6 +7795,8 @@ modules:
         - readStl
         - readGlb
         - readObj
+        - readPly
+        - PlyFile
         - read3mf
         - readUsda
         - UsdaResult
@@ -7708,6 +7843,27 @@ modules:
         - cad
         - solidNodes
         - molecule
+    src/mesh/las.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/structure/types.ts
+          imports:
+            - LasHeader
+          typeOnly: true
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+      exports:
+        - LAS_LIMIT
+        - LAS_COLORS
+        - lasHeader
+        - lasPoints
     src/mesh/occt-import-js.d.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7830,6 +7986,21 @@ modules:
         - OBJ_MATERIAL_WARNING
         - OBJ_LINES_WARNING
         - readObj
+    src/mesh/read-ply.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+      exports:
+        - PlyFile
+        - readPly
     src/mesh/read-stl.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9824,6 +9995,11 @@ modules:
           imports:
             - STRETCHES
           typeOnly: false
+        - file: src/mesh/las.ts
+          imports:
+            - LAS_COLORS
+            - LAS_LIMIT
+          typeOnly: false
         - file: src/cdf/figure.ts
           imports:
             - CDF_TIMES
@@ -10778,6 +10954,8 @@ modules:
         - DrawingBox
         - DrawingKindCount
         - DrawingStructure
+        - LasHeader
+        - LasStructure
     src/structure/write.ts:
       externalDependencies: []
       nodeDependencies:
@@ -12793,6 +12971,12 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/corpus/dxf-binary/make.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports: []
     test/corpus/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -13026,6 +13210,16 @@ modules:
           imports:
             - jcampBadCorpus
             - jcampCorpus
+          typeOnly: false
+      exports: []
+    test/corpus/regenerate-las.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: test/support/las.ts
+          imports:
+            - tile
           typeOnly: false
       exports: []
     test/corpus/regenerate-maps.ts:
@@ -13276,6 +13470,12 @@ modules:
           imports:
             - meshFileSummary
           typeOnly: false
+      exports: []
+    test/corpus/regenerate-ply-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
       exports: []
     test/corpus/regenerate-scxml.ts:
       externalDependencies: []
@@ -13931,6 +14131,37 @@ modules:
             - inspectPdf
             - pathOperatorCount
             - textOperatorCount
+          typeOnly: false
+      exports: []
+    test/integration/las-images.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeThreeAssetsFolder
+            - makeScratch
+            - removeScratch
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - jpegSize
+            - pngSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/las.ts
+          imports:
+            - tile
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
           typeOnly: false
       exports: []
     test/integration/markdown-pdf.test.ts:
@@ -15716,6 +15947,12 @@ modules:
         - Schema
         - validate
         - undeclaredFields
+    test/support/las.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - tile
     test/support/limits.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -18151,6 +18388,21 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/unit/cmmndi.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/cmmn/model.ts
+          imports:
+            - readCmmn
+          typeOnly: false
+        - file: src/cmmn/render.ts
+          imports:
+            - renderCmmnSvg
+          typeOnly: false
+      exports: []
     test/unit/config-assets.test.ts:
       externalDependencies:
         - bun:test
@@ -18598,6 +18850,33 @@ modules:
           imports:
             - ISOLATED_CONFIG_DEPS
             - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/dxf-binary-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - check
+            - render
+          typeOnly: false
+      exports: []
+    test/unit/dxf-binary.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - binaryGroups
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
           typeOnly: false
       exports: []
     test/unit/dxf-corpus.test.ts:
@@ -20282,6 +20561,47 @@ modules:
             - NotebookOutput
           typeOnly: false
       exports: []
+    test/unit/las.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/mesh/las.ts
+          imports:
+            - lasPoints
+            - lasHeader
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: src/structure/schemas.ts
+          imports:
+            - STRUCTURE_SCHEMAS
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - validate
+            - Schema
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: test/support/las.ts
+          imports:
+            - tile
+          typeOnly: false
+      exports: []
     test/unit/markdown-document.test.ts:
       externalDependencies:
         - bun:test
@@ -21918,6 +22238,29 @@ modules:
             - resolved
           typeOnly: false
       exports: []
+    test/unit/mesh-ply-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - check
+            - render
+          typeOnly: false
+      exports: []
+    test/unit/mesh-ply.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/mesh/read-ply.ts
+          imports:
+            - readPly
+          typeOnly: false
+      exports: []
     test/unit/mesh-png-order.test.ts:
       externalDependencies:
         - bun:test
@@ -21964,6 +22307,20 @@ modules:
         - file: test/support/limits.ts
           imports:
             - LIMITS
+          typeOnly: false
+      exports: []
+    test/unit/mesh-points.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/glb.ts
+          imports:
+            - writeGlb
+          typeOnly: false
+        - file: src/mesh/backend-glb.ts
+          imports:
+            - estimateGlbBytes
           typeOnly: false
       exports: []
     test/unit/mesh-read-3mf.test.ts:
@@ -26494,33 +26851,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 975
-  totalSourceFiles: 975
+  totalTypeScriptFiles: 993
+  totalSourceFiles: 993
   totalModules: 3
-  totalLinesOfCode: 144535
-  totalExports: 3053
-  entryRoots: 363
-  reachableFiles: 364
+  totalLinesOfCode: 145819
+  totalExports: 3075
+  entryRoots: 369
+  reachableFiles: 370
   dormantFiles: 19
   orphanedFiles: 14
   testOnlyFiles: 5
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 3
-  totalTypeOnlyImports: 374
+  typeOnlyCircularDeps: 7
+  totalTypeOnlyImports: 381
   noImporterFileCount: 15
-  unusedExportsCount: 148
+  unusedExportsCount: 150
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
-  typeOnlyCyclicComponents: 2
+  typeOnlyCyclicComponents: 4
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 5
-  totalClasses: 14
-  totalInterfaces: 503
-  totalFunctions: 1073
+  typeOnlyFilesInCycles: 12
+  totalClasses: 15
+  totalInterfaces: 507
+  totalFunctions: 1084
   totalTypeGuards: 24
   totalEnums: 0
-  totalConstants: 487
-  totalReExports: 849
+  totalConstants: 489
+  totalReExports: 853
 reachability:
   roots:
     - src/index.ts
@@ -26595,6 +26952,7 @@ reachability:
     - src/cmmn/backend-pdf.ts
     - src/cmmn/backend-png.ts
     - src/cmmn/backend-svg.ts
+    - src/cmmn/di.ts
     - src/cmmn/dot.ts
     - src/cmmn/model.ts
     - src/cmmn/render.ts
@@ -26617,6 +26975,7 @@ reachability:
     - src/dxf/backend-pdf.ts
     - src/dxf/backend-png.ts
     - src/dxf/backend-svg.ts
+    - src/dxf/binary.ts
     - src/dxf/draw.ts
     - src/dxf/expand.ts
     - src/dxf/geometry.ts
@@ -26716,7 +27075,9 @@ reachability:
     - src/mesh/backend-glb.ts
     - src/mesh/backend-html.ts
     - src/mesh/backend-json.ts
+    - src/mesh/backend-las.ts
     - src/mesh/backend-pdf.ts
+    - src/mesh/backend-ply.ts
     - src/mesh/backend-png.ts
     - src/mesh/backend-stl.ts
     - src/mesh/backend-svg.ts
@@ -26734,11 +27095,13 @@ reachability:
     - src/mesh/glb.ts
     - src/mesh/grow.ts
     - src/mesh/holes.ts
+    - src/mesh/las.ts
     - src/mesh/part-frame.ts
     - src/mesh/pinned-three.ts
     - src/mesh/read-3mf.ts
     - src/mesh/read-glb.ts
     - src/mesh/read-obj.ts
+    - src/mesh/read-ply.ts
     - src/mesh/read-stl.ts
     - src/mesh/read-usd.ts
     - src/mesh/read.ts
@@ -26886,7 +27249,7 @@ reachability:
     - src/worker/wasm-limit.ts
     - src/xml/omissions.ts
     - src/xml/strict.ts
-  reachableCount: 364
+  reachableCount: 370
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

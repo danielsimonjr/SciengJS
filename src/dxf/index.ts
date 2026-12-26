@@ -1,5 +1,5 @@
 /**
- * The public surface of the DXF stage. The surface holds the reader of ASCII DXF, the block expansion, the arc
+ * The public surface of the DXF stage. The surface holds the reader of ASCII and binary DXF, the block expansion, the arc
  * geometry, the page and the SVG writer of a drawing, and the SVG render.
  */
 export {

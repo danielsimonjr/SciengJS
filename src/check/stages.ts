@@ -15,10 +15,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz", "ply", "las"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf" | "usdz";
+type ByteCheckedType = "fits" | "cdf" | "usdz" | "ply" | "las";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -199,11 +199,18 @@ const checkNetworkSource = (format: "graphml" | "gexf"): StageCheck => async (so
 };
 
 /** The DXF reader and the block expansion read the source, with each layer. The reader stops at the first fault. The check draws nothing. */
-const checkDxfSource: StageCheck = async (source, _limits, findings) => {
+const checkDxfSource = async (source: string | Uint8Array, _limits: CheckLimits, findings: Findings): Promise<Diagnostic | undefined> => {
   const { readDxf } = await import("../dxf/reader.ts");
   const { expandDrawing } = await import("../dxf/expand.ts");
-  const drawing = readDxf(source);
-  findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+  const { DxfByteError } = await import("../dxf/binary.ts");
+  try {
+    const drawing = readDxf(source);
+    findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+  } catch (error) {
+    if (error instanceof DxfByteError) return { ...errorDiagnostic(error), byteOffset: error.byteOffset };
+    throw error;
+  }
+  return undefined;
 };
 
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
@@ -234,6 +241,12 @@ const checkUsdaSource: StageCheck = async (source, limits, findings) => {
   const { readUsda } = await import("../mesh/usda-mesh.ts");
   findings.warnings.push(...readUsda(source, limits.maxCadFacets).warnings);
 };
+/** Checks LAS record boundaries without any point allocation. */
+const checkLasSource: ByteCheck = async source => {
+  const { lasHeader } = await import("../mesh/las.ts");
+  lasHeader(source);
+};
+
 /** The reader of the CDF stage reads the records and the index of each variable. It reads no value of a variable and stops at the first fault. */
 const checkCdfSource: ByteCheck = async (source, _limits, findings) => {
   const { readCdf } = await import("../cdf/records.ts");
@@ -246,7 +259,13 @@ const checkUsdzSource: ByteCheck = async (source, limits, findings) => {
   findings.warnings.push(...readUsdz(source, limits.maxCadFacets).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource };
+/** Checks the PLY header, the data and the indices without a writer. */
+const checkPlySource: ByteCheck = async (source, limits, findings) => {
+  const { readPly } = await import("../mesh/read-ply.ts");
+  findings.warnings.push(...readPly(source, limits.maxCadFacets).warnings);
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {
@@ -305,7 +324,7 @@ function lineOf(error: RenderError): number {
  */
 export async function checkSource(type: InputType, source: string | Uint8Array, limits: CheckLimits): Promise<Diagnostic[]> {
   const textStage = (STAGE_CHECKS as Partial<Record<InputType, StageCheck>>)[type];
-  const byteStage = (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
+  const byteStage = type === "dxf" ? checkDxfSource : (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
   let stage: ((findings: Findings) => Promise<Diagnostic | undefined | void>) | undefined;
   if (typeof source === "string" && textStage !== undefined) stage = (findings) => textStage(source, limits, findings);
   if (typeof source !== "string" && byteStage !== undefined) stage = (findings) => byteStage(source, limits, findings);
