@@ -26,6 +26,7 @@
     "dist/structure/schemas/dicom.schema.json",
     "dist/structure/schemas/dataset.schema.json",
     "dist/structure/schemas/las.schema.json",
+    "dist/structure/schemas/ply.schema.json",
     "dist/structure/schemas/graph.schema.json",
     "dist/structure/schemas/map.schema.json",
     "dist/structure/schemas/plot.schema.json",

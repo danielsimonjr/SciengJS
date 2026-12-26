@@ -4723,3 +4723,12 @@ The writer now uses version 0 for this profile. The check covers the file struct
 ### Model choice in a 3D PDF
 
 The option `modelFormat` takes `u3d` (default) or `prc`. Both choices use the same mesh and poster. For PRC, the page uses PDF 1.7 with Adobe extension level 3. The catalog declares the extension and the 3D stream has subtype PRC. The PRC writer keeps the product tree that the CAD reader supplies. The experimental page has no PDF/E claim.
+
+### PLY summary schema (issue 296, V10-02)
+
+The PLY JSON output keeps its two fields. The object `elements` holds the count of each element in the header.
+The count of `vertex` is positive. Each other count is a whole number of zero or more.
+The field `triangles` counts triangles after the split of each face. A point cloud gives zero.
+Use the input type to select `STRUCTURE_SCHEMAS.ply` or `schemas/ply.schema.json`.
+The root exports the type `PlySummary` separately from the tagged union `Structure`.
+The summary has no tags for schema, source or version.
