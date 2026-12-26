@@ -36,7 +36,7 @@ export function estimateGlbBytes(meshes: CadMesh[]): number {
 }
 
 /** Rejects with E_LIMIT when the glb output of the meshes needs more than maxMemoryMb, or more than a glb file can hold. */
-function checkGlbLimit(meshes: CadMesh[], maxMemoryMb: number): void {
+export function checkGlbLimit(meshes: CadMesh[], maxMemoryMb: number): void {
   const limitBytes = maxMemoryMb * 1048576;
   const needed = estimateGlbBytes(meshes);
   if (needed > limitBytes) {
