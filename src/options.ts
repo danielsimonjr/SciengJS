@@ -191,6 +191,13 @@ const VCD = {
   to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
   step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
 } as const;
+/** The options of a classic netCDF array. */
+const NETCDF = {
+  variable: str(1, 256, "The numeric variable to draw. The default is the first array other than a coordinate."),
+  x: str(1, 256, "The horizontal coordinate of a plot. The default is the coordinate of the last dimension, then the index."),
+  slice: num({ integer: true, min: 0 }, "The row of a plot or the plane of an image, from 0. The default is 0."),
+} as const;
+
 /** The options of a figure of a CDF file. */
 const CDF = {
   x: str(1, CDF_X_MAX, "The variable of the horizontal axis. Without it, the horizontal value is the record number, from 0."),
@@ -513,6 +520,13 @@ export const OPTION_TABLE = freezeDeep({
   "cdf:pdf": CDF,
   "cdf:html": CDF,
   "cdf:json": NONE,
+  "netcdf:svg": NETCDF,
+  "netcdf:png": NETCDF,
+  "netcdf:webp": { ...NETCDF, quality: QUALITY },
+  "netcdf:jpeg": { ...NETCDF, quality: QUALITY },
+  "netcdf:pdf": NETCDF,
+  "netcdf:html": NETCDF,
+  "netcdf:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
   "cad:webp": { ...MODEL_PNG, quality: QUALITY },

@@ -3788,6 +3788,21 @@ The ZIP reader:
 
 The owner can change these decisions. An OBJ statement that the reader does not know rejects. A 3MF model part with a wrong content type rejects. A forward reference of a component is permitted. The size limits of the ZIP reader are constants and not settings.
 
+### Classic netCDF
+
+The input `netcdf` takes bytes. It reads classic CDF-1, CDF-2 and CDF-5 in big-endian order. The input `cdf` reads NASA CDF, a different format. A netCDF-4 file has the HDF5 format.
+
+- The header has lists of dimensions, global attributes and variables. CDF-2 uses 64 bits for the start of each variable. CDF-5 also uses 64 bits for sizes, counts and dimension identifiers.
+- The limits are 4096 dimensions, 4096 variables, 16 dimensions per variable, 256 bytes per name, 16384 attributes and 1000000 attribute values per file.
+- The reader checks all spans before it reads values. Each record holds the slabs of the record variables. A single record variable needs no padding between records.
+- A value equal to the fill value, a missing value or a number that is not finite gives no point. The reader applies `scale_factor` and `add_offset` after the fill check.
+- A check reads the header and checks the data spans. The `json` output uses the `dataset` schema. It gives the format, dimensions, attributes and variables without the data. Large integers in attributes use decimal text when the number type cannot hold them exactly.
+- The option `variable` selects a numeric variable. The default is the first numeric variable with dimensions that is not a coordinate, then the first numeric variable with dimensions.
+- A plot uses the last dimension. The option `x` selects a coordinate variable of the same length. The default is the coordinate of that dimension, then the index from 0. Axis titles use `long_name` or the name, with `units`. Time axes keep the numeric units of the file.
+- A plot has at most 100000 points. The plot stage gives SVG, PDF, HTML and PNG. A variable with two or more dimensions gives an image for PNG, WEBP and JPEG.
+- An image uses the last two dimensions, with the last dimension across the page. The first row is at the top. The colour map goes from blue to red. A missing value gives a black pixel. The image limits of FITS apply.
+- The option `slice` is the index of a row for a plot or a plane for an image. The other dimensions give these indices in file order, from 0. The default is 0.
+
 ### CDF
 
 The input type `cdf` reads a file of the Common Data Format (CDF) of the NASA Goddard Space Flight Center. The source is the file bytes.

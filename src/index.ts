@@ -42,6 +42,8 @@ export {
   type CdfAttributeStructure,
   type CdfEntryStructure,
   type CdfStructure,
+  type DatasetStructure,
+  type DatasetAttribute,
   type CdfVariableStructure,
   type GraphStructure,
   type PlotAxis,
