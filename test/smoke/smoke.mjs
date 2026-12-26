@@ -722,6 +722,14 @@ try {
   cadPdfCode = err.code;
 }
 if (cadPdfCode !== "E_STAGE_MISSING") throw new Error("cad to pdf with no browser must reject with E_STAGE_MISSING, got " + cadPdfCode);
+let cadPdf3dCode = "none";
+try {
+  await render({ type: "cad", source: cadSource, format: "pdf3d" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  cadPdf3dCode = err.code;
+}
+if (cadPdf3dCode !== "E_STAGE_MISSING") throw new Error("cad to pdf3d with no browser must reject with E_STAGE_MISSING, got " + cadPdf3dCode);
 const documentSource = ["# Title", "", "~~~dot", "digraph { a -> b }", "~~~", "", "~~~math", "x^2", "~~~", "", "~~~dot", "digraph {", "~~~"].join("\\n");
 const documentPage = await render({ type: "markdown", source: documentSource, format: "html" }, {});
 const documentText = new TextDecoder().decode(documentPage.bytes);

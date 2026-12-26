@@ -1,5 +1,8 @@
 # TODO
 
+- [ ] Interactive PDF (issue 268). The U3D page and its poster have tests. Check the interactive views in a viewer and verify the PDF/E rules.
+- five-axis (3D PDF). Speed: one model read. Stability: the flat PDF stays the same. Reliability: tests check each offset. Security: no script starts. Maintainability: the poster and the annotation use one image.
+
 - [x] U3D files (issue 266). Ten mesh inputs give a static scene.
 - five-axis (U3D). Speed: one output buffer. Stability: a fixed profile. Reliability: the tests read all triangles of a cube. Security: check the size before allocation. Maintainability: one writer for ten inputs.
 

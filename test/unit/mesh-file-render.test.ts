@@ -31,16 +31,16 @@ const fault = async (promise: Promise<unknown>): Promise<string> => {
 const formatsOf = (type: string): string[] => PAIRS.filter((p) => p.type === type).map((p) => p.format);
 
 describe("the pairs of the mesh file inputs", () => {
-  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, u3d, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
-    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "u3d", "dxf", "svg", "pdf"]);
-    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "u3d", "dxf", "svg", "pdf"]);
+  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, u3d, pdf3d, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
+    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "u3d", "pdf3d", "dxf", "svg", "pdf"]);
+    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "u3d", "pdf3d", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage of the same STEP pair, a backend and a row of options", () => {
     for (const pair of PAIRS.filter((p) => p.type === "stl" || p.type === "glb")) {
       // A webp or a jpeg is a screenshot of the viewer page, so the png backend serves it on the browser stage.
       const image = pair.format === "webp" || pair.format === "jpeg";
-      expect(`${pair.type}:${pair.format} ${pair.stage}`).toBe(`${pair.type}:${pair.format} ${pair.format === "png" || pair.format === "pdf" || image ? "browser" : "mesh"}`);
+      expect(`${pair.type}:${pair.format} ${pair.stage}`).toBe(`${pair.type}:${pair.format} ${pair.format === "png" || pair.format === "pdf" || pair.format === "pdf3d" || image ? "browser" : "mesh"}`);
       const entry = DEFAULT_REGISTRY[registryKey(pair.type, pair.format)];
       expect(entry?.moduleUrl).toContain(`/mesh/backend-${image ? "png" : pair.format}.`);
       expect(Object.hasOwn(OPTION_TABLE, registryKey(pair.type, pair.format))).toBe(true);
