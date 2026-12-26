@@ -1,0 +1,36 @@
+{
+  "mutants": [
+    {
+      "id": "buffer-0",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "records > 0 && !file.rowMajority",
+      "replacement": "!file.rowMajority",
+      "equivalent": null
+    },
+    {
+      "id": "buffer-1",
+      "file": "src/cdf/values.ts",
+      "test": "test/unit/cdf-values.test.ts",
+      "original": "count > MAX_VALUE_BYTES",
+      "replacement": "count > 2 * MAX_VALUE_BYTES",
+      "equivalent": null
+    },
+    {
+      "id": "buffer-2",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundles.test.ts",
+      "original": "cached.length === entry.bytes",
+      "replacement": "cached.length >= entry.bytes",
+      "equivalent": null
+    },
+    {
+      "id": "buffer-3",
+      "file": "src/tex/bundles.ts",
+      "test": "test/unit/tex-bundles.test.ts",
+      "original": "new Uint8Array(expected + 1)",
+      "replacement": "new Uint8Array(expected - 1)",
+      "equivalent": null
+    }
+  ]
+}

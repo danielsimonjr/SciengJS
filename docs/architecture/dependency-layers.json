@@ -19276,7 +19276,7 @@
             "module": "fs/promises",
             "imports": [
               "mkdir",
-              "readFile",
+              "open",
               "rename",
               "rm",
               "stat",

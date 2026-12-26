@@ -32,6 +32,7 @@ export function valuesInRecord(variable: CdfVariable): number {
  */
 export function rowPositions(sizes: readonly number[]): Int32Array {
   const count = sizes.reduce((product, size) => product * size, 1);
+  if (!Number.isSafeInteger(count) || count > MAX_VALUE_BYTES) throw new RenderError("E_LIMIT", "the CDF row map exceeds the value limit");
   const map = new Int32Array(count);
   const index = sizes.map(() => 0);
   for (let position = 0; position < count; position++) {
@@ -80,7 +81,7 @@ export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariab
   const exact = wide ? new BigInt64Array(count) : undefined;
   const pico = type.kind === "epoch16" ? new Float64Array(count).fill(Number.NaN) : undefined;
   const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === true);
-  const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;
+  const map = records > 0 && !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;
   const little = file.littleEndian;
   let covered = 0;
 

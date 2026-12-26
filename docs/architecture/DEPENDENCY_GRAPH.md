@@ -6070,7 +6070,7 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `crypto` | `createHash, randomBytes` |
-| `fs/promises` | `mkdir, readFile, rename, rm, stat, writeFile` |
+| `fs/promises` | `mkdir, open, rename, rm, stat, writeFile` |
 | `path` | `default` |
 | `url` | `fileURLToPath` |
 | `zlib` | `inflateRawSync` |
@@ -7608,9 +7608,9 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1010 |
+| Total Source Files | 1011 |
 | Subsystems | 43 |
-| Total Lines of Code | 147705 |
+| Total Lines of Code | 147796 |
 | Total Exports | 3105 |
 | Total Re-exports | 856 |
 | Total Classes | 17 |

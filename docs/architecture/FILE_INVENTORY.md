@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1010
+**Total files**: 1011
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 379 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 5 | A `src`-area file that only a test reaches. |
 | `orphan` | 14 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 563 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 564 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1010** | |
+| **Total** | **1011** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 398 |
-| `tests` | 563 |
+| `tests` | 564 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 631 |
+| `(root)` | 632 |
 | `@danielsimonjr/sciengjs` | 379 |
 
 ## All files
@@ -90,7 +90,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/cdf/source.ts` | @danielsimonjr/sciengjs | src | build-entry | 7 |
 | `src/cdf/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 33 |
 | `src/cdf/time.ts` | @danielsimonjr/sciengjs | src | build-entry | 103 |
-| `src/cdf/values.ts` | @danielsimonjr/sciengjs | src | build-entry | 138 |
+| `src/cdf/values.ts` | @danielsimonjr/sciengjs | src | build-entry | 139 |
 | `src/check/backend.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/check/stages.ts` | @danielsimonjr/sciengjs | src | build-entry | 363 |
 | `src/chem/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 34 |
@@ -390,7 +390,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/tex/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 11 |
 | `src/tex/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/tex/backend-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 9 |
-| `src/tex/bundles.ts` | @danielsimonjr/sciengjs | src | build-entry | 378 |
+| `src/tex/bundles.ts` | @danielsimonjr/sciengjs | src | build-entry | 395 |
 | `src/tex/detect.ts` | @danielsimonjr/sciengjs | src | build-entry | 528 |
 | `src/tex/dvi.ts` | @danielsimonjr/sciengjs | src | build-entry | 321 |
 | `src/tex/fontmap.ts` | @danielsimonjr/sciengjs | src | build-entry | 97 |
@@ -653,6 +653,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/tex-tools/tangle.test.mjs` | (root) | tests | test | 21 |
 | `test/tex-tools/trip-gate.test.mjs` | (root) | tests | test | 80 |
 | `test/types/options-types.check.ts` | (root) | tests | test | 306 |
+| `test/unit/array-budgets.test.ts` | (root) | tests | test | 55 |
 | `test/unit/assets.test.ts` | (root) | tests | test | 131 |
 | `test/unit/bpmn-backends.test.ts` | (root) | tests | test | 117 |
 | `test/unit/bpmn-corpus.test.ts` | (root) | tests | test | 91 |
@@ -690,7 +691,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/cdf-figure.test.ts` | (root) | tests | test | 279 |
 | `test/unit/cdf-records.test.ts` | (root) | tests | test | 455 |
 | `test/unit/cdf-time.test.ts` | (root) | tests | test | 143 |
-| `test/unit/cdf-values.test.ts` | (root) | tests | test | 239 |
+| `test/unit/cdf-values.test.ts` | (root) | tests | test | 250 |
 | `test/unit/check-stages.test.ts` | (root) | tests | test | 395 |
 | `test/unit/check.test.ts` | (root) | tests | test | 142 |
 | `test/unit/chem-corpus.test.ts` | (root) | tests | test | 51 |
@@ -949,7 +950,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/tex-bundle-download.test.ts` | (root) | tests | test | 273 |
 | `test/unit/tex-bundle-service.test.ts` | (root) | tests | test | 274 |
 | `test/unit/tex-bundle-wiring.test.ts` | (root) | tests | test | 152 |
-| `test/unit/tex-bundles.test.ts` | (root) | tests | test | 179 |
+| `test/unit/tex-bundles.test.ts` | (root) | tests | test | 186 |
 | `test/unit/tex-core-preload.test.ts` | (root) | tests | test | 129 |
 | `test/unit/tex-detect-scale.test.ts` | (root) | tests | test | 204 |
 | `test/unit/tex-detect.test.ts` | (root) | tests | test | 334 |

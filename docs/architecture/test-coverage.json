@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 397,
-    "totalTestFiles": 416,
+    "totalTestFiles": 417,
     "testedCount": 306,
     "untestedCount": 91,
     "coveragePercent": "77.1",
@@ -884,6 +884,7 @@
     ],
     "src/dicom/backend.ts": [],
     "src/dicom/reader.ts": [
+      "test/unit/array-budgets.test.ts",
       "test/unit/dicom.test.ts"
     ],
     "src/dmn/backend-json.ts": [
@@ -1082,6 +1083,7 @@
       "test/unit/fits-table-corpus.test.ts"
     ],
     "src/fits/image.ts": [
+      "test/unit/array-budgets.test.ts",
       "test/unit/fits-image.test.ts"
     ],
     "src/fits/index.ts": [],
@@ -1662,6 +1664,7 @@
       "test/unit/usd-source-render.test.ts"
     ],
     "src/mesh/las.ts": [
+      "test/unit/array-budgets.test.ts",
       "test/unit/las.test.ts"
     ],
     "src/mesh/part-frame.ts": [
@@ -1682,6 +1685,7 @@
     ],
     "src/mesh/read-glb.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/unit/array-budgets.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-read-glb.test.ts",
       "test/unit/mesh-usd.test.ts",
@@ -1699,6 +1703,7 @@
     ],
     "src/mesh/read-ply.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/unit/array-budgets.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-ply.test.ts",
       "test/unit/mesh-usd.test.ts",
@@ -1707,6 +1712,7 @@
     ],
     "src/mesh/read-stl.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/unit/array-budgets.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-read-stl.test.ts",
       "test/unit/mesh-usd.test.ts",
@@ -1877,6 +1883,7 @@
     ],
     "src/molecule/build.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/unit/array-budgets.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/molecule-json.test.ts",
@@ -3423,6 +3430,15 @@
     "test/tex-tools/release-sources.test.mjs": [],
     "test/tex-tools/tangle.test.mjs": [],
     "test/tex-tools/trip-gate.test.mjs": [],
+    "test/unit/array-budgets.test.ts": [
+      "src/fits/image.ts",
+      "src/mesh/las.ts",
+      "src/mesh/read-ply.ts",
+      "src/mesh/read-stl.ts",
+      "src/mesh/read-glb.ts",
+      "src/dicom/reader.ts",
+      "src/molecule/build.ts"
+    ],
     "test/unit/assets.test.ts": [
       "src/assets.ts",
       "src/config.ts"
