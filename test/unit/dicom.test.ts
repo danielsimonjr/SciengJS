@@ -18,6 +18,8 @@ const pixels = (source: Uint8Array, options = {}) => [...imagePixels(readDicom(s
 test("DICOM metadata includes only approved tags and PNG includes only the pixel data", async () => {
   const source = readFileSync(new URL("../corpus/dicom/grey.dcm", import.meta.url));
   expect([...source]).toEqual([...dicom()]);
+  expect(() => readDicom(source)).not.toThrow();
+  expect(() => readDicom(dicom({ syntax: "rle", frames: 2 }))).not.toThrow();
   const out = await renderIsolated({ type: "dicom", source, format: "json" });
   const json = JSON.parse(new TextDecoder().decode(out.bytes));
   expect(json).toEqual(expected["grey.dcm"]);
