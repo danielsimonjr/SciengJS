@@ -294,18 +294,20 @@ describe("the warnings of the two readers through the stage", () => {
 
   test("a GPX source with an elevation or a time gives its warning for the drawing, for the json and for the check", async () => {
     const source = read("gpx", "track.gpx");
-    expect(renderGeoJsonSvg(source, readMapOptions({}), "gpx").warnings).toEqual([DROPPED(7)]);
-    expect((await renderJson(job("gpx", "json", source))).warnings).toEqual([DROPPED(7)]);
-    expect(await checkSource("gpx", source, LIMITS)).toEqual([{ code: "W_STAGE", severity: "warning", message: DROPPED(7) }]);
+    const warnings = [DROPPED(7), "the reader ignores extensions (1 in the file)"];
+    expect(renderGeoJsonSvg(source, readMapOptions({}), "gpx").warnings).toEqual(warnings);
+    expect((await renderJson(job("gpx", "json", source))).warnings).toEqual(warnings);
+    expect(await checkSource("gpx", source, LIMITS)).toEqual(warnings.map((message) => ({ code: "W_STAGE", severity: "warning", message })));
   });
 
-  test("only the sources with a tag, a wide line, no position, a short line, an elevation or a time give a warning", () => {
+  test("the warnings of each source match the omitted content and drawing limits", () => {
     const expected: Record<string, string[]> = {
       "wkt/zm.wkt": [TAGS],
       "wkt/several.wkt": [WIDE],
       "gpx/short.gpx": [SHORT],
-      "gpx/route.gpx": [DROPPED(1)],
-      "gpx/track.gpx": [DROPPED(7)],
+      "gpx/route.gpx": [DROPPED(1), "the reader ignores route point name (2 in the file)"],
+      "gpx/mixed.gpx": ["the reader ignores metadata name (1 in the file)", "the reader ignores metadata link (1 in the file)", "the reader ignores metadata time (1 in the file)", "the reader ignores metadata bounds (1 in the file)", "the reader ignores extensions (1 in the file)"],
+      "gpx/track.gpx": [DROPPED(7), "the reader ignores extensions (1 in the file)"],
       "gpx/waypoints.gpx": [DROPPED(1)],
     };
     for (const type of MAP_TYPES) {

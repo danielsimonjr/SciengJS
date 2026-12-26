@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Warnings for omitted content (issue 281). GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML give counts for content that the reader ignores.
+- five-axis (omitted content). Speed: the HTML and STL readers count in the same pass. Stability: assertions kill the 25 mutants of the new checks. Reliability: the corpus keeps the warnings of each file. Security: a script gives a count and no source text. Maintainability: four readers share one walk of the XML elements.
+
 - [x] Limits of stage warnings and check errors (issue 299). The readers keep at most 100 names of warning kinds from the source. A check stops at the next fault after 100 errors.
 - five-axis (stage limits). Speed: the DOT scanner reports each removal as it reads. Stability: 13 mutants of the bounds die by an assertion. Reliability: the tests use 10000 faults and an SD file of 1000 records. Security: the count of the other names needs no list of these names. Maintainability: the readers share the limits in `diagnostics.ts`.
 
