@@ -241,7 +241,7 @@ The list of codes is a public contract. A change or a removal of a code is a bre
 
 #### The check of each stage
 
-A reader stops at its first fault, or it continues and reports each fault. This table is the result of a read of each reader.
+A reader stops at its first fault, or it continues to the error limit. This table is the result of a read of each reader.
 
 | Input | Reader | Faults in one call | Not found by the check |
 |---|---|---|---|
@@ -330,14 +330,18 @@ The bound is 2048 code points, not 512, because some messages that the engine wr
 
 - A list of 101 warnings or fewer does not change. A count in place of the last warning does not make the list shorter.
 - A longer list keeps its first 100 warnings. One last warning, `N more warnings are not shown`, gives the number N of the warnings that the cap removed. The last warning of a Markdown document and of a notebook has the same form.
-- The field `diagnostics` of a render follows the capped list. In `check`, the cap counts the `warning` diagnostics only. The count is one more `W_STAGE` diagnostic, with no line, after the last kept warning. Each `error` diagnostic and each `info` diagnostic stays.
+- The field `diagnostics` of a render follows the capped list. In `check`, the cap counts the `warning` diagnostics only. The count is one more `W_STAGE` diagnostic, with no line, after the last kept warning. This cap does not count an `error` or an `info` diagnostic.
 - The worker applies the same function before it posts its result, so the structured clone of the result holds at most 101 warnings. A second pass does not change a capped list.
 - A step can add warnings to a capped list. The parent adds the warnings of a failed cleanup. The PDF backends of Markdown and of the notebook add the warnings of the refused requests of the browser.
   - The added warnings go before the capped list, so the cap does not remove them.
   - A count line of an earlier cap is not a warning. Its number adds to the number of the next cap, so the last count stays true.
   - The singular form `1 more warning is not shown` of a document is also a count line.
 - N counts warning texts. The Markdown documents, the notebooks and the SVG sanitiser keep 100 warnings and give one count of their own. Such a list alone has 101 texts, so the cap does not change it.
-- Many stages give one warning for each item of the source and have no cap of their own. The general cap is the control for each of these stages.
+- A reader that gives a warning for each item can apply the same cap as it reads. A list of warning kinds from the source keeps the first 100 names. The reader counts each occurrence of other names. One warning gives this count.
+
+#### The number of errors
+
+A check keeps the first 100 errors that the reader finds. If the reader finds one more fault, the check stops. It gives the 100 errors in line order and one last error with the code `E_LIMIT` and no line. This limit is independent of the warning limit. A check with 100 faults gives no extra error.
 
 #### SARIF output
 
