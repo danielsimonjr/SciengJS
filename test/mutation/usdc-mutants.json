@@ -1,0 +1,156 @@
+{
+  "mutants": [
+    {
+      "id": "crate-1",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "if (back === 0 || back > used)",
+      "replacement": "if (back > used)",
+      "equivalent": null
+    },
+    {
+      "id": "crate-2",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "if (used + size > maximum)",
+      "replacement": "if (used + size > maximum + 10)",
+      "equivalent": null
+    },
+    {
+      "id": "crate-3",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "out[used - back]",
+      "replacement": "out[used - back + 1]",
+      "equivalent": null
+    },
+    {
+      "id": "crate-4",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "length(token & 15) + 4",
+      "replacement": "length(token & 15) + 3",
+      "equivalent": null
+    },
+    {
+      "id": "crate-5",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "const common = source.index() | 0;",
+      "replacement": "const common = source.index() | 2;",
+      "equivalent": null
+    },
+    {
+      "id": "crate-6",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "data.getInt8(source.take(1))",
+      "replacement": "data.getUint8(source.take(1))",
+      "equivalent": null
+    },
+    {
+      "id": "crate-7",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "data.getInt16(source.take(2), true)",
+      "replacement": "data.getInt16(source.take(2), false)",
+      "equivalent": null
+    },
+    {
+      "id": "crate-8",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "if (decoder.decode(file.bytes(8)) !== \"PXR-USDC\")",
+      "replacement": "if (decoder.decode(file.bytes(8)) === \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "crate-9",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "![7, 8].includes(version[1])",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "crate-10",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "cap(table.size(), 64",
+      "replacement": "cap(table.size(), 65",
+      "equivalent": null
+    },
+    {
+      "id": "crate-11",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "a < offset + size && b > offset",
+      "replacement": "a > offset + size && b < offset",
+      "equivalent": null
+    },
+    {
+      "id": "crate-12",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "cap(cursor.size(), 262144",
+      "replacement": "cap(cursor.size(), 262145",
+      "equivalent": null
+    },
+    {
+      "id": "crate-13",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "cap(names.size(), 8 * 1048576",
+      "replacement": "cap(names.size(), 8 * 1048576 + 1",
+      "equivalent": null
+    },
+    {
+      "id": "crate-14",
+      "file": "src/mesh/usdc-tables.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "input[0] !== 0",
+      "replacement": "input[0] === 2",
+      "equivalent": null
+    },
+    {
+      "id": "crate-15",
+      "file": "src/mesh/usdc.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "\"references\", \"payload\"",
+      "replacement": "\"payload\"",
+      "equivalent": null
+    },
+    {
+      "id": "crate-16",
+      "file": "src/mesh/usdc.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "\"variantSetNames\", \"timeSamples\"",
+      "replacement": "\"variantSetNames\"",
+      "equivalent": null
+    },
+    {
+      "id": "crate-17",
+      "file": "src/mesh/usdc.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "layer.metersPerUnit = scale[0]",
+      "replacement": "layer.metersPerUnit = 2 * scale[0]",
+      "equivalent": null
+    },
+    {
+      "id": "crate-18",
+      "file": "src/mesh/usdc.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "mesh.interpolation = text(fields.get(\"interpolation\")) ?? \"constant\";",
+      "replacement": "mesh.interpolation = \"constant\";",
+      "equivalent": null
+    },
+    {
+      "id": "crate-19",
+      "file": "src/mesh/usdc.ts",
+      "test": "test/unit/usdc.test.ts",
+      "original": "(a: UsdaPrim, b: UsdaPrim) => ranks.get(a)! - ranks.get(b)!",
+      "replacement": "(a: UsdaPrim, b: UsdaPrim) => ranks.get(b)! - ranks.get(a)!",
+      "equivalent": null
+    }
+  ]
+}

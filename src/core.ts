@@ -35,6 +35,9 @@ const MIME: Record<OutputFormat, string> = {
   "3mf": "model/3mf",
   usda: "model/vnd.usda",
   usdz: "model/vnd.usdz+zip",
+  u3d: "model/u3d",
+  pdf3d: "application/pdf",
+  prc: "model/prc",
   dxf: "image/vnd.dxf",
   json: "application/json",
   mathml: "application/mathml+xml",
@@ -202,7 +205,7 @@ function readSource(type: InputType, raw: unknown): { source: string | Uint8Arra
   if (isBinary && kind !== "bytes") {
     throw new RenderError("E_INPUT", `${type} takes bytes, not ${kind}`);
   }
-  if (!isBinary && kind !== "text") {
+  if (!isBinary && kind !== "text" && !(type === "dxf" && kind === "bytes")) {
     throw new RenderError("E_INPUT", `${type} takes text, not ${kind}`);
   }
   const source = typeof raw === "string" ? stripByteOrderMark(raw) : (raw as Uint8Array);

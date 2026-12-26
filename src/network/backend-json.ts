@@ -13,6 +13,8 @@ import { networkToGraph } from "./structure.ts";
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const options = readNetworkOptions(request.options, false);
   const graph = readNetwork(networkFormat(request.type), sourceText(request.source));
-  const out = writeStructure(networkToGraph(graph, selectLabel(graph, options.label)), request.settings.maxMemoryMb);
+  const structure = networkToGraph(graph, selectLabel(graph, options.label));
+  if (options.label !== undefined) structure.label = options.label;
+  const out = writeStructure(structure, request.settings.maxMemoryMb);
   return { bytes: out.bytes, warnings: joinWarnings(graph.warnings, out.warnings) };
 }

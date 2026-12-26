@@ -7,12 +7,12 @@
 ## Summary
 
 - **Files with no in-repo importer**: 15
-- **Dormant files**: 18
-  - **Orphaned (reachable from nothing)**: 18
-  - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 148
-  - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 143
+- **Dormant files**: 19
+  - **Orphaned (reachable from nothing)**: 14
+  - **Test-only (only a test reaches them)**: 5
+- **Potentially unused exports**: 155
+  - **Unreferenced anywhere**: 10
+  - **Referenced in their own module**: 145
   - **Not classified**: 0
 
 ## Caveats
@@ -34,23 +34,23 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `trials/t3-tex/shim/index.cjs`
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
-- `trials/t7-universal-fit/check.ts`
-- `trials/t7-universal-fit/core.ts`
 - `trials/t7-universal-fit/gen-cad.ts`
 - `trials/t7-universal-fit/gen-opts.ts`
 - `trials/t7-universal-fit/gen.ts`
 - `trials/t7-universal-fit/keys.ts`
-- `trials/t7-universal-fit/mappings.ts`
 - `trials/t7-universal-fit/sanity.ts`
 - `trials/t7-universal-fit/stats.ts`
 - `trials/t7-universal-fit/v.ts`
-- `trials/t7-universal-fit/vocab.ts`
 
 ## Dormant files: test-only
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-_None._
+- `trials/t7-universal-fit/check.ts`
+- `trials/t7-universal-fit/controls.ts`
+- `trials/t7-universal-fit/core.ts`
+- `trials/t7-universal-fit/mappings.ts`
+- `trials/t7-universal-fit/vocab.ts`
 
 ## Files with no in-repo importer
 
@@ -77,16 +77,26 @@ No file of this repository imports these files. Do not use the list as a deletio
 No other file imports these names, and their own module does not use them.
 
 - `src/check/backend.ts`: `check`
+- `src/dicom/backend.ts`: `render`
 - `src/ipynb/backend-html.ts`: `render`
 - `src/markdown/backend-html.ts`: `render`
+- `src/mesh/backend-las.ts`: `render`
+- `src/mesh/backend-ply.ts`: `render`
+- `src/mesh/backend-prc.ts`: `render`
+- `src/mesh/backend-u3d.ts`: `render`
 - `src/modelica/backend-json.ts`: `render`
 - `src/tex/backend-pdf.ts`: `render`
 
 ### Notes
 
 - `src/check/backend.ts` `check`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/check/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'check' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/dicom/backend.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/dicom/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/ipynb/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/ipynb/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/markdown/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/markdown/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/mesh/backend-las.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/mesh/backend-las.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/mesh/backend-ply.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/mesh/backend-ply.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/mesh/backend-prc.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/mesh/backend-prc.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/mesh/backend-u3d.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/mesh/backend-u3d.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/modelica/backend-json.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modelica/backend-json.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/tex/backend-pdf.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tex/backend-pdf.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 
@@ -104,6 +114,7 @@ No other file imports these names, but their own module uses them.
 - `src/browser/processes.ts`: `ProcStat`
 - `src/browser/profile.ts`: `UnreadableRecord`
 - `src/browser/render.ts`: `CaptureTimeoutFacts`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `PortWait`, `REMOVE_PEER_INTERFACES`, `RenderDeps`, `ScreenshotRequest`, `StepRecord`
+- `src/cdf/compression.ts`: `MAX_EXPANDED_BYTES`
 - `src/check/stages.ts`: `CheckLimits`
 - `src/chem/draw.ts`: `ChemCanvas`
 - `src/chem/sdf-draw.ts`: `SdfGridCell`
@@ -117,6 +128,8 @@ No other file imports these names, but their own module uses them.
 - `src/geojson/backend-png.ts`: `render`
 - `src/geojson/collect.ts`: `MapCounts`
 - `src/graph/dot-nesting.ts`: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`, `MODEL_DOT_MAX_NESTING`
+- `src/hdf5/backend.ts`: `render`
+- `src/hdf5/storage.ts`: `Budget`
 - `src/html/address.ts`: `BlockedRange`
 - `src/html/backend-md.ts`: `render`
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`
@@ -131,15 +144,16 @@ No other file imports these names, but their own module uses them.
 - `src/markdown/reader.ts`: `Alignment`, `ListItem`, `MarkdownDocument`
 - `src/mermaid/backend-pdf.ts`: `render`
 - `src/mermaid/backend-png.ts`: `render`
+- `src/mesh/backend-pdf3d.ts`: `render`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`
 - `src/mesh/edges.ts`: `EDGE_PIECES`, `FEATURE_ANGLE`, `FeatureEdge`, `View`
-- `src/mesh/glb.ts`: `TriangleGroup`
 - `src/mesh/part-frame.ts`: `PartAxes`
+- `src/mesh/pdf3d.ts`: `SceneBounds`
 - `src/mesh/stl.ts`: `stlFacetCount`
 - `src/mesh/threemf-model.ts`: `THREEMF_CORE_NAMESPACE`
 - `src/mesh/threemf.ts`: `escapeAttribute`
 - `src/mesh/unzip.ts`: `ZipDirectoryEntry`
-- `src/mesh/usda-parse.ts`: `MAX_USDA_OPS`, `UsdaArray`, `UsdaLayer`, `UsdaOp`, `UsdaOpOrder`, `UsdaPrimType`
+- `src/mesh/usda-parse.ts`: `MAX_USDA_OPS`, `UsdaArray`, `UsdaOp`, `UsdaOpOrder`, `UsdaPrimType`
 - `src/mesh/usda-tokens.ts`: `UsdaTokenKind`
 - `src/mesh/viewer.ts`: `ViewerOptions`
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
@@ -166,7 +180,6 @@ No other file imports these names, but their own module uses them.
 - `src/scxml/backend-png.ts`: `render`
 - `src/structure/types.ts`: `PlotRecord`
 - `src/structure/write.ts`: `StructureOutput`
-- `src/svg/safe.ts`: `SanitizeResult`
 - `src/sysml/backend-pdf.ts`: `render`
 - `src/tex/bundles.ts`: `BundleFiles`
 - `src/tex/fontmap.ts`: `MapEntry`

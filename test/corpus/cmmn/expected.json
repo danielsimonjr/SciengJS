@@ -2,7 +2,7 @@
   "claim.cmmn": {
     "items": 14,
     "arrows": 7,
-    "warnings": []
+    "warnings": ["the CMMN diagram has incomplete positions; the graph stage sets the layout"]
   },
   "stages.cmmn": {
     "items": 9,

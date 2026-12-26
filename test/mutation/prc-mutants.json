@@ -1,0 +1,188 @@
+{
+  "mutants": [
+    {
+      "id": "prc-1",
+      "file": "src/mesh/prc-bits.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "value >>>= 8;",
+      "replacement": "value >>>= 7;",
+      "equivalent": null
+    },
+    {
+      "id": "prc-2",
+      "file": "src/mesh/prc-bits.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "this.offset + width > this.limit * 8",
+      "replacement": "this.offset + width > this.limit * 16",
+      "equivalent": null
+    },
+    {
+      "id": "prc-3",
+      "file": "src/mesh/prc-bits.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "head >>> 15",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "prc-4",
+      "file": "src/mesh/prc-bits.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "16 | (head & 15)",
+      "replacement": "16",
+      "equivalent": null
+    },
+    {
+      "id": "prc-5",
+      "file": "src/mesh/prc-bits.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "v.getUint8(i)",
+      "replacement": "v.getUint8(7)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-6",
+      "file": "src/mesh/prc-bits.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "exponent + 149",
+      "replacement": "Math.max(149, exponent + 149)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-7",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "VERSION = 8137",
+      "replacement": "VERSION = 7094",
+      "equivalent": null
+    },
+    {
+      "id": "prc-8",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "word(99, length)",
+      "replacement": "word(99, length - 1)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-9",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "budget > limit",
+      "replacement": "budget > limit * 10",
+      "equivalent": null
+    },
+    {
+      "id": "prc-10",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(mesh.indices.length * 2)",
+      "replacement": "w.uint(mesh.indices.length)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-11",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "3 * (mesh.normals ? vertex : triangle)",
+      "replacement": "3 * (mesh.normals ? triangle : vertex)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-12",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(3 * vertex)",
+      "replacement": "w.uint(vertex)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-13",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(174)",
+      "replacement": "w.uint(175)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-14",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(2); // untextured",
+      "replacement": "w.uint(4); // untextured",
+      "equivalent": null
+    },
+    {
+      "id": "prc-15",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "u * m - v * l",
+      "replacement": "v * l - u * m",
+      "equivalent": null
+    },
+    {
+      "id": "prc-16",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "index + 1, []",
+      "replacement": "index, []",
+      "equivalent": null
+    },
+    {
+      "id": "prc-17",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(node.children.length)",
+      "replacement": "w.uint(0)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-18",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(index);",
+      "replacement": "w.uint(index + 1);",
+      "equivalent": null
+    },
+    {
+      "id": "prc-19",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "Math.max(high[j % 3]!, mesh.positions[j]!)",
+      "replacement": "Math.max(high[j % 3]!, 0)",
+      "equivalent": null
+    },
+    {
+      "id": "prc-20",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.real(mm);",
+      "replacement": "w.real(1);",
+      "equivalent": null
+    },
+    {
+      "id": "prc-21",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "base(w, 237",
+      "replacement": "base(w, 236",
+      "equivalent": null
+    },
+    {
+      "id": "prc-22",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "base(w, 310",
+      "replacement": "base(w, 311",
+      "equivalent": null
+    },
+    {
+      "id": "prc-23",
+      "file": "src/mesh/prc.ts",
+      "test": "test/unit/mesh-prc.test.ts",
+      "original": "w.uint(i + 1);",
+      "replacement": "w.uint(i);",
+      "equivalent": null
+    }
+  ]
+}

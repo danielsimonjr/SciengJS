@@ -31,6 +31,10 @@ export interface CadMesh {
   positions: Float32Array;
   /** Vertex normals, three values per vertex, or undefined when the reader gives none. */
   normals: Float32Array | undefined;
+  /** Linear RGB values, three per vertex. */
+  colors?: Float32Array;
+  /** A point cloud has positions and no triangle indices. */
+  points?: boolean;
   /** Triangle vertex indices, three per triangle. */
   indices: Uint32Array;
   faces: CadFace[];
@@ -44,14 +48,23 @@ export interface MeshFile {
 
 /** The shape of one mesh as occt-import-js returns it. */
 interface OcctMesh {
+  color?: [number, number, number];
   name: string;
   attributes: { position: { array: number[] }; normal?: { array: number[] } };
   index: { array: number[] };
   brep_faces: { first: number; last: number; color: number[] | null }[];
 }
 
+/** A node of the product tree of the CAD reader. Its meshes are indices in the result. */
+export interface CadProduct {
+  name: string;
+  meshes: number[];
+  children: CadProduct[];
+}
+
 /** The shape of one reader result as occt-import-js returns it. */
 interface OcctResult {
+  root: CadProduct;
   success: boolean;
   meshes: OcctMesh[];
 }
@@ -107,7 +120,7 @@ function toCadMesh(mesh: OcctMesh): CadMesh {
  * A file that the reader does not accept rejects with E_INPUT. A STEP or IGES file with a length unit that the reader
  * does not convert rejects with E_UNSUPPORTED, and the message names the unit.
  */
-export async function readCad(format: CadFormat, bytes: Uint8Array, linearUnit: LinearUnit = "millimeter"): Promise<CadMesh[]> {
+export async function readCad(format: CadFormat, bytes: Uint8Array, linearUnit: LinearUnit = "millimeter", product?: (root: CadProduct) => void): Promise<CadMesh[]> {
   if (format !== "brep") checkFileUnit(format, bytes);
   const occt = await loadOcct();
   const read = occt[READER[format]] as (bytes: Uint8Array, params: unknown) => OcctResult;
@@ -121,5 +134,13 @@ export async function readCad(format: CadFormat, bytes: Uint8Array, linearUnit: 
   if (!result.success) {
     throw new RenderError("E_INPUT", `the ${format} reader did not accept the file`);
   }
-  return result.meshes.map(toCadMesh);
+  if (!product) return result.meshes.map(toCadMesh);
+  product(result.root);
+  return result.meshes.map((source) => {
+    const mesh = toCadMesh(source);
+    if (source.color) {
+      mesh.faces.unshift({ first: 0, last: mesh.indices.length / 3 - 1, color: source.color });
+    }
+    return mesh;
+  });
 }

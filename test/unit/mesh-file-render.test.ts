@@ -31,16 +31,16 @@ const fault = async (promise: Promise<unknown>): Promise<string> => {
 const formatsOf = (type: string): string[] => PAIRS.filter((p) => p.type === type).map((p) => p.format);
 
 describe("the pairs of the mesh file inputs", () => {
-  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
-    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "dxf", "svg", "pdf"]);
-    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "dxf", "svg", "pdf"]);
+  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, u3d, pdf3d, prc, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
+    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"]);
+    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage of the same STEP pair, a backend and a row of options", () => {
     for (const pair of PAIRS.filter((p) => p.type === "stl" || p.type === "glb")) {
       // A webp or a jpeg is a screenshot of the viewer page, so the png backend serves it on the browser stage.
       const image = pair.format === "webp" || pair.format === "jpeg";
-      expect(`${pair.type}:${pair.format} ${pair.stage}`).toBe(`${pair.type}:${pair.format} ${pair.format === "png" || pair.format === "pdf" || image ? "browser" : "mesh"}`);
+      expect(`${pair.type}:${pair.format} ${pair.stage}`).toBe(`${pair.type}:${pair.format} ${pair.format === "png" || pair.format === "pdf" || pair.format === "pdf3d" || image ? "browser" : "mesh"}`);
       const entry = DEFAULT_REGISTRY[registryKey(pair.type, pair.format)];
       expect(entry?.moduleUrl).toContain(`/mesh/backend-${image ? "png" : pair.format}.`);
       expect(Object.hasOwn(OPTION_TABLE, registryKey(pair.type, pair.format))).toBe(true);
@@ -60,7 +60,7 @@ describe("the pairs of the mesh file inputs", () => {
   });
 
   test("the sources are bytes: text rejects with E_INPUT", async () => {
-    expect([...BINARY_INPUT_TYPES]).toEqual(["step", "iges", "brep", "stl", "glb", "3mf", "usdz", "fits", "cdf"]);
+    expect([...BINARY_INPUT_TYPES]).toEqual(["step", "iges", "brep", "stl", "glb", "3mf", "ply", "usdc", "usdz", "fits", "cdf", "las", "dicom", "netcdf", "hdf5", "netcdf4"]);
     expect(await fault(render("stl", asciiSolid("box", BOX), "glb"))).toBe("E_INPUT: stl takes bytes, not text");
     expect(await fault(render("glb", "glTF", "stl"))).toBe("E_INPUT: glb takes bytes, not text");
   });
@@ -75,7 +75,7 @@ describe("a render of an stl file", () => {
   test("stl to glb gives the triangles and the bounds of the file", async () => {
     const out = await render("stl", STL, "glb");
     expect(out.backend).toBe("mesh/stl+glb");
-    expect(out.warnings).toEqual([]);
+    expect(out.warnings).toEqual(["the reader ignores binary STL header (1 in the file)", "the reader ignores facet normal (12 in the file)"]);
     expect(glbSummary(out.bytes)).toEqual({ materials: 1, primitives: 1, triangles: 12, min: [0, 0, 0], max: [10, 20, 30] });
   }, 60000);
 

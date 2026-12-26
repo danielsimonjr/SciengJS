@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
- * The package ships the same thirteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the JSON output. PLY gives a summary. Each other output has a schema field.
+ * The package ships the same schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the thirteen schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each tagged structure. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -53,6 +53,10 @@ export interface GraphGroup {
 /** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf, of scxml, of cmmn and of modelica. */
 export interface GraphStructure {
   schema: "graph";
+  /** The node label selector of a GraphML or GEXF request. */
+  label?: string;
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml" | "cmmn" | "modelica";
   /** The name of the graph, when the source gives one. */
@@ -102,6 +106,8 @@ export interface SequenceNote {
 /** The `sequence` schema: the output of a Mermaid sequence diagram. The messages are in the order of the source. */
 export interface SequenceStructure {
   schema: "sequence";
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "mermaid";
   actors: SequenceActor[];
@@ -140,6 +146,17 @@ export interface PlotRecord {
 /** The `plot` schema: the output of plot, csv, tsv, touchstone and jcamp. */
 export interface PlotStructure {
   schema: "plot";
+  /** The column selectors and trace options of CSV and TSV. */
+  x?: string;
+  y?: string;
+  header?: boolean;
+  type?: "line" | "scatter" | "bar";
+  /** The port count, quantity and parameters of a Touchstone request. */
+  ports?: number;
+  view?: "db" | "phase" | "vswr";
+  params?: string;
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "plot" | "csv" | "tsv" | "touchstone" | "jcamp";
   title?: string;
@@ -380,7 +397,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | DatasetStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -532,4 +549,64 @@ export interface DrawingStructure {
   skipped: DrawingKindCount[];
   /** The box of the geometry of each layer, after the block expansion. A drawing with no geometry has none. */
   bounds?: DrawingBox;
+}
+
+/** The fields of a LAS tile. The lists follow the order X, Y, Z. */
+export interface LasHeader {
+  lasVersion: string;
+  pointFormat: number;
+  pointSize: number;
+  pointCount: number;
+  pointOffset: number;
+  scale: number[];
+  offset: number[];
+  min: number[];
+  max: number[];
+}
+
+/** The LAS structure output contains only the header. */
+export interface LasStructure extends LasHeader {
+  schema: "las";
+  version: typeof STRUCTURE_VERSION;
+  source: "las";
+}
+/** The permitted image tags of a DICOM preview. No demographic or free text field is permitted. */
+export interface DicomStructure {
+  schema: "dicom";
+  version: typeof STRUCTURE_VERSION;
+  source: "dicom";
+  transferSyntax: string;
+  rows: number;
+  columns: number;
+  frames: number;
+  photometric: "MONOCHROME1" | "MONOCHROME2" | "RGB";
+  samplesPerPixel: number;
+  bitsAllocated: number;
+  bitsStored: number;
+  pixelRepresentation: number;
+  planarConfiguration?: number;
+}
+
+/** A dataset attribute. A large integer or a number that is not finite uses text. */
+export interface DatasetAttribute {
+  name: string;
+  type: string;
+  values: (string | number)[];
+}
+
+/** The dataset schema gives the dimensions, variables and attributes of a file without its data arrays. */
+export interface DatasetStructure {
+  schema: "dataset";
+  version: 1;
+  source: "netcdf" | "hdf5" | "netcdf4";
+  format: string;
+  dimensions: { name: string; length: number; unlimited: boolean }[];
+  attributes: DatasetAttribute[];
+  variables: { name: string; type: string; dimensions: string[]; shape: number[]; attributes: DatasetAttribute[] }[];
+}
+
+/** The PLY JSON output. A point cloud gives zero triangles. */
+export interface PlySummary {
+  elements: Record<string, number> & { vertex: number };
+  triangles: number;
 }

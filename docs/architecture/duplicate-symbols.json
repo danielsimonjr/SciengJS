@@ -2,12 +2,12 @@
   "note": "`duplicates` groups the names OWN-exported by >=2 'src' files, by name only, with no classification. `runtime` and `types` hold depgraph's classified lists of the same kind of names (see classificationNote); only TRUE_DUPLICATE entries there are merge targets.",
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
-    "duplicateCount": 16,
-    "totalSymbols": 1599,
-    "runtimeDuplicates": 8,
+    "duplicateCount": 17,
+    "totalSymbols": 1669,
+    "runtimeDuplicates": 9,
     "typeDuplicates": 7,
     "runtimeByTag": {
-      "TRUE_DUPLICATE": 8,
+      "TRUE_DUPLICATE": 9,
       "DISPATCH_VARIANT": 0,
       "ALIAS_DELEGATION": 0,
       "ALLOWLISTED": 0
@@ -92,6 +92,7 @@
       "src/cmmn/backend-pdf.ts",
       "src/cmmn/backend-png.ts",
       "src/cmmn/backend-svg.ts",
+      "src/dicom/backend.ts",
       "src/dmn/backend-json.ts",
       "src/dmn/backend-md.ts",
       "src/dmn/backend-pdf.ts",
@@ -113,6 +114,7 @@
       "src/graph/backend-pdf.ts",
       "src/graph/backend-png.ts",
       "src/graph/backend-svg.ts",
+      "src/hdf5/backend.ts",
       "src/html/backend-md.ts",
       "src/index.ts",
       "src/ipynb/backend-html.ts",
@@ -137,10 +139,15 @@
       "src/mesh/backend-glb.ts",
       "src/mesh/backend-html.ts",
       "src/mesh/backend-json.ts",
+      "src/mesh/backend-las.ts",
       "src/mesh/backend-pdf.ts",
+      "src/mesh/backend-pdf3d.ts",
+      "src/mesh/backend-ply.ts",
       "src/mesh/backend-png.ts",
+      "src/mesh/backend-prc.ts",
       "src/mesh/backend-stl.ts",
       "src/mesh/backend-svg.ts",
+      "src/mesh/backend-u3d.ts",
       "src/mesh/backend-usda.ts",
       "src/mesh/backend-usdz.ts",
       "src/modelica/backend-json.ts",
@@ -148,6 +155,7 @@
       "src/modelica/backend-png.ts",
       "src/modelica/backend-svg.ts",
       "src/molecule/backend-json.ts",
+      "src/netcdf/backend.ts",
       "src/network/backend-json.ts",
       "src/network/backend-pdf.ts",
       "src/network/backend-png.ts",
@@ -183,6 +191,10 @@
     "tokenize": [
       "src/modelica/tokens.ts",
       "src/sysml/tokens.ts"
+    ],
+    "unsupported": [
+      "src/hdf5/objects.ts",
+      "src/mesh/usdc-tables.ts"
     ]
   },
   "runtime": [
@@ -276,6 +288,12 @@
         },
         {
           "file": "src/cmmn/backend-svg.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/dicom/backend.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -402,6 +420,12 @@
         },
         {
           "file": "src/graph/backend-svg.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/hdf5/backend.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -551,13 +575,37 @@
           "tag": "PLAIN"
         },
         {
+          "file": "src/mesh/backend-las.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
           "file": "src/mesh/backend-pdf.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
         },
         {
+          "file": "src/mesh/backend-pdf3d.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/mesh/backend-ply.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
           "file": "src/mesh/backend-png.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/mesh/backend-prc.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -570,6 +618,12 @@
         },
         {
           "file": "src/mesh/backend-svg.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/mesh/backend-u3d.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -612,6 +666,12 @@
         },
         {
           "file": "src/molecule/backend-json.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/netcdf/backend.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -938,6 +998,26 @@
         },
         {
           "file": "src/sysml/tokens.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "unsupported",
+      "category": "function",
+      "definers": [
+        {
+          "file": "src/hdf5/objects.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/mesh/usdc-tables.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
