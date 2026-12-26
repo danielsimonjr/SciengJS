@@ -4495,3 +4495,24 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 ## Licence
 
 The engine and the adapter are MIT. The borrowed engines, the TeX packages and the fonts keep their licences, listed in "Stages" and "tex". No part with the GPL as its only licence is in the engine package or in a TeX bundle.
+
+### HDF5 and netCDF-4 input
+
+The owner selected a TypeScript reader of a subset for issue 254. The reader adds no runtime dependency.
+Give the file bytes to `hdf5` or `netcdf4`. The two inputs have the plots, images and options of classic netCDF.
+The `variable` option names a dataset by its path from the root. The `json` output lists the datasets
+with their types, dimensions and shapes. The check reads the object graph and checks the data locations.
+
+The subset has superblocks 0 to 3 with eight-byte addresses and sizes, at offset zero.
+The reader follows hard links in compact groups and in symbol tables with local heaps and version 1 B-trees.
+The reader accepts object headers 1 and 2. The data types are standard integers and IEEE floating-point numbers.
+The storage can be compact, contiguous or in chunks with a version 1 B-tree, one chunk or a fixed array.
+The filters are shuffle and deflate. A filter mask can omit a filter for one chunk.
+For netCDF-4, the attributes `_Netcdf4Dimid` and `_Netcdf4Coordinates` give the dimension names.
+The subset excludes external links and files, virtual data, dense links, other filters and other chunk indices.
+The reader opens no file and loads no filter. It does not verify the metadata checksums.
+
+The reader checks each address and size before use. The depth limit is 32 for groups and 16 for indices.
+The limits are 4096 objects, 65536 messages, links or chunks, 10 dimensions per dataset and 16 MiB per chunk.
+The total size of the data in chunks after filter removal cannot exceed the smaller of 128 MiB and
+the memory limit of the request. The limits of the source and the worker apply.
