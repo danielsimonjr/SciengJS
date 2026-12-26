@@ -4441,7 +4441,20 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | resvg (`@resvg/resvg-wasm`, wasm-bindgen) | the `memory.grow` instruction inside the module | the pixel buffer check of the raster stage |
 
   - No module takes a maximum as an option, so the wrapped method is the control. A parent-side sample of the process RSS is not used, because the RSS belongs to the whole process. With two renders at the same time, the growth of one render would end the other.
-  - The bound per render is about two times `maxMemoryMb` (the heap and the WebAssembly memory), plus the base of the worker.
+  - The heap limit does not count an `ArrayBuffer`, a typed array buffer or a Node Buffer. The limit of WebAssembly memory does not count them either. Thus `maxMemoryMb` is no limit on the total memory of a render.
+  - Each stage must check the count or the byte size before it makes a buffer. The limits below apply to each allocation. Two copies can be live at the same time.
+
+| Stage | Limit before allocation |
+|---|---|
+| Source, check, Markdown and HTML | `maxSourceBytes` bounds a source copy, a mask and an inline image. The remote image reader counts streamed bytes before it joins them. |
+| FITS | `checkImageMemory` checks both sides, the pixel count and the work bytes. A table figure has at most 100000 rows and 1000000 points. A column uses eight bytes per row. |
+| CDF | The stored values of a variable use at most 16777216 bytes. The row map uses four bytes per value of one record. An empty variable needs no map. Each output array uses at most eight bytes per stored value. |
+| DICOM | All frames use at most 64 MiB of pixel data. The preview checks 32 bytes per pixel against the memory setting. |
+| Classic netCDF, HDF5 and netCDF-4 | The reader checks the data ranges and the selected dimensions. HDF5 also limits the expanded data to the smaller of 128 MiB and the memory setting. |
+| STL, OBJ, GLB, 3MF, USD and CAD | The source size bounds the input. The facet limit bounds triangles and their indices. The GLB reader counts at most three vertices per facet before it builds the meshes. The section index has at most 256 rows and columns. Each box has at most 16 cell entries. |
+| Molecule | The atom count bounds the search arrays. The bond limit is 16 per atom. The selected detail must fit the facet limit before the mesh arrays exist. |
+| PLY and LAS | PLY checks the bytes of positions, colours, normals and indices. LAS checks 96 bytes per selected point. |
+| TeX | The size in the bundle index bounds each local or remote read. One extra byte detects growth. The host also counts output bytes before a write. |
 - The worker boundary has one formatter for thrown values (`src/worker/thrown.ts`). Both crossings use it: the error of a backend in the worker, and the `error` event of the worker in the parent. An `Error` gives its message, or its name when the message is empty. Any other value gives its kind and its content. A string, a number or a symbol shows as text, and `undefined` and `null` show by name. An object shows as its class name and its fields in JSON. A field that refers back reads `[cycle]`. A `bigint` reads as its digits. The text has at most 1000 characters.
 
 ## Runtime
