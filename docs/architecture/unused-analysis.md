@@ -7,9 +7,9 @@
 ## Summary
 
 - **Files with no in-repo importer**: 15
-- **Dormant files**: 18
-  - **Orphaned (reachable from nothing)**: 18
-  - **Test-only (only a test reaches them)**: 0
+- **Dormant files**: 19
+  - **Orphaned (reachable from nothing)**: 14
+  - **Test-only (only a test reaches them)**: 5
 - **Potentially unused exports**: 150
   - **Unreferenced anywhere**: 5
   - **Referenced in their own module**: 145
@@ -34,23 +34,23 @@ Source files that no root and no test reaches. Verify each one before you delete
 - `trials/t3-tex/shim/index.cjs`
 - `trials/t4-browser/assets/pinned.js`
 - `trials/t4-browser/measure.mjs`
-- `trials/t7-universal-fit/check.ts`
-- `trials/t7-universal-fit/core.ts`
 - `trials/t7-universal-fit/gen-cad.ts`
 - `trials/t7-universal-fit/gen-opts.ts`
 - `trials/t7-universal-fit/gen.ts`
 - `trials/t7-universal-fit/keys.ts`
-- `trials/t7-universal-fit/mappings.ts`
 - `trials/t7-universal-fit/sanity.ts`
 - `trials/t7-universal-fit/stats.ts`
 - `trials/t7-universal-fit/v.ts`
-- `trials/t7-universal-fit/vocab.ts`
 
 ## Dormant files: test-only
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-_None._
+- `trials/t7-universal-fit/check.ts`
+- `trials/t7-universal-fit/controls.ts`
+- `trials/t7-universal-fit/core.ts`
+- `trials/t7-universal-fit/mappings.ts`
+- `trials/t7-universal-fit/vocab.ts`
 
 ## Files with no in-repo importer
 

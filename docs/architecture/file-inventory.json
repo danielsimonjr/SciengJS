@@ -1,11 +1,11 @@
 {
-  "totalFiles": 968,
+  "totalFiles": 971,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 363,
-    "test-only": 0,
-    "orphan": 18,
-    "test": 538,
+    "test-only": 5,
+    "orphan": 14,
+    "test": 540,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,11 +13,11 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 381,
-    "tests": 538
+    "src": 382,
+    "tests": 540
   },
   "byPackage": {
-    "(root)": 605,
+    "(root)": 608,
     "@danielsimonjr/sciengjs": 363
   },
   "files": [
@@ -2855,6 +2855,20 @@
       "area": "tests",
       "disposition": "test",
       "loc": 16
+    },
+    {
+      "file": "test/fit/controls.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
+    },
+    {
+      "file": "test/fit/model.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
     },
     {
       "file": "test/integration/browser-egress.test.ts",
@@ -6724,15 +6738,22 @@
       "file": "trials/t7-universal-fit/check.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 163
+      "disposition": "test-only",
+      "loc": 162
+    },
+    {
+      "file": "trials/t7-universal-fit/controls.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "test-only",
+      "loc": 14
     },
     {
       "file": "trials/t7-universal-fit/core.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 267
+      "disposition": "test-only",
+      "loc": 266
     },
     {
       "file": "trials/t7-universal-fit/gen-cad.ts",
@@ -6766,15 +6787,15 @@
       "file": "trials/t7-universal-fit/mappings.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 559
+      "disposition": "test-only",
+      "loc": 558
     },
     {
       "file": "trials/t7-universal-fit/sanity.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 46
+      "loc": 33
     },
     {
       "file": "trials/t7-universal-fit/stats.ts",
@@ -6794,7 +6815,7 @@
       "file": "trials/t7-universal-fit/vocab.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "test-only",
       "loc": 133
     }
   ],
