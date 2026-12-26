@@ -102,6 +102,7 @@ try {
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { capabilities, check, render, renderAll, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
 import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
+import plySchema from "@danielsimonjr/sciengjs/schemas/ply.schema.json" with { type: "json" };
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";
@@ -161,6 +162,7 @@ const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\
 if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
 const ply = await render({ type: "ply", source: readFileSync("points.ply"), format: "json" }, {});
 if (JSON.parse(new TextDecoder().decode(ply.bytes)).elements.vertex !== 4) throw new Error("wrong PLY vertex count");
+if (plySchema.properties.triangles.minimum !== 0 || JSON.stringify(plySchema) !== JSON.stringify(STRUCTURE_SCHEMAS.ply)) throw new Error("wrong PLY schema");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 if (typeof mesh.readObj !== "function" || typeof mesh.read3mf !== "function") throw new Error("the mesh subpath has no reader of an obj or a 3mf file");

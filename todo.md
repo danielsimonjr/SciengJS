@@ -1,5 +1,8 @@
 # TODO
 
+- [x] PLY summary schema (issue 296, V10-02). The schema and type keep the two fields of the output.
+- five-axis (PLY summary). Speed: no extra work per render. Stability: the fields stay the same. Reliability: tests cover a point cloud and a split face. Security: the schema rejects negative counts. Maintainability: the release check requires the schema.
+
 - [x] Array memory (issue 287). The design lists the bounds of the buffers outside the worker heap.
 - five-axis (Array memory). Speed: skip an empty row map. Stability: a local file can grow during a read. Reliability: tests check exact byte limits. Security: each local bundle read has a byte limit. Maintainability: one reader serves local files and the cache.
 

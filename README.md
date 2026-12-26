@@ -448,7 +448,7 @@ console.log(graph.nodes, graph.edges);
 // [ { id: "a" }, { id: "b" } ] [ { from: "a", to: "b", label: "go" } ]
 ```
 
-Each output is one object of one schema. The field `schema` names the schema, the field `version` holds its version and the field `source` holds the input type.
+Each output is one object of one schema. For PLY, select the schema `ply` by input type. The PLY summary has no tags. For each other output, the field `schema` names the schema, the field `version` holds its version and the field `source` holds the input type.
 
 | Schema | Input types | Content |
 |---|---|---|
@@ -461,10 +461,11 @@ Each output is one object of one schema. The field `schema` names the schema, th
 | `waveform` | `vcd` | `timescale`, `scopes` (a flat list with parents), `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`: for each unit of the file its `kind`, `bitpix`, `axes`, `dataBytes` and header `cards`, and the `columns` of a table |
 | `las` | `las` | The header of the tile. The check also verifies the record sizes. The reader skips coordinate system records. |
+| `ply` | `ply` | `elements` holds the count of each element. `triangles` gives the count after the split of each face, or zero for a point cloud. |
 | `dicom` | `dicom` | The permitted tags of the image, with no patient or study fields. |
 | `cdf` | `cdf` | `format`, `encoding`, `majority`, `attributes` (the global attributes) and `variables`, each with its type, its sizes and its attribute entries |
-| `hdf5`, `netcdf4` | `dataset` | The header, dimensions, variables and fixed attributes. |
-| `netcdf` | `dataset` | `format`, `dimensions`, `attributes` and `variables`, without the array data |
+| `dataset` | `hdf5`, `netcdf4` | The header, dimensions, variables and fixed attributes. |
+| `dataset` | `netcdf` | `format`, `dimensions`, `attributes` and `variables`, without the array data |
 | `map` | `geojson`, `wkt`, `gpx` | `projection`, `bounds`, `features`, `positions` and `geometries` (the count of each geometry type) |
 | `decision` | `dmn` | `nodes` and `edges` (the requirements graph), and `tables`: each decision table with its hit policy, columns and rules |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms` with the element and the position of each atom, `bonds` as pairs of atom positions, `counts`, and the `cell` of a crystal |
@@ -488,7 +489,7 @@ Each output is one object of one schema. The field `schema` names the schema, th
 - The `molecule` output gives each atom of an XYZ, PDB or CIF source. A bond is a pair of positions in `atoms`, counted from 0. The explicit bonds of a PDB file are first, and `counts.explicitBonds` gives their number. Each other bond is computed from a distance. The output takes no option.
 - Each string goes through the rule for forbidden characters, and the result has a warning when the rule changed a string. An output over `maxMemoryMb` rejects with `E_LIMIT`.
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The schema files are experimental. Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `dicom`, `dataset`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `CdfStructure`, `LasStructure`, `DicomStructure`, `DatasetStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
+The package ships each schema as a JSON Schema file (draft 2020-12). The schema files are experimental. Each file is a subpath of the package with the name `schemas/<name>.schema.json`. The names are `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `ply`, `dicom`, `dataset`, `map`, `decision`, `molecule` and `drawing`. The root entry exports the same schemas as the object `STRUCTURE_SCHEMAS`. It also exports the TypeScript types `GraphStructure`, `SequenceStructure`, `PlotStructure`, `SolidStructure`, `TreeStructure`, `FitsStructure`, `CdfStructure`, `LasStructure`, `PlySummary`, `DicomStructure`, `DatasetStructure`, `MapStructure`, `DecisionStructure`, `MoleculeStructure` and `DrawingStructure`.
 
 The version of a schema is a whole number. A new optional field does not change the version, so a reader must ignore a field that it does not know. A removed field, a renamed field or a changed meaning raises the version.
 
