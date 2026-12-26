@@ -235,7 +235,11 @@ const checkFitsSource: ByteCheck = async (source, _limits, findings) => {
   const { readFits } = await import("../fits/reader.ts");
   const file = readFits(source);
   findings.warnings.push(...file.warnings);
-  (await import("../fits/table.ts")).checkTables(file);
+  const { checkTables, isTileImage } = await import("../fits/table.ts");
+  checkTables(file);
+  for (const unit of file.units) {
+    if (isTileImage(unit) && unit.cards.some(c => c.keyword === "ZNAXIS")) (await import("../fits/tiles.ts")).checkTiles(source, unit);
+  }
 };
 
 /** The USD text reader reads the source and builds each mesh. The reader stops at the first fault. The check draws nothing. */

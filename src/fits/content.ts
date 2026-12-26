@@ -28,7 +28,8 @@ export function chooseContent(file: FitsFile, hdu: number | undefined, format: s
     if (unit === undefined) throw new RenderError("E_INPUT", `option hdu is ${hdu}; the file has the units 0 to ${file.units.length - 1}`);
     if (isTableUnit(unit)) return { kind: "table", unit };
     if (!figure) return { kind: "image" };
-    if (isTileImage(unit)) throw new RenderError("E_UNSUPPORTED", `unit ${hdu} holds a tile-compressed image; the engine does not read the tile compression convention`);
+    if (isTileImage(unit) && unit.cards.some(c => c.keyword === "ZNAXIS")) throw new RenderError("E_INPUT", `unit ${hdu} is an image; the format ${format} shows a table`);
+    if (isTileImage(unit)) throw new RenderError("E_UNSUPPORTED", `unit ${hdu} holds a tile-compressed image without ZNAXIS`);
     if (unit.kind === "image") throw new RenderError("E_INPUT", `unit ${hdu} is an image; the format ${format} shows a table (the formats png, webp and jpeg show an image)`);
     throw new RenderError("E_INPUT", `unit ${hdu} is a ${unit.kind} unit, not a table`);
   }

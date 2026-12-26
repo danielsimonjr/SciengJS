@@ -93,6 +93,7 @@ try {
   copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
   copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
   copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
+  copyFileSync(join(repo, "test", "corpus", "fits", "rice.fits"), join(app, "rice.fits"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -455,6 +456,10 @@ const fitsPng = await render({ type: "fits", source: fitsSource, format: "png", 
 const { inflateSync: fitsInflate } = await import("node:zlib");
 const fitsIdat = fitsInflate(fitsPng.bytes.subarray(41, 41 + new DataView(fitsPng.bytes.buffer, fitsPng.bytes.byteOffset).getUint32(33)));
 if (fitsPng.mime !== "image/png" || [...fitsIdat].join(",") !== "0,170,255,0,0,85") throw new Error("fits to png returned the rows " + [...fitsIdat].join(","));
+const riceSource = new Uint8Array(readFileSync(new URL("./rice.fits", import.meta.url)));
+const riceImage = await render({ type: "fits", source: riceSource, format: "png" }, {});
+const riceRows = fitsInflate(riceImage.bytes.subarray(41, 41 + new DataView(riceImage.bytes.buffer, riceImage.bytes.byteOffset).getUint32(33)));
+if ([...riceRows].join(",") !== "0,170,255,0,0,85") throw new Error("wrong Rice tile pixels");
 const fitsJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsSource, format: "json" }, {})).bytes));
 if (fitsJson.schema !== "fits" || fitsJson.units[0].axes.join(",") !== "2,2" || fitsJson.units[0].cards.length !== 5) throw new Error("fits to json returned " + JSON.stringify(fitsJson));
 const fitsCheck = await check({ type: "fits", source: fitsSource.subarray(0, 2881) }, {});
