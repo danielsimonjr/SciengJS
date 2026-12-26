@@ -5,6 +5,7 @@
  * of `di.ts`, the positions of the file. The mapper compares the namespace URI and the local name of an element, never
  * its prefix.
  */
+import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { BPMNDI_NAMESPACE, readDiagram, type BpmnDiagram, type DiagramTarget } from "./di.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
@@ -144,15 +145,15 @@ export function readBpmn(source: string): BpmnModel {
   const owners = new Map<number, number>();
   const flowElements: XmlElement[] = [];
   const boundaries: { element: XmlElement; key: number }[] = [];
-  const unknown = new Map<string, { element: XmlElement; count: number; place: string }>();
+  const unknown = new WarningKinds<{ element: XmlElement; count: number; place: string }>();
   let lanes = false;
   let nextKey = 0;
 
   /** Counts one element that the engine does not draw, for the warning of its kind. */
   const skip = (child: XmlElement, place: string): void => {
     const name = `${place}{${child.namespace}}${child.local}`;
-    const entry = unknown.get(name);
-    if (entry === undefined) unknown.set(name, { element: child, count: 1, place });
+    const entry = unknown.kept.get(name);
+    if (entry === undefined) unknown.add(name, { element: child, count: 1, place });
     else entry.count += 1;
   };
 
@@ -328,12 +329,14 @@ export function readBpmn(source: string): BpmnModel {
 
   if (lanes) warnings.push("the engine draws no lane of a sub-process");
   // One pass of the source gives the line of each kind, so the kinds go in the order of the file.
-  const kinds = [...unknown.values()].sort((a, b) => a.element.offset - b.element.offset);
+  const kinds = [...unknown.kept.values()].sort((a, b) => a.element.offset - b.element.offset);
   const lines = xmlLines(source, kinds.map((kind) => kind.element.offset));
   kinds.forEach(({ element, count, place }, index) => {
     warnings.push(`line ${lines[index]}: the engine does not draw the element ${shownName(element.local)} (${count} in the ${place})`);
   });
 
+  const summary = unknown.summary();
+  if (summary !== undefined) warnings.push(summary);
   const model: BpmnModel = { name, nodes, flows, attachments, warnings };
   if (frames.length > 0) model.frames = frames;
   if (pooled) model.messages = messages;

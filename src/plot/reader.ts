@@ -1,3 +1,4 @@
+import { addFault, addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 
 // Table-driven reader for the Plotly JSON subset. Each allowed key is a dotted
@@ -92,12 +93,12 @@ interface ReadContext {
 /** Reports one fault of the figure. A check adds its message to the list of faults. A render throws it. */
 function report(ctx: ReadContext, message: string): void {
   if (ctx.faults === undefined) throw inputError(message);
-  ctx.faults.push(message);
+  addFault(ctx.faults, message);
 }
 
 /** Reports a key that the subset does not hold. With lenient, the reader records a warning. A check does not set lenient. */
 function unknownKey(ctx: ReadContext, message: string): void {
-  if (ctx.lenient) ctx.warnings.push(message);
+  if (ctx.lenient) addWarning(ctx.warnings, message);
   else report(ctx, message);
 }
 
@@ -228,7 +229,7 @@ function checkValue(value: unknown, spec: string, path: string, ctx: ReadContext
     validateValue(value, spec, path);
   } catch (error) {
     if (ctx.faults === undefined || !(error instanceof RenderError)) throw error;
-    ctx.faults.push(error.message);
+    addFault(ctx.faults, error.message);
   }
 }
 

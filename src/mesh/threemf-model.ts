@@ -4,6 +4,7 @@
  * small. It reads the core specification only: the objects, their meshes and components, the build, the transforms
  * and the base materials. Each limit applies before an array grows.
  */
+import { WarningKinds } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { readXml, xmlAttribute, xmlPosition, type XmlElement } from "../xml/strict.ts";
@@ -182,12 +183,12 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
   /** The table of the properties of the triangles. The entry 0 is a triangle with no `pid` and no `p1`. */
   const propertyTable: Property[] = [{ pid: undefined, index: undefined }];
   const propertyNumber = new Map<string, number>();
-  const foreign = new Set<string>();
+  const foreign = new WarningKinds();
   let ignoredProperty = false;
 
   const noteAttributes = (element: XmlElement): void => {
     for (const attribute of element.attributes) {
-      if (attribute.namespace !== "" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);
+      if (attribute.namespace !== "" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);
     }
   };
   const inCore = (element: XmlElement, local: string): boolean => element.local === local && element.namespace === THREEMF_CORE_NAMESPACE;
@@ -237,7 +238,7 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
   /** The function `take` of the XML reader: reads each closed element that holds mesh data, and drops each element that the reader does not need. */
   const take = (element: XmlElement, parent: XmlElement): boolean => {
     if (element.namespace !== THREEMF_CORE_NAMESPACE) {
-      foreign.add(element.namespace);
+      foreign.add(element.namespace, true);
       return true;
     }
     noteAttributes(element);
@@ -498,9 +499,11 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
   }
 
   const warnings = [...document.warnings];
-  for (const namespace of foreign) {
+  for (const namespace of foreign.kept.keys()) {
     warnings.push(`the 3mf model has elements or attributes of the namespace ${shown(namespace)}; the reader reads the core specification only and ignores them`);
   }
+  const summary = foreign.summary();
+  if (summary !== undefined) warnings.push(summary);
   if (ignoredProperty) warnings.push(THREEMF_PROPERTY_WARNING);
   return { meshes, warnings };
 }

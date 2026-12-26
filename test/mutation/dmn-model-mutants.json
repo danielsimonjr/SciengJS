@@ -860,24 +860,24 @@
       "id": "dm-108",
       "file": "src/dmn/model.ts",
       "test": "test/unit/dmn-model.test.ts",
-      "original": "if (positions) warnings.push(",
-      "replacement": "if (!positions) warnings.push(",
+      "original": "if (positions) addWarning(warnings, ",
+      "replacement": "if (!positions) addWarning(warnings, ",
       "equivalent": null
     },
     {
       "id": "dm-109",
       "file": "src/dmn/model.ts",
       "test": "test/unit/dmn-model.test.ts",
-      "original": "const kinds = [...unknown.values()];",
-      "replacement": "const kinds = [...unknown.values()].reverse();",
+      "original": "const kinds = [...unknown.kept.values()];",
+      "replacement": "const kinds = [...unknown.kept.values()].reverse();",
       "equivalent": null
     },
     {
       "id": "dm-110",
       "file": "src/dmn/model.ts",
       "test": "test/unit/dmn-model.test.ts",
-      "original": "if (entry === undefined) unknown.set(name, { element, count: 1, what });",
-      "replacement": "if (entry === undefined) unknown.set(name, { element, count: 0, what });",
+      "original": "if (entry === undefined) unknown.add(name, { element, count: 1, what });",
+      "replacement": "if (entry === undefined) unknown.add(name, { element, count: 0, what });",
       "equivalent": null
     },
     {

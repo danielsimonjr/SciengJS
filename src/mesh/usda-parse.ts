@@ -4,6 +4,7 @@
  * numbers. A value that the reader does not need is skipped and takes no memory. The parser opens no file: a
  * composition arc rejects, and an asset path is counted only.
  */
+import { WarningKinds } from "../diagnostics.ts";
 import { RenderError, inputError, type RenderErrorCode } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { decodeUsdaString, nextToken, usdaScanner, type UsdaScanner, type UsdaToken } from "./usda-tokens.ts";
@@ -75,6 +76,8 @@ export interface UsdaLayer {
   assets: number;
   /** The types of the skipped prims that can hold a shape, each one time, in the sequence of the file. */
   skippedTypes: string[];
+  /** A warning for prim types outside the list. */
+  skippedSummary?: string;
 }
 
 /** The four counts that have a bound from the facet limit. */
@@ -89,7 +92,7 @@ interface Parser {
   depth: number;
   maxFacets: number;
   used: Record<Budget, number>;
-  skippedTypes: Set<string>;
+  skippedTypes: WarningKinds;
 }
 
 /** The types of the prims that the reader reads. */
@@ -468,7 +471,7 @@ function prim(p: Parser, keyword: UsdaToken, skip: boolean, out: UsdaPrim[]): vo
   expectPunct(p, "{");
   const inModel = !skip && keyword.text === "def" && active;
   const read = inModel && READ_TYPES.includes(type);
-  if (inModel && !read && !QUIET_TYPES.includes(type)) p.skippedTypes.add(type);
+  if (inModel && !read && !QUIET_TYPES.includes(type)) p.skippedTypes.add(type, true);
   const made: UsdaPrim | undefined = !read
     ? undefined
     : {
@@ -514,7 +517,7 @@ export function parseUsda(text: string, maxFacets: number, maxTokens?: number): 
     depth: 0,
     maxFacets,
     used: { points: 0, indices: 0, counts: 0, colours: 0 },
-    skippedTypes: new Set(),
+    skippedTypes: new WarningKinds(),
   };
   const layer: UsdaLayer = { metersPerUnit: 0.01, upAxis: "Y", prims: [], assets: 0, skippedTypes: [] };
   optionalMetadata(p, (key) => {
@@ -539,6 +542,8 @@ export function parseUsda(text: string, maxFacets: number, maxTokens?: number): 
     } else throw unexpected(word, PRIM_EXPECTED);
   }
   layer.assets = p.scan.assets;
-  layer.skippedTypes = [...p.skippedTypes];
+  layer.skippedTypes = [...p.skippedTypes.kept.keys()];
+  const summary = p.skippedTypes.summary();
+  if (summary !== undefined) layer.skippedSummary = summary;
   return layer;
 }

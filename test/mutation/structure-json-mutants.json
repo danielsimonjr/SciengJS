@@ -604,16 +604,16 @@
       "id": "dg-1",
       "file": "src/graph/dot.ts",
       "test": "test/unit/structure-json.test.ts",
-      "original": "if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
-      "replacement": "if (!NO_LAYOUT_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
+      "original": "if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) addWarning(warnings, messageWarning(entry));",
+      "replacement": "if (!NO_LAYOUT_MESSAGE.test(entry.message)) addWarning(warnings, messageWarning(entry));",
       "equivalent": null
     },
     {
       "id": "dg-2",
       "file": "src/graph/dot.ts",
       "test": "test/unit/structure-json.test.ts",
-      "original": "if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
-      "replacement": "if (!TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));",
+      "original": "if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) addWarning(warnings, messageWarning(entry));",
+      "replacement": "if (!TEXT_WIDTH_MESSAGE.test(entry.message)) addWarning(warnings, messageWarning(entry));",
       "equivalent": null
     },
     {

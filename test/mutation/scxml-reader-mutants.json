@@ -532,8 +532,8 @@
       "id": "sr-67",
       "file": "src/scxml/model.ts",
       "test": "test/unit/scxml-model.test.ts",
-      "original": "unknown.set(name, { element: child, count: 1 });",
-      "replacement": "unknown.set(name, { element: child, count: 0 });",
+      "original": "unknown.add(name, { element: child, count: 1 });",
+      "replacement": "unknown.add(name, { element: child, count: 0 });",
       "equivalent": null
     },
     {

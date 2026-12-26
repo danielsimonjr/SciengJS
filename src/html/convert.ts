@@ -1,4 +1,5 @@
 /** The HTML to Markdown converter: parse5 parses the document, and the walk emits GitHub Flavored Markdown. */
+import { addWarning } from "../diagnostics.ts";
 import { parse, type DefaultTreeAdapterMap } from "parse5";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
@@ -433,11 +434,11 @@ function svgAsset(el: Element, ctx: Context): string {
     for (const warning of result.warnings) warnings.add(warning);
   } catch (err) {
     if (!(err instanceof RenderError)) throw err;
-    ctx.warnings.push(`an inline svg is not written: ${err.message}`);
+    addWarning(ctx.warnings, `an inline svg is not written: ${err.message}`);
     return "";
   }
   ctx.counter.count += 1;
-  for (const warning of warnings) ctx.warnings.push(`${name}: ${warning}`);
+  for (const warning of warnings) addWarning(ctx.warnings, `${name}: ${warning}`);
   ctx.assets.push({ name, data: new TextEncoder().encode(svg), mediaType: "image/svg+xml" });
   return `![](${ctx.assetPrefix}${name})`;
 }
@@ -572,7 +573,7 @@ function rawText(node: Node): string {
 function warnOnce(ctx: Context, warning: string): void {
   if (ctx.once.has(warning)) return;
   ctx.once.add(warning);
-  ctx.warnings.push(warning);
+  addWarning(ctx.warnings, warning);
 }
 
 /**
