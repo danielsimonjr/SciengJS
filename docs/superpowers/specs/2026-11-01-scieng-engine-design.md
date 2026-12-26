@@ -4661,3 +4661,9 @@ Each mesh has one model and one base mesh with fixed resolution (section 9.6.1).
 The scene includes a view and a light. The writer omits textures, animation and vertex colours.
 The input limits stay in force. The writer checks block sizes and maxMemoryMb before output allocation.
 A person has yet to check the result in another viewer.
+
+The format check used the IFX loader of `ningfei/u3d` at commit `5c141d9`.
+The loader rejected the provisional version. With version 0, the loader read the files of all ten cases in `test/unit/u3d-render.test.ts`.
+The check read the first mesh and its first diffuse colour in each file.
+The cube of `test/unit/u3d.test.ts` gave 12 faces, 8 positions, 12 normals, two materials and a red first material.
+The writer now uses version 0 for this profile. The check covers the file structure and data only.

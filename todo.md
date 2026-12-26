@@ -1,5 +1,8 @@
 # TODO
 
+- [x] U3D files (issue 266). Ten mesh inputs give a static scene.
+- five-axis (U3D). Speed: one output buffer. Stability: a fixed profile. Reliability: the tests read all triangles of a cube. Security: check the size before allocation. Maintainability: one writer for ten inputs.
+
 - [x] CMMN positions (issue 261). A complete diagram sets the layout.
 - five-axis (CMMN). Speed: one pass over the shapes. Stability: the old layout stays for a file with no diagram. Reliability: a partial diagram gives a warning. Security: each coordinate has a limit. Maintainability: the reader uses the decimal rule of BPMN.
 - [x] PLY files (issue 247). The engine reads ASCII and binary files. It draws a mesh or a point cloud and gives the counts as data.

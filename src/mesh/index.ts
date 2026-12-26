@@ -15,6 +15,7 @@ export { readMeshOptions } from "./backend-glb.ts";
 export { writeStl } from "./stl.ts";
 export { write3mf } from "./threemf.ts";
 export { writeUsda, writeUsdz } from "./usd.ts";
+export { writeU3d } from "./u3d.ts";
 export type { UsdOptions } from "./usd.ts";
 export { writeDxf } from "./dxf.ts";
 export { DFM_DEFAULTS, supportArea, writeDfmReport } from "./dfm.ts";
