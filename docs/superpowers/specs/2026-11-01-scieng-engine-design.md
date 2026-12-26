@@ -68,7 +68,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `modelica` | the Modelica subset of section "Modelica" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
-| `dxf` | one ASCII DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
+| `dxf` | one ASCII or binary DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
 | `dmn` | the DMN XML subset of section "DMN" | json, md | dmn |
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
@@ -2224,7 +2224,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 
 ### DXF
 
-The input type `dxf` draws one 2D drawing from an ASCII DXF text. The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`.
+The input type `dxf` draws one 2D drawing from ASCII DXF text or binary DXF bytes. The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`.
 
 The name `dxf` is also an output format of the mesh stage. The two names do not collide, because a pair has an input type and an output format. The pair `dxf` to `dxf` is not in the table.
 
@@ -2243,7 +2243,25 @@ The owner of the project asked for the feature, so the demand is on record. The 
 - The colour index has nine exact colours. Each other index draws black with one warning.
 - A text shows in the font of the engine, not in the font of the file. The writer ignores the alignment groups of a text.
 - A spline draws as straight lines between its points. The render gives one warning that the curve is approximate.
-- Binary DXF, DWG, dimensions, hatches, 3D entities, line types and attributes are out of scope.
+- DWG, dimensions, hatches, 3D entities, line types and attributes are out of scope.
+
+#### Binary DXF source
+
+The binary source is a `Uint8Array`. Its first 22 bytes are `AutoCAD Binary DXF` and CR, LF, SUB and NUL.
+The first record starts with code 0. In R12 and earlier, a code is one byte. A code of 255 introduces
+a two-byte code. In R13 and later, each code is two bytes. The second byte of the first code is zero
+only for the two-byte form. The reader uses this difference because the version group comes later.
+Numbers are little-endian. The reader checks each value against the bytes that remain.
+
+- Codes 10–59, 110–149, 210–239, 460–469 and 1010–1059 give finite 64-bit floating-point numbers.
+- Codes 60–79, 170–179, 270–289, 370–389, 400–409 and 1060–1070 give signed 16-bit integers.
+- Codes 90–99, 420–429, 440–459 and 1071 give signed 32-bit integers. Codes 160–169 give signed 64-bit integers.
+- Codes 290–299 give a boolean byte. Codes 310–319 and 1004 give a byte count and that many bytes.
+- Text and handle codes give a string with a final NUL. The limit before the NUL is 16384 bytes.
+  Text is UTF-8 for R2007 and later. Earlier versions use Windows-1252. Other code pages are out of scope.
+- An unknown code rejects. The group and drawing limits of the text form apply.
+- A diagnostic of a binary source fault has a zero-based `byteOffset` in place of a line.
+  The message names the byte too. A binary marker in a string rejects: give the file bytes.
 
 #### DXF source
 
