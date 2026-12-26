@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 14
   - **Test-only (only a test reaches them)**: 5
-- **Potentially unused exports**: 150
+- **Potentially unused exports**: 148
   - **Unreferenced anywhere**: 5
-  - **Referenced in their own module**: 145
+  - **Referenced in their own module**: 143
   - **Not classified**: 0
 
 ## Caveats
@@ -117,7 +117,6 @@ No other file imports these names, but their own module uses them.
 - `src/geojson/backend-png.ts`: `render`
 - `src/geojson/collect.ts`: `MapCounts`
 - `src/graph/dot-nesting.ts`: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`, `MODEL_DOT_MAX_NESTING`
-- `src/graph/image.ts`: `ImageRemoval`, `StripResult`
 - `src/html/address.ts`: `BlockedRange`
 - `src/html/backend-md.ts`: `render`
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`

@@ -302,9 +302,15 @@
           "returnedText",
           "returnedError",
           "returnedDiagnostic",
+          "addWarning",
+          "WarningKinds",
+          "addFault",
           "cappedWarnings",
           "withAddedWarnings",
           "cappedDiagnostics"
+        ],
+        "classes": [
+          "WarningKinds"
         ],
         "interfaces": [
           "Diagnostic"
@@ -316,6 +322,8 @@
           "returnedText",
           "returnedError",
           "returnedDiagnostic",
+          "addWarning",
+          "addFault",
           "cappedWarnings",
           "withAddedWarnings",
           "cappedDiagnostics"
@@ -1135,6 +1143,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -2864,6 +2878,7 @@
           {
             "file": "../diagnostics.ts",
             "imports": [
+              "addFault",
               "errorDiagnostic",
               "isSourceFault",
               "warningDiagnostic",
@@ -3964,6 +3979,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "inputError",
@@ -4555,6 +4576,13 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning",
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -7529,6 +7557,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -7815,6 +7849,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -7978,6 +8018,13 @@
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning",
+              "cappedWarnings"
+            ]
+          },
           {
             "file": "./convert.ts",
             "imports": [
@@ -10553,6 +10600,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addFault",
+              "addWarning"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "inputError",
@@ -13094,6 +13148,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -13367,6 +13427,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -15587,6 +15653,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -16867,6 +16939,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addFault",
+              "addWarning"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -17004,6 +17083,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -17413,6 +17498,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -17987,6 +18078,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -19479,6 +19576,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "WarningKinds"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "inputError",
@@ -19667,6 +19770,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -20057,6 +20166,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "addWarning"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [

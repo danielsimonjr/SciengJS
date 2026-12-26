@@ -1,3 +1,4 @@
+import { addWarning, cappedWarnings } from "../diagnostics.ts";
 import { parse, serialize, type DefaultTreeAdapterMap } from "parse5";
 import { checkHtmlDepth, convertHtml, prescanHtmlDepth, isDropped, type AssetCounter } from "./convert.ts";
 import { decodeDataUrl, extensionForMime, isDataUrl, type FetchImage } from "./images.ts";
@@ -113,18 +114,18 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
       const image = decodeDataUrl(url);
       // A download must have an image type, and so must a data URL.
       if (image !== undefined && !image.mime.startsWith("image/")) {
-        warnings.push(`the image ${url} is not saved: the data URL is ${image.mime}, not an image`);
+        addWarning(warnings, `the image ${url} is not saved: the data URL is ${image.mime}, not an image`);
         continue;
       }
       slots.push({ el, index: src.index, outcome: Promise.resolve({ image }) });
     } else if (options.downloadImages) {
       if (!/^https?:\/\//i.test(url)) {
-        warnings.push(`the image ${url} is not downloaded: only http and https images are fetched`);
+        addWarning(warnings, `the image ${url} is not downloaded: only http and https images are fetched`);
         continue;
       }
       const fetchImage = options.fetchImage;
       if (options.allowNetwork !== "tex-bundles,images" || fetchImage === undefined) {
-        warnings.push(`the image ${url} is not downloaded: the network rule does not allow images`);
+        addWarning(warnings, `the image ${url} is not downloaded: the network rule does not allow images`);
         continue;
       }
       const outcome = new Promise<Outcome>((done) => remote.push({ url, fetch: fetchImage, done }));
@@ -140,7 +141,7 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
   });
   for (const slot of slots) {
     const { image: fetched, failure } = await slot.outcome;
-    if (failure !== undefined) warnings.push(`the image ${slot.el.attrs[slot.index]!.value} is not downloaded: ${failure}`);
+    if (failure !== undefined) addWarning(warnings, `the image ${slot.el.attrs[slot.index]!.value} is not downloaded: ${failure}`);
     if (fetched === undefined) continue;
     const extension = extensionForMime(fetched.mime);
     let bytes = fetched.bytes;
@@ -148,7 +149,7 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
     if (extension === "svg") {
       const clean = cleanSvg(bytes);
       if ("failure" in clean) {
-        warnings.push(`the image ${slot.el.attrs[slot.index]!.value} is not saved: ${clean.failure}`);
+        addWarning(warnings, `the image ${slot.el.attrs[slot.index]!.value} is not saved: ${clean.failure}`);
         continue;
       }
       bytes = clean.bytes;
@@ -156,12 +157,12 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
     }
     counter.count += 1;
     const name = `image-${counter.count}.${extension}`;
-    for (const warning of svgWarnings) warnings.push(`${name}: ${warning}`);
+    for (const warning of svgWarnings) addWarning(warnings, `${name}: ${warning}`);
     assets.push({ name, bytes, mime: fetched.mime });
     slot.el.attrs[slot.index] = { name: "src", value: name };
   }
   const converted = convertHtml(serialize(document), { counter });
   const svgAssets: RenderAsset[] = converted.assets.map((a) => ({ name: a.name, bytes: a.data, mime: a.mediaType }));
-  return { markdown: converted.markdown, assets: [...assets, ...svgAssets], warnings: [...warnings, ...converted.warnings] };
+  return { markdown: converted.markdown, assets: [...assets, ...svgAssets], warnings: cappedWarnings([...warnings, ...converted.warnings]) };
 }
 

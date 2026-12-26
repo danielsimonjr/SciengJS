@@ -884,8 +884,8 @@
       "id": "ng-111",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "      if (entry === undefined) ignored.set(kind, { element, count: 1 });",
-      "replacement": "      if (entry === undefined) ignored.set(kind, { element, count: 0 });",
+      "original": "      if (entry === undefined) ignored.add(kind, { element, count: 1 });",
+      "replacement": "      if (entry === undefined) ignored.add(kind, { element, count: 0 });",
       "equivalent": null
     },
     {
@@ -956,16 +956,16 @@
       "id": "ng-120",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
-      "replacement": "const kinds = [...ignored.entries()];",
+      "original": "const kinds = [...ignored.kept.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
+      "replacement": "const kinds = [...ignored.kept.entries()];",
       "equivalent": null
     },
     {
       "id": "ng-121",
       "file": "src/network/model.ts",
       "test": "test/unit/network-graphml.test.ts",
-      "original": "const kinds = [...ignored.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
-      "replacement": "const kinds = [...ignored.entries()].sort((a, b) => b[1].element.offset - a[1].element.offset);",
+      "original": "const kinds = [...ignored.kept.entries()].sort((a, b) => a[1].element.offset - b[1].element.offset);",
+      "replacement": "const kinds = [...ignored.kept.entries()].sort((a, b) => b[1].element.offset - a[1].element.offset);",
       "equivalent": null
     },
     {

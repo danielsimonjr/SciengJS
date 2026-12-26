@@ -2,6 +2,7 @@
  * The reader of the WaveJSON subset of the design section "WaveDrom". The reader takes strict JSON text and gives the
  * rows of a timing diagram. It checks each limit and each value before the layout runs.
  */
+import { addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { readCaption, readConfig, readEdges, readNodes, type WaveCaption, type WaveEdge, type WaveNode } from "./annotations.ts";
@@ -230,7 +231,7 @@ function readSignal(source: Record<string, unknown>, path: string, state: ReadSt
   if (name.length > MAX_TEXT_CHARS) throw limitError(`${path}: name has more than ${MAX_TEXT_CHARS} characters`);
   const owner = `signal ${JSON.stringify(name)} at ${path}`;
   for (const key of Object.keys(source)) {
-    if (!SIGNAL_KEYS.includes(key)) state.warnings.push(`${owner}: the diagram ignores the key ${key}`);
+    if (!SIGNAL_KEYS.includes(key)) addWarning(state.warnings, `${owner}: the diagram ignores the key ${key}`);
   }
 
   const wave: unknown = source.wave ?? "";
@@ -263,7 +264,7 @@ function readSignal(source: Record<string, unknown>, path: string, state: ReadSt
       if (label !== undefined) run.label = label;
     });
     const spare = labels.length - buses.length;
-    if (spare > 0) state.warnings.push(`${owner}: ${spare} ${spare === 1 ? "label of data has" : "labels of data have"} no bus value`);
+    if (spare > 0) addWarning(state.warnings, `${owner}: ${spare} ${spare === 1 ? "label of data has" : "labels of data have"} no bus value`);
   }
   const row: SignalRow = { type: "signal", name, runs, cells: wave.length, period, phase };
   if (source.node !== undefined) {
@@ -316,7 +317,7 @@ export function readWaveJson(source: string): WaveDiagram {
   if (!Array.isArray(signal)) throw inputError("the key signal of the wavedrom source must be a list of rows");
   const state: ReadState = { rows: 0, cells: 0, columns: 1, groupDepth: 0, warnings: [], nodes: new Map() };
   for (const key of Object.keys(parsed)) {
-    if (!TOP_KEYS.includes(key)) state.warnings.push(`the diagram ignores the top-level key ${key}`);
+    if (!TOP_KEYS.includes(key)) addWarning(state.warnings, `the diagram ignores the top-level key ${key}`);
   }
   const rows = readRows(signal, "signal", 0, 0, state);
   const diagram: WaveDiagram = { rows, columns: state.columns, groupDepth: state.groupDepth, warnings: state.warnings };

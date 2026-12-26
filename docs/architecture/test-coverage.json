@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 381,
-    "totalTestFiles": 399,
+    "totalTestFiles": 400,
     "testedCount": 298,
     "untestedCount": 83,
     "coveragePercent": "78.2",
@@ -581,7 +581,8 @@
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-jcamp-render.test.ts",
-      "test/unit/plot-touchstone-render.test.ts"
+      "test/unit/plot-touchstone-render.test.ts",
+      "test/unit/stage-bounds.test.ts"
     ],
     "src/chem/backend-json.ts": [
       "test/unit/chem-sdf-render.test.ts"
@@ -1141,7 +1142,8 @@
       "test/unit/scxml-dot.test.ts"
     ],
     "src/graph/image.ts": [
-      "test/unit/graph-image.test.ts"
+      "test/unit/graph-image.test.ts",
+      "test/unit/stage-bounds.test.ts"
     ],
     "src/graph/index.ts": [],
     "src/graph/structure.ts": [
@@ -2678,6 +2680,7 @@
     ],
     "src/vcd/index.ts": [],
     "src/vcd/reader.ts": [
+      "test/unit/stage-bounds.test.ts",
       "test/unit/vcd-corpus.test.ts",
       "test/unit/vcd-reader.test.ts",
       "test/unit/vcd-sample.test.ts"
@@ -2711,6 +2714,7 @@
     "src/wavedrom/index.ts": [],
     "src/wavedrom/overlay.ts": [],
     "src/wavedrom/reader.ts": [
+      "test/unit/stage-bounds.test.ts",
       "test/unit/vcd-sample.test.ts",
       "test/unit/wavedrom-annotations.test.ts",
       "test/unit/wavedrom-draw.test.ts",
@@ -4951,6 +4955,12 @@
     "test/unit/source-bytes.test.ts": [
       "src/core.ts",
       "src/registry.ts"
+    ],
+    "test/unit/stage-bounds.test.ts": [
+      "src/check/stages.ts",
+      "src/vcd/reader.ts",
+      "src/wavedrom/reader.ts",
+      "src/graph/image.ts"
     ],
     "test/unit/stage-network.test.ts": [
       "src/pairs.ts",

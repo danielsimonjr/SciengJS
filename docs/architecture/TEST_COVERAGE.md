@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 381 |
-| Total Test Files | 399 |
+| Total Test Files | 400 |
 | Source Files with Tests | 298 |
 | Source Files without Tests | 83 |
 | Coverage (raw, direct-import) | **78.2%** |
@@ -229,7 +229,7 @@ The following 83 source files are not directly imported by any test file:
 | `cdf/source.ts` | `cdf-backends.test.ts` |
 | `cdf/time.ts` | `cdf-time.test.ts` |
 | `cdf/values.ts` | `cdf-values.test.ts` |
-| `check/stages.ts` | `cdf-backends.test.ts`, `check-stages.test.ts`, `check.test.ts`, `chem-sdf-render.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `mathml-input.test.ts`, `molecule-json.test.ts`, `newick-backends.test.ts`, `plot-jcamp-render.test.ts`, `plot-touchstone-render.test.ts` |
+| `check/stages.ts` | `cdf-backends.test.ts`, `check-stages.test.ts`, `check.test.ts`, `chem-sdf-render.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `mathml-input.test.ts`, `molecule-json.test.ts`, `newick-backends.test.ts`, `plot-jcamp-render.test.ts`, `plot-touchstone-render.test.ts`, `stage-bounds.test.ts` |
 | `chem/backend-json.ts` | `chem-sdf-render.test.ts` |
 | `chem/backend-pdf.ts` | `chem-render.test.ts`, `chem-sdf-render.test.ts` |
 | `chem/backend-png.ts` | `chem-render.test.ts`, `chem-sdf-render.test.ts` |
@@ -295,7 +295,7 @@ The following 83 source files are not directly imported by any test file:
 | `graph/backend-svg.ts` | `graph-svg-backend.test.ts`, `structure-json.test.ts` |
 | `graph/dot-nesting.ts` | `graph-dot-nesting.test.ts` |
 | `graph/dot.ts` | `dmn-dot.test.ts`, `graph-corpus.test.ts`, `graph-dot-nesting.test.ts`, `graph-dot.test.ts`, `graph-network.test.ts`, `graph-nop-state.test.ts`, `graph-svg-backend.test.ts`, `mermaid-class.test.ts`, `mermaid-state.test.ts`, `mermaid-xml.test.ts`, `network-backends.test.ts`, `raster-warnings.test.ts`, `scxml-dot.test.ts` |
-| `graph/image.ts` | `graph-image.test.ts` |
+| `graph/image.ts` | `graph-image.test.ts`, `stage-bounds.test.ts` |
 | `graph/structure.ts` | `structure-write.test.ts` |
 | `graph/text.ts` | `graph-svg-backend.test.ts` |
 | `html/address.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
@@ -480,14 +480,14 @@ The following 83 source files are not directly imported by any test file:
 | `vcd/backend-json.ts` | `vcd-backends.test.ts` |
 | `vcd/backend-pdf.ts` | `vcd-backends.test.ts` |
 | `vcd/backend-svg.ts` | `vcd-backends.test.ts` |
-| `vcd/reader.ts` | `vcd-corpus.test.ts`, `vcd-reader.test.ts`, `vcd-sample.test.ts` |
+| `vcd/reader.ts` | `stage-bounds.test.ts`, `vcd-corpus.test.ts`, `vcd-reader.test.ts`, `vcd-sample.test.ts` |
 | `vcd/render.ts` | `vcd-backends.test.ts`, `vcd-corpus.test.ts` |
 | `vcd/sample.ts` | `vcd-corpus.test.ts`, `vcd-sample.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `sarif.test.ts`, `version.test.ts` |
 | `wavedrom/annotations.ts` | `wavedrom-annotations.test.ts` |
 | `wavedrom/backend-pdf.ts` | `wavedrom-backends.test.ts` |
 | `wavedrom/draw.ts` | `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts` |
-| `wavedrom/reader.ts` | `vcd-sample.test.ts`, `wavedrom-annotations.test.ts`, `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts`, `wavedrom-reader.test.ts` |
+| `wavedrom/reader.ts` | `stage-bounds.test.ts`, `vcd-sample.test.ts`, `wavedrom-annotations.test.ts`, `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts`, `wavedrom-reader.test.ts` |
 | `wavedrom/render.ts` | `wavedrom-backends.test.ts`, `wavedrom-corpus.test.ts`, `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts` |
 | `worker/heap-flags.ts` | `worker-heap-flags.test.ts` |
 | `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `cmmn-structure.test.ts`, `dmn-corpus.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm-reach.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `mesh-usd.test.ts`, `network-structure.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `plot-pdf.test.ts`, `scxml-structure.test.ts`, `stage-network.test.ts`, `structure-json.test.ts`, `svg-stage-png.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts`, `worker-reap.test.ts` |
@@ -838,6 +838,7 @@ The following 83 source files are not directly imported by any test file:
 | `unit/scxml-model.test.ts` | 1 files |
 | `unit/scxml-structure.test.ts` | 4 files |
 | `unit/source-bytes.test.ts` | 2 files |
+| `unit/stage-bounds.test.ts` | 4 files |
 | `unit/stage-network.test.ts` | 3 files |
 | `unit/structure-json.test.ts` | 12 files |
 | `unit/structure-write.test.ts` | 9 files |

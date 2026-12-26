@@ -3,6 +3,7 @@
  * foot and the config. The design sections "WaveDrom nodes and edges" and "WaveDrom head, foot and config" give the
  * rules. Each function checks its limits and its values before the layout runs.
  */
+import { addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 
 /** The most edges of a diagram. */
@@ -156,7 +157,7 @@ const CAPTION_KEYS: readonly string[] = ["text", "tick", "tock", "every"];
 export function readCaption(value: unknown, key: string, warnings: string[]): WaveCaption {
   if (!isRecord(value)) throw inputError(`the key ${key} of the wavedrom source must be an object`);
   for (const name of Object.keys(value)) {
-    if (!CAPTION_KEYS.includes(name)) warnings.push(`the diagram ignores the key ${name} of ${key}`);
+    if (!CAPTION_KEYS.includes(name)) addWarning(warnings, `the diagram ignores the key ${name} of ${key}`);
   }
   const text: unknown = value.text ?? "";
   if (Array.isArray(text)) throw new RenderError("E_UNSUPPORTED", `${key}.text is a JsonML array; the reader reads only plain text`);
@@ -180,7 +181,7 @@ export function readCaption(value: unknown, key: string, warnings: string[]): Wa
 export function readConfig(value: unknown, warnings: string[]): number | undefined {
   if (!isRecord(value)) throw inputError("the key config of the wavedrom source must be an object");
   for (const name of Object.keys(value)) {
-    if (name !== "hscale") warnings.push(`the diagram ignores the key ${name} of config`);
+    if (name !== "hscale") addWarning(warnings, `the diagram ignores the key ${name} of config`);
   }
   if (value.hscale === undefined) return undefined;
   if (!isWholeIn(value.hscale, 1, MAX_HSCALE)) throw inputError(`config.hscale must be a whole number from 1 to ${MAX_HSCALE}`);

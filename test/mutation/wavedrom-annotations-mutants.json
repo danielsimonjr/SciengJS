@@ -644,8 +644,8 @@
       "id": "wa-81",
       "file": "src/wavedrom/annotations.ts",
       "test": "test/unit/wavedrom-annotations.test.ts",
-      "original": "if (!CAPTION_KEYS.includes(name)) warnings.push",
-      "replacement": "if (CAPTION_KEYS.includes(name)) warnings.push",
+      "original": "if (!CAPTION_KEYS.includes(name)) addWarning(warnings,",
+      "replacement": "if (CAPTION_KEYS.includes(name)) addWarning(warnings,",
       "equivalent": null
     },
     {
@@ -772,8 +772,8 @@
       "id": "wa-97",
       "file": "src/wavedrom/annotations.ts",
       "test": "test/unit/wavedrom-annotations.test.ts",
-      "original": "if (name !== \"hscale\") warnings.push",
-      "replacement": "if (name === \"hscale\") warnings.push",
+      "original": "if (name !== \"hscale\") addWarning(warnings,",
+      "replacement": "if (name === \"hscale\") addWarning(warnings,",
       "equivalent": null
     },
     {

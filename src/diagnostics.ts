@@ -157,6 +157,46 @@ const COUNT_LINE = /^(\d+) more (?:warnings are|warning is) not shown$/;
 /** The text of the count line for n removed warnings. */
 const countText = (n: number): string => (n === 1 ? "1 more warning is not shown" : `${n} more warnings are not shown`);
 
+/** Adds one stage warning. Keep the 101st text until there is a 102nd, as at the API boundary. */
+export function addWarning(warnings: string[], message: string | (() => string)): void {
+  if (warnings.length <= MAX_RETURNED_WARNINGS) {
+    warnings.push(typeof message === "string" ? message : message());
+    return;
+  }
+  const last = warnings[MAX_RETURNED_WARNINGS]!;
+  const count = COUNT_LINE.exec(last);
+  warnings[MAX_RETURNED_WARNINGS] = countText(count === null ? 2 : Number(count[1]) + 1);
+}
+
+/** The first names of an open set of warning kinds. Count occurrences beyond the limit without storing more names. */
+export class WarningKinds<T = true> {
+  /** The first names and the data for their warnings. */
+  readonly kept = new Map<string, T>();
+  private omitted = 0;
+
+  /** Keep the data for a new name if there is room. */
+  add(name: string, value: T): void {
+    if (this.kept.has(name)) return;
+    if (this.kept.size < MAX_RETURNED_WARNINGS) this.kept.set(name, value);
+    else this.omitted += 1;
+  }
+
+  /** The count of occurrences of names outside the map, if any. */
+  summary(): string | undefined {
+    if (this.omitted === 0) return undefined;
+    return this.omitted === 1 ? "1 more occurrence of another kind is not shown" : `${this.omitted} more occurrences of other kinds are not shown`;
+  }
+}
+
+/** The most source errors a check collects before it stops with a limit error. */
+const MAX_CHECK_ERRORS = 100;
+
+/** Collect one fault of a reader that can continue after an error. */
+export function addFault<T>(faults: T[], fault: T): void {
+  if (faults.length >= MAX_CHECK_ERRORS) throw new RenderError("E_LIMIT", `the check stopped after ${MAX_CHECK_ERRORS} errors`);
+  faults.push(fault);
+}
+
 /**
  * Caps the warnings of a list. A count line of an earlier cap is not a warning: its number adds to the count, and the
  * line goes away. A list with MAX_RETURNED_WARNINGS + 1 warnings or fewer and no count line does not change: a count in

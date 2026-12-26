@@ -556,7 +556,7 @@
       "id": "mf-70",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "      foreign.add(element.namespace);\n      return true;",
+      "original": "      foreign.add(element.namespace, true);\n      return true;",
       "replacement": "      return true;",
       "equivalent": null
     },
@@ -564,24 +564,24 @@
       "id": "mf-71",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "      foreign.add(element.namespace);\n      return true;",
-      "replacement": "      foreign.add(element.namespace);\n      return false;",
+      "original": "      foreign.add(element.namespace, true);\n      return true;",
+      "replacement": "      foreign.add(element.namespace, true);\n      return false;",
       "equivalent": null
     },
     {
       "id": "mf-72",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);",
-      "replacement": "if (attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);",
+      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);",
+      "replacement": "if (attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);",
       "equivalent": null
     },
     {
       "id": "mf-73",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace);",
-      "replacement": "if (attribute.namespace !== \"\") foreign.add(attribute.namespace);",
+      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);",
+      "replacement": "if (attribute.namespace !== \"\") foreign.add(attribute.namespace, true);",
       "equivalent": null
     },
     {
@@ -1308,8 +1308,8 @@
       "id": "mf-164",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "  const warnings = [...document.warnings];\n  for (const namespace of foreign) {",
-      "replacement": "  const warnings: string[] = [];\n  for (const namespace of foreign) {",
+      "original": "  const warnings = [...document.warnings];\n  for (const namespace of foreign.kept.keys()) {",
+      "replacement": "  const warnings: string[] = [];\n  for (const namespace of foreign.kept.keys()) {",
       "equivalent": null
     },
     {
