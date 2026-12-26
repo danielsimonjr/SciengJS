@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1037,
+  "totalFiles": 1040,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 392,
     "test-only": 5,
     "orphan": 14,
-    "test": 577,
+    "test": 580,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 411,
-    "tests": 577
+    "tests": 580
   },
   "byPackage": {
-    "(root)": 645,
+    "(root)": 648,
     "@danielsimonjr/sciengjs": 392
   },
   "files": [
@@ -5795,6 +5795,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 166
+    },
+    {
+      "file": "test/unit/model-inventory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 88
+    },
+    {
+      "file": "test/unit/model-plan.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 102
+    },
+    {
+      "file": "test/unit/model-release.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 33
     },
     {
       "file": "test/unit/modelica-backends.test.ts",

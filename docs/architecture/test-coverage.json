@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 410,
-    "totalTestFiles": 428,
+    "totalTestFiles": 431,
     "testedCount": 317,
     "untestedCount": 93,
     "coveragePercent": "77.3",
@@ -762,6 +762,7 @@
       "test/unit/mesh-large.test.ts",
       "test/unit/mesh-ply-render.test.ts",
       "test/unit/mesh-prc-render.test.ts",
+      "test/unit/model-release.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/nesting.test.ts",
@@ -813,6 +814,7 @@
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/model-inventory.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
@@ -1770,6 +1772,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-ply.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/model-inventory.test.ts",
       "test/unit/obj-3mf-render.test.ts",
       "test/unit/usd-source-render.test.ts"
     ],
@@ -2259,6 +2262,7 @@
       "test/unit/mesh-file-drawing.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/model-inventory.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/obj-3mf-render.test.ts",
@@ -2377,6 +2381,7 @@
       "test/unit/mesh-units.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
+      "test/unit/model-inventory.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
@@ -2582,6 +2587,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-ply-render.test.ts",
       "test/unit/mesh-prc-render.test.ts",
+      "test/unit/model-inventory.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/nesting.test.ts",
@@ -2875,6 +2881,8 @@
       "test/unit/mesh-ply-render.test.ts",
       "test/unit/mesh-prc-render.test.ts",
       "test/unit/mesh-usd.test.ts",
+      "test/unit/model-inventory.test.ts",
+      "test/unit/model-release.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
@@ -4838,6 +4846,19 @@
     "test/unit/mesh-zip.test.ts": [
       "src/mesh/threemf.ts",
       "src/mesh/zip.ts"
+    ],
+    "test/unit/model-inventory.test.ts": [
+      "src/core.ts",
+      "src/mesh/read-ply.ts",
+      "src/registry.ts",
+      "src/pairs.ts",
+      "src/structure/schemas.ts",
+      "src/types.ts"
+    ],
+    "test/unit/model-plan.test.ts": [],
+    "test/unit/model-release.test.ts": [
+      "src/config.ts",
+      "src/types.ts"
     ],
     "test/unit/modelica-backends.test.ts": [
       "src/index.ts",
