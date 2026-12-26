@@ -172,8 +172,8 @@
       "id": "uw-26",
       "file": "src/check/stages.ts",
       "test": "test/unit/usd-source-render.test.ts",
-      "original": "cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource };",
-      "replacement": "cdf: checkCdfSource, usdz: checkFitsSource, ply: checkPlySource, las: checkLasSource };",
+      "original": "cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };",
+      "replacement": "cdf: checkCdfSource, usdz: checkFitsSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };",
       "equivalent": null
     }
   ]

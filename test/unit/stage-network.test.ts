@@ -108,6 +108,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   cdf: () => bytes("cdf/scalar.cdf"),
   ply: () => bytes("ply/tetrahedron.ply"),
   las: () => bytes("las/tile.las"),
+  dicom: () => bytes("dicom/grey.dcm"),
   cad: () => text("cad/plate-bore.json"),
   xyz: () => text("molecule/water.xyz"),
   pdb: () => text("molecule/peptide.pdb"),

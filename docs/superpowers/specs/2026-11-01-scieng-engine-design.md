@@ -4581,3 +4581,30 @@ The reader does not interpret the coordinate system.
 - The option `color` is `class` (default), `elevation` or `rgb`.
   The first gives a fixed colour per class. Elevation goes from blue to red over the Z bounds.
   The last needs the stored colour of format 2, 3, 7 or 8.
+### DICOM image previews
+
+This preview is not a diagnostic image. The input `dicom` is the bytes of one Part 10 file.
+The file must have the 128-byte preamble, DICM and the transfer syntax UID in file meta information.
+The reader accepts implicit VR little endian, explicit VR in either byte order and DICOM RLE.
+It rejects JPEG transfer syntaxes and directory files. It skips sequences with a defined or an
+undefined length. It checks the bounds of items, delimiters and elements.
+The limits are 32 levels, 100000 elements and items, and 10000 frames.
+The limits of source bytes and worker time apply. The decoded data of all frames has a limit
+of 64 MiB. Before allocation the image stage checks 32 bytes per pixel against `maxMemoryMb`.
+
+- A grey image uses MONOCHROME1 or MONOCHROME2, with 8 or 16 bits per sample.
+  The stored value can be signed. The reader applies the rescale slope and intercept.
+  It uses the first centre and width of the file with the DICOM LINEAR rule.
+  With no window it uses the range of the stored bits after rescale.
+  The options `windowCenter` and `windowWidth` together replace the window. Width is at least 1.
+- RGB uses 8 bits per sample and planar configuration 0 or 1. It takes no window.
+  For RLE each frame has one fragment. The basic offset table is empty or names each fragment.
+  The reader checks each segment against its sample count before it writes a pixel.
+- The image outputs are `png`, `webp` and `jpeg`. The option `frame` counts from 1 and defaults to 1.
+  The last two outputs also take `quality` and use the browser with the PNG bytes only.
+- The `json` output takes no option. The `dicom` schema gives the transfer syntax,
+  rows, columns, frame count and photometric interpretation. The only other fields are samples per pixel, bits allocated,
+  bits stored, pixel representation and planar configuration. No text from other tags is copied.
+  No error or warning gives a tag value. The reader opens no path or URL.
+  Identifiers in the pixels stay visible. The check reads the same metadata and checks
+  each frame, including the RLE data, with no image output.

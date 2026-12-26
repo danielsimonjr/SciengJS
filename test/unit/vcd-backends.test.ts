@@ -235,7 +235,7 @@ describe("vcd to json", () => {
   test("the schema file is the schema of the package", () => {
     const file = JSON.parse(readFileSync(join(import.meta.dir, "..", "..", "src", "structure", "schemas", "waveform.schema.json"), "utf8")) as Schema;
     expect(schema).toEqual(file);
-    expect(Object.keys(STRUCTURE_SCHEMAS)).toEqual(["graph", "sequence", "plot", "solid", "tree", "records", "waveform", "fits", "cdf", "las", "map", "decision", "molecule", "drawing"]);
+    expect(Object.keys(STRUCTURE_SCHEMAS)).toEqual(["graph", "sequence", "plot", "solid", "tree", "records", "waveform", "fits", "cdf", "las", "dicom", "map", "decision", "molecule", "drawing"]);
   });
 
   test("gives the timescale, the scope tree, the variables, the window and the signals", async () => {

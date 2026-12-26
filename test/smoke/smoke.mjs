@@ -91,6 +91,7 @@ try {
   copyFileSync(join(repo, "test", "corpus", "cmmndi", "layout.cmmn"), join(app, "layout.cmmn"));
   copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
   copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
+  copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -481,6 +482,10 @@ lasView.setUint32(107, 1, true);
 for (const at of [131, 139, 147]) lasView.setFloat64(at, 1, true);
 const lasOutput = await render({ type: "las", source: las, format: "json" }, {});
 if (JSON.parse(new TextDecoder().decode(lasOutput.bytes)).pointCount !== 1) throw new Error("the LAS point count is wrong");
+const dicomSource = new Uint8Array(readFileSync(new URL("./grey.dcm", import.meta.url)));
+const dicomOut = await render({ type: "dicom", source: dicomSource, format: "json" }, {});
+const dicomJson = new TextDecoder().decode(dicomOut.bytes);
+if (JSON.parse(dicomJson).columns !== 2 || dicomJson.includes("PRIVATE")) throw new Error("incorrect DICOM header");
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
@@ -611,7 +616,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 92) throw new Error("capabilities must report 92 webp and jpeg pairs, got " + images.length);
+if (images.length !== 2 * caps.filter(c => c.format === "png").length) throw new Error("capabilities must report webp and jpeg for each png source, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

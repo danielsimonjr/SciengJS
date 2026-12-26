@@ -397,7 +397,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -569,4 +569,20 @@ export interface LasStructure extends LasHeader {
   schema: "las";
   version: typeof STRUCTURE_VERSION;
   source: "las";
+}
+/** The permitted image tags of a DICOM preview. No demographic or free text field is permitted. */
+export interface DicomStructure {
+  schema: "dicom";
+  version: typeof STRUCTURE_VERSION;
+  source: "dicom";
+  transferSyntax: string;
+  rows: number;
+  columns: number;
+  frames: number;
+  photometric: "MONOCHROME1" | "MONOCHROME2" | "RGB";
+  samplesPerPixel: number;
+  bitsAllocated: number;
+  bitsStored: number;
+  pixelRepresentation: number;
+  planarConfiguration?: number;
 }

@@ -43,6 +43,7 @@ export {
   type CdfEntryStructure,
   type LasHeader,
   type LasStructure,
+  type DicomStructure,
   type CdfStructure,
   type CdfVariableStructure,
   type GraphStructure,
