@@ -265,6 +265,15 @@
       "render",
       "renderCmmnSvg"
     ],
+    "dataset": [
+      "renderDataset"
+    ],
+    "dicom": [
+      "MAX_FRAMES",
+      "imagePixels",
+      "readDicom",
+      "render"
+    ],
     "dmn": [
       "CELL_CAP",
       "CELL_LINES",
@@ -380,6 +389,8 @@
       "CheckRequest",
       "CheckResult",
       "DIAGNOSTIC_CODES",
+      "DatasetAttribute",
+      "DatasetStructure",
       "DecisionEdge",
       "DecisionInput",
       "DecisionNode",
@@ -390,6 +401,7 @@
       "Diagnostic",
       "DiagnosticCode",
       "DiagnosticSeverity",
+      "DicomStructure",
       "DrawingBox",
       "DrawingKindCount",
       "DrawingLayer",
@@ -536,7 +548,8 @@
       "renderFitsPng",
       "renderTable",
       "stretchOf",
-      "writeGreyPng"
+      "writeGreyPng",
+      "writeRgbPng"
     ],
     "geojson": [
       "EARTH_RADIUS_KM",
@@ -624,6 +637,18 @@
       "sourceText",
       "stripImageAttributes",
       "svgDocumentToPng"
+    ],
+    "hdf5": [
+      "Bytes",
+      "HdfFile",
+      "bad",
+      "bounded",
+      "numeric",
+      "product",
+      "readHdf5",
+      "render",
+      "storage",
+      "unsupported"
     ],
     "html": [
       "BLOCKED_IPV4",
@@ -1061,6 +1086,10 @@
       "unitCylinder",
       "unitSphere",
       "unknownElementWarnings"
+    ],
+    "netcdf": [
+      "readNetcdf",
+      "render"
     ],
     "network": [
       "EDGE_DIRECTIONS",
