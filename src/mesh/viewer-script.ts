@@ -158,6 +158,11 @@ try {
       try {
         const model = gltf.scene;
         model.traverse(function (object) {
+          if (object.isPoints) {
+            object.material.sizeAttenuation = false;
+            object.material.size = 3;
+            return;
+          }
           if (!object.isMesh) return;
           if (!object.geometry.attributes.normal) object.geometry.computeVertexNormals();
           const materials = Array.isArray(object.material) ? object.material : [object.material];

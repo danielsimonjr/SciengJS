@@ -74,6 +74,7 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
 | `fits` | a table of a FITS file, see section "FITS table" | svg, html | plot |
 | `fits` | a table of a FITS file | pdf | browser |
+| `las` | a LAS tile, see section "LAS point clouds" | html, png, webp, jpeg, glb, json | mesh, browser |
 | `cdf` | a CDF file of version 3, see section "CDF" | svg, png, pdf, html, json | cdf, plot |
 | `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
 | `graphml`, `gexf` | the same sources | pdf | browser |
@@ -107,13 +108,13 @@ export type InputType =
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "las" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits and cdf
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits, cdf and las
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -277,6 +278,7 @@ A reader stops at its first fault, or it continues and reports each fault. This 
 | `stl`, `glb`, `obj`, `3mf` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `usda`, `usdz` | The USD text reader, with the checks of each mesh. For `usdz`, the archive reader runs first. The check draws nothing. | One. The reader stops at the first fault. | A fault of an output, for example a mesh that is not a closed solid for `dxf`. |
 | `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
+| `las` | The header and record sizes. | One. The reader stops at the first fault. | A fault of a point. |
 | `cdf` | The record reader, with the offset checks and the index of each variable. The reader reads no value. | One. The reader stops at the first fault. | A fault of a plot option, and a fault in compressed data. |
 
 #### Diagnostics of a render
@@ -356,13 +358,13 @@ The output format `json` gives the parsed source as data. A caller reads the nod
 
 The `json` output and the `./schemas/*` exports are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The label stays until the owner removes it, after the universal model decides the future form of the output.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `las`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The thirteen schemas
+#### The fourteen schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -376,13 +378,14 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `records` | `sdf` | `records`, each with its data fields |
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`, see section "FITS structure output" |
+| `las` | `las` | The tile header, see section "LAS point clouds" |
 | `cdf` | `cdf` | `format`, `attributes` and `variables`, see section "CDF structure output" |
 | `map` | `geojson`, `wkt`, `gpx` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 | `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
 | `drawing` | `dxf` | `units`, `layers`, `blocks`, `entities`, `skipped` and `bounds` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the thirteen schemas, and the object `STRUCTURE_SCHEMAS` with the thirteen schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the fourteen schemas, and the object `STRUCTURE_SCHEMAS` with the fourteen schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
@@ -516,7 +519,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map` or `decision` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `map` or `decision` |
 
 ## Stages
 
@@ -4495,3 +4498,43 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 ## Licence
 
 The engine and the adapter are MIT. The borrowed engines, the TeX packages and the fonts keep their licences, listed in "Stages" and "tex". No part with the GPL as its only licence is in the engine package or in a TeX bundle.
+
+### PLY files
+
+The `ply` input takes bytes. The header of PLY 1.0 gives the order of the elements and their properties.
+The reader accepts ASCII and binary data in both byte orders. It reads the vertex positions (x, y, z),
+optional normals (nx, ny, nz) and optional RGB colours (red, green, blue as unsigned bytes).
+It checks each face index and makes a fan of triangles from each polygon. Other properties and
+elements give a warning. The reader opens no file and makes no network request.
+
+The header limit is 64 KiB, with at most 64 elements and 256 properties per element.
+The limit of vertices and the separate limit of triangles are each `maxCadFacets`.
+Each list has at most 65536 items. Before allocation the reader checks the minimum data size
+and the memory limit. The worker time and input byte limits apply. No list can hold another list.
+
+A mesh goes to `glb`, `html`, `png`, `webp`, `jpeg`, `stl`, `svg` and `pdf` with the options of the
+same 3MF pair. A file with no faces is a point cloud. It goes to `glb`, `html` and `png`.
+A point cloud has a glTF POINTS primitive with no indices. For both kinds of geometry, glTF
+uses COLOR_0 with linear RGB values. The viewer draws each point at a fixed pixel size.
+The `json` output of both kinds gives the counts of the elements and the triangle count.
+The check reads the complete file. The check and `json` take no options.
+
+### LAS point clouds
+
+The input type `las` takes bytes of a small tile. The limits of the source and the worker apply.
+The reader accepts LAS 1.2 to 1.4, point formats 0 to 3, and formats 6 to 8 of LAS 1.4.
+It rejects compression, waveform formats and an empty cloud. It checks the header and record
+boundaries before it reads points. It skips the contents of variable length records.
+The reader does not interpret the coordinate system.
+
+- The check and the `json` output read the header and check the file layout. The `las`
+  schema gives the version of LAS, point format, record size, count, offset of the point data,
+  scale, coordinate offset and bounds. It takes no option.
+- The `glb` output and the viewer of `html`, `png`, `webp` and `jpeg` use points.
+  A point has the coordinates of the file after scale and offset. The image options of STL apply.
+- The option `maxPoints` is a whole number from 1 to 1000000. The default is 100000.
+  For N points and a limit M, read point zero and then each ceil(N/M) points.
+  The reader warns of a reduction. It checks the memory for positions and colours before allocation.
+- The option `color` is `class` (default), `elevation` or `rgb`.
+  The first gives a fixed colour per class. Elevation goes from blue to red over the Z bounds.
+  The last needs the stored colour of format 2, 3, 7 or 8.

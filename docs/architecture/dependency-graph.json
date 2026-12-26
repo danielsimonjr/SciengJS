@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 968,
+    "totalFiles": 980,
     "totalModules": 3,
-    "totalExports": 3046
+    "totalExports": 3062
   },
   "modules": {
     "tools": {
@@ -2911,6 +2911,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/cdf/records.ts",
             "imports": [
               "*"
@@ -2919,6 +2926,13 @@
           },
           {
             "file": "src/mesh/usdz-read.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-ply.ts",
             "imports": [
               "*"
             ],
@@ -7408,6 +7422,8 @@
               "FitsUnitStructure",
               "CdfAttributeStructure",
               "CdfEntryStructure",
+              "LasHeader",
+              "LasStructure",
               "CdfStructure",
               "CdfVariableStructure",
               "GraphStructure",
@@ -7517,6 +7533,8 @@
           "FitsUnitStructure",
           "CdfAttributeStructure",
           "CdfEntryStructure",
+          "LasHeader",
+          "LasStructure",
           "CdfStructure",
           "CdfVariableStructure",
           "GraphStructure",
@@ -9933,6 +9951,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "lasPoints"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/read-3mf.ts",
             "imports": [
               "read3mf"
@@ -9943,6 +9968,13 @@
             "file": "src/mesh/read-glb.ts",
             "imports": [
               "readGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-ply.ts",
+            "imports": [
+              "readPlyRequest"
             ],
             "typeOnly": false
           },
@@ -10086,6 +10118,51 @@
           "render"
         ]
       },
+      "src/mesh/backend-las.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "STRUCTURE_VERSION"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "lasHeader"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
       "src/mesh/backend-pdf.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -10157,6 +10234,39 @@
         ],
         "exports": [
           "cadDrawingSvg",
+          "render"
+        ]
+      },
+      "src/mesh/backend-ply.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readPlyRequest",
           "render"
         ]
       },
@@ -10868,6 +10978,14 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "readPly",
+              "PlyFile"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/read-3mf.ts",
             "imports": [
               "read3mf"
@@ -11062,6 +11180,8 @@
           "readStl",
           "readGlb",
           "readObj",
+          "readPly",
+          "PlyFile",
           "read3mf",
           "readUsda",
           "UsdaResult",
@@ -11108,6 +11228,39 @@
           "cad",
           "solidNodes",
           "molecule"
+        ]
+      },
+      "src/mesh/las.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/types.ts",
+            "imports": [
+              "LasHeader"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "lasHeader",
+          "lasPoints"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -11295,6 +11448,30 @@
           "OBJ_MATERIAL_WARNING",
           "OBJ_LINES_WARNING",
           "readObj"
+        ]
+      },
+      "src/mesh/read-ply.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "PlyFile",
+          "readPly"
         ]
       },
       "src/mesh/read-stl.ts": {
@@ -14220,6 +14397,14 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/cdf/figure.ts",
             "imports": [
               "CDF_TIMES",
@@ -15539,7 +15724,9 @@
           "DrawingLayer",
           "DrawingBox",
           "DrawingKindCount",
-          "DrawingStructure"
+          "DrawingStructure",
+          "LasHeader",
+          "LasStructure"
         ]
       },
       "src/structure/write.ts": {
@@ -18747,6 +18934,22 @@
         ],
         "exports": []
       },
+      "test/corpus/regenerate-las.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/las.ts",
+            "imports": [
+              "tile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/corpus/regenerate-maps.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -19139,6 +19342,14 @@
             "typeOnly": false
           }
         ],
+        "exports": []
+      },
+      "test/corpus/regenerate-ply-files.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [],
         "exports": []
       },
       "test/corpus/regenerate-scxml.ts": {
@@ -19996,6 +20207,56 @@
               "inspectPdf",
               "pathOperatorCount",
               "textOperatorCount"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/las-images.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeThreeAssetsFolder",
+              "makeScratch",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/image-size.ts",
+            "imports": [
+              "jpegSize",
+              "pngSize",
+              "webpSize"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/las.ts",
+            "imports": [
+              "tile"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
             ],
             "typeOnly": false
           }
@@ -22561,6 +22822,14 @@
           "Schema",
           "validate",
           "undeclaredFields"
+        ]
+      },
+      "test/support/las.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "tile"
         ]
       },
       "test/support/limits.ts": {
@@ -29594,6 +29863,75 @@
         ],
         "exports": []
       },
+      "test/unit/las.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/check/stages.ts",
+            "imports": [
+              "checkSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "lasPoints",
+              "lasHeader"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/structure/schemas.ts",
+            "imports": [
+              "STRUCTURE_SCHEMAS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "validate",
+              "Schema"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/las.ts",
+            "imports": [
+              "tile"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/markdown-document.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -32282,6 +32620,43 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-ply-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "check",
+              "render"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-ply.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "readPly"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-png-order.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -32355,6 +32730,29 @@
             "file": "test/support/limits.ts",
             "imports": [
               "LIMITS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-points.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/glb.ts",
+            "imports": [
+              "writeGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "estimateGlbBytes"
             ],
             "typeOnly": false
           }
@@ -39467,33 +39865,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 968,
-    "totalSourceFiles": 968,
+    "totalTypeScriptFiles": 980,
+    "totalSourceFiles": 980,
     "totalModules": 3,
-    "totalLinesOfCode": 144052,
-    "totalExports": 3046,
-    "entryRoots": 362,
-    "reachableFiles": 363,
+    "totalLinesOfCode": 144878,
+    "totalExports": 3062,
+    "entryRoots": 366,
+    "reachableFiles": 367,
     "dormantFiles": 18,
     "orphanedFiles": 18,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
-    "typeOnlyCircularDeps": 3,
-    "totalTypeOnlyImports": 373,
+    "typeOnlyCircularDeps": 4,
+    "totalTypeOnlyImports": 378,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 150,
+    "unusedExportsCount": 152,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 2,
     "runtimeFilesInCycles": 0,
-    "typeOnlyFilesInCycles": 5,
+    "typeOnlyFilesInCycles": 7,
     "totalClasses": 13,
-    "totalInterfaces": 503,
-    "totalFunctions": 1068,
+    "totalInterfaces": 506,
+    "totalFunctions": 1075,
     "totalTypeGuards": 24,
     "totalEnums": 0,
-    "totalConstants": 486,
-    "totalReExports": 849
+    "totalConstants": 488,
+    "totalReExports": 853
   },
   "reachability": {
     "roots": [
@@ -39690,7 +40088,9 @@
       "src/mesh/backend-glb.ts",
       "src/mesh/backend-html.ts",
       "src/mesh/backend-json.ts",
+      "src/mesh/backend-las.ts",
       "src/mesh/backend-pdf.ts",
+      "src/mesh/backend-ply.ts",
       "src/mesh/backend-png.ts",
       "src/mesh/backend-stl.ts",
       "src/mesh/backend-svg.ts",
@@ -39708,11 +40108,13 @@
       "src/mesh/glb.ts",
       "src/mesh/grow.ts",
       "src/mesh/holes.ts",
+      "src/mesh/las.ts",
       "src/mesh/part-frame.ts",
       "src/mesh/pinned-three.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/read-glb.ts",
       "src/mesh/read-obj.ts",
+      "src/mesh/read-ply.ts",
       "src/mesh/read-stl.ts",
       "src/mesh/read-usd.ts",
       "src/mesh/read.ts",
@@ -39860,7 +40262,7 @@
       "src/worker/wasm-limit.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 363,
+    "reachableCount": 367,
     "dormantCount": 18,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

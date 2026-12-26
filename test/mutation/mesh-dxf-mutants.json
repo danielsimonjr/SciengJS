@@ -60,8 +60,8 @@
    "id": "dxf-8",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dxf.test.ts",
-   "original": "meshes.some((mesh) => mesh.faces.some(",
-   "replacement": "meshes.every((mesh) => mesh.faces.some(",
+   "original": "meshes.some((mesh) => mesh.colors !== undefined || mesh.faces.some(",
+   "replacement": "meshes.every((mesh) => mesh.colors !== undefined || mesh.faces.some(",
    "equivalent": null
   },
   {

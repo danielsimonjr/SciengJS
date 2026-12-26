@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
- * The package ships the same thirteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.
+ * The package ships the same fourteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the thirteen schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the fourteen schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -380,7 +380,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -532,4 +532,24 @@ export interface DrawingStructure {
   skipped: DrawingKindCount[];
   /** The box of the geometry of each layer, after the block expansion. A drawing with no geometry has none. */
   bounds?: DrawingBox;
+}
+
+/** The fields of a LAS tile. The lists follow the order X, Y, Z. */
+export interface LasHeader {
+  lasVersion: string;
+  pointFormat: number;
+  pointSize: number;
+  pointCount: number;
+  pointOffset: number;
+  scale: number[];
+  offset: number[];
+  min: number[];
+  max: number[];
+}
+
+/** The LAS structure output contains only the header. */
+export interface LasStructure extends LasHeader {
+  schema: "las";
+  version: typeof STRUCTURE_VERSION;
+  source: "las";
 }
