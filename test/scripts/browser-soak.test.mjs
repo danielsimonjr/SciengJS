@@ -1,10 +1,10 @@
 // The soak of the browser start (scripts/browser-soak.mjs) and its workflow (.github/workflows/browser-soak.yml).
 import { afterEach, describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmdirSync, unlinkSync } from "node:fs";
+import { writeFileSync, mkdtempSync, readFileSync, rmdirSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-import { DEFAULTS, main, parseOptions, percentile, renderSummary, runSoak, summarize } from "../../scripts/browser-soak.mjs";
+import { makeBrowserMeasure, DEFAULTS, main, parseOptions, percentile, renderSummary, runSoak, summarize } from "../../scripts/browser-soak.mjs";
 import { stepsOf, usesOf } from "../support/workflow-policy.mjs";
 
 const repo = resolve(import.meta.dir, "..", "..");
@@ -49,7 +49,7 @@ describe("summarize", () => {
   });
 
   test("it lists each failed start with its step, its error and the time that it had", () => {
-    expect(summarize(records).failures).toEqual([{ index: 3, step: "socket", error: "no open | in time", spawnToPortMs: 250 }]);
+    expect(summarize(records).failures).toEqual([{ index: 3, step: "socket", error: "no open | in time", spawnToPortMs: 250, waitMs: null, browserState: "-" }]);
   });
 
   test("a run with no start that worked has no number, and no error", () => {
@@ -69,7 +69,7 @@ describe("renderSummary", () => {
     expect(text).toContain("2 starts, 1 worked, 1 failed.");
     expect(text).toContain("| spawn to port | 100 | 100 | 100 | 100 | 100 |");
     expect(text).toContain("| port to socket | 10 | 10 | 10 | 10 | 10 |");
-    expect(text).toContain("| 2 | socket | 90 | a / b c |");
+    expect(text).toContain("| 2 | socket | 90 | - | - | a / b c |");
   });
 
   test("a run with no failed start says so", () => {
@@ -201,4 +201,37 @@ describe("the soak workflow", () => {
     expect(usesOf(text).map((u) => u.value).some((v) => v.startsWith("actions/upload-artifact@"))).toBe(true);
     expect(code).toContain("if: always()");
   });
+});
+
+describe("failed start measurements", () => {
+  for (const mode of ["socket", "exit", "signal", "port"]) {
+    test(`the ${mode} failure keeps the elapsed wait and the process state before cleanup`, async () => {
+      const profile = tempFolder();
+      const child = { once() {}, exitCode: mode === "exit" ? 7 : null, signalCode: mode === "signal" ? "SIGTERM" : null };
+      if (mode === "socket") {
+        const file = join(profile, "DevToolsActivePort");
+        made.files.push(file);
+        writeFileSync(file, "9222\n/devtools/browser/test");
+      }
+      const engine = {
+        makeProfile: () => profile, startRefusingProxy: () => ({ port: 1, close() {} }),
+        forcedBrowserFlags: () => [], browserEnv: () => ({}), launchBrowser: () => child,
+        connectCdp() { throw new Error("socket timed out"); },
+        killTree() { child.exitCode = 99; }, waitForExit() {}, removeProfile() {},
+      };
+      const measure = makeBrowserMeasure(engine, { browser: here, stepTimeoutMs: 1, pollMs: 1, removeMs: 1 });
+      const [record] = await runSoak(1, measure);
+      const step = mode === "socket" ? "socket" : "port";
+      const state = mode === "exit" ? "exit 7" : mode === "signal" ? "signal SIGTERM" : "running";
+      expect(record).toMatchObject({ ok: false, step, browserState: state });
+      expect(record.waitMs).toBeGreaterThanOrEqual(0);
+      if (mode === "signal") expect(record.error).toContain("SIGTERM");
+      if (mode === "socket") expect(record.spawnToPortMs).toBeGreaterThanOrEqual(0);
+      else expect(record.spawnToPortMs).toBeUndefined();
+      const summary = summarize([record]);
+      expect(summary.metrics.portToSocketMs.count).toBe(0);
+      expect(renderSummary(summary, { label: "test" })).toContain(`| ${Math.round(record.waitMs)} | ${state} |`);
+      expect(child.exitCode).toBe(99);
+    });
+  }
 });

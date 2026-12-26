@@ -23324,6 +23324,7 @@
           {
             "file": "scripts/browser-soak.mjs",
             "imports": [
+              "makeBrowserMeasure",
               "DEFAULTS",
               "main",
               "parseOptions",
@@ -42272,7 +42273,7 @@
     "totalTypeScriptFiles": 1037,
     "totalSourceFiles": 1037,
     "totalModules": 3,
-    "totalLinesOfCode": 150677,
+    "totalLinesOfCode": 150719,
     "totalExports": 3143,
     "entryRoots": 391,
     "reachableFiles": 392,

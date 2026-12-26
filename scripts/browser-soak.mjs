@@ -54,7 +54,7 @@ export function summarize(records) {
     ok: ok.length,
     failed: records.length - ok.length,
     metrics,
-    failures: records.filter((r) => !r.ok).map((r) => ({ index: r.index, step: r.step, error: r.error, spawnToPortMs: r.spawnToPortMs ?? null })),
+    failures: records.filter((r) => !r.ok).map((r) => ({ index: r.index, step: r.step, error: r.error, spawnToPortMs: r.spawnToPortMs ?? null, waitMs: r.waitMs ?? null, browserState: r.browserState ?? "-" })),
   };
 }
 
@@ -77,8 +77,8 @@ export function renderSummary(summary, meta) {
   lines.push("");
   if (summary.failures.length === 0) lines.push("No start failed.");
   else {
-    lines.push("| start | failed step | spawn to port (ms) | error |", "|---|---|---|---|");
-    for (const f of summary.failures) lines.push(`| ${f.index} | ${f.step} | ${fixed(f.spawnToPortMs)} | ${String(f.error).replace(/\|/g, "/").replace(/\s+/g, " ")} |`);
+    lines.push("| start | failed step | spawn to port (ms) | failed wait (ms) | browser | error |", "|---|---|---|---|---|---|");
+    for (const f of summary.failures) lines.push(`| ${f.index} | ${f.step} | ${fixed(f.spawnToPortMs)} | ${fixed(f.waitMs)} | ${f.browserState} | ${String(f.error).replace(/\|/g, "/").replace(/\s+/g, " ")} |`);
   }
   lines.push("");
   return lines.join("\n");
@@ -177,13 +177,21 @@ export function makeBrowserMeasure(engine, options) {
       child.once("error", (err) => {
         error = err;
       });
-      const address = await waitForPort(profile, child, () => error, stepTimeoutMs, pollMs);
+      // Capture the state here. The cleanup below can change both the exit code and the signal.
+      const browserState = () => child.exitCode !== null ? `exit ${child.exitCode}` : child.signalCode ? `signal ${child.signalCode}` : "running";
+      const waiting = performance.now();
+      let address;
+      try {
+        address = await waitForPort(profile, child, () => error, stepTimeoutMs, pollMs);
+      } catch (err) {
+        throw stepError(err.step ?? "port", err.message, { waitMs: performance.now() - waiting, browserState: browserState() });
+      }
       const spawnToPortMs = performance.now() - t0;
       const t1 = performance.now();
       try {
         cdp = await engine.connectCdp(address, Date.now() + stepTimeoutMs);
       } catch (err) {
-        throw stepError("socket", `${err.message}${child.exitCode === null ? " (the browser still runs)" : ` (the browser exited with ${child.exitCode})`}`, { spawnToPortMs });
+        throw stepError("socket", err.message, { spawnToPortMs, waitMs: performance.now() - t1, browserState: browserState() });
       }
       return { spawnToPortMs, portToSocketMs: performance.now() - t1 };
     } finally {
@@ -205,6 +213,7 @@ async function waitForPort(profile, child, spawnError, timeoutMs, pollMs) {
   for (;;) {
     if (spawnError() !== undefined) throw stepError("spawn", spawnError().message);
     if (child.exitCode !== null) throw stepError("port", `the browser exited with ${child.exitCode} before it published its port`);
+    if (child.signalCode) throw stepError("port", `the browser stopped with ${child.signalCode} before it published its port`);
     if (existsSync(file)) {
       try {
         const lines = readFileSync(file, "utf8").split(/\r?\n/);
