@@ -2411,6 +2411,37 @@
           "render"
         ]
       },
+      "src/cdf/compression.ts": {
+        "description": "compression module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "gunzipSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MAX_EXPANDED_BYTES",
+          "expandCdf"
+        ],
+        "functions": [
+          "expandCdf"
+        ],
+        "constants": [
+          "MAX_EXPANDED_BYTES"
+        ]
+      },
       "src/cdf/figure.ts": {
         "description": "Builds a figure of the plot subset from the variables of a CDF file. The option `y` names the variables of the",
         "externalDependencies": [],
@@ -2478,7 +2509,7 @@
         ]
       },
       "src/cdf/index.ts": {
-        "description": "The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 3, the value",
+        "description": "The public surface of the CDF stage. The surface holds the record reader of a CDF file of version 2 or 3, the value",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -2642,6 +2673,34 @@
           "cdfStructure"
         ]
       },
+      "src/cdf/legacy.ts": {
+        "description": "Widens the records of a version 2 file to the version 3 layout. The first pass bounds each span and assigns",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./compression.ts",
+            "imports": [
+              "expandCdf"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "expandFile",
+          "widenFile"
+        ],
+        "functions": [
+          "expandFile",
+          "widenFile"
+        ]
+      },
       "src/cdf/plot-input.ts": {
         "description": "Reads the figure and the options of a `cdf` request for a plot backend. The options are x, y, time and title, and",
         "externalDependencies": [],
@@ -2683,10 +2742,17 @@
         ]
       },
       "src/cdf/records.ts": {
-        "description": "Reads the records of a CDF file of version 3 in one file: the CDR, the GDR, each VDR with its index and each ADR",
+        "description": "Reads the records of a CDF file of version 2 or 3 in one file: the CDR, the GDR, each VDR with its index and each ADR",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./legacy.ts",
+            "imports": [
+              "expandFile",
+              "widenFile"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -2703,6 +2769,7 @@
           "MAX_INDEX_DEPTH",
           "MAX_ENTRY_ELEMENTS",
           "CDF_TYPES",
+          "indexedBytes",
           "readCdf"
         ],
         "interfaces": [
@@ -2715,6 +2782,7 @@
           "CdfFile"
         ],
         "functions": [
+          "indexedBytes",
           "readCdf"
         ],
         "constants": [
@@ -2821,6 +2889,18 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./records.ts",
+            "imports": [
+              "indexedBytes"
+            ]
+          },
+          {
+            "file": "./compression.ts",
+            "imports": [
+              "expandCdf"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -3120,6 +3200,12 @@
             ]
           },
           {
+            "file": "../fits/tiles.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../mesh/usda-mesh.ts",
             "imports": [
               "*"
@@ -3163,6 +3249,12 @@
           },
           {
             "file": "../hdf5/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/usdc.ts",
             "imports": [
               "*"
             ]
@@ -6188,6 +6280,19 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./table.ts",
+            "imports": [
+              "isTileImage"
+            ]
+          },
+          {
+            "file": "./tiles.ts",
+            "imports": [
+              "readTiles",
+              "tileAxes"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -6559,6 +6664,18 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./table.ts",
+            "imports": [
+              "isTileImage"
+            ]
+          },
+          {
+            "file": "./tiles.ts",
+            "imports": [
+              "tileWork"
+            ]
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError"
@@ -6607,6 +6724,26 @@
         "functions": [
           "readImageOptions",
           "renderFitsPng"
+        ]
+      },
+      "src/fits/rice.ts": {
+        "description": "rice module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "decodeRice"
+        ],
+        "functions": [
+          "decodeRice"
         ]
       },
       "src/fits/source.ts": {
@@ -6832,6 +6969,67 @@
         "constants": [
           "MAX_FIELDS",
           "ELEMENT_BYTES"
+        ]
+      },
+      "src/fits/tiles.ts": {
+        "description": "tiles module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "gunzipSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "BITPIX_VALUES",
+              "findCard",
+              "FitsUnit"
+            ]
+          },
+          {
+            "file": "./table.ts",
+            "imports": [
+              "describeTable",
+              "FitsColumn"
+            ]
+          },
+          {
+            "file": "./rice.ts",
+            "imports": [
+              "decodeRice"
+            ]
+          },
+          {
+            "file": "./image.ts",
+            "imports": [
+              "PlaneValues"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "tileAxes",
+          "tileWork",
+          "checkTiles",
+          "readTiles"
+        ],
+        "functions": [
+          "tileAxes",
+          "tileWork",
+          "checkTiles",
+          "readTiles"
         ]
       }
     },
@@ -13008,7 +13206,7 @@
         ]
       },
       "src/mesh/index.ts": {
-        "description": "Package entry point for mesh (re-exports 53 symbols)",
+        "description": "Package entry point for mesh (re-exports 54 symbols)",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -13052,6 +13250,13 @@
             "file": "./read-3mf.ts",
             "imports": [
               "read3mf"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./usdc.ts",
+            "imports": [
+              "readUsdc"
             ],
             "reExport": true
           },
@@ -13257,6 +13462,7 @@
           "readPly",
           "PlyFile",
           "read3mf",
+          "readUsdc",
           "readUsda",
           "UsdaResult",
           "readUsdz",
@@ -13311,6 +13517,7 @@
           "readPly",
           "PlyFile",
           "read3mf",
+          "readUsdc",
           "readUsda",
           "UsdaResult",
           "readUsdz",
@@ -13707,6 +13914,12 @@
               "CadMesh"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./usdc.ts",
+            "imports": [
+              "readUsdc"
+            ]
           },
           {
             "file": "./usda-mesh.ts",
@@ -14133,6 +14346,7 @@
             "file": "./usda-parse.ts",
             "imports": [
               "parseUsda",
+              "UsdaLayer",
               "UsdaMesh",
               "UsdaPosition",
               "UsdaPrim"
@@ -14141,13 +14355,15 @@
         ],
         "workspaceDependencies": [],
         "exports": [
-          "readUsda"
+          "readUsda",
+          "buildUsdMeshes"
         ],
         "interfaces": [
           "UsdaResult"
         ],
         "functions": [
-          "readUsda"
+          "readUsda",
+          "buildUsdMeshes"
         ]
       },
       "src/mesh/usda-parse.ts": {
@@ -14241,6 +14457,90 @@
           "MAX_USDA_TOKENS"
         ]
       },
+      "src/mesh/usdc-tables.ts": {
+        "description": "usdc-tables module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "invalid",
+          "unsupported",
+          "cap",
+          "decodeLz4",
+          "CrateCursor",
+          "differences",
+          "crateTables"
+        ],
+        "classes": [
+          "CrateCursor"
+        ],
+        "interfaces": [
+          "CratePath"
+        ],
+        "functions": [
+          "invalid",
+          "unsupported",
+          "cap",
+          "decodeLz4",
+          "differences",
+          "crateTables"
+        ]
+      },
+      "src/mesh/usdc.ts": {
+        "description": "usdc module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./usda-mesh.ts",
+            "imports": [
+              "buildUsdMeshes",
+              "UsdaResult"
+            ]
+          },
+          {
+            "file": "./usda-parse.ts",
+            "imports": [
+              "UsdaLayer",
+              "UsdaPrim"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./usdc-tables.ts",
+            "imports": [
+              "cap",
+              "CrateCursor",
+              "crateTables",
+              "invalid",
+              "unsupported",
+              "CratePath"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readUsdc"
+        ],
+        "functions": [
+          "readUsdc"
+        ]
+      },
       "src/mesh/usdz-read.ts": {
         "description": "The reader of a USD package (design section \"USD input\", part \"USD packages\"). A `usdz` file is a ZIP archive with",
         "externalDependencies": [],
@@ -14264,6 +14564,12 @@
             "file": "./zip.ts",
             "imports": [
               "crc32"
+            ]
+          },
+          {
+            "file": "./usdc.ts",
+            "imports": [
+              "readUsdc"
             ]
           },
           {
@@ -22157,6 +22463,17 @@
       },
       {
         "members": [
+          "src/fits/image.ts",
+          "src/fits/tiles.ts"
+        ],
+        "cycle": [
+          "src/fits/image.ts",
+          "src/fits/tiles.ts",
+          "src/fits/image.ts"
+        ]
+      },
+      {
+        "members": [
           "src/geojson/project.ts",
           "src/mesh/las.ts",
           "src/mesh/read.ts",
@@ -22232,8 +22549,10 @@
       "name": "Cdf",
       "files": [
         "src/cdf/backend-json.ts",
+        "src/cdf/compression.ts",
         "src/cdf/figure.ts",
         "src/cdf/index.ts",
+        "src/cdf/legacy.ts",
         "src/cdf/plot-input.ts",
         "src/cdf/records.ts",
         "src/cdf/source.ts",
@@ -22339,11 +22658,13 @@
         "src/fits/png.ts",
         "src/fits/reader.ts",
         "src/fits/render.ts",
+        "src/fits/rice.ts",
         "src/fits/source.ts",
         "src/fits/stretch.ts",
         "src/fits/structure.ts",
         "src/fits/table-figure.ts",
-        "src/fits/table.ts"
+        "src/fits/table.ts",
+        "src/fits/tiles.ts"
       ]
     },
     {
@@ -22523,6 +22844,8 @@
         "src/mesh/usda-mesh.ts",
         "src/mesh/usda-parse.ts",
         "src/mesh/usda-tokens.ts",
+        "src/mesh/usdc-tables.ts",
+        "src/mesh/usdc.ts",
         "src/mesh/usdz-read.ts",
         "src/mesh/viewer-script.ts",
         "src/mesh/viewer.ts",
