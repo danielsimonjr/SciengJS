@@ -159,7 +159,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 354
+      "loc": 356
     },
     {
       "file": "src/bpmn/render.ts",
@@ -572,7 +572,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 371
+      "loc": 373
     },
     {
       "file": "src/dmn/render.ts",
@@ -838,7 +838,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 110
+      "loc": 116
     },
     {
       "file": "src/geojson/index.ts",
@@ -971,7 +971,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1069
+      "loc": 1077
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -1552,7 +1552,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 201
+      "loc": 208
     },
     {
       "file": "src/mesh/read-usd.ts",
@@ -1902,7 +1902,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 144
     },
     {
       "file": "src/network/index.ts",
@@ -2203,7 +2203,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 273
+      "loc": 280
     },
     {
       "file": "src/scxml/render.ts",
@@ -4149,7 +4149,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 364
+      "loc": 366
     },
     {
       "file": "test/unit/bpmn-svg.test.ts",
@@ -4534,7 +4534,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 456
+      "loc": 457
     },
     {
       "file": "test/unit/dmn-render.test.ts",
@@ -4744,7 +4744,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 347
+      "loc": 349
     },
     {
       "file": "test/unit/geojson-project.test.ts",
