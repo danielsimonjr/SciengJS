@@ -3479,7 +3479,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 - `check` reads the file with the same reader as the `json` output. It reads the headers and checks the size of each data unit. It reads no pixel.
 - The reader stops at its first fault, so one call gives one fault. A warning of the reader is a `W_STAGE` diagnostic.
 - The check also reads the table keywords of each unit of the kind `table` or `bintable`. The first fault is the fault of the check.
-  - The check reads the tile descriptors of a compressed image with ZNAXIS. It does not inflate data.
+  - The check reads the tile descriptors of a compressed image with ZNAXIS. The check does not inflate data.
 - The check does not find a fault of an option, for example an `hdu` or a column name. It reads no value of a table.
 
 #### FITS image
@@ -3499,16 +3499,16 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - The rules follow FITS 4.0, sections 7.3.5, 10.1, 10.2 and 10.4 and appendix I.
     `ZNAXIS` is 2 or 3. The lengths are `ZNAXISn`. The tile lengths are `ZTILEn`.
     The default tile is one row. Axis 1 changes first. An edge tile can have fewer pixels.
-  - The reader checks the count and offset of each P or Q descriptor of `COMPRESSED_DATA`
-    and `GZIP_COMPRESSED_DATA` against the heap at `THEAP` or the end of the fixed rows.
+  - The reader checks the count and offset of each P or Q descriptor of `COMPRESSED_DATA` and `GZIP_COMPRESSED_DATA`.
+    The heap starts at `THEAP` or the end of the fixed rows.
     The second column supplies a raw Gzip tile when the first descriptor is zero.
-    The JSON output keeps the table header and all cards. It does not unpack tiles.
+    The JSON output keeps the table header and all cards. The JSON writer does not unpack tiles.
   - The methods are `GZIP_1`, `GZIP_2` (one plane per byte) and `RICE_1`.
     Other methods, including `HCOMPRESS_1` and `PLIO_1`, give `E_UNSUPPORTED` with the method name.
     The output of inflation has an exact byte limit. A tile has at most 16 MiB of decoded data.
     The limit of rows is 1000000. The image allocation and the tile work share the memory limit.
   - Rice uses `BLOCKSIZE` 16 or 32 (default 32) and `BYTEPIX` 1, 2 or 4 (default 4).
-    Table 37 of the standard gives the parameters. It does not specify the packet bits.
+    Table 37 of the standard gives the parameters. The table does not specify the packet bits.
     The starting sample, folded differences, block codes and padding follow test vectors from CFITSIO.
     The reader does not support Rice with 8-byte integers.
   - For negative `ZBITPIX`, a quantized tile uses 32-bit integers with `ZSCALE` and `ZZERO`.
