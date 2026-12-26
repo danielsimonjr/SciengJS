@@ -44,7 +44,7 @@ This report lists each source file that the map census finds, with a disposition
 
 | File | Package | Area | Disposition | Lines |
 | --- | --- | --- | --- | --: |
-| `scripts/browser-soak.mjs` | (root) | tools | tool | 250 |
+| `scripts/browser-soak.mjs` | (root) | tools | tool | 259 |
 | `scripts/build-changelog.mjs` | (root) | tools | tool | 220 |
 | `scripts/check-audit.mjs` | (root) | tools | tool | 150 |
 | `scripts/check-installed.mjs` | (root) | tools | tool | 158 |
@@ -556,7 +556,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
 | `test/node/worker.node.mjs` | (root) | tests | test | 45 |
 | `test/scripts/audit-gate.test.mjs` | (root) | tests | test | 157 |
-| `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 204 |
+| `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 237 |
 | `test/scripts/build-changelog.test.mjs` | (root) | tests | test | 423 |
 | `test/scripts/check-installed.test.mjs` | (root) | tests | test | 133 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 112 |
