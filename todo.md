@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Fit check in CI (#280). Each of 177 samples goes through the trial model and back.
+- five-axis (Fit check). Speed: the tests read small samples. Stability: the set of inputs is fixed. Reliability: each return must equal the input. Security: only test data goes to the trial. Maintainability: the trial and the tests use the same checks.
+
 - [x] Release 1.3.4. The release holds one fixed entry: the browser stage on Windows makes no failed logon. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.4 and `check:installed` passes.
 
 - [x] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.
