@@ -4643,3 +4643,13 @@ The reader checks each address and size before use. The depth limit is 32 for gr
 The limits are 4096 objects, 65536 messages, links or chunks, 10 dimensions per dataset and 16 MiB per chunk.
 The total size of the data in chunks after filter removal cannot exceed the smaller of 128 MiB and
 the memory limit of the request. The limits of the source and the worker apply.
+
+### Experimental U3D output (issue 266)
+
+The 3D PDF output needs a U3D stream. The cad, step, iges, brep, stl, glb, obj, 3mf, usda and usdz inputs also give this stream as a file.
+The writer uses ECMA-363, third edition, June 2006. Section 9.4.1.2 permits the profile bits for no compression and defined units together.
+Each compressed index field then holds a plain little-endian U32. The major version stays negative until a compliance check, per section 9.4.1.1.
+Each mesh has one model and one base mesh with fixed resolution (section 9.6.1). Each face group has a material and a shader.
+The scene includes a view and a light. The writer omits textures, animation and vertex colours.
+The input limits stay in force. The writer checks block sizes and maxMemoryMb before output allocation.
+A person has yet to check the result in another viewer.
