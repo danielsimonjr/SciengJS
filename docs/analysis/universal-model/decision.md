@@ -1,6 +1,6 @@
 # Decision record: the structure of the universal model
 
-**Status:** draft. The owner accepted the record on 2026-12-17. The fit check and rounds 1 to 9 of the adversarial review (phase R1) changed the record. On 2026-12-18 the owner paused the review after round 9. Round 9 had 1 high finding (I9-01). The text mitigates it, but no later round checked the mitigation. The stop rule of Q13 is thus not met, and the review resumes with round 10 before phase P1 starts. The section "History" lists each change. The review stops only after a round with zero critical and zero high findings (owner decision Q13). This file is not the design. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
+**Status:** draft. The owner accepted the record on 2026-12-17. The fit check and rounds 1 to 9 of the adversarial review (phase R1) changed the record. Round 10 is in progress in [#296](https://github.com/danielsimonjr/sciengjs/issues/296). The plan, consistency, security and implementation reviews confirm the change for I9-01. The gate of Q13 stays open. The section "History" lists each change. The review stops only after a round with zero critical and zero high findings (owner decision Q13). This file is not the design. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
 
 **Research issue:** [#269](https://github.com/danielsimonjr/sciengjs/issues/269). **Adversarial review:** [#278](https://github.com/danielsimonjr/sciengjs/issues/278). **Specification:** [`../../superpowers/specs/2026-12-17-universal-model-research.md`](../../superpowers/specs/2026-12-17-universal-model-research.md). **Plan:** [`../../superpowers/plans/2026-12-17-universal-model-plan.md`](../../superpowers/plans/2026-12-17-universal-model-plan.md).
 
@@ -398,7 +398,7 @@ Further rules:
 - The limits of section 17 apply to opaque subtrees and to unknown fields.
 - A writer that read a document with unknown fields drops each such field with one loss record `core:unknownField`, and writes its own version. The engine thus never writes a document that it refuses to read (section 17).
 - The fields of a chunk reference are fields of the JSON text, so they version with the core. A new codec is a new value of a closed list of the core. The container version covers only the 64-byte header and the regions, and its flags carry the container features (section 15).
-- The P1 design commit amends the ignore rule of the engine design for the model: "The version rule" in the section "Structure output". The 13 views keep the integer version rule of the engine design.
+- The P1 design commit amends the ignore rule of the engine design for the model: "The version rule" in the section "Structure output". The views of P1 keep the integer version rule of the engine design.
 
 The core freeze fixes the content of core 1.0 with one rule (R3-10, R4-03, R5-03):
 
@@ -455,7 +455,7 @@ A lowered level carries a digest of its input:
 - The digest input is the meaning tree of the scope, with each source level of the scope. An element has an id in the input only when a field of a closed list names it (R7-07, R8-06). The core 1.0 lists the fields by path. The fields are `ref` and `path` of each end, `target` of a `core:view` and `at` of a `core:comment` (R9-07). The list also holds `view` of a source level entry. The list also holds each reference prop of version M.0 of a required vocabulary at major version M. At major version 0, each reference prop of its version is in the list, by the exact-version rule of section 9. A field of the list decides at each version, also after the freeze reserves it and a later version brings it back. A reference of the form `{up, id}` decides the id of its target in the input of the target scope. The input must hold the reference. A `from` link and each other field of a lowered level never decide. A hand edit of a drawing level thus never changes the digest, and a second view never makes the first view stale.
 - Each known field has the form that the model writer writes (R6-10). No empty map or list enters (section 2), and an absent default stays absent. Some data enter as stored, in JCS with the canonical texts of section 5, and never decide an id (R7-07, R8-06). The data are an unknown field and the opaque data of the last row of the reader table of section 9 (R9-07). The data also hold each element and each `data` key of a vocabulary that the header does not mark `required`. Each reader applies the rule, the newest reader too. A unit code that the reader keeps as `unitText` enters as its code in the field `unit`. For a document that the engine wrote, each reader thus computes one digest, because the model writer writes the canonical form. A host can write a later field in another form. An older reader then lowers again, with a loss record.
 - An array form is an object with the fields `dtype` and `shape`. Each array form enters by the array rule below, also in such data (R9-07). An inline, a chunked, a coded and a repacked array thus give one digest on each reader. The digest decodes such a chunk in blocks, and counts the decoded bytes against `maxArrayBytes`.
-- A reader can find an unknown codec, `dtype` or layout in such data, or a chunk over that bound. Each lowered level of the scope is then "not checked": neither current nor stale. A writer keeps such a level with its stored digest and draws it, with one warning (R9-07). A hand edit thus stays. When an older writer drops an unknown field, the lowered levels of the scope are stale at the next read. The loss record `core:unknownField` already marks the drop.
+- A reader can find an unknown codec, `dtype` or layout in such data, or a chunk over that bound. Each lowered level of the scope is then "not checked": neither current nor stale. A writer keeps such a level with its stored digest and gives one warning (R9-07). The option check below still applies (K10-02). A hand edit thus stays. When an older writer drops an unknown field, the lowered levels of the scope are stale at the next read. The loss record `core:unknownField` already marks the drop.
 - A source level has the origin `source`, and the vocabulary declares its kind and level name as a source level (section 8). A level with the origin `source` whose vocabulary the reader does not know is a source level for the digest too (R8-06). Each other level is a lowered level and is not in the input (R4-04). The `levels` list of an element keeps its source entries in their order, and the lowered entries leave the list (R5-05). A moved DI shape or an edited TeX text thus makes each lowered level of the scope stale.
 - The options of a lowering are not in the digest input (R5-05). The level entry records them, as the rules after this list state.
 - The input is in the canonical form: each value in its canonical text of section 5. Each namespaced name enters as the pair of the vocabulary id and the local name, in place of its prefixed text (R5-05, R6-15). The names are each type string and each `data` key, and no other text changes. A new prefix for one vocabulary thus keeps the digest.
@@ -490,14 +490,14 @@ A lowered level is a cache of a lowering. A reader that does not support a lower
 
 A writer chooses its level with one rule, so one fact has one winner:
 
-1. A source level is current when it covers each element that its view draws. A lowered level is current when its digest equals the digest of the input now. Its `options` must also equal the options of the render (R5-05). The comparison fills each absent option with its default on both sides (I9-08). A lowered level that is not checked (above) counts as current for this choice (R9-07). The engine computes the digest again for the comparison (G4).
+1. A source level is current when it covers each element that its view draws. A lowered level is current when its digest equals the digest of the input now. Its `options` must also equal the options of the render (R5-05). The comparison fills each absent option with its default on both sides (I9-08). When a digest cannot be checked, only the digest comparison passes by default (K10-02). A difference of options still makes the level stale for this choice. The engine computes the digest again for the comparison (G4).
 2. A writer takes the lowest current level. When its format cannot draw that level, the writer lowers that level, not the meaning level. A current BPMN DI layout thus becomes the drawing with no Graphviz layout.
 3. When no level is current, the writer lowers again from the meaning level. The choice applies to the whole view, never to single elements, so the coordinates of two layouts never mix. The new level goes to the index of the stale or dropped entry in `levels` (R6-11). A new lowering of a chain writes its levels from the index of the first replaced entry (I9-08). Each input comes before the level that names it. The writer drops each loss record of the stage `lower` that names the replaced or dropped level (R6-10).
 4. When a lowered level was stale, the writer writes the loss record `core:staleLevel`. A source layout can cover only a part of its view. The writer then writes the loss record `core:partialLayout`. The record has the text of the warning of `src/bpmn/di.ts` today. The text of each record goes into `warnings` as a `W_STAGE` diagnostic.
 
 The BPMN DI of a file is thus used before a new Graphviz layout, as the engine does today (`src/bpmn/di.ts`). A hand edit of a current drawing level renders as edited. A changed label, a moved DI shape or an edited TeX text gives a new lowering and a loss record, never a silent old drawing.
 
-A digest is not authentication. A level is content of the document, as an SVG file is. Each level passes each check and each sanitiser of its vocabularies. The digest only tells a writer whether its input changed after the lowering. On a model input, a drawing with a valid digest can thus differ from its meaning, as a hand edit does. The threat model lists this risk. The 13 views read only the meaning level (section 16).
+A digest is not authentication. A level is content of the document, as an SVG file is. Each level passes each check and each sanitiser of its vocabularies. The digest only tells a writer whether its input changed after the lowering. On a model input, a drawing with a valid digest can thus differ from its meaning, as a hand edit does. The threat model lists this risk. The views of P1 read only the meaning level (section 16).
 
 A source that the engine does not parse enters at the lowest level. For example, `tikz` enters as opaque TeX text in the meaning tree. The SVG of the TeX stage gives a drawing with the origin `lowering` and a digest. The lost glyph text of the SVG is a loss record.
 
@@ -697,7 +697,7 @@ A chunk reference has these fields. Each number is a JSON number of section 5.
 
 The container comes with the risky slice of the plan, with a small FITS image as its first producer. FITS image values follow in P3 and meshes in P6. The engine reads the container into memory. A lazy read waits until a source can be larger than memory.
 
-### 16. API delivery and the 13 schemas as views
+### 16. API delivery and the schemas as views
 
 A caller asks for the model with two new output formats (R1-24):
 
@@ -708,16 +708,16 @@ A caller asks for the model with two new output formats (R1-24):
 - Before the go, the model limits have no configuration key. The test route sets them through an internal table. The keys join `SciengConfig` and the environment names only after the go (R3-30).
 - The `model` output reserves options for a part of a model: a subtree, a depth limit and an element cap (section 18, R3-27). Each cut gives a loss record.
 
-The 13 current schemas stay. They are views of the model (owner decision Q2, R2-18):
+The schemas in `src/structure/schemas/` at P1 stay (P10-03). They are views of the model (owner decision Q2, R2-18):
 
 - From P2, the readers write the model. One projection module for each schema makes the schema from the model.
 - A view is a function `view(model, request)`. For each option set, `request` holds the options of the caller when the caller gives an option of the set (R7-14). Otherwise `request` holds the recorded set: the request part of the model, or the one record of a lowering (section 10, R6-10). The options of the caller replace a recorded set as a whole (section 13).
 - A view reads only the meaning level. A view needs a model whose `source` names a type of the view, with each position that the view schema requires. Otherwise `json` gives `E_UNSUPPORTED` that names the missing part.
 - `source.type` and the type in the `source` of an embed are open text (R7-12). The text has 1 to 32 characters: ASCII lower-case letters, digits, `-` and `_`. The core manifest holds no list of input types. A reader never refuses a document for an unknown type. A view of an unknown type gives `E_UNSUPPORTED` that names the type, and an embed of an unknown type gives one `core:error` element. A new input type thus needs no new core version (requirement R4).
-- The `json` output format gives the 13 schemas as now. `json` never switches to the model.
-- After P1, no new schema comes. A new input type gets a `model` pair. The type gets a `json` pair only when one of the 13 views fits (Q20).
+- The `json` output format gives the schemas of P1. `json` never switches to the model.
+- After P1, no new schema comes. A new input type gets a `model` pair. Before the go, only the test route has this pair (K10-03). The type gets a `json` pair only when one of the views of P1 fits (Q20).
 - While the views are experimental, a view can widen its `source` list and add optional fields for a new type. The owner decides each case (Q21, R3-27). `molecule` for `mol` and `graph` for `bpmn` are candidates.
-- Today, 19 input types have no `json` pair, and no view fits a mesh type: `solid` holds a CSG tree of `cad` only. Each of the 19 types is model only, unless a widened view fits it. The register lists the 19 types.
+- The N0 check reads the list of types from `INPUT_TYPES` and the source lists of the schemas. A type outside those lists gets only the model as structure output, unless a wider view fits it. For example, `solid` holds a CSG tree of `cad` only.
 - The pairs of `html` to `png`, `webp`, `jpeg` and `pdf` render the page itself in the browser. The model of an `html` source is the `doc` outline (section 11), so these four pairs stay native routes with no model route (R6-07). The capability answer of a model says so.
 - Each pair with a model output gets the parity gate of the plan from P5 (R7-13). Otherwise the capability answer lists the pair as native only, with the reason. P4 decides the `md` pairs of `dmn`, `cad`, `html` and `ipynb`, the `pdf` of documents and `mathml`. P4 also maps the options `browser` and `downloadImages` of `html` to `md`, or keeps them native only.
 - P5 decides the pages of `html` with Plotly, Three.js and notebooks, with item V6-10 of the register. P6 decides the pairs to `glb`, `stl`, `3mf`, `usda`, `usdz` and `dxf`, and the page rasters of the mesh and molecule types. P2 states the model of the Mermaid diagram types that need a browser, with the corpus files of `test/corpus/mermaid-browser/` (R9-13).
@@ -935,7 +935,7 @@ The example has no `losses` and no `request`, because a writer omits an empty li
 
 - **Who writes the model:** the owner decided on 2026-12-17. People, model hosts and tools write the model. Thus the text form must stay readable, and the container form holds large arrays.
 - **A specification apart from the engine:** the owner decided on 2026-12-17. A separate specification does not come before phase P6. The design file of the engine holds the model. A separate specification can come after P6, when the model is stable.
-- **Lead defaults:** the questions Q4 to Q10 and Q14 to Q23 of the challenge register have lead defaults. Q15 replaces the default of Q3. This record uses each default. The owner can change each default at the review.
+- **Owner decisions.** The owner accepted the defaults of Q15, Q16 and Q22. The owner must still set up the controls of Q23. Q15 replaces the default of Q3. The other lead defaults stay as in the challenge register.
 
 ## Open risks
 
@@ -1004,7 +1004,7 @@ No current schema holds levels, the container form, loss records, embedded sourc
 
 ## Next step
 
-Round 10 of the review comes first, because the owner paused the review after round 9 with one high finding. The owner answers Q15, Q16, Q22 and Q23 and signs the kill criterion of the plan in the file `signatures/kill.md` before P1 starts. Phase P1 then starts with the design of the core in the design file, in its own commit. After P1, the plan gives this order. The second fit check, the security gates and the risky slice come first. The pilot, the go or no-go and the core freeze follow.
+The owner accepted the defaults of Q15, Q16 and Q22. The owner must still set up the controls of Q23. The owner signs the kill criterion in `signatures/kill.md` before P1 starts. Phase P1 then starts with the design of the core in the design file, in its own commit. After P1, the plan gives this order. The second fit check, the security gates and the risky slice come first. The pilot, the go or no-go and the core freeze follow.
 
 ## History
 
