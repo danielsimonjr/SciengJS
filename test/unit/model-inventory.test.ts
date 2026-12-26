@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { renderWithRegistry } from "../../src/core.ts";
 import { readPly } from "../../src/mesh/read-ply.ts";
@@ -86,3 +87,20 @@ for (const [file, faces, triangles] of [["points.ply", 0, 0], ["square.ply", 1, 
     expect(JSON.parse(new TextDecoder().decode(result.bytes))).toEqual({ elements, triangles });
   });
 }
+
+test("each native input has one size source with the recorded length and digest", () => {
+  const file = new URL("../../docs/analysis/universal-model/size-inventory.md", import.meta.url);
+  const rows = readFileSync(file, "utf8").split("\n").filter(line => line.startsWith("| `"));
+  const types: string[] = [];
+  for (const row of rows) {
+    const [, type, source, bytes, hash, method] = row.split("|").map(cell => cell.trim().replace(/^`|`$/g, ""));
+    types.push(type);
+    expect(source).toMatch(/^[\w.-]+(?:\/[\w.-]+)+$/);
+    expect(source.split("/")).not.toContain("..");
+    const data = readFileSync(new URL("../corpus/" + source, import.meta.url));
+    expect(data.byteLength, type).toBe(Number(bytes));
+    expect(createHash("sha256").update(data).digest("hex"), type).toBe(hash);
+    expect(method.length, type).toBeGreaterThan(0);
+  }
+  expect(types.sort()).toEqual(INPUT_TYPES.filter(type => !["model", "scng"].includes(type)).sort());
+});

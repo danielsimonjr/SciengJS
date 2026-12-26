@@ -870,10 +870,10 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-viewer-script.test.ts` | (root) | tests | test | 42 |
 | `test/unit/mesh-viewer.test.ts` | (root) | tests | test | 153 |
 | `test/unit/mesh-zip.test.ts` | (root) | tests | test | 166 |
-| `test/unit/model-inventory.test.ts` | (root) | tests | test | 88 |
+| `test/unit/model-inventory.test.ts` | (root) | tests | test | 106 |
 | `test/unit/model-numeric-parity.test.ts` | (root) | tests | test | 51 |
 | `test/unit/model-plan.test.ts` | (root) | tests | test | 102 |
-| `test/unit/model-release.test.ts` | (root) | tests | test | 33 |
+| `test/unit/model-release.test.ts` | (root) | tests | test | 62 |
 | `test/unit/modelica-backends.test.ts` | (root) | tests | test | 303 |
 | `test/unit/modelica-corpus.test.ts` | (root) | tests | test | 86 |
 | `test/unit/modelica-parse.test.ts` | (root) | tests | test | 568 |
