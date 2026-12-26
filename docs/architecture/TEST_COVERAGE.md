@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 410 |
-| Total Test Files | 431 |
+| Total Test Files | 432 |
 | Source Files with Tests | 317 |
 | Source Files without Tests | 93 |
 | Coverage (raw, direct-import) | **77.3%** |
@@ -818,6 +818,7 @@ The following 93 source files are not directly imported by any test file:
 | `unit/mesh-viewer.test.ts` | 5 files |
 | `unit/mesh-zip.test.ts` | 2 files |
 | `unit/model-inventory.test.ts` | 6 files |
+| `unit/model-numeric-parity.test.ts` | 0 files |
 | `unit/model-plan.test.ts` | 0 files |
 | `unit/model-release.test.ts` | 2 files |
 | `unit/modelica-backends.test.ts` | 17 files |

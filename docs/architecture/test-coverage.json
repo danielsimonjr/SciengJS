@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 410,
-    "totalTestFiles": 431,
+    "totalTestFiles": 432,
     "testedCount": 317,
     "untestedCount": 93,
     "coveragePercent": "77.3",
@@ -4855,6 +4855,7 @@
       "src/structure/schemas.ts",
       "src/types.ts"
     ],
+    "test/unit/model-numeric-parity.test.ts": [],
     "test/unit/model-plan.test.ts": [],
     "test/unit/model-release.test.ts": [
       "src/config.ts",

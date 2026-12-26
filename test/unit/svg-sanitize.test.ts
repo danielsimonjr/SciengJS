@@ -39,17 +39,17 @@ describe("sanitizeSvg: a clean SVG", () => {
     expect(count).toBeGreaterThan(30);
   });
 
-  test("keeps the XML declaration, a DOCTYPE, comments, references and allowed links", () => {
+  test("drops the DOCTYPE and keeps the XML declaration, comments, references and allowed links", () => {
     const svg =
       '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n' +
       wrap(
         '<!-- a comment --><defs><style>.a{fill:url(#g)}</style><linearGradient id="g"/></defs>' +
           '<a xlink:href="https://example.org/a?x=1&amp;y=2" target="_blank"><text>&lt;&#65;&#x42;&quot;&apos;</text></a>' +
           '<a href="mailto:a@example.org"/><a href="#n1"/><a href="page.html"/><use href="#g"/><rect fill="url(#g)" style="fill:red"/>' +
-          '<image href="data:image/png;base64,AAAA"/><g data-scieng-id="x" aria-label="y"/>' +
+          '<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB"/><g data-scieng-id="x" aria-label="y"/>' +
           '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="l"><span>a</span><br/><b>b</b></div></foreignObject>',
       );
-    expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
+    expect(sanitizeSvg(svg)).toEqual({ svg: svg.replace(/<!DOCTYPE[^>]+>/, ""), warnings: [] });
   });
 });
 
@@ -579,3 +579,37 @@ describe("xmlSafe", () => {
     expect(xmlSafe("\u001f\ufffe")).toBe("\ufffd\ufffd");
   });
 });
+
+describe("SVG resource bounds", () => {
+  test("the root counts toward the depth and element limits", () => {
+    const nested = "<g>".repeat(65535) + "<g/>" + "</g>".repeat(65535);
+    expect(code(() => sanitizeSvg(wrap(nested)))).toStartWith("E_LIMIT");
+    expect(code(() => sanitizeSvg(wrap("<g/>".repeat(1000000))))).toStartWith("E_LIMIT");
+  });
+  test("a use cannot reference a use or a parent of one in either order", () => {
+    const group = '<g id="a"><use href="#b"/></g>';
+    const ref = '<use xlink:href="#%61"/>';
+    for (const text of [group + ref, ref + group, '<use id="a" href="#a"/>']) {
+      expect(code(() => sanitizeSvg(wrap(text)))).toStartWith("E_LIMIT");
+    }
+  });
+  test("only bounded PNG and JPEG data survive", () => {
+    const image = '<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB"/>';
+    for (const body of ["png;base64,AAAA", "gif;base64,AAAA", "png;base64,iVBORw0KGgoAAAANSUhEUgAAdTAAAHUw"]) {
+      const result = sanitizeSvg(wrap('<image xlink:href="data:image/' + body + '"/>'));
+      expect(result.svg).toBe(wrap(""));
+      expect(result.warnings).toHaveLength(1);
+    }
+    expect(sanitizeSvg(wrap(image.repeat(257))).svg).toBe(wrap(image.repeat(256)));
+  });
+});
+
+test("the decoded image budget applies across the SVG", () => {
+  const bytes = Buffer.alloc(4 * 1024 * 1024);
+  bytes.set(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB", "base64"));
+  const image = '<image href="data:image/png;base64,' + bytes.toString("base64") + '"/>';
+  const extra = '<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB"/>';
+  const result = sanitizeSvg(wrap(image.repeat(4) + extra));
+  expect(result.svg === wrap(image.repeat(4))).toBe(true);
+  expect(result.warnings).toHaveLength(1);
+}, 15000);

@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1040,
+    "totalFiles": 1042,
     "totalModules": 3,
-    "totalExports": 3143
+    "totalExports": 3144
   },
   "modules": {
     "tools": {
@@ -5586,6 +5586,15 @@
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/image.ts",
+            "imports": [
+              "MAX_IMAGE_BYTES",
+              "MAX_IMAGE_PIXELS",
+              "MAX_IMAGE_SIDE"
             ],
             "typeOnly": false
           },
@@ -17040,6 +17049,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/ipynb/image.ts",
+            "imports": [
+              "checkImage"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/errors.ts",
             "imports": [
               "RenderError"
@@ -24587,6 +24603,107 @@
           "GlbSummary",
           "glbSummary",
           "dxfPolylines"
+        ]
+      },
+      "test/support/model-numeric-samples.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/bpmn/svg.ts",
+            "imports": [
+              "arrowHead"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/di.ts",
+            "imports": [
+              "drawLayout"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "readCmmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dxf/geometry.ts",
+            "imports": [
+              "bulgeArc",
+              "ellipseCubics"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/fits/stretch.ts",
+            "imports": [
+              "STRETCHES",
+              "stretchOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/geojson/project.ts",
+            "imports": [
+              "lineMiddle",
+              "mercatorY",
+              "projectX"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/edges.ts",
+            "imports": [
+              "triangleNormal"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "readPly"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/molecule/cell.ts",
+            "imports": [
+              "cellVectors"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/molecule/read-cif.ts",
+            "imports": [
+              "readCif"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "magnitudeOf",
+              "toDb",
+              "toPhase"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/overlay.ts",
+            "imports": [
+              "drawEdges"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "samples"
         ]
       },
       "test/support/network-fixture.ts": {
@@ -35530,6 +35647,27 @@
         ],
         "exports": []
       },
+      "test/unit/model-numeric-parity.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/support/model-numeric-samples.ts",
+            "imports": [
+              "samples"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/model-plan.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -42366,11 +42504,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1040,
-    "totalSourceFiles": 1040,
+    "totalTypeScriptFiles": 1042,
+    "totalSourceFiles": 1042,
     "totalModules": 3,
-    "totalLinesOfCode": 150942,
-    "totalExports": 3143,
+    "totalLinesOfCode": 151169,
+    "totalExports": 3144,
     "entryRoots": 391,
     "reachableFiles": 392,
     "dormantFiles": 19,
@@ -42388,7 +42526,7 @@
     "typeOnlyFilesInCycles": 14,
     "totalClasses": 19,
     "totalInterfaces": 519,
-    "totalFunctions": 1128,
+    "totalFunctions": 1129,
     "totalTypeGuards": 24,
     "totalEnums": 0,
     "totalConstants": 491,

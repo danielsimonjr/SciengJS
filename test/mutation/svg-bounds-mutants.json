@@ -1,0 +1,68 @@
+{
+  "mutants": [
+    {
+      "id": "svgb-1",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "++elements > 1_000_000",
+      "replacement": "++elements > 2_000_000",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-2",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "stack.length >= 65_536",
+      "replacement": "stack.length > 65_536",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-3",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "uses > open.usesBefore",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-4",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "if (id) containsUse.add(id);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-5",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "images >= 256",
+      "replacement": "images > 256",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-6",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "imageBytes + bytes > 16",
+      "replacement": "imageBytes + bytes > 17",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-7",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "targets.add(decodeURIComponent(fragment));",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "svgb-8",
+      "file": "src/svg/safe.ts",
+      "test": "test/unit/svg-sanitize.test.ts",
+      "original": "edits.push({ start: lt, end: end + 1 });",
+      "replacement": "",
+      "equivalent": null
+    }
+  ]
+}

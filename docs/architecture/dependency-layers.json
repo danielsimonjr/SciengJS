@@ -5953,6 +5953,14 @@
             ]
           },
           {
+            "file": "../ipynb/image.ts",
+            "imports": [
+              "MAX_IMAGE_BYTES",
+              "MAX_IMAGE_PIXELS",
+              "MAX_IMAGE_SIDE"
+            ]
+          },
+          {
             "file": "../mermaid/browser.ts",
             "imports": [
               "drawSvgToImage"
@@ -19245,6 +19253,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../ipynb/image.ts",
+            "imports": [
+              "checkImage"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [

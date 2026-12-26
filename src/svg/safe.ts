@@ -7,6 +7,7 @@
  * A page can hold the SVG inline, so the output gives the same elements to an XML reader and to an HTML parser, in each
  * host element of the page. A clean SVG comes out with the same bytes when the sanitiser changes no item of it.
  */
+import { checkImage } from "../ipynb/image.ts";
 import { RenderError } from "../errors.ts";
 
 /** The warning of a source that holds a character that XML 1.0 forbids. Each such character becomes U+FFFD. */
@@ -187,6 +188,9 @@ interface Attr {
 }
 
 interface Open {
+  id?: string;
+  /** Number of use elements seen before this subtree. */
+  usesBefore: number;
   name: string;
   html: boolean;
   /** The element is removed: its start tag, its content and its end tag. */
@@ -433,6 +437,28 @@ export function sanitizeSvg(input: string): SanitizeResult {
   if (svg !== input) warn(FORBIDDEN_CHAR_WARNING);
   const edits: Edit[] = [];
   const stack: Open[] = [];
+  const targets = new Set<string>();
+  const containsUse = new Set<string>();
+  let elements = 0;
+  let uses = 0;
+  let images = 0;
+  let imageBytes = 0;
+  const allowImage = (value: string): boolean => {
+    if (value.trim().startsWith("#")) return true;
+    const match = /^data:image\/(png|jpeg);base64,/i.exec(value);
+    if (!match || images >= 256) return false;
+    try {
+      const mime = match[1].toLowerCase() === "png" ? "image/png" : "image/jpeg";
+      const { bytes } = checkImage(mime, value.slice(match[0].length));
+      if (imageBytes + bytes > 16 * 1024 * 1024) return false;
+      images++;
+      imageBytes += bytes;
+      return true;
+    } catch (error) {
+      if (error instanceof RenderError) return false;
+      throw error;
+    }
+  };
   /** The count of the open elements that are removed. Each element in one of them goes with it, with no edit of its own. */
   let removedOpen = 0;
   let rootSeen = false;
@@ -523,6 +549,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
       const end = svg.indexOf(">", lt);
       if (end === -1) fail("a DOCTYPE with no end", lt);
       if (svg.slice(lt, end).includes("[")) fail("a DOCTYPE with an internal subset", lt);
+      edits.push({ start: lt, end: end + 1 });
       i = end + 1;
       continue;
     }
@@ -535,6 +562,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (svg[j] !== ">") fail(`the end tag of ${shown(name[0])} has no >`, j);
       const open = stack.pop();
       if (open === undefined || open.name !== name[0]) fail(`the end tag of ${shown(name[0])} closes no open element`, lt);
+      if (open.id && uses > open.usesBefore) containsUse.add(open.id);
       if (open.removed) removedOpen -= 1;
       if (open.css !== undefined && !open.removed && !(cssSafe(open.css) && cssSafe(open.raw!))) {
         open.removed = true;
@@ -548,6 +576,9 @@ export function sanitizeSvg(input: string): SanitizeResult {
     const name = NAME.exec(svg);
     if (name === null) fail("a < that starts no tag", lt);
     if (stack.length === 0 && rootSeen) fail("a second root element", lt);
+    if (++elements > 1_000_000 || stack.length >= 65_536) {
+      throw new RenderError("E_LIMIT", "SVG exceeds 1000000 elements or 65536 levels");
+    }
     const parent = stack[stack.length - 1];
     const html = parent !== undefined && (parent.html || parent.name === "foreignObject");
     const { attrs, end, selfClose } = readAttributes(svg, lt + 1 + name[0].length);
@@ -577,6 +608,12 @@ export function sanitizeSvg(input: string): SanitizeResult {
       const drops: Attr[] = [];
       for (const attr of removed ? [] : attrs) {
         const verdict = attributeVerdict(name[0], html, attr);
+        const href = attr.name === "href" || attr.name === "xlink:href";
+        if (verdict === "keep" && href && name[0] === "image" && !allowImage(attr.value)) {
+          removed = true;
+          warn("an image with invalid data or over the image limits was removed");
+          break;
+        }
         if (verdict === "element") {
           removed = true;
           warn(name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} that referenced a resource was removed`);
@@ -591,7 +628,26 @@ export function sanitizeSvg(input: string): SanitizeResult {
       if (!removed) for (const attr of drops) edits.push({ start: attr.start, end: attr.end });
       if (!removed && !xlink && attrs.some((attr) => attr.name.startsWith("xlink:") && !drops.includes(attr))) xlinkMissing = true;
     }
+    // Compare counters at close instead of walking the ancestors at each use.
+    const id = !removed && !inRemoved ? attrs.find(attr => attr.name === "id")?.value : undefined;
+    const usesBefore = uses;
+    if (name[0] === "use" && !removed && !inRemoved) {
+      uses++;
+      if (id) containsUse.add(id);
+      for (const attr of attrs) {
+        if (attr.name !== "href" && attr.name !== "xlink:href") continue;
+        const fragment = attr.value.trim().replace(/[\r\n\t]/g, "").slice(1);
+        targets.add(fragment);
+        try {
+          targets.add(decodeURIComponent(fragment));
+        } catch {
+          fail("invalid escape in a use reference", attr.start);
+        }
+      }
+    }
     const open: Open = {
+      id,
+      usesBefore,
       name: name[0],
       html,
       removed,
@@ -615,6 +671,9 @@ export function sanitizeSvg(input: string): SanitizeResult {
     i = end;
   }
   if (stack.length > 0) fail(`the element ${shown(stack[stack.length - 1]!.name)} has no end tag`, len);
+  for (const target of targets) {
+    if (containsUse.has(target)) throw new RenderError("E_LIMIT", "an SVG use references a subtree with a use");
+  }
   if (!rootSeen) fail("no root element", 0);
   if (xlinkMissing) rootAdds += ` xmlns:xlink="${XLINK_NS}"`;
   // The first edit at an offset comes first after the stable sort, so the declarations go before a removed first attribute.

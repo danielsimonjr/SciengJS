@@ -122,14 +122,20 @@ describe("fits to png", () => {
 });
 
 describe("fits to webp and jpeg", () => {
-  test("the SVG of the image passes the sanitiser with no change", () => {
-    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3]);
-    const svg = pngInSvg(png, 4, 3);
-    expect(svg).toBe('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3" viewBox="0 0 4 3"><image width="4" height="3" href="data:image/png;base64,iVBORwECAw=="/></svg>');
+  test("the SVG of the image passes the sanitiser with no change", async () => {
+    const png = (await render(small, "png")).bytes;
+    const svg = pngInSvg(png, 3, 2);
+    const data = Buffer.from(png).toString("base64");
+    expect(svg).toBe(`<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2" viewBox="0 0 3 2"><image width="3" height="2" href="data:image/png;base64,${data}"/></svg>`);
     expect(sanitizeSvg(svg)).toEqual({ svg, warnings: [] });
-    const larger = new Uint8Array(20);
+    const larger = new Uint8Array(png.length + 10);
     larger.set(png, 5);
-    expect(pngInSvg(larger.subarray(5, 12), 4, 3)).toBe(svg);
+    expect(pngInSvg(larger.subarray(5, 5 + png.length), 3, 2)).toBe(svg);
+  });
+  test("a PNG over the SVG limits cannot yield a blank capture", () => {
+    for (const [bytes, width, height] of [[4194305, 1, 1], [1, 8193, 1], [1, 1, 8193], [1, 4097, 4096]]) {
+      expect(() => pngInSvg(new Uint8Array(bytes), width, height)).toThrow(expect.objectContaining({ code: "E_LIMIT" }));
+    }
   });
   test("with no browser the pair rejects with E_STAGE_MISSING, after the checks of the options", async () => {
     for (const format of ["webp", "jpeg"] as const) {
