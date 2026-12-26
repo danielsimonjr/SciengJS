@@ -598,7 +598,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 88) throw new Error("capabilities must report 88 webp and jpeg pairs, got " + images.length);
+if (images.length !== 90) throw new Error("capabilities must report 90 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

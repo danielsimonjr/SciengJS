@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Classic netCDF (issue 250). The reader takes the three classic formats and gives a plot, an image or the header.
+- five-axis (netCDF). Speed: a render reads values of the selected slice only. Stability: assertions kill all 34 mutants. Reliability: the official netCDF library wrote the four test files. Security: the reader checks the spans of the variable data before it reads a value. Maintainability: the dataset renderer uses the plot stage and the PNG writer of FITS.
+
 - [x] Release 1.3.4. The release holds one fixed entry: the browser stage on Windows makes no failed logon. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.4 and `check:installed` passes.
 
 - [x] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.
