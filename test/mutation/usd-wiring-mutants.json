@@ -4,16 +4,16 @@
       "id": "uw-1",
       "file": "src/mesh/read-usd.ts",
       "test": "test/unit/usd-source-render.test.ts",
-      "original": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdz\"];",
-      "replacement": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\"];",
+      "original": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdc\", \"usdz\"];",
+      "replacement": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdc\"];",
       "equivalent": null
     },
     {
       "id": "uw-2",
       "file": "src/mesh/read-usd.ts",
       "test": "test/unit/usd-source-render.test.ts",
-      "original": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdz\"];",
-      "replacement": "export const USD_SOURCE_TYPES: readonly string[] = [\"usdz\"];",
+      "original": "export const USD_SOURCE_TYPES: readonly string[] = [\"usda\", \"usdc\", \"usdz\"];",
+      "replacement": "export const USD_SOURCE_TYPES: readonly string[] = [\"usdc\", \"usdz\"];",
       "equivalent": null
     },
     {
@@ -172,8 +172,8 @@
       "id": "uw-26",
       "file": "src/check/stages.ts",
       "test": "test/unit/usd-source-render.test.ts",
-      "original": "cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };",
-      "replacement": "cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdz: checkFitsSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };",
+      "original": "cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdc: checkUsdcSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };",
+      "replacement": "cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdc: checkUsdcSource, usdz: checkFitsSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };",
       "equivalent": null
     }
   ]

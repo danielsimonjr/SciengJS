@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, open, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
@@ -57,10 +57,27 @@ export function findBundle(name: BundleName, bundles: readonly BundleEntry[] = B
   return entry;
 }
 
-/** Reads a file or rejects with `undefined` when it is not there. */
-async function readIfThere(file: string): Promise<Uint8Array | undefined> {
+/** Read at most one byte past the expected length, even if a local file grows during the read. */
+async function readLocal(file: string, expected: number): Promise<Uint8Array> {
+  const handle = await open(file, "r");
   try {
-    return new Uint8Array(await readFile(file));
+    const bytes = new Uint8Array(expected + 1);
+    let at = 0;
+    while (at < bytes.length) {
+      const { bytesRead } = await handle.read(bytes, at, bytes.length - at, at);
+      if (bytesRead === 0) break;
+      at += bytesRead;
+    }
+    return bytes.subarray(0, at);
+  } finally {
+    await handle.close();
+  }
+}
+
+/** Reads a file or rejects with `undefined` when it is not there. */
+async function readIfThere(file: string, expected: number): Promise<Uint8Array | undefined> {
+  try {
+    return await readLocal(file, expected);
   } catch (e) {
     if ((e as { code?: string }).code === "ENOENT") return undefined;
     throw e;
@@ -88,7 +105,7 @@ async function download(url: string, settings: BundleSettings, entry: BundleEntr
     }
     if (size > entry.bytes) throw tooBig(size);
     try {
-      return new Uint8Array(await readFile(fileURLToPath(parsed)));
+      return await readLocal(fileURLToPath(parsed), entry.bytes);
     } catch (e) {
       throw fail(e instanceof Error ? e.message : String(e));
     }
@@ -149,9 +166,9 @@ const inFlight = new Map<string, Promise<Uint8Array>>();
 
 async function loadOnce(entry: BundleEntry, settings: BundleSettings): Promise<Uint8Array> {
   const target = cachePath(entry, settings);
-  const cached = await readIfThere(target);
+  const cached = await readIfThere(target, entry.bytes);
   if (cached !== undefined) {
-    if (sha256(cached) === entry.sha256) return cached;
+    if (cached.length === entry.bytes && sha256(cached) === entry.sha256) return cached;
     await rm(target, { force: true });
   }
   const url = bundleUrl(entry, settings);

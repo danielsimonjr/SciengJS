@@ -1764,16 +1764,16 @@
       "id": "mf-221",
       "file": "src/types.ts",
       "test": "test/unit/obj-3mf-render.test.ts",
-      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\"];",
-      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\"];",
+      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdc\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\"];",
+      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"ply\", \"usdc\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\"];",
       "equivalent": null
     },
     {
       "id": "mf-222",
       "file": "src/types.ts",
       "test": "test/unit/obj-3mf-render.test.ts",
-      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\"];",
-      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\", \"obj\"];",
+      "original": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdc\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\"];",
+      "replacement": "[\"step\", \"iges\", \"brep\", \"stl\", \"glb\", \"3mf\", \"ply\", \"usdc\", \"usdz\", \"fits\", \"cdf\", \"las\", \"dicom\", \"netcdf\", \"hdf5\", \"netcdf4\", \"obj\"];",
       "equivalent": null
     },
     {

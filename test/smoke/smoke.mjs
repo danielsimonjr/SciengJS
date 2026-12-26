@@ -93,6 +93,8 @@ try {
   copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
   copyFileSync(join(repo, "test", "corpus", "dicom", "grey.dcm"), join(app, "grey.dcm"));
   copyFileSync(join(repo, "test", "corpus", "hdf5", "example.nc"), join(app, "example.nc"));
+  copyFileSync(join(repo, "test", "corpus", "fits", "rice.fits"), join(app, "rice.fits"));
+  copyFileSync(join(repo, "test", "corpus", "usdc", "box-quads.usdc"), join(app, "box-quads.usdc"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -179,6 +181,8 @@ const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
 if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
 const cadU3d = await render({ type: "cad", source: cadSource, format: "u3d" }, {});
 if (cadU3d.mime !== "model/u3d" || new DataView(cadU3d.bytes.buffer, cadU3d.bytes.byteOffset).getUint32(0, true) !== 0x443355) throw new Error("bad U3D header");
+const crateStl = await render({ type: "usdc", source: readFileSync("box-quads.usdc"), format: "stl" });
+if (crateStl.bytes.length !== 84 + 50 * 12) throw new Error("wrong number of triangles from the crate");
 const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
 const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
@@ -457,6 +461,10 @@ const fitsPng = await render({ type: "fits", source: fitsSource, format: "png", 
 const { inflateSync: fitsInflate } = await import("node:zlib");
 const fitsIdat = fitsInflate(fitsPng.bytes.subarray(41, 41 + new DataView(fitsPng.bytes.buffer, fitsPng.bytes.byteOffset).getUint32(33)));
 if (fitsPng.mime !== "image/png" || [...fitsIdat].join(",") !== "0,170,255,0,0,85") throw new Error("fits to png returned the rows " + [...fitsIdat].join(","));
+const riceSource = new Uint8Array(readFileSync(new URL("./rice.fits", import.meta.url)));
+const riceImage = await render({ type: "fits", source: riceSource, format: "png" }, {});
+const riceRows = fitsInflate(riceImage.bytes.subarray(41, 41 + new DataView(riceImage.bytes.buffer, riceImage.bytes.byteOffset).getUint32(33)));
+if ([...riceRows].join(",") !== "0,170,255,0,0,85") throw new Error("wrong Rice tile pixels");
 const fitsJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsSource, format: "json" }, {})).bytes));
 if (fitsJson.schema !== "fits" || fitsJson.units[0].axes.join(",") !== "2,2" || fitsJson.units[0].cards.length !== 5) throw new Error("fits to json returned " + JSON.stringify(fitsJson));
 const fitsCheck = await check({ type: "fits", source: fitsSource.subarray(0, 2881) }, {});
@@ -503,6 +511,11 @@ if (!new TextDecoder().decode(classicPlot.bytes).includes("small")) throw new Er
 
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
+for (const [version, sample] of ${JSON.stringify([2, 3].map(version => [version, readFileSync(join(repo, "test/corpus/cdf/nasa", "v" + version + "-file-gzip.cdf")).toString("base64")]))}) {
+  const bytes = new Uint8Array(Buffer.from(sample, "base64"));
+  const file = cdf.readCdf(bytes);
+  if (file.version !== version || cdf.readValues(bytes, file, file.variables[0]).values.numbers[11] !== 11) throw new Error("compressed CDF version " + version);
+}
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
 const cdfSource = new Uint8Array(816);
 const cdfView = new DataView(cdfSource.buffer);

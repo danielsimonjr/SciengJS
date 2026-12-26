@@ -281,9 +281,9 @@ const cutPackage = zipFile([SMALL], { align: true });
 
 /** The bad packages, by file name: one for each rejection of the package reader, and three with a fault of the text. */
 export const BAD_USDZ: Record<string, BadUsdz> = {
-  "binary-first.usdz": { bytes: zipFile([USDC, PNG], { align: true }), code: "E_UNSUPPORTED", message: 'the usdz file has the first entry "scene.usdc", which is a usdc file; the reader does not read the binary form of USD' },
-  "binary-in-usd.usdz": { bytes: zipFile([{ ...USDC, name: "scene.usd" }], { align: true }), code: "E_UNSUPPORTED", message: 'the usdz file has the first entry "scene.usd", which is a usdc file' },
-  "picture-first.usdz": { bytes: zipFile([PNG, SMALL], { align: true }), code: "E_INPUT", message: 'the usdz file has the first entry "textures/skin.png", which is not a USD file; the first entry must be a usda file' },
+  "binary-first.usdz": { bytes: zipFile([USDC, PNG], { align: true }), code: "E_INPUT", message: 'usdc: invalid table address' },
+  "binary-in-usd.usdz": { bytes: zipFile([{ ...USDC, name: "scene.usd" }], { align: true }), code: "E_INPUT", message: 'usdc: invalid table address' },
+  "picture-first.usdz": { bytes: zipFile([PNG, SMALL], { align: true }), code: "E_INPUT", message: 'the usdz file has the first entry "textures/skin.png", which is not a USD file; the first entry must be a usda or usdc file' },
   "compressed.usdz": { bytes: zipFile([{ ...SMALL, method: 8 }]), code: "E_UNSUPPORTED", message: 'the usdz file has the entry "model.usda" with the compression method 8; a USD package holds stored entries only' },
   "compressed-second.usdz": { bytes: zipFile([SMALL, { ...PNG, method: 8 }]), code: "E_UNSUPPORTED", message: 'the usdz file has the entry "textures/skin.png" with the compression method 8' },
   "encrypted.usdz": { bytes: zipFile([{ ...SMALL, flags: 1 }]), code: "E_UNSUPPORTED", message: 'the entry "model.usda" of the ZIP archive is encrypted' },

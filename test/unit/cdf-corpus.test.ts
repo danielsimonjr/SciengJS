@@ -1,7 +1,7 @@
 /**
  * The corpus of the CDF stage (test/corpus/cdf): each good file gives the approved structure and the approved figure
  * through the public render path, and each bad file rejects with the approved code and message, in a render and in a
- * check. The own writer of the project made each file: no file comes from the NASA library.
+ * check. The project writer made these files. The tests in cdf-nasa.test.ts use files of the NASA library.
  */
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";

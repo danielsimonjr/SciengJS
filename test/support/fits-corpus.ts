@@ -1,6 +1,7 @@
 // The corpus of the FITS stage: each file of test/corpus/fits, built by the builders of fits-files.ts. The script
 // test/corpus/regenerate-fits.ts writes the files. A test holds that the files in git are the files of this table, so
 // a file cannot change without a change here. No file comes from a download.
+import { tiled } from "./fits-tiles.ts";
 import { decodeGreyPng } from "./fits-png.ts";
 import { arrayData, ascii, BLOCK, card, extensionCards, header, imageFile, join, primaryCards, rawCard, unit } from "./fits-files.ts";
 
@@ -70,6 +71,7 @@ export const GOOD_FITS: Record<string, { bytes: Uint8Array; options?: Record<str
   "star.fits": { bytes: star(), options: { stretch: "asinh" } },
   "cards.fits": { bytes: cards },
   "tables.fits": { bytes: tables, options: { hdu: 1, percentile: 100 } },
+  "rice.fits": { bytes: tiled({ method: "RICE_1", width: 2, data: [Uint8Array.of(0, 1, 25, 36)] }) },
   "tiles.fits": { bytes: join(empty, unit([...extensionCards("BINTABLE", 8, [8, 1], 0), card("ZIMAGE", true), card("ZCMPTYPE", "RICE_1")], new Uint8Array(8))) },
 };
 

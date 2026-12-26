@@ -3275,7 +3275,7 @@ The input type `usda` reads a Universal Scene Description (USD) file as text. Th
 #### USD input decisions
 
 - The owner asked for the feature in issue 218, so the demand is recorded. The owner can change each decision of this list.
-- The reader reads a stated subset of the text form. The binary form `usdc` is out of scope, because it needs a new runtime dependency or a large port.
+- The reader reads a stated subset of the text and binary forms.
 - The reader opens no file and makes no network request. A USD file can name other files in four ways. Each way has one rule, and no rule opens a path or an address.
 - A composition arc rejects with `E_UNSUPPORTED`, because the shape of the model is then in another file. The message names the arc.
 - An asset path in an attribute or in other stage data does not change the shape. The reader ignores it and gives one warning with the count.
@@ -3283,7 +3283,27 @@ The input type `usda` reads a Universal Scene Description (USD) file as text. Th
 - A face with more than three points becomes a fan of triangles. The reader gives a warning only when a face is not convex.
 - The reader reads no normals, no texture, no material, no animation and no instance.
 - A file does not go to its own format: there is no pair `usda` to `usda`. The rule is that of the `stl` and `glb` inputs.
-- A package with a binary first entry rejects. Most packages in use hold the binary form, so a user can read the rejection as a fault of the engine. The message names the binary form to prevent that.
+- A package can have a text or binary root layer.
+
+#### Binary USD input
+
+Issue 253 records the demand for the binary form. The `usdc` input takes bytes and has the outputs and
+options of `usda`. A check runs the reader. The reader accepts the compressed crate layout of versions
+0.7 and 0.8. The reference is the OpenUSD source in `pxr/usd/sdf`, in particular `crateFile.cpp`,
+`crateDataTypes.h` and `integerCoding.cpp`. The engine has its own implementation. The tests use files
+from the OpenUSD writer. The tests cover version 0.7 and version 0.8.
+
+The layer has the signature `PXR-USDC` and a little-endian table offset.
+The reader checks the range and separation of each section before decompression.
+The six tables are TOKENS, STRINGS, FIELDS, FIELDSETS, PATHS and SPECS.
+A single LZ4 block holds compressed data. An integer stream has a common difference,
+two bits per code and the signed differences. A code can select the common value or one, two or four bytes.
+The reader accepts the numeric arrays of mesh points, faces and colours.
+The stage scale, axis, visibility, orientation and transforms have the rules of the text form. Composition and time samples reject.
+The mesh builder of the text form uses the result. The reader never opens a path.
+
+The limits are 64 sections, 262144 entries per table, 8 MiB of token bytes and 128 levels of paths.
+The decoded data cannot exceed 64 MiB per block and 128 MiB in total. The facet limits of the text form apply.
 
 #### USD input pairs, options and limits
 
@@ -3391,9 +3411,9 @@ The input type `usdz` reads a USD package. The source is the file bytes. A packa
 - The reader is the code of the engine. The ZIP reader of section "OBJ and 3MF" (`src/mesh/unzip.ts`) reads the archive, with its rules and its limits. The package reader in `src/mesh/usdz-read.ts` adds the rules of this part.
 - Pairs: `usdz` goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `dxf`, `svg` and `pdf`. There is no pair `usdz` to `usdz`. The options are those of a `usda` source.
 - A source that is text rejects with `E_INPUT`.
-- The reader reads the first entry of the directory only. That entry must be a USD text file of the subset of this section. Each rule of a `usda` source applies to its text.
-- A first entry with a name that ends in `.usdc`, or with data that starts with `PXR-USDC`, rejects with `E_UNSUPPORTED`. The message says that the reader does not read the binary form.
-- A first entry with a name that ends in `.usda` or `.usd` is read as text. The letter case of the ending is not read. Any other first entry rejects with `E_INPUT`.
+- The reader reads the first entry of the directory only. That entry must be a USD file of the subset of this section. Each rule of a `usda` source applies to its text.
+- A first entry that ends in `.usdc`, or a `.usd` file that starts with `PXR-USDC`, goes to the binary reader.
+- A first entry with a name that ends in `.usda` or a text file with the ending `.usd` is read as text. The letter case of the ending is not read. Any other first entry rejects with `E_INPUT`.
 - A package with more entries gives one warning with their count. The reader reads no texture and no second file. The text of the first entry cannot open them, because the text rules reject each arc.
 - The reader extracts no file and writes nothing to a disk. An entry name is never a path that the engine opens.
 
@@ -3427,7 +3447,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 - The engine shows pixels only. The image has no coordinate axes. The reader does not apply the world coordinate system.
 - The default limits of an image come from percentiles of its pixels. The section "FITS image" gives the rule and its cost.
 - The option `hdu` counts from 0, as the common FITS tools do. The option `plane` counts from 1, as an axis of a FITS file does.
-- Not read: the tile compression convention, random groups and a colour image from three files. The engine writes no FITS file.
+- Not read: random groups and a colour image from three files. The engine writes no FITS file.
 
 #### FITS file structure
 
@@ -3503,7 +3523,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
 - `check` reads the file with the same reader as the `json` output. It reads the headers and checks the size of each data unit. It reads no pixel.
 - The reader stops at its first fault, so one call gives one fault. A warning of the reader is a `W_STAGE` diagnostic.
 - The check also reads the table keywords of each unit of the kind `table` or `bintable`. The first fault is the fault of the check.
-  - The check does not read the keywords of a tile-compressed image, because the engine does not read that convention.
+  - The check reads the tile descriptors of a compressed image with ZNAXIS. The check does not inflate data.
 - The check does not find a fault of an option, for example an `hdu` or a column name. It reads no value of a table.
 
 #### FITS image
@@ -3519,7 +3539,26 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - `percentile` is a number above 50 and not more than 100. The default is 99.5.
 - A unit of `hdu` that is not an image of two or three axes rejects with `E_INPUT`. A file with no such unit rejects with `E_INPUT`.
 - A `plane` with an image of two axes rejects with `E_INPUT`. A `plane` above `NAXIS3` rejects with `E_INPUT`.
-- A binary table with `ZIMAGE` true holds a tile-compressed image. An `hdu` that names it rejects with `E_UNSUPPORTED`, and the message names the convention.
+- A binary table with `ZIMAGE` true holds a tile-compressed image. An image render reads its tile data as follows.
+  - The rules follow FITS 4.0, sections 7.3.5, 10.1, 10.2 and 10.4 and appendix I.
+    `ZNAXIS` is 2 or 3. The lengths are `ZNAXISn`. The tile lengths are `ZTILEn`.
+    The default tile is one row. Axis 1 changes first. An edge tile can have fewer pixels.
+  - The reader checks the count and offset of each P or Q descriptor of `COMPRESSED_DATA` and `GZIP_COMPRESSED_DATA`.
+    The heap starts at `THEAP` or the end of the fixed rows.
+    The second column supplies a raw Gzip tile when the first descriptor is zero.
+    The JSON output keeps the table header and all cards. The JSON writer does not unpack tiles.
+  - The methods are `GZIP_1`, `GZIP_2` (one plane per byte) and `RICE_1`.
+    Other methods, including `HCOMPRESS_1` and `PLIO_1`, give `E_UNSUPPORTED` with the method name.
+    The output of inflation has an exact byte limit. A tile has at most 16 MiB of decoded data.
+    The limit of rows is 1000000. The image allocation and the tile work share the memory limit.
+  - Rice uses `BLOCKSIZE` 16 or 32 (default 32) and `BYTEPIX` 1, 2 or 4 (default 4).
+    Table 37 of the standard gives the parameters. The table does not specify the packet bits.
+    The starting sample, folded differences, block codes and padding follow test vectors from CFITSIO.
+    The reader does not support Rice with 8-byte integers.
+  - For negative `ZBITPIX`, a quantized tile uses 32-bit integers with `ZSCALE` and `ZZERO`.
+    A `ZBLANK` column takes precedence over the keyword. The default `ZQUANTIZ` is `NO_DITHER`.
+    Both `SUBTRACTIVE_DITHER_1` and `SUBTRACTIVE_DITHER_2` use `ZDITHER0` and the random numbers of appendix I.
+    The second method keeps exact zero. A blank advances the sequence too.
 - A file with such a table and no image that the stage draws rejects the same way, when the request has no `hdu`.
 - The limits. Without `max`, the upper limit is the percentile `percentile` of the finite pixel values. Without `min`, the lower limit is the percentile 100 minus `percentile`.
   - The percentile uses a sorted copy of the values. The rank is the percentile divided by 100, times the count less 1. A rank between two values interpolates linearly.
@@ -3556,7 +3595,7 @@ The input type `fits` reads a file of the Flexible Image Transport System (FITS)
   - An image unit with `svg`, `pdf` or `html` rejects with `E_INPUT`. The message says that the unit is an image.
   - Without `hdu`, the pairs `svg`, `pdf` and `html` use the first table unit. A file with no table rejects with `E_INPUT`.
   - Without `hdu`, the pairs `png`, `webp` and `jpeg` use the first image, as before. A file with no image and with a table draws the first table.
-  - A tile-compressed image is not a table for this selection. It rejects with `E_UNSUPPORTED`, as before.
+  - A tile-compressed image is not a table for this selection. A figure format needs a table.
 - The options of a table are `hdu`, `x`, `y`, `type` and `title`, with the rules of the `csv` input. A table has no option `header`.
   - `x` and `y` name a column by its `TTYPEn` value, or by its number from 1. `y` is one CSV record of names.
   - Without `y`, the figure shows each column that the stage can draw and that is not the `x` column.
@@ -3857,24 +3896,24 @@ The input type `cdf` reads a file of the Common Data Format (CDF) of the NASA Go
 - The engine has its own reader in `src/cdf`. The stage adds no dependency. A gzip variable uses `gunzipSync` of `node:zlib`, which Node and Bun both provide.
 - The feature has four parts. Part 1 is the record reader, the `json` output and the check. Part 2 is the value reader.
 - Part 3 is the plot of a variable through the plot stage. Part 4 is the three time encodings as dates on a date axis.
-- The record layout comes from the knowledge of the author about the CDF Internal Format Description of version 3.
-  - The author had no copy of the specification text and no file of the NASA library. So each layout of section "CDF records" is not verified against the specification text.
-  - The corpus comes from an own writer script, which uses the same layout. Thus the tests prove that the reader agrees with the writer. They do not prove that the reader agrees with the NASA library.
-  - A test against a file of the NASA library is necessary before the owner tells a user that the reader is correct.
+- The corpus includes files that NASA CDF 3.9.2 wrote through SpacePy. They cover version 3 and its backward compatibility mode for version 2.
+- The reader accepts RLE, static Huffman, adaptive Huffman and gzip for a variable or a whole file. Each stream must give the exact number of bytes of its records.
+- The expanded file has a limit of 64 MiB. A conversion of version 2 records to the layout of version 3 has a limit of 128 MiB. The same record checks then apply.
+- To update the leap seconds, compare the table in `src/cdf/time.ts` with the NASA CDF table and add a test at the new boundary.
 - The size limit of the source stays `maxSourceBytes`. A file over the limit rejects with `E_LIMIT`, as each source does.
 - The engine never follows a path or a URL in the file. The reader reads the bytes of the source only.
 - A time variable gives seconds from its first value by default. This rule needs no table of leap seconds.
 - The option `time: "date"` gives dates. A `CDF_TIME_TT2000` value then needs the table of leap seconds of section "CDF time".
   - The table is data that becomes old. A value after the end of the table gives one warning, and the engine uses the last entry.
-- Not read: a file of version 2, a multi-file CDF, compression of the whole file, sparse records, and a compression other than gzip. The engine writes no CDF file.
+- The reader rejects a multi-file CDF, sparse records and a compression outside the list. The engine writes no CDF file.
 
 #### CDF records
 
-Each layout of this section is not verified against the specification text. Each field of a record is big-endian. An offset and a record size have 8 bytes. Each other field has 4 bytes.
+The layouts below describe version 3 unless the text names version 2. Each field of a record is big-endian. An offset and a record size have 8 bytes. Each other field has 4 bytes.
 
 - The file starts with two magic numbers of 4 bytes. The first is `CDF30001` in hexadecimal. The second is `0000FFFF`.
-  - A second number of `CCCC0001` is a file with compression of the whole file. It rejects with `E_UNSUPPORTED`.
-  - A first number of `CDF26002` or `0000FFFF` is a file of version 2. It rejects with `E_UNSUPPORTED`.
+  - A second number of `CCCC0001` is a file with compression of the whole file. The CCR gives the size of the expanded records and the offset of the CPR.
+  - A first number of `CDF26002` or `0000FFFF` is a file of version 2. Its record sizes and offsets have 4 bytes. Its names have 64 bytes.
   - Each other start rejects with `E_INPUT`.
 - Each record starts with its size (8 bytes) and its type (4 bytes). The reader knows these types:
 
@@ -3893,7 +3932,7 @@ Each layout of this section is not verified against the specification text. Each
 
 - The CDR is at byte 8. Its fields after the type are: the GDR offset, the version, the release, the encoding, the flags, two spare fields and the increment.
   - Bit 0 of the flags is the majority: 1 is row majority, 0 is column majority. Bit 1 is 1 for a CDF in one file. Bit 2 is 1 for a file with a checksum.
-  - A version that is not 3 rejects with `E_UNSUPPORTED`. A file with bit 1 at 0 is a multi-file CDF and rejects with `E_UNSUPPORTED`.
+  - A version that does not match the magic number rejects with `E_UNSUPPORTED`. A file with bit 1 at 0 is a multi-file CDF and rejects with `E_UNSUPPORTED`.
   - A file with a checksum gives one warning. The reader does not check the checksum.
 - The GDR fields after the type are four offsets: the rVDR list, the zVDR list, the ADR list and the end of file.
   - Then come the count of rVariables, the count of attributes, the last rVariable record, the count of rVariable dimensions and the count of zVariables.
@@ -3996,12 +4035,12 @@ Each layout of this section is not verified against the specification text. Each
   - A record that two entries give rejects with `E_INPUT`.
 - A record that no entry gives has no value. Each of its values is not a number, and the read gives one warning.
 - A VVR must hold the bytes of its records. A shorter VVR rejects with `E_INPUT`.
-- A CVVR holds one gzip stream. Its compressed size must be in the record.
+- A CVVR holds one compressed stream. Its compressed size must be in the record.
   - The reader knows the expanded size before the call: the record count of the entry times the bytes of a record.
-  - The reader gives that size to `gunzipSync` as `maxOutputLength`. Thus the stream cannot expand to more bytes than the limit.
+  - For gzip the reader gives that size to `gunzipSync` as `maxOutputLength`. Each other decoder writes into a fixed array of that size. Thus the stream cannot expand to more bytes than the limit.
   - A stream that fails, and a stream with a different expanded size, reject with `E_INPUT`.
-  - A CVVR in a variable with no gzip compression rejects with `E_INPUT`.
-- A variable with a compression other than gzip rejects with `E_UNSUPPORTED`, and the message names the compression.
+  - A CVVR in a variable with no compression rejects with `E_INPUT`.
+- A variable with an unknown compression or Zstandard rejects with `E_UNSUPPORTED`, and the message names the compression.
 - A variable with sparse records rejects with `E_UNSUPPORTED`. A variable of a string type rejects with `E_INPUT`.
 - The majority of the file gives the order of the values in a record. The reader gives the values in row order.
   - In column majority, the first dimension changes fastest in the file. The reader moves each value to its row position.
@@ -4441,7 +4480,20 @@ The user directories follow the platform: `%APPDATA%` and `%LOCALAPPDATA%` on Wi
 | resvg (`@resvg/resvg-wasm`, wasm-bindgen) | the `memory.grow` instruction inside the module | the pixel buffer check of the raster stage |
 
   - No module takes a maximum as an option, so the wrapped method is the control. A parent-side sample of the process RSS is not used, because the RSS belongs to the whole process. With two renders at the same time, the growth of one render would end the other.
-  - The bound per render is about two times `maxMemoryMb` (the heap and the WebAssembly memory), plus the base of the worker.
+  - The heap limit does not count an `ArrayBuffer`, a typed array buffer or a Node Buffer. The limit of WebAssembly memory does not count them either. Thus `maxMemoryMb` is no limit on the total memory of a render.
+  - Each stage must check the count or the byte size before it makes a buffer. The limits below apply to each allocation. Two copies can be live at the same time.
+
+| Stage | Limit before allocation |
+|---|---|
+| Source, check, Markdown and HTML | `maxSourceBytes` bounds a source copy, a mask and an inline image. The remote image reader counts streamed bytes before it joins them. |
+| FITS | `checkImageMemory` checks both sides, the pixel count and the work bytes. A table figure has at most 100000 rows and 1000000 points. A column uses eight bytes per row. |
+| CDF | The stored values of a variable use at most 16777216 bytes. The row map uses four bytes per value of one record. An empty variable needs no map. Each output array uses at most eight bytes per stored value. |
+| DICOM | All frames use at most 64 MiB of pixel data. The preview checks 32 bytes per pixel against the memory setting. |
+| Classic netCDF, HDF5 and netCDF-4 | The reader checks the data ranges and the selected dimensions. HDF5 also limits the expanded data to the smaller of 128 MiB and the memory setting. |
+| STL, OBJ, GLB, 3MF, USD and CAD | The source size bounds the input. The facet limit bounds triangles and their indices. The GLB reader counts at most three vertices per facet before it builds the meshes. The section index has at most 256 rows and columns. Each box has at most 16 cell entries. |
+| Molecule | The atom count bounds the search arrays. The bond limit is 16 per atom. The selected detail must fit the facet limit before the mesh arrays exist. |
+| PLY and LAS | PLY checks the bytes of positions, colours, normals and indices. LAS checks 96 bytes per selected point. |
+| TeX | The size in the bundle index bounds each local or remote read. One extra byte detects growth. The host also counts output bytes before a write. |
 - The worker boundary has one formatter for thrown values (`src/worker/thrown.ts`). Both crossings use it: the error of a backend in the worker, and the `error` event of the worker in the parent. An `Error` gives its message, or its name when the message is empty. Any other value gives its kind and its content. A string, a number or a symbol shows as text, and `undefined` and `null` show by name. An object shows as its class name and its fields in JSON. A field that refers back reads `[cycle]`. A `bigint` reads as its digits. The text has at most 1000 characters.
 
 ## Runtime
