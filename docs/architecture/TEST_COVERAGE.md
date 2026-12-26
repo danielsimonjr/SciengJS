@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 380 |
-| Total Test Files | 398 |
+| Total Source Files | 381 |
+| Total Test Files | 399 |
 | Source Files with Tests | 293 |
-| Source Files without Tests | 87 |
-| Coverage (raw, direct-import) | **77.1%** |
+| Source Files without Tests | 88 |
+| Coverage (raw, direct-import) | **76.9%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 87 source files are not directly imported by any test file:
+The following 88 source files are not directly imported by any test file:
 
 ### bpmn/
 
@@ -166,6 +166,10 @@ The following 87 source files are not directly imported by any test file:
 - `src/worker/entry.ts`
 - `src/worker/wasm-limit.ts`
 
+### xml/
+
+- `src/xml/omissions.ts`
+
 ### t1-graph/
 
 - `trials/t1-graph/compare-layout.mjs`
@@ -209,7 +213,7 @@ The following 87 source files are not directly imported by any test file:
 | `src/batch.ts` | `render-all.test.ts` |
 | `bpmn/di.ts` | `bpmn-di.test.ts` |
 | `bpmn/dot.ts` | `bpmn-dot.test.ts`, `bpmn-pools.test.ts` |
-| `bpmn/model.ts` | `bpmn-corpus.test.ts`, `bpmn-di.test.ts`, `bpmn-dot.test.ts`, `bpmn-linear-scan.test.ts`, `bpmn-model.test.ts`, `bpmn-pools.test.ts`, `bpmn-svg.test.ts` |
+| `bpmn/model.ts` | `bpmn-corpus.test.ts`, `bpmn-di.test.ts`, `bpmn-dot.test.ts`, `bpmn-linear-scan.test.ts`, `bpmn-model.test.ts`, `bpmn-pools.test.ts`, `bpmn-svg.test.ts`, `reader-losses.test.ts` |
 | `bpmn/render.ts` | `bpmn-corpus.test.ts`, `bpmn-dot.test.ts`, `bpmn-pools.test.ts`, `bpmn-svg.test.ts` |
 | `bpmn/svg.ts` | `bpmn-svg.test.ts` |
 | `browser/backend-pdf.ts` | `browser-element.test.ts`, `browser-stage.test.ts` |
@@ -255,7 +259,7 @@ The following 87 source files are not directly imported by any test file:
 | `dmn/backend-md.ts` | `dmn-corpus.test.ts`, `dmn-md.test.ts` |
 | `dmn/dot.ts` | `dmn-dot.test.ts` |
 | `dmn/md.ts` | `dmn-md.test.ts` |
-| `dmn/model.ts` | `dmn-backends.test.ts`, `dmn-corpus.test.ts`, `dmn-dot.test.ts`, `dmn-md.test.ts`, `dmn-model.test.ts`, `dmn-render.test.ts`, `dmn-structure.test.ts`, `dmn-table.test.ts` |
+| `dmn/model.ts` | `dmn-backends.test.ts`, `dmn-corpus.test.ts`, `dmn-dot.test.ts`, `dmn-md.test.ts`, `dmn-model.test.ts`, `dmn-render.test.ts`, `dmn-structure.test.ts`, `dmn-table.test.ts`, `reader-losses.test.ts` |
 | `dmn/render.ts` | `dmn-corpus.test.ts`, `dmn-render.test.ts` |
 | `dmn/structure.ts` | `dmn-structure.test.ts` |
 | `dmn/table.ts` | `dmn-table.test.ts` |
@@ -287,7 +291,7 @@ The following 87 source files are not directly imported by any test file:
 | `geojson/backend-pdf.ts` | `geojson-backends.test.ts`, `geojson-map-types.test.ts` |
 | `geojson/backend-svg.ts` | `geojson-backends.test.ts`, `geojson-map-types.test.ts` |
 | `geojson/draw.ts` | `geojson-draw.test.ts` |
-| `geojson/gpx.ts` | `geojson-gpx.test.ts` |
+| `geojson/gpx.ts` | `geojson-gpx.test.ts`, `reader-losses.test.ts` |
 | `geojson/project.ts` | `geojson-project.test.ts` |
 | `geojson/reader.ts` | `geojson-backends.test.ts`, `geojson-corpus.test.ts`, `geojson-draw.test.ts`, `geojson-gpx.test.ts`, `geojson-map-types.test.ts`, `geojson-reader.test.ts`, `geojson-wkt.test.ts` |
 | `geojson/render.ts` | `geojson-backends.test.ts`, `geojson-corpus.test.ts`, `geojson-draw.test.ts`, `geojson-map-types.test.ts` |
@@ -303,7 +307,7 @@ The following 87 source files are not directly imported by any test file:
 | `graph/structure.ts` | `structure-write.test.ts` |
 | `graph/text.ts` | `graph-svg-backend.test.ts` |
 | `html/address.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
-| `html/convert.ts` | `html-convert-escape.test.ts`, `html-convert.test.ts`, `html-md-reader.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts` |
+| `html/convert.ts` | `html-convert-escape.test.ts`, `html-convert.test.ts`, `html-md-reader.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts`, `reader-losses.test.ts` |
 | `html/fetch-image.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
 | `html/images.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
 | `html/md.ts` | `html-address.test.ts`, `html-convert-escape.test.ts`, `html-md-render.test.ts`, `nesting-scan.test.ts` |
@@ -373,7 +377,7 @@ The following 87 source files are not directly imported by any test file:
 | `mesh/read-3mf.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-glb.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `molecule-backends.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-obj.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-obj.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/read-stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-stl.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
+| `mesh/read-stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-stl.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `reader-losses.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-usd.ts` | `usd-source-render.test.ts` |
 | `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/section-index.ts` | `mesh-section-index.test.ts` |
@@ -416,7 +420,7 @@ The following 87 source files are not directly imported by any test file:
 | `network/backend-json.ts` | `network-structure.test.ts` |
 | `network/dot.ts` | `network-dot.test.ts` |
 | `network/gexf.ts` | `network-dot.test.ts`, `network-gexf.test.ts`, `network-structure.test.ts` |
-| `network/graphml.ts` | `network-dot.test.ts`, `network-graphml.test.ts`, `network-structure.test.ts` |
+| `network/graphml.ts` | `network-dot.test.ts`, `network-graphml.test.ts`, `network-structure.test.ts`, `reader-losses.test.ts` |
 | `network/labels.ts` | `network-corpus.test.ts`, `network-dot.test.ts`, `network-structure.test.ts` |
 | `network/model.ts` | `network-dot.test.ts`, `network-graphml.test.ts` |
 | `network/options.ts` | `network-backends.test.ts`, `network-dot.test.ts` |
@@ -449,7 +453,7 @@ The following 87 source files are not directly imported by any test file:
 | `src/scan-work.ts` | `bpmn-linear-scan.test.ts`, `geojson-wkt.test.ts`, `ipynb-ansi.test.ts`, `math-char-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-section-index.test.ts`, `mesh-unit-scan.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `vcd-reader.test.ts` |
 | `scxml/backend-json.ts` | `scxml-structure.test.ts` |
 | `scxml/dot.ts` | `scxml-dot.test.ts` |
-| `scxml/model.ts` | `scxml-backends.test.ts`, `scxml-corpus.test.ts`, `scxml-dot.test.ts`, `scxml-model.test.ts`, `scxml-structure.test.ts` |
+| `scxml/model.ts` | `reader-losses.test.ts`, `scxml-backends.test.ts`, `scxml-corpus.test.ts`, `scxml-dot.test.ts`, `scxml-model.test.ts`, `scxml-structure.test.ts` |
 | `scxml/render.ts` | `scxml-corpus.test.ts`, `scxml-dot.test.ts` |
 | `scxml/structure.ts` | `scxml-corpus.test.ts`, `scxml-structure.test.ts` |
 | `structure/schemas.ts` | `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `chem-sdf-render.test.ts`, `cmmn-backends.test.ts`, `dmn-corpus.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `gallery-page.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
@@ -817,6 +821,7 @@ The following 87 source files are not directly imported by any test file:
 | `unit/raster-init.test.ts` | 0 files |
 | `unit/raster-warnings.test.ts` | 2 files |
 | `unit/raster.test.ts` | 1 files |
+| `unit/reader-losses.test.ts` | 7 files |
 | `unit/readme-config.test.ts` | 1 files |
 | `unit/readme-mermaid.test.ts` | 0 files |
 | `unit/reap-job.test.ts` | 4 files |

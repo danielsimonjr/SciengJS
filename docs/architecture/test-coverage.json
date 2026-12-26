@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 380,
-    "totalTestFiles": 398,
+    "totalSourceFiles": 381,
+    "totalTestFiles": 399,
     "testedCount": 293,
-    "untestedCount": 87,
-    "coveragePercent": "77.1",
+    "untestedCount": 88,
+    "coveragePercent": "76.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 380,
+      "activeFiles": 381,
       "testedActive": 293,
-      "activeUntested": 87,
+      "activeUntested": 88,
       "excludedTotal": 0,
-      "percent": "77.1",
+      "percent": "76.9",
       "breakdown": {
-        "active_untested": 87
+        "active_untested": 88
       }
     }
   },
@@ -87,6 +87,7 @@
     "src/wavedrom/overlay.ts",
     "src/worker/entry.ts",
     "src/worker/wasm-limit.ts",
+    "src/xml/omissions.ts",
     "trials/t1-graph/compare-layout.mjs",
     "trials/t1-graph/make-sources.mjs",
     "trials/t1-graph/measure.mjs",
@@ -426,7 +427,8 @@
       "test/unit/bpmn-linear-scan.test.ts",
       "test/unit/bpmn-model.test.ts",
       "test/unit/bpmn-pools.test.ts",
-      "test/unit/bpmn-svg.test.ts"
+      "test/unit/bpmn-svg.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/bpmn/render.ts": [
       "test/unit/bpmn-corpus.test.ts",
@@ -868,7 +870,8 @@
       "test/unit/dmn-model.test.ts",
       "test/unit/dmn-render.test.ts",
       "test/unit/dmn-structure.test.ts",
-      "test/unit/dmn-table.test.ts"
+      "test/unit/dmn-table.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/dmn/render.ts": [
       "test/unit/dmn-corpus.test.ts",
@@ -1077,7 +1080,8 @@
       "test/unit/geojson-draw.test.ts"
     ],
     "src/geojson/gpx.ts": [
-      "test/unit/geojson-gpx.test.ts"
+      "test/unit/geojson-gpx.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/geojson/index.ts": [],
     "src/geojson/project.ts": [
@@ -1158,7 +1162,8 @@
       "test/unit/html-convert.test.ts",
       "test/unit/html-md-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
-      "test/unit/nesting.test.ts"
+      "test/unit/nesting.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/html/fetch-image.ts": [
       "test/unit/html-address.test.ts",
@@ -1626,6 +1631,7 @@
       "test/unit/mesh-read-stl.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
+      "test/unit/reader-losses.test.ts",
       "test/unit/usd-source-render.test.ts"
     ],
     "src/mesh/read-usd.ts": [
@@ -1917,7 +1923,8 @@
     "src/network/graphml.ts": [
       "test/unit/network-dot.test.ts",
       "test/unit/network-graphml.test.ts",
-      "test/unit/network-structure.test.ts"
+      "test/unit/network-structure.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/network/index.ts": [],
     "src/network/labels.ts": [
@@ -2294,6 +2301,7 @@
     ],
     "src/scxml/index.ts": [],
     "src/scxml/model.ts": [
+      "test/unit/reader-losses.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/scxml-corpus.test.ts",
       "test/unit/scxml-dot.test.ts",
@@ -2785,6 +2793,7 @@
       "test/unit/worker-wasm-limit.test.ts"
     ],
     "src/worker/wasm-limit.ts": [],
+    "src/xml/omissions.ts": [],
     "src/xml/strict.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
       "test/unit/bpmn-xml.test.ts",
@@ -4802,6 +4811,15 @@
     "test/unit/raster.test.ts": [
       "src/raster/index.ts"
     ],
+    "test/unit/reader-losses.test.ts": [
+      "src/bpmn/model.ts",
+      "src/dmn/model.ts",
+      "src/geojson/gpx.ts",
+      "src/html/convert.ts",
+      "src/mesh/read-stl.ts",
+      "src/network/graphml.ts",
+      "src/scxml/model.ts"
+    ],
     "test/unit/readme-config.test.ts": [
       "src/config.ts"
     ],
@@ -5559,6 +5577,10 @@
     },
     {
       "file": "src/worker/wasm-limit.ts",
+      "category": null
+    },
+    {
+      "file": "src/xml/omissions.ts",
       "category": null
     },
     {

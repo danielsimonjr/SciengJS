@@ -1522,6 +1522,7 @@
       "MAX_XML_NAME",
       "MAX_XML_TEXT",
       "MAX_XML_VALUE",
+      "omittedElements",
       "readXml",
       "shownName",
       "xmlAttribute",

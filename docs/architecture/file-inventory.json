@@ -1,11 +1,11 @@
 {
-  "totalFiles": 969,
+  "totalFiles": 971,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 363,
+    "build-entry": 364,
     "test-only": 0,
     "orphan": 18,
-    "test": 539,
+    "test": 540,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 381,
-    "tests": 539
+    "src": 382,
+    "tests": 540
   },
   "byPackage": {
-    "(root)": 606,
-    "@danielsimonjr/sciengjs": 363
+    "(root)": 607,
+    "@danielsimonjr/sciengjs": 364
   },
   "files": [
     {
@@ -2631,6 +2631,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 43
+    },
+    {
+      "file": "src/xml/omissions.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 19
     },
     {
       "file": "src/xml/strict.ts",
@@ -5809,6 +5816,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 118
+    },
+    {
+      "file": "test/unit/reader-losses.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
     },
     {
       "file": "test/unit/readme-config.test.ts",

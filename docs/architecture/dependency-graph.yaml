@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 969
+  totalFiles: 971
   totalModules: 3
-  totalExports: 3049
+  totalExports: 3050
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -936,6 +936,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
         - file: src/diagnostics.ts
           imports:
             - WarningKinds
@@ -3032,6 +3036,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
         - file: src/diagnostics.ts
           imports:
             - addWarning
@@ -4322,6 +4330,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -10621,6 +10633,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/xml/omissions.ts
+          imports:
+            - omittedElements
+          typeOnly: false
         - file: src/diagnostics.ts
           imports:
             - WarningKinds
@@ -12456,6 +12472,16 @@ modules:
       exports:
         - WasmLimit
         - installWasmLimit
+    src/xml/omissions.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/xml/strict.ts
+          imports:
+            - XmlElement
+          typeOnly: true
+      exports:
+        - omittedElements
     src/xml/strict.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -24020,6 +24046,45 @@ modules:
             - removeScratch
           typeOnly: false
       exports: []
+    test/unit/reader-losses.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/bpmn/model.ts
+          imports:
+            - BPMN_NAMESPACE
+            - readBpmn
+          typeOnly: false
+        - file: src/dmn/model.ts
+          imports:
+            - DMN_NAMESPACES
+            - readDmn
+          typeOnly: false
+        - file: src/geojson/gpx.ts
+          imports:
+            - GPX_NAMESPACE
+            - readGpx
+          typeOnly: false
+        - file: src/html/convert.ts
+          imports:
+            - convertHtml
+          typeOnly: false
+        - file: src/mesh/read-stl.ts
+          imports:
+            - readStl
+          typeOnly: false
+        - file: src/network/graphml.ts
+          imports:
+            - GRAPHML_NAMESPACE
+            - readGraphml
+          typeOnly: false
+        - file: src/scxml/model.ts
+          imports:
+            - SCXML_NAMESPACE
+            - readScxml
+          typeOnly: false
+      exports: []
     test/unit/readme-config.test.ts:
       externalDependencies:
         - bun:test
@@ -26299,19 +26364,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 969
-  totalSourceFiles: 969
+  totalTypeScriptFiles: 971
+  totalSourceFiles: 971
   totalModules: 3
-  totalLinesOfCode: 144201
-  totalExports: 3049
-  entryRoots: 362
-  reachableFiles: 363
+  totalLinesOfCode: 144287
+  totalExports: 3050
+  entryRoots: 363
+  reachableFiles: 364
   dormantFiles: 18
   orphanedFiles: 18
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 3
-  totalTypeOnlyImports: 373
+  totalTypeOnlyImports: 374
   noImporterFileCount: 15
   unusedExportsCount: 148
   circularDepsTruncated: false
@@ -26321,7 +26386,7 @@ statistics:
   typeOnlyFilesInCycles: 5
   totalClasses: 14
   totalInterfaces: 503
-  totalFunctions: 1070
+  totalFunctions: 1071
   totalTypeGuards: 24
   totalEnums: 0
   totalConstants: 486
@@ -26689,8 +26754,9 @@ reachability:
     - src/worker/run.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
+    - src/xml/omissions.ts
     - src/xml/strict.ts
-  reachableCount: 363
+  reachableCount: 364
   dormantCount: 18
   orphaned:
     - trials/t1-graph/compare-layout.mjs
