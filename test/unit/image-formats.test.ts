@@ -40,8 +40,8 @@ describe("the webp and jpeg formats", () => {
     expect(isImageFormat("png")).toBe(false);
   });
 
-  test("44 input types have png, and each one has webp and jpeg on the browser stage", () => {
-    expect(pngTypes).toHaveLength(44);
+  test("45 input types have png, and each one has webp and jpeg on the browser stage", () => {
+    expect(pngTypes).toHaveLength(45);
     for (const format of NEW_FORMATS) {
       expect(PAIRS.filter((p) => p.format === format).map((p) => p.type)).toEqual(pngTypes);
       for (const type of pngTypes) {
@@ -49,7 +49,7 @@ describe("the webp and jpeg formats", () => {
         expect(DEFAULT_REGISTRY[`${type}:${format}`]).toBeDefined();
       }
     }
-    expect(PAIRS).toHaveLength(316);
+    expect(PAIRS).toHaveLength(325);
   });
 
   test("the mermaid pairs name both routes, and both need the browser", () => {

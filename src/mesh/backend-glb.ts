@@ -6,6 +6,7 @@ import { parseCadDocument, type CadDocument } from "./cad-document.ts";
 import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit, type MeshFile } from "./read.ts";
 import { read3mf } from "./read-3mf.ts";
 import { readGlb } from "./read-glb.ts";
+import { readPlyRequest } from "./backend-ply.ts";
 import { readObj } from "./read-obj.ts";
 import { readStl } from "./read-stl.ts";
 import { isMoleculeType, moleculeMeshes } from "../molecule/render.ts";
@@ -112,6 +113,10 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
   if (request.type === "cad") {
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `cad takes no option ${key}`);
     meshes = [(await d.buildCad(readCadRequest(request), request.settings.maxCadFacets)).mesh];
+  } else if (request.type === "ply") {
+    const file = readPlyRequest(request);
+    warnings.push(...file.warnings);
+    meshes = [file.mesh];
   } else if (USD_SOURCE_TYPES.includes(request.type)) {
     meshes = readUsdRequest(request, warnings);
   } else if (Object.hasOwn(FILE_READERS, request.type)) {

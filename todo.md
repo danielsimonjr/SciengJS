@@ -1,5 +1,8 @@
 # TODO
 
+- [x] PLY files (issue 247). The engine reads ASCII and binary files. It draws a mesh or a point cloud and gives the counts as data.
+- five-axis (PLY files). Speed: two linear passes. Stability: a short record rejects. Reliability: tests cover both byte orders. Security: counts and indices get a check before allocation. Maintainability: one reader for the check and each output.
+
 - [x] Release 1.3.4. The release holds one fixed entry: the browser stage on Windows makes no failed logon. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.4 and `check:installed` passes.
 
 - [x] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.

@@ -15,10 +15,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdz", "ply"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf" | "usdz";
+type ByteCheckedType = "fits" | "cdf" | "usdz" | "ply";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -246,7 +246,13 @@ const checkUsdzSource: ByteCheck = async (source, limits, findings) => {
   findings.warnings.push(...readUsdz(source, limits.maxCadFacets).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource };
+/** Checks the PLY header, the data and the indices without a writer. */
+const checkPlySource: ByteCheck = async (source, limits, findings) => {
+  const { readPly } = await import("../mesh/read-ply.ts");
+  findings.warnings.push(...readPly(source, limits.maxCadFacets).warnings);
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, usdz: checkUsdzSource, ply: checkPlySource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {

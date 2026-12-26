@@ -88,6 +88,7 @@ try {
   const noWasmUrl = pathToFileURL(noWasmFolder).href + "/";
 
   // The mesh check reads a BREP sample of the corpus. The tarball does not hold the corpus, so the sample goes into the app folder.
+  copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -147,6 +148,8 @@ const cifJson = JSON.parse(new TextDecoder().decode((await render({ type: "cif",
 if (cifJson.schema !== "molecule" || cifJson.counts.atoms !== 2 || cifJson.bonds.length !== 1 || cifJson.cell.a !== 5.64 || STRUCTURE_SCHEMAS.molecule.properties.schema.const !== "molecule") throw new Error("cif to json returned " + JSON.stringify(cifJson));
 const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\n" }, {});
 if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
+const ply = await render({ type: "ply", source: readFileSync("points.ply"), format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(ply.bytes)).elements.vertex !== 4) throw new Error("wrong PLY vertex count");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 if (typeof mesh.readObj !== "function" || typeof mesh.read3mf !== "function") throw new Error("the mesh subpath has no reader of an obj or a 3mf file");

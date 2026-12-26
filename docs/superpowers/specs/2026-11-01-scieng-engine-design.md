@@ -4502,7 +4502,7 @@ The `ply` input takes bytes. The header of PLY 1.0 gives the order of the elemen
 The reader accepts ASCII and binary data in both byte orders. It reads the vertex positions (x, y, z),
 optional normals (nx, ny, nz) and optional RGB colours (red, green, blue as unsigned bytes).
 It checks each face index and makes a fan of triangles from each polygon. Other properties and
-elements give a warning. The reader opens no file. It makes no network request.
+elements give a warning. The reader opens no file and makes no network request.
 
 The header limit is 64 KiB, with at most 64 elements and 256 properties per element.
 The limit of vertices and the separate limit of triangles are each `maxCadFacets`.
