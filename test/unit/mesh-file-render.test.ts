@@ -31,9 +31,9 @@ const fault = async (promise: Promise<unknown>): Promise<string> => {
 const formatsOf = (type: string): string[] => PAIRS.filter((p) => p.type === type).map((p) => p.format);
 
 describe("the pairs of the mesh file inputs", () => {
-  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, u3d, pdf3d, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
-    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "u3d", "pdf3d", "dxf", "svg", "pdf"]);
-    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "u3d", "pdf3d", "dxf", "svg", "pdf"]);
+  test("stl goes to html, png, webp, jpeg, glb, usda, usdz, u3d, pdf3d, prc, dxf, svg and pdf, and glb goes to stl in the place of glb", () => {
+    expect(formatsOf("stl")).toEqual(["html", "png", "webp", "jpeg", "glb", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"]);
+    expect(formatsOf("glb")).toEqual(["html", "png", "webp", "jpeg", "stl", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage of the same STEP pair, a backend and a row of options", () => {

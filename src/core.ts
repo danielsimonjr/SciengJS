@@ -37,6 +37,7 @@ const MIME: Record<OutputFormat, string> = {
   usdz: "model/vnd.usdz+zip",
   u3d: "model/u3d",
   pdf3d: "application/pdf",
+  prc: "model/prc",
   dxf: "image/vnd.dxf",
   json: "application/json",
   mathml: "application/mathml+xml",

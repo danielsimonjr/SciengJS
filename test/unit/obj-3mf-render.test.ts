@@ -55,8 +55,8 @@ function colouredTriangles(bytes: Uint8Array): string[] {
 const BOX_SUMMARY = { materials: 1, primitives: 1, triangles: 12, min: [0, 0, 0], max: [10, 20, 30] };
 
 describe("the pairs of the obj and 3mf inputs", () => {
-  test("each type goes to html, png, webp, jpeg, glb, stl, usda, usdz, u3d, pdf3d, dxf, svg and pdf", () => {
-    const formats = ["html", "png", "webp", "jpeg", "glb", "stl", "usda", "usdz", "u3d", "pdf3d", "dxf", "svg", "pdf"];
+  test("each type goes to html, png, webp, jpeg, glb, stl, usda, usdz, u3d, pdf3d, prc, dxf, svg and pdf", () => {
+    const formats = ["html", "png", "webp", "jpeg", "glb", "stl", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"];
     expect(formatsOf("obj")).toEqual(formats);
     expect(formatsOf("3mf")).toEqual(formats);
     expect(INPUT_TYPES).toContain("obj");

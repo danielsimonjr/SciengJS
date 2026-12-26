@@ -185,6 +185,8 @@ const cadU3d = await render({ type: "cad", source: cadSource, format: "u3d" }, {
 if (cadU3d.mime !== "model/u3d" || new DataView(cadU3d.bytes.buffer, cadU3d.bytes.byteOffset).getUint32(0, true) !== 0x443355) throw new Error("bad U3D header");
 const crateStl = await render({ type: "usdc", source: readFileSync("box-quads.usdc"), format: "stl" });
 if (crateStl.bytes.length !== 84 + 50 * 12) throw new Error("wrong number of triangles from the crate");
+const cadPrc = await render({ type: "cad", source: cadSource, format: "prc" }, {});
+if (cadPrc.mime !== "model/prc" || new TextDecoder().decode(cadPrc.bytes.subarray(0, 3)) !== "PRC" || new DataView(cadPrc.bytes.buffer, cadPrc.bytes.byteOffset).getUint32(99, true) !== cadPrc.bytes.length) throw new Error("cad to prc returned no PRC file");
 const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
 const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
