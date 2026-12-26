@@ -5980,3 +5980,9 @@ Each of the 16 findings has one theme. The 12 themes cover 4 findings of P10, 3 
 The owner accepted the defaults of Q15, Q16 and Q22. The numbers of the kill criterion, the six parts of the slice and the signature files stay as in section 61. Acceptance of the defaults does not sign a file.
 
 Q23 stays open for the owner. The owner must set up the separate access and the protected environment of "Signatures". The controls of P9-03, S9-01, P9-06 and S9-08 still need a check. Before P1, the owner checks each required job and the rights of the tag workflow. Round 10 meets Q13. The owner must still sign the kill criterion before P1.
+
+## 66. Owner decision after round 10
+
+On 2026-12-26 the owner accepted chat approval and waived separate account enforcement for P1 only.
+The [record](signatures/kill.md) gives the scope and thresholds.
+The controls of Q23 stay open for the work after P1. Each pilot run, the go or no-go and the freeze need separate owner decisions.
