@@ -3,7 +3,7 @@
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
     "duplicateCount": 16,
-    "totalSymbols": 1618,
+    "totalSymbols": 1641,
     "runtimeDuplicates": 8,
     "typeDuplicates": 7,
     "runtimeByTag": {
@@ -92,6 +92,7 @@
       "src/cmmn/backend-pdf.ts",
       "src/cmmn/backend-png.ts",
       "src/cmmn/backend-svg.ts",
+      "src/dicom/backend.ts",
       "src/dmn/backend-json.ts",
       "src/dmn/backend-md.ts",
       "src/dmn/backend-pdf.ts",
@@ -113,6 +114,7 @@
       "src/graph/backend-pdf.ts",
       "src/graph/backend-png.ts",
       "src/graph/backend-svg.ts",
+      "src/hdf5/backend.ts",
       "src/html/backend-md.ts",
       "src/index.ts",
       "src/ipynb/backend-html.ts",
@@ -150,6 +152,7 @@
       "src/modelica/backend-png.ts",
       "src/modelica/backend-svg.ts",
       "src/molecule/backend-json.ts",
+      "src/netcdf/backend.ts",
       "src/network/backend-json.ts",
       "src/network/backend-pdf.ts",
       "src/network/backend-png.ts",
@@ -283,6 +286,12 @@
           "tag": "PLAIN"
         },
         {
+          "file": "src/dicom/backend.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
           "file": "src/dmn/backend-json.ts",
           "package": "unknown",
           "public": true,
@@ -404,6 +413,12 @@
         },
         {
           "file": "src/graph/backend-svg.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/hdf5/backend.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -626,6 +641,12 @@
         },
         {
           "file": "src/molecule/backend-json.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/netcdf/backend.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
