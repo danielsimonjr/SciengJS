@@ -1,0 +1,108 @@
+{
+  "mutants": [
+    {
+      "id": "stage-bound-1",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "warnings.length <= MAX_RETURNED_WARNINGS) {",
+      "replacement": "warnings.length < MAX_RETURNED_WARNINGS) {",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-2",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "warnings.length <= MAX_RETURNED_WARNINGS) {",
+      "replacement": "warnings.length <= MAX_RETURNED_WARNINGS + 1) {",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-3",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "count === null ? 2 : Number(count[1]) + 1",
+      "replacement": "count === null ? 1 : Number(count[1]) + 1",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-4",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "count === null ? 2 : Number(count[1]) + 1",
+      "replacement": "count === null ? 2 : Number(count[1])",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-5",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "if (this.kept.has(name)) return;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-6",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "this.kept.size < MAX_RETURNED_WARNINGS",
+      "replacement": "this.kept.size <= MAX_RETURNED_WARNINGS",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-7",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "else this.omitted += 1;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-8",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "faults.length >= MAX_CHECK_ERRORS",
+      "replacement": "faults.length > MAX_CHECK_ERRORS",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-9",
+      "file": "src/diagnostics.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "faults.length >= MAX_CHECK_ERRORS",
+      "replacement": "faults.length >= MAX_CHECK_ERRORS - 1",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-10",
+      "file": "src/check/stages.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "addFault(findings.errors, error);",
+      "replacement": "findings.errors.push(error);",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-11",
+      "file": "src/mermaid/common.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "addFault(ctx.faults, error);",
+      "replacement": "ctx.faults.push(error);",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-12",
+      "file": "src/plot/reader.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "addFault(ctx.faults, message);",
+      "replacement": "ctx.faults.push(message);",
+      "equivalent": null
+    },
+    {
+      "id": "stage-bound-13",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/stage-bounds.test.ts",
+      "original": "if (report === undefined) removed.push",
+      "replacement": "if (true) removed.push",
+      "equivalent": null
+    }
+  ]
+}

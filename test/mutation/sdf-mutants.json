@@ -1404,15 +1404,15 @@
       "id": "sdf-176",
       "file": "src/check/stages.ts",
       "test": "test/unit/chem-sdf-render.test.ts",
-      "original": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      findings.errors.push(error);",
-      "replacement": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      findings.errors.push(error);\n      break;",
+      "original": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      addFault(findings.errors, error);",
+      "replacement": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      addFault(findings.errors, error);\n      break;",
       "equivalent": null
     },
     {
       "id": "sdf-177",
       "file": "src/check/stages.ts",
       "test": "test/unit/chem-sdf-render.test.ts",
-      "original": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      findings.errors.push(error);",
+      "original": "      checkSdfRecord(record);\n    } catch (error) {\n      if (!isRenderError(error) || !isSourceFault(error)) throw error;\n      addFault(findings.errors, error);",
       "replacement": "      checkSdfRecord(record);\n    } catch (error) {\n      throw error;",
       "equivalent": null
     }

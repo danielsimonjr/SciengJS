@@ -3,6 +3,8 @@
  * nesting, the initial states and the transitions. The mapper compares the namespace URI and the local name of an
  * element, never its prefix. It reads no executable content, so no text of a script reaches the model.
  */
+import { omittedElements } from "../xml/omissions.ts";
+import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
 
@@ -117,7 +119,7 @@ export function readScxml(source: string): ScxmlModel {
   const ordered: { state: ScxmlState; element: XmlElement }[] = [];
   const transitions: { transition: ScxmlTransition; pending: Pending }[] = [];
   const initials: { owner: ScxmlState | undefined; pending: Pending }[] = [];
-  const unknown = new Map<string, { element: XmlElement; count: number }>();
+  const unknown = new WarningKinds<{ element: XmlElement; count: number }>();
   let arrows = 0;
 
   /** Counts the arrows of one element. */
@@ -186,8 +188,8 @@ export function readScxml(source: string): ScxmlModel {
         if (local === "onexit" && owner !== undefined) owner.exit = true;
       } else {
         const name = `{${child.namespace}}${local}`;
-        const entry = unknown.get(name);
-        if (entry === undefined) unknown.set(name, { element: child, count: 1 });
+        const entry = unknown.kept.get(name);
+        if (entry === undefined) unknown.add(name, { element: child, count: 1 });
         else entry.count += 1;
       }
     }
@@ -261,10 +263,18 @@ export function readScxml(source: string): ScxmlModel {
   xmlLines(source, transitions.map(({ pending }) => pending.element.offset)).forEach((line, index) => {
     transitions[index]!.transition.line = line;
   });
-  const kinds = [...unknown.values()];
+  const kinds = [...unknown.kept.values()];
   const lines = xmlLines(source, kinds.map((kind) => kind.element.offset));
   kinds.forEach(({ element, count }, index) => {
     warnings.push(`line ${lines[index]}: the engine does not draw the element ${shownName(element.local)} (${count} in the chart)`);
   });
+  const summary = unknown.summary();
+  if (summary !== undefined) warnings.push(summary);
+  warnings.push(...omittedElements(root, (child) => {
+    if (child.local === "script") return "script without execution";
+    if (child.local === "datamodel") return "datamodel";
+    if (child.local === "onentry" && (child.children.length > 0 || child.text.trim() !== "")) return "onentry content";
+    return undefined;
+  }));
   return { name: xmlAttribute(root, "name") ?? "", initial: rootInitial, states, transitions: transitions.map(({ transition }) => transition), warnings };
 }

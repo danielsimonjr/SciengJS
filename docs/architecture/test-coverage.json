@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 384,
-    "totalTestFiles": 402,
-    "testedCount": 295,
-    "untestedCount": 89,
-    "coveragePercent": "76.8",
+    "totalSourceFiles": 386,
+    "totalTestFiles": 407,
+    "testedCount": 300,
+    "untestedCount": 86,
+    "coveragePercent": "77.7",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 384,
-      "testedActive": 295,
-      "activeUntested": 89,
+      "activeFiles": 386,
+      "testedActive": 300,
+      "activeUntested": 86,
       "excludedTotal": 0,
-      "percent": "76.8",
+      "percent": "77.7",
       "breakdown": {
-        "active_untested": 89
+        "active_untested": 86
       }
     }
   },
@@ -89,6 +89,7 @@
     "src/wavedrom/overlay.ts",
     "src/worker/entry.ts",
     "src/worker/wasm-limit.ts",
+    "src/xml/omissions.ts",
     "trials/t1-graph/compare-layout.mjs",
     "trials/t1-graph/make-sources.mjs",
     "trials/t1-graph/measure.mjs",
@@ -96,17 +97,13 @@
     "trials/t3-tex/shim/index.cjs",
     "trials/t4-browser/assets/pinned.js",
     "trials/t4-browser/measure.mjs",
-    "trials/t7-universal-fit/check.ts",
-    "trials/t7-universal-fit/core.ts",
     "trials/t7-universal-fit/gen-cad.ts",
     "trials/t7-universal-fit/gen-opts.ts",
     "trials/t7-universal-fit/gen.ts",
     "trials/t7-universal-fit/keys.ts",
-    "trials/t7-universal-fit/mappings.ts",
     "trials/t7-universal-fit/sanity.ts",
     "trials/t7-universal-fit/stats.ts",
-    "trials/t7-universal-fit/v.ts",
-    "trials/t7-universal-fit/vocab.ts"
+    "trials/t7-universal-fit/v.ts"
   ],
   "testedFiles": [
     "src/assets.ts",
@@ -403,7 +400,12 @@
     "src/worker/protocol.ts",
     "src/worker/run.ts",
     "src/worker/thrown.ts",
-    "src/xml/strict.ts"
+    "src/xml/strict.ts",
+    "trials/t7-universal-fit/check.ts",
+    "trials/t7-universal-fit/controls.ts",
+    "trials/t7-universal-fit/core.ts",
+    "trials/t7-universal-fit/mappings.ts",
+    "trials/t7-universal-fit/vocab.ts"
   ],
   "coverageMap": {
     "src/assets.ts": [
@@ -430,7 +432,8 @@
       "test/unit/bpmn-linear-scan.test.ts",
       "test/unit/bpmn-model.test.ts",
       "test/unit/bpmn-pools.test.ts",
-      "test/unit/bpmn-svg.test.ts"
+      "test/unit/bpmn-svg.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/bpmn/render.ts": [
       "test/unit/bpmn-corpus.test.ts",
@@ -585,7 +588,8 @@
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
       "test/unit/plot-jcamp-render.test.ts",
-      "test/unit/plot-touchstone-render.test.ts"
+      "test/unit/plot-touchstone-render.test.ts",
+      "test/unit/stage-bounds.test.ts"
     ],
     "src/chem/backend-json.ts": [
       "test/unit/chem-sdf-render.test.ts"
@@ -656,6 +660,7 @@
       "test/unit/cmmn-structure.test.ts"
     ],
     "src/config.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -784,6 +789,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/diagnostics.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -877,7 +883,8 @@
       "test/unit/dmn-model.test.ts",
       "test/unit/dmn-render.test.ts",
       "test/unit/dmn-structure.test.ts",
-      "test/unit/dmn-table.test.ts"
+      "test/unit/dmn-table.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/dmn/render.ts": [
       "test/unit/dmn-corpus.test.ts",
@@ -926,6 +933,7 @@
       "test/unit/dxf-text.test.ts"
     ],
     "src/errors.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -1088,7 +1096,8 @@
       "test/unit/geojson-draw.test.ts"
     ],
     "src/geojson/gpx.ts": [
-      "test/unit/geojson-gpx.test.ts"
+      "test/unit/geojson-gpx.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/geojson/index.ts": [],
     "src/geojson/project.ts": [
@@ -1149,7 +1158,8 @@
       "test/unit/scxml-dot.test.ts"
     ],
     "src/graph/image.ts": [
-      "test/unit/graph-image.test.ts"
+      "test/unit/graph-image.test.ts",
+      "test/unit/stage-bounds.test.ts"
     ],
     "src/graph/index.ts": [],
     "src/graph/structure.ts": [
@@ -1168,7 +1178,8 @@
       "test/unit/html-convert.test.ts",
       "test/unit/html-md-reader.test.ts",
       "test/unit/nesting-scan.test.ts",
-      "test/unit/nesting.test.ts"
+      "test/unit/nesting.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/html/fetch-image.ts": [
       "test/unit/html-address.test.ts",
@@ -1186,6 +1197,7 @@
       "test/unit/nesting-scan.test.ts"
     ],
     "src/index.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -1363,6 +1375,7 @@
       "test/unit/nesting.test.ts"
     ],
     "src/mermaid/backend-json.ts": [
+      "test/fit/options.test.ts",
       "test/unit/structure-json.test.ts"
     ],
     "src/mermaid/backend-pdf.ts": [],
@@ -1653,6 +1666,7 @@
       "test/unit/mesh-read-stl.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
+      "test/unit/reader-losses.test.ts",
       "test/unit/usd-source-render.test.ts"
     ],
     "src/mesh/read-usd.ts": [
@@ -1928,6 +1942,7 @@
       "test/unit/wavedrom-reader.test.ts"
     ],
     "src/network/backend-json.ts": [
+      "test/fit/options.test.ts",
       "test/unit/network-structure.test.ts"
     ],
     "src/network/backend-pdf.ts": [],
@@ -1944,7 +1959,8 @@
     "src/network/graphml.ts": [
       "test/unit/network-dot.test.ts",
       "test/unit/network-graphml.test.ts",
-      "test/unit/network-structure.test.ts"
+      "test/unit/network-structure.test.ts",
+      "test/unit/reader-losses.test.ts"
     ],
     "src/network/index.ts": [],
     "src/network/labels.ts": [
@@ -1993,6 +2009,7 @@
       "test/unit/newick-draw.test.ts"
     ],
     "src/options.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2109,6 +2126,7 @@
     ],
     "src/plot/backend-html.ts": [],
     "src/plot/backend-json.ts": [
+      "test/fit/options.test.ts",
       "test/unit/structure-json.test.ts"
     ],
     "src/plot/backend-pdf.ts": [
@@ -2236,6 +2254,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/sarif.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2326,6 +2345,7 @@
     ],
     "src/scxml/index.ts": [],
     "src/scxml/model.ts": [
+      "test/unit/reader-losses.test.ts",
       "test/unit/scxml-backends.test.ts",
       "test/unit/scxml-corpus.test.ts",
       "test/unit/scxml-dot.test.ts",
@@ -2341,6 +2361,8 @@
       "test/unit/scxml-structure.test.ts"
     ],
     "src/structure/schemas.ts": [
+      "test/fit/model.test.ts",
+      "test/fit/options.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2416,6 +2438,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/types.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2508,6 +2531,7 @@
       "test/unit/tex-svg-sanitize.test.ts"
     ],
     "src/sysml/backend-json.ts": [
+      "test/fit/options.test.ts",
       "test/unit/structure-json.test.ts"
     ],
     "src/sysml/backend-pdf.ts": [],
@@ -2617,6 +2641,7 @@
       "test/unit/options-contract.test.ts"
     ],
     "src/types.ts": [
+      "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
       "test/integration/browser-lifetime.test.ts",
@@ -2709,6 +2734,7 @@
     ],
     "src/vcd/index.ts": [],
     "src/vcd/reader.ts": [
+      "test/unit/stage-bounds.test.ts",
       "test/unit/vcd-corpus.test.ts",
       "test/unit/vcd-reader.test.ts",
       "test/unit/vcd-sample.test.ts"
@@ -2742,6 +2768,7 @@
     "src/wavedrom/index.ts": [],
     "src/wavedrom/overlay.ts": [],
     "src/wavedrom/reader.ts": [
+      "test/unit/stage-bounds.test.ts",
       "test/unit/vcd-sample.test.ts",
       "test/unit/wavedrom-annotations.test.ts",
       "test/unit/wavedrom-draw.test.ts",
@@ -2822,6 +2849,7 @@
       "test/unit/worker-wasm-limit.test.ts"
     ],
     "src/worker/wasm-limit.ts": [],
+    "src/xml/omissions.ts": [],
     "src/xml/strict.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
       "test/unit/bpmn-xml.test.ts",
@@ -2837,19 +2865,71 @@
     "trials/t3-tex/shim/index.cjs": [],
     "trials/t4-browser/assets/pinned.js": [],
     "trials/t4-browser/measure.mjs": [],
-    "trials/t7-universal-fit/check.ts": [],
-    "trials/t7-universal-fit/core.ts": [],
+    "trials/t7-universal-fit/check.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts",
+      "test/fit/options.test.ts"
+    ],
+    "trials/t7-universal-fit/controls.ts": [
+      "test/fit/controls.test.ts"
+    ],
+    "trials/t7-universal-fit/core.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts",
+      "test/fit/options.test.ts"
+    ],
     "trials/t7-universal-fit/gen-cad.ts": [],
     "trials/t7-universal-fit/gen-opts.ts": [],
     "trials/t7-universal-fit/gen.ts": [],
     "trials/t7-universal-fit/keys.ts": [],
-    "trials/t7-universal-fit/mappings.ts": [],
+    "trials/t7-universal-fit/mappings.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts",
+      "test/fit/options.test.ts"
+    ],
     "trials/t7-universal-fit/sanity.ts": [],
     "trials/t7-universal-fit/stats.ts": [],
     "trials/t7-universal-fit/v.ts": [],
-    "trials/t7-universal-fit/vocab.ts": []
+    "trials/t7-universal-fit/vocab.ts": [
+      "test/fit/controls.test.ts",
+      "test/fit/model.test.ts",
+      "test/fit/options.test.ts"
+    ]
   },
   "testToSourceMap": {
+    "test/fit/controls.test.ts": [
+      "trials/t7-universal-fit/core.ts",
+      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/vocab.ts",
+      "trials/t7-universal-fit/check.ts",
+      "trials/t7-universal-fit/controls.ts"
+    ],
+    "test/fit/model.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "trials/t7-universal-fit/core.ts",
+      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/vocab.ts",
+      "trials/t7-universal-fit/check.ts"
+    ],
+    "test/fit/options.test.ts": [
+      "src/plot/backend-json.ts",
+      "src/network/backend-json.ts",
+      "src/mermaid/backend-json.ts",
+      "src/sysml/backend-json.ts",
+      "src/structure/schemas.ts",
+      "trials/t7-universal-fit/core.ts",
+      "trials/t7-universal-fit/mappings.ts",
+      "trials/t7-universal-fit/vocab.ts",
+      "trials/t7-universal-fit/check.ts"
+    ],
     "test/integration/browser-egress.test.ts": [
       "src/index.ts",
       "src/errors.ts",
@@ -4879,6 +4959,15 @@
     "test/unit/raster.test.ts": [
       "src/raster/index.ts"
     ],
+    "test/unit/reader-losses.test.ts": [
+      "src/bpmn/model.ts",
+      "src/dmn/model.ts",
+      "src/geojson/gpx.ts",
+      "src/html/convert.ts",
+      "src/mesh/read-stl.ts",
+      "src/network/graphml.ts",
+      "src/scxml/model.ts"
+    ],
     "test/unit/readme-config.test.ts": [
       "src/config.ts"
     ],
@@ -4985,6 +5074,12 @@
     "test/unit/source-bytes.test.ts": [
       "src/core.ts",
       "src/registry.ts"
+    ],
+    "test/unit/stage-bounds.test.ts": [
+      "src/check/stages.ts",
+      "src/vcd/reader.ts",
+      "src/wavedrom/reader.ts",
+      "src/graph/image.ts"
     ],
     "test/unit/stage-network.test.ts": [
       "src/pairs.ts",
@@ -5642,6 +5737,10 @@
       "category": null
     },
     {
+      "file": "src/xml/omissions.ts",
+      "category": null
+    },
+    {
       "file": "trials/t1-graph/compare-layout.mjs",
       "category": null
     },
@@ -5670,14 +5769,6 @@
       "category": null
     },
     {
-      "file": "trials/t7-universal-fit/check.ts",
-      "category": null
-    },
-    {
-      "file": "trials/t7-universal-fit/core.ts",
-      "category": null
-    },
-    {
       "file": "trials/t7-universal-fit/gen-cad.ts",
       "category": null
     },
@@ -5694,10 +5785,6 @@
       "category": null
     },
     {
-      "file": "trials/t7-universal-fit/mappings.ts",
-      "category": null
-    },
-    {
       "file": "trials/t7-universal-fit/sanity.ts",
       "category": null
     },
@@ -5707,10 +5794,6 @@
     },
     {
       "file": "trials/t7-universal-fit/v.ts",
-      "category": null
-    },
-    {
-      "file": "trials/t7-universal-fit/vocab.ts",
       "category": null
     }
   ]

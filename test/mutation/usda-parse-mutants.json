@@ -1148,8 +1148,8 @@
       "id": "up-144",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "  if (inModel && !read && !QUIET_TYPES.includes(type)) p.skippedTypes.add(type);",
-      "replacement": "  if (!read && !QUIET_TYPES.includes(type)) p.skippedTypes.add(type);",
+      "original": "  if (inModel && !read && !QUIET_TYPES.includes(type)) p.skippedTypes.add(type, true);",
+      "replacement": "  if (!read && !QUIET_TYPES.includes(type)) p.skippedTypes.add(type, true);",
       "equivalent": null
     },
     {
@@ -1316,7 +1316,7 @@
       "id": "up-165",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "  layer.skippedTypes = [...p.skippedTypes];",
+      "original": "  layer.skippedTypes = [...p.skippedTypes.kept.keys()];",
       "replacement": "  layer.skippedTypes = [];",
       "equivalent": null
     }

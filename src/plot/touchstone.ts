@@ -1,3 +1,4 @@
+import { addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { parseCell, type TableFigure } from "./table.ts";
 
@@ -270,7 +271,7 @@ export function readTouchstone(text: string, ports?: number): TouchstoneData {
     }
     if (head.startsWith("#")) {
       if (option !== undefined) {
-        warnings.push(`line ${line}: the reader ignores a second option line`);
+        addWarning(warnings, `line ${line}: the reader ignores a second option line`);
         continue;
       }
       const rest = head.slice(1);
@@ -401,7 +402,7 @@ export function touchstoneToFigure(text: string, options: TouchstoneOptions = {}
     return { type: "scatter", mode: "lines", name, x, y };
   });
   if (dropped > 0) {
-    warnings.push(`line ${firstLine}: the view ${view} drops ${dropped} point(s) that have no finite value; the first point is on this line`);
+    addWarning(warnings, `line ${firstLine}: the view ${view} drops ${dropped} point(s) that have no finite value; the first point is on this line`);
   }
   const layout: Record<string, unknown> = {};
   if (options.title !== undefined) layout.title = { text: options.title };

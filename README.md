@@ -410,6 +410,11 @@ const log = toSarif(diagnostics, { uri: "model/system.sysml" });
 
 ## Structure output
 
+The JSON output keeps the options that change the content. The fields have the names of the options.
+CSV and TSV use `x`, `y`, `type`, `header` and `title`. Touchstone uses `view`, `ports`, `params` and `title`.
+GraphML and GEXF use `label`. Plot, Mermaid and SysML keep `lenient` when the request gives it.
+Each warning for a skipped construct gives its number and the total, including skips beyond the warning limit.
+
 The output format `json` gives the parsed source as data. Use it to read the nodes and the edges of a diagram, or to compare two versions of a source in a test. A tool can also write a text for a screen reader from it. The output has no layout position. The call starts no browser and makes no network request.
 
 **Experimental.** The `json` output and the schema files are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The project designs a universal model for all input types (see `docs/ROADMAP.md`), and that work can change this output.

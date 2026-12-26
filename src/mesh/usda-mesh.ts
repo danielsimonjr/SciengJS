@@ -295,6 +295,7 @@ export function readUsda(text: string, maxFacets: number, maxTokens?: number): U
   const warnings: string[] = [];
   if (layer.assets > 0) warnings.push(`the file names ${counted(layer.assets, "asset path", "asset paths")}; the reader opens no file`);
   for (const type of layer.skippedTypes) warnings.push(`the reader skips each prim of the type ${type}`);
+  if (layer.skippedSummary !== undefined) warnings.push(layer.skippedSummary);
   if (totals.subdivided > 0) warnings.push(`${counted(totals.subdivided, "mesh is a subdivision surface", "meshes are subdivision surfaces")}; the reader draws the control mesh`);
   if (totals.notConvex > 0) {
     warnings.push(`${counted(totals.notConvex, "face is not convex", "faces are not convex")}; the fan of triangles can draw ${totals.notConvex === 1 ? "it" : "them"} wrong`);
