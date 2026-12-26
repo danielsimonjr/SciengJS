@@ -9,6 +9,8 @@ import { MAX_PROPERTY_NAME_CHARS } from "./geojson/reader.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
 import { MAX_UNITS } from "./fits/reader.ts";
 import { STRETCHES } from "./fits/stretch.ts";
+import { LAS_COLORS, LAS_LIMIT } from "./mesh/las.ts";
+import { MAX_FRAMES } from "./dicom/reader.ts";
 import { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "./cdf/figure.ts";
 import type { RenderOptions } from "./types.ts";
 
@@ -191,6 +193,24 @@ const VCD = {
   to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
   step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
 } as const;
+/** The point selection and colour of a LAS tile. */
+const LAS = {
+  color: oneOf(LAS_COLORS, "The colour method of the points. The default is `class`. The method `rgb` needs a colour in the file."),
+  maxPoints: num({ integer: true, min: 1, max: LAS_LIMIT }, "The maximum number of points to draw. The default is 100000."),
+} as const;
+/** The frame and grey window of a DICOM preview. */
+const DICOM = {
+  frame: num({ integer: true, min: 1, max: MAX_FRAMES }, "The frame of the image, from 1. The default is 1."),
+  windowCenter: num({}, "The centre of the grey window. Give the width also."),
+  windowWidth: num({ min: 1 }, "The width of the grey window. Give the centre also."),
+} as const;
+/** The options of a classic netCDF array. */
+const NETCDF = {
+  variable: str(1, 256, "The numeric variable to draw. The default is the first array other than a coordinate."),
+  x: str(1, 256, "The horizontal coordinate of a plot. The default is the coordinate of the last dimension, then the index."),
+  slice: num({ integer: true, min: 0 }, "The row of a plot or the plane of an image, from 0. The default is 0."),
+} as const;
+
 /** The options of a figure of a CDF file. */
 const CDF = {
   x: str(1, CDF_X_MAX, "The variable of the horizontal axis. Without it, the horizontal value is the record number, from 0."),
@@ -488,6 +508,15 @@ export const OPTION_TABLE = freezeDeep({
   "obj:dxf": { z: Z },
   "obj:svg": DRAWING,
   "obj:pdf": DRAWING,
+  "ply:html": NONE,
+  "ply:png": MODEL_PNG,
+  "ply:webp": { ...MODEL_PNG, quality: QUALITY },
+  "ply:jpeg": { ...MODEL_PNG, quality: QUALITY },
+  "ply:glb": NONE,
+  "ply:stl": NONE,
+  "ply:svg": DRAWING,
+  "ply:pdf": DRAWING,
+  "ply:json": NONE,
   "3mf:html": NONE,
   "3mf:png": MODEL_PNG,
   "3mf:webp": { ...MODEL_PNG, quality: QUALITY },
@@ -506,6 +535,10 @@ export const OPTION_TABLE = freezeDeep({
   "fits:pdf": FITS_FIGURE,
   "fits:html": FITS_FIGURE,
   "fits:json": NONE,
+  "dicom:png": DICOM,
+  "dicom:webp": { ...DICOM, quality: QUALITY },
+  "dicom:jpeg": { ...DICOM, quality: QUALITY },
+  "dicom:json": NONE,
   "cdf:svg": CDF,
   "cdf:png": { ...CDF, scale: SCALE },
   "cdf:webp": { ...CDF, ...IMAGE },
@@ -513,6 +546,33 @@ export const OPTION_TABLE = freezeDeep({
   "cdf:pdf": CDF,
   "cdf:html": CDF,
   "cdf:json": NONE,
+  "las:html": LAS,
+  "las:png": { ...MODEL_PNG, ...LAS },
+  "las:webp": { ...MODEL_PNG, ...LAS, quality: QUALITY },
+  "las:jpeg": { ...MODEL_PNG, ...LAS, quality: QUALITY },
+  "las:glb": LAS,
+  "las:json": NONE,
+  "netcdf:svg": NETCDF,
+  "netcdf:png": NETCDF,
+  "netcdf:webp": { ...NETCDF, quality: QUALITY },
+  "netcdf:jpeg": { ...NETCDF, quality: QUALITY },
+  "netcdf:pdf": NETCDF,
+  "netcdf:html": NETCDF,
+  "netcdf:json": NONE,
+  "hdf5:svg": NETCDF,
+  "hdf5:png": NETCDF,
+  "hdf5:webp": { ...NETCDF, quality: QUALITY },
+  "hdf5:jpeg": { ...NETCDF, quality: QUALITY },
+  "hdf5:pdf": NETCDF,
+  "hdf5:html": NETCDF,
+  "hdf5:json": NONE,
+  "netcdf4:svg": NETCDF,
+  "netcdf4:png": NETCDF,
+  "netcdf4:webp": { ...NETCDF, quality: QUALITY },
+  "netcdf4:jpeg": { ...NETCDF, quality: QUALITY },
+  "netcdf4:pdf": NETCDF,
+  "netcdf4:html": NETCDF,
+  "netcdf4:json": NONE,
   "cad:html": NONE,
   "cad:png": MODEL_PNG,
   "cad:webp": { ...MODEL_PNG, quality: QUALITY },

@@ -340,24 +340,24 @@
       "id": "cv-43",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
-      "replacement": "const map = !file.rowMajority && sizes.length >= 1 ? rowPositions(sizes) : undefined;",
+      "original": "const map = records > 0 && !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "replacement": "const map = records > 0 && !file.rowMajority && sizes.length >= 1 ? rowPositions(sizes) : undefined;",
       "equivalent": "The map of one dimension is the identity, so the values have the same positions with the map and with no map."
     },
     {
       "id": "cv-44",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
-      "replacement": "const map = !file.rowMajority || sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "original": "const map = records > 0 && !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "replacement": "const map = records > 0 && !file.rowMajority || sizes.length > 1 ? rowPositions(sizes) : undefined;",
       "equivalent": null
     },
     {
       "id": "cv-45",
       "file": "src/cdf/values.ts",
       "test": "test/unit/cdf-values.test.ts",
-      "original": "const map = !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
-      "replacement": "const map = !file.rowMajority && sizes.length > 2 ? rowPositions(sizes) : undefined;",
+      "original": "const map = records > 0 && !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;",
+      "replacement": "const map = records > 0 && !file.rowMajority && sizes.length > 2 ? rowPositions(sizes) : undefined;",
       "equivalent": null
     },
     {
