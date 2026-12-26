@@ -105,13 +105,13 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 | `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
 | `obj` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
-| `ply` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `svg`, `pdf`, `json` |
 | `3mf` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `dxf`, `svg`, `pdf` |
+| `ply` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `svg`, `pdf`, `json` |
 | `usda` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `dxf`, `svg`, `pdf` |
 | `usdz` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `dxf`, `svg`, `pdf` |
 | `fits` | `png`, `webp`, `jpeg`, `json`, `svg`, `pdf`, `html` |
-| `las` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
 | `cdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
+| `las` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
 | `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `dxf`, `md`, `svg`, `pdf`, `json` |
 | `xyz` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
 | `pdb` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
