@@ -1,0 +1,68 @@
+{
+  "mutants": [
+    {
+      "id": "pdf3d-0",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "size > limit",
+      "replacement": "size >= limit",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-1",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "size += bytes.length",
+      "replacement": "size += bytes.length + 1",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-2",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "const start = size;",
+      "replacement": "const start = size + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-3",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "offsets.push(size)",
+      "replacement": "offsets.push(size+1)",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-4",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "if (size > data.length - at - 12) reject();",
+      "replacement": "if (size > data.length - at - 12) return { width, height, parts };",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-5",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "if (!Number.isFinite(n) || Math.abs(n) > 1e15)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-6",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": " /Predictor 15 ",
+      "replacement": " /Predictor 1 ",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-7",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "/3DA << /A /XA",
+      "replacement": "/3DA << /A /PO",
+      "equivalent": null
+    }
+  ]
+}

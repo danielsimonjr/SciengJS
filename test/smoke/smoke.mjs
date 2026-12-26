@@ -102,6 +102,7 @@ try {
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { capabilities, check, render, renderAll, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
 import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
+import plySchema from "@danielsimonjr/sciengjs/schemas/ply.schema.json" with { type: "json" };
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";
@@ -161,6 +162,7 @@ const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\
 if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
 const ply = await render({ type: "ply", source: readFileSync("points.ply"), format: "json" }, {});
 if (JSON.parse(new TextDecoder().decode(ply.bytes)).elements.vertex !== 4) throw new Error("wrong PLY vertex count");
+if (plySchema.properties.triangles.minimum !== 0 || JSON.stringify(plySchema) !== JSON.stringify(STRUCTURE_SCHEMAS.ply)) throw new Error("wrong PLY schema");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 if (typeof mesh.readObj !== "function" || typeof mesh.read3mf !== "function") throw new Error("the mesh subpath has no reader of an obj or a 3mf file");
@@ -179,8 +181,12 @@ if (mfText !== "E_INPUT") throw new Error("a text source of a 3mf render must re
 const cadUsda = await render({ type: "cad", source: cadSource, format: "usda" }, {});
 const cadUsdaText = new TextDecoder().decode(cadUsda.bytes);
 if (cadUsda.mime !== "model/vnd.usda" || !cadUsdaText.startsWith("#usda 1.0\\n") || !cadUsdaText.includes("metersPerUnit = 0.001") || !cadUsdaText.includes('upAxis = "Z"')) throw new Error("cad to usda returned no USD text file");
+const cadU3d = await render({ type: "cad", source: cadSource, format: "u3d" }, {});
+if (cadU3d.mime !== "model/u3d" || new DataView(cadU3d.bytes.buffer, cadU3d.bytes.byteOffset).getUint32(0, true) !== 0x443355) throw new Error("bad U3D header");
 const crateStl = await render({ type: "usdc", source: readFileSync("box-quads.usdc"), format: "stl" });
 if (crateStl.bytes.length !== 84 + 50 * 12) throw new Error("wrong number of triangles from the crate");
+const cadPrc = await render({ type: "cad", source: cadSource, format: "prc" }, {});
+if (cadPrc.mime !== "model/prc" || new TextDecoder().decode(cadPrc.bytes.subarray(0, 3)) !== "PRC" || new DataView(cadPrc.bytes.buffer, cadPrc.bytes.byteOffset).getUint32(99, true) !== cadPrc.bytes.length) throw new Error("cad to prc returned no PRC file");
 const cadUsdz = await render({ type: "cad", source: cadSource, format: "usdz" }, {});
 const usdzStart = new DataView(cadUsdz.bytes.buffer, cadUsdz.bytes.byteOffset, cadUsdz.bytes.byteLength);
 const usdzData = 30 + usdzStart.getUint16(26, true) + usdzStart.getUint16(28, true);
@@ -733,6 +739,14 @@ try {
   cadPdfCode = err.code;
 }
 if (cadPdfCode !== "E_STAGE_MISSING") throw new Error("cad to pdf with no browser must reject with E_STAGE_MISSING, got " + cadPdfCode);
+let cadPdf3dCode = "none";
+try {
+  await render({ type: "cad", source: cadSource, format: "pdf3d" }, {});
+} catch (err) {
+  if (!(err instanceof RenderError)) throw err;
+  cadPdf3dCode = err.code;
+}
+if (cadPdf3dCode !== "E_STAGE_MISSING") throw new Error("cad to pdf3d with no browser must reject with E_STAGE_MISSING, got " + cadPdf3dCode);
 const documentSource = ["# Title", "", "~~~dot", "digraph { a -> b }", "~~~", "", "~~~math", "x^2", "~~~", "", "~~~dot", "digraph {", "~~~"].join("\\n");
 const documentPage = await render({ type: "markdown", source: documentSource, format: "html" }, {});
 const documentText = new TextDecoder().decode(documentPage.bytes);

@@ -4695,3 +4695,59 @@ The reader checks each address and size before use. The depth limit is 32 for gr
 The limits are 4096 objects, 65536 messages, links or chunks, 10 dimensions per dataset and 16 MiB per chunk.
 The total size of the data in chunks after filter removal cannot exceed the smaller of 128 MiB and
 the memory limit of the request. The limits of the source and the worker apply.
+
+### 3D PDF
+
+- The output `pdf3d` is a one-page PDF 1.6 file. The output `pdf` stays a drawing.
+- CAD, STEP, IGES, BREP, STL, GLB, OBJ, 3MF, USDA, USDC and USDZ use the U3D writer. The input options of that writer apply.
+- The poster comes from a browser render of the model at 960 by 720 pixels. The page and the annotation use the same image. The page has a fixed title.
+- The user must activate the model. The document has no script, attachment, external action or automatic start. The views are front, top, right and isometric.
+- The writer checks the output bytes against `maxMemoryMb` before it joins the objects. Each offset of the cross-reference table has ten digits.
+- The file makes no claim of PDF/E conformance. That profile needs a separate check against ISO 24517-1.
+### Experimental U3D output (issue 266)
+
+The 3D PDF output needs a U3D stream. The cad, step, iges, brep, stl, glb, obj, 3mf, usda, usdc and usdz inputs also give this stream as a file.
+The writer uses ECMA-363, third edition, June 2006. Section 9.4.1.2 permits the profile bits for no compression and defined units together.
+Each compressed index field then holds a plain little-endian U32. The major version stays negative until a compliance check, per section 9.4.1.1.
+Each mesh has one model and one base mesh with fixed resolution (section 9.6.1). Each face group has a material and a shader.
+The scene includes a view and a light. The writer omits textures, animation and vertex colours.
+The input limits stay in force. The writer checks block sizes and maxMemoryMb before output allocation.
+A person has yet to check the result in another viewer.
+
+The format check used the IFX loader of `ningfei/u3d` at commit `5c141d9`.
+The loader rejected the provisional version. With version 0, the loader read the files of all ten cases in `test/unit/u3d-render.test.ts`.
+The check read the first mesh and its first diffuse colour in each file.
+The cube of `test/unit/u3d.test.ts` gave 12 faces, 8 positions, 12 normals, two materials and a red first material.
+The writer now uses version 0 for this profile. The check covers the file structure and data only.
+
+### Model choice in a 3D PDF
+
+The option `modelFormat` takes `u3d` (default) or `prc`. Both choices use the same mesh and poster. For PRC, the page uses PDF 1.7 with Adobe extension level 3. The catalog declares the extension and the 3D stream has subtype PRC. The PRC writer keeps the product tree that the CAD reader supplies. The experimental page has no PDF/E claim.
+
+### PLY summary schema (issue 296, V10-02)
+
+The PLY JSON output keeps its two fields. The object `elements` holds the count of each element in the header.
+The count of `vertex` is positive. Each other count is a whole number of zero or more.
+The field `triangles` counts triangles after the split of each face. A point cloud gives zero.
+Use the input type to select `STRUCTURE_SCHEMAS.ply` or `schemas/ply.schema.json`.
+The root exports the type `PlySummary` separately from the tagged union `Structure`.
+The summary has no tags for schema, source or version.
+
+### PRC output of the mesh stage (issue 267)
+
+The request for the formats of the roadmap includes exchange of a triangle model with a PRC reader.
+The writer targets Adobe PRC 8137. The format reference is the
+[declarative schema of prc-rs](https://github.com/ralovich/prc-rs/blob/c275ddd792c710b9ecc34e4e6e3c5d328a3e7e2c/src/prc.json)
+(MIT licence, schema version 20261028). [ISO 14739-1:2014](https://www.iso.org/standard/54948.html)
+specifies PRC 10001. The writer makes no claim of conformance to that version.
+
+The output format `prc` takes CAD, STEP, IGES, BREP, STL, glTF binary, OBJ, 3MF, USD text and USD packages.
+The STEP and IGES readers take `linearUnit`. The other pairs take no option.
+The writer gives each mesh a part definition and a tessellation. It keeps the names, face colours,
+positions, triangles and normals. It calculates a face normal if the mesh has no normals.
+The product tree keeps the groups of the STEP reader. A CAD document gives the result of the solid operations as one part.
+The file holds no exact surfaces, product manufacturing information or markups.
+
+The file has one file structure and a model. The writer compresses each section with zlib.
+The size check uses `maxMemoryMb` and the 32-bit offset limit of PRC. The mesh limits still apply.
+A non-finite coordinate rejects. The writer uses no external file or network request.

@@ -1,7 +1,19 @@
 # TODO
 
+- [ ] Interactive PDF (issue 268). The U3D page and its poster have tests. Check the interactive views in a viewer and verify the PDF/E rules.
+- five-axis (3D PDF). Speed: one model read. Stability: the flat PDF stays the same. Reliability: tests check each offset. Security: no script starts. Maintainability: the poster and the annotation use one image.
+
+- [x] U3D files (issue 266). Ten mesh inputs give a static scene.
+- five-axis (U3D). Speed: one output buffer. Stability: a fixed profile. Reliability: the tests read all triangles of a cube. Security: check the size before allocation. Maintainability: one writer for ten inputs.
+
+- [x] PLY summary schema (issue 296, V10-02). The schema and type keep the two fields of the output.
+- five-axis (PLY summary). Speed: no extra work per render. Stability: the fields stay the same. Reliability: tests cover a point cloud and a split face. Security: the schema rejects negative counts. Maintainability: the release check requires the schema.
+
 - [x] Array memory (issue 287). The design lists the bounds of the buffers outside the worker heap.
 - five-axis (Array memory). Speed: skip an empty row map. Stability: a local file can grow during a read. Reliability: tests check exact byte limits. Security: each local bundle read has a byte limit. Maintainability: one reader serves local files and the cache.
+
+- [ ] PRC output (issue 267). The writer gives PRC 8137. The check by a person and the review against PRC 10001 are open.
+- five-axis (PRC). Speed: one pass per section. Stability: equal meshes give equal files. Reliability: a second reader checks ten files. Security: each section has a byte limit. Maintainability: the bit writer is separate from the section writer.
 
 - [x] CMMN positions (issue 261). A complete diagram sets the layout.
 - five-axis (CMMN). Speed: one pass over the shapes. Stability: the old layout stays for a file with no diagram. Reliability: a partial diagram gives a warning. Security: each coordinate has a limit. Maintainability: the reader uses the decimal rule of BPMN.

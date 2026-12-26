@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1022,
+    "totalFiles": 1037,
     "totalModules": 3,
-    "totalExports": 3127
+    "totalExports": 3143
   },
   "modules": {
     "tools": {
@@ -8106,6 +8106,7 @@
               "CdfEntryStructure",
               "LasHeader",
               "LasStructure",
+              "PlySummary",
               "DicomStructure",
               "CdfStructure",
               "DatasetStructure",
@@ -8220,6 +8221,7 @@
           "CdfEntryStructure",
           "LasHeader",
           "LasStructure",
+          "PlySummary",
           "DicomStructure",
           "CdfStructure",
           "DatasetStructure",
@@ -10716,6 +10718,7 @@
         "exports": [
           "GLB_COPIES",
           "estimateGlbBytes",
+          "checkGlbLimit",
           "readMeshOptions",
           "GlbDeps",
           "readCadRequest",
@@ -10941,6 +10944,109 @@
           "render"
         ]
       },
+      "src/mesh/backend-pdf3d.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/backend-prc.ts",
+            "imports": [
+              "prcScene"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "checkGlbLimit",
+              "readMeshes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/glb.ts",
+            "imports": [
+              "writeGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/pdf3d.ts",
+            "imports": [
+              "writePdf3d"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/pinned-three.ts",
+            "imports": [
+              "pinnedThree"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "LinearUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/u3d.ts",
+            "imports": [
+              "writeU3d"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/viewer.ts",
+            "imports": [
+              "viewerPageHtml"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
       "src/mesh/backend-ply.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -11030,6 +11136,62 @@
           "render"
         ]
       },
+      "src/mesh/backend-prc.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "GlbDeps",
+              "readMeshes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/prc.ts",
+            "imports": [
+              "writePrc"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "readCad",
+              "CadProduct",
+              "LinearUnit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "prcScene",
+          "render"
+        ]
+      },
       "src/mesh/backend-stl.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -11100,6 +11262,52 @@
             "file": "src/mesh/backend-pdf.ts",
             "imports": [
               "cadDrawingSvg"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "src/mesh/backend-u3d.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/backend-glb.ts",
+            "imports": [
+              "GlbDeps",
+              "readMeshes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "LinearUnit"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/u3d.ts",
+            "imports": [
+              "writeU3d"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usd.ts",
+            "imports": [
+              "USD_METERS_PER_UNIT"
             ],
             "typeOnly": false
           }
@@ -11779,6 +11987,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/u3d.ts",
+            "imports": [
+              "writeU3d"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/usd.ts",
             "imports": [
               "UsdOptions"
@@ -11910,6 +12125,7 @@
           "write3mf",
           "writeUsda",
           "writeUsdz",
+          "writeU3d",
           "UsdOptions",
           "writeDxf",
           "DFM_DEFAULTS",
@@ -11999,6 +12215,23 @@
           "partAxes"
         ]
       },
+      "src/mesh/pdf3d.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "SceneBounds",
+          "writePdf3d"
+        ]
+      },
       "src/mesh/pinned-three.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -12036,6 +12269,72 @@
         ],
         "exports": [
           "pinnedThree"
+        ]
+      },
+      "src/mesh/prc-bits.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "PrcBits"
+        ]
+      },
+      "src/mesh/prc.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:zlib"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/glb.ts",
+            "imports": [
+              "DEFAULT_COLOUR",
+              "triangleGroups",
+              "TriangleGroup"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/prc-bits.ts",
+            "imports": [
+              "PrcBits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh",
+              "CadProduct"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "writePrc"
         ]
       },
       "src/mesh/read-3mf.ts": {
@@ -12299,6 +12598,7 @@
           "CadFace",
           "CadMesh",
           "MeshFile",
+          "CadProduct",
           "readCad"
         ]
       },
@@ -12491,6 +12791,36 @@
           "escapeAttribute",
           "threemfByteLength",
           "write3mf"
+        ]
+      },
+      "src/mesh/u3d.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/finite.ts",
+            "imports": [
+              "assertFinite"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "writeU3d"
         ]
       },
       "src/mesh/unzip.ts": {
@@ -16666,7 +16996,8 @@
           "LasStructure",
           "DicomStructure",
           "DatasetAttribute",
-          "DatasetStructure"
+          "DatasetStructure",
+          "PlySummary"
         ]
       },
       "src/structure/write.ts": {
@@ -24571,6 +24902,19 @@
           "decodePng",
           "countDarkPixels",
           "countOpaquePixels"
+        ]
+      },
+      "test/support/prc-reader.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:zlib"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "reader",
+          "sections"
         ]
       },
       "test/support/private-tmp.ts": {
@@ -34408,6 +34752,62 @@
         ],
         "exports": []
       },
+      "test/unit/mesh-prc-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/prc-reader.ts",
+            "imports": [
+              "sections"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/mesh-prc.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/prc-reader.ts",
+            "imports": [
+              "reader",
+              "sections"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/prc-bits.ts",
+            "imports": [
+              "PrcBits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/prc.ts",
+            "imports": [
+              "writePrc"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/mesh-read-3mf.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -36949,6 +37349,61 @@
         ],
         "exports": []
       },
+      "test/unit/pdf3d-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/pdf3d.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/pdf3d.ts",
+            "imports": [
+              "writePdf3d"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/fits/png.ts",
+            "imports": [
+              "writeRgbPng"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/plot-control.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -37738,6 +38193,53 @@
               "toVswr",
               "touchstoneToFigure",
               "TouchstoneOptions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/ply-schema.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "PlySummary",
+              "STRUCTURE_SCHEMAS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/json-schema.ts",
+            "imports": [
+              "validate"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
             ],
             "typeOnly": false
           }
@@ -40414,6 +40916,61 @@
         ],
         "exports": []
       },
+      "test/unit/u3d-render.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/core.ts",
+            "imports": [
+              "renderWithRegistry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/test-registry.ts",
+            "imports": [
+              "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/u3d.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/u3d.ts",
+            "imports": [
+              "writeU3d"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/usd-corpus.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -41712,33 +42269,33 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1022,
-    "totalSourceFiles": 1022,
+    "totalTypeScriptFiles": 1037,
+    "totalSourceFiles": 1037,
     "totalModules": 3,
-    "totalLinesOfCode": 149237,
-    "totalExports": 3127,
-    "entryRoots": 384,
-    "reachableFiles": 385,
+    "totalLinesOfCode": 150677,
+    "totalExports": 3143,
+    "entryRoots": 391,
+    "reachableFiles": 392,
     "dormantFiles": 19,
     "orphanedFiles": 14,
     "testOnlyFiles": 5,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 8,
-    "totalTypeOnlyImports": 389,
+    "totalTypeOnlyImports": 397,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 152,
+    "unusedExportsCount": 155,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 5,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 14,
-    "totalClasses": 18,
-    "totalInterfaces": 516,
-    "totalFunctions": 1118,
+    "totalClasses": 19,
+    "totalInterfaces": 519,
+    "totalFunctions": 1128,
     "totalTypeGuards": 24,
     "totalEnums": 0,
     "totalConstants": 491,
-    "totalReExports": 857
+    "totalReExports": 859
   },
   "reachability": {
     "roots": [
@@ -41950,10 +42507,13 @@
       "src/mesh/backend-json.ts",
       "src/mesh/backend-las.ts",
       "src/mesh/backend-pdf.ts",
+      "src/mesh/backend-pdf3d.ts",
       "src/mesh/backend-ply.ts",
       "src/mesh/backend-png.ts",
+      "src/mesh/backend-prc.ts",
       "src/mesh/backend-stl.ts",
       "src/mesh/backend-svg.ts",
+      "src/mesh/backend-u3d.ts",
       "src/mesh/backend-usda.ts",
       "src/mesh/backend-usdz.ts",
       "src/mesh/cad-build.ts",
@@ -41970,7 +42530,10 @@
       "src/mesh/holes.ts",
       "src/mesh/las.ts",
       "src/mesh/part-frame.ts",
+      "src/mesh/pdf3d.ts",
       "src/mesh/pinned-three.ts",
+      "src/mesh/prc-bits.ts",
+      "src/mesh/prc.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/read-glb.ts",
       "src/mesh/read-obj.ts",
@@ -41983,6 +42546,7 @@
       "src/mesh/structure.ts",
       "src/mesh/threemf-model.ts",
       "src/mesh/threemf.ts",
+      "src/mesh/u3d.ts",
       "src/mesh/unzip.ts",
       "src/mesh/usd.ts",
       "src/mesh/usda-mesh.ts",
@@ -42127,7 +42691,7 @@
       "src/xml/omissions.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 385,
+    "reachableCount": 392,
     "dormantCount": 19,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

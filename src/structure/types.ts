@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.
- * The package ships the same fourteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the JSON output. PLY gives a summary. Each other output has a schema field.
+ * The package ships the same schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the fourteen schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each tagged structure. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -603,4 +603,10 @@ export interface DatasetStructure {
   dimensions: { name: string; length: number; unlimited: boolean }[];
   attributes: DatasetAttribute[];
   variables: { name: string; type: string; dimensions: string[]; shape: number[]; attributes: DatasetAttribute[] }[];
+}
+
+/** The PLY JSON output. A point cloud gives zero triangles. */
+export interface PlySummary {
+  elements: Record<string, number> & { vertex: number };
+  triangles: number;
 }

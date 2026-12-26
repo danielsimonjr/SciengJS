@@ -36,14 +36,14 @@ const formatsOf = (type: string): string[] => PAIRS.filter((p) => p.type === typ
 const text = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
 
 describe("the pairs of the usda input", () => {
-  test("usda goes to html, png, webp, jpeg, glb, stl, usdz, dxf, svg and pdf", () => {
-    expect(formatsOf("usda")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usdz", "dxf", "svg", "pdf"]);
+  test("usda goes to html, png, webp, jpeg, glb, stl, usdz, u3d, pdf3d, prc, dxf, svg and pdf", () => {
+    expect(formatsOf("usda")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage of the same STL pair, a backend of the mesh stage and a row of options", () => {
     for (const pair of PAIRS.filter((p) => p.type === "usda")) {
       const image = pair.format === "webp" || pair.format === "jpeg";
-      expect(`${pair.format} ${pair.stage}`).toBe(`${pair.format} ${pair.format === "png" || pair.format === "pdf" || image ? "browser" : "mesh"}`);
+      expect(`${pair.format} ${pair.stage}`).toBe(`${pair.format} ${pair.format === "png" || pair.format === "pdf" || pair.format === "pdf3d" || image ? "browser" : "mesh"}`);
       const entry = DEFAULT_REGISTRY[registryKey(pair.type, pair.format)];
       expect(entry?.moduleUrl).toContain(`/mesh/backend-${image ? "png" : pair.format}.`);
       expect(entry?.backend.startsWith("mesh/usda+")).toBe(true);
@@ -208,14 +208,14 @@ describe("a check of a usda source", () => {
 });
 
 describe("the pairs of the usdz input", () => {
-  test("usdz goes to html, png, webp, jpeg, glb, stl, usda, dxf, svg and pdf", () => {
-    expect(formatsOf("usdz")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usda", "dxf", "svg", "pdf"]);
+  test("usdz goes to html, png, webp, jpeg, glb, stl, usda, u3d, pdf3d, prc, dxf, svg and pdf", () => {
+    expect(formatsOf("usdz")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usda", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage, the backend module and the options of the same usda pair", () => {
     for (const pair of PAIRS.filter((p) => p.type === "usdz")) {
       const image = pair.format === "webp" || pair.format === "jpeg";
-      expect(`${pair.format} ${pair.stage}`).toBe(`${pair.format} ${pair.format === "png" || pair.format === "pdf" || image ? "browser" : "mesh"}`);
+      expect(`${pair.format} ${pair.stage}`).toBe(`${pair.format} ${pair.format === "png" || pair.format === "pdf" || pair.format === "pdf3d" || image ? "browser" : "mesh"}`);
       const entry = DEFAULT_REGISTRY[registryKey(pair.type, pair.format)]!;
       expect(entry.moduleUrl).toContain(`/mesh/backend-${image ? "png" : pair.format}.`);
       expect(entry.backend.startsWith("mesh/usdz+")).toBe(true);

@@ -1,0 +1,116 @@
+{
+  "mutants": [
+    {
+      "id": "u3d-0",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "s.uint(0, 12, 0, 0, 0, 106)",
+      "replacement": "s.uint(0, 8, 0, 0, 0, 106)",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-1",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "0x00443355",
+      "replacement": "0x00443354",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-2",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "0xffffff3b",
+      "replacement": "0xffffff3c",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-3",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "0xffffff45",
+      "replacement": "0xffffff46",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-4",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "setBigUint64(24, BigInt(s.offset), true)",
+      "replacement": "setBigUint64(24, BigInt(s.offset), false)",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-5",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "setUint32(20, s.offset, true)",
+      "replacement": "setUint32(20, s.offset + 4, true)",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-6",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "size > limit",
+      "replacement": "size >= limit",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-7",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "index >= positions.length / 3",
+      "replacement": "index > positions.length / 3",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-8",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "s.floats(...color, ...color,",
+      "replacement": "s.floats(...color, 0, 0, 0,",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-9",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "last < i / 3",
+      "replacement": "last <= i / 3",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-10",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "m.normals ? vertex : i / 3",
+      "replacement": "m.normals ? 0 : i / 3",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-11",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "z = u * j - v * l",
+      "replacement": "z = v * l - u * j",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-12",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "setFloat32(this.offset, value, true)",
+      "replacement": "setFloat32(this.offset, value, false)",
+      "equivalent": null
+    },
+    {
+      "id": "u3d-13",
+      "file": "src/mesh/u3d.ts",
+      "test": "test/unit/u3d.test.ts",
+      "original": "metersPerUnit > 0",
+      "replacement": "metersPerUnit >= 0",
+      "equivalent": null
+    }
+  ]
+}

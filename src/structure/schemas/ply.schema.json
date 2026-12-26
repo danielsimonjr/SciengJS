@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/ply.schema.json",
+  "title": "The element and triangle counts of a PLY file",
+  "type": "object",
+  "required": ["elements", "triangles"],
+  "properties": {
+    "elements": {
+      "type": "object",
+      "required": ["vertex"],
+      "properties": {
+        "vertex": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "triangles": {
+      "description": "The number of triangles after the split of each face. A point cloud gives zero.",
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
