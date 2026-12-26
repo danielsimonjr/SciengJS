@@ -4495,3 +4495,23 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 ## Licence
 
 The engine and the adapter are MIT. The borrowed engines, the TeX packages and the fonts keep their licences, listed in "Stages" and "tex". No part with the GPL as its only licence is in the engine package or in a TeX bundle.
+
+### PLY files
+
+The `ply` input takes bytes. The header of PLY 1.0 gives the order of the elements and their properties.
+The reader accepts ASCII and binary data in both byte orders. It reads the vertex positions (x, y, z),
+optional normals (nx, ny, nz) and optional RGB colours (red, green, blue as unsigned bytes).
+It checks each face index and makes a fan of triangles from each polygon. Other properties and
+elements give a warning. The reader opens no file. It makes no network request.
+
+The header limit is 64 KiB, with at most 64 elements and 256 properties per element.
+The limit of vertices and the separate limit of triangles are each `maxCadFacets`.
+Each list has at most 65536 items. Before allocation the reader checks the minimum data size
+and the memory limit. The worker time and input byte limits apply. No list can hold another list.
+
+A mesh goes to `glb`, `html`, `png`, `webp`, `jpeg`, `stl`, `svg` and `pdf` with the options of the
+same 3MF pair. A file with no faces is a point cloud. It goes to `glb`, `html` and `png`.
+A point cloud has a glTF POINTS primitive with no indices. For both kinds of geometry, glTF
+uses COLOR_0 with linear RGB values. The viewer draws each point at a fixed pixel size.
+The `json` output of both kinds gives the counts of the elements and the triangle count.
+The check reads the complete file. The check and `json` take no options.
