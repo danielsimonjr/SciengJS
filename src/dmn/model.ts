@@ -4,6 +4,7 @@
  * and the local name of an element, never its prefix. The mapper copies the text of a FEEL expression and never
  * evaluates it. Each limit of a table applies here, before a layout.
  */
+import { addWarning, WarningKinds } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
 
@@ -238,11 +239,11 @@ export function readDmn(source: string): DmnModel {
         policy += sign;
         collected = aggregation;
       }
-      else warnings.push(`line ${xmlPosition(source, table.offset).line}: the engine ignores the aggregation of a table with the hit policy ${policyName}`);
+      else addWarning(warnings, () => `line ${xmlPosition(source, table.offset).line}: the engine ignores the aggregation of a table with the hit policy ${policyName}`);
     }
     const orientation = xmlAttribute(table, "preferredOrientation");
     if (orientation !== undefined && orientation !== "Rule-as-Row") {
-      warnings.push(`line ${xmlPosition(source, table.offset).line}: the engine draws each rule as a row, not as ${shownName(orientation)}`);
+      addWarning(warnings, () => `line ${xmlPosition(source, table.offset).line}: the engine draws each rule as a row, not as ${shownName(orientation)}`);
     }
     const inputElements = children(table, "input");
     const outputElements = children(table, "output");
@@ -292,10 +293,10 @@ export function readDmn(source: string): DmnModel {
   const byId = new Map<string, DmnNode>();
   const holders: { element: XmlElement; key: number }[] = [];
   /** The kinds that the engine does not draw, each with its first element and its count. */
-  const unknown = new Map<string, { element: XmlElement; count: number; what: (count: number) => string }>();
+  const unknown = new WarningKinds<{ element: XmlElement; count: number; what: (count: number) => string }>();
   const note = (name: string, element: XmlElement, what: (count: number) => string): void => {
-    const entry = unknown.get(name);
-    if (entry === undefined) unknown.set(name, { element, count: 1, what });
+    const entry = unknown.kept.get(name);
+    if (entry === undefined) unknown.add(name, { element, count: 1, what });
     else entry.count += 1;
   };
   let positions = false;
@@ -354,15 +355,17 @@ export function readDmn(source: string): DmnModel {
     }
   }
 
-  if (positions) warnings.push("the engine does not use the diagram positions of the file; the engine sets the layout");
+  if (positions) addWarning(warnings, "the engine does not use the diagram positions of the file; the engine sets the layout");
   if (firstExternal !== undefined) {
-    warnings.push(`line ${xmlPosition(source, firstExternal.offset).line}: the engine draws no requirement for an href to another file (${external} in the file)`);
+    addWarning(warnings, `line ${xmlPosition(source, firstExternal.offset).line}: the engine draws no requirement for an href to another file (${external} in the file)`);
   }
   // The kinds are in the order of the file, so one pass of the source gives the line of each kind.
-  const kinds = [...unknown.values()];
+  const kinds = [...unknown.kept.values()];
   const lines = xmlLines(source, kinds.map((kind) => kind.element.offset));
   kinds.forEach(({ count, what }, index) => {
     warnings.push(`line ${lines[index]}: ${what(count)}`);
   });
+  const summary = unknown.summary();
+  if (summary !== undefined) warnings.push(summary);
   return { version, name: xmlAttribute(root, "name") ?? "", nodes, requirements, warnings };
 }

@@ -644,16 +644,16 @@
       "id": "vr-81",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "        skipSection(words, keyword);\n        if (!unknown.has(keyword.text)) {",
-      "replacement": "        if (!unknown.has(keyword.text)) {",
+      "original": "        skipSection(words, keyword);\n        unknown.add(keyword.text, true);",
+      "replacement": "        unknown.add(keyword.text, true);",
       "equivalent": null
     },
     {
       "id": "vr-82",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "        if (!unknown.has(keyword.text)) {\n          unknown.add(keyword.text);",
-      "replacement": "        if (!unknown.has(keyword.text)) {",
+      "original": "        unknown.add(keyword.text, true);",
+      "replacement": "",
       "equivalent": null
     },
     {

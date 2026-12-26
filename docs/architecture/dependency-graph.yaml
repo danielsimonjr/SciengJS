@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 971
+  totalFiles: 972
   totalModules: 3
-  totalExports: 3047
+  totalExports: 3050
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -936,6 +936,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -1876,6 +1880,7 @@ modules:
           typeOnly: false
         - file: src/diagnostics.ts
           imports:
+            - addFault
             - errorDiagnostic
             - isSourceFault
             - warningDiagnostic
@@ -2523,6 +2528,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -2742,6 +2751,9 @@ modules:
         - returnedText
         - returnedError
         - returnedDiagnostic
+        - addWarning
+        - WarningKinds
+        - addFault
         - cappedWarnings
         - withAddedWarnings
         - cappedDiagnostics
@@ -3020,6 +3032,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4776,6 +4793,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -4925,6 +4946,10 @@ modules:
         - parse5
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -5004,6 +5029,11 @@ modules:
         - parse5
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+            - cappedWarnings
+          typeOnly: false
         - file: src/html/convert.ts
           imports:
             - checkHtmlDepth
@@ -6420,6 +6450,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addFault
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -7898,6 +7933,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -8053,6 +8092,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -9344,6 +9387,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -10208,6 +10255,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addFault
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -10277,6 +10329,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -10565,6 +10621,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -10901,6 +10961,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -11803,6 +11867,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - WarningKinds
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -11916,6 +11984,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -12145,6 +12217,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/diagnostics.ts
+          imports:
+            - addWarning
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -24461,6 +24537,28 @@ modules:
             - renderIsolated
           typeOnly: false
       exports: []
+    test/unit/stage-bounds.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/check/stages.ts
+          imports:
+            - checkSource
+          typeOnly: false
+        - file: src/vcd/reader.ts
+          imports:
+            - readVcd
+          typeOnly: false
+        - file: src/wavedrom/reader.ts
+          imports:
+            - readWaveJson
+          typeOnly: false
+        - file: src/graph/image.ts
+          imports:
+            - '*'
+          typeOnly: false
+      exports: []
     test/unit/stage-network.test.ts:
       externalDependencies:
         - bun:test
@@ -26263,11 +26361,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 971
-  totalSourceFiles: 971
+  totalTypeScriptFiles: 972
+  totalSourceFiles: 972
   totalModules: 3
-  totalLinesOfCode: 144105
-  totalExports: 3047
+  totalLinesOfCode: 144234
+  totalExports: 3050
   entryRoots: 362
   reachableFiles: 363
   dormantFiles: 19
@@ -26277,15 +26375,15 @@ statistics:
   typeOnlyCircularDeps: 3
   totalTypeOnlyImports: 373
   noImporterFileCount: 15
-  unusedExportsCount: 150
+  unusedExportsCount: 148
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 2
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 5
-  totalClasses: 13
+  totalClasses: 14
   totalInterfaces: 503
-  totalFunctions: 1068
+  totalFunctions: 1070
   totalTypeGuards: 24
   totalEnums: 0
   totalConstants: 487

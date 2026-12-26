@@ -192,13 +192,14 @@ The codebase is organized into the following modules:
 | `./errors.ts` | `RenderError` | Import |
 
 **Exports:**
+- Classes: `WarningKinds`
 - Interfaces: `Diagnostic`
 - Types: `DiagnosticCode`, `DiagnosticSeverity`
 - Functions:
 
   ```text
   isSourceFault, errorDiagnostic, warningDiagnostic, returnedText, returnedError, returnedDiagnostic,
-  cappedWarnings, withAddedWarnings, cappedDiagnostics
+  addWarning, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
   ```
 
 - Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`, `MAX_ERROR_CODE_POINTS`, `MAX_RETURNED_WARNINGS`
@@ -473,6 +474,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `./di.ts` | `BPMNDI_NAMESPACE, readDiagram, BpmnDiagram, DiagramTarget` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
@@ -1024,7 +1026,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `isRenderError, RenderError` | Import |
-| `../diagnostics.ts` | `errorDiagnostic, isSourceFault, warningDiagnostic, Diagnostic` | Import |
+| `../diagnostics.ts` | `addFault, errorDiagnostic, isSourceFault, warningDiagnostic, Diagnostic` | Import |
 | `../types.ts` | `InputType` | Import (type-only) |
 | `../graph/dot.ts` | `*` | Import |
 | `../mermaid/common.ts` | `*` | Import |
@@ -1336,6 +1338,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
@@ -1524,6 +1527,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning, WarningKinds` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
 
@@ -2385,6 +2389,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe` | Import |
 | `../structure/types.ts` | `GraphStructure` | Import (type-only) |
@@ -2496,6 +2501,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `indexFrom` | Import |
@@ -2561,6 +2567,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning, cappedWarnings` | Import |
 | `./convert.ts` | `checkHtmlDepth, convertHtml, prescanHtmlDepth, isDropped, AssetCounter` | Import |
 | `./images.ts` | `decodeDataUrl, extensionForMime, isDataUrl, FetchImage` | Import |
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
@@ -3330,6 +3337,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addFault, addWarning` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
 | `./diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS, DiagramKind` | Import |
@@ -4095,6 +4103,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../xml/strict.ts` | `readXml, xmlAttribute, xmlPosition, XmlElement` | Import |
@@ -4182,6 +4191,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `RenderError, inputError, RenderErrorCode` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./usda-tokens.ts` | `decodeUsdaString, nextToken, usdaScanner, UsdaScanner, UsdaToken` | Import |
@@ -4850,6 +4860,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../xml/strict.ts` | `shownName, xmlLines, xmlPosition, XmlElement` | Import |
 
@@ -5230,6 +5241,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addFault, addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
@@ -5284,6 +5296,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `./table.ts` | `parseCell, TableFigure` | Import |
 
@@ -5433,6 +5446,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
 
@@ -5637,6 +5651,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
@@ -6105,6 +6120,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../scan-work.ts` | `countRead` | Import |
 
@@ -6174,6 +6190,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
@@ -6289,6 +6306,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./annotations.ts` | `readCaption, readConfig, readEdges, readNodes, WaveCaption, WaveEdge, WaveNode` | Import |
@@ -6704,11 +6722,12 @@ The codebase is organized into the following modules:
 | `src/mermaid/browser` | 6 files | 23 files |
 | `src/options` | 13 files | 16 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
+| `src/diagnostics` | 1 file | 27 files |
 | `src/graph/backend-png` | 8 files | 19 files |
 | `src/mesh/backend-glb` | 12 files | 12 files |
+| `src/graph/dot` | 7 files | 16 files |
 | `src/nesting` | 1 file | 22 files |
 | `src/structure/types` | 0 files | 23 files |
-| `src/graph/dot` | 6 files | 16 files |
 | `src/browser/render` | 12 files | 9 files |
 | `src/structure/write` | 3 files | 18 files |
 | `src/mesh/index` | 20 files | 0 files |
@@ -6717,7 +6736,7 @@ The codebase is organized into the following modules:
 | `src/browser/input` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/fits/content` | 13 files | 3 files |
-| `src/mermaid/common` | 3 files | 12 files |
+| `src/mermaid/common` | 4 files | 12 files |
 | `src/dmn/render` | 8 files | 6 files |
 | `src/math/source` | 6 files | 8 files |
 | `src/plot/backend-svg` | 7 files | 7 files |
@@ -6729,13 +6748,12 @@ The codebase is organized into the following modules:
 | `src/types` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
+| `src/dmn/model` | 3 files | 9 files |
 | `src/fits/reader` | 2 files | 10 files |
 | `src/geojson/render` | 7 files | 5 files |
 | `src/ipynb/document` | 10 files | 2 files |
 | `src/markdown/document` | 9 files | 3 files |
 | `src/molecule/model` | 3 files | 9 files |
-| `src/tex/index` | 12 files | 0 files |
-| `src/diagnostics` | 1 file | 10 files |
 
 ---
 
@@ -7204,6 +7222,7 @@ graph TD
     N16 --> N19
     N16 --> N15
     N16 --> N18
+    N17 --> N4
     N17 --> N5
     N17 --> N14
     N17 --> N283
@@ -7256,7 +7275,6 @@ graph TD
     N31 --> N236
     N31 --> N279
     N31 --> N35
-    N31 --> N36
 ```
 
 ---
@@ -7266,14 +7284,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 971 |
+| Total Source Files | 972 |
 | Subsystems | 39 |
-| Total Lines of Code | 144105 |
-| Total Exports | 3047 |
+| Total Lines of Code | 144234 |
+| Total Exports | 3050 |
 | Total Re-exports | 849 |
-| Total Classes | 13 |
+| Total Classes | 14 |
 | Total Interfaces | 503 |
-| Total Functions | 1068 |
+| Total Functions | 1070 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
 | Type-only Imports | 373 |

@@ -2,6 +2,7 @@
  * The reader of the four-state value change dump of the design section "VCD". The reader makes one forward scan of the
  * source. It reads the header, selects the signals, and keeps only the changes of those signals inside the window.
  */
+import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { countRead } from "../scan-work.ts";
 
@@ -262,7 +263,7 @@ function readHeader(words: Words): Header {
   const header: Header = { scopes: [], variables: [], codes: new Map(), warnings: [] };
   /** The open scopes, the outer scope first: the position of each in the scope list, and the path of its variables. */
   const open: { scope: number; prefix: string }[] = [];
-  const unknown = new Set<string>();
+  const unknown = new WarningKinds();
   for (;;) {
     const keyword = nextWord(words);
     if (keyword === undefined) throw plainError("the header has no $enddefinitions section");
@@ -270,6 +271,9 @@ function readHeader(words: Words): Header {
     switch (keyword.text) {
       case "$enddefinitions":
         expectEnd(words, keyword);
+        for (const name of unknown.kept.keys()) header.warnings.push(`the header keyword ${name} is not in the subset; the reader skips its section`);
+        const summary = unknown.summary();
+        if (summary !== undefined) header.warnings.push(summary);
         return header;
       case "$comment":
       case "$date":
@@ -305,10 +309,7 @@ function readHeader(words: Words): Header {
       default:
         if (!keyword.text.startsWith("$") || keyword.text === "$end") throw faultAt(keyword, `the word ${JSON.stringify(keyword.text)} is not a keyword of the header`);
         skipSection(words, keyword);
-        if (!unknown.has(keyword.text)) {
-          unknown.add(keyword.text);
-          header.warnings.push(`the header keyword ${keyword.text} is not in the subset; the reader skips its section`);
-        }
+        unknown.add(keyword.text, true);
     }
   }
 }

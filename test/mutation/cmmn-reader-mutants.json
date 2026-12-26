@@ -740,8 +740,8 @@
       "id": "cr-93",
       "file": "src/cmmn/model.ts",
       "test": "test/unit/cmmn-model.test.ts",
-      "original": "unknown.set(name, { element: child, count: 1 });",
-      "replacement": "unknown.set(name, { element: child, count: 0 });",
+      "original": "unknown.add(name, { element: child, count: 1 });",
+      "replacement": "unknown.add(name, { element: child, count: 0 });",
       "equivalent": null
     },
     {
