@@ -60,7 +60,7 @@ describe("the pairs of the mesh file inputs", () => {
   });
 
   test("the sources are bytes: text rejects with E_INPUT", async () => {
-    expect([...BINARY_INPUT_TYPES]).toEqual(["step", "iges", "brep", "stl", "glb", "3mf", "usdz", "fits", "cdf"]);
+    expect([...BINARY_INPUT_TYPES]).toEqual(["step", "iges", "brep", "stl", "glb", "3mf", "ply", "usdz", "fits", "cdf", "las", "dicom", "netcdf", "hdf5", "netcdf4"]);
     expect(await fault(render("stl", asciiSolid("box", BOX), "glb"))).toBe("E_INPUT: stl takes bytes, not text");
     expect(await fault(render("glb", "glTF", "stl"))).toBe("E_INPUT: glb takes bytes, not text");
   });
@@ -75,7 +75,7 @@ describe("a render of an stl file", () => {
   test("stl to glb gives the triangles and the bounds of the file", async () => {
     const out = await render("stl", STL, "glb");
     expect(out.backend).toBe("mesh/stl+glb");
-    expect(out.warnings).toEqual([]);
+    expect(out.warnings).toEqual(["the reader ignores binary STL header (1 in the file)", "the reader ignores facet normal (12 in the file)"]);
     expect(glbSummary(out.bytes)).toEqual({ materials: 1, primitives: 1, triangles: 12, min: [0, 0, 0], max: [10, 20, 30] });
   }, 60000);
 

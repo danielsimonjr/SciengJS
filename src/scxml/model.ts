@@ -3,6 +3,7 @@
  * nesting, the initial states and the transitions. The mapper compares the namespace URI and the local name of an
  * element, never its prefix. It reads no executable content, so no text of a script reaches the model.
  */
+import { omittedElements } from "../xml/omissions.ts";
 import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { readXml, shownName, xmlAttribute, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
@@ -269,5 +270,11 @@ export function readScxml(source: string): ScxmlModel {
   });
   const summary = unknown.summary();
   if (summary !== undefined) warnings.push(summary);
+  warnings.push(...omittedElements(root, (child) => {
+    if (child.local === "script") return "script without execution";
+    if (child.local === "datamodel") return "datamodel";
+    if (child.local === "onentry" && (child.children.length > 0 || child.text.trim() !== "")) return "onentry content";
+    return undefined;
+  }));
   return { name: xmlAttribute(root, "name") ?? "", initial: rootInitial, states, transitions: transitions.map(({ transition }) => transition), warnings };
 }

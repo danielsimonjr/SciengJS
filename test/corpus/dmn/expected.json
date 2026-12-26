@@ -40,7 +40,8 @@
       "line 17: the engine draws no table for the logic context (1 in the file)",
       "line 24: the engine does not draw the element decisionService (1 in the file)",
       "line 25: the engine does not draw the element textAnnotation (2 in the file)",
-      "line 27: the engine does not draw the element association (1 in the file)"
+      "line 27: the engine does not draw the element association (1 in the file)",
+      "the reader ignores description (1 in the file)"
     ]
   },
   "routing.dmn": {

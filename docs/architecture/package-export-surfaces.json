@@ -258,10 +258,21 @@
       "arrowLabel",
       "cmmnToDot",
       "cmmnToGraph",
+      "drawLayout",
       "markerRow",
       "readCmmn",
+      "readLayout",
       "render",
       "renderCmmnSvg"
+    ],
+    "dataset": [
+      "renderDataset"
+    ],
+    "dicom": [
+      "MAX_FRAMES",
+      "imagePixels",
+      "readDicom",
+      "render"
     ],
     "dmn": [
       "CELL_CAP",
@@ -313,6 +324,7 @@
       "DXF_MIN_SIDE",
       "DXF_UNITS",
       "DxfBlock",
+      "DxfByteError",
       "DxfDrawing",
       "DxfEntity",
       "DxfGroup",
@@ -341,6 +353,8 @@
       "Matrix",
       "PathShape",
       "TextShape",
+      "atByteOffset",
+      "binaryGroups",
       "bulgeArc",
       "checkBlocks",
       "colourOf",
@@ -375,6 +389,8 @@
       "CheckRequest",
       "CheckResult",
       "DIAGNOSTIC_CODES",
+      "DatasetAttribute",
+      "DatasetStructure",
       "DecisionEdge",
       "DecisionInput",
       "DecisionNode",
@@ -385,6 +401,7 @@
       "Diagnostic",
       "DiagnosticCode",
       "DiagnosticSeverity",
+      "DicomStructure",
       "DrawingBox",
       "DrawingKindCount",
       "DrawingLayer",
@@ -399,6 +416,8 @@
       "GraphStructure",
       "INPUT_TYPES",
       "InputType",
+      "LasHeader",
+      "LasStructure",
       "MapStructure",
       "MoleculeAtomEntry",
       "MoleculeCellEntry",
@@ -529,7 +548,8 @@
       "renderFitsPng",
       "renderTable",
       "stretchOf",
-      "writeGreyPng"
+      "writeGreyPng",
+      "writeRgbPng"
     ],
     "geojson": [
       "EARTH_RADIUS_KM",
@@ -617,6 +637,18 @@
       "sourceText",
       "stripImageAttributes",
       "svgDocumentToPng"
+    ],
+    "hdf5": [
+      "Bytes",
+      "HdfFile",
+      "bad",
+      "bounded",
+      "numeric",
+      "product",
+      "readHdf5",
+      "render",
+      "storage",
+      "unsupported"
     ],
     "html": [
       "BLOCKED_IPV4",
@@ -794,6 +826,8 @@
       "GLB_COPIES",
       "IGES_UNIT_FLAGS",
       "IGES_UNIT_NAMES",
+      "LAS_COLORS",
+      "LAS_LIMIT",
       "LINEAR_UNITS",
       "LinearUnit",
       "MAX_3MF_COPIES",
@@ -812,6 +846,7 @@
       "OBJ_MATERIAL_WARNING",
       "PART_WORLD",
       "PartEdges",
+      "PlyFile",
       "SCALES",
       "SHEET",
       "STEP_SI_PREFIXES",
@@ -865,6 +900,8 @@
       "intersectsWallIntervals",
       "jsonForScript",
       "keepUncoveredPieces",
+      "lasHeader",
+      "lasPoints",
       "layoutViews",
       "loadManifold",
       "materialName",
@@ -888,6 +925,8 @@
       "readMeshOptions",
       "readMeshes",
       "readObj",
+      "readPly",
+      "readPlyRequest",
       "readStl",
       "readUsdRequest",
       "readUsda",
@@ -1047,6 +1086,10 @@
       "unitCylinder",
       "unitSphere",
       "unknownElementWarnings"
+    ],
+    "netcdf": [
+      "readNetcdf",
+      "render"
     ],
     "network": [
       "EDGE_DIRECTIONS",
@@ -1235,6 +1278,7 @@
       "TITLE_MAX",
       "WarningKinds",
       "addFault",
+      "addSkip",
       "addWarning",
       "assetFile",
       "bundledFontPathIn",
@@ -1262,6 +1306,7 @@
       "isSourceFault",
       "loadConfig",
       "nestingError",
+      "numberedSkips",
       "ownSource",
       "readAsset",
       "readRequest",
@@ -1522,6 +1567,7 @@
       "MAX_XML_NAME",
       "MAX_XML_TEXT",
       "MAX_XML_VALUE",
+      "omittedElements",
       "readXml",
       "shownName",
       "xmlAttribute",

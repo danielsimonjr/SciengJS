@@ -4,8 +4,10 @@ import { writeGlb } from "./glb.ts";
 import { buildCad } from "./cad-build.ts";
 import { parseCadDocument, type CadDocument } from "./cad-document.ts";
 import { LINEAR_UNITS, readCad, type CadFormat, type CadMesh, type LinearUnit, type MeshFile } from "./read.ts";
+import { lasPoints } from "./las.ts";
 import { read3mf } from "./read-3mf.ts";
 import { readGlb } from "./read-glb.ts";
+import { readPlyRequest } from "./backend-ply.ts";
 import { readObj } from "./read-obj.ts";
 import { readStl } from "./read-stl.ts";
 import { isMoleculeType, moleculeMeshes } from "../molecule/render.ts";
@@ -23,9 +25,9 @@ export const GLB_COPIES = 4;
 /** The largest glb file: the header holds the file length as a 32-bit unsigned integer. */
 const MAX_GLB_BYTES = 0xffffffff;
 
-/** The bytes of one copy of the geometry: positions, normals and indices, four bytes per value. */
+/** The bytes of one copy of the geometry: positions, normals, colours and indices, four bytes per value. */
 function geometryBytes(meshes: CadMesh[]): number {
-  return meshes.reduce((n, m) => n + 4 * (m.positions.length + (m.normals?.length ?? 0) + m.indices.length), 0);
+  return meshes.reduce((n, m) => n + 4 * (m.positions.length + (m.colors?.length ?? 0) + (m.normals?.length ?? 0) + m.indices.length), 0);
 }
 
 /** Estimates the peak memory of the glb output of the meshes, in bytes, with all copies. */
@@ -50,7 +52,7 @@ function checkGlbLimit(meshes: CadMesh[], maxMemoryMb: number): void {
 const FORMATS: readonly CadFormat[] = ["step", "iges", "brep"];
 
 /** The readers of the mesh file inputs. Each reader takes the bytes and the triangle limit. */
-const FILE_READERS: Readonly<Record<string, (bytes: Uint8Array, maxFacets: number) => CadMesh[]>> = { stl: readStl, glb: readGlb };
+const FILE_READERS: Readonly<Record<string, (bytes: Uint8Array, maxFacets: number, warnings: string[]) => CadMesh[]>> = { stl: readStl, glb: readGlb };
 
 /** Reads an OBJ file, which is text, or a 3MF file, which is bytes. A source of the other kind rejects with E_INPUT. */
 function readWarningFile(type: "obj" | "3mf", source: string | Uint8Array, maxFacets: number): MeshFile {
@@ -103,7 +105,7 @@ export function readCadRequest(request: WorkerJob["request"]): CadDocument {
  * An STL file and a glTF binary file are bytes, read by the readers of the engine against the facet limit. They take no
  * option. An OBJ file is text and a 3MF file is bytes. They take no option. A USD text file (`usda`) is text and
  * takes no option. A source with no triangles rejects with E_INPUT. An XYZ, PDB or CIF source is text, read and built
- * by the molecule code. The warnings of the reader of an OBJ, 3MF, USD, XYZ, PDB or CIF source go into `warnings`, in
+ * by the molecule code. The warnings of the reader of an STL, OBJ, 3MF, USD, XYZ, PDB or CIF source go into `warnings`, in
  * the order of the reader. Each output of the source gives them.
  */
 export async function readMeshes(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}, warnings: string[] = []): Promise<CadMesh[]> {
@@ -112,6 +114,12 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
   if (request.type === "cad") {
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `cad takes no option ${key}`);
     meshes = [(await d.buildCad(readCadRequest(request), request.settings.maxCadFacets)).mesh];
+  } else if (request.type === "ply") {
+    const file = readPlyRequest(request);
+    warnings.push(...file.warnings);
+    meshes = [file.mesh];
+  } else if (request.type === "las") {
+    meshes = [lasPoints(request.source, request.options, request.settings.maxMemoryMb, warnings)];
   } else if (USD_SOURCE_TYPES.includes(request.type)) {
     meshes = readUsdRequest(request, warnings);
   } else if (Object.hasOwn(FILE_READERS, request.type)) {
@@ -119,7 +127,7 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
       throw new RenderError("E_INPUT", `${request.type} takes bytes, not text`);
     }
     for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `${request.type} takes no option ${key}`);
-    meshes = FILE_READERS[request.type]!(request.source, request.settings.maxCadFacets);
+    meshes = FILE_READERS[request.type]!(request.source, request.settings.maxCadFacets, warnings);
   } else if (isMoleculeType(request.type)) {
     const built = moleculeMeshes(request);
     warnings.push(...built.warnings);
@@ -142,7 +150,7 @@ export async function readMeshes(request: WorkerJob["request"], deps: Partial<Gl
     meshes = await d.readCad(format, request.source, linearUnit);
   }
   const triangles = meshes.reduce((n, m) => n + m.indices.length / 3, 0);
-  if (triangles === 0) {
+  if (triangles === 0 && !meshes.some(m => m.points)) {
     throw new RenderError("E_INPUT", `the ${request.type} source holds no triangles`);
   }
   return meshes;
