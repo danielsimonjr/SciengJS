@@ -42,8 +42,8 @@ function view(name: string, right: number[], up: number[], forward: number[], sc
   return `<< /Type /3DView /XN (${name}) /IN (${name}) /MS /M /C2W [${matrix}] /CO ${decimal(distance)} /P << /Subtype /P /FOV 45 >> /LS << /Subtype /CAD >> /RM << /Subtype /Solid >> >>`;
 }
 
-/** Write a single PDF 1.6 page. The annotation and the page share a poster for viewers without 3D support. */
-export function writePdf3d(u3d: Uint8Array, png: Uint8Array, scene: SceneBounds, maxMemoryMb: number): Uint8Array {
+/** Write a single PDF page. The annotation and the page share a poster for viewers without 3D support. */
+export function writePdf3d(model: Uint8Array, png: Uint8Array, scene: SceneBounds, maxMemoryMb: number, format: "u3d" | "prc" = "u3d"): Uint8Array {
   const limit = Math.floor(maxMemoryMb * 1048576);
   const chunks: Uint8Array[] = [];
   const offsets: number[] = [];
@@ -65,8 +65,10 @@ export function writePdf3d(u3d: Uint8Array, png: Uint8Array, scene: SceneBounds,
     append(ascii("\nendobj\n"));
   };
   const { width, height, parts } = posterData(png);
-  append(Buffer.from("%PDF-1.6\n%\xe2\xe3\xcf\xd3\n", "latin1"));
-  object("<< /Type /Catalog /Pages 2 0 R >>");
+  const prc = format === "prc";
+  append(Buffer.from(`%PDF-1.${prc ? 7 : 6}\n%\xe2\xe3\xcf\xd3\n`, "latin1"));
+  const extensions = prc ? " /Extensions << /ADBE << /BaseVersion /1.7 /ExtensionLevel 3 >> >>" : "";
+  object(`<< /Type /Catalog /Pages 2 0 R${extensions} >>`);
   object("<< /Type /Pages /Count 1 /Kids [3 0 R] >>");
   object("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R >> /XObject << /Poster 6 0 R >> >> /Contents 5 0 R /Annots [8 0 R] >>");
   object("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
@@ -74,7 +76,7 @@ export function writePdf3d(u3d: Uint8Array, png: Uint8Array, scene: SceneBounds,
   object("/Type /XObject /Subtype /Form /BBox [0 0 720 540] /Resources << /XObject << /Im 7 0 R >> >>", [ascii("q 720 0 0 540 0 0 cm /Im Do Q")]);
   object(`/Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /DecodeParms << /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns ${width} >>`, parts);
   object("<< /Type /Annot /Subtype /3D /P 3 0 R /Rect [36 20 756 560] /F 4 /Contents (3D model) /AP << /N 6 0 R >> /3DD 9 0 R /3DV 10 0 R /3DA << /A /XA /D /PI >> >>");
-  object("/Type /3D /Subtype /U3D /VA [10 0 R 11 0 R 12 0 R 13 0 R] /DV 10 0 R", [u3d]);
+  object(`/Type /3D /Subtype /${prc ? "PRC" : "U3D"} /VA [10 0 R 11 0 R 12 0 R 13 0 R] /DV 10 0 R`, [model]);
   const a = 1 / Math.sqrt(2), b = 1 / Math.sqrt(6), c = 1 / Math.sqrt(3);
   object(view("Isometric", [a,a,0], [-b,b,2*b], [-c,c,-c], scene));
   object(view("Front", [1,0,0], [0,0,1], [0,1,0], scene));

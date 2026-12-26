@@ -39,3 +39,13 @@ test("a truncated poster rejects", () => {
 test("a camera outside the supported range rejects", () => {
   expect(() => writePdf3d(binary, poster, { ...bounds, radius: Infinity }, 1)).toThrow(expect.objectContaining({ code: "E_LIMIT" }));
 });
+
+test("a PRC stream declares the Adobe extension in PDF 1.7", () => {
+  const bytes = Buffer.from("PRC\0example");
+  const pdf = Buffer.from(writePdf3d(bytes, poster, bounds, 1, "prc")).toString("latin1");
+  expect(pdf.startsWith("%PDF-1.7")).toBe(true);
+  expect(pdf).toContain("/ADBE << /BaseVersion /1.7 /ExtensionLevel 3");
+  expect(pdf).toContain("/Subtype /PRC");
+  expect(pdf).toContain("PRC\0example");
+  expect(pdf).not.toContain("/Subtype /U3D");
+});
