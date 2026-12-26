@@ -1,3 +1,4 @@
+import { addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../svg/safe.ts";
 import type { GraphStructure } from "../structure/types.ts";
@@ -67,9 +68,8 @@ interface VizMessage {
 function prepareDot(source: string, scan: boolean): { text: string; warnings: string[] } {
   const warnings: string[] = [];
   const safe = xmlSafe(source);
-  if (safe !== source) warnings.push(FORBIDDEN_CHAR_WARNING);
-  const stripped = stripImageAttributes(safe);
-  for (const removed of stripped.removed) warnings.push(removalWarning(removed.key, removed.line, removed.file));
+  if (safe !== source) addWarning(warnings, FORBIDDEN_CHAR_WARNING);
+  const stripped = stripImageAttributes(safe, (item) => addWarning(warnings, removalWarning(item.key, item.line, item.file)));
   if (scan) scanDotNesting(stripped.source);
   else scanModelDotNesting(stripped.source);
   return { text: stripped.source, warnings };
@@ -105,7 +105,7 @@ export async function checkDot(source: string, getViz: () => Promise<Viz> = nopI
   const viz = await getViz();
   const result = viz.render(text, { format: "canon", engine: "nop" });
   if (result.status === "failure") throw failure(result.errors);
-  for (const entry of result.errors) if (!NO_LAYOUT_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));
+  for (const entry of result.errors) if (!NO_LAYOUT_MESSAGE.test(entry.message)) addWarning(warnings, messageWarning(entry));
   return warnings;
 }
 
@@ -134,7 +134,7 @@ export async function dotToGraph(source: string, getViz: () => Promise<Viz> = no
   const result = viz.render(text, { format: "dot_json", engine: "nop" });
   if (result.status === "failure") throw failure(result.errors);
   for (const entry of result.errors) {
-    if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) warnings.push(messageWarning(entry));
+    if (!NO_LAYOUT_MESSAGE.test(entry.message) && !TEXT_WIDTH_MESSAGE.test(entry.message)) addWarning(warnings, messageWarning(entry));
   }
   return { graph: graphOfDotJson(result.output), warnings };
 }
@@ -148,10 +148,10 @@ async function drawDot(source: string, getViz: () => Promise<Viz>, engine: Layou
   const viz = await getViz();
   const result = viz.render(text, { format: "svg", engine });
   if (result.status === "failure") throw failure(result.errors);
-  for (const entry of result.errors) warnings.push(messageWarning(entry));
+  for (const entry of result.errors) addWarning(warnings, messageWarning(entry));
 
   const clean = sanitizeSvg(result.output);
-  for (const warning of clean.warnings) if (!warnings.includes(warning)) warnings.push(warning);
+  for (const warning of clean.warnings) if (!warnings.includes(warning)) addWarning(warnings, warning);
   return { svg: clean.svg, warnings };
 }
 

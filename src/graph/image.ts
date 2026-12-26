@@ -32,7 +32,7 @@ export interface ImageRemoval {
   file: string;
 }
 
-/** The source without its external-resource attributes, and one entry for each attribute that was removed. */
+/** The source without its external-resource attributes, and the removals when no callback receives them. */
 export interface StripResult {
   source: string;
   removed: ImageRemoval[];
@@ -236,11 +236,17 @@ class LineCounter {
 /**
  * Removes each image and stylesheet attribute of a DOT source, each font name with a character outside FONT_NAME and
  * each such FACE attribute of an HTML-like label, and reports its key, line and value. Comments, quoted strings and
- * the rest of each HTML string keep their text.
+ * the rest of each HTML string keep their text. With a callback the scanner reports each removal at once and stores none.
  */
-export function stripImageAttributes(source: string): StripResult {
+export function stripImageAttributes(source: string, report?: (item: ImageRemoval) => void): StripResult {
   const tokens = tokenize(source);
-  const ranges: Range[] = [];
+  const chars = source.split("");
+  const removed: ImageRemoval[] = [];
+  const remove = ({ start, end, key, line, file }: Range): void => {
+    for (let k = start; k < end; k++) chars[k] = source[k] === "\n" ? "\n" : " ";
+    if (report === undefined) removed.push({ key, line, file });
+    else report({ key, line, file });
+  };
   const lines = new LineCounter(source);
   for (let i = 0; i < tokens.length; i++) {
     const key = tokens[i];
@@ -249,7 +255,7 @@ export function stripImageAttributes(source: string): StripResult {
         const face = decodeHtmlLabel(m[1] ?? m[2] ?? "");
         if (!FONT_NAME.test(face)) {
           const start = key.start + 1 + m.index;
-          ranges.push({ start, end: start + m[0].length, key: "FACE", line: lines.at(start), file: face });
+          remove({ start, end: start + m[0].length, key: "FACE", line: lines.at(start), file: face });
         }
       }
       continue;
@@ -277,15 +283,8 @@ export function stripImageAttributes(source: string): StripResult {
     if (sep < source.length && (source[sep] === "," || source[sep] === ";")) {
       end = sep + 1;
     }
-    ranges.push({ start: key.start, end, key: key.text, line: lines.at(key.start), file: value.text });
+    remove({ start: key.start, end, key: key.text, line: lines.at(key.start), file: value.text });
     i += 2;
   }
-  const chars = source.split("");
-  for (const range of ranges) {
-    for (let k = range.start; k < range.end; k++) {
-      chars[k] = source[k] === "\n" ? "\n" : " ";
-    }
-  }
-  const removed: ImageRemoval[] = ranges.map((range) => ({ key: range.key, line: range.line, file: range.file }));
   return { source: chars.join(""), removed };
 }

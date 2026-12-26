@@ -796,7 +796,7 @@
       "id": "ts-100",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "        warnings.push(`line ${line}: the reader ignores a second option line`);\n        continue;",
+      "original": "        addWarning(warnings, `line ${line}: the reader ignores a second option line`);\n        continue;",
       "replacement": "        continue;",
       "equivalent": null
     },
