@@ -5808,7 +5808,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 88
+      "loc": 106
     },
     {
       "file": "test/unit/model-numeric-parity.test.ts",
@@ -5829,7 +5829,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 33
+      "loc": 62
     },
     {
       "file": "test/unit/modelica-backends.test.ts",

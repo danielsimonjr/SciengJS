@@ -31,3 +31,32 @@ function hasGo(text: string): boolean {
   const acts = text.split(/\r?\n/).filter(line => /^Act:/i.test(line.trim()));
   return acts.length === 1 && acts[0].trim() === "Act: go";
 }
+
+test("the model core needs a nonempty kill criterion before P1", () => {
+  for (const heading of ["## The model core", "### The model core ###\r\n", "The model core\n---"]) {
+    for (const missing of [undefined, "", " \r\n\t"]) {
+      expect(coreAllowed(heading, missing)).toBe(false);
+    }
+    expect(coreAllowed(heading, "fixture")).toBe(true);
+  }
+  expect(coreAllowed("See The model core.\n\n## The model core examples")).toBe(true);
+  expect(coreAllowed("```md\n## The model core\n```")).toBe(true);
+
+  const design = new URL("../../docs/superpowers/specs/2026-11-01-scieng-engine-design.md", import.meta.url);
+  const file = new URL("../../docs/analysis/universal-model/signatures/kill.md", import.meta.url);
+  const criterion = existsSync(file) ? readFileSync(file, "utf8") : undefined;
+  expect(coreAllowed(readFileSync(design, "utf8"), criterion), "The model core requires signatures/kill.md").toBe(true);
+});
+
+// Q23 verifies authorship. This test checks only the prerequisite file.
+function coreAllowed(design: string, criterion?: string): boolean {
+  if (criterion?.trim()) return true;
+  let hasCore = false;
+  Bun.markdown.render(design, {
+    heading(text) {
+      if (text.trim() === "The model core") hasCore = true;
+      return text;
+    },
+  });
+  return !hasCore;
+}

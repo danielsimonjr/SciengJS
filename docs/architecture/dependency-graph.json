@@ -35591,6 +35591,7 @@
           "bun:test"
         ],
         "nodeDependencies": [
+          "node:crypto",
           "node:fs"
         ],
         "internalDependencies": [
@@ -42507,7 +42508,7 @@
     "totalTypeScriptFiles": 1042,
     "totalSourceFiles": 1042,
     "totalModules": 3,
-    "totalLinesOfCode": 151169,
+    "totalLinesOfCode": 151216,
     "totalExports": 3144,
     "entryRoots": 391,
     "reachableFiles": 392,
