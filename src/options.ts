@@ -9,6 +9,7 @@ import { MAX_PROPERTY_NAME_CHARS } from "./geojson/reader.ts";
 import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
 import { MAX_UNITS } from "./fits/reader.ts";
 import { STRETCHES } from "./fits/stretch.ts";
+import { MAX_FRAMES } from "./dicom/reader.ts";
 import { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "./cdf/figure.ts";
 import type { RenderOptions } from "./types.ts";
 
@@ -190,6 +191,12 @@ const VCD = {
   from: num({ ...TIME, min: 0 }, "The first time of the window, in the time units of the dump. The default is the first time of the dump."),
   to: num({ ...TIME, min: 1 }, `The time where the window ends. The default is ${DEFAULT_VCD_CELLS} steps after \`from\`, and not after the last time of the dump plus 1 step.`),
   step: num({ ...TIME, min: 1 }, "The time of one cell. The default is the smallest time between two changes of the signals in the window."),
+} as const;
+/** The frame and grey window of a DICOM preview. */
+const DICOM = {
+  frame: num({ integer: true, min: 1, max: MAX_FRAMES }, "The frame of the image, from 1. The default is 1."),
+  windowCenter: num({}, "The centre of the grey window. Give the width also."),
+  windowWidth: num({ min: 1 }, "The width of the grey window. Give the centre also."),
 } as const;
 /** The options of a figure of a CDF file. */
 const CDF = {
@@ -506,6 +513,10 @@ export const OPTION_TABLE = freezeDeep({
   "fits:pdf": FITS_FIGURE,
   "fits:html": FITS_FIGURE,
   "fits:json": NONE,
+  "dicom:png": DICOM,
+  "dicom:webp": { ...DICOM, quality: QUALITY },
+  "dicom:jpeg": { ...DICOM, quality: QUALITY },
+  "dicom:json": NONE,
   "cdf:svg": CDF,
   "cdf:png": { ...CDF, scale: SCALE },
   "cdf:webp": { ...CDF, ...IMAGE },

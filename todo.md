@@ -1,5 +1,8 @@
 # TODO
 
+- [x] DICOM previews (issue 251). The request for the roadmap features includes local image previews.
+- five-axis (DICOM). Speed: check the compressed bytes before expansion. Stability: use fixed image limits. Reliability: compare decoded pixels. Security: expose only permitted image tags. Maintainability: share the PNG writer.
+
 - [x] Release 1.3.4. The release holds one fixed entry: the browser stage on Windows makes no failed logon. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.4 and `check:installed` passes.
 
 - [x] Release 1.3.3. The release holds two changed entries and two fixed entries. No package entry gains or loses an export, so the release is a patch. Close this row when the registry has 1.3.3 and `check:installed` passes.

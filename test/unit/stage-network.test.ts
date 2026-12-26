@@ -106,6 +106,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   usdz: () => bytes("usdz/with-texture.usdz"),
   fits: () => bytes("fits/tables.fits"),
   cdf: () => bytes("cdf/scalar.cdf"),
+  dicom: () => bytes("dicom/grey.dcm"),
   cad: () => text("cad/plate-bore.json"),
   xyz: () => text("molecule/water.xyz"),
   pdb: () => text("molecule/peptide.pdb"),

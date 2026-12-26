@@ -41,6 +41,7 @@ export {
   type FitsUnitStructure,
   type CdfAttributeStructure,
   type CdfEntryStructure,
+  type DicomStructure,
   type CdfStructure,
   type CdfVariableStructure,
   type GraphStructure,
