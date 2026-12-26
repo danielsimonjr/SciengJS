@@ -177,3 +177,10 @@ describe("bundle list of the build", () => {
     }
   });
 });
+
+test("the cache respects the byte count of a pin before use", async () => {
+  await loadBundleBytes(entry, settings());
+  const smaller = { ...entry, bytes: entry.bytes - 1 };
+  const error = await rejectionOf(loadBundleBytes(smaller, settings({ allowNetwork: "none" })));
+  expect(error.code).toBe("E_STAGE_MISSING");
+});

@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1010
+  totalFiles: 1011
   totalModules: 3
   totalExports: 3105
 modules:
@@ -17165,6 +17165,43 @@ modules:
           typeOnly: true
       exports:
         - optionTypeChecks
+    test/unit/array-budgets.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/fits/image.ts
+          imports:
+            - checkImageMemory
+          typeOnly: false
+        - file: src/mesh/las.ts
+          imports:
+            - lasPoints
+            - lasHeader
+          typeOnly: false
+        - file: src/mesh/read-ply.ts
+          imports:
+            - readPly
+          typeOnly: false
+        - file: src/mesh/read-stl.ts
+          imports:
+            - readStl
+          typeOnly: false
+        - file: src/mesh/read-glb.ts
+          imports:
+            - readGlb
+          typeOnly: false
+        - file: src/dicom/reader.ts
+          imports:
+            - imagePixels
+            - readDicom
+          typeOnly: false
+        - file: src/molecule/build.ts
+          imports:
+            - chooseDetail
+          typeOnly: false
+      exports: []
     test/unit/assets.test.ts:
       externalDependencies:
         - bun:test
@@ -27271,10 +27308,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1010
-  totalSourceFiles: 1010
+  totalTypeScriptFiles: 1011
+  totalSourceFiles: 1011
   totalModules: 3
-  totalLinesOfCode: 147705
+  totalLinesOfCode: 147796
   totalExports: 3105
   entryRoots: 378
   reachableFiles: 379

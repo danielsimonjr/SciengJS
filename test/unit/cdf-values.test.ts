@@ -237,3 +237,14 @@ describe("readValues: gzip", () => {
     expect(process.memoryUsage().arrayBuffers - before).toBeLessThan(8 * 1024 * 1024);
   });
 });
+
+test("an empty column-major variable needs no row map", () => {
+  const { bytes } = buildCdf(one({ type: CDF_INT1, dims: [2, 2], records: [] }, { majority: "column" }));
+  const file = readCdf(bytes);
+  const variable = { ...file.variables[0]!, dims: [4096, 4097] };
+  expect(readValues(bytes, file, variable).values.numbers.byteLength).toBe(0);
+});
+
+test("the CDF row map rejects a record over the value limit", () => {
+  expect(() => rowPositions([4096, 4097])).toThrow(expect.objectContaining({ code: "E_LIMIT" }));
+});

@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 397 |
-| Total Test Files | 416 |
+| Total Test Files | 417 |
 | Source Files with Tests | 306 |
 | Source Files without Tests | 91 |
 | Coverage (raw, direct-import) | **77.1%** |
@@ -265,7 +265,7 @@ The following 91 source files are not directly imported by any test file:
 | `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `capability-routes.test.ts`, `cdf-backends.test.ts`, `cdf-corpus.test.ts`, `check.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `fits-corpus.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `image-formats.test.ts`, `las.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-corpus.test.ts`, `mesh-file-corpus.test.ts`, `mesh-file-render.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `mesh-viewer.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `plot-html.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `render-all.test.ts`, `render-bom.test.ts`, `render.test.ts`, `returned-error.test.ts`, `source-bytes.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-wiring.test.ts`, `tex-core-preload.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
 | `dataset/render.ts` | `dataset-render.test.ts` |
 | `src/diagnostics.ts` | `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check-stages.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
-| `dicom/reader.ts` | `dicom.test.ts` |
+| `dicom/reader.ts` | `array-budgets.test.ts`, `dicom.test.ts` |
 | `dmn/backend-json.ts` | `dmn-corpus.test.ts`, `dmn-structure.test.ts` |
 | `dmn/backend-md.ts` | `dmn-corpus.test.ts`, `dmn-md.test.ts` |
 | `dmn/dot.ts` | `dmn-dot.test.ts` |
@@ -291,7 +291,7 @@ The following 91 source files are not directly imported by any test file:
 | `fits/backend-png.ts` | `fits-table-backends.test.ts` |
 | `fits/cards.ts` | `fits-cards.test.ts` |
 | `fits/content.ts` | `fits-table-backends.test.ts`, `fits-table-corpus.test.ts` |
-| `fits/image.ts` | `fits-image.test.ts` |
+| `fits/image.ts` | `array-budgets.test.ts`, `fits-image.test.ts` |
 | `fits/png.ts` | `fits-png.test.ts` |
 | `fits/reader.ts` | `fits-image.test.ts`, `fits-reader.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `fits-table-figure.test.ts`, `fits-table.test.ts` |
 | `fits/render.ts` | `fits-image.test.ts` |
@@ -385,14 +385,14 @@ The following 91 source files are not directly imported by any test file:
 | `mesh/finite.ts` | `mesh-finite.test.ts` |
 | `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-points.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/index.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/las.ts` | `las.test.ts` |
+| `mesh/las.ts` | `array-budgets.test.ts`, `las.test.ts` |
 | `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
 | `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/read-3mf.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/read-glb.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `molecule-backends.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
+| `mesh/read-glb.ts` | `mesh-viewer.test.ts`, `array-budgets.test.ts`, `mesh-file-render.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `molecule-backends.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-obj.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-obj.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/read-ply.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-ply.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/read-stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-read-stl.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `reader-losses.test.ts`, `usd-source-render.test.ts` |
+| `mesh/read-ply.ts` | `mesh-viewer.test.ts`, `array-budgets.test.ts`, `mesh-file-render.test.ts`, `mesh-ply.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
+| `mesh/read-stl.ts` | `mesh-viewer.test.ts`, `array-budgets.test.ts`, `mesh-file-render.test.ts`, `mesh-read-stl.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `reader-losses.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-usd.ts` | `usd-source-render.test.ts` |
 | `mesh/read.ts` | `mesh-viewer.test.ts`, `cad-numeric-contract.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/section-index.ts` | `mesh-section-index.test.ts` |
@@ -420,7 +420,7 @@ The following 91 source files are not directly imported by any test file:
 | `modelica/tokens.ts` | `modelica-backends.test.ts`, `modelica-tokens.test.ts` |
 | `molecule/backend-json.ts` | `molecule-json.test.ts` |
 | `molecule/bonds.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-bonds.test.ts`, `molecule-cif.test.ts`, `molecule-json.test.ts`, `molecule-mesh.test.ts`, `molecule-pdb.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `molecule/build.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-json.test.ts`, `molecule-mesh.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
+| `molecule/build.ts` | `mesh-viewer.test.ts`, `array-budgets.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-json.test.ts`, `molecule-mesh.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `molecule/cell.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-cell.test.ts`, `molecule-json.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `molecule/elements.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-json.test.ts`, `molecule-xyz.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `molecule/index.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `molecule-json.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
@@ -603,6 +603,7 @@ The following 91 source files are not directly imported by any test file:
 | `tex-tools/release-sources.test.mjs` | 0 files |
 | `tex-tools/tangle.test.mjs` | 0 files |
 | `tex-tools/trip-gate.test.mjs` | 0 files |
+| `unit/array-budgets.test.ts` | 7 files |
 | `unit/assets.test.ts` | 2 files |
 | `unit/bpmn-backends.test.ts` | 0 files |
 | `unit/bpmn-corpus.test.ts` | 2 files |

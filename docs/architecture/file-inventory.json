@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1010,
+  "totalFiles": 1011,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 379,
     "test-only": 5,
     "orphan": 14,
-    "test": 563,
+    "test": 564,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 398,
-    "tests": 563
+    "tests": 564
   },
   "byPackage": {
-    "(root)": 631,
+    "(root)": 632,
     "@danielsimonjr/sciengjs": 379
   },
   "files": [
@@ -348,7 +348,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 139
     },
     {
       "file": "src/check/backend.ts",
@@ -2448,7 +2448,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 378
+      "loc": 395
     },
     {
       "file": "src/tex/detect.ts",
@@ -4285,6 +4285,13 @@
       "loc": 306
     },
     {
+      "file": "test/unit/array-budgets.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 55
+    },
+    {
       "file": "test/unit/assets.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -4548,7 +4555,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 239
+      "loc": 250
     },
     {
       "file": "test/unit/check-stages.test.ts",
@@ -6361,7 +6368,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 179
+      "loc": 186
     },
     {
       "file": "test/unit/tex-core-preload.test.ts",
