@@ -19,7 +19,7 @@ async function run(type: keyof typeof backends, source: string, options: Record<
   const result = await backends[type]({ type, format: "json", source, options, settings: testSettings() });
   const json = JSON.parse(new TextDecoder().decode(result.bytes));
   expect(json.version).toBe(1);
-  for (const [key, value] of Object.entries(options)) expect(json[key], key).toBe(value);
+  for (const [key, value] of Object.entries(options)) expect(json[key]).toBe(value);
   const schema = STRUCTURE_SCHEMAS[json.schema as keyof typeof STRUCTURE_SCHEMAS] as Schema;
   expect(checkSchema(schema, json)).toEqual([]);
   expect(undeclaredFields(schema, json)).toEqual([]);
