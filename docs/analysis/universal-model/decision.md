@@ -1,6 +1,6 @@
 # Decision record: the structure of the universal model
 
-**Status:** draft. The owner accepted the record on 2026-12-17. The fit check and rounds 1 to 9 of the adversarial review (phase R1) changed the record. Round 10 is in progress in [#296](https://github.com/danielsimonjr/sciengjs/issues/296). The plan, consistency, security and implementation reviews confirm the change for I9-01. The gate of Q13 stays open. The section "History" lists each change. The review stops only after a round with zero critical and zero high findings (owner decision Q13). This file is not the design. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
+**Status:** The owner accepted the record on 2026-12-17. Round 10 of [#296](https://github.com/danielsimonjr/sciengjs/issues/296) meets the stop rule of Q13. The five reviews found 0 critical, 0 high, 9 medium and 7 low findings. Each review confirmed the change for I9-01. The owner accepted the defaults of Q15, Q16 and Q22. P1 waits for the owner controls of Q23 and the signature of the kill criterion. The section "History" lists each change. Phase P1 puts the core into the design file in its own commit (issue [#270](https://github.com/danielsimonjr/sciengjs/issues/270)).
 
 **Research issue:** [#269](https://github.com/danielsimonjr/sciengjs/issues/269). **Adversarial review:** [#278](https://github.com/danielsimonjr/sciengjs/issues/278). **Specification:** [`../../superpowers/specs/2026-12-17-universal-model-research.md`](../../superpowers/specs/2026-12-17-universal-model-research.md). **Plan:** [`../../superpowers/plans/2026-12-17-universal-model-plan.md`](../../superpowers/plans/2026-12-17-universal-model-plan.md).
 
@@ -10,7 +10,7 @@
 
 The research supports a small core with namespaced vocabularies, levels side by side, axes for order and time, and arrays in a binary section. The four research files agree on each of these points. No surveyed format can be the model as it is. Each one holds only a part of the concepts of the engine.
 
-The fit check tested the core against 177 real outputs of the 13 current schemas. The core held each schema with 13 changes. Round 1 of the adversarial review found 109 problems in 32 themes. Round 2 found 60 new problems in 36 themes. Round 3 found 74 new problems in 35 themes. Round 4 found 65 new problems in 27 themes. Round 5 found 55 new problems in 17 themes. Round 6 found 58 new problems in 17 themes. Round 7 found 52 new problems in 16 themes. Round 8 found 41 new problems in 15 themes. Round 9 found 49 new problems in 13 themes. This record holds each change and each mitigation in its normal section.
+The fit check tested the core against 177 real outputs of the 13 original schemas. The core held each schema with 13 changes. Round 1 of the adversarial review found 109 problems in 32 themes. Round 2 found 60 new problems in 36 themes. Round 3 found 74 new problems in 35 themes. Round 4 found 65 new problems in 27 themes. Round 5 found 55 new problems in 17 themes. Round 6 found 58 new problems in 17 themes. Round 7 found 52 new problems in 16 themes. Round 8 found 41 new problems in 15 themes. Round 9 found 49 new problems in 13 themes. Round 10 found 16 problems in 12 themes. This record holds each change and each mitigation in its normal section.
 
 | Hypothesis | Verdict | Change from the research |
 |---|---|---|
@@ -22,7 +22,7 @@ The fit check tested the core against 177 real outputs of the 13 current schemas
 ## Evidence from the concept matrix
 
 - No concept is in each of the 46 types. The most common concepts are identity (34 types), kind (26), attributes (25), arrays (23), containment (22), groups (21), provenance (20) and dimensions (20).
-- The 13 current schemas use different field names for one concept. For example, the ends of a relation are `from` and `to` ids in `graph`, but `source` and `target` list positions in `decision`. One core removes this difference.
+- The 13 original schemas use different field names for one concept. For example, the ends of a relation are `from` and `to` ids in `graph`, but `source` and `target` list positions in `decision`. One core removes this difference.
 - The code shows 11 concepts outside H1 to H4:
   - provenance; units and frames; tables; definition and use;
   - relations with more than two ends or with ports;
@@ -717,10 +717,10 @@ The schemas in `src/structure/schemas/` at P1 stay (P10-03). They are views of t
 - The `json` output format gives the schemas of P1. `json` never switches to the model.
 - After P1, no new schema comes. A new input type gets a `model` pair. Before the go, only the test route has this pair (K10-03). The type gets a `json` pair only when one of the views of P1 fits (Q20).
 - While the views are experimental, a view can widen its `source` list and add optional fields for a new type. The owner decides each case (Q21, R3-27). `molecule` for `mol` and `graph` for `bpmn` are candidates.
-- The N0 check reads the list of types from `INPUT_TYPES` and the source lists of the schemas. A type outside those lists gets only the model as structure output, unless a wider view fits it. For example, `solid` holds a CSG tree of `cad` only.
+- At N0, compare `INPUT_TYPES`, each `json` pair of `PAIRS` and the source lists of the schemas (V10-01, V10-02). One source can have two views. A summary such as the PLY counts can have a pair without a schema. Name its route before the freeze. For a type with no such pair, the model is the only structure output unless a wider view fits.
 - The pairs of `html` to `png`, `webp`, `jpeg` and `pdf` render the page itself in the browser. The model of an `html` source is the `doc` outline (section 11), so these four pairs stay native routes with no model route (R6-07). The capability answer of a model says so.
 - Each pair with a model output gets the parity gate of the plan from P5 (R7-13). Otherwise the capability answer lists the pair as native only, with the reason. P4 decides the `md` pairs of `dmn`, `cad`, `html` and `ipynb`, the `pdf` of documents and `mathml`. P4 also maps the options `browser` and `downloadImages` of `html` to `md`, or keeps them native only.
-- P5 decides the pages of `html` with Plotly, Three.js and notebooks, with item V6-10 of the register. P6 decides the pairs to `glb`, `stl`, `3mf`, `usda`, `usdz` and `dxf`, and the page rasters of the mesh and molecule types. P2 states the model of the Mermaid diagram types that need a browser, with the corpus files of `test/corpus/mermaid-browser/` (R9-13).
+- P5 decides the pages of `html` with Plotly, Three.js and notebooks, with item V6-10 of the register. P6 decides the pairs to `glb`, `stl`, `3mf`, `usda`, `usdz` and `dxf`, and the page rasters of the mesh and molecule types. P2 states the model of the Mermaid diagram types that need a browser, with the corpus files of `test/corpus/mermaid-browser/` (R9-13). For a mesh, parity covers point clouds and triangles. A pair that needs faces must give the same error code for a point cloud (V10-04).
 - PR #291 marks `json` and `./schemas/*` as experimental, with a note in the README and the documents (owner decision Q1, issue #283). Release 1.3.0 is never published. The owner chose to publish release 1.3.1 in its place. PR #293 of that release is merged, and its change log marks them as experimental (R6-17). The views leave experimental at a release that the owner names. After that release, the semver rules of the engine decide each change of a view (Q19, R9-05). The model formats stay experimental until the core freeze. After the freeze, a vocabulary at version 0.y stays experimental, and the README names the stable vocabularies (section 9). A document is stable only when each item that it names is at 1.0 or higher. A domain vocabulary at 1.0 has a committed entry file and the break check of CI (section 9, R9-13). A vocabulary that only lowered levels name does not count, because a reader can drop such a level (R6-10). A document with a unit code thus stays experimental until `unit` goes to 1.0 at the P3 gate (R5-04).
 
 ### 17. Validation, limits and safety
@@ -982,7 +982,9 @@ The research and the review found these points in the code. Each point is indepe
 
 ## The fit check
 
-The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 current schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The owner accepted the 13 changes on 2026-12-17, each with the note of the lead. PR #279 mapped three new schema fields, and the check is back at 177 of 177.
+The fit check ([`fit-check.md`](fit-check.md)) tested the core against the 13 original schemas. The check used 177 real outputs of the engine from 27 input types. Each output passed the strict check, the lossless return and the walk that finds content with no typed place. The core held each schema only with 13 changes. The owner accepted the 13 changes on 2026-12-17, each with the note of the lead. PR #279 mapped three new schema fields, and the check is back at 177 of 177.
+
+These 177 cases stay as the evidence of the first check. They do not cover all the pairs at P1. The N0 inventory includes the dataset view of netCDF classic, HDF5 and netCDF-4, and the views of DICOM and LAS. New cases use the input kind of the registry, with both forms of DXF (V10-03).
 
 | No. | Change | Section of this record |
 |---|---|---|
@@ -1021,6 +1023,7 @@ The owner accepted the defaults of Q15, Q16 and Q22. The owner must still set up
 | 2026-12-17 | Round 7 of R1 changed the record. Round 7 had 1 high finding, so round 8 follows (Q13). | See the seventh table below. |
 | 2026-12-17 | Round 8 of R1 changed the record. Round 8 had 3 high findings, so round 9 follows (Q13). | See the eighth table below. |
 | 2026-12-18 | Round 9 of R1 changed the record. Round 9 had 1 high finding, so the stop rule of Q13 is not met. The owner paused the review after round 9, and the record is a draft. Round 10 comes before phase P1 starts. | See the ninth table below. |
+| 2026-12-26 | Round 10 met the stop rule of Q13. The owner accepted the defaults of Q15, Q16 and Q22. Q23 stays open. | See the tenth table below. |
 
 The sections that round 1 of R1 changed, with the themes of the challenge register:
 
@@ -1216,3 +1219,13 @@ The sections that round 9 of R1 changed, with the themes of the challenge regist
 | 17. Validation, limits and safety | R9-08, R9-12, R9-13 |
 | Rejected options, open risks | R9-01, R9-04, R9-05, R9-07, R9-10 |
 | Findings for the engine now | R9-13 |
+
+The sections that round 10 of R1 changed, with the themes of the challenge register:
+
+| Section | Themes |
+|---|---|
+| Status, Summary, History | R10-04 |
+| 10. Levels and lowering | R10-05 |
+| 16. API delivery and the schemas as views | R10-03, R10-06, R10-10, R10-12 |
+| The open points, the next step | R10-07 |
+| The fit check | R10-10, R10-11 |

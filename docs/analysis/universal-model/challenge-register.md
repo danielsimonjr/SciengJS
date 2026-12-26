@@ -1,10 +1,10 @@
 # Challenge register: phase R1, rounds 1 to 10
 
-**Status:** draft. This register holds rounds 1 to 9 of phase R1, issue [#278](https://github.com/danielsimonjr/sciengjs/issues/278). The lead made the decisions of rounds 1 to 8 on 2026-12-17 and of round 9 on 2026-12-18. The owner decided questions Q1, Q2 and Q11 to Q13 on 2026-12-17. The other questions have a lead default, and the owner can change each default at the review. The review stops only after a round with zero critical and zero high findings (owner decision Q13). Round 2 had 24 high findings, round 3 had 13 and round 4 had 3. Round 5 had 3, round 6 had 2, round 7 had 1, round 8 had 3 and round 9 had 1. On 2026-12-18 the owner paused the review after round 9. Round 10 is in progress in [#296](https://github.com/danielsimonjr/sciengjs/issues/296). The plan, consistency, security and implementation reviews confirm the change for I9-01. The gate of Q13 stays open. The owner accepted the defaults of Q15, Q16 and Q22. The owner must still set up the controls of Q23.
+**Status:** Issues [#278](https://github.com/danielsimonjr/sciengjs/issues/278) and [#296](https://github.com/danielsimonjr/sciengjs/issues/296) cover the ten rounds. Round 10 of [#296](https://github.com/danielsimonjr/sciengjs/issues/296) meets the stop rule of Q13. The five reviews found 0 critical, 0 high, 9 medium and 7 low findings. Each review confirmed the change for I9-01. The owner accepted the defaults of Q15, Q16 and Q22. P1 waits for the owner controls of Q23 and the signature of the kill criterion.
 
 **Targets:** the design record [`decision.md`](decision.md), the plan [`../../superpowers/plans/2026-12-17-universal-model-plan.md`](../../superpowers/plans/2026-12-17-universal-model-plan.md) and the project rules in `AGENTS.md`.
 
-**Result:** the design record and the plan now hold each mitigation of this register. The record is one text again. The 13 changes of the fit check and the mitigations of rounds 1 to 9 are in its normal sections. Part 1 (sections 0 to 6) is round 1. Part 2 (sections 7 to 13) is round 2. Part 3 (sections 14 to 20) is round 3. Part 4 (sections 21 to 27) is round 4. Part 5 (sections 28 to 34) is round 5. Part 6 (sections 35 to 41) is round 6. Part 7 (sections 42 to 48) is round 7. Part 8 (sections 49 to 55) is round 8. Part 9 (sections 56 to 62) is round 9. Part 10 starts at section 63.
+**Result:** the design record and the plan now hold each mitigation of this register. The record is one text again. The 13 changes of the fit check and the mitigations of rounds 1 to 10 are in its normal sections. Part 1 (sections 0 to 6) is round 1. Part 2 (sections 7 to 13) is round 2. Part 3 (sections 14 to 20) is round 3. Part 4 (sections 21 to 27) is round 4. Part 5 (sections 28 to 34) is round 5. Part 6 (sections 35 to 41) is round 6. Part 7 (sections 42 to 48) is round 7. Part 8 (sections 49 to 55) is round 8. Part 9 (sections 56 to 62) is round 9. Part 10 starts at section 63.
 
 ## Part 1: round 1
 
@@ -5932,7 +5932,7 @@ Each finding has one of two dispositions. "Mitigated" names the section of the d
 
 ## 63. Checks of the rules of round 9
 
-Issue [#296](https://github.com/danielsimonjr/sciengjs/issues/296) continues the review of issue #278. Round 10 is in progress. The counts below cover four reports. They give no decision on Q13.
+Issue [#296](https://github.com/danielsimonjr/sciengjs/issues/296) continues the review of issue #278. All five reports confirm the change of R9-01. The round meets the stop rule of Q13.
 
 | Review | Prefix | Critical | High | Medium | Low |
 |---|---|---|---|---|---|
@@ -5940,6 +5940,8 @@ Issue [#296](https://github.com/danielsimonjr/sciengjs/issues/296) continues the
 | Consistency | K10 | 0 | 0 | 2 | 1 |
 | Security | S10 | 0 | 0 | 1 | 2 |
 | Implementation | I10 | 0 | 0 | 1 | 1 |
+| Coverage and future | V10 | 0 | 0 | 2 | 2 |
+| **Total** | | **0** | **0** | **9** | **7** |
 
 Each review first checked the rules that round 9 took out or narrowed (sections 56 and 59).
 
@@ -5950,7 +5952,7 @@ Each review first checked the rules that round 9 took out or narrowed (sections 
 
 ## 64. Findings and decisions of round 10
 
-The scope check of R10-03 ran on the source and the plan. The other findings come from a comparison of the rules. The tests in the table are for the phase that implements the rule.
+The checks of R10-03 and R10-10 ran on the source and the plan. The other findings come from a comparison of the rules. The tests in the table are for the phase that implements the rule.
 
 | ID | Severity | Theme | Evidence and disposition |
 |---|---|---|---|
@@ -5958,7 +5960,7 @@ The scope check of R10-03 ran on the source and the plan. The other findings com
 | P10-02 | medium | R10-02 Repairs | A commit with no record had no push that added its record. Mitigated in "The core manifest". The repair names the commit. P1 checks its diff against the first parent after a clean push and a repair in the same range. |
 | K10-01 | medium | R10-02 Repairs | A repair kept an illegal link that the check still refused. Mitigated in "The core manifest". The original link stays illegal. P1 checks a repair of one of two results, then a repair of both. Only the second passes. |
 | P10-03 | medium | R10-03 Phase scope | The N0 check covered 46 types and 13 schemas at `06a764e`. The new readers added types and schemas outside the scopes. Mitigated in "Phases" and section 16. P3 takes the three new schemas. P6 takes PLY and binary USD. The check now covers 53 types and 16 schemas once each. |
-| P10-04 | low | R10-04 Review status | The plan named only issue #278. Mitigated in "Phases" and the status of each document. The R1 gate still applies. |
+| P10-04 | low | R10-04 Review status | The plan named only issue #278. Mitigated in "Phases" and the status of each document. Round 10 meets the gate of Q13. |
 | K10-02 | medium | R10-05 Level options | A level with an unknown digest could ignore the options of a render. Mitigated in section 10. Only the digest check passes by default. P1 tests a changed option and an omitted default. |
 | K10-03 | low | R10-06 Test routes | A new pair after P1 could appear public before the go. Mitigated in section 16 and "The rules of each phase". The release guard still checks the public formats. |
 | S10-01 | medium | R10-07 Owner controls | Open under Q23. The owner must test the required jobs and the right to create a snapshot tag before P1. See "Signatures". |
@@ -5966,9 +5968,15 @@ The scope check of R10-03 ran on the source and the plan. The other findings com
 | S10-03 | low | R10-08 Evidence | Accepted as in S9-02. A repeated unit adds nothing to the union. The kill job lists the results of each unit in each record. |
 | I10-01 | medium | R10-09 Section hash | A new child changed the text of its parent despite a general claim about new sections. Mitigated in "The core manifest". P1 tests a new sibling and a new child. Only the child changes the original hash. |
 | I10-02 | low | R10-06 Test routes | Two events could cover one change of a view harness. Mitigated in "The core manifest". Either legal link suffices. P1 tests a harness edit with a permitted view writer edit. Only the view event applies to that change. |
+| V10-01 | medium | R10-10 Pair coverage | The 177 cases cover 27 inputs and 13 views. At `b32a5f6`, 53 inputs have 33 JSON pairs and 16 schemas. Mitigated in section 16, "The fit check" and the plan. N0 checks all current pairs. |
+| V10-02 | medium | R10-10 Pair coverage | At `b32a5f6`, the PLY summary has no schema. Mitigated in section 16 and the N0 test. Each summary needs a route before the freeze. Keep a point cloud and a face that splits into triangles. |
+| V10-03 | low | R10-11 Input kinds | The original trial reads only FITS and CDF as bytes. Mitigated in "The fit check" and the P1 gate. New cases use the kind of each input and include both forms of DXF. |
+| V10-04 | low | R10-12 Mesh parity | STL needs faces. Mitigated in section 16 and the parity gate of P5 and P6. Test the rejection of points and the output of triangles. |
+
+Each of the 16 findings has one theme. The 12 themes cover 4 findings of P10, 3 of K10, 3 of S10, 2 of I10 and 4 of V10.
 
 ## 65. Owner decisions of round 10
 
 The owner accepted the defaults of Q15, Q16 and Q22. The numbers of the kill criterion, the six parts of the slice and the signature files stay as in section 61. Acceptance of the defaults does not sign a file.
 
-Q23 stays open for the owner. The owner must set up the separate access and the protected environment of "Signatures". The controls of P9-03, S9-01, P9-06 and S9-08 still need a check. Before P1, the owner checks each required job and the rights of the tag workflow. P1 also needs the signature of the kill criterion and the gate of Q13.
+Q23 stays open for the owner. The owner must set up the separate access and the protected environment of "Signatures". The controls of P9-03, S9-01, P9-06 and S9-08 still need a check. Before P1, the owner checks each required job and the rights of the tag workflow. Round 10 meets Q13. The owner must still sign the kill criterion before P1.
