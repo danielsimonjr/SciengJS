@@ -36,8 +36,8 @@ const formatsOf = (type: string): string[] => PAIRS.filter((p) => p.type === typ
 const text = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
 
 describe("the pairs of the usda input", () => {
-  test("usda goes to html, png, webp, jpeg, glb, stl, usdz, dxf, svg and pdf", () => {
-    expect(formatsOf("usda")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usdz", "dxf", "svg", "pdf"]);
+  test("usda goes to html, png, webp, jpeg, glb, stl, usdz, u3d, dxf, svg and pdf", () => {
+    expect(formatsOf("usda")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usdz", "u3d", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage of the same STL pair, a backend of the mesh stage and a row of options", () => {
@@ -208,8 +208,8 @@ describe("a check of a usda source", () => {
 });
 
 describe("the pairs of the usdz input", () => {
-  test("usdz goes to html, png, webp, jpeg, glb, stl, usda, dxf, svg and pdf", () => {
-    expect(formatsOf("usdz")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usda", "dxf", "svg", "pdf"]);
+  test("usdz goes to html, png, webp, jpeg, glb, stl, usda, u3d, dxf, svg and pdf", () => {
+    expect(formatsOf("usdz")).toEqual(["html", "png", "webp", "jpeg", "glb", "stl", "usda", "u3d", "dxf", "svg", "pdf"]);
   });
 
   test("each pair has the stage, the backend module and the options of the same usda pair", () => {
