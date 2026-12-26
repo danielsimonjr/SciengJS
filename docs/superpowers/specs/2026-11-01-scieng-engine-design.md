@@ -4719,3 +4719,7 @@ The loader rejected the provisional version. With version 0, the loader read the
 The check read the first mesh and its first diffuse colour in each file.
 The cube of `test/unit/u3d.test.ts` gave 12 faces, 8 positions, 12 normals, two materials and a red first material.
 The writer now uses version 0 for this profile. The check covers the file structure and data only.
+
+### Model choice in a 3D PDF
+
+The option `modelFormat` takes `u3d` (default) or `prc`. Both choices use the same mesh and poster. For PRC, the page uses PDF 1.7 with Adobe extension level 3. The catalog declares the extension and the 3D stream has subtype PRC. The PRC writer keeps the product tree that the CAD reader supplies. The experimental page has no PDF/E claim.
