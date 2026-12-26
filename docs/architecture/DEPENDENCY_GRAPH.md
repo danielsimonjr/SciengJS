@@ -102,7 +102,7 @@ The codebase is organized into the following modules:
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
 - **trials/t4-browser**: 2 files
-- **trials/t7-universal-fit**: 11 files
+- **trials/t7-universal-fit**: 12 files
 
 ---
 
@@ -6548,7 +6548,6 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `path` | `join` |
 | `fs` | `readFileSync, writeFileSync` |
 | `util` | `isDeepStrictEqual` |
 
@@ -6564,12 +6563,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
+### `trials/t7-universal-fit/controls.ts` - controls module
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
+**Exports:**
+- Constants: `cases`
+
+---
+
+### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
 
 **Exports:**
 - Interfaces:
@@ -6642,11 +6643,6 @@ The codebase is organized into the following modules:
 
 ### `trials/t7-universal-fit/mappings.ts` - toCore and fromCore for each of the 13 schemas of the json output.
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
-
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
@@ -6671,6 +6667,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./controls.ts` | `cases` | Import |
 | `./core.ts` | `validate` | Import |
 | `./mappings.ts` | `MAPPINGS` | Import |
 | `./vocab.ts` | `VOCABS` | Import |
@@ -7191,16 +7188,16 @@ graph TD
 
     subgraph Trials/t7-universal-fit
         N291[check]
-        N292[core]
-        N293[gen-cad]
-        N294[gen-opts]
-        N295[gen]
-        N296[keys]
-        N297[mappings]
-        N298[sanity]
-        N299[stats]
-        N300[v]
-        N301[...1 more]
+        N292[controls]
+        N293[core]
+        N294[gen-cad]
+        N295[gen-opts]
+        N296[gen]
+        N297[keys]
+        N298[mappings]
+        N299[sanity]
+        N300[stats]
+        N301[...2 more]
     end
 
     N0 --> N5
@@ -7287,10 +7284,10 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 969 |
+| Total Source Files | 972 |
 | Subsystems | 39 |
-| Total Lines of Code | 144158 |
-| Total Exports | 3049 |
+| Total Lines of Code | 144234 |
+| Total Exports | 3050 |
 | Total Re-exports | 849 |
 | Total Classes | 14 |
 | Total Interfaces | 503 |

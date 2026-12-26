@@ -20883,12 +20883,6 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          },
-          {
             "module": "fs",
             "imports": [
               "readFileSync",
@@ -20937,17 +20931,23 @@
           "noCheating"
         ]
       },
+      "trials/t7-universal-fit/controls.ts": {
+        "description": "controls module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "cases"
+        ],
+        "constants": [
+          "cases"
+        ]
+      },
       "trials/t7-universal-fit/core.ts": {
         "description": "An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -21100,14 +21100,7 @@
       "trials/t7-universal-fit/mappings.ts": {
         "description": "toCore and fromCore for each of the 13 schemas of the json output.",
         "externalDependencies": [],
-        "nodeDependencies": [
-          {
-            "module": "path",
-            "imports": [
-              "join"
-            ]
-          }
-        ],
+        "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "./core.ts",
@@ -21166,6 +21159,12 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./controls.ts",
+            "imports": [
+              "cases"
+            ]
+          },
           {
             "file": "./core.ts",
             "imports": [
@@ -21854,6 +21853,7 @@
       "name": "Trials/t7-universal-fit",
       "files": [
         "trials/t7-universal-fit/check.ts",
+        "trials/t7-universal-fit/controls.ts",
         "trials/t7-universal-fit/core.ts",
         "trials/t7-universal-fit/gen-cad.ts",
         "trials/t7-universal-fit/gen-opts.ts",

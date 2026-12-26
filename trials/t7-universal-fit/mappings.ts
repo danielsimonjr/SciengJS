@@ -1,4 +1,3 @@
-import { join } from "node:path";
 // toCore and fromCore for each of the 13 schemas of the json output.
 import type { CoreDoc, CoreNode, DType, End, InlineArray, Quantity, Value } from "./core.ts";
 import { isArray, isQuantity } from "./core.ts";
@@ -16,13 +15,14 @@ const P = (n: CoreNode, k: string): J => n.props?.[k];
 const val = (v: J): J => (v === undefined ? undefined : isQuantity(v) ? v.value : isArray(v) ? [...v.values] : v);
 const ofType = (n: CoreNode, t: string) => (n.children ?? []).filter((c) => c.type === t);
 const ends = (n: CoreNode) => (n.props?.ends ?? []) as End[];
-const node = (o: CoreNode): CoreNode => {
+type NodeInput = Omit<CoreNode, "props"> & { props?: Record<string, Value | End[] | undefined> };
+const node = (o: NodeInput): CoreNode => {
   def(o);
   if (o.props) { def(o.props); if (Object.keys(o.props).length === 0) delete o.props; }
   if (o.data) { def(o.data); if (Object.keys(o.data).length === 0) delete o.data; }
   if (o.children && o.children.length === 0) delete o.children;
   if (o.derived) { o.derived = o.derived.filter((d) => o.props && d in o.props); if (o.derived.length === 0) delete o.derived; }
-  return o;
+  return o as CoreNode; // def removes undefined properties above.
 };
 
 /** The header: each vocabulary that the document uses; the vocabularies of the element types are required. */
@@ -281,7 +281,7 @@ function waveformTo(s: J): CoreDoc {
   for (const g of s.signals) children.push(node({ type: "wave:signal", props: { name: g.name, path: g.path, size: g.size, wave: arr("string", [...g.wave], ["cell"]), data: g.data && arr("string", g.data, ["change"]) }, derived: ["name", "path", "size", "wave", "data"] }));
   const root = node({ type: "wave:dump", props: { timescale: s.timescale && q(s.timescale.value, s.timescale.unit), start: s.start, end: s.end }, children });
   // The items of the option signals, as a list of texts (change 10).
-  const selection = s.selection === undefined ? {} : { "wave:signals": arr("string", s.selection, ["item"]) };
+  const selection: Record<string, Value> = s.selection === undefined ? {} : { "wave:signals": arr("string", s.selection, ["item"]) };
   return doc(s.source, root, { "wave:from": s.window.from, "wave:to": s.window.to, "wave:step": s.window.step, ...selection });
 }
 function waveformFrom(d: CoreDoc): J {
@@ -382,7 +382,6 @@ function cdfFrom(d: CoreDoc): J {
 }
 
 // ============ map ============
-const GEOMETRY_TYPES = ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"];
 function mapTo(s: J): CoreDoc {
   const keys = Object.keys(s.geometries);
   const b = s.bounds;
