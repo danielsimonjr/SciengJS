@@ -12,8 +12,8 @@ export const GRAPHML_NAMESPACE = "http://graphml.graphdrawing.org/xmlns";
 /** The warning kind of an element of another namespace. */
 export const VENDOR_KIND = "each element of another namespace";
 
-/** The elements of GraphML that the reader ignores with no warning. */
-const QUIET: ReadonlySet<string> = new Set(["desc", "data", "default"]);
+/** These children of nodes and edges go to the attribute reader. */
+const DATA: ReadonlySet<string> = new Set(["data"]);
 
 const isGraphml = (element: XmlElement, local: string): boolean => element.namespace === GRAPHML_NAMESPACE && element.local === local;
 
@@ -37,7 +37,7 @@ export function readGraphml(source: string): NetworkGraph {
     else if (read.has(child.local)) return false;
     else if (child.local === "hyperedge") builder.ignore("each hyperedge", child);
     else if (child.local === "port") builder.ignore("each port", child);
-    else if (!QUIET.has(child.local)) builder.ignore(`the element ${shownName(child.local)}`, child);
+    else builder.ignore(`the element ${shownName(child.local)}`, child);
     return true;
   };
 
@@ -46,10 +46,13 @@ export function readGraphml(source: string): NetworkGraph {
     const id = xmlAttribute(key, "id");
     if (id === undefined) return fail(key, "the key has no id");
     if (keys.has(id)) fail(key, `the id "${shownName(id)}" is on two keys`);
-    for (const child of key.children) skip(child, NONE);
     const target = xmlAttribute(key, "for") ?? "all";
     const classes = target === "all" ? [nodeClass, edgeClass] : target === "node" ? [nodeClass] : target === "edge" ? [edgeClass] : [];
-    const fallback = key.children.find((child) => isGraphml(child, "default"))?.text.trim();
+    const value = key.children.find((child) => isGraphml(child, "default"));
+    for (const child of key.children) {
+      if (child !== value || classes.length === 0) skip(child, NONE);
+    }
+    const fallback = value?.text.trim();
     for (const one of classes) builder.declare(one, key, id, xmlAttribute(key, "attr.name"), fallback);
     keys.set(id, classes);
   };
@@ -63,7 +66,10 @@ export function readGraphml(source: string): NetworkGraph {
       if (key === undefined) return fail(data, "the data element has no key");
       const classes = keys.get(key);
       if (classes === undefined) return fail(data, `the key "${shownName(key)}" of the data element names no key element`);
-      if (classes.length === 0) continue;
+      if (classes.length === 0) {
+        skip(data, NONE);
+        continue;
+      }
       if (!classes.includes(target)) fail(data, `the key "${shownName(key)}" is not for ${target.what === "node" ? "a node" : "an edge"}`);
       const name = target.byId.get(key)!.name;
       if (given.has(name)) fail(data, `the ${target.what} has two data elements with the key "${shownName(key)}"`);
@@ -81,7 +87,7 @@ export function readGraphml(source: string): NetworkGraph {
   };
 
   const GRAPH_CHILDREN: ReadonlySet<string> = new Set(["node", "edge"]);
-  const NODE_CHILDREN: ReadonlySet<string> = new Set(["graph"]);
+  const NODE_CHILDREN: ReadonlySet<string> = new Set(["graph", "data"]);
 
   /** The direction of the edges of a graph. A nested graph with no `edgedefault` takes the direction around it. */
   const directionOf = (graph: XmlElement, around: EdgeDirection | undefined): EdgeDirection => {
@@ -102,7 +108,7 @@ export function readGraphml(source: string): NetworkGraph {
         nodes.push(node);
         let nested = false;
         for (const inner of child.children) {
-          if (skip(inner, NODE_CHILDREN)) continue;
+          if (skip(inner, NODE_CHILDREN) || inner.local === "data") continue;
           if (nested) fail(inner, "the node holds two graphs");
           nested = true;
           node.nodes = readGraph(inner, directionOf(inner, direction));
@@ -114,7 +120,7 @@ export function readGraphml(source: string): NetworkGraph {
         fail(child, `the attribute directed "${shownName(directed)}" of the edge must be true or false`);
       }
       if (xmlAttribute(child, "sourceport") !== undefined || xmlAttribute(child, "targetport") !== undefined) builder.ignore("each port", child);
-      for (const inner of child.children) skip(inner, NONE);
+      for (const inner of child.children) skip(inner, DATA);
       const own: EdgeDirection = directed === undefined ? direction : directed === "true" ? "directed" : "undirected";
       builder.edge(child, xmlAttribute(child, "source"), xmlAttribute(child, "target"), own, readData(child, edgeClass));
     }

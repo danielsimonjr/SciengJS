@@ -1,10 +1,10 @@
 /**
- * The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
- * The package ships the same thirteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
+ * The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.
+ * The package ships the same fourteen schemas as JSON Schema files in `schemas/`. A field that the source does not give is
  * absent. A reader must ignore a field that it does not know: a new optional field does not change the version.
  */
 
-/** The version of each of the thirteen schemas. A removed field, a renamed field or a changed meaning raises it. */
+/** The version of each of the fourteen schemas. A removed field, a renamed field or a changed meaning raises it. */
 export const STRUCTURE_VERSION = 1;
 
 /** One node of a graph. */
@@ -53,6 +53,10 @@ export interface GraphGroup {
 /** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf, of scxml, of cmmn and of modelica. */
 export interface GraphStructure {
   schema: "graph";
+  /** The node label selector of a GraphML or GEXF request. */
+  label?: string;
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml" | "cmmn" | "modelica";
   /** The name of the graph, when the source gives one. */
@@ -102,6 +106,8 @@ export interface SequenceNote {
 /** The `sequence` schema: the output of a Mermaid sequence diagram. The messages are in the order of the source. */
 export interface SequenceStructure {
   schema: "sequence";
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "mermaid";
   actors: SequenceActor[];
@@ -140,6 +146,17 @@ export interface PlotRecord {
 /** The `plot` schema: the output of plot, csv, tsv, touchstone and jcamp. */
 export interface PlotStructure {
   schema: "plot";
+  /** The column selectors and trace options of CSV and TSV. */
+  x?: string;
+  y?: string;
+  header?: boolean;
+  type?: "line" | "scatter" | "bar";
+  /** The port count, quantity and parameters of a Touchstone request. */
+  ports?: number;
+  view?: "db" | "phase" | "vswr";
+  params?: string;
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "plot" | "csv" | "tsv" | "touchstone" | "jcamp";
   title?: string;
@@ -380,7 +397,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {
@@ -532,4 +549,24 @@ export interface DrawingStructure {
   skipped: DrawingKindCount[];
   /** The box of the geometry of each layer, after the block expansion. A drawing with no geometry has none. */
   bounds?: DrawingBox;
+}
+
+/** The fields of a LAS tile. The lists follow the order X, Y, Z. */
+export interface LasHeader {
+  lasVersion: string;
+  pointFormat: number;
+  pointSize: number;
+  pointCount: number;
+  pointOffset: number;
+  scale: number[];
+  offset: number[];
+  min: number[];
+  max: number[];
+}
+
+/** The LAS structure output contains only the header. */
+export interface LasStructure extends LasHeader {
+  schema: "las";
+  version: typeof STRUCTURE_VERSION;
+  source: "las";
 }

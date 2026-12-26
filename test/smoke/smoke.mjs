@@ -88,6 +88,7 @@ try {
   const noWasmUrl = pathToFileURL(noWasmFolder).href + "/";
 
   // The mesh check reads a BREP sample of the corpus. The tarball does not hold the corpus, so the sample goes into the app folder.
+  copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -147,6 +148,8 @@ const cifJson = JSON.parse(new TextDecoder().decode((await render({ type: "cif",
 if (cifJson.schema !== "molecule" || cifJson.counts.atoms !== 2 || cifJson.bonds.length !== 1 || cifJson.cell.a !== 5.64 || STRUCTURE_SCHEMAS.molecule.properties.schema.const !== "molecule") throw new Error("cif to json returned " + JSON.stringify(cifJson));
 const xyzCheck = await check({ type: "xyz", source: "2\\nc\\nH 0 0 0\\nH 0 x 0\\n" }, {});
 if (xyzCheck.diagnostics.length !== 1 || xyzCheck.diagnostics[0].code !== "E_INPUT" || xyzCheck.diagnostics[0].line !== 4) throw new Error("check of xyz returned " + JSON.stringify(xyzCheck));
+const ply = await render({ type: "ply", source: readFileSync("points.ply"), format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(ply.bytes)).elements.vertex !== 4) throw new Error("wrong PLY vertex count");
 const cad3mf = await render({ type: "cad", source: cadSource, format: "3mf" }, {});
 const cad3mfModel = new TextDecoder().decode(cad3mf.bytes);
 if (typeof mesh.readObj !== "function" || typeof mesh.read3mf !== "function") throw new Error("the mesh subpath has no reader of an obj or a 3mf file");
@@ -461,6 +464,17 @@ const fitsImagePng = await render({ type: "fits", source: fitsTable, format: "pn
 if (fitsImagePng.backend !== "fits/png") throw new Error("fits to png with no hdu did not draw the first image");
 const fitsTableJson = JSON.parse(new TextDecoder().decode((await render({ type: "fits", source: fitsTable, format: "json" }, {})).bytes));
 if (JSON.stringify(fitsTableJson.units[1].columns) !== '[{"name":"STEP","format":"B"},{"name":"LEVEL","format":"I","unit":"adu"}]') throw new Error("fits to json returned the columns " + JSON.stringify(fitsTableJson.units[1].columns));
+const las = new Uint8Array(247);
+const lasView = new DataView(las.buffer);
+las.set([76, 65, 83, 70]);
+las.set([1, 2], 24);
+lasView.setUint16(94, 227, true);
+lasView.setUint32(96, 227, true);
+lasView.setUint16(105, 20, true);
+lasView.setUint32(107, 1, true);
+for (const at of [131, 139, 147]) lasView.setFloat64(at, 1, true);
+const lasOutput = await render({ type: "las", source: las, format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(lasOutput.bytes)).pointCount !== 1) throw new Error("the LAS point count is wrong");
 const cdf = await import("@danielsimonjr/sciengjs/cdf");
 if (typeof cdf.readCdf !== "function" || typeof cdf.cdfToFigure !== "function") throw new Error("the cdf subpath did not load");
 // A CDF file of version 3 with one zVariable v of three CDF_INT4 records: a CDR at 8, a GDR at 320, a zVDR at 404, a VXR at 748 and a VVR at 792.
@@ -591,7 +605,7 @@ try {
 }
 if (mathPdfCode !== "E_STAGE_MISSING") throw new Error("math to pdf with no browser must reject with E_STAGE_MISSING, got " + mathPdfCode);
 const images = caps.filter((c) => c.format === "webp" || c.format === "jpeg");
-if (images.length !== 88) throw new Error("capabilities must report 88 webp and jpeg pairs, got " + images.length);
+if (images.length !== 92) throw new Error("capabilities must report 92 webp and jpeg pairs, got " + images.length);
 const mathMml = await render({ type: "math", source: mathSource, format: "mathml" }, {});
 const mathMmlText = new TextDecoder().decode(mathMml.bytes);
 if (mathMml.mime !== "application/mathml+xml" || !mathMmlText.startsWith('<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">')) throw new Error("math to mathml returned no MathML root");

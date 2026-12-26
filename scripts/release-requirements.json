@@ -23,6 +23,7 @@
     "dist/structure/schemas/drawing.schema.json",
     "dist/structure/schemas/fits.schema.json",
     "dist/structure/schemas/cdf.schema.json",
+    "dist/structure/schemas/las.schema.json",
     "dist/structure/schemas/graph.schema.json",
     "dist/structure/schemas/map.schema.json",
     "dist/structure/schemas/plot.schema.json",

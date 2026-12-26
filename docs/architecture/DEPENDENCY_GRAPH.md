@@ -82,7 +82,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 15 files
 - **mermaid**: 15 files
-- **mesh**: 49 files
+- **mesh**: 53 files
 - **modelica**: 12 files
 - **molecule**: 13 files
 - **network**: 13 files
@@ -97,12 +97,12 @@ The codebase is organized into the following modules:
 - **vcd**: 9 files
 - **wavedrom**: 9 files
 - **worker**: 6 files
-- **xml**: 1 file
+- **xml**: 2 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
 - **trials/t4-browser**: 2 files
-- **trials/t7-universal-fit**: 11 files
+- **trials/t7-universal-fit**: 12 files
 
 ---
 
@@ -199,7 +199,7 @@ The codebase is organized into the following modules:
 
   ```text
   isSourceFault, errorDiagnostic, warningDiagnostic, returnedText, returnedError, returnedDiagnostic,
-  addWarning, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
+  addWarning, addSkip, numberedSkips, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
   ```
 
 - Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`, `MAX_ERROR_CODE_POINTS`, `MAX_RETURNED_WARNINGS`
@@ -246,6 +246,7 @@ The codebase is organized into the following modules:
 | `./vcd/reader.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS` | Import |
 | `./fits/reader.ts` | `MAX_UNITS` | Import |
 | `./fits/stretch.ts` | `STRETCHES` | Import |
+| `./mesh/las.ts` | `LAS_COLORS, LAS_LIMIT` | Import |
 | `./cdf/figure.ts` | `CDF_TIMES, CDF_X_MAX, CDF_Y_MAX` | Import |
 | `./types.ts` | `RenderOptions` | Import (type-only) |
 
@@ -474,6 +475,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `./di.ts` | `BPMNDI_NAMESPACE, readDiagram, BpmnDiagram, DiagramTarget` | Import |
@@ -1062,8 +1064,10 @@ The codebase is organized into the following modules:
 | `../fits/reader.ts` | `*` | Import |
 | `../fits/table.ts` | `*` | Import |
 | `../mesh/usda-mesh.ts` | `*` | Import |
+| `../mesh/las.ts` | `*` | Import |
 | `../cdf/records.ts` | `*` | Import |
 | `../mesh/usdz-read.ts` | `*` | Import |
+| `../mesh/read-ply.ts` | `*` | Import |
 | `../ipynb/reader.ts` | `*` | Import |
 
 **Exports:**
@@ -1527,6 +1531,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `addWarning, WarningKinds` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
@@ -2163,6 +2168,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../xml/strict.ts` | `readXml, xmlAttribute, xmlPosition, XmlElement` | Import |
 | `./collect.ts` | `addPosition, addSpan, finishMap, newCounts, rangeMessage` | Import |
@@ -2602,7 +2608,7 @@ The codebase is organized into the following modules:
 | `./diagnostics.ts` | `DIAGNOSTIC_CODES, Diagnostic, DiagnosticCode, DiagnosticSeverity` | Re-export |
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
-| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, CdfStructure, CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
+| `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure, CdfStructure, CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `SciengConfig, NetworkPolicy` | Re-export (type-only) |
 | `./types.ts` | `INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute` | Re-export |
@@ -2618,14 +2624,14 @@ The codebase is organized into the following modules:
   StringSpec, STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput,
   DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer,
   DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure,
-  FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, CdfStructure, CdfVariableStructure,
-  GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor,
-  SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode,
-  TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal,
-  WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure,
-  STRUCTURE_SCHEMAS, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES, OUTPUT_FORMATS,
-  InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult,
-  RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
+  FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure, CdfStructure,
+  CdfVariableStructure, GraphStructure, PlotAxis, PlotStructure, PlotTrace, RecordField,
+  RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode,
+  SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope,
+  WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry,
+  MoleculeStructure, STRUCTURE_SCHEMAS, SciengConfig, NetworkPolicy, INPUT_TYPES, BINARY_INPUT_TYPES,
+  OUTPUT_FORMATS, InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest,
+  RenderResult, RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
   ```
 
 
@@ -3232,6 +3238,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./structure.ts` | `mermaidStructure` | Import |
@@ -3337,7 +3344,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addFault, addWarning` | Import |
+| `../diagnostics.ts` | `addFault, addSkip, addWarning` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
 | `./diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS, DiagramKind` | Import |
@@ -3544,8 +3551,10 @@ The codebase is organized into the following modules:
 | `./cad-build.ts` | `buildCad` | Import |
 | `./cad-document.ts` | `parseCadDocument, CadDocument` | Import |
 | `./read.ts` | `LINEAR_UNITS, readCad, CadFormat, CadMesh, LinearUnit, MeshFile` | Import |
+| `./las.ts` | `lasPoints` | Import |
 | `./read-3mf.ts` | `read3mf` | Import |
 | `./read-glb.ts` | `readGlb` | Import |
+| `./backend-ply.ts` | `readPlyRequest` | Import |
 | `./read-obj.ts` | `readObj` | Import |
 | `./read-stl.ts` | `readStl` | Import |
 | `../molecule/render.ts` | `isMoleculeType, moleculeMeshes` | Import |
@@ -3591,6 +3600,22 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/mesh/backend-las.ts` - backend-las module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `STRUCTURE_VERSION` | Import |
+| `../structure/write.ts` | `writeStructure` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./las.ts` | `lasHeader` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
 ### `src/mesh/backend-pdf.ts` - Draws the three views of the request, with the title of the drawing. A CAD document gives its own solid, and the
 
 **Internal Dependencies:**
@@ -3607,6 +3632,20 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `cadDrawingSvg`, `render`
+
+---
+
+### `src/mesh/backend-ply.ts` - backend-ply module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./read-ply.ts` | `readPly, PlyFile` | Import |
+
+**Exports:**
+- Functions: `readPlyRequest`, `render`
 
 ---
 
@@ -3872,7 +3911,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/index.ts` - Package entry point for mesh (re-exports 51 symbols)
+### `src/mesh/index.ts` - Package entry point for mesh (re-exports 53 symbols)
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3881,6 +3920,7 @@ The codebase is organized into the following modules:
 | `./read-stl.ts` | `readStl` | Re-export |
 | `./read-glb.ts` | `readGlb` | Re-export |
 | `./read-obj.ts` | `readObj` | Re-export |
+| `./read-ply.ts` | `readPly, PlyFile` | Re-export |
 | `./read-3mf.ts` | `read3mf` | Re-export |
 | `./usda-mesh.ts` | `readUsda` | Re-export |
 | `./usda-mesh.ts` | `UsdaResult` | Re-export (type-only) |
@@ -3910,15 +3950,30 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  readCad, readStl, readGlb, readObj, read3mf, readUsda, UsdaResult, readUsdz, ThreeMfLimits,
-  CadFormat, CadFace, CadMesh, LinearUnit, MeshFile, writeGlb, readMeshOptions, writeStl, write3mf,
-  writeUsda, writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea, writeDfmReport, DfmOptions,
-  checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS, MIN_SEGMENTS,
-  type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes, measureCad, sizeCad,
-  WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews, ThinSection, chooseScale,
-  writeCadDrawingSvg, DrawingOptions, cad, solidNodes, molecule
+  readCad, readStl, readGlb, readObj, readPly, PlyFile, read3mf, readUsda, UsdaResult, readUsdz,
+  ThreeMfLimits, CadFormat, CadFace, CadMesh, LinearUnit, MeshFile, writeGlb, readMeshOptions,
+  writeStl, write3mf, writeUsda, writeUsdz, UsdOptions, writeDxf, DFM_DEFAULTS, supportArea,
+  writeDfmReport, DfmOptions, checkCadDocument, parseCadDocument, DEFAULT_SEGMENTS, MAX_SEGMENTS,
+  MIN_SEGMENTS, type * from ./cad-document.ts, buildCad, drawCad, drawCadViews, drawMeshes,
+  measureCad, sizeCad, WALL_SECTIONS, CadBuildResult, CadDrawing, CadMeasures, CadSize, CadViews,
+  ThinSection, chooseScale, writeCadDrawingSvg, DrawingOptions, cad, solidNodes, molecule
   ```
 
+
+---
+
+### `src/mesh/las.ts` - las module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../structure/types.ts` | `LasHeader` | Import (type-only) |
+| `./read.ts` | `CadMesh` | Import (type-only) |
+
+**Exports:**
+- Functions: `lasHeader`, `lasPoints`
+- Constants: `LAS_LIMIT`, `LAS_COLORS`
 
 ---
 
@@ -4007,6 +4062,20 @@ The codebase is organized into the following modules:
 **Exports:**
 - Functions: `readObj`
 - Constants: `MAX_OBJ_STATEMENT`, `OBJ_FAN_WARNING`, `OBJ_MATERIAL_WARNING`, `OBJ_LINES_WARNING`
+
+---
+
+### `src/mesh/read-ply.ts` - read-ply module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./read.ts` | `CadMesh` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `PlyFile`
+- Functions: `readPly`
 
 ---
 
@@ -5085,6 +5154,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-svg.ts` | `plotInput` | Import |
@@ -5241,7 +5311,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addFault, addWarning` | Import |
+| `../diagnostics.ts` | `addFault, addSkip` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
@@ -5446,6 +5516,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
@@ -5499,7 +5570,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of thirteen schemas.
+### `src/structure/types.ts` - The types of the structure output: the format `json` gives the parsed source as one object of one of fourteen schemas.
 
 **Exports:**
 - Interfaces:
@@ -5512,7 +5583,7 @@ The codebase is organized into the following modules:
   FitsStructure, CdfEntryStructure, CdfAttributeStructure, CdfVariableStructure, CdfStructure,
   MapStructure, DecisionNode, DecisionEdge, DecisionInput, DecisionOutput, DecisionRule,
   DecisionTable, DecisionStructure, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure,
-  DrawingLayer, DrawingBox, DrawingKindCount, DrawingStructure
+  DrawingLayer, DrawingBox, DrawingKindCount, DrawingStructure, LasHeader, LasStructure
   ```
 
 - Types: `Structure`
@@ -5568,6 +5639,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./parse.ts` | `parseSysml` | Import |
@@ -5651,7 +5723,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addWarning` | Import |
+| `../diagnostics.ts` | `addSkip` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
@@ -6440,6 +6512,18 @@ The codebase is organized into the following modules:
 
 ## Xml Dependencies
 
+### `src/xml/omissions.ts` - Counts omitted elements in document order. Each reader supplies a fixed set of warning names. The strict XML
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./strict.ts` | `XmlElement` | Import (type-only) |
+
+**Exports:**
+- Functions: `omittedElements`
+
+---
+
 ### `src/xml/strict.ts` - The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,
 
 **Internal Dependencies:**
@@ -6548,7 +6632,6 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `path` | `join` |
 | `fs` | `readFileSync, writeFileSync` |
 | `util` | `isDeepStrictEqual` |
 
@@ -6564,12 +6647,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
+### `trials/t7-universal-fit/controls.ts` - controls module
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
+**Exports:**
+- Constants: `cases`
+
+---
+
+### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
 
 **Exports:**
 - Interfaces:
@@ -6642,11 +6727,6 @@ The codebase is organized into the following modules:
 
 ### `trials/t7-universal-fit/mappings.ts` - toCore and fromCore for each of the 13 schemas of the json output.
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
-
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
@@ -6671,6 +6751,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./controls.ts` | `cases` | Import |
 | `./core.ts` | `validate` | Import |
 | `./mappings.ts` | `MAPPINGS` | Import |
 | `./vocab.ts` | `VOCABS` | Import |
@@ -6717,25 +6798,25 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 168 files |
-| `src/worker/protocol` | 4 files | 115 files |
+| `src/errors` | 0 files | 172 files |
+| `src/worker/protocol` | 4 files | 117 files |
 | `src/graph/text` | 1 file | 76 files |
 | `src/svg/safe` | 1 file | 45 files |
-| `src/check/stages` | 40 files | 2 files |
+| `src/check/stages` | 42 files | 2 files |
+| `src/diagnostics` | 1 file | 30 files |
+| `src/options` | 14 files | 16 files |
 | `src/mermaid/browser` | 6 files | 23 files |
-| `src/options` | 13 files | 16 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
-| `src/diagnostics` | 1 file | 27 files |
 | `src/graph/backend-png` | 8 files | 19 files |
-| `src/mesh/backend-glb` | 12 files | 12 files |
+| `src/mesh/backend-glb` | 14 files | 12 files |
+| `src/structure/types` | 0 files | 25 files |
 | `src/graph/dot` | 7 files | 16 files |
 | `src/nesting` | 1 file | 22 files |
-| `src/structure/types` | 0 files | 23 files |
+| `src/mesh/read` | 3 files | 19 files |
+| `src/structure/write` | 3 files | 19 files |
 | `src/browser/render` | 12 files | 9 files |
-| `src/structure/write` | 3 files | 18 files |
-| `src/mesh/index` | 20 files | 0 files |
-| `src/mesh/read` | 3 files | 17 files |
-| `src/xml/strict` | 3 files | 16 files |
+| `src/mesh/index` | 21 files | 0 files |
+| `src/xml/strict` | 3 files | 17 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/fits/content` | 13 files | 3 files |
@@ -6744,6 +6825,7 @@ The codebase is organized into the following modules:
 | `src/math/source` | 6 files | 8 files |
 | `src/plot/backend-svg` | 7 files | 7 files |
 | `src/scan-work` | 0 files | 14 files |
+| `src/dmn/model` | 4 files | 9 files |
 | `src/geojson/reader` | 2 files | 11 files |
 | `src/index` | 10 files | 3 files |
 | `src/markdown/blocks` | 11 files | 2 files |
@@ -6751,7 +6833,6 @@ The codebase is organized into the following modules:
 | `src/types` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
-| `src/dmn/model` | 3 files | 9 files |
 | `src/fits/reader` | 2 files | 10 files |
 | `src/geojson/render` | 7 files | 5 files |
 | `src/ipynb/document` | 10 files | 2 files |
@@ -6766,7 +6847,7 @@ The codebase is organized into the following modules:
 **2 cyclic components detected** (strongly connected components of the import graph):
 
 - **Runtime components**: 0 (0 files; require attention)
-- **Type-only components**: 2 (5 files; a type-only import closes each cycle)
+- **Type-only components**: 2 (7 files; a type-only import closes each cycle)
 
 ### Type-Only Cyclic Components
 
@@ -6775,7 +6856,7 @@ Each component needs a type-only import to close its cycle. Type imports are era
 - src/bpmn/di.ts -> src/bpmn/model.ts -> src/bpmn/di.ts
   - Members (2): `src/bpmn/di.ts`, `src/bpmn/model.ts`
 - src/geojson/project.ts -> src/options.ts -> src/geojson/project.ts
-  - Members (3): `src/geojson/project.ts`, `src/options.ts`, `src/types.ts`
+  - Members (5): `src/geojson/project.ts`, `src/mesh/las.ts`, `src/mesh/read.ts`, `src/options.ts`, `src/types.ts`
 
 ---
 
@@ -7005,11 +7086,11 @@ graph TD
         N163[backend-glb]
         N164[backend-html]
         N165[backend-json]
-        N166[backend-pdf]
-        N167[backend-png]
-        N168[backend-stl]
-        N169[backend-svg]
-        N170[...39 more]
+        N166[backend-las]
+        N167[backend-pdf]
+        N168[backend-ply]
+        N169[backend-png]
+        N170[...43 more]
     end
 
     subgraph Modelica
@@ -7167,40 +7248,41 @@ graph TD
     end
 
     subgraph Xml
-        N283[strict]
+        N283[omissions]
+        N284[strict]
     end
 
     subgraph Trials/t1-graph
-        N284[compare-layout.mjs]
-        N285[make-sources.mjs]
-        N286[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N285[compare-layout.mjs]
+        N286[make-sources.mjs]
         N287[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N288[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N288[index.cjs]
+        N289[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N289[pinned.js]
-        N290[measure.mjs]
+        N290[pinned.js]
+        N291[measure.mjs]
     end
 
     subgraph Trials/t7-universal-fit
-        N291[check]
-        N292[core]
-        N293[gen-cad]
-        N294[gen-opts]
-        N295[gen]
-        N296[keys]
-        N297[mappings]
-        N298[sanity]
-        N299[stats]
-        N300[v]
-        N301[...1 more]
+        N292[check]
+        N293[controls]
+        N294[core]
+        N295[gen-cad]
+        N296[gen-opts]
+        N297[gen]
+        N298[keys]
+        N299[mappings]
+        N300[sanity]
+        N301[stats]
+        N302[...2 more]
     end
 
     N0 --> N5
@@ -7215,20 +7297,21 @@ graph TD
     N13 --> N279
     N13 --> N113
     N13 --> N18
-    N14 --> N283
+    N14 --> N284
     N14 --> N17
     N15 --> N113
     N15 --> N17
-    N16 --> N283
+    N16 --> N284
     N16 --> N17
     N16 --> N14
     N16 --> N19
     N16 --> N15
     N16 --> N18
+    N17 --> N283
     N17 --> N4
     N17 --> N5
     N17 --> N14
-    N17 --> N283
+    N17 --> N284
     N18 --> N109
     N18 --> N237
     N18 --> N15
@@ -7277,7 +7360,6 @@ graph TD
     N31 --> N5
     N31 --> N236
     N31 --> N279
-    N31 --> N35
 ```
 
 ---
@@ -7287,21 +7369,21 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 969 |
+| Total Source Files | 987 |
 | Subsystems | 39 |
-| Total Lines of Code | 144158 |
-| Total Exports | 3049 |
-| Total Re-exports | 849 |
+| Total Lines of Code | 145361 |
+| Total Exports | 3069 |
+| Total Re-exports | 853 |
 | Total Classes | 14 |
-| Total Interfaces | 503 |
-| Total Functions | 1070 |
+| Total Interfaces | 506 |
+| Total Functions | 1080 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
-| Type-only Imports | 373 |
+| Type-only Imports | 379 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |
-| Files in Type-only Cycles | 5 |
+| Files in Type-only Cycles | 7 |
 
 ---
 
