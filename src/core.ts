@@ -202,7 +202,7 @@ function readSource(type: InputType, raw: unknown): { source: string | Uint8Arra
   if (isBinary && kind !== "bytes") {
     throw new RenderError("E_INPUT", `${type} takes bytes, not ${kind}`);
   }
-  if (!isBinary && kind !== "text") {
+  if (!isBinary && kind !== "text" && !(type === "dxf" && kind === "bytes")) {
     throw new RenderError("E_INPUT", `${type} takes text, not ${kind}`);
   }
   const source = typeof raw === "string" ? stripByteOrderMark(raw) : (raw as Uint8Array);

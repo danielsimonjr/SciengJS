@@ -51,7 +51,7 @@ This release holds 48 input types, 15 output formats and 331 pairs. The section 
 | Newick tree | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own layout. See the section "Newick". |
 | GraphML, GEXF network graph | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers on its strict XML reader, then Graphviz. See the section "GraphML and GEXF". |
 | GeoJSON, WKT, GPX | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own readers and its own projections, with no background tiles and no network request. See the sections "GeoJSON" and "WKT and GPX". |
-| DXF drawing (ASCII) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own SVG writer. See the section "DXF". |
+| DXF drawing (ASCII or binary) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader and its own SVG writer. See the section "DXF". |
 | Each input type with a `json` pair (29 types) | JSON (experimental) | The parsed source as data, with no drawing. The section "Supported pairs" lists the types, and the section "Structure output" gives the schemas. |
 | SysML v2 (a textual subset) | SVG, PNG, PDF | The engine's own parser and views, then Graphviz; PDF through the browser stage |
 | TikZ picture, circuitikz, tikz-cd, chemfig, mhchem, bussproofs, AMS math | SVG, PNG, PDF | An own WASM build of `tex.web` with `etex.ch`; the bundles download on first use (`SCIENG_TEX_BUNDLE_URL`, `SCIENG_CACHE_DIR`) and each has a pinned sha256; PNG through resvg; PDF through the browser stage |
@@ -2073,7 +2073,7 @@ The limits of the two types are the limits of `geojson`: 5000 features, 100000 p
 
 ## DXF
 
-The `dxf` input draws one 2D drawing from an ASCII DXF text. The output formats are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`. The engine has its own reader and its own SVG writer. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) has the full rules in the section "DXF".
+The `dxf` input draws one 2D drawing from ASCII DXF text or binary DXF bytes. The output formats are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`. The engine has its own reader and its own SVG writer. The [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md) has the full rules in the section "DXF".
 
 ```js
 import { render } from "@danielsimonjr/sciengjs";
@@ -2104,8 +2104,12 @@ const { bytes, warnings } = await render({ type: "dxf", source, format: "svg", o
 - The `json` output gives the units, the layers, the blocks, the entity counts by kind and the box of the geometry.
 - The limits are 2 000 000 groups, 100 000 entities, 10 000 vertices in one polyline, 1000 layers and 1000 blocks.
 - The inserts nest 16 blocks deep at most. The expansion of the inserts stops at a size of 500 000. A source over a limit rejects with `E_LIMIT`.
-- A block that inserts itself rejects with `E_INPUT`. A binary DXF file rejects with `E_UNSUPPORTED`.
-- Not supported: binary DXF, DWG, dimensions, hatches, 3D entities, line types, attributes and the fonts of the file.
+- A block that inserts itself rejects with `E_INPUT`.
+- For binary DXF, give the file bytes as a `Uint8Array`. Keep the 22 bytes of the signature.
+  The reader accepts one-byte codes through R12 and two-byte codes from R13.
+  Text uses Windows-1252 before R2007 and UTF-8 from R2007. The text limit is 16384 bytes per group.
+  A fault in `check` gives a zero-based `byteOffset` in place of a line number.
+- Not supported: DWG, dimensions, hatches, 3D entities, line types, attributes and the fonts of the file.
 
 ## VCD
 
@@ -2281,7 +2285,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | JCAMP-DX spectra | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Compound files and NTUPLES data: not supported |
 | Newick trees | newick | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The Nexus container and a radial layout: not planned |
 | GeoJSON, WKT and GPX maps | geojson | svg, png, webp, jpeg, pdf and json for the inputs `geojson`, `wkt` and `gpx`: not released yet; pdf, webp and jpeg need the browser stage. Each other projection, background tiles and the elevation of a GPX point: not released yet |
-| DXF drawings | dxf | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. Dimensions, hatches, line types and binary DXF: not released yet |
+| DXF drawings | dxf | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. Dimensions, hatches and line types: not released yet |
 | Touchstone files | plot | svg, png, webp, jpeg, pdf, html and json: not released yet; pdf, webp and jpeg need the browser stage. Version 2, noise data and a Smith chart: not released yet |
 | SD files (`sdf`) | chem (`openchemlib`) | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage |
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Nodes, edge arrows, `head`, `foot` and `config.hscale`: not released yet. JsonML markup in a title and the skins: not supported |
@@ -2299,7 +2303,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
-| Binary formats: binary DXF, FITS tile compression, CDF version 2, netCDF classic, DICOM, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 30 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#246](https://github.com/danielsimonjr/sciengjs/issues/246) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
+| Binary formats: FITS tile compression, CDF version 2, netCDF classic, DICOM, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 32 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#248](https://github.com/danielsimonjr/sciengjs/issues/248) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
 | 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | planned: ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
 | Universal model: one model of the input types, as the hub of the engine | each stage | research first, then six build phases: ranks 42 to 48 of the [roadmap file](docs/ROADMAP.md), umbrella issue [#276](https://github.com/danielsimonjr/sciengjs/issues/276) |
 

@@ -1,0 +1,108 @@
+{
+  "mutants": [
+    {
+      "id": "dxf-bin-1",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "bytes[offset + 1] !== 0",
+      "replacement": "bytes[offset + 1] === 0",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-2",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "view.getFloat64(start, true)",
+      "replacement": "view.getFloat64(start, false)",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-3",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "view.getInt16(take(2), true)",
+      "replacement": "view.getUint16(take(2), true)",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-4",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "view.getInt32(take(4), true)",
+      "replacement": "view.getInt32(take(4), false)",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-5",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "view.getBigInt64(take(8), true)",
+      "replacement": "view.getBigInt64(take(8), false)",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-6",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "flag > 1",
+      "replacement": "flag > 2",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-7",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "offset - start > 16384",
+      "replacement": "offset - start >= 16384",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-8",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "code === 255",
+      "replacement": "code === 254",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-9",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "++groups > maxGroups",
+      "replacement": "++groups >= maxGroups",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-10",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "code === 999",
+      "replacement": "code === 998",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-11",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "value < \"AC1021\"",
+      "replacement": "value <= \"AC1021\"",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-12",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "!Number.isFinite(value)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "dxf-bin-13",
+      "file": "src/dxf/binary.ts",
+      "test": "test/unit/dxf-binary.test.ts",
+      "original": "hex.toUpperCase()",
+      "replacement": "hex.toLowerCase()",
+      "equivalent": null
+    }
+  ]
+}

@@ -45,7 +45,7 @@ export function readDxfPage(options: Record<string, unknown>): DxfRenderOptions 
  * Renders one DXF source to SVG: the reader, the block expansion, the drawing, then the sanitiser of the SVG output.
  * The warnings of the reader come first. A text with a character that XML forbids gives one more warning.
  */
-export function renderDxfSvg(source: string, options: DxfRenderOptions): DxfSvg {
+export function renderDxfSvg(source: string | Uint8Array, options: DxfRenderOptions): DxfSvg {
   const drawing = readDxf(source);
   for (const name of options.layers ?? []) {
     if (!drawing.layers.has(name)) throw new RenderError("E_INPUT", `option layers names the layer ${name}, and the drawing has no such layer`);

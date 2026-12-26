@@ -177,7 +177,7 @@ describe("dxf through render", () => {
     }
   });
 
-  test("a binary file rejects with E_UNSUPPORTED for each output", async () => {
+  test("a binary marker in a string rejects with E_UNSUPPORTED for each output", async () => {
     for (const format of ["svg", "json"] as const) {
       const err = await rejectionOf(renderIsolated({ type: "dxf", source: "AutoCAD Binary DXF\r\n\u001a\u0000", format }, NONE));
       expect([format, err.code]).toEqual([format, "E_UNSUPPORTED"]);
@@ -382,7 +382,7 @@ describe("dxf: the check runs the reader and the block expansion", () => {
     expect(await checkSource("dxf", bomb, LIMITS)).toEqual([{ code: "E_LIMIT", severity: "error", message: "the expansion of the drawing is over the limit of 500000", line: 17 }]);
   });
 
-  test("a binary file gives one E_UNSUPPORTED diagnostic", async () => {
+  test("a binary marker in a string gives one E_UNSUPPORTED diagnostic", async () => {
     const found = await checkSource("dxf", "AutoCAD Binary DXF\r\n", LIMITS);
     expect(found.map((item) => [item.code, item.severity])).toEqual([["E_UNSUPPORTED", "error"]]);
   });

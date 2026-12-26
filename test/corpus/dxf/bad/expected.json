@@ -2,7 +2,7 @@
   "bad-code.dxf": {"code":"E_INPUT","message":"line 5: a group code must be an integer, not \"LINE\"","line":5},
   "bad-number.dxf": {"code":"E_INPUT","message":"line 11: the group 20 must be a finite number, not \"1,5\"","line":11},
   "bad-ratio.dxf": {"code":"E_INPUT","message":"line 17: the ratio of an ELLIPSE must be above 0 and not above 1","line":17},
-  "binary.dxf": {"code":"E_UNSUPPORTED","message":"a binary DXF file is not supported; save the drawing as ASCII DXF"},
+  "binary.dxf": {"code":"E_UNSUPPORTED","message":"give a binary DXF file as bytes"},
   "deep-inserts.dxf": {"code":"E_LIMIT","message":"the inserts nest deeper than 16 blocks","line":469},
   "empty.dxf": {"code":"E_INPUT","message":"the drawing has no entity to draw"},
   "endblk-alone.dxf": {"code":"E_INPUT","message":"line 5: an ENDBLK has no BLOCK before it","line":5},

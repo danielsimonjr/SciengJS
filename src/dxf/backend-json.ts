@@ -1,4 +1,3 @@
-import { sourceText } from "../graph/text.ts";
 import { STRUCTURE_VERSION, type DrawingBox, type DrawingStructure } from "../structure/types.ts";
 import { joinWarnings, writeStructure } from "../structure/write.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
@@ -39,7 +38,7 @@ export function dxfToDrawing(drawing: DxfDrawing): DrawingStructure {
  * reader. The worker calls this function for the dxf:json pair. The pair takes no option.
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
-  const drawing = readDxf(sourceText(request.source));
+  const drawing = readDxf(request.source);
   const out = writeStructure(dxfToDrawing(drawing), request.settings.maxMemoryMb);
   return { bytes: out.bytes, warnings: joinWarnings(drawing.warnings, out.warnings) };
 }

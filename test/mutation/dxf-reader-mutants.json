@@ -772,8 +772,8 @@
       "id": "dr-97",
       "file": "src/dxf/reader.ts",
       "test": "test/unit/dxf-reader.test.ts",
-      "original": "  let lastLine = 1;",
-      "replacement": "  let lastLine = 2;",
+      "original": "  let lastLine = typeof source === \"string\" ? 1 : 22;",
+      "replacement": "  let lastLine = typeof source === \"string\" ? 2 : 22;",
       "equivalent": null
     },
     {

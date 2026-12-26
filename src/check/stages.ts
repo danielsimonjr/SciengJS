@@ -199,11 +199,18 @@ const checkNetworkSource = (format: "graphml" | "gexf"): StageCheck => async (so
 };
 
 /** The DXF reader and the block expansion read the source, with each layer. The reader stops at the first fault. The check draws nothing. */
-const checkDxfSource: StageCheck = async (source, _limits, findings) => {
+const checkDxfSource = async (source: string | Uint8Array, _limits: CheckLimits, findings: Findings): Promise<Diagnostic | undefined> => {
   const { readDxf } = await import("../dxf/reader.ts");
   const { expandDrawing } = await import("../dxf/expand.ts");
-  const drawing = readDxf(source);
-  findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+  const { DxfByteError } = await import("../dxf/binary.ts");
+  try {
+    const drawing = readDxf(source);
+    findings.warnings.push(...drawing.warnings, ...expandDrawing(drawing).warnings);
+  } catch (error) {
+    if (error instanceof DxfByteError) return { ...errorDiagnostic(error), byteOffset: error.byteOffset };
+    throw error;
+  }
+  return undefined;
 };
 
 /** The check of the CAD document reads the source. It builds no solid. The walk stops at the first bad value. */
@@ -317,7 +324,7 @@ function lineOf(error: RenderError): number {
  */
 export async function checkSource(type: InputType, source: string | Uint8Array, limits: CheckLimits): Promise<Diagnostic[]> {
   const textStage = (STAGE_CHECKS as Partial<Record<InputType, StageCheck>>)[type];
-  const byteStage = (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
+  const byteStage = type === "dxf" ? checkDxfSource : (BYTE_CHECKS as Partial<Record<InputType, ByteCheck>>)[type];
   let stage: ((findings: Findings) => Promise<Diagnostic | undefined | void>) | undefined;
   if (typeof source === "string" && textStage !== undefined) stage = (findings) => textStage(source, limits, findings);
   if (typeof source !== "string" && byteStage !== undefined) stage = (findings) => byteStage(source, limits, findings);

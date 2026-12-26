@@ -3,6 +3,7 @@
  * An insert gives the shapes of its block through a matrix. The expansion counts its work and stops at a limit, so a
  * small file of nested inserts cannot make a very large drawing.
  */
+import { atByteOffset } from "./binary.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { bulgeArc, ellipseCubics, IDENTITY, insertMatrix, multiply, sweepBetween, type Matrix } from "./geometry.ts";
 import { BY_LAYER, type DxfBlock, type DxfDrawing, type DxfEntity, type DxfVertex } from "./reader.ts";
@@ -151,6 +152,11 @@ function pathOf(entity: DxfEntity): { start: [number, number]; curves: number[][
  * over MAX_DXF_EXPANSION and placed text over MAX_DXF_TEXT_BYTES reject with E_LIMIT, with the line of the entity.
  */
 export function expandDrawing(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
+  return atByteOffset(drawing.binary === true, () => expand(drawing, layers));
+}
+
+/** Applies the block transforms and enforces the limits of the expansion. */
+function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
   checkBlocks(drawing.blocks);
   const shapes: DxfShape[] = [];
   let work = 0;

@@ -116,9 +116,9 @@ describe("the record reader of DXF", () => {
     expect([error.code, error.message, error.line]).toEqual(["E_INPUT", "line 1: the file must start with a group 0, not with a group 8", 1]);
   });
 
-  test("a binary file rejects with E_UNSUPPORTED", () => {
+  test("a binary marker in a string rejects with E_UNSUPPORTED", () => {
     const error = rejection(() => recordReader("AutoCAD Binary DXF\r\n\u001a\u0000"));
-    expect([error.code, error.message]).toEqual(["E_UNSUPPORTED", "a binary DXF file is not supported; save the drawing as ASCII DXF"]);
+    expect([error.code, error.message]).toEqual(["E_UNSUPPORTED", "give a binary DXF file as bytes"]);
     expect(rejection(() => readDxf("AutoCAD Binary DXF")).code).toBe("E_UNSUPPORTED");
   });
 
