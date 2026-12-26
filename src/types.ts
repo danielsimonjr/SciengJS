@@ -72,7 +72,7 @@ export type RenderOptions = Record<string, unknown>;
 /** One render request. The source is text, or bytes for the binary input types. */
 export interface RenderRequest {
   type: InputType;
-  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdz, fits, cdf and las. */
+  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdz, fits, cdf and las. */
   source: string | Uint8Array;
   format: OutputFormat;
   options?: RenderOptions;
@@ -84,7 +84,7 @@ export interface RenderRequest {
  */
 export interface TypedRenderRequest<T extends InputType = InputType, F extends OutputFormat = OutputFormat> {
   type: T;
-  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdz, fits, cdf and las. */
+  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdz, fits, cdf and las. */
   source: string | Uint8Array;
   format: F;
   options?: OptionsFor<T, F>;
@@ -114,7 +114,7 @@ export interface RenderResult {
 /** One check request. The call `check` reads these two fields only, so a render request is also a check request. */
 export interface CheckRequest {
   type: InputType;
-  /** Text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdz, fits, cdf and las. */
+  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdz, fits, cdf and las. */
   source: string | Uint8Array;
 }
 

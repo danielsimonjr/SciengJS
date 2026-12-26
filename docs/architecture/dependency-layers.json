@@ -3084,6 +3084,12 @@
             ]
           },
           {
+            "file": "../dxf/binary.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../mesh/cad-document.ts",
             "imports": [
               "*"
@@ -4821,12 +4827,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
@@ -4886,12 +4886,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../mermaid/browser.ts",
             "imports": [
               "drawSvgToPdf"
@@ -4934,12 +4928,6 @@
             ]
           },
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4969,12 +4957,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../graph/text.ts",
-            "imports": [
-              "sourceText"
-            ]
-          },
-          {
             "file": "../worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -4996,6 +4978,41 @@
         ],
         "functions": [
           "render"
+        ]
+      },
+      "src/dxf/binary.ts": {
+        "description": "binary module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError",
+              "RenderErrorCode"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "DxfGroup"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DxfByteError",
+          "atByteOffset",
+          "binaryGroups"
+        ],
+        "classes": [
+          "DxfByteError"
+        ],
+        "functions": [
+          "atByteOffset",
+          "binaryGroups"
         ]
       },
       "src/dxf/draw.ts": {
@@ -5061,6 +5078,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "atByteOffset"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -5147,7 +5170,7 @@
         ]
       },
       "src/dxf/index.ts": {
-        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII DXF, the block expansion, the arc",
+        "description": "The public surface of the DXF stage. The surface holds the reader of ASCII and binary DXF, the block expansion, the arc",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -5366,10 +5389,17 @@
         ]
       },
       "src/dxf/reader.ts": {
-        "description": "The reader of ASCII DXF of the design section \"DXF\". The reader is one loop across the lines of the source, with no",
+        "description": "The reader of text and binary DXF of the design section \"DXF\". The reader is one loop across the lines of the source, wi",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "atByteOffset",
+              "binaryGroups"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -21550,6 +21580,17 @@
       },
       {
         "members": [
+          "src/dxf/binary.ts",
+          "src/dxf/reader.ts"
+        ],
+        "cycle": [
+          "src/dxf/binary.ts",
+          "src/dxf/reader.ts",
+          "src/dxf/binary.ts"
+        ]
+      },
+      {
+        "members": [
           "src/geojson/project.ts",
           "src/mesh/las.ts",
           "src/mesh/read.ts",
@@ -21694,6 +21735,7 @@
         "src/dxf/backend-pdf.ts",
         "src/dxf/backend-png.ts",
         "src/dxf/backend-svg.ts",
+        "src/dxf/binary.ts",
         "src/dxf/draw.ts",
         "src/dxf/expand.ts",
         "src/dxf/geometry.ts",

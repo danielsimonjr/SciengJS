@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 987
+  totalFiles: 991
   totalModules: 3
-  totalExports: 3069
+  totalExports: 3072
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2010,6 +2010,10 @@ modules:
           imports:
             - '*'
           typeOnly: false
+        - file: src/dxf/binary.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: src/mesh/cad-document.ts
           imports:
             - '*'
@@ -3176,10 +3180,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/structure/types.ts
           imports:
             - STRUCTURE_VERSION
@@ -3217,10 +3217,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/mermaid/browser.ts
           imports:
             - drawSvgToPdf
@@ -3246,10 +3242,6 @@ modules:
             - readScale
             - svgDocumentToPng
           typeOnly: false
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -3266,10 +3258,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/graph/text.ts
-          imports:
-            - sourceText
-          typeOnly: false
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -3282,6 +3270,24 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/dxf/binary.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+            - RenderError
+            - RenderErrorCode
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - DxfGroup
+          typeOnly: true
+      exports:
+        - DxfByteError
+        - atByteOffset
+        - binaryGroups
     src/dxf/draw.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -3317,6 +3323,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - atByteOffset
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -3505,6 +3515,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - atByteOffset
+            - binaryGroups
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - inputError
@@ -12911,6 +12926,12 @@ modules:
             - testSettings
           typeOnly: false
       exports: []
+    test/corpus/dxf-binary/make.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports: []
     test/corpus/gallery.ts:
       externalDependencies: []
       nodeDependencies:
@@ -18769,6 +18790,33 @@ modules:
           imports:
             - ISOLATED_CONFIG_DEPS
             - renderIsolated
+          typeOnly: false
+      exports: []
+    test/unit/dxf-binary-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - check
+            - render
+          typeOnly: false
+      exports: []
+    test/unit/dxf-binary.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - binaryGroups
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
           typeOnly: false
       exports: []
     test/unit/dxf-corpus.test.ts:
@@ -26743,29 +26791,29 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 987
-  totalSourceFiles: 987
+  totalTypeScriptFiles: 991
+  totalSourceFiles: 991
   totalModules: 3
-  totalLinesOfCode: 145384
-  totalExports: 3069
-  entryRoots: 367
-  reachableFiles: 368
+  totalLinesOfCode: 145652
+  totalExports: 3072
+  entryRoots: 368
+  reachableFiles: 369
   dormantFiles: 19
   orphanedFiles: 14
   testOnlyFiles: 5
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 4
-  totalTypeOnlyImports: 379
+  typeOnlyCircularDeps: 5
+  totalTypeOnlyImports: 380
   noImporterFileCount: 15
   unusedExportsCount: 150
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
-  typeOnlyCyclicComponents: 2
+  typeOnlyCyclicComponents: 3
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 7
-  totalClasses: 14
+  typeOnlyFilesInCycles: 9
+  totalClasses: 15
   totalInterfaces: 506
-  totalFunctions: 1080
+  totalFunctions: 1082
   totalTypeGuards: 24
   totalEnums: 0
   totalConstants: 489
@@ -26866,6 +26914,7 @@ reachability:
     - src/dxf/backend-pdf.ts
     - src/dxf/backend-png.ts
     - src/dxf/backend-svg.ts
+    - src/dxf/binary.ts
     - src/dxf/draw.ts
     - src/dxf/expand.ts
     - src/dxf/geometry.ts
@@ -27139,7 +27188,7 @@ reachability:
     - src/worker/wasm-limit.ts
     - src/xml/omissions.ts
     - src/xml/strict.ts
-  reachableCount: 368
+  reachableCount: 369
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

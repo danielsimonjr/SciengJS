@@ -72,7 +72,7 @@ The codebase is organized into the following modules:
 - **chem**: 9 files
 - **cmmn**: 9 files
 - **dmn**: 12 files
-- **dxf**: 11 files
+- **dxf**: 12 files
 - **fits**: 16 files
 - **geojson**: 13 files
 - **graph**: 10 files
@@ -1059,6 +1059,7 @@ The codebase is organized into the following modules:
 | `../network/labels.ts` | `*` | Import |
 | `../dxf/reader.ts` | `*` | Import |
 | `../dxf/expand.ts` | `*` | Import |
+| `../dxf/binary.ts` | `*` | Import |
 | `../mesh/cad-document.ts` | `*` | Import |
 | `../molecule/read.ts` | `*` | Import |
 | `../fits/reader.ts` | `*` | Import |
@@ -1602,7 +1603,6 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/text.ts` | `sourceText` | Import |
 | `../structure/types.ts` | `STRUCTURE_VERSION, DrawingBox, DrawingStructure` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
@@ -1620,7 +1620,6 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/text.ts` | `sourceText` | Import |
 | `../mermaid/browser.ts` | `drawSvgToPdf` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./render.ts` | `readDxfPage, renderDxfSvg` | Import |
@@ -1636,7 +1635,6 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/backend-png.ts` | `readScale, svgDocumentToPng` | Import |
-| `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./render.ts` | `readDxfPage, renderDxfSvg` | Import |
 
@@ -1650,12 +1648,25 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../graph/text.ts` | `sourceText` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./render.ts` | `readDxfPage, renderDxfSvg` | Import |
 
 **Exports:**
 - Functions: `render`
+
+---
+
+### `src/dxf/binary.ts` - binary module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `isRenderError, RenderError, RenderErrorCode` | Import |
+| `./reader.ts` | `DxfGroup` | Import (type-only) |
+
+**Exports:**
+- Classes: `DxfByteError`
+- Functions: `atByteOffset`, `binaryGroups`
 
 ---
 
@@ -1681,6 +1692,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./binary.ts` | `atByteOffset` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `./geometry.ts` | `bulgeArc, ellipseCubics, IDENTITY, insertMatrix, multiply, sweepBetween, Matrix` | Import |
 | `./reader.ts` | `BY_LAYER, DxfBlock, DxfDrawing, DxfEntity, DxfVertex` | Import |
@@ -1703,7 +1715,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dxf/index.ts` - The public surface of the DXF stage. The surface holds the reader of ASCII DXF, the block expansion, the arc
+### `src/dxf/index.ts` - The public surface of the DXF stage. The surface holds the reader of ASCII and binary DXF, the block expansion, the arc
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1733,11 +1745,12 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dxf/reader.ts` - The reader of ASCII DXF of the design section "DXF". The reader is one loop across the lines of the source, with no
+### `src/dxf/reader.ts` - The reader of text and binary DXF of the design section "DXF". The reader is one loop across the lines of the source, wi
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./binary.ts` | `atByteOffset, binaryGroups` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `./text.ts` | `decodeMtext, decodeText` | Import |
 
@@ -6798,11 +6811,11 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 0 files | 172 files |
+| `src/errors` | 0 files | 173 files |
 | `src/worker/protocol` | 4 files | 117 files |
-| `src/graph/text` | 1 file | 76 files |
+| `src/graph/text` | 1 file | 72 files |
 | `src/svg/safe` | 1 file | 45 files |
-| `src/check/stages` | 42 files | 2 files |
+| `src/check/stages` | 43 files | 2 files |
 | `src/diagnostics` | 1 file | 30 files |
 | `src/options` | 14 files | 16 files |
 | `src/mermaid/browser` | 6 files | 23 files |
@@ -6844,10 +6857,10 @@ The codebase is organized into the following modules:
 <a id="circular-dependency-analysis"></a>
 ## Circular Dependency Analysis
 
-**2 cyclic components detected** (strongly connected components of the import graph):
+**3 cyclic components detected** (strongly connected components of the import graph):
 
 - **Runtime components**: 0 (0 files; require attention)
-- **Type-only components**: 2 (7 files; a type-only import closes each cycle)
+- **Type-only components**: 3 (9 files; a type-only import closes each cycle)
 
 ### Type-Only Cyclic Components
 
@@ -6855,6 +6868,8 @@ Each component needs a type-only import to close its cycle. Type imports are era
 
 - src/bpmn/di.ts -> src/bpmn/model.ts -> src/bpmn/di.ts
   - Members (2): `src/bpmn/di.ts`, `src/bpmn/model.ts`
+- src/dxf/binary.ts -> src/dxf/reader.ts -> src/dxf/binary.ts
+  - Members (2): `src/dxf/binary.ts`, `src/dxf/reader.ts`
 - src/geojson/project.ts -> src/options.ts -> src/geojson/project.ts
   - Members (5): `src/geojson/project.ts`, `src/mesh/las.ts`, `src/mesh/read.ts`, `src/options.ts`, `src/types.ts`
 
@@ -6965,13 +6980,13 @@ graph TD
         N72[backend-pdf]
         N73[backend-png]
         N74[backend-svg]
-        N75[draw]
-        N76[expand]
-        N77[geometry]
-        N78[index]
-        N79[reader]
-        N80[render]
-        N81[...1 more]
+        N75[binary]
+        N76[draw]
+        N77[expand]
+        N78[geometry]
+        N79[index]
+        N80[reader]
+        N81[...2 more]
     end
 
     subgraph Fits
@@ -7369,21 +7384,21 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 987 |
+| Total Source Files | 991 |
 | Subsystems | 39 |
-| Total Lines of Code | 145384 |
-| Total Exports | 3069 |
+| Total Lines of Code | 145652 |
+| Total Exports | 3072 |
 | Total Re-exports | 853 |
-| Total Classes | 14 |
+| Total Classes | 15 |
 | Total Interfaces | 506 |
-| Total Functions | 1080 |
+| Total Functions | 1082 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
-| Type-only Imports | 379 |
+| Type-only Imports | 380 |
 | Runtime Cyclic Components | 0 |
-| Type-only Cyclic Components | 2 |
+| Type-only Cyclic Components | 3 |
 | Files in Runtime Cycles | 0 |
-| Files in Type-only Cycles | 7 |
+| Files in Type-only Cycles | 9 |
 
 ---
 

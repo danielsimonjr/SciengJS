@@ -89,6 +89,7 @@ try {
 
   // The mesh check reads a BREP sample of the corpus. The tarball does not hold the corpus, so the sample goes into the app folder.
   copyFileSync(join(repo, "test", "corpus", "ply", "points.ply"), join(app, "points.ply"));
+  copyFileSync(join(repo, "test", "corpus", "dxf-binary", "r12.dxf"), join(app, "r12.dxf"));
   copyFileSync(join(repo, "test", "corpus", "mesh", "cylinder1.brep"), join(app, "cylinder1.brep"));
   writeFileSync(
     join(app, "check.mjs"),
@@ -321,6 +322,8 @@ const newickCheck = await check({ type: "newick", source: "(A,\\n B C);" }, {});
 if (newickCheck.diagnostics.length !== 1 || newickCheck.diagnostics[0].code !== "E_INPUT" || newickCheck.diagnostics[0].line !== 2 || newickCheck.diagnostics[0].column !== 4) throw new Error("check of newick returned " + JSON.stringify(newickCheck));
 const dxf = await import("@danielsimonjr/sciengjs/dxf");
 if (typeof dxf.readDxf !== "function" || typeof dxf.renderDxfSvg !== "function") throw new Error("the dxf subpath did not load");
+const binaryDxf = await render({ type: "dxf", source: readFileSync("r12.dxf"), format: "json" }, {});
+if (JSON.parse(new TextDecoder().decode(binaryDxf.bytes)).entities[0].kind !== "LINE") throw new Error("binary DXF lost a line");
 const dxfSource = ["0", "SECTION", "2", "ENTITIES", "0", "LINE", "8", "walls", "10", "0", "20", "0", "11", "100", "21", "50", "0", "TEXT", "10", "0", "20", "60", "40", "5", "1", "45%%d", "0", "HATCH", "0", "ENDSEC", "0", "EOF", ""].join("\\n");
 const dxfSvg = await render({ type: "dxf", source: dxfSource, format: "svg", options: { width: 400, layers: "walls,0" } }, {});
 if (!new TextDecoder().decode(dxfSvg.bytes).includes(">45\\u00b0</text>") || dxfSvg.warnings.length !== 1) throw new Error("dxf to svg returned no text or no warning for the hatch");
