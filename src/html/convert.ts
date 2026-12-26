@@ -280,17 +280,24 @@ const IMPLIED = new Set(["html", "head", "body"]);
  * Rejects with E_LIMIT a page whose elements nest deeper than MAX_NESTING levels. The walks of the converter recurse
  * on the tree, so the check reads each node once, with an explicit stack, before any walk runs.
  */
-export function checkHtmlDepth(root: Node): void {
+export function checkHtmlDepth(root: Node, warnings?: string[]): void {
+  const omitted = { title: 0, style: 0, script: 0 };
   const stack: { node: Node; depth: number }[] = [{ node: root, depth: 0 }];
   for (let next = stack.pop(); next !== undefined; next = stack.pop()) {
     const { node, depth } = next;
     if (!("childNodes" in node)) continue;
     for (const child of node.childNodes) {
       if (!isElement(child)) continue;
+      const tag = child.tagName;
+      if (child.namespaceURI === XHTML_NS && (tag === "title" || tag === "style" || tag === "script")) omitted[tag]++;
       const level = IMPLIED.has(child.tagName) ? depth : depth + 1;
       if (level > MAX_NESTING) throw nestingError("page");
       stack.push({ node: child, depth: level });
     }
+  }
+  for (const [tag, count] of Object.entries(omitted)) {
+    const name = tag === "script" ? "script without execution" : tag;
+    if (count > 0) warnings?.push(`the reader ignores ${name} (${count} in the file)`);
   }
 }
 
@@ -1047,11 +1054,12 @@ function collectFootnotes(el: Element, ctx: Context): void {
 export function convertHtml(html: string, options: ConvertOptions = {}): ConvertResult {
   prescanHtmlDepth(html);
   const document = parse(html);
-  checkHtmlDepth(document);
+  const warnings: string[] = [];
+  checkHtmlDepth(document, warnings);
   const ctx: Context = {
     footnotes: [],
     assets: [],
-    warnings: [],
+    warnings,
     once: new Set(),
     assetPrefix: options.assetPrefix ?? "",
     counter: options.counter ?? { count: 0 },

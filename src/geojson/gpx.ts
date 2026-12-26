@@ -4,6 +4,7 @@
  * GeoJSON reader. The mapper follows no address of the source, and it ignores each element that it does not know.
  * The map has no place for the elevation and the time of a point, so the mapper drops them with one warning.
  */
+import { omittedElements } from "../xml/omissions.ts";
 import { RenderError } from "../errors.ts";
 import { readXml, xmlAttribute, xmlPosition, type XmlElement } from "../xml/strict.ts";
 import { addPosition, addSpan, finishMap, newCounts, rangeMessage } from "./collect.ts";
@@ -104,6 +105,11 @@ export function readGpx(source: string): GeoData {
   }
   const more = short > 0 ? [`routes and track segments with fewer than two points: ${short}; such a line draws nothing`] : [];
   if (dropped > 0) more.push(`points with an elevation or a time: ${dropped}; the reader drops each elevation and each time`);
+  more.push(...omittedElements(root, ({ local }, parent) => {
+    if (parent.local === "metadata" && ["name", "link", "time", "bounds"].includes(local)) return "metadata " + local;
+    if (parent.local === "rtept" && local === "name") return "route point name";
+    return local === "extensions" ? local : undefined;
+  }));
   const data = finishMap(features, counts, more);
   data.warnings.unshift(...document.warnings);
   return data;

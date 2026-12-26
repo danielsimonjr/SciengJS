@@ -40,6 +40,9 @@
       "items": {
         "$ref": "#/$defs/note"
       }
+    },
+    "lenient": {
+      "type": "boolean"
     }
   },
   "$defs": {

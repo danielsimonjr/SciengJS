@@ -416,12 +416,13 @@ describe("readDmn: the warnings", () => {
     expect(model.warnings).toEqual([
       "line 1: the engine draws no table for the logic literalExpression (2 in the file)",
       "line 2: the engine draws no table for the logic context (1 in the file)",
+      "the reader ignores description (1 in the file)",
     ]);
   });
 
-  test("a child of a decision that is not its logic gives no warning", () => {
+  test("the reader counts descriptions separately from decision logic", () => {
     const parts = ["description", "extensionElements", "question", "allowedAnswers", "variable", "supportedObjective", "impactedPerformanceIndicator", "decisionMaker", "decisionOwner", "usingProcess", "usingTask"];
-    for (const part of parts) expect([part, readDmn(file(`<decision id="d"><${part}/></decision>`)).warnings]).toEqual([part, []]);
+    for (const part of parts) expect([part, readDmn(file(`<decision id="d"><${part}/></decision>`)).warnings]).toEqual([part, part === "description" ? ["the reader ignores description (1 in the file)"] : []]);
   });
 
   test("only a decision has a logic: the content of another node gives no warning and no table", () => {
@@ -430,9 +431,9 @@ describe("readDmn: the warnings", () => {
     expect(model.nodes.map((node) => node.table)).toEqual([undefined, undefined, undefined]);
   });
 
-  test("each other kind of child of definitions gives one warning, and the listed kinds give none", () => {
+  test("the reader counts descriptions and other ignored kinds in definitions", () => {
     const quiet = `<description>t</description><extensionElements/><import namespace="n"/><itemDefinition name="t"/><elementCollection/><performanceIndicator/><organizationUnit/>`;
-    expect(readDmn(file(`${quiet}<decision id="d"/>`)).warnings).toEqual([]);
+    expect(readDmn(file(`${quiet}<decision id="d"/>`)).warnings).toEqual(["the reader ignores description (1 in the file)"]);
     const model = readDmn(file(`<decision id="d"><literalExpression/></decision>\n<textAnnotation/>\n<decisionService/><textAnnotation/>`));
     expect(model.warnings).toEqual([
       "line 1: the engine draws no table for the logic literalExpression (1 in the file)",

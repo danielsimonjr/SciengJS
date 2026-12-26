@@ -7,7 +7,7 @@ const HEADER_BYTES = 80;
 const FIRST_FACET = HEADER_BYTES + 4;
 /** The bytes of one binary facet: a normal, three vertices (12 floats) and an attribute word. */
 const FACET_BYTES = 50;
-/** The bytes of the normal of a binary facet. The reader does not read the normal. */
+/** The bytes of the normal of a binary facet. The reader counts nonzero normals only. */
 const NORMAL_BYTES = 12;
 /** A facet of an ASCII file takes not less than this number of bytes: 21 words and the blanks between them. */
 const MIN_ASCII_FACET_BYTES = 80;
@@ -68,13 +68,17 @@ function facetLimit(found: string, maxFacets: number, line?: number): RenderErro
 }
 
 /** Reads a binary STL file of the given facet count. The count agrees with the byte length, so the allocation is not larger than the file. */
-function readBinary(bytes: Uint8Array, count: number, maxFacets: number): CadMesh[] {
+function readBinary(bytes: Uint8Array, count: number, maxFacets: number, warnings: string[]): CadMesh[] {
   if (count > maxFacets) throw facetLimit(String(count), maxFacets);
   if (count === 0) return [];
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let normals = 0;
+  let attributes = 0;
   const positions = new Float32Array(count * 9);
   for (let facet = 0; facet < count; facet++) {
     const from = FIRST_FACET + FACET_BYTES * facet + NORMAL_BYTES;
+    if (view.getFloat32(from - 12, true) !== 0 || view.getFloat32(from - 8, true) !== 0 || view.getFloat32(from - 4, true) !== 0) normals++;
+    if (view.getUint16(from + 36, true) !== 0) attributes++;
     for (let k = 0; k < 9; k++) {
       const value = view.getFloat32(from + 4 * k, true);
       if (!Number.isFinite(value)) {
@@ -83,6 +87,9 @@ function readBinary(bytes: Uint8Array, count: number, maxFacets: number): CadMes
       positions[facet * 9 + k] = value;
     }
   }
+  if (bytes.subarray(0, HEADER_BYTES).some((byte) => byte !== 0)) warnings.push("the reader ignores binary STL header (1 in the file)");
+  if (normals > 0) warnings.push(`the reader ignores facet normal (${normals} in the file)`);
+  if (attributes > 0) warnings.push(`the reader ignores attribute word (${attributes} in the file)`);
   return [meshOf(DEFAULT_NAME, positions)];
 }
 
@@ -184,11 +191,11 @@ function readAscii(bytes: Uint8Array, maxFacets: number): CadMesh[] {
  * Reads an STL file, binary or ASCII, to meshes. The reader tries binary first, by the byte length. A file that is not
  * binary and starts with "solid" is ASCII. Any other file rejects with E_INPUT. A facet count over maxFacets rejects
  * with E_LIMIT before the reader allocates the vertices. A coordinate that is not finite rejects with E_INPUT. A
- * solid with no facet gives no mesh. The reader reads no normal: the triangles give the normals.
+ * solid with no facet gives no mesh. The triangles give the normals. The reader warns of nonzero fields that it ignores.
  */
-export function readStl(bytes: Uint8Array, maxFacets: number): CadMesh[] {
+export function readStl(bytes: Uint8Array, maxFacets: number, warnings: string[] = []): CadMesh[] {
   const count = binaryFacetCount(bytes);
-  if (count !== undefined) return readBinary(bytes, count, maxFacets);
+  if (count !== undefined) return readBinary(bytes, count, maxFacets, warnings);
   if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);
   if (bytes.byteLength < FIRST_FACET) {
     throw new RenderError("E_INPUT", `the stl file has ${bytes.byteLength} bytes; a binary file has ${FIRST_FACET} bytes or more, and an ASCII file starts with "solid"`);

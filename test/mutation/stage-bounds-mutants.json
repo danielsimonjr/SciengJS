@@ -4,16 +4,16 @@
       "id": "stage-bound-1",
       "file": "src/diagnostics.ts",
       "test": "test/unit/stage-bounds.test.ts",
-      "original": "warnings.length <= MAX_RETURNED_WARNINGS",
-      "replacement": "warnings.length < MAX_RETURNED_WARNINGS",
+      "original": "warnings.length <= MAX_RETURNED_WARNINGS) {",
+      "replacement": "warnings.length < MAX_RETURNED_WARNINGS) {",
       "equivalent": null
     },
     {
       "id": "stage-bound-2",
       "file": "src/diagnostics.ts",
       "test": "test/unit/stage-bounds.test.ts",
-      "original": "warnings.length <= MAX_RETURNED_WARNINGS",
-      "replacement": "warnings.length <= MAX_RETURNED_WARNINGS + 1",
+      "original": "warnings.length <= MAX_RETURNED_WARNINGS) {",
+      "replacement": "warnings.length <= MAX_RETURNED_WARNINGS + 1) {",
       "equivalent": null
     },
     {

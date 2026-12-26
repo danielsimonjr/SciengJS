@@ -164,8 +164,8 @@
       "id": "rs-21",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);\n  const positions",
-      "replacement": "const view = new DataView(bytes.buffer);\n  const positions",
+      "original": "const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);\n  let normals",
+      "replacement": "const view = new DataView(bytes.buffer);\n  let normals",
       "equivalent": null
     },
     {
@@ -420,8 +420,8 @@
       "id": "rs-53",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "  if (count !== undefined) return readBinary(bytes, count, maxFacets);\n  if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);",
-      "replacement": "  if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);\n  if (count !== undefined) return readBinary(bytes, count, maxFacets);",
+      "original": "  if (count !== undefined) return readBinary(bytes, count, maxFacets, warnings);\n  if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);",
+      "replacement": "  if (startsWithSolid(bytes)) return readAscii(bytes, maxFacets);\n  if (count !== undefined) return readBinary(bytes, count, maxFacets, warnings);",
       "equivalent": null
     },
     {

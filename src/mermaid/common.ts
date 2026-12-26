@@ -1,4 +1,4 @@
-import { addFault, addWarning } from "../diagnostics.ts";
+import { addFault, addSkip, addWarning } from "../diagnostics.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, xmlSafe } from "../svg/safe.ts";
 import { BROWSER_HEADERS, NATIVE_HEADERS, type DiagramKind } from "./diagrams.ts";
@@ -68,7 +68,7 @@ export function outside(ctx: Context, row: ContentLine, why: string): void {
     fault(ctx, inputError(row.number, `${why}: "${row.text}"`, row.column));
     return;
   }
-  addWarning(ctx.warnings, `line ${row.number}: skipped the unsupported construct "${row.text}"`);
+  addSkip(ctx.warnings, `line ${row.number}: skipped the unsupported construct "${row.text}"`);
 }
 
 /** Reports one fault of the source. A check adds it to its list of faults and the reader continues. A render throws it. */

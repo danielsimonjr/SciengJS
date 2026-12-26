@@ -1,4 +1,4 @@
-import { addFault, addWarning } from "../diagnostics.ts";
+import { addFault, addSkip } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 
 // Table-driven reader for the Plotly JSON subset. Each allowed key is a dotted
@@ -98,7 +98,7 @@ function report(ctx: ReadContext, message: string): void {
 
 /** Reports a key that the subset does not hold. With lenient, the reader records a warning. A check does not set lenient. */
 function unknownKey(ctx: ReadContext, message: string): void {
-  if (ctx.lenient) addWarning(ctx.warnings, message);
+  if (ctx.lenient) addSkip(ctx.warnings, message);
   else report(ctx, message);
 }
 

@@ -75,7 +75,7 @@ describe("a render of an stl file", () => {
   test("stl to glb gives the triangles and the bounds of the file", async () => {
     const out = await render("stl", STL, "glb");
     expect(out.backend).toBe("mesh/stl+glb");
-    expect(out.warnings).toEqual([]);
+    expect(out.warnings).toEqual(["the reader ignores binary STL header (1 in the file)", "the reader ignores facet normal (12 in the file)"]);
     expect(glbSummary(out.bytes)).toEqual({ materials: 1, primitives: 1, triangles: 12, min: [0, 0, 0], max: [10, 20, 30] });
   }, 60000);
 

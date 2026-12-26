@@ -138,7 +138,7 @@ describe("the BPMN mapper reads the subset", () => {
 });
 
 describe("the BPMN mapper ignores what it does not draw", () => {
-  test("the elements with no shape give no warning", () => {
+  test("the reader counts documentation and extension elements", () => {
     const model = readBpmn(
       process(
         `<documentation>text</documentation><extensionElements><x:data xmlns:x="urn:x"><task id="t"/></x:data></extensionElements>` +
@@ -151,15 +151,15 @@ describe("the BPMN mapper ignores what it does not draw", () => {
     );
     expect(shape(model.nodes)).toEqual(["0:start:", "1:task:", "2:task:"]);
     expect(model.flows.length).toBe(1);
-    expect(model.warnings).toEqual([]);
+    expect(model.warnings).toEqual(["the reader ignores documentation (1 in the file)", "the reader ignores extensionElements (1 in the file)"]);
   });
 
-  test("the elements with no shape in a sub-process give no warning", () => {
+  test("the reader counts documentation in a sub-process", () => {
     const model = readBpmn(
       process(`<subProcess><incoming>f</incoming><outgoing>g</outgoing><multiInstanceLoopCharacteristics/><standardLoopCharacteristics/><dataInputAssociation/><dataOutputAssociation/><property/><ioSpecification/><documentation/><task/></subProcess>`),
     );
     expect(shape(model.nodes)).toEqual(["0:subprocess:[1:task:]"]);
-    expect(model.warnings).toEqual([]);
+    expect(model.warnings).toEqual(["the reader ignores documentation (1 in the file)"]);
   });
 
   test("the content of extensionElements is not read, so its ids are free", () => {

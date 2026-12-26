@@ -46,6 +46,43 @@
       "items": {
         "$ref": "#/$defs/record"
       }
+    },
+    "x": {
+      "type": "string"
+    },
+    "y": {
+      "type": "string"
+    },
+    "header": {
+      "type": "boolean"
+    },
+    "type": {
+      "enum": [
+        "line",
+        "scatter",
+        "bar"
+      ]
+    },
+    "params": {
+      "type": "string"
+    },
+    "ports": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "view": {
+      "enum": [
+        "db",
+        "phase",
+        "vswr"
+      ]
+    },
+    "lenient": {
+      "type": "boolean"
     }
   },
   "$defs": {
