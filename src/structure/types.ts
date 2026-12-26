@@ -53,6 +53,10 @@ export interface GraphGroup {
 /** The `graph` schema: the output of dot, of a Mermaid class or state diagram, of sysml, of graphml, of gexf, of scxml, of cmmn and of modelica. */
 export interface GraphStructure {
   schema: "graph";
+  /** The node label selector of a GraphML or GEXF request. */
+  label?: string;
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "dot" | "mermaid" | "sysml" | "graphml" | "gexf" | "scxml" | "cmmn" | "modelica";
   /** The name of the graph, when the source gives one. */
@@ -102,6 +106,8 @@ export interface SequenceNote {
 /** The `sequence` schema: the output of a Mermaid sequence diagram. The messages are in the order of the source. */
 export interface SequenceStructure {
   schema: "sequence";
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "mermaid";
   actors: SequenceActor[];
@@ -140,6 +146,17 @@ export interface PlotRecord {
 /** The `plot` schema: the output of plot, csv, tsv, touchstone and jcamp. */
 export interface PlotStructure {
   schema: "plot";
+  /** The column selectors and trace options of CSV and TSV. */
+  x?: string;
+  y?: string;
+  header?: boolean;
+  type?: "line" | "scatter" | "bar";
+  /** The port count, quantity and parameters of a Touchstone request. */
+  ports?: number;
+  view?: "db" | "phase" | "vswr";
+  params?: string;
+  /** The explicit lenient option. An omitted option gives no field. */
+  lenient?: boolean;
   version: typeof STRUCTURE_VERSION;
   source: "plot" | "csv" | "tsv" | "touchstone" | "jcamp";
   title?: string;

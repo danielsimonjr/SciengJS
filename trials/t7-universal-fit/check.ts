@@ -1,4 +1,3 @@
-import { join } from "node:path";
 // The fit check: for each sample, toCore, the strict validator, fromCore, the lossless return and the "no cheating" walk.
 import { readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -7,7 +6,6 @@ import { MAPPINGS, schemaOf } from "./mappings.ts";
 import { VOCABS } from "./vocab.ts";
 
 const F = import.meta.dir;
-const list = JSON.parse(readFileSync(`${F}/sample-list.json`, "utf8")).filter((s: any) => s.schema);
 
 // leaves that become structure (nesting or an end to a generated id), and are proved by the lossless return only
 const STRUCTURAL: Record<string, string[]> = {
@@ -102,6 +100,7 @@ function firstDiff(a: any, b: any, path = ""): string | undefined {
 }
 
 if (import.meta.main) {
+const list = JSON.parse(readFileSync(`${F}/sample-list.json`, "utf8")).filter((s: any) => s.schema);
 const rows: any[] = [];
 for (const s of list) {
   const original = JSON.parse(readFileSync(`${F}/samples/${s.sample}`, "utf8"));

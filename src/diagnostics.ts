@@ -168,6 +168,32 @@ export function addWarning(warnings: string[], message: string | (() => string))
   warnings[MAX_RETURNED_WARNINGS] = countText(count === null ? 2 : Number(count[1]) + 1);
 }
 
+/** The indices of retained skips and the total, including any skips beyond the warning limit. */
+const skips = new WeakMap<string[], { indices: number[]; total: number }>();
+
+/** Counts one skipped construct. The warning list follows the same bound as every other stage. */
+export function addSkip(warnings: string[], message: string): void {
+  let record = skips.get(warnings);
+  if (!record) {
+    record = { indices: [], total: 0 };
+    skips.set(warnings, record);
+  }
+  record.total++;
+  if (warnings.length <= MAX_RETURNED_WARNINGS) record.indices.push(warnings.length);
+  addWarning(warnings, message);
+}
+
+/** Numbers skip warnings for a structure output. Other warnings and the omission count keep their original text. */
+export function numberedSkips(warnings: string[]): string[] {
+  const record = skips.get(warnings);
+  if (!record) return warnings;
+  const out = warnings.slice();
+  record.indices.forEach((index, i) => {
+    if (!COUNT_LINE.test(out[index]!)) out[index] += ` (skip ${i + 1} of ${record.total})`;
+  });
+  return out;
+}
+
 /** The first names of an open set of warning kinds. Count occurrences beyond the limit without storing more names. */
 export class WarningKinds<T = true> {
   /** The first names and the data for their warnings. */

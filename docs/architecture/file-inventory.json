@@ -1,11 +1,11 @@
 {
-  "totalFiles": 969,
+  "totalFiles": 975,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 363,
-    "test-only": 0,
-    "orphan": 18,
-    "test": 539,
+    "build-entry": 364,
+    "test-only": 5,
+    "orphan": 14,
+    "test": 543,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 381,
-    "tests": 539
+    "src": 383,
+    "tests": 543
   },
   "byPackage": {
-    "(root)": 606,
-    "@danielsimonjr/sciengjs": 363
+    "(root)": 611,
+    "@danielsimonjr/sciengjs": 364
   },
   "files": [
     {
@@ -159,7 +159,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 354
+      "loc": 356
     },
     {
       "file": "src/bpmn/render.ts",
@@ -509,7 +509,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 257
+      "loc": 283
     },
     {
       "file": "src/dmn/backend-json.ts",
@@ -572,7 +572,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 371
+      "loc": 373
     },
     {
       "file": "src/dmn/render.ts",
@@ -838,7 +838,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 110
+      "loc": 116
     },
     {
       "file": "src/geojson/index.ts",
@@ -971,7 +971,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1069
+      "loc": 1077
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -1230,7 +1230,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 14
+      "loc": 16
     },
     {
       "file": "src/mermaid/backend-pdf.ts",
@@ -1552,7 +1552,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 201
+      "loc": 208
     },
     {
       "file": "src/mesh/read-usd.ts",
@@ -1860,7 +1860,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 18
+      "loc": 20
     },
     {
       "file": "src/network/backend-pdf.ts",
@@ -1902,7 +1902,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 144
     },
     {
       "file": "src/network/index.ts",
@@ -2028,7 +2028,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 25
+      "loc": 34
     },
     {
       "file": "src/plot/backend-pdf.ts",
@@ -2203,7 +2203,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 273
+      "loc": 280
     },
     {
       "file": "src/scxml/render.ts",
@@ -2231,7 +2231,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 535
+      "loc": 552
     },
     {
       "file": "src/structure/write.ts",
@@ -2252,7 +2252,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 17
+      "loc": 20
     },
     {
       "file": "src/sysml/backend-pdf.ts",
@@ -2633,6 +2633,13 @@
       "loc": 43
     },
     {
+      "file": "src/xml/omissions.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 19
+    },
+    {
       "file": "src/xml/strict.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -2855,6 +2862,27 @@
       "area": "tests",
       "disposition": "test",
       "loc": 16
+    },
+    {
+      "file": "test/fit/controls.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
+    },
+    {
+      "file": "test/fit/model.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
+    },
+    {
+      "file": "test/fit/options.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 91
     },
     {
       "file": "test/integration/browser-egress.test.ts",
@@ -4149,7 +4177,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 364
+      "loc": 366
     },
     {
       "file": "test/unit/bpmn-svg.test.ts",
@@ -4534,7 +4562,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 456
+      "loc": 457
     },
     {
       "file": "test/unit/dmn-render.test.ts",
@@ -4744,7 +4772,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 347
+      "loc": 349
     },
     {
       "file": "test/unit/geojson-project.test.ts",
@@ -5811,6 +5839,13 @@
       "loc": 118
     },
     {
+      "file": "test/unit/reader-losses.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 67
+    },
+    {
       "file": "test/unit/readme-config.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -6731,15 +6766,22 @@
       "file": "trials/t7-universal-fit/check.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 163
+      "disposition": "test-only",
+      "loc": 162
+    },
+    {
+      "file": "trials/t7-universal-fit/controls.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "test-only",
+      "loc": 14
     },
     {
       "file": "trials/t7-universal-fit/core.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 267
+      "disposition": "test-only",
+      "loc": 266
     },
     {
       "file": "trials/t7-universal-fit/gen-cad.ts",
@@ -6773,15 +6815,15 @@
       "file": "trials/t7-universal-fit/mappings.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 559
+      "disposition": "test-only",
+      "loc": 576
     },
     {
       "file": "trials/t7-universal-fit/sanity.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 46
+      "loc": 33
     },
     {
       "file": "trials/t7-universal-fit/stats.ts",
@@ -6801,8 +6843,8 @@
       "file": "trials/t7-universal-fit/vocab.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "orphan",
-      "loc": 133
+      "disposition": "test-only",
+      "loc": 137
     }
   ],
   "skippedLinks": [],

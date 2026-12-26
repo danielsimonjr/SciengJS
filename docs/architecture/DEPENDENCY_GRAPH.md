@@ -97,12 +97,12 @@ The codebase is organized into the following modules:
 - **vcd**: 9 files
 - **wavedrom**: 9 files
 - **worker**: 6 files
-- **xml**: 1 file
+- **xml**: 2 files
 - **trials/t1-graph**: 3 files
 - **trials/t2-mesh**: 1 file
 - **trials/t3-tex**: 1 file
 - **trials/t4-browser**: 2 files
-- **trials/t7-universal-fit**: 11 files
+- **trials/t7-universal-fit**: 12 files
 
 ---
 
@@ -199,7 +199,7 @@ The codebase is organized into the following modules:
 
   ```text
   isSourceFault, errorDiagnostic, warningDiagnostic, returnedText, returnedError, returnedDiagnostic,
-  addWarning, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
+  addWarning, addSkip, numberedSkips, addFault, cappedWarnings, withAddedWarnings, cappedDiagnostics
   ```
 
 - Constants: `DIAGNOSTIC_CODES`, `MAX_WARNING_CODE_POINTS`, `MAX_ERROR_CODE_POINTS`, `MAX_RETURNED_WARNINGS`
@@ -474,6 +474,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `./di.ts` | `BPMNDI_NAMESPACE, readDiagram, BpmnDiagram, DiagramTarget` | Import |
@@ -1527,6 +1528,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `addWarning, WarningKinds` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
@@ -2163,6 +2165,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../xml/strict.ts` | `readXml, xmlAttribute, xmlPosition, XmlElement` | Import |
 | `./collect.ts` | `addPosition, addSpan, finishMap, newCounts, rangeMessage` | Import |
@@ -3232,6 +3235,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./structure.ts` | `mermaidStructure` | Import |
@@ -3337,7 +3341,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addFault, addWarning` | Import |
+| `../diagnostics.ts` | `addFault, addSkip, addWarning` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
 | `./diagrams.ts` | `BROWSER_HEADERS, NATIVE_HEADERS, DiagramKind` | Import |
@@ -5085,6 +5089,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-svg.ts` | `plotInput` | Import |
@@ -5241,7 +5246,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addFault, addWarning` | Import |
+| `../diagnostics.ts` | `addFault, addSkip` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
@@ -5446,6 +5451,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../xml/omissions.ts` | `omittedElements` | Import |
 | `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../xml/strict.ts` | `readXml, shownName, xmlAttribute, xmlLines, xmlPosition, XmlElement` | Import |
@@ -5568,6 +5574,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../graph/text.ts` | `sourceText` | Import |
+| `../diagnostics.ts` | `numberedSkips` | Import |
 | `../structure/write.ts` | `joinWarnings, writeStructure` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./parse.ts` | `parseSysml` | Import |
@@ -5651,7 +5658,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addWarning` | Import |
+| `../diagnostics.ts` | `addSkip` | Import |
 | `../errors.ts` | `inputError, RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `./tokens.ts` | `tokenize, Token` | Import |
@@ -6440,6 +6447,18 @@ The codebase is organized into the following modules:
 
 ## Xml Dependencies
 
+### `src/xml/omissions.ts` - Counts omitted elements in document order. Each reader supplies a fixed set of warning names. The strict XML
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./strict.ts` | `XmlElement` | Import (type-only) |
+
+**Exports:**
+- Functions: `omittedElements`
+
+---
+
 ### `src/xml/strict.ts` - The strict XML reader of the BPMN and DMN inputs. The reader has no dependency. It reads the XML declaration, elements,
 
 **Internal Dependencies:**
@@ -6548,7 +6567,6 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `path` | `join` |
 | `fs` | `readFileSync, writeFileSync` |
 | `util` | `isDeepStrictEqual` |
 
@@ -6564,12 +6582,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
+### `trials/t7-universal-fit/controls.ts` - controls module
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
+**Exports:**
+- Constants: `cases`
+
+---
+
+### `trials/t7-universal-fit/core.ts` - An inline array. BEND: `unit` is not in the decision record (the record gives a unit to a quantity and to a time
 
 **Exports:**
 - Interfaces:
@@ -6642,11 +6662,6 @@ The codebase is organized into the following modules:
 
 ### `trials/t7-universal-fit/mappings.ts` - toCore and fromCore for each of the 13 schemas of the json output.
 
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `path` | `join` |
-
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
@@ -6671,6 +6686,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./controls.ts` | `cases` | Import |
 | `./core.ts` | `validate` | Import |
 | `./mappings.ts` | `MAPPINGS` | Import |
 | `./vocab.ts` | `VOCABS` | Import |
@@ -6722,10 +6738,10 @@ The codebase is organized into the following modules:
 | `src/graph/text` | 1 file | 76 files |
 | `src/svg/safe` | 1 file | 45 files |
 | `src/check/stages` | 40 files | 2 files |
+| `src/diagnostics` | 1 file | 30 files |
 | `src/mermaid/browser` | 6 files | 23 files |
 | `src/options` | 13 files | 16 files |
 | `src/browser/backend-svg-image` | 27 files | 1 file |
-| `src/diagnostics` | 1 file | 27 files |
 | `src/graph/backend-png` | 8 files | 19 files |
 | `src/mesh/backend-glb` | 12 files | 12 files |
 | `src/graph/dot` | 7 files | 16 files |
@@ -6735,7 +6751,7 @@ The codebase is organized into the following modules:
 | `src/structure/write` | 3 files | 18 files |
 | `src/mesh/index` | 20 files | 0 files |
 | `src/mesh/read` | 3 files | 17 files |
-| `src/xml/strict` | 3 files | 16 files |
+| `src/xml/strict` | 3 files | 17 files |
 | `src/browser/input` | 1 file | 17 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/fits/content` | 13 files | 3 files |
@@ -6744,6 +6760,7 @@ The codebase is organized into the following modules:
 | `src/math/source` | 6 files | 8 files |
 | `src/plot/backend-svg` | 7 files | 7 files |
 | `src/scan-work` | 0 files | 14 files |
+| `src/dmn/model` | 4 files | 9 files |
 | `src/geojson/reader` | 2 files | 11 files |
 | `src/index` | 10 files | 3 files |
 | `src/markdown/blocks` | 11 files | 2 files |
@@ -6751,7 +6768,6 @@ The codebase is organized into the following modules:
 | `src/types` | 3 files | 10 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
-| `src/dmn/model` | 3 files | 9 files |
 | `src/fits/reader` | 2 files | 10 files |
 | `src/geojson/render` | 7 files | 5 files |
 | `src/ipynb/document` | 10 files | 2 files |
@@ -7167,40 +7183,41 @@ graph TD
     end
 
     subgraph Xml
-        N283[strict]
+        N283[omissions]
+        N284[strict]
     end
 
     subgraph Trials/t1-graph
-        N284[compare-layout.mjs]
-        N285[make-sources.mjs]
-        N286[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N285[compare-layout.mjs]
+        N286[make-sources.mjs]
         N287[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N288[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N288[index.cjs]
+        N289[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N289[pinned.js]
-        N290[measure.mjs]
+        N290[pinned.js]
+        N291[measure.mjs]
     end
 
     subgraph Trials/t7-universal-fit
-        N291[check]
-        N292[core]
-        N293[gen-cad]
-        N294[gen-opts]
-        N295[gen]
-        N296[keys]
-        N297[mappings]
-        N298[sanity]
-        N299[stats]
-        N300[v]
-        N301[...1 more]
+        N292[check]
+        N293[controls]
+        N294[core]
+        N295[gen-cad]
+        N296[gen-opts]
+        N297[gen]
+        N298[keys]
+        N299[mappings]
+        N300[sanity]
+        N301[stats]
+        N302[...2 more]
     end
 
     N0 --> N5
@@ -7215,20 +7232,21 @@ graph TD
     N13 --> N279
     N13 --> N113
     N13 --> N18
-    N14 --> N283
+    N14 --> N284
     N14 --> N17
     N15 --> N113
     N15 --> N17
-    N16 --> N283
+    N16 --> N284
     N16 --> N17
     N16 --> N14
     N16 --> N19
     N16 --> N15
     N16 --> N18
+    N17 --> N283
     N17 --> N4
     N17 --> N5
     N17 --> N14
-    N17 --> N283
+    N17 --> N284
     N18 --> N109
     N18 --> N237
     N18 --> N15
@@ -7277,7 +7295,6 @@ graph TD
     N31 --> N5
     N31 --> N236
     N31 --> N279
-    N31 --> N35
 ```
 
 ---
@@ -7287,17 +7304,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 969 |
+| Total Source Files | 975 |
 | Subsystems | 39 |
-| Total Lines of Code | 144158 |
-| Total Exports | 3049 |
+| Total Lines of Code | 144535 |
+| Total Exports | 3053 |
 | Total Re-exports | 849 |
 | Total Classes | 14 |
 | Total Interfaces | 503 |
-| Total Functions | 1070 |
+| Total Functions | 1073 |
 | Total Type Guards | 24 |
 | Total Enums | 0 |
-| Type-only Imports | 373 |
+| Type-only Imports | 374 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 2 |
 | Files in Runtime Cycles | 0 |
