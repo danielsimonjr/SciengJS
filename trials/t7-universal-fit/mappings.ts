@@ -1,4 +1,3 @@
-import { join } from "node:path";
 // toCore and fromCore for each of the 13 schemas of the json output.
 import type { CoreDoc, CoreNode, DType, End, InlineArray, Quantity, Value } from "./core.ts";
 import { isArray, isQuantity } from "./core.ts";
@@ -16,13 +15,14 @@ const P = (n: CoreNode, k: string): J => n.props?.[k];
 const val = (v: J): J => (v === undefined ? undefined : isQuantity(v) ? v.value : isArray(v) ? [...v.values] : v);
 const ofType = (n: CoreNode, t: string) => (n.children ?? []).filter((c) => c.type === t);
 const ends = (n: CoreNode) => (n.props?.ends ?? []) as End[];
-const node = (o: CoreNode): CoreNode => {
+type NodeInput = Omit<CoreNode, "props"> & { props?: Record<string, Value | End[] | undefined> };
+const node = (o: NodeInput): CoreNode => {
   def(o);
   if (o.props) { def(o.props); if (Object.keys(o.props).length === 0) delete o.props; }
   if (o.data) { def(o.data); if (Object.keys(o.data).length === 0) delete o.data; }
   if (o.children && o.children.length === 0) delete o.children;
   if (o.derived) { o.derived = o.derived.filter((d) => o.props && d in o.props); if (o.derived.length === 0) delete o.derived; }
-  return o;
+  return o as CoreNode; // def removes undefined properties above.
 };
 
 /** The header: each vocabulary that the document uses; the vocabularies of the element types are required. */
@@ -59,6 +59,23 @@ const attrsFrom = (src: string, data: Record<string, J> | undefined, present: bo
   return out;
 };
 
+/** Project the supplied top-level selection fields into the request vocabulary of the source. */
+function optionsTo(s: J, fields: string[]): Record<string, Value> {
+  const options: Record<string, Value> = {};
+  for (const key of fields) if (s[key] !== undefined) options[s.source + ":" + key] = s[key];
+  return options;
+}
+function optionsFrom(d: CoreDoc, fields: string[]): J {
+  const options: J = {};
+  for (const key of fields) {
+    const value = d.request?.[d.source.type + ":" + key];
+    if (value !== undefined) options[key] = value;
+  }
+  return options;
+}
+const GRAPH_OPTIONS = ["label", "lenient"];
+const PLOT_OPTIONS = ["x", "y", "type", "header", "ports", "params", "view", "lenient"];
+
 // ============ graph ============
 const VIEW_SOURCES = new Set(["sysml", "modelica"]);
 function graphTo(s: J): CoreDoc {
@@ -83,7 +100,7 @@ function graphTo(s: J): CoreDoc {
     const en: End[] = [def({ ref: e.from, role: "tail", port: e.fromPort }), def({ ref: e.to, role: "head", port: e.toPort })];
     children.push(node({ type: "graph:edge", props: { ends: en, label: e.label, kind: e.kind, tailLabel: e.fromLabel, headLabel: e.toLabel }, data: attrsTo(src, e.attributes), position: pos(e.line) }));
   }
-  const request: Record<string, Value> = {};
+  const request = optionsTo(s, GRAPH_OPTIONS);
   const props: J = { name: s.name, directed: s.directed };
   if (s.diagram !== undefined) { if (VIEW_SOURCES.has(src)) request[`${src}:view`] = s.diagram; else props.diagram = s.diagram; }
   // The option root of a SysML ibd view (change 10).
@@ -96,7 +113,7 @@ function graphFrom(d: CoreDoc): J {
   const r = d.root;
   const keyOf = new Map<string, string>();
   for (const g of ofType(r, "graph:group")) keyOf.set(g.id!, P(g, "key"));
-  const out: J = { ...envelope("graph", d) };
+  const out: J = { ...envelope("graph", d), ...optionsFrom(d, GRAPH_OPTIONS) };
   def(Object.assign(out, { name: P(r, "name"), diagram: P(r, "diagram") ?? d.request?.[`${src}:view`], root: d.request?.[`${src}:root`], direction: r.data?.["draw:direction"], directed: P(r, "directed") }));
   out.nodes = ofType(r, "graph:node").map((n) => def({ id: n.id, label: P(n, "label"), kind: P(n, "kind"), members: val(P(n, "members")), attributes: attrsFrom(src, n.data, n.data !== undefined), line: lineOf(n) }));
   out.edges = ofType(r, "graph:edge").map((e) => {
@@ -132,7 +149,7 @@ function sequenceTo(s: J): CoreDoc {
     (stack.length === 0 ? children : stack[stack.length - 1]!.el.children!).push(msg);
   }
   for (const n of s.notes) children.push(node({ type: "seq:note", props: { ends: n.actors.map((a: string) => ({ ref: a, role: "about" })), placement: n.position, text: n.text }, position: pos(n.line) }));
-  return doc(s.source, node({ type: "seq:diagram", children }));
+  return doc(s.source, node({ type: "seq:diagram", children }), optionsTo(s, ["lenient"]));
 }
 function sequenceFrom(d: CoreDoc): J {
   const r = d.root;
@@ -149,6 +166,7 @@ function sequenceFrom(d: CoreDoc): J {
   walk(r.children ?? [], []);
   return {
     ...envelope("sequence", d),
+    ...optionsFrom(d, ["lenient"]),
     actors: ofType(r, "graph:node").map((a) => ({ id: a.id, label: P(a, "label"), line: lineOf(a) })),
     messages,
     notes: ofType(r, "seq:note").map((n) => ({ position: P(n, "placement"), actors: ends(n).map((e) => e.ref), text: P(n, "text"), line: lineOf(n) })),
@@ -161,11 +179,11 @@ function plotTo(s: J): CoreDoc {
   for (const a of s.axes) children.push(node({ type: "chart:axis", id: a.id, props: { scale: a.type, title: a.title, range: a.range && arr("float64", a.range, ["end"]) } }));
   for (const t of s.traces) children.push(node({ type: "chart:trace", props: { ends: [{ ref: t.xaxis, role: "x" }, { ref: t.yaxis, role: "y" }], kind: t.type, name: t.name, mode: t.mode, points: t.points }, derived: ["points"] }));
   for (const r of s.records ?? []) children.push(node({ type: "data:field", props: { name: r.label, value: r.value }, position: pos(r.line) }));
-  return doc(s.source, node({ type: "chart:figure", props: { title: s.title }, children }));
+  return doc(s.source, node({ type: "chart:figure", props: { title: s.title }, children }), optionsTo(s, PLOT_OPTIONS));
 }
 function plotFrom(d: CoreDoc): J {
   const r = d.root;
-  const out: J = def({ ...envelope("plot", d), title: P(r, "title") });
+  const out: J = def({ ...envelope("plot", d), ...optionsFrom(d, PLOT_OPTIONS), title: P(r, "title") });
   out.traces = ofType(r, "chart:trace").map((t) => def({ type: P(t, "kind"), name: P(t, "name"), mode: P(t, "mode"), points: P(t, "points"), xaxis: ends(t)[0]!.ref, yaxis: ends(t)[1]!.ref }));
   out.axes = ofType(r, "chart:axis").map((a) => def({ id: a.id, type: P(a, "scale"), title: P(a, "title"), range: val(P(a, "range")) }));
   // BEND: presence of `records` follows from the source type (the schema says: jcamp only)
@@ -281,7 +299,7 @@ function waveformTo(s: J): CoreDoc {
   for (const g of s.signals) children.push(node({ type: "wave:signal", props: { name: g.name, path: g.path, size: g.size, wave: arr("string", [...g.wave], ["cell"]), data: g.data && arr("string", g.data, ["change"]) }, derived: ["name", "path", "size", "wave", "data"] }));
   const root = node({ type: "wave:dump", props: { timescale: s.timescale && q(s.timescale.value, s.timescale.unit), start: s.start, end: s.end }, children });
   // The items of the option signals, as a list of texts (change 10).
-  const selection = s.selection === undefined ? {} : { "wave:signals": arr("string", s.selection, ["item"]) };
+  const selection: Record<string, Value> = s.selection === undefined ? {} : { "wave:signals": arr("string", s.selection, ["item"]) };
   return doc(s.source, root, { "wave:from": s.window.from, "wave:to": s.window.to, "wave:step": s.window.step, ...selection });
 }
 function waveformFrom(d: CoreDoc): J {
@@ -382,7 +400,6 @@ function cdfFrom(d: CoreDoc): J {
 }
 
 // ============ map ============
-const GEOMETRY_TYPES = ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"];
 function mapTo(s: J): CoreDoc {
   const keys = Object.keys(s.geometries);
   const b = s.bounds;

@@ -91,3 +91,13 @@ describe("the specials of a TeX source cannot write markup outside the allow-lis
     }
   }, 300000);
 });
+
+run("TikZ replaces a control character in a raw SVG title and warns", async () => {
+  const source = "\\catcode1=12 \\begin{tikzpicture}\\draw (0,0)--(1,1);\\special{dvisvgm:raw <title>a\u0001b</title>}\\end{tikzpicture}";
+  const out = await render({ type: "tikz", format: "svg", source }, texConfig(bundleDir!));
+  const svg = new TextDecoder().decode(out.bytes);
+  expect(svg).toContain("a\uFFFDb");
+  expect(svg).not.toContain("\u0001");
+  expect(out.warnings).toContain("each character outside the XML 1.0 range is shown as U+FFFD");
+  expect(invariantFaults(svg)).toEqual([]);
+}, 120000);

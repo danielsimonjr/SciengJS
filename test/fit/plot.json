@@ -1,0 +1,88 @@
+{
+ "schema": "plot",
+ "version": 1,
+ "source": "jcamp",
+ "title": "Test ester, liquid film",
+ "traces": [
+  {
+   "type": "scatter",
+   "mode": "lines",
+   "points": 61,
+   "xaxis": "x",
+   "yaxis": "y"
+  }
+ ],
+ "axes": [
+  {
+   "id": "x",
+   "type": "linear",
+   "title": "1/CM",
+   "range": [
+    4000,
+    1000
+   ]
+  },
+  {
+   "id": "y",
+   "type": "linear",
+   "title": "TRANSMITTANCE"
+  }
+ ],
+ "records": [
+  {
+   "label": "TITLE",
+   "value": "Test ester, liquid film",
+   "line": 1
+  },
+  {
+   "label": "JCAMP-DX",
+   "value": "4.24",
+   "line": 2
+  },
+  {
+   "label": "DATA TYPE",
+   "value": "INFRARED SPECTRUM",
+   "line": 3
+  },
+  {
+   "label": "XUNITS",
+   "value": "1/CM",
+   "line": 4
+  },
+  {
+   "label": "YUNITS",
+   "value": "TRANSMITTANCE",
+   "line": 5
+  },
+  {
+   "label": "FIRSTX",
+   "value": "4000",
+   "line": 6
+  },
+  {
+   "label": "LASTX",
+   "value": "1000",
+   "line": 7
+  },
+  {
+   "label": "XFACTOR",
+   "value": "1",
+   "line": 8
+  },
+  {
+   "label": "YFACTOR",
+   "value": "0.0001",
+   "line": 9
+  },
+  {
+   "label": "NPOINTS",
+   "value": "61",
+   "line": 10
+  },
+  {
+   "label": "XYDATA",
+   "value": "(X++(Y..Y))",
+   "line": 11
+  }
+ ]
+}

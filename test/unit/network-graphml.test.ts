@@ -158,7 +158,7 @@ describe("the GraphML reader: keys and data", () => {
   test("a key for another target is not an attribute, and its data is ignored", () => {
     for (const target of ["graph", "port", "hyperedge", "endpoint", "graphml", "other"]) {
       const model = readGraphml(graphml(`<data key="g">t</data><node id="a"><data key="g">x</data></node><edge source="a" target="a"><data key="g">y</data></edge>`, `<key id="g" for="${target}" attr.name="title"/>`));
-      expect([shape(model.nodes), edges(model), model.nodeAttributes, model.edgeAttributes, model.warnings]).toEqual(["0:a", ["0>0 directed"], [], [], []]);
+      expect([shape(model.nodes), edges(model), model.nodeAttributes, model.edgeAttributes, model.warnings]).toEqual(["0:a", ["0>0 directed"], [], [], ["line 1: the engine ignores the element data (3 in the file)"]]);
     }
   });
 
@@ -270,9 +270,9 @@ describe("the GraphML reader: the ignored kinds", () => {
     expect(caught(() => readGraphml(graphml(`<node id="a">${vendor}${vendor}</node>`, keys))).message).toBe('line 1: the node has two data elements with the key "d6"');
   });
 
-  test("desc, default and a data element of the graph give no warning", () => {
+  test("the reader counts descriptions and ignored data but keeps the node default", () => {
     const model = readGraphml(graphmlFile(`<desc>file</desc><key id="k" for="node"><desc>key</desc><default>1</default></key><data key="k">x</data><graph edgedefault="directed"><desc>graph</desc><data key="k">x</data><node id="a"><desc>node</desc></node><edge source="a" target="a"><desc>edge</desc></edge></graph>`));
-    expect(model.warnings).toEqual([]);
+    expect(model.warnings).toEqual(["line 1: the engine ignores the element desc (5 in the file)", "line 1: the engine ignores the element data (2 in the file)"]);
   });
 
   test("an element of GraphML at a place where the reader does not read it gives a warning with its name", () => {
