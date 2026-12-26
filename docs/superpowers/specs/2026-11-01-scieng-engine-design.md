@@ -386,6 +386,19 @@ The package ships each schema as a JSON Schema file (draft 2020-12). The source 
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
 
+The options of a structure output that change the content:
+
+- The fields have the names and values of the request options. They are optional in version 1.
+  An omitted option gives no new field. An explicit default value stays in the output.
+- For CSV and TSV, `x` and `y` select columns, `type` selects the trace and
+  `header` changes the column names and the first row of data.
+- For Touchstone, `ports` gives the record size, `view` selects the quantity and its unit,
+  and `params` selects the traces. The field `title` already holds the title of a table or Touchstone figure.
+- For GraphML and GEXF, `label` selects the node attribute or the id.
+- For plot, Mermaid and SysML, `lenient` permits the reader to skip an unknown key,
+  construct or statement. Each warning for a skip gives the number of the skip and the total.
+  A warning for a character change or an open block does not count as a skip.
+
 The `graph` schema:
 
 - `directed` is true when the edges have a direction. `name` is the name of the graph, when the source gives one. `diagram` is `class` or `state` for a Mermaid source, and the view for a SysML source and for a Modelica source. `direction` is the rank direction of a Mermaid source. `root` is the part def of a SysML `ibd` view.
