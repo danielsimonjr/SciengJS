@@ -4518,8 +4518,8 @@ of 64 MiB. Before allocation the image stage checks 32 bytes per pixel against `
   The reader checks each segment against its sample count before it writes a pixel.
 - The image outputs are `png`, `webp` and `jpeg`. The option `frame` counts from 1 and defaults to 1.
   The last two outputs also take `quality` and use the browser with the PNG bytes only.
-- The `json` output takes no option. The `dicom` schema permits only the transfer syntax,
-  rows, columns, frame count, photometric interpretation, samples per pixel, bits allocated,
+- The `json` output takes no option. The `dicom` schema gives the transfer syntax,
+  rows, columns, frame count and photometric interpretation. The only other fields are samples per pixel, bits allocated,
   bits stored, pixel representation and planar configuration. No text from other tags is copied.
   No error or warning gives a tag value. The reader opens no path or URL.
   Identifiers in the pixels stay visible. The check reads the same metadata and checks

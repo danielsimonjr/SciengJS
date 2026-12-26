@@ -2194,8 +2194,8 @@ The first window of the file applies, or the full range if the file gives no win
 To change the window, give both `windowCenter` and `windowWidth`. The width must be at least 1.
 The engine uses the DICOM LINEAR rule.
 
-The `json` output gives only the transfer syntax, rows, columns, frame count, photometric
-interpretation, samples per pixel, bits allocated, bits stored, pixel representation and
+The `json` output gives only these fields. It gives the transfer syntax, rows, columns, frame count and photometric
+interpretation. The other fields are samples per pixel, bits allocated, bits stored, pixel representation and
 planar configuration (RGB only). A check verifies the element lengths and all frames.
 The reader makes no network request and gives no tag value in a warning or an error.
 
