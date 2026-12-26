@@ -1,7 +1,8 @@
 /**
- * The reader of ASCII DXF of the design section "DXF". The reader is one loop across the lines of the source, with no
+ * The reader of text and binary DXF of the design section "DXF". The reader is one loop across the lines of the source, with no
  * recursion. It reads the sections HEADER, TABLES, BLOCKS and ENTITIES, and it checks each limit before a layout runs.
  */
+import { atByteOffset, binaryGroups } from "./binary.ts";
 import { inputError, RenderError } from "../errors.ts";
 import { decodeMtext, decodeText } from "./text.ts";
 
@@ -96,6 +97,8 @@ export interface KindCount {
 
 /** One drawing, as the reader gives it. */
 export interface DxfDrawing {
+  /** For binary DXF, each line field holds a zero-based byte offset. */
+  binary?: boolean;
   /** The value of $INSUNITS. 0 means no unit. */
   units: number;
   /** The corners $EXTMIN and $EXTMAX of the header, when the header gives the two. */
@@ -127,13 +130,19 @@ const limitError = (line: number, message: string): RenderError => new RenderErr
  * Makes the record reader of one source. Each call of the result gives the next record, or undefined at the end of
  * the source. A line is read one time. A group with the code 999 is a comment and is in no record.
  */
-export function recordReader(source: string): () => DxfRecord | undefined {
-  if (source.startsWith(BINARY_MARK)) throw new RenderError("E_UNSUPPORTED", "a binary DXF file is not supported; save the drawing as ASCII DXF");
+export function recordReader(source: string | Uint8Array): () => DxfRecord | undefined {
+  const next = typeof source === "string" ? textGroups(source) : binaryGroups(source, MAX_DXF_GROUPS);
+  const read = records(next);
+  return () => atByteOffset(typeof source !== "string", read);
+}
+
+/** Reads a pair of lines for each group of a text source. */
+function textGroups(source: string): () => DxfGroup | undefined {
+  if (source.startsWith(BINARY_MARK)) throw new RenderError("E_UNSUPPORTED", "give a binary DXF file as bytes");
   const end = source.length;
   let at = 0;
   let line = 0;
   let count = 0;
-  let ahead: DxfGroup | undefined;
 
   /** The next line with no line end, or undefined at the end of the source. A last line with no text is no line. */
   const nextLine = (): string | undefined => {
@@ -165,6 +174,12 @@ export function recordReader(source: string): () => DxfRecord | undefined {
     }
   };
 
+  return nextGroup;
+}
+
+/** Groups the fields of an entity after its leading code 0. */
+function records(nextGroup: () => DxfGroup | undefined): () => DxfRecord | undefined {
+  let ahead: DxfGroup | undefined;
   return () => {
     const first = ahead ?? nextGroup();
     ahead = undefined;
@@ -278,10 +293,14 @@ function countKind(counts: Map<string, number>, kind: string): void {
 const kindCounts = (counts: Map<string, number>): KindCount[] => [...counts].map(([kind, count]) => ({ kind, count }));
 
 /**
- * Reads one ASCII DXF source. A fault of the source rejects with E_INPUT and its line, a limit with E_LIMIT, and a
- * binary file with E_UNSUPPORTED. The reader stops at the group 0 EOF and does not read the text after it.
+ * Reads one text or binary DXF source to the first group 0 EOF. A source fault names its line or byte offset.
  */
-export function readDxf(source: string): DxfDrawing {
+export function readDxf(source: string | Uint8Array): DxfDrawing {
+  return atByteOffset(typeof source !== "string", () => readDrawing(source));
+}
+
+/** Reads the same sections and entities for either encoding. */
+function readDrawing(source: string | Uint8Array): DxfDrawing {
   const next = recordReader(source);
   const layers = new Map<string, DxfLayer>();
   const blocks = new Map<string, DxfBlock>();
@@ -296,7 +315,7 @@ export function readDxf(source: string): DxfDrawing {
   let extrusions = 0;
   let shortShapes = 0;
   let flatTexts = 0;
-  let lastLine = 1;
+  let lastLine = typeof source === "string" ? 1 : 22;
 
   /** The next record of a section. The end of the source, a section start and the end mark reject with E_INPUT. */
   const take = (section: string): DxfRecord => {
@@ -514,6 +533,7 @@ export function readDxf(source: string): DxfDrawing {
     warnings.push(`a SPLINE draws as straight lines between its points, so the curve is approximate: ${splines.length} drawn, ${control} through the control points`);
   }
   return {
+    ...(typeof source === "string" ? {} : { binary: true }),
     units,
     ...(extMin !== undefined && extMax !== undefined ? { extents: { min: extMin, max: extMax } } : {}),
     layers,

@@ -1,0 +1,204 @@
+{
+  "mutants": [
+    {
+      "id": "omission-1",
+      "file": "src/xml/omissions.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "if (child.namespace !== root.namespace) continue;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "omission-2",
+      "file": "src/xml/omissions.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "if (child.children.length > 0) visit(child);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "omission-3",
+      "file": "src/xml/omissions.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "(counts.get(name) ?? 0) + 1",
+      "replacement": "1",
+      "equivalent": null
+    },
+    {
+      "id": "omission-4",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "[\"name\", \"link\", \"time\", \"bounds\"]",
+      "replacement": "[\"absent\", \"link\", \"time\", \"bounds\"]",
+      "equivalent": null
+    },
+    {
+      "id": "omission-5",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "[\"name\", \"link\", \"time\", \"bounds\"]",
+      "replacement": "[\"name\", \"link\", \"absent\", \"bounds\"]",
+      "equivalent": null
+    },
+    {
+      "id": "omission-6",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "[\"name\", \"link\", \"time\", \"bounds\"]",
+      "replacement": "[\"name\", \"link\", \"time\", \"absent\"]",
+      "equivalent": null
+    },
+    {
+      "id": "omission-7",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "[\"name\", \"link\", \"time\", \"bounds\"]",
+      "replacement": "[\"name\", \"absent\", \"time\", \"bounds\"]",
+      "equivalent": null
+    },
+    {
+      "id": "omission-8",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "parent.local === \"rtept\"",
+      "replacement": "parent.local === \"wpt\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-9",
+      "file": "src/geojson/gpx.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "local === \"extensions\"",
+      "replacement": "local === \"other\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-10",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "tag === \"title\" ||",
+      "replacement": "false ||",
+      "equivalent": null
+    },
+    {
+      "id": "omission-11",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "tag === \"style\" ||",
+      "replacement": "false ||",
+      "equivalent": null
+    },
+    {
+      "id": "omission-12",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "tag === \"script\"))",
+      "replacement": "false))",
+      "equivalent": null
+    },
+    {
+      "id": "omission-13",
+      "file": "src/html/convert.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "child.namespaceURI === XHTML_NS && (tag",
+      "replacement": "(tag",
+      "equivalent": null
+    },
+    {
+      "id": "omission-14",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "normals++;",
+      "replacement": "normals += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "omission-15",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "attributes++;",
+      "replacement": "attributes += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "omission-16",
+      "file": "src/mesh/read-stl.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "bytes.subarray(0, HEADER_BYTES)",
+      "replacement": "bytes.subarray(0, HEADER_BYTES - 1)",
+      "equivalent": null
+    },
+    {
+      "id": "omission-17",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "local === \"documentation\"",
+      "replacement": "local === \"absent\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-18",
+      "file": "src/bpmn/model.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "local === \"extensionElements\"",
+      "replacement": "local === \"absent\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-19",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "if (child.local === \"script\"",
+      "replacement": "if (child.local === \"absent\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-20",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "if (child.local === \"datamodel\"",
+      "replacement": "if (child.local === \"absent\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-21",
+      "file": "src/scxml/model.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "if (child.local === \"onentry\"",
+      "replacement": "if (child.local === \"absent\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-22",
+      "file": "src/dmn/model.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "local === \"description\"",
+      "replacement": "local === \"absent\"",
+      "equivalent": null
+    },
+    {
+      "id": "omission-23",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "child !== value || classes.length === 0",
+      "replacement": "child !== value",
+      "equivalent": null
+    },
+    {
+      "id": "omission-24",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "else builder.ignore(`the element",
+      "replacement": "else if (child.local !== \"desc\") builder.ignore(`the element",
+      "equivalent": null
+    },
+    {
+      "id": "omission-25",
+      "file": "src/network/graphml.ts",
+      "test": "test/unit/reader-losses.test.ts",
+      "original": "else builder.ignore(`the element",
+      "replacement": "else if (child.local !== \"data\") builder.ignore(`the element",
+      "equivalent": null
+    }
+  ]
+}

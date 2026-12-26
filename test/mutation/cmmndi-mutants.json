@@ -1,0 +1,76 @@
+{
+  "mutants": [
+    {
+      "id": "cmmndi-0",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "width <= 0",
+      "replacement": "width < 0",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-1",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "if (shapes[key])",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-2",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "line.length < 2",
+      "replacement": "line.length < 1",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-3",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "line.length >= 1000",
+      "replacement": "line.length > 1000",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-4",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "Math.abs(n) > MAX_BPMN_COORDINATE",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-5",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "width > MAX_BPMN_PAGE",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-6",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "x-8",
+      "replacement": "x-7",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-7",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "p.x+\",\"+p.y",
+      "replacement": "p.y+\",\"+p.x",
+      "equivalent": null
+    },
+    {
+      "id": "cmmndi-8",
+      "file": "src/cmmn/di.ts",
+      "test": "test/unit/cmmndi.test.ts",
+      "original": "model.warnings.push",
+      "replacement": "void",
+      "equivalent": null
+    }
+  ]
+}

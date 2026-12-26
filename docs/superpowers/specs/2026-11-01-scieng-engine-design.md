@@ -68,12 +68,13 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `modelica` | the Modelica subset of section "Modelica" | svg, png, pdf, json | graph |
 | `newick` | one Newick tree, see section "Newick" | svg, png, pdf | newick, browser |
 | `newick` | one Newick tree, see section "Newick" | json | newick |
-| `dxf` | one ASCII DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
+| `dxf` | one ASCII or binary DXF drawing, see section "DXF" | svg, png, pdf, json | dxf, browser |
 | `dmn` | the DMN XML subset of section "DMN" | svg, png, pdf | graph |
 | `dmn` | the DMN XML subset of section "DMN" | json, md | dmn |
 | `fits` | a FITS file, see section "FITS" | png, json | fits |
 | `fits` | a table of a FITS file, see section "FITS table" | svg, html | plot |
 | `fits` | a table of a FITS file | pdf | browser |
+| `las` | a LAS tile, see section "LAS point clouds" | html, png, webp, jpeg, glb, json | mesh, browser |
 | `cdf` | a CDF file of version 3, see section "CDF" | svg, png, pdf, html, json | cdf, plot |
 | `graphml`, `gexf` | the GraphML and GEXF subsets of section "GraphML and GEXF" | svg, png | graph |
 | `graphml`, `gexf` | the same sources | pdf | browser |
@@ -107,13 +108,13 @@ export type InputType =
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "las" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
 
 export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
 
 export interface RenderRequest {
   type: InputType;
-  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits and cdf
+  source: string | Uint8Array;   // text for text formats, bytes for step, iges, brep, stl, glb, 3mf, usdz, fits, cdf and las
   format: OutputFormat;
   options?: RenderOptions;       // per-type options, typed per InputType
 }
@@ -277,6 +278,7 @@ A reader stops at its first fault, or it continues to the error limit. This tabl
 | `stl`, `glb`, `obj`, `3mf` | None. Only the reader of the file finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `usda`, `usdz` | The USD text reader, with the checks of each mesh. For `usdz`, the archive reader runs first. The check draws nothing. | One. The reader stops at the first fault. | A fault of an output, for example a mesh that is not a closed solid for `dxf`. |
 | `fits` | The header reader, with the size check of each data unit. The reader reads no pixel. | One. The reader stops at the first fault. | A fault of an option, for example an `hdu` or a column name. A fault of a data value of a table. |
+| `las` | The header and record sizes. | One. The reader stops at the first fault. | A fault of a point. |
 | `cdf` | The record reader, with the offset checks and the index of each variable. The reader reads no value. | One. The reader stops at the first fault. | A fault of a plot option, and a fault in compressed data. |
 
 #### Diagnostics of a render
@@ -360,13 +362,13 @@ The output format `json` gives the parsed source as data. A caller reads the nod
 
 The `json` output and the `./schemas/*` exports are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The label stays until the owner removes it, after the universal model decides the future form of the output.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `las`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The thirteen schemas
+#### The fourteen schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
@@ -380,15 +382,29 @@ Each output is one JSON object of one schema. The field `schema` names the schem
 | `records` | `sdf` | `records`, each with its data fields |
 | `waveform` | `vcd` | `timescale`, `scopes`, `variables`, `window` and `signals` |
 | `fits` | `fits` | `units`, see section "FITS structure output" |
+| `las` | `las` | The tile header, see section "LAS point clouds" |
 | `cdf` | `cdf` | `format`, `attributes` and `variables`, see section "CDF structure output" |
 | `map` | `geojson`, `wkt`, `gpx` | `projection`, `bounds`, `features`, `positions` and `geometries` |
 | `decision` | `dmn` | `nodes`, `edges` and `tables`, see section "DMN structure output" |
 | `molecule` | `xyz`, `pdb`, `cif` | `atoms`, `bonds`, `counts`, and the optional `title` and `cell` |
 | `drawing` | `dxf` | `units`, `layers`, `blocks`, `entities`, `skipped` and `bounds` |
 
-The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the thirteen schemas, and the object `STRUCTURE_SCHEMAS` with the thirteen schemas. A test checks one output of each input against its schema file.
+The package ships each schema as a JSON Schema file (draft 2020-12). The source files are in `src/structure/schemas/`, and the build copies them into the output folder. The package exports each file as the subpath `./schemas/<name>.schema.json`. The name is `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `map`, `decision`, `molecule` or `drawing`. The root export has the TypeScript types of the fourteen schemas, and the object `STRUCTURE_SCHEMAS` with the fourteen schemas. A test checks one output of each input against its schema file.
 
 A field named `line` is the one-based source line of the item. A field that the source does not give is absent, never `null`.
+
+The options of a structure output that change the content:
+
+- The fields have the names and values of the request options. They are optional in version 1.
+  An omitted option gives no new field. An explicit default value stays in the output.
+- For CSV and TSV, `x` and `y` select columns, `type` selects the trace and
+  `header` changes the column names and the first row of data.
+- For Touchstone, `ports` gives the record size, `view` selects the quantity and its unit,
+  and `params` selects the traces. The field `title` already holds the title of a table or Touchstone figure.
+- For GraphML and GEXF, `label` selects the node attribute or the id.
+- For plot, Mermaid and SysML, `lenient` permits the reader to skip an unknown key,
+  construct or statement. Each warning for a skip gives the number of the skip and the total.
+  A warning for a character change or an open block does not count as a skip.
 
 The `graph` schema:
 
@@ -520,7 +536,7 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./browser` | the Chrome DevTools Protocol client |
 | `./html` | HTML to Markdown |
 | `./raster` | SVG to PNG through resvg |
-| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `map` or `decision` |
+| `./schemas/<name>.schema.json` | the JSON Schema file of one structure output: `graph`, `sequence`, `plot`, `solid`, `tree`, `records`, `waveform`, `fits`, `cdf`, `las`, `map` or `decision` |
 
 ## Stages
 
@@ -1676,8 +1692,9 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - a second `process` in a file with no collaboration: the engine draws the first process only;
   - a `laneSet` in a sub-process: the engine draws no lane of a sub-process;
   - each kind of element in a process or a sub-process that the table does not list. The warning names the kind, the count and the first line.
+- The mapper gives one warning with a count for each kind of element that it ignores from this list: `documentation`, `extensionElements`.
 - The mapper ignores some elements with no warning, because they have no shape:
-  - `documentation`, `extensionElements`, `incoming`, `outgoing`, `ioSpecification` and `property`;
+  - `incoming`, `outgoing`, `ioSpecification` and `property`;
   - `dataInputAssociation`, `dataOutputAssociation`, `multiInstanceLoopCharacteristics` and `standardLoopCharacteristics`;
   - `conditionExpression`, `script` and each event definition.
 - The mapper ignores each other child of `definitions` with no warning. Examples are `message`, `signal`, `error`, `itemDefinition` and `import`. The engine opens no file that an `import` names.
@@ -1709,7 +1726,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - Each `messageFlow` of the collaboration is a dashed arrow with an open arrowhead and a small circle at its start. Its name is its label.
   - Each end of a message flow is a drawn element of a pool, or a participant. An end at a participant stops at the border of the pool.
   - A message flow does not change the rank of an element in the layout.
-- The mapper gives one warning for each kind of other element in the collaboration, with its count and its first line. The mapper ignores `documentation` and `extensionElements` there.
+- The mapper gives one warning for each kind of other element in the collaboration, with its count and its first line. The count of `documentation` and `extensionElements` includes these elements in the collaboration.
 - Each rejection below gives `E_INPUT` with the line and the column of the element:
   - a `participant` with a `processRef` that names no process of the file;
   - two participants that name one process, and an `id` that two participants share;
@@ -1811,7 +1828,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The default transition of a `history` is an arrow from the history circle to each target.
 - A state that holds an `onentry` element shows the fixed row `entry / ...` below its id. A state that holds an `onexit` element shows the fixed row `exit / ...`.
   - The rows show no text of the file.
-- The mapper ignores these elements and their content with no warning: `onentry`, `onexit`, `datamodel`, `invoke`, `script` and `donedata`.
+- The mapper counts each `datamodel`, each `script` and each `onentry` with content. One warning for each kind gives its count. The mapper ignores `onexit`, `invoke` and `donedata` with no warning.
   - Thus the mapper reads no `script`, `assign`, `send`, `raise`, `log`, `if` and `foreach` element. Their text reaches no output.
 - Each other kind of element in the root or in a state gives one warning. The warning names the kind, the count and the first line.
   - Examples are an element of a tool in another namespace, a `final` in a `parallel` and a `transition` in a `final`.
@@ -1864,7 +1881,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - The owner asked for the feature. That request is the record of the demand.
   - The strict XML reader (section "The XML reader") reads the file. Thus each rejection and each limit of that reader applies.
   - The corpus holds files that the project wrote. The corpus holds no file of a third party, so no licence question applies.
-  - The graph stage sets the layout. The engine does not read the positions of the `CMMNDI` part of the file.
+  - The first `CMMNDiagram` of the first `CMMNDI` gives the layout when it has all positions. Without a diagram, the graph stage sets the layout.
   - The graph stage cannot put a shape on the border of another shape. Thus the diamond of a criterion is the head of its arrow, which touches the border of the element.
   - Each marker is ASCII text, because the raster stage has one font with no symbol glyphs.
   - One stage has one plan item at most. A second plan item of the same stage rejects, because the drawing would show the content of the stage two times.
@@ -1929,7 +1946,7 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
 - The mapper ignores these children of a stage or of the case plan model with no warning: `documentation`, `extensionElements` and `defaultControl`.
 - Each other kind of element in a stage or in the case plan model gives one warning. The warning names the kind, the count and the first line.
   - Examples are a `planningTable`, an `exitCriterion` in a `stage` element and an element of a tool in another namespace.
-- The mapper reads only the first `case` of the root. Thus the `CMMNDI` part of the file gives no warning.
+- The mapper reads only the first `case` of the root. A diagram with only some positions gives one warning and uses the graph stage.
 - The mapper does not read the `definitionRef` of a case file item, and the `processRef`, `caseRef` and `decisionRef` of a task.
   - Such a reference can name an element of another file.
 - The mapper reads no child of a task, a milestone or a listener, except `defaultControl`. Thus no expression of such an element reaches an output.
@@ -1980,7 +1997,10 @@ A dump with no variable that the diagram can show rejects with `E_INPUT`. A faul
   - A criterion of a sentry with no on part is an edge from its element to the same element. Its attribute `onPart` has the value `none`.
   - An id of the file holds no blank, so no id of the file is equal to an id that the engine makes.
 - The check mode runs the XML reader and the mapper with its reference checks. It draws nothing.
-- Left for later: the positions of the `CMMNDI` part. A drawing at the positions of the file needs an own layout and an own SVG writer, because the graph stage sets each position itself.
+- A `CMMNShape` names an item by `cmmnElementRef`. Its `Bounds` give x, y, width and height. Both sizes must be positive.
+- A `CMMNEdge` names an on part or a sentry of one arrow. Each edge has 2 to 1000 points. The diagram has at most 20000 points.
+- The decimal rules of BPMN apply. The largest absolute coordinate is 1000000. Each side of the page is at most 20000 units. An unknown or repeated target gives `E_INPUT`. A number over a limit gives `E_LIMIT`.
+- Each drawn item needs a shape and each arrow needs an edge. The SVG writer uses the bounds and the points. It escapes each label and checks the SVG. Label positions and styles of the diagram have no effect. The graph JSON stays independent of the layout.
 
 ### Modelica
 
@@ -2207,7 +2227,7 @@ The reader rejects each of these sources with `E_INPUT`. Each error has the line
 
 ### DXF
 
-The input type `dxf` draws one 2D drawing from an ASCII DXF text. The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`.
+The input type `dxf` draws one 2D drawing from ASCII DXF text or binary DXF bytes. The outputs are `svg`, `png`, `webp`, `jpeg`, `pdf` and `json`.
 
 The name `dxf` is also an output format of the mesh stage. The two names do not collide, because a pair has an input type and an output format. The pair `dxf` to `dxf` is not in the table.
 
@@ -2226,7 +2246,25 @@ The owner of the project asked for the feature, so the demand is on record. The 
 - The colour index has nine exact colours. Each other index draws black with one warning.
 - A text shows in the font of the engine, not in the font of the file. The writer ignores the alignment groups of a text.
 - A spline draws as straight lines between its points. The render gives one warning that the curve is approximate.
-- Binary DXF, DWG, dimensions, hatches, 3D entities, line types and attributes are out of scope.
+- DWG, dimensions, hatches, 3D entities, line types and attributes are out of scope.
+
+#### Binary DXF source
+
+The binary source is a `Uint8Array`. Its first 22 bytes are `AutoCAD Binary DXF` and CR, LF, SUB and NUL.
+The first record starts with code 0. In R12 and earlier, a code is one byte. A code of 255 introduces
+a two-byte code. In R13 and later, each code is two bytes. The second byte of the first code is zero
+only for the two-byte form. The reader uses this difference because the version group comes later.
+Numbers are little-endian. The reader checks each value against the bytes that remain.
+
+- Codes 10–59, 110–149, 210–239, 460–469 and 1010–1059 give finite 64-bit floating-point numbers.
+- Codes 60–79, 170–179, 270–289, 370–389, 400–409 and 1060–1070 give signed 16-bit integers.
+- Codes 90–99, 420–429, 440–459 and 1071 give signed 32-bit integers. Codes 160–169 give signed 64-bit integers.
+- Codes 290–299 give a boolean byte. Codes 310–319 and 1004 give a byte count and that many bytes.
+- Text and handle codes give a string with a final NUL. The limit before the NUL is 16384 bytes.
+  Text is UTF-8 for R2007 and later. Earlier versions use Windows-1252. Other code pages are out of scope.
+- An unknown code rejects. The group and drawing limits of the text form apply.
+- A diagnostic of a binary source fault has a zero-based `byteOffset` in place of a line.
+  The message names the byte too. A binary marker in a string rejects: give the file bytes.
 
 #### DXF source
 
@@ -2389,7 +2427,8 @@ A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPOR
   - a `DMNDI` element: the engine does not use the positions of the file;
   - a decision whose logic is not a decision table, for example a `literalExpression`. The warning names the kind, the count and the first line;
   - each other kind of child of `definitions` in the namespace of the root that the lists do not name. The warning names the kind, the count and the first line.
-- The mapper ignores these children of `definitions` with no warning: `description`, `extensionElements`, `import`, `itemDefinition`, `elementCollection`, `performanceIndicator` and `organizationUnit`. The engine opens no file that an `import` names.
+- One warning gives the count of the `description` elements that the mapper ignores in the file.
+- The mapper ignores these children of `definitions` with no warning: `extensionElements`, `import`, `itemDefinition`, `elementCollection`, `performanceIndicator` and `organizationUnit`. The engine opens no file that an `import` names.
 - The mapper ignores each element of another namespace with no warning, apart from `DMNDI`.
 - Each name of the file goes through the DOT escape (`escapeDot`) into a quoted DOT string, as in the BPMN stage. The DOT identifiers are numbers of the engine, never text of the file.
 
@@ -2690,7 +2729,7 @@ A source that starts with the text `AutoCAD Binary DXF` rejects with `E_UNSUPPOR
   - a `hyperedge`;
   - a `port`, and an edge end that names a port with `sourceport` or `targetport`;
   - an element of another namespace, for example the shapes and the positions of yEd in the prefix `y:`. A `data` element that holds such an element has no value;
-  - each other element of the GraphML namespace that the table does not list, except `desc`. An example is `locator`. The engine opens no file that a `locator` names.
+  - each other element of the GraphML namespace that the table does not list, including `desc`. The reader also reports each `data` and `default` outside the attributes of nodes and edges. An example is `locator`. The engine opens no file that a `locator` names.
 
 #### The GEXF subset
 
@@ -2967,6 +3006,7 @@ The type `gpx` reads a GPX 1.1 document. The strict XML reader reads the text. T
 
 - The root element is `gpx` in the namespace `http://www.topografix.com/GPX/1/1`. Another root rejects with `E_INPUT`.
 - A root `gpx` in the namespace `http://www.topografix.com/GPX/1/0` rejects with `E_UNSUPPORTED`.
+- One warning for each kind gives the count of the ignored elements `name`, `link`, `time` and `bounds` of `metadata`. The mapper also counts the names of route points and each `extensions` element.
 - The mapper reads the elements `wpt`, `rte`, `rtept`, `trk`, `trkseg`, `trkpt` and `name` of the GPX namespace. The mapper ignores each other element and each other attribute, with no fault.
 - A `wpt` child of the root gives one feature with one point. The count is one `Point`.
 - A `rte` child of the root gives one feature. Its `rtept` children give one line, in their sequence. The count is one `LineString`.
@@ -3200,7 +3240,7 @@ STL:
 - A binary file has a header of 80 bytes, a facet count of 4 bytes and 50 bytes for each facet. The numbers are little-endian.
 - The reader first reads the file as binary. A file is binary when its length is exactly 84 bytes plus 50 bytes for each facet of its count. The reader does not trust the first word, because the header of a binary file can start with `solid`.
 - A file that is not binary and starts with the word `solid` is ASCII. Blanks before the word are permitted. Any other file rejects with `E_INPUT`, and the message gives the byte length and the facet count.
-- The reader ignores the header and the attribute word of each facet of a binary file. The mesh has the name `model`.
+- The reader ignores the header and the attribute word of each facet of a binary file. The mesh has the name `model`. One warning for each kind gives the count of headers, normals and attribute words that have a nonzero value.
 - An ASCII file holds one or more solids. Each solid is one mesh, with the name of the solid, or `model` when the solid has no name. A name keeps its first 256 characters.
 - The ASCII grammar of a solid is `solid` and a name, then the facets, then `endsolid`. A facet is `facet normal` and three numbers, `outer loop`, three `vertex` lines of three numbers each, `endloop` and `endfacet`. The key words are read without regard to the case of the letters.
 - An ASCII number is a decimal number with an optional sign, fraction and exponent. Any other token, such as `nan`, `inf` or a hexadecimal number, rejects with `E_INPUT`.
@@ -4005,6 +4045,8 @@ Each layout of this section is not verified against the specification text. Each
 
 ### HTML
 
+The Markdown converter counts the HTML elements `title`, `style` and `script` that it ignores. One warning for each kind gives the count. The converter runs no script.
+
 - HTML to PNG and HTML to PDF use the browser stage, with the network block of that stage.
 - HTML to PNG takes the options `width`, `height` and `scale`, and the option `selector`. The option `selector` is a CSS selector of 1 to 512 characters. The PNG then shows the box of the first element that matches the selector, at the device scale `scale`, and not the page.
   - `width` and `height` are whole numbers from 1 to 16384. `scale` is a number above 0 and not more than 8. `width` times `scale` and `height` times `scale`, each rounded, must be at least 1, so that the png has a pixel. A value outside these ranges rejects with `E_INPUT` before the browser starts, and the message names the option.
@@ -4499,3 +4541,43 @@ The engine is not a sandbox for a hostile process. The worker limits stop a runa
 ## Licence
 
 The engine and the adapter are MIT. The borrowed engines, the TeX packages and the fonts keep their licences, listed in "Stages" and "tex". No part with the GPL as its only licence is in the engine package or in a TeX bundle.
+
+### PLY files
+
+The `ply` input takes bytes. The header of PLY 1.0 gives the order of the elements and their properties.
+The reader accepts ASCII and binary data in both byte orders. It reads the vertex positions (x, y, z),
+optional normals (nx, ny, nz) and optional RGB colours (red, green, blue as unsigned bytes).
+It checks each face index and makes a fan of triangles from each polygon. Other properties and
+elements give a warning. The reader opens no file and makes no network request.
+
+The header limit is 64 KiB, with at most 64 elements and 256 properties per element.
+The limit of vertices and the separate limit of triangles are each `maxCadFacets`.
+Each list has at most 65536 items. Before allocation the reader checks the minimum data size
+and the memory limit. The worker time and input byte limits apply. No list can hold another list.
+
+A mesh goes to `glb`, `html`, `png`, `webp`, `jpeg`, `stl`, `svg` and `pdf` with the options of the
+same 3MF pair. A file with no faces is a point cloud. It goes to `glb`, `html` and `png`.
+A point cloud has a glTF POINTS primitive with no indices. For both kinds of geometry, glTF
+uses COLOR_0 with linear RGB values. The viewer draws each point at a fixed pixel size.
+The `json` output of both kinds gives the counts of the elements and the triangle count.
+The check reads the complete file. The check and `json` take no options.
+
+### LAS point clouds
+
+The input type `las` takes bytes of a small tile. The limits of the source and the worker apply.
+The reader accepts LAS 1.2 to 1.4, point formats 0 to 3, and formats 6 to 8 of LAS 1.4.
+It rejects compression, waveform formats and an empty cloud. It checks the header and record
+boundaries before it reads points. It skips the contents of variable length records.
+The reader does not interpret the coordinate system.
+
+- The check and the `json` output read the header and check the file layout. The `las`
+  schema gives the version of LAS, point format, record size, count, offset of the point data,
+  scale, coordinate offset and bounds. It takes no option.
+- The `glb` output and the viewer of `html`, `png`, `webp` and `jpeg` use points.
+  A point has the coordinates of the file after scale and offset. The image options of STL apply.
+- The option `maxPoints` is a whole number from 1 to 1000000. The default is 100000.
+  For N points and a limit M, read point zero and then each ceil(N/M) points.
+  The reader warns of a reduction. It checks the memory for positions and colours before allocation.
+- The option `color` is `class` (default), `elevation` or `rgb`.
+  The first gives a fixed colour per class. Elevation goes from blue to red over the Z bounds.
+  The last needs the stored colour of format 2, 3, 7 or 8.

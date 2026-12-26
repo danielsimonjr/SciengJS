@@ -172,8 +172,8 @@
       "id": "ne-22",
       "file": "src/html/convert.ts",
       "test": "test/unit/nesting-scan.test.ts",
-      "original": "  prescanHtmlDepth(html);\n  const document = parse(html);\n  checkHtmlDepth(document);",
-      "replacement": "  const document = parse(html);\n  checkHtmlDepth(document);",
+      "original": "  prescanHtmlDepth(html);\n  const document = parse(html);\n  const warnings: string[] = [];\n  checkHtmlDepth(document, warnings);",
+      "replacement": "  const document = parse(html);\n  const warnings: string[] = [];\n  checkHtmlDepth(document, warnings);",
       "equivalent": null
     },
     {

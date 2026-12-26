@@ -1,5 +1,4 @@
 import { readScale, svgDocumentToPng } from "../graph/backend-png.ts";
-import { sourceText } from "../graph/text.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { readDxfPage, renderDxfSvg } from "./render.ts";
 
@@ -9,7 +8,7 @@ import { readDxfPage, renderDxfSvg } from "./render.ts";
  */
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const scale = readScale(request.options);
-  const result = renderDxfSvg(sourceText(request.source), readDxfPage(request.options));
+  const result = renderDxfSvg(request.source, readDxfPage(request.options));
   const png = await svgDocumentToPng(result.svg, request, scale);
   return { bytes: png.bytes, warnings: [...result.warnings, ...(png.warnings ?? [])] };
 }

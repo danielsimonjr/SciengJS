@@ -1,4 +1,4 @@
-import { addWarning } from "../diagnostics.ts";
+import { addSkip } from "../diagnostics.ts";
 import { inputError, type RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { tokenize, type Token } from "./tokens.ts";
@@ -352,7 +352,7 @@ class Parser {
         if (depth === 0) break;
       } else if (token.value === ";" && depth === 0) break;
     }
-    addWarning(this.model.warnings, `line ${start.line}: skipped the unsupported statement "${start.value}"`);
+    addSkip(this.model.warnings, `line ${start.line}: skipped the unsupported statement "${start.value}"`);
   }
 
   private base(): string | undefined {
