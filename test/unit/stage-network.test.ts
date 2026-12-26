@@ -103,6 +103,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   obj: () => text("obj/quads-groups.obj"),
   "3mf": () => bytes("3mf/assembly-inch.3mf"),
   usda: () => text("usda/nested-transforms.usda"),
+  usdc: () => bytes("usdc/box-quads.usdc"),
   usdz: () => bytes("usdz/with-texture.usdz"),
   fits: () => bytes("fits/tables.fits"),
   cdf: () => bytes("cdf/scalar.cdf"),

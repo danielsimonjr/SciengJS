@@ -5,7 +5,7 @@
  */
 import { RenderError, inputError } from "../errors.ts";
 import { MESH_NAME_MAX, type CadFace, type CadMesh } from "./read.ts";
-import { parseUsda, type UsdaMesh, type UsdaPosition, type UsdaPrim } from "./usda-parse.ts";
+import { parseUsda, type UsdaLayer, type UsdaMesh, type UsdaPosition, type UsdaPrim } from "./usda-parse.ts";
 
 /** The meshes of one USD text and the warnings of the reader. */
 export interface UsdaResult {
@@ -285,7 +285,11 @@ function counted(count: number, singular: string, plural: string): string {
  * read: asset paths, skipped prim types, subdivision surfaces, faces that are not convex and colours of other forms.
  */
 export function readUsda(text: string, maxFacets: number, maxTokens?: number): UsdaResult {
-  const layer = parseUsda(text, maxFacets, maxTokens);
+  return buildUsdMeshes(parseUsda(text, maxFacets, maxTokens), maxFacets);
+}
+
+/** Converts the prims of either USD encoding to the mesh stage in the same frame. */
+export function buildUsdMeshes(layer: UsdaLayer, maxFacets: number): UsdaResult {
   const unit = layer.metersPerUnit * MM_PER_METER;
   const scale: Matrix = [unit, 0, 0, 0, 0, unit, 0, 0, 0, 0, unit, 0, 0, 0, 0, 1];
   const stage = layer.upAxis === "Y" ? multiply(scale, Y_UP_TO_Z_UP) : scale;

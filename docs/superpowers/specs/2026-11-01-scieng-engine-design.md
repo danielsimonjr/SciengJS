@@ -3267,19 +3267,19 @@ Issue 253 records the demand for the binary form. The `usdc` input takes bytes a
 options of `usda`. A check runs the reader. The reader accepts the compressed crate layout of versions
 0.7 and 0.8. The reference is the OpenUSD source in `pxr/usd/sdf`, in particular `crateFile.cpp`,
 `crateDataTypes.h` and `integerCoding.cpp`. The engine has its own implementation. The tests use files
-from the OpenUSD writer. The tests cover version 0.8. The 0.7 layout is not independently verified.
+from the OpenUSD writer. The tests cover version 0.7 and version 0.8.
 
 The layer has the signature `PXR-USDC` and a little-endian table offset.
 The reader checks the range and separation of each section before decompression.
 The six tables are TOKENS, STRINGS, FIELDS, FIELDSETS, PATHS and SPECS.
 A single LZ4 block holds compressed data. An integer stream has a common difference,
 two bits per code and the signed differences. A code can select the common value or one, two or four bytes.
-The reader accepts the numeric arrays of mesh points, faces and colours, the stage scale and axis,
-visibility, orientation and the transform operations of a text layer. Composition and time samples reject.
+The reader accepts the numeric arrays of mesh points, faces and colours.
+The stage scale, axis, visibility, orientation and transforms have the rules of the text form. Composition and time samples reject.
 The mesh builder of the text form uses the result. The reader never opens a path.
 
-Limits: 64 sections, 262144 entries per table, 8 MiB of token bytes, 64 MiB per decoded block,
-128 MiB of decoded data in total and 128 levels of paths. The facet limits of the text form apply.
+The limits are 64 sections, 262144 entries per table, 8 MiB of token bytes and 128 levels of paths.
+The decoded data cannot exceed 64 MiB per block and 128 MiB in total. The facet limits of the text form apply.
 
 #### USD input pairs, options and limits
 

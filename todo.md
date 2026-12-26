@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Binary USD (issue 253). The reader accepts a crate or a package with a binary root.
+- five-axis (binary USD). Speed: one pass over the tables. Stability: checks of all section ranges before decompression. Reliability: OpenUSD files match the text meshes. Security: each copy has a byte limit. Maintainability: both layer forms use the same mesh builder.
+
 - [x] Warnings for omitted content (issue 281). GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML give counts for content that the reader ignores.
 - five-axis (omitted content). Speed: the HTML and STL readers count in the same pass. Stability: assertions kill the 25 mutants of the new checks. Reliability: the corpus keeps the warnings of each file. Security: a script gives a count and no source text. Maintainability: four readers share one walk of the XML elements.
 
