@@ -2137,7 +2137,13 @@ The options of an image:
 - A file is at most `maxSourceBytes` (10 megabytes by default), as each source is. A large survey image is over that limit, and is thus out of reach for now.
 - An image of more than 67108864 pixels rejects with `E_LIMIT`. So does a side of more than 65535 pixels, and a work memory over `maxMemoryMb`.
 - The reader checks the size of each data unit against the size of the file before it makes an array. A file that declares more data than it holds rejects with `E_INPUT`.
-- An image with the tile compression convention rejects with `E_UNSUPPORTED`. Most survey archives give such files. Decompress the file first, for example with `funpack`.
+- A tile image in a binary table uses the same image options. The reader supports `GZIP_1`, `GZIP_2` and `RICE_1`.
+  The Rice reader accepts samples of 1, 2 or 4 bytes, in blocks of 16 or 32 pixels.
+  Quantized images use `ZSCALE`, `ZZERO` and the dither method of `ZQUANTIZ`.
+  The reader checks the P and Q heap descriptors before it reads the selected plane.
+  The limits are 1000000 tiles and 16 MiB of decoded data per tile.
+  A JSON render gives the original binary table header. A check verifies the tile layout without inflation.
+  The reader rejects `HCOMPRESS_1`, `PLIO_1` and separate null masks.
 - Random groups also reject with `E_UNSUPPORTED`.
 - `check` reads the headers, the size of each data unit and the keywords of each table. It reads no data value, and it gives the first fault.
 
@@ -2262,7 +2268,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | HTML to PNG, PDF and Markdown | html, browser | PNG and PDF: released in 0.3.0; Markdown: released in 0.6.0 |
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
-| Binary formats: binary DXF, PLY, FITS tile compression, CDF version 2, netCDF classic, DICOM, LAS, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 30 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#246](https://github.com/danielsimonjr/sciengjs/issues/246) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
+| Binary formats: binary DXF, PLY, CDF version 2, netCDF classic, DICOM, LAS, `usdc`, HDF5 and netCDF-4 | — | planned: ranks 30 to 38 of the [roadmap file](docs/ROADMAP.md), issues [#246](https://github.com/danielsimonjr/sciengjs/issues/246) to [#254](https://github.com/danielsimonjr/sciengjs/issues/254) |
 | 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | planned: ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
 | Universal model: one model of the input types, as the hub of the engine | each stage | research first, then six build phases: ranks 42 to 48 of the [roadmap file](docs/ROADMAP.md), umbrella issue [#276](https://github.com/danielsimonjr/sciengjs/issues/276) |
 

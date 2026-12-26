@@ -1,3 +1,5 @@
+import { isTileImage } from "./table.ts";
+import { readTiles, tileAxes } from "./tiles.ts";
 import { RenderError } from "../errors.ts";
 import { findCard, type FitsFile, type FitsUnit } from "./reader.ts";
 
@@ -33,7 +35,8 @@ export interface ChoiceOptions {
 /** Why a unit is not an image that the stage draws, or undefined when the stage draws it. */
 function refusal(unit: FitsUnit): RenderError | undefined {
   if (unit.kind === "bintable" && findCard(unit.cards, "ZIMAGE")?.value === true) {
-    return new RenderError("E_UNSUPPORTED", `unit ${unit.index} holds a tile-compressed image; the engine does not read the tile compression convention`);
+    if (findCard(unit.cards, "ZNAXIS")) return undefined;
+    return new RenderError("E_UNSUPPORTED", `unit ${unit.index} holds a tile-compressed image without ZNAXIS`);
   }
   if (unit.kind === "groups") return new RenderError("E_UNSUPPORTED", `unit ${unit.index} holds random groups; the engine draws no random groups`);
   if (unit.kind !== "image") return new RenderError("E_INPUT", `unit ${unit.index} is a ${unit.kind} unit, not an image`);
@@ -66,11 +69,11 @@ function chooseUnit(file: FitsFile, hdu: number | undefined): FitsUnit {
  * Chooses the image of a render. The option hdu names the unit. Without it, the image is the first unit with two or
  * three axes and no axis of length 0. The option plane names the plane of a cube, from 1. Without it, the plane is 1,
  * and a cube of more than one plane gives a warning. A unit that is no such image rejects with E_INPUT. A
- * tile-compressed image and random groups reject with E_UNSUPPORTED.
+ * tile-compressed image needs ZNAXIS and random groups reject with E_UNSUPPORTED.
  */
 export function chooseImage(file: FitsFile, options: ChoiceOptions): ImageChoice {
   const unit = chooseUnit(file, options.hdu);
-  const [width, height, depth] = unit.axes as [number, number, number | undefined];
+  const [width, height, depth] = (isTileImage(unit) ? tileAxes(unit) : unit.axes) as [number, number, number | undefined];
   const planes = depth ?? 1;
   const warnings: string[] = [];
   if (options.plane !== undefined) {
@@ -86,14 +89,14 @@ export function chooseImage(file: FitsFile, options: ChoiceOptions): ImageChoice
  * Checks the size of an image before an array of its pixels exists. More than MAX_PIXELS pixels, a side of more than
  * MAX_SIDE pixels, and a work memory over maxMemoryMb megabytes reject with E_LIMIT.
  */
-export function checkImageMemory(width: number, height: number, maxMemoryMb: number): void {
+export function checkImageMemory(width: number, height: number, maxMemoryMb: number, scratch = 0): void {
   if (width * height > MAX_PIXELS) {
     throw new RenderError("E_LIMIT", `the image has ${width} by ${height} pixels; the limit is ${MAX_PIXELS} pixels`);
   }
   if (width > MAX_SIDE || height > MAX_SIDE) {
     throw new RenderError("E_LIMIT", `the image has ${width} by ${height} pixels; the limit of a side is ${MAX_SIDE} pixels`);
   }
-  const need = width * height * WORK_BYTES_PER_PIXEL;
+  const need = width * height * WORK_BYTES_PER_PIXEL + scratch;
   const limit = Math.floor(maxMemoryMb * 1048576);
   if (need > limit) {
     throw new RenderError("E_LIMIT", `the image of ${width} by ${height} pixels needs ${need} bytes of work memory; the limit of maxMemoryMb is ${limit} bytes`);
@@ -133,6 +136,7 @@ export interface PlaneValues {
  */
 export function readPlane(bytes: Uint8Array, choice: ImageChoice): PlaneValues {
   const { unit, width, height } = choice;
+  if (isTileImage(unit)) return readTiles(bytes, unit, choice.plane, GETTERS);
   const size = Math.abs(unit.bitpix) / 8;
   const count = width * height;
   const view = new DataView(bytes.buffer, bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);

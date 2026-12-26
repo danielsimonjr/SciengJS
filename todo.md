@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Compressed FITS tiles (issue 248). Read Gzip and Rice tiles of images and cubes.
+- five-axis (FITS tiles). Speed: decode only the tiles of the selected plane. Stability: use the fixed random sequence of FITS. Reliability: compare decoded values with CFITSIO. Security: check each heap offset and limit the size of inflation. Maintainability: use the existing table and image code.
+
 - [x] Warnings for omitted content (issue 281). GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML give counts for content that the reader ignores.
 - five-axis (omitted content). Speed: the HTML and STL readers count in the same pass. Stability: assertions kill the 25 mutants of the new checks. Reliability: the corpus keeps the warnings of each file. Security: a script gives a count and no source text. Maintainability: four readers share one walk of the XML elements.
 
