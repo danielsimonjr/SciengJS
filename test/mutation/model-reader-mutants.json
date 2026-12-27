@@ -167,6 +167,46 @@
       "original": "matrix = multiply(matrix,placement(node,target,index))",
       "replacement": "matrix = placement(node,target,index)",
       "equivalent": null
+    },
+    {
+      "id": "model-reader-22",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "Math.min(cap,n*bytes)",
+      "replacement": "Math.min(cap,bytes)",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-23",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "if (def?.open) sourceBytes",
+      "replacement": "if (false) sourceBytes",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-24",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "sourceBytes += contentBytes(value);\n      }\n      if (node.derived",
+      "replacement": "sourceBytes += 0;\n      }\n      if (node.derived",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-25",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "bytes += Buffer.byteLength(text(s));",
+      "replacement": "bytes += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-26",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "(props.mediaType === undefined) === (props.inputType === undefined)",
+      "replacement": "false",
+      "equivalent": null
     }
   ]
 }

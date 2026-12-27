@@ -33,6 +33,7 @@ export interface Checked {
   definitions: Map<Element,Element>;
   kinds?: Map<Element,Kind>;
   warnings: string[];
+  contentBytes?: number;
   limits: ModelLimits;
 }
 
@@ -269,6 +270,19 @@ function losses(scope: Scope, warn: (message:string)=>void): void {
   }
 }
 
+// Charge the decoded payload, including strings that live outside the JSON region.
+function contentBytes(value: unknown): number {
+  if (typeof value === "string") return Buffer.byteLength(value);
+  if (!object(value)) return 0;
+  let bytes = typeof value.unitText === "string" ? Buffer.byteLength(value.unitText) : 0;
+  if (typeof value.text === "string") bytes += Buffer.byteLength(value.text);
+  if (value.dtype === "string") {
+    if (Array.isArray(value.values)) for (const s of value.values) bytes += Buffer.byteLength(text(s));
+    if (object(value.chunks) && object(value.chunks.bytes)) bytes += count(value.chunks.bytes.decodedLength);
+  }
+  return bytes;
+}
+
 function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Vocabulary>, binary: boolean) {
   const doc = fields(raw);
   const root = makeScope(doc,registry,limits);
@@ -301,13 +315,18 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
     }
     const children = list(node.children,true);
     const axes = axisScope(children,visit.axes,limits);
+    if (node.key !== undefined) sourceBytes += Buffer.byteLength(text(node.key));
     if (isOpaque) opaque.add(node);
     else {
       if (!kind) invalid("unknown kind");
       checked.kinds!.set(node,kind);
       fields(node,[...common,...(own(extras,type) ?? []),...(kind.definition ? ["basePoint"] : [])]);
       if (visit.parent && !visit.parent.kind?.children?.includes(type) && !["core:axis","core:view","core:comment","core:error","core:unlowered","core:opaque"].includes(type)) invalid("child kind not permitted");
-      if (node.key !== undefined) sourceBytes += Buffer.byteLength(text(node.key));
+      if (type === "core:opaque") {
+        const props = fields(node.props);
+        if ((props.mediaType === undefined) === (props.inputType === undefined) ||
+            (props.chunk === undefined) === (props.text === undefined)) invalid("ambiguous opaque content");
+      }
       if (node.position !== undefined) position(node.position);
       if (type === "core:axis") checkAxis(fields(node.props), limits, scope.units);
       if (type === "core:table" || type === "data:table") checkTable(node.props, children);
@@ -318,16 +337,18 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
       }
       if (node.props !== undefined) for (const [key,value] of Object.entries(fields(node.props))) {
         if (!validFixedName(key)) invalid("invalid property name");
-        if (typeof value === "string") sourceBytes += Buffer.byteLength(value);
         const spec = own(kind.props,key);
         if (visit.owner && kind.byUse?.includes(key) && object(value) && value.byUse === true) {
           fields(value,["byUse"]);
         } else checkValue(value,spec,axes,limits,binary,scope);
+        if (spec !== "ref" && !(type === "core:opaque" && key !== "text")) sourceBytes += contentBytes(value);
       }
       if (node.data !== undefined) for (const [key,value] of Object.entries(fields(node.data))) {
         const [def,name] = binding(key,scope);
         if (!(def?.open ? validOpenName(name) : validFixedName(name))) invalid("invalid data name");
         if (def) checkValue(value,own(def.data,name) ?? def.open,axes,limits,binary,scope);
+        if (def?.open) sourceBytes += Buffer.byteLength(name);
+        sourceBytes += contentBytes(value);
       }
       if (node.derived !== undefined && node.derived !== true) {
         for (const name of list(node.derived)) if (!Object.hasOwn(node.props ?? {},text(name))) invalid("unknown derived field");
@@ -340,8 +361,8 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
         scopes.push(nested);
         visits.push({value:node.root,level:node,scope:nested,depth:1,embeds:visit.embeds+1});
       }
-      if (sourceBytes > limits.maxSourceBytes) throw limitError("maxSourceBytes","model source too large");
     }
+    if (sourceBytes > limits.maxSourceBytes) throw limitError("maxSourceBytes","model source too large");
     for (const child of children) visits.push({value:child,scope,level,depth:depth+1,parent:entry,owner:kind?.definition ? node : visit.owner,axes,embeds:visit.embeds,opaque:isOpaque});
     let previous = -1;
     const earlier = new Set<string>();
@@ -372,6 +393,7 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
     losses(scope,warn);
   }
   if (omitted) checked.warnings.push("and " + omitted + " more");
+  checked.contentBytes = sourceBytes;
   checkExpansion(checked);
   return {checked,opaque};
 }

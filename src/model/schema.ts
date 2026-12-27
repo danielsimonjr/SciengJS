@@ -104,6 +104,10 @@ export function modelSchema(registry: Record<string,Vocabulary> = {}): Schema {
           ref: ref("link"), role: { enum: kind.relation.roles }, port: str, props: { type: "object" }, path: list(ref("link")),
         }, ["ref","role"]));
       } else properties.ends = { not: {} };
+      if (type === "core:opaque") {
+        required.push("props");
+        properties.props = { oneOf: [object({mediaType:str,text:str},["mediaType","text"]),object({inputType:str,text:str},["inputType","text"])] };
+      }
       if (type === "core:embed") required.push("root","scieng","source");
       variants.push({ properties, required });
     }

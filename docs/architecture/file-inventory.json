@@ -1874,7 +1874,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 416
+      "loc": 421
     },
     {
       "file": "src/model/digest.ts",
@@ -1888,7 +1888,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 204
+      "loc": 251
     },
     {
       "file": "src/model/fields.ts",
@@ -1937,14 +1937,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 407
+      "loc": 429
     },
     {
       "file": "src/model/schema.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 138
+      "loc": 142
     },
     {
       "file": "src/model/vocabulary.ts",
@@ -3540,7 +3540,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 155
+      "loc": 170
     },
     {
       "file": "test/model/deep.ts",
@@ -3624,7 +3624,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 107
+      "loc": 136
     },
     {
       "file": "test/model/vectors.test.ts",
@@ -6074,7 +6074,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 203
+      "loc": 233
     },
     {
       "file": "test/unit/model-inventory.test.ts",

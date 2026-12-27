@@ -201,3 +201,33 @@ for (const { name, hex, error } of records) {
     else expect([...readModelContainer(bytes).chunks.values()][0]).toEqual(new Uint8Array([45, 1, 17, 0]));
   });
 }
+
+test("a core opaque chunk must name a checked byte range", () => {
+  const scieng = { version: "0.1", minVersion: "0.1" };
+  const ref = {};
+  const model = { scieng, root: { type: "core:opaque", props: { mediaType: "application/octet-stream", chunk: ref } } };
+  const malformed = writeContainer(model, new Map(), limits, text => ({ model: JSON.parse(text), uses: new Map() }));
+  expect(() => readModelContainer(malformed)).toThrow(inputError);
+  const input = Buffer.from(pack(model, [[ref, [4, 5, 6]]]));
+  const result = readModelContainer(input);
+  expect(result.chunks.get(result.model.root.props!.chunk as object)).toEqual(Uint8Array.of(4, 5, 6));
+  expect(result.chargedBytes).toBe(input.length);
+  const wrongSize = Buffer.from(input);
+  wrongSize.write("4", wrongSize.indexOf('"decodedLength":') + 16);
+  expect(() => readModelContainer(wrongSize)).toThrow(inputError);
+  input[input.length - 64] ^= 1;
+  expect(() => readModelContainer(input)).toThrow(inputError);
+});
+
+test("an opaque child of an unknown optional kind needs only physical checks", () => {
+  const ref = {};
+  const scieng = { version: "0.1", minVersion: "0.1" };
+  const child = { type: "core:opaque", props: { mediaType: "application/octet-stream", chunk: ref } };
+  const model = { scieng, vocabularies: { x: { ...scieng, id: "org.example.x", required: false } },
+    root: { type: "x:opaque", children: [child] } };
+  const input = Buffer.from(pack(model, [[ref, [7]]]));
+  input[input.length - 64] ^= 1;
+  expect(readModelContainer(input).chunks.size).toBe(0);
+  input.write("999", input.indexOf('"offset":') + 9);
+  expect(() => readModelContainer(input)).toThrow(inputError);
+});

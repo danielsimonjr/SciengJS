@@ -105,3 +105,32 @@ test("each path hop places the definition that contains the next target", () => 
   expect(()=>route("pin",["outside"])).toThrow(expect.objectContaining({code:"E_INPUT"}));
   expect(()=>route("pin",["instance"],"imaginary")).toThrow(expect.objectContaining({code:"E_INPUT"}));
 });
+
+test("content budget counts open names, text, string values and unit text in UTF-8", () => {
+  const values = {dtype:"string",shape:[2],dims:["_n"],values:["é","abc"],unitText:"a"};
+  const node = {...a,key:"é",props:{members:values},data:{"extra:é":"xyz"}};
+  const text = doc([node],{vocabularies:{graph,extra:{...graph,id:"extra"}}});
+  const registry = {extra:{name:"extra",kinds:{},open:"text"}};
+  // key 2 + values 5 + unit text 1 + open name 2 + data text 3
+  expect(()=>readModel(text,{maxSourceBytes:13},registry)).not.toThrow();
+  expect(()=>readModel(text,{maxSourceBytes:12},registry)).toThrow(expect.objectContaining({code:"E_LIMIT",limit:"maxSourceBytes"}));
+  expect(()=>readModel(doc([{...a,id:"long_identifier"}]),{maxSourceBytes:1})).not.toThrow();
+});
+
+test("opaque content needs one type and one representation", () => {
+  const opaque = (props:unknown) => readModel(doc([],{root:{type:"core:opaque",props}}));
+  expect(()=>opaque({mediaType:"text/plain",text:"example"})).not.toThrow();
+  for (const props of [{text:"x"},{inputType:"csv"},{inputType:"dot",mediaType:"text/plain",text:"x"}]) {
+    expect(()=>opaque(props)).toThrow(expect.objectContaining({code:"E_INPUT"}));
+  }
+});
+
+test("a flattening writer charges each copy before it allocates any placement", () => {
+  const block = {type:"draw:block",id:"d",children:[{type:"draw:line",props:{x1:1}}]};
+  const use = {type:"core:use",ends:[{ref:"d",role:"definition"}],repeat:[{count:10,step:0,frame:"x"}]};
+  const text = doc([],{vocabularies:{draw:{...graph,id:"draw"}},root:{type:"draw:drawing",children:[block,use]}});
+  const max = Buffer.byteLength(JSON.stringify(block))*10;
+  expect(expandUses(readModel(text,{maxSourceBytes:max}))).toHaveLength(10);
+  const small = readModel(text,{maxSourceBytes:max-1});
+  expect(()=>expandUses(small)).toThrow(expect.objectContaining({limit:"maxSourceBytes"}));
+});

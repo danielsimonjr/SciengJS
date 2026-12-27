@@ -15340,7 +15340,7 @@
         ]
       },
       "src/model/expand.ts": {
-        "description": "Copy the element tree first, then remap links. Data buffers stay shared and read-only.",
+        "description": "One scan per placed definition. Repeated uses multiply the resulting cost.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -15359,6 +15359,12 @@
               "list",
               "object",
               "text"
+            ]
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "streamModelJson"
             ]
           },
           {
@@ -15582,7 +15588,7 @@
         ]
       },
       "src/model/reader.ts": {
-        "description": "reader module",
+        "description": "Charge the decoded payload, including strings that live outside the JSON region.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [

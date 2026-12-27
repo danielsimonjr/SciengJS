@@ -13497,6 +13497,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/model/json.ts",
+            "imports": [
+              "streamModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/model/names.ts",
             "imports": [
               "IdScope"
@@ -44185,7 +44192,7 @@
     "totalTypeScriptFiles": 1084,
     "totalSourceFiles": 1084,
     "totalModules": 3,
-    "totalLinesOfCode": 157148,
+    "totalLinesOfCode": 157300,
     "totalExports": 3248,
     "entryRoots": 405,
     "reachableFiles": 406,

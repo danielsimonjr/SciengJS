@@ -4840,13 +4840,14 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/model/expand.ts` - Copy the element tree first, then remap links. Data buffers stay shared and read-only.
+### `src/model/expand.ts` - One scan per placed definition. Repeated uses multiply the resulting cost.
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `limitError` | Import |
 | `./fields.ts` | `count, fields, invalid, list, object, text` | Import |
+| `./json.ts` | `streamModelJson` | Import |
 | `./names.ts` | `IdScope` | Import |
 | `./reader.ts` | `Checked, Element` | Import (type-only) |
 
@@ -4936,7 +4937,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/model/reader.ts` - reader module
+### `src/model/reader.ts` - Charge the decoded payload, including strings that live outside the JSON region.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -8088,7 +8089,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 1084 |
 | Subsystems | 44 |
-| Total Lines of Code | 157148 |
+| Total Lines of Code | 157300 |
 | Total Exports | 3248 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |

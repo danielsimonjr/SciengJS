@@ -76,7 +76,7 @@ function single(value: unknown): unknown {
   return value[0];
 }
 
-/** Collect known arrays. The model scanner can mark subtrees that only need physical checks. */
+/** Collect known payloads. The model scanner can mark subtrees that only need physical checks. */
 export function collectChunkUses(model: unknown, limits: ModelLimits, skip?: (value: object) => boolean): Map<object, ChunkUse> {
   const uses = new Map<object, ChunkUse>();
   const columns = new Set<object>();
@@ -88,6 +88,11 @@ export function collectChunkUses(model: unknown, limits: ModelLimits, skip?: (va
   }
   walk(model, node => {
     if (dropped.has(node) || skip?.(node)) return false;
+    if (node.type === "core:opaque" && fields(node.props) && Object.hasOwn(node.props, "chunk")) {
+      const chunk = node.props.chunk;
+      check(reference(chunk), "invalid opaque chunk reference");
+      add(chunk, { length: integer(chunk.decodedLength, 1), width: 1 });
+    }
     if (node.type === "core:embed" && fields(node.source) && fields(node.root) &&
         (Object.hasOwn(node.source, "text") || Object.hasOwn(node.source, "range"))) {
       // Check a dropped root exactly once, even if it contains nested embeds.

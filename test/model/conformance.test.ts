@@ -153,3 +153,18 @@ test("the schema checks each typed transform and the dimensions of its operands"
     else expect(run).toThrow(expect.objectContaining({code:"E_INPUT"}));
   }
 });
+
+test("the text schema and engine require unambiguous opaque content", () => {
+  for (const [props,valid] of [
+    [{mediaType:"text/plain",text:"abc"},true],
+    [{inputType:"csv",text:"abc"},true],
+    [{mediaType:"text/plain",inputType:"dot",text:"abc"},false],
+    [{text:"abc"},false],[{inputType:"csv"},false],[undefined,false]
+  ] as const) {
+    const document = {scieng:{version:"0.1",minVersion:"0.1"},root:{type:"core:opaque",...(props ? {props} : {})}};
+    expect(validate(schema,document).length === 0).toBe(valid);
+    const read = () => readModel(JSON.stringify(document));
+    if (valid) expect(read).not.toThrow();
+    else expect(read).toThrow(expect.objectContaining({code:"E_INPUT"}));
+  }
+});

@@ -1,5 +1,6 @@
 import { limitError } from "../errors.ts";
 import { count, fields, invalid, list, object, text } from "./fields.ts";
+import { streamModelJson } from "./json.ts";
 import { IdScope } from "./names.ts";
 import type { Checked, Element } from "./reader.ts";
 
@@ -75,13 +76,35 @@ function children(node: Element): Element[] {
   return result;
 }
 
-interface Cost { count: number; depth: number; flat: number }
+interface Cost { count: number; depth: number; flat: number; bytes: number; embeds: number }
+
+// One scan per placed definition. Repeated uses multiply the resulting cost.
+// Each use pays separately for the values it supplies to inherited fields.
+function copyCost(definition: Element, cap: number) {
+  let bytes = 0;
+  const inherited = new Map<string,number>();
+  streamModelJson(definition, token => { bytes = Math.min(cap,bytes+Buffer.byteLength(token)); }, false, value => {
+    if (object(value)) {
+      if (Object.hasOwn(value,"offset") && Object.hasOwn(value,"length") && Number.isSafeInteger(value.decodedLength)) {
+        bytes = Math.min(cap,bytes+count(value.decodedLength));
+      }
+      if (typeof value.type === "string" && object(value.props)) for (const [name,prop] of Object.entries(value.props)) {
+        if (object(prop) && prop.byUse === true) inherited.set(name,(inherited.get(name) ?? 0)+1);
+      }
+    }
+    return value;
+  });
+  return {bytes,inherited};
+}
 
 /** Checks every edge for cycles and computes the cost before allocating copies. */
-export function checkExpansion(checked: Checked): number {
+export function checkExpansion(checked: Checked, flatten = false): number {
   const {model,definitions,limits} = checked;
   if (!definitions.size) return 0;
   const costs = new Map<Element,Cost>();
+  const copies = new Map<Element,ReturnType<typeof copyCost>>();
+  const cap = limits.maxSourceBytes+1;
+  let remaining = limits.maxSourceBytes - (checked.contentBytes ?? 0);
   const active = new Set<Element>();
   const stack = [{node:model.root,leave:false}];
   while (stack.length) {
@@ -94,16 +117,22 @@ export function checkExpansion(checked: Checked): number {
       active.add(node);
       stack.push({node,leave:true});
       if (target) stack.push({node:target,leave:false});
-      for (const child of nested) stack.push({node:child,leave:false});
+      for (const child of nested) {
+        // The validator has already checked unused definitions for cycles.
+        if (flatten && checked.kinds?.get(child)?.definition) continue;
+        stack.push({node:child,leave:false});
+      }
       continue;
     }
     active.delete(node);
-    const cost: Cost = { count:0, depth:0, flat:1 };
+    const cost: Cost = { count:0, depth:0, flat:1, bytes:0, embeds:node.type === "core:embed" ? 1 : 0 };
     for (const child of nested) {
       if (checked.kinds?.get(child)?.definition) continue;
       const sub = costs.get(child)!;
       cost.count = Math.min(limits.maxExpansion+1,cost.count+sub.count);
       cost.depth = Math.max(cost.depth,sub.depth);
+      cost.bytes = Math.min(cap,cost.bytes+sub.bytes);
+      cost.embeds = Math.min(limits.maxEmbeds+1,cost.embeds+sub.embeds);
       cost.flat = Math.min(limits.maxModelElements+1,cost.flat+sub.flat);
     }
     if (target) {
@@ -113,12 +142,30 @@ export function checkExpansion(checked: Checked): number {
       cost.count = Math.min(limits.maxExpansion+1,n*(sub.count+1));
       cost.depth = sub.depth+1;
       cost.flat = Math.min(limits.maxModelElements+1,n*sub.flat);
+      cost.embeds = Math.min(limits.maxEmbeds+1,n*sub.embeds);
+      if (flatten) {
+        let copy = copies.get(target);
+        if (!copy) {
+          copy = copyCost(target,cap);
+          remaining -= copy.bytes;
+          if (remaining < 0) throw limitError("maxSourceBytes","placed content too large");
+          copies.set(target,copy);
+        }
+        let bytes = copy.bytes + sub.bytes;
+        for (const [key,times] of copy.inherited) {
+          const value = node.props?.[key];
+          if (value !== undefined) streamModelJson(value,token=>{bytes += times*Buffer.byteLength(token);});
+        }
+        cost.bytes = Math.min(cap,n*bytes);
+      }
     }
     if (cost.depth > limits.maxUseDepth) throw limitError("maxUseDepth","placement depth exceeded");
     costs.set(node,cost);
   }
   const root = costs.get(model.root)!;
   if (root.count > limits.maxExpansion) throw limitError("maxExpansion","too many placements");
+  if (flatten && root.bytes + (checked.contentBytes ?? 0) > limits.maxSourceBytes) throw limitError("maxSourceBytes","placed content too large");
+  if (flatten && root.embeds > limits.maxEmbeds) throw limitError("maxEmbeds","too many placed embeds");
   return root.flat;
 }
 
@@ -174,7 +221,7 @@ function placedTree(checked: Checked, target: Element, use: Element, parent: str
 
 /** Visits placed definitions in draw order, excluding their original declarations. */
 export function expandUses(checked: Checked): Placement[] {
-  if (checkExpansion(checked) > checked.limits.maxModelElements) throw limitError("maxModelElements","flattened model too large");
+  if (checkExpansion(checked,true) > checked.limits.maxModelElements) throw limitError("maxModelElements","flattened model too large");
   const result: Placement[] = [];
   if (!checked.definitions.size) return result;
   const written = new Set<string>();

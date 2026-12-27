@@ -167,6 +167,14 @@
       "original": "if (parts.length >= limits.maxChunks)",
       "replacement": "if (parts.length > limits.maxChunks)",
       "equivalent": null
+    },
+    {
+      "id": "scng-22",
+      "file": "src/model/container.ts",
+      "test": "test/unit/model-container.test.ts",
+      "original": "node.type === \"core:opaque\"",
+      "replacement": "false",
+      "equivalent": null
     }
   ]
 }
