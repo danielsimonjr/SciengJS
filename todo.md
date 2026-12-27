@@ -494,3 +494,6 @@
 - five-axis (second fit). Speed: one process per size pair. Stability: the source hashes are fixed. Reliability: the inverse mapping must preserve each leaf. Security: no input can add a vocabulary. Maintainability: the test builds the report from the measurements. Left for later: the P1b snapshot and the security checks of each route.
 - [x] Check the three internal model reader routes and the worker limits (issues #270 and #276).
 - five-axis (validator tests). Speed: each worker runs one small case. Stability: no browser is necessary. Reliability: the worker returns the limit id. Security: the tests reject network calls and script execution. Maintainability: a scan checks exports against the route table. Left for later: parity checks for each writer.
+
+- [x] Check the six internal paths (issues #270 and #276) and add DOT attribute warnings (issue #281, N19). DOT to JSON reports each assignment of an attribute with a name that starts with `_`.
+- five-axis (DOT attribute warnings). Speed: use the tokens of the resource scan. Stability: the graph stays the same. Reliability: tests cover comments, labels and repeated assignments. Security: the warning limits apply. Maintainability: one scanner for the two checks. Left for later: warning parity for the public model routes.

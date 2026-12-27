@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1127,
+  "totalFiles": 1151,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 406,
     "test-only": 0,
     "orphan": 19,
-    "test": 653,
+    "test": 677,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 425,
-    "tests": 653
+    "tests": 677
   },
   "byPackage": {
-    "(root)": 721,
+    "(root)": 745,
     "@danielsimonjr/sciengjs": 406
   },
   "files": [
@@ -985,14 +985,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 176
+      "loc": 182
     },
     {
       "file": "src/graph/image.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 290
+      "loc": 309
     },
     {
       "file": "src/graph/index.ts",
@@ -3596,7 +3596,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 18
+      "loc": 30
     },
     {
       "file": "test/model/fit2/controls.test.ts",
@@ -3890,7 +3890,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 24
+      "loc": 34
     },
     {
       "file": "test/model/safety/backend.ts",
@@ -3919,6 +3919,167 @@
       "area": "tests",
       "disposition": "test",
       "loc": 54
+    },
+    {
+      "file": "test/model/slice/coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 44
+    },
+    {
+      "file": "test/model/slice/coverage.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 145
+    },
+    {
+      "file": "test/model/slice/dot/controls.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
+    },
+    {
+      "file": "test/model/slice/dot/route.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
+    },
+    {
+      "file": "test/model/slice/dot/route.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 131
+    },
+    {
+      "file": "test/model/slice/dot/size.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 23
+    },
+    {
+      "file": "test/model/slice/drawing/drawing.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 80
+    },
+    {
+      "file": "test/model/slice/drawing/route.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 227
+    },
+    {
+      "file": "test/model/slice/dxf/blocks.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 108
+    },
+    {
+      "file": "test/model/slice/dxf/blocks.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 168
+    },
+    {
+      "file": "test/model/slice/dxf/source.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 60
+    },
+    {
+      "file": "test/model/slice/dxf/source.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 185
+    },
+    {
+      "file": "test/model/slice/fits/fits.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 98
+    },
+    {
+      "file": "test/model/slice/fits/route.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 153
+    },
+    {
+      "file": "test/model/slice/gpx/gpx.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 194
+    },
+    {
+      "file": "test/model/slice/gpx/route.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 221
+    },
+    {
+      "file": "test/model/slice/gpx/source.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 164
+    },
+    {
+      "file": "test/model/slice/markdown/route.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 33
+    },
+    {
+      "file": "test/model/slice/markdown/route.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 90
+    },
+    {
+      "file": "test/model/slice/recorder.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 53
+    },
+    {
+      "file": "test/model/slice/recorder.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 139
+    },
+    {
+      "file": "test/model/slice/writer-worker.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 39
+    },
+    {
+      "file": "test/model/slice/writers.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 100
     },
     {
       "file": "test/model/snapshot-app.test.ts",
@@ -5459,6 +5620,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 275
+    },
+    {
+      "file": "test/unit/dot-omissions.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 66
     },
     {
       "file": "test/unit/dxf-backends.test.ts",

@@ -364,8 +364,8 @@
    "id": "dn-46",
    "file": "src/graph/dot.ts",
    "test": "test/unit/graph-dot-nesting.test.ts",
-   "original": "prepareDot(source, true);\n  const viz = await getViz();\n  const result = viz.render(text, { format: \"dot_json\"",
-   "replacement": "prepareDot(source, false);\n  const viz = await getViz();\n  const result = viz.render(text, { format: \"dot_json\"",
+   "original": "prepareDot(source, true, \"json\");\n  const viz = await getViz();\n  const result = viz.render(text, { format: \"dot_json\"",
+   "replacement": "prepareDot(source, false, \"json\");\n  const viz = await getViz();\n  const result = viz.render(text, { format: \"dot_json\"",
    "equivalent": null
   },
   {

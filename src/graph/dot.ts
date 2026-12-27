@@ -1,4 +1,4 @@
-import { addWarning } from "../diagnostics.ts";
+import { addWarning, MAX_WARNING_CODE_POINTS, returnedText } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe } from "../svg/safe.ts";
 import type { GraphStructure } from "../structure/types.ts";
@@ -65,11 +65,17 @@ interface VizMessage {
  * that a stage writes from its model has the bound of a model text, because the reader of a stage does not bound the
  * depth of its drawing.
  */
-function prepareDot(source: string, scan: boolean): { text: string; warnings: string[] } {
+function prepareDot(source: string, scan: boolean, format?: "json"): { text: string; warnings: string[] } {
   const warnings: string[] = [];
   const safe = xmlSafe(source);
   if (safe !== source) addWarning(warnings, FORBIDDEN_CHAR_WARNING);
-  const stripped = stripImageAttributes(safe, (item) => addWarning(warnings, removalWarning(item.key, item.line, item.file)));
+  const stripped = stripImageAttributes(
+    safe,
+    (item) => addWarning(warnings, removalWarning(item.key, item.line, item.file)),
+    format === "json" ? (name, line) => addWarning(warnings, () => returnedText(
+      `line ${line}: graph JSON omits DOT attribute "${name}"`, MAX_WARNING_CODE_POINTS,
+    )) : undefined,
+  );
   if (scan) scanDotNesting(stripped.source);
   else scanModelDotNesting(stripped.source);
   return { text: stripped.source, warnings };
@@ -124,12 +130,12 @@ export interface DotGraphResult {
 /**
  * Reads a DOT source as a graph: its nodes, its edges and its subgraphs. Graphviz parses the source with the engine
  * `nop`, which does no layout, and writes its `dot_json` format. The function maps that text to the graph schema. The
- * source goes through the same steps as before a drawing, so the removed attributes and the warnings are the same.
+ * source goes through the same steps as before a drawing. Only JSON warns about names with a leading underscore.
  * A source that nests deeper than its bounds rejects with E_LIMIT before Graphviz runs. A syntax error rejects with
  * E_INPUT. A warning that only a layout gives is not found, and a warning about the width of a character is dropped.
  */
 export async function dotToGraph(source: string, getViz: () => Promise<Viz> = nopInstance): Promise<DotGraphResult> {
-  const { text, warnings } = prepareDot(source, true);
+  const { text, warnings } = prepareDot(source, true, "json");
   const viz = await getViz();
   const result = viz.render(text, { format: "dot_json", engine: "nop" });
   if (result.status === "failure") throw failure(result.errors);

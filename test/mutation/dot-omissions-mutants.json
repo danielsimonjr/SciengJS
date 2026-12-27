@@ -1,0 +1,92 @@
+{
+  "mutants": [
+    {
+      "id": "dot-omit-1",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "name.startsWith(\"_\")",
+      "replacement": "name.includes(\"_\")",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-2",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": " && tokens[i + 1]?.kind === \"char\"",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-3",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": " && tokens[i + 1].text === \"=\"",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-4",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "omitted(name, lines.at(key.start));",
+      "replacement": "omitted(name, lines.at(key.end));",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-5",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "const name = key.name ?? key.text;",
+      "replacement": "const name = key.text;",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-6",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "tokenize(source, omitted !== undefined)",
+      "replacement": "tokenize(source, false)",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-7",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "if (prior.name !== undefined || token.name !== undefined)",
+      "replacement": "if (prior.name !== undefined)",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-8",
+      "file": "src/graph/image.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "if (prior.name !== undefined || token.name !== undefined)",
+      "replacement": "if (token.name !== undefined)",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-9",
+      "file": "src/graph/dot.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "prepareDot(source, true, \"json\");",
+      "replacement": "prepareDot(source, true);",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-10",
+      "file": "src/graph/dot.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "format === \"json\" ? (name, line)",
+      "replacement": "true ? (name, line)",
+      "equivalent": null
+    },
+    {
+      "id": "dot-omit-11",
+      "file": "src/graph/dot.ts",
+      "test": "test/unit/dot-omissions.test.ts",
+      "original": "MAX_WARNING_CODE_POINTS,\n    )) : undefined,",
+      "replacement": "4096,\n    )) : undefined,",
+      "equivalent": null
+    }
+  ]
+}

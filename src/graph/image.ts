@@ -42,6 +42,8 @@ type TokenKind = "ident" | "string" | "html" | "char";
 
 interface Token {
   kind: TokenKind;
+  /** The DOT spelling when backslashes differ from the resource scanner text. */
+  name?: string;
   text: string;
   start: number;
   end: number;
@@ -71,7 +73,7 @@ function isWordChar(c: string): boolean {
   );
 }
 
-function tokenize(source: string): Token[] {
+function tokenize(source: string, keepNames: boolean): Token[] {
   const tokens: Token[] = [];
   const len = source.length;
   let i = 0;
@@ -123,7 +125,13 @@ function tokenize(source: string): Token[] {
         text += ch;
         i++;
       }
-      tokens.push({ kind: "string", text, start, end: i });
+      const token: Token = { kind: "string", text, start, end: i };
+      // DOT removes a continued newline and the backslash of an escaped quote.
+      // The resource scanner deliberately removes more escapes than DOT does.
+      if (keepNames && i - start !== text.length + 2) {
+        token.name = source.slice(start + 1, i - 1).replace(/\\(["\\\n])/g, (pair, ch) => ch === "\n" ? "" : ch === '"' ? ch : pair);
+      }
+      tokens.push(token);
       continue;
     }
     if (c === "<") {
@@ -172,7 +180,9 @@ function joinConcatenations(tokens: Token[]): Token[] {
     const prior = joined[joined.length - 2];
     if (token.kind === "string" && last?.kind === "char" && last.text === "+" && prior?.kind === "string") {
       joined.length -= 2;
-      joined.push({ kind: "string", text: prior.text + token.text, start: prior.start, end: token.end });
+      const merged: Token = { kind: "string", text: prior.text + token.text, start: prior.start, end: token.end };
+      if (prior.name !== undefined || token.name !== undefined) merged.name = (prior.name ?? prior.text) + (token.name ?? token.text);
+      joined.push(merged);
       continue;
     }
     joined.push(token);
@@ -237,9 +247,14 @@ class LineCounter {
  * Removes each image and stylesheet attribute of a DOT source, each font name with a character outside FONT_NAME and
  * each such FACE attribute of an HTML-like label, and reports its key, line and value. Comments, quoted strings and
  * the rest of each HTML string keep their text. With a callback the scanner reports each removal at once and stores none.
+ * The graph JSON reader also requests a report of the assignments that its projection omits by name.
  */
-export function stripImageAttributes(source: string, report?: (item: ImageRemoval) => void): StripResult {
-  const tokens = tokenize(source);
+export function stripImageAttributes(
+  source: string,
+  report?: (item: ImageRemoval) => void,
+  omitted?: (name: string, line: number) => void,
+): StripResult {
+  const tokens = tokenize(source, omitted !== undefined);
   const chars = source.split("");
   const removed: ImageRemoval[] = [];
   const remove = ({ start, end, key, line, file }: Range): void => {
@@ -250,6 +265,10 @@ export function stripImageAttributes(source: string, report?: (item: ImageRemova
   const lines = new LineCounter(source);
   for (let i = 0; i < tokens.length; i++) {
     const key = tokens[i];
+    const name = key.name ?? key.text;
+    if (omitted && name.startsWith("_") && tokens[i + 1]?.kind === "char" && tokens[i + 1].text === "=") {
+      omitted(name, lines.at(key.start));
+    }
     if (key.kind === "html") {
       for (const m of key.text.matchAll(FACE_ATTRIBUTE)) {
         const face = decodeHtmlLabel(m[1] ?? m[2] ?? "");
