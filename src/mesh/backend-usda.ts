@@ -2,7 +2,7 @@ import { RenderError } from "../errors.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { type GlbDeps, readMeshes } from "./backend-glb.ts";
 import type { LinearUnit } from "./read.ts";
-import { USD_METERS_PER_UNIT, usdaByteLength, usdzByteLength, writeUsda, writeUsdz } from "./usd.ts";
+import { USD_METERS_PER_UNIT, usdaByteLength, usdzByteLength, usdUpAxis, writeUsda, writeUsdz } from "./usd.ts";
 
 /** The size bound and the writer of each USD output format. */
 const WRITERS = { usda: { byteLength: usdaByteLength, write: writeUsda }, usdz: { byteLength: usdzByteLength, write: writeUsdz } };
@@ -14,10 +14,8 @@ const WRITERS = { usda: { byteLength: usdaByteLength, write: writeUsda }, usdz: 
  */
 export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
   const warnings: string[] = [];
-  const { upAxis = "Z", ...options } = request.options;
-  if (format === "usdz" && upAxis !== "Y" && upAxis !== "Z") {
-    throw new RenderError("E_INPUT", "usdz upAxis must be Y or Z");
-  }
+  const { upAxis, ...options } = request.options;
+  const axis = format === "usdz" ? usdUpAxis(upAxis, format) : "Z";
   const input = format === "usdz" ? { ...request, options } : request;
   const meshes = await readMeshes(input, deps, warnings);
   const unit = (request.options.linearUnit ?? "millimeter") as LinearUnit;
@@ -27,7 +25,7 @@ export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["req
   if (needed > limitBytes) {
     throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
-  return { bytes: write(meshes, { upAxis: upAxis === "Y" ? "Y" : "Z", metersPerUnit: USD_METERS_PER_UNIT[unit] }), warnings: warnings.length > 0 ? warnings : undefined };
+  return { bytes: write(meshes, { upAxis: axis, metersPerUnit: USD_METERS_PER_UNIT[unit] }), warnings: warnings.length > 0 ? warnings : undefined };
 }
 
 /**

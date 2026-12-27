@@ -42,6 +42,13 @@ export interface UsdOptions {
   format?: "usda" | "usdz";
 }
 
+/** Check the up axis for a call from JavaScript or a worker. */
+export function usdUpAxis(value: unknown, format: string): "Y" | "Z" {
+  if (value === undefined) return "Z";
+  if (value === "Y" || value === "Z") return value;
+  throw new RenderError("E_INPUT", `${format} upAxis must be Y or Z`);
+}
+
 /**
  * The text of a single-precision number: the shortest decimal text that gives the same single-precision number. The
  * value is a single-precision number already. Nine significant digits always give the same number.
@@ -276,7 +283,7 @@ function usdaText(meshes: CadMesh[], options: UsdOptions): string {
     solids.push(solidPrim(mesh, uniqueIdentifier(mesh.name, usedSolids, solidSuffixes), materials, format));
   }
   if (solids.length === 0) throw new RenderError("E_INPUT", "the meshes hold no triangles");
-  const yUp = options.upAxis === "Y";
+  const yUp = usdUpAxis(options.upAxis, format) === "Y";
   const props = yUp ? ['float xformOp:rotateX = -90', 'uniform token[] xformOpOrder = ["xformOp:rotateX"]'] : [];
   const out = ["#usda 1.0", "(", `    defaultPrim = "${ROOT}"`, `    metersPerUnit = ${metersPerUnit}`, yUp ? '    upAxis = "Y"' : '    upAxis = "Z"', ")", ""];
   const looks: Prim = { type: "Scope", name: LOOKS, meta: [], props: [], children: materials.prims };

@@ -58,7 +58,15 @@ for (const type of ["cad", "step", "iges", "brep", "stl", "glb", "obj", "3mf", "
       const name = "usdz/" + axis + "-" + path.replace("/", "-") + ".usdz";
       manifest[name] = { ...expected, axis };
       const options = axis === "Y" ? { upAxis: axis } : {};
-      save(name, (await render({ ...request, format: "usdz", options }, config)).bytes);
+      const result = await render({ ...request, format: "usdz", options }, config);
+      save(name, result.bytes);
+      if (path === cases.stl && axis === "Y") {
+        for (const type of ["scng", "model"]) {
+          const source = (await render({ ...request, format: type }, config)).bytes;
+          const fromModel = await render({ type, source, format: "usdz", options }, config);
+          assert.deepEqual(Buffer.from(fromModel.bytes), Buffer.from(result.bytes), type + " changed the Y-up package");
+        }
+      }
       review(name, "AR Quick Look");
       review(name, "Preview");
     }

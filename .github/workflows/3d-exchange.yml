@@ -7,7 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  exchange:
+
+  verification:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -17,6 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -24,4 +26,28 @@ jobs:
         with:
           bun-version: '1.4.4'
       - run: bun install --frozen-lockfile
-      - run: bun test test/unit/mesh-usd.test.ts
+      - run: |
+          bun run docs:map > "$RUNNER_TEMP/docs.log"
+          bun run docs:check
+          git diff --stat -- docs/architecture
+          git diff --full-index -U0 -- docs/architecture
+      - run: bun run typecheck
+        if: ${{ !cancelled() }}
+      - run: bun run build
+        if: ${{ !cancelled() }}
+      - run: bun test test/unit/pdf3d.test.ts test/unit/pdf3d-render.test.ts test/unit/mesh-usd.test.ts test/unit/options-table.test.ts test/unit/options-contract.test.ts test/unit/options-render.test.ts test/unit/usd-source-render.test.ts
+        if: ${{ !cancelled() }}
+      - run: node test/mutation/run-mutants.mjs --config=test/mutation/pdf3d-mutants.json
+        if: ${{ !cancelled() }}
+      - run: node test/mutation/run-mutants.mjs --config=test/mutation/usdz-axis-mutants.json
+        if: ${{ !cancelled() }}
+      - run: node test/mutation/run-mutants.mjs --validate --config=test/mutation
+        if: ${{ !cancelled() }}
+      - run: bun run docs:ste
+        if: ${{ !cancelled() }}
+      - run: bun run docs:comments
+        if: ${{ !cancelled() }}
+      - run: bun run docs:ste:todo --since=origin/main
+        if: ${{ !cancelled() }}
+      - run: node scripts/3d/render.mjs "$RUNNER_TEMP/files"
+        if: ${{ !cancelled() }}

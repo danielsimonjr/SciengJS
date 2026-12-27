@@ -12,8 +12,8 @@
       "id": "usdz-axis-1",
       "file": "src/mesh/usd.ts",
       "test": "test/unit/mesh-usd.test.ts",
-      "original": "options.upAxis === \"Y\"",
-      "replacement": "options.upAxis === \"Z\"",
+      "original": "usdUpAxis(options.upAxis, format) === \"Y\"",
+      "replacement": "usdUpAxis(options.upAxis, format) === \"Z\"",
       "equivalent": null
     },
     {
@@ -26,10 +26,10 @@
     },
     {
       "id": "usdz-axis-3",
-      "file": "src/mesh/backend-usda.ts",
+      "file": "src/mesh/usd.ts",
       "test": "test/unit/mesh-usd.test.ts",
-      "original": "upAxis !== \"Y\" && upAxis !== \"Z\"",
-      "replacement": "false",
+      "original": "if (value === \"Y\" || value === \"Z\") return value;",
+      "replacement": "if (value !== undefined) return value;",
       "equivalent": null
     },
     {
