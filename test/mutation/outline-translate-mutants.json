@@ -1,0 +1,180 @@
+{
+  "mutants": [
+    {
+      "id": "translate-1",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (bytes > LIMITS.maxSourceBytes.default)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-2",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "/[\\ud800-\\udfff]/u.test(text)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "translate-3",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "i += 16384",
+      "replacement": "i += 16385",
+      "equivalent": null
+    },
+    {
+      "id": "translate-4",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (!Number.isFinite(value))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-5",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (Object.is(value, -0))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-6",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "value.toExponential()",
+      "replacement": "String(value)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-7",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "&& !/^(?:null|true|false)$/i.test(key)",
+      "replacement": "&& true",
+      "equivalent": null
+    },
+    {
+      "id": "translate-8",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "bytes += Buffer.byteLength(part)",
+      "replacement": "bytes += part.length",
+      "equivalent": null
+    },
+    {
+      "id": "translate-9",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (index) put(\",\");",
+      "replacement": "if (false) put(\",\");",
+      "equivalent": null
+    },
+    {
+      "id": "translate-10",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (!list) put(quoted(key) + \":\");",
+      "replacement": "if (!list) put(key + \":\");",
+      "equivalent": null
+    },
+    {
+      "id": "translate-11",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (block) put(\"\\n\");",
+      "replacement": "if (false) put(\"\\n\");",
+      "equivalent": null
+    },
+    {
+      "id": "translate-12",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "Object.hasOwn(value, \"sciengLean\")",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "translate-13",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "value.sciengLean !== 1",
+      "replacement": "value.sciengLean === 1",
+      "equivalent": null
+    },
+    {
+      "id": "translate-14",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "!isDeepStrictEqual(value, { sciengLean: 1, ...outline, sourceText })",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "translate-15",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "return sourceText;",
+      "replacement": "return sourceText.trim();",
+      "equivalent": null
+    },
+    {
+      "id": "translate-16",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "JSON.stringify(encode(value, false))",
+      "replacement": "encode(value, false)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-17",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "checkSize(Buffer.byteLength(module));",
+      "replacement": "checkSize(module.length);",
+      "equivalent": null
+    },
+    {
+      "id": "translate-18",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "!isLeanDocument(value) && yamlToLean(value) === source",
+      "replacement": "!isLeanDocument(value)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-19",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "if (data !== undefined)",
+      "replacement": "if (data)",
+      "equivalent": null
+    },
+    {
+      "id": "translate-20",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "imports: outline.imports,",
+      "replacement": "imports: [],",
+      "equivalent": null
+    },
+    {
+      "id": "translate-21",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "declarations: outline.declarations.map(entry => ({ ...entry })),",
+      "replacement": "declarations: [],",
+      "equivalent": null
+    },
+    {
+      "id": "translate-22",
+      "file": "src/outline/translate.ts",
+      "test": "test/unit/outline-translate.test.ts",
+      "original": "sourceText: source,",
+      "replacement": "sourceText: source.trim(),",
+      "equivalent": null
+    }
+  ]
+}

@@ -12,7 +12,7 @@ const plain = { sensor: "T-07", trace: [{ i: 1, value: -0.25 }, { i: 2, value: n
 
 describe("Lean and YAML translation", () => {
   test("the YAML outline keeps the original Lean source, comments, Unicode and CRLF", () => {
-    const doc = parseYaml(translate(original));
+    const doc = returned(() => parseYaml(translate(original)));
     expect(isLeanDocument(doc)).toBe(true);
     expect(doc).toEqual({
       sciengLean: 1,
@@ -61,6 +61,7 @@ describe("Lean and YAML translation", () => {
     const source = moduleFor({ x: 1 });
     for (const changed of [
       source + "-- retain me\n", source.replace("x", "y") + "def keep := 2\n", source.replace("1}", "1 }"),
+      source.slice(0, -1) + ' "extra"\n',
       source.replace("1}", "invalid}"), source.replace("1}", "1,\\\"x\\\":2}"), source.replace("1}", "1,\\\"sciengLean\\\":1}"),
     ]) {
       const envelope = parseYaml(translate(changed));
@@ -77,9 +78,17 @@ describe("Lean and YAML translation", () => {
     for (const value of data) {
       expect(isLeanDocument(value)).toBe(false);
       const normalized = returned(() => writeYaml(value));
-      expect(parseYaml(normalized)).toEqual(value);
+      expect(returned(() => parseYaml(normalized))).toEqual(value);
       expect(translate(moduleFor(value))).toBe(normalized);
     }
+  });
+
+  test("a string crossing an escape buffer boundary remains intact", () => {
+    const text = "x".repeat(16382) + "💡\u2028";
+    expect(parseYaml(translate(moduleFor(text)))).toBe(text);
+    expect(writeYaml(-0)).toBe("-0\n");
+    expect(rejection(() => writeYaml("\ud800")).code).toBe("E_INPUT");
+    expect(rejection(() => writeYaml(Infinity)).code).toBe("E_INPUT");
   });
 
   test("the byte limit also covers generated text and escaping", () => {
@@ -87,5 +96,6 @@ describe("Lean and YAML translation", () => {
     for (const write of [writeYaml, yamlToLean]) {
       expect(rejection(() => write(data))).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
     }
+    expect(rejection(() => yamlToLean(data.slice(32)))).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
   });
 });
