@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 450,
-    "totalTestFiles": 492,
-    "testedCount": 338,
-    "untestedCount": 112,
-    "coveragePercent": "75.1",
+    "totalSourceFiles": 451,
+    "totalTestFiles": 495,
+    "testedCount": 340,
+    "untestedCount": 111,
+    "coveragePercent": "75.4",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 450,
-      "testedActive": 338,
-      "activeUntested": 112,
+      "activeFiles": 451,
+      "testedActive": 340,
+      "activeUntested": 111,
       "excludedTotal": 0,
-      "percent": "75.1",
+      "percent": "75.4",
       "breakdown": {
-        "active_untested": 112
+        "active_untested": 111
       }
     }
   },
@@ -23,7 +23,6 @@
     "src/bpmn/backend-svg.ts",
     "src/bpmn/index.ts",
     "src/browser/index.ts",
-    "src/cdf/plot-input.ts",
     "src/check/backend.ts",
     "src/cmmn/backend-pdf.ts",
     "src/cmmn/backend-png.ts",
@@ -44,7 +43,6 @@
     "src/geojson/collect.ts",
     "src/geojson/index.ts",
     "src/graph/index.ts",
-    "src/hdf5/backend.ts",
     "src/hdf5/objects.ts",
     "src/hdf5/storage.ts",
     "src/html/backend-md.ts",
@@ -73,6 +71,7 @@
     "src/mesh/backend-u3d.ts",
     "src/mesh/grow.ts",
     "src/mesh/holes.ts",
+    "src/mesh/triangle-view.ts",
     "src/model/arrays.ts",
     "src/model/fields.ts",
     "src/model/keys.ts",
@@ -159,6 +158,7 @@
     "src/cdf/figure.ts",
     "src/cdf/index.ts",
     "src/cdf/legacy.ts",
+    "src/cdf/plot-input.ts",
     "src/cdf/records.ts",
     "src/cdf/source.ts",
     "src/cdf/structure.ts",
@@ -237,6 +237,7 @@
     "src/graph/image.ts",
     "src/graph/structure.ts",
     "src/graph/text.ts",
+    "src/hdf5/backend.ts",
     "src/hdf5/reader.ts",
     "src/html/address.ts",
     "src/html/convert.ts",
@@ -636,7 +637,9 @@
     "src/cdf/legacy.ts": [
       "test/unit/cdf-nasa.test.ts"
     ],
-    "src/cdf/plot-input.ts": [],
+    "src/cdf/plot-input.ts": [
+      "test/unit/interchange-cdf.test.ts"
+    ],
     "src/cdf/records.ts": [
       "test/unit/cdf-nasa.test.ts",
       "test/unit/cdf-records.test.ts",
@@ -763,6 +766,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -917,6 +921,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -1088,6 +1093,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -1345,7 +1351,9 @@
     "src/graph/text.ts": [
       "test/unit/graph-svg-backend.test.ts"
     ],
-    "src/hdf5/backend.ts": [],
+    "src/hdf5/backend.ts": [
+      "test/unit/model-dataset-image.test.ts"
+    ],
     "src/hdf5/objects.ts": [],
     "src/hdf5/reader.ts": [
       "test/unit/hdf5.test.ts"
@@ -1394,6 +1402,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -1475,6 +1484,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -1566,6 +1576,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -2156,6 +2167,7 @@
       "test/unit/obj-3mf-render.test.ts",
       "test/unit/usd-source-render.test.ts"
     ],
+    "src/mesh/triangle-view.ts": [],
     "src/mesh/u3d.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/unit/interchange-binary.test.ts",
@@ -2481,6 +2493,7 @@
       "test/unit/wavedrom-reader.test.ts"
     ],
     "src/netcdf/backend.ts": [
+      "test/unit/model-dataset-image.test.ts",
       "test/unit/netcdf.test.ts"
     ],
     "src/netcdf/reader.ts": [
@@ -2568,6 +2581,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -2746,6 +2760,7 @@
     ],
     "src/plot/table.ts": [
       "test/unit/fits-table-figure.test.ts",
+      "test/unit/interchange-cdf.test.ts",
       "test/unit/plot-table-corpus.test.ts",
       "test/unit/plot-table.test.ts"
     ],
@@ -2854,6 +2869,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -2976,6 +2992,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -3068,6 +3085,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -3289,6 +3307,7 @@
       "test/integration/fits-table-formats.test.ts",
       "test/integration/format-pairs.test.ts",
       "test/integration/image-formats.test.ts",
+      "test/integration/interchange-cdf.test.ts",
       "test/integration/interchange-ply.test.ts",
       "test/integration/ipynb-pdf.test.ts",
       "test/integration/las-images.test.ts",
@@ -3456,6 +3475,7 @@
       "test/unit/graph-png.test.ts",
       "test/unit/graph-svg-backend.test.ts",
       "test/unit/interchange-binary.test.ts",
+      "test/unit/interchange-cdf.test.ts",
       "test/unit/interchange-documents.test.ts",
       "test/unit/interchange-media.test.ts",
       "test/unit/math-backends.test.ts",
@@ -3743,6 +3763,19 @@
     ],
     "test/integration/gallery.test.ts": [],
     "test/integration/image-formats.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/interchange/basic-routes.ts",
+      "src/interchange/files.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts"
+    ],
+    "test/integration/interchange-cdf.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/diagnostics.ts",
@@ -5020,6 +5053,11 @@
       "src/mesh/u3d.ts",
       "src/worker/protocol.ts"
     ],
+    "test/unit/interchange-cdf.test.ts": [
+      "src/cdf/plot-input.ts",
+      "src/plot/table.ts",
+      "src/worker/protocol.ts"
+    ],
     "test/unit/interchange-documents.test.ts": [
       "src/interchange/documents.ts",
       "src/worker/protocol.ts"
@@ -5694,6 +5732,10 @@
       "src/model/container.ts",
       "src/model/json.ts",
       "src/model/reader.ts"
+    ],
+    "test/unit/model-dataset-image.test.ts": [
+      "src/hdf5/backend.ts",
+      "src/netcdf/backend.ts"
     ],
     "test/unit/model-inventory.test.ts": [
       "src/core.ts",
@@ -6770,10 +6812,6 @@
       "category": null
     },
     {
-      "file": "src/cdf/plot-input.ts",
-      "category": null
-    },
-    {
       "file": "src/check/backend.ts",
       "category": null
     },
@@ -6851,10 +6889,6 @@
     },
     {
       "file": "src/graph/index.ts",
-      "category": null
-    },
-    {
-      "file": "src/hdf5/backend.ts",
       "category": null
     },
     {
@@ -6967,6 +7001,10 @@
     },
     {
       "file": "src/mesh/holes.ts",
+      "category": null
+    },
+    {
+      "file": "src/mesh/triangle-view.ts",
       "category": null
     },
     {

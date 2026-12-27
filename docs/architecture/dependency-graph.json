@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1195,
+    "totalFiles": 1199,
     "totalModules": 3,
-    "totalExports": 3450
+    "totalExports": 3454
   },
   "modules": {
     "tools": {
@@ -2379,7 +2379,8 @@
           "CDF_X_MAX",
           "CDF_TIMES",
           "CdfPlotOptions",
-          "cdfToFigure"
+          "cdfToFigure",
+          "cdfPlotFigure"
         ]
       },
       "src/cdf/index.ts": {
@@ -2547,7 +2548,7 @@
           {
             "file": "src/cdf/figure.ts",
             "imports": [
-              "cdfToFigure",
+              "cdfPlotFigure",
               "CdfPlotOptions"
             ],
             "typeOnly": false
@@ -4275,6 +4276,13 @@
           },
           {
             "file": "src/plot/backend-png.ts",
+            "imports": [
+              "*"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/backend-svg-image.ts",
             "imports": [
               "*"
             ],
@@ -8625,9 +8633,10 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "src/errors.ts",
+            "file": "src/mesh/triangle-view.ts",
             "imports": [
-              "limitError"
+              "triangleView",
+              "ReadMesh"
             ],
             "typeOnly": false
           },
@@ -11827,8 +11836,16 @@
             "typeOnly": false
           },
           {
+            "file": "src/mesh/triangle-view.ts",
+            "imports": [
+              "triangleView"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/mesh/cad-build.ts",
             "imports": [
+              "OpenMeshError",
               "CadViews",
               "drawCadViews",
               "drawMeshViews"
@@ -12429,6 +12446,7 @@
           "CadDrawing",
           "drawCad",
           "drawMeshes",
+          "OpenMeshError",
           "CadViews",
           "drawCadViews",
           "drawMeshViews",
@@ -13702,6 +13720,38 @@
           "escapeAttribute",
           "threemfByteLength",
           "write3mf"
+        ]
+      },
+      "src/mesh/triangle-view.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "ReadMesh",
+          "triangleView"
         ]
       },
       "src/mesh/u3d.ts": {
@@ -23995,6 +24045,65 @@
             "file": "test/support/rejections.ts",
             "imports": [
               "rejectionOf"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/interchange-cdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "packSourceFile",
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/assets-fixture.ts",
+            "imports": [
+              "makeAssetsFolder",
+              "makeScratch",
+              "realFiles",
+              "removeScratch"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/image-size.ts",
+            "imports": [
+              "isJpeg",
+              "isWebp"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/pdf-inspect.ts",
+            "imports": [
+              "inspectPdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/png-decode.ts",
+            "imports": [
+              "countDarkPixels",
+              "decodePng"
             ],
             "typeOnly": false
           }
@@ -38343,6 +38452,55 @@
         ],
         "exports": []
       },
+      "test/unit/interchange-cdf.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/cdf/plot-input.ts",
+            "imports": [
+              "cdfPlotInput"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/table.ts",
+            "imports": [
+              "TableFigure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/support/cdf-files.ts",
+            "imports": [
+              "buildCdf",
+              "CDF_CHAR",
+              "CDF_EPOCH",
+              "CDF_INT2",
+              "CDF_REAL8",
+              "VariableSpec"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/unit/interchange-documents.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -42629,6 +42787,48 @@
             "file": "src/model/reader.ts",
             "imports": [
               "readModelContainer"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/model-dataset-image.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/hdf5/backend.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/netcdf/backend.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/image-size.ts",
+            "imports": [
+              "isJpeg",
+              "isWebp",
+              "jpegSize",
+              "webpSize"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
             ],
             "typeOnly": false
           }
@@ -49928,29 +50128,29 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1195,
-    "totalSourceFiles": 1195,
+    "totalTypeScriptFiles": 1199,
+    "totalSourceFiles": 1199,
     "totalModules": 3,
-    "totalLinesOfCode": 168233,
-    "totalExports": 3450,
-    "entryRoots": 431,
-    "reachableFiles": 432,
+    "totalLinesOfCode": 168482,
+    "totalExports": 3454,
+    "entryRoots": 432,
+    "reachableFiles": 433,
     "dormantFiles": 19,
     "orphanedFiles": 19,
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 12,
-    "totalTypeOnlyImports": 466,
+    "totalTypeOnlyImports": 469,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 144,
+    "unusedExportsCount": 143,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 7,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 20,
-    "totalClasses": 21,
+    "totalClasses": 22,
     "totalInterfaces": 549,
-    "totalFunctions": 1301,
+    "totalFunctions": 1303,
     "totalTypeGuards": 33,
     "totalEnums": 0,
     "totalConstants": 557,
@@ -50224,6 +50424,7 @@
       "src/mesh/structure.ts",
       "src/mesh/threemf-model.ts",
       "src/mesh/threemf.ts",
+      "src/mesh/triangle-view.ts",
       "src/mesh/u3d.ts",
       "src/mesh/unzip.ts",
       "src/mesh/usd.ts",
@@ -50390,7 +50591,7 @@
       "src/yaml/reader.ts",
       "src/yaml/scalar.ts"
     ],
-    "reachableCount": 432,
+    "reachableCount": 433,
     "dormantCount": 19,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

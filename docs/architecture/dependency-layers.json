@@ -2588,13 +2588,15 @@
           "CDF_Y_MAX",
           "CDF_X_MAX",
           "CDF_TIMES",
-          "cdfToFigure"
+          "cdfToFigure",
+          "cdfPlotFigure"
         ],
         "interfaces": [
           "CdfPlotOptions"
         ],
         "functions": [
-          "cdfToFigure"
+          "cdfToFigure",
+          "cdfPlotFigure"
         ],
         "constants": [
           "MAX_CDF_PLOT_RECORDS",
@@ -2818,7 +2820,7 @@
           {
             "file": "./figure.ts",
             "imports": [
-              "cdfToFigure",
+              "cdfPlotFigure",
               "CdfPlotOptions"
             ]
           },
@@ -4508,6 +4510,12 @@
           },
           {
             "file": "../plot/backend-png.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../browser/backend-svg-image.ts",
             "imports": [
               "*"
             ]
@@ -9656,9 +9664,10 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "../errors.ts",
+            "file": "../mesh/triangle-view.ts",
             "imports": [
-              "limitError"
+              "triangleView",
+              "ReadMesh"
             ]
           },
           {
@@ -13346,8 +13355,15 @@
             ]
           },
           {
+            "file": "./triangle-view.ts",
+            "imports": [
+              "triangleView"
+            ]
+          },
+          {
             "file": "./cad-build.ts",
             "imports": [
+              "OpenMeshError",
               "CadViews",
               "drawCadViews",
               "drawMeshViews"
@@ -13956,11 +13972,15 @@
           "buildCad",
           "drawCad",
           "drawMeshes",
+          "OpenMeshError",
           "drawCadViews",
           "drawMeshViews",
           "WALL_SECTIONS",
           "measureCad",
           "sizeCad"
+        ],
+        "classes": [
+          "OpenMeshError"
         ],
         "interfaces": [
           "CadBuildResult",
@@ -15534,6 +15554,40 @@
           "escapeAttribute",
           "threemfByteLength",
           "write3mf"
+        ]
+      },
+      "src/mesh/triangle-view.ts": {
+        "description": "triangle-view module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "triangleView"
+        ],
+        "functions": [
+          "triangleView"
         ]
       },
       "src/mesh/u3d.ts": {
@@ -25480,6 +25534,7 @@
         "src/mesh/structure.ts",
         "src/mesh/threemf-model.ts",
         "src/mesh/threemf.ts",
+        "src/mesh/triangle-view.ts",
         "src/mesh/u3d.ts",
         "src/mesh/unzip.ts",
         "src/mesh/usd.ts",

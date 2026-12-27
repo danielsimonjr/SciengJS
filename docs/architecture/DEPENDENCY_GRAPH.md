@@ -96,7 +96,7 @@ The codebase is organized into the following modules:
 - **markdown**: 7 files
 - **math**: 15 files
 - **mermaid**: 15 files
-- **mesh**: 62 files
+- **mesh**: 63 files
 - **model**: 14 files
 - **modelica**: 12 files
 - **molecule**: 13 files
@@ -958,7 +958,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `CdfPlotOptions`
-- Functions: `cdfToFigure`
+- Functions: `cdfToFigure`, `cdfPlotFigure`
 - Constants: `MAX_CDF_PLOT_RECORDS`, `MAX_CDF_TRACES`, `CDF_Y_MAX`, `CDF_X_MAX`, `CDF_TIMES`
 
 ---
@@ -1009,7 +1009,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
-| `./figure.ts` | `cdfToFigure, CdfPlotOptions` | Import |
+| `./figure.ts` | `cdfPlotFigure, CdfPlotOptions` | Import |
 | `./source.ts` | `cdfBytes` | Import |
 
 **Exports:**
@@ -1514,6 +1514,7 @@ The codebase is organized into the following modules:
 | `../mermaid/browser.ts` | `*` | Import |
 | `../plot/backend-svg.ts` | `*` | Import |
 | `../plot/backend-png.ts` | `*` | Import |
+| `../browser/backend-svg-image.ts` | `*` | Import |
 | `../plot/backend-pdf.ts` | `*` | Import |
 | `../plot/backend-html.ts` | `*` | Import |
 
@@ -3025,7 +3026,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `limitError` | Import |
+| `../mesh/triangle-view.ts` | `triangleView, ReadMesh` | Import |
 | `../mesh/prc-bits.ts` | `EXPONENTS` | Import |
 | `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
 | `./binary-check.ts` | `check, checkSize, inflate` | Import |
@@ -4205,7 +4206,8 @@ The codebase is organized into the following modules:
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, holdsForbiddenChar` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `GlbDeps, readCadRequest, readMeshes` | Import |
-| `./cad-build.ts` | `CadViews, drawCadViews, drawMeshViews` | Import |
+| `./triangle-view.ts` | `triangleView` | Import |
+| `./cad-build.ts` | `OpenMeshError, CadViews, drawCadViews, drawMeshViews` | Import |
 | `./drawing.ts` | `drawingByteLength, layoutViews, writeCadDrawingSvg` | Import |
 
 **Exports:**
@@ -4382,6 +4384,7 @@ The codebase is organized into the following modules:
 | `./section-index.ts` | `Box` | Import (type-only) |
 
 **Exports:**
+- Classes: `OpenMeshError`
 - Interfaces: `CadBuildResult`, `CadDrawing`, `CadViews`, `ThinSection`, `CadMeasures`, `CadSize`
 - Functions: `loadManifold`, `buildCad`, `drawCad`, `drawMeshes`, `drawCadViews`, `drawMeshViews`, `measureCad`, `sizeCad`
 - Constants: `WALL_SECTIONS`
@@ -4886,6 +4889,21 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `escapeAttribute`, `threemfByteLength`, `write3mf`
+
+---
+
+### `src/mesh/triangle-view.ts` - triangle-view module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError, RenderError` | Import |
+| `../svg/safe.ts` | `escapeXml` | Import |
+| `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
+
+**Exports:**
+- Types: `ReadMesh`
+- Functions: `triangleView`
 
 ---
 
@@ -7966,16 +7984,16 @@ The codebase is organized into the following modules:
 | File | Imports From | Exports To |
 |------|--------------|------------|
 | `src/errors` | 1 file | 220 files |
-| `src/worker/protocol` | 7 files | 133 files |
+| `src/worker/protocol` | 7 files | 134 files |
 | `src/graph/text` | 1 file | 75 files |
-| `src/svg/safe` | 2 files | 51 files |
+| `src/svg/safe` | 2 files | 52 files |
 | `src/check/stages` | 50 files | 2 files |
 | `src/mermaid/browser` | 6 files | 27 files |
 | `src/diagnostics` | 1 file | 31 files |
 | `src/options` | 16 files | 16 files |
+| `src/browser/backend-svg-image` | 28 files | 2 files |
 | `src/mesh/backend-glb` | 14 files | 16 files |
 | `src/structure/types` | 2 files | 28 files |
-| `src/browser/backend-svg-image` | 28 files | 1 file |
 | `src/graph/backend-png` | 8 files | 21 files |
 | `src/mesh/read` | 3 files | 24 files |
 | `src/nesting` | 1 file | 25 files |
@@ -7989,8 +8007,8 @@ The codebase is organized into the following modules:
 | `src/types` | 3 files | 15 files |
 | `src/mermaid/common` | 4 files | 13 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
+| `src/dataset/render` | 13 files | 3 files |
 | `src/fits/content` | 13 files | 3 files |
-| `src/dataset/render` | 12 files | 3 files |
 | `src/index` | 12 files | 3 files |
 | `src/outline/mesh` | 14 files | 1 file |
 | `src/plot/backend-svg` | 7 files | 8 files |
@@ -8306,7 +8324,7 @@ graph TD
         N191[backend-pdf]
         N192[backend-pdf3d]
         N193[backend-ply]
-        N194[...52 more]
+        N194[...53 more]
     end
 
     subgraph Model
@@ -8619,17 +8637,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1195 |
+| Total Source Files | 1199 |
 | Subsystems | 48 |
-| Total Lines of Code | 168233 |
-| Total Exports | 3450 |
+| Total Lines of Code | 168482 |
+| Total Exports | 3454 |
 | Total Re-exports | 875 |
-| Total Classes | 21 |
+| Total Classes | 22 |
 | Total Interfaces | 549 |
-| Total Functions | 1301 |
+| Total Functions | 1303 |
 | Total Type Guards | 33 |
 | Total Enums | 0 |
-| Type-only Imports | 466 |
+| Type-only Imports | 469 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 7 |
 | Files in Runtime Cycles | 0 |

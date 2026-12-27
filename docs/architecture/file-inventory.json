@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1195,
+  "totalFiles": 1199,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 432,
+    "build-entry": 433,
     "test-only": 0,
     "orphan": 19,
-    "test": 695,
+    "test": 698,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 451,
-    "tests": 695
+    "src": 452,
+    "tests": 698
   },
   "byPackage": {
-    "(root)": 763,
-    "@danielsimonjr/sciengjs": 432
+    "(root)": 766,
+    "@danielsimonjr/sciengjs": 433
   },
   "files": [
     {
@@ -306,7 +306,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 228
+      "loc": 277
     },
     {
       "file": "src/cdf/index.ts",
@@ -523,14 +523,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 505
+      "loc": 508
     },
     {
       "file": "src/dataset/render.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 129
+      "loc": 132
     },
     {
       "file": "src/diagnostics.ts",
@@ -1132,7 +1132,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 161
+      "loc": 123
     },
     {
       "file": "src/interchange/binary-page.ts",
@@ -1594,7 +1594,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 79
+      "loc": 95
     },
     {
       "file": "src/mesh/backend-pdf3d.ts",
@@ -1664,7 +1664,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1058
+      "loc": 1063
     },
     {
       "file": "src/mesh/cad-builder.ts",
@@ -1882,6 +1882,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 156
+    },
+    {
+      "file": "src/mesh/triangle-view.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 56
     },
     {
       "file": "src/mesh/u3d.ts",
@@ -3064,7 +3071,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 103
+      "loc": 105
     },
     {
       "file": "src/worker/run.ts",
@@ -3529,11 +3536,18 @@
       "loc": 225
     },
     {
+      "file": "test/integration/interchange-cdf.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 33
+    },
+    {
       "file": "test/integration/interchange-ply.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 54
+      "loc": 75
     },
     {
       "file": "test/integration/ipynb-pdf.test.ts",
@@ -6245,6 +6259,13 @@
       "loc": 163
     },
     {
+      "file": "test/unit/interchange-cdf.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 64
+    },
+    {
       "file": "test/unit/interchange-documents.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -6817,6 +6838,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 233
+    },
+    {
+      "file": "test/unit/model-dataset-image.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 35
     },
     {
       "file": "test/unit/model-inventory.test.ts",

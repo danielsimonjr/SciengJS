@@ -95,6 +95,10 @@ jobs:
       - name: Test
         run: node scripts/check-temp-leaks.mjs -- bun test
 
+      - name: Check model exports of a surface and two scientific series
+        if: runner.os == 'Linux'
+        run: node test/smoke/basic-exports.mjs ply cdf netcdf
+
   smoke:
     name: built package smoke test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
