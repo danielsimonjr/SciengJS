@@ -22,3 +22,13 @@ export const helpers = Object.entries({
   numbers: ["equal", "equalDerived", "numberValue", "readNumber"],
   schema: ["modelSchema", "engineChecks"],
 }).flatMap(([file, names]) => names.map(name => "model/" + file + ".ts#" + name));
+
+// Internal model output paths under test. Each pair has an isolated worker case.
+export const sliceRoutes = [
+  { route: "dot", format: "svg" },
+  { route: "markdown", format: "html" },
+  { route: "fits", format: "png" },
+  { route: "gpx", format: "svg" },
+  { route: "drawing", format: "svg" },
+  { route: "dxf", format: "svg" },
+] as const;

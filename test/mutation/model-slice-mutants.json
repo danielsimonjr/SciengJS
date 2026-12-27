@@ -1,0 +1,332 @@
+{
+  "mutants": [
+    {
+      "id": "slice-dot-utf8",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "Buffer.byteLength(text)",
+      "replacement": "text.length",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-line",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "line++; column = 1",
+      "replacement": "line++; column = 0",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-offset",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "start: { line, column, offset }",
+      "replacement": "start: { line, column, offset: offset + 1 }",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-block",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "[\\s\\S]*?\\*\\/",
+      "replacement": "[\\s\\S]*\\*\\/",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-sticky",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "/gy;",
+      "replacement": "/g;",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-escape",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "[^\"\\\\]",
+      "replacement": "[^\"]",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-number",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "-?(?:\\d+",
+      "replacement": "-|(?:\\d+",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-kind",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "text.startsWith(\"/\")",
+      "replacement": "text.startsWith(\"//\")",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-arrow",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "->|--|node",
+      "replacement": "--|node",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-graph-name",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "quote(props.name)",
+      "replacement": "String(props.name)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-rankdir",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "if (props[key] !== undefined)",
+      "replacement": "if (key !== \"rankdir\" && props[key] !== undefined)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-quotes",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "text.replaceAll('\"',",
+      "replacement": "text.replace('\"',",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-end-roles",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "node.ends!.find(e => e.role === role)!",
+      "replacement": "node.ends![role === \"tail\" ? 0 : 1]",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-undirected",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "? \" -> \" : \" -- \"",
+      "replacement": "? \" -> \" : \" -> \"",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-trailing",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "/[\\\\\\r\\n\\0]$/.test(text)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-break",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "/[\\0\\r\\n]|\\\\+\"/.test(text)",
+      "replacement": "/\\\\+\"/.test(text)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-attribute",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "if (!attributes.includes(k))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dot-position",
+      "file": "test/model/slice/dot/route.ts",
+      "test": "test/model/slice/dot/controls.test.ts",
+      "original": "start: edges[i].start",
+      "replacement": "start: tokens[0].start",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-base",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "basePoint: [block.x, block.y]",
+      "replacement": "basePoint: [0, 0]",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-scale",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "value: [e.sx, e.sy]",
+      "replacement": "value: [e.sx, e.sx]",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-angle",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "value: e.rotation",
+      "replacement": "value: 0",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-column",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "col * e.columnSpacing",
+      "replacement": "col * e.rowSpacing",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-row",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "row * e.rowSpacing",
+      "replacement": "row * e.columnSpacing",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-layer",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "name === \"0\" ? inheritedLayer : name",
+      "replacement": "name",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-by-use",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "e.colour === 0 ? { byUse: true } : String(e.colour)",
+      "replacement": "String(e.colour)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-matrix",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "matrix[4] * y",
+      "replacement": "matrix[1] * y",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-line",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "point(Number(props.x2), Number(props.y2))",
+      "replacement": "point(Number(props.x1), Number(props.y2))",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-radius",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "point(cx + r, cy)",
+      "replacement": "point(cx, cy)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-dxf-xy",
+      "file": "test/model/slice/dxf/blocks.ts",
+      "test": "test/model/slice/dxf/blocks.test.ts",
+      "original": "point(values[i], values[i + 1])",
+      "replacement": "point(values[i + 1], values[i])",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-mask",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "stored.getInt16(i * 2) !== blank",
+      "replacement": "stored.getInt16(i * 2) === blank",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-endian",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "endian: \"big\"",
+      "replacement": "endian: \"little\"",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-scale",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "findCard(unit.cards, \"BSCALE\")?.value ?? 1",
+      "replacement": "1",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-zero",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "findCard(unit.cards, \"BZERO\")?.value ?? 0",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-axes",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "shape: [height, width], dims",
+      "replacement": "shape: [width, height], dims",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-signed",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "view.getInt16(i * 2, true)",
+      "replacement": "view.getUint16(i * 2, true)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-float32",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "view.getFloat32(i * 4, true)",
+      "replacement": "view.getFloat32(i * 4, false)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-float64",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "view.getFloat64(i * 8, true)",
+      "replacement": "view.getFloat64(i * 8, false)",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-physical",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "offset + scale * stored(i)",
+      "replacement": "scale * (offset + stored(i))",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-limit",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "i >= width * height",
+      "replacement": "i > width * height",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-flip",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "(height - 1 - y) * width + x",
+      "replacement": "y * width + x",
+      "equivalent": null
+    },
+    {
+      "id": "slice-fits-percentile",
+      "file": "test/model/slice/fits/route.ts",
+      "test": "test/model/slice/fits/fits.test.ts",
+      "original": "options.max ?? percentile(options.percentile)",
+      "replacement": "options.max ?? percentile(50)",
+      "equivalent": null
+    }
+  ]
+}
