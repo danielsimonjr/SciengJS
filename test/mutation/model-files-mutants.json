@@ -1,0 +1,116 @@
+{
+  "mutants": [
+    {
+      "id": "model-files-stem",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "name.length > extension.length",
+      "replacement": "name.length >= extension.length",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-whole-suffix",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "name.endsWith(extension)",
+      "replacement": "name.includes(extension)",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-case",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "basename(path).toLowerCase()",
+      "replacement": "basename(path)",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-path",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "Math.max(path.lastIndexOf(\"/\"), path.lastIndexOf(\"\\\\\"))",
+      "replacement": "path.lastIndexOf(\"/\")",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-extension",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "path.slice(0, -MODEL_FILE_FORMATS[current].extension.length)",
+      "replacement": "path.slice(0, path.lastIndexOf('.'))",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-basename",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "if (!basename(path))",
+      "replacement": "if (!path)",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-format",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "format !== \"model\" && format !== \"scng\"",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-plain-json",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "const format = modelFormatFromPath(path);",
+      "replacement": "const format = modelFormatFromPath(path) ?? \"model\";",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-warnings",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "warnings: input.warnings",
+      "replacement": "warnings: []",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-copy",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "new Uint8Array(source)",
+      "replacement": "source",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-default",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "source: string | Uint8Array, format: ModelFileFormat = \"scng\"",
+      "replacement": "source: string | Uint8Array, format: ModelFileFormat = \"model\"",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-deferred",
+      "file": "src/model/index.ts",
+      "test": "test/model/files.test.ts",
+      "original": "input.binaryBytes !== 0",
+      "replacement": "input.chunks.size !== 0",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-table",
+      "file": "src/model/reader.ts",
+      "test": "test/model/files.test.ts",
+      "original": "!binary && type === \"core:table\" && node.recordChunks !== undefined",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-files-scan",
+      "file": "src/model/reader.ts",
+      "test": "test/model/files.test.ts",
+      "original": "text => scanContainer(text, limits, {})",
+      "replacement": "() => ({ model, uses: new Map() })",
+      "equivalent": null
+    }
+  ]
+}

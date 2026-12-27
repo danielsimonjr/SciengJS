@@ -371,7 +371,7 @@ export function readContainer<T>(input: Uint8Array, limits: ModelLimits, scan: S
     encoding(input,part,use);
     return decode(input,part,use);
   }
-  return { model, chunks, chargedBytes, digestChunk };
+  return { model, chunks, chargedBytes, digestChunk, binaryBytes: input.length - start };
 }
 
 /** Fill the references of a private tree in map order. The output passes the reader before return. */

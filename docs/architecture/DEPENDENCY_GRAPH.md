@@ -91,7 +91,7 @@ The codebase is organized into the following modules:
 - **math**: 15 files
 - **mermaid**: 15 files
 - **mesh**: 62 files
-- **model**: 13 files
+- **model**: 14 files
 - **modelica**: 12 files
 - **molecule**: 13 files
 - **netcdf**: 2 files
@@ -4870,6 +4870,23 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/model/index.ts` - Entry point exporting 5 symbols
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `./json.ts` | `writeModelJson` | Import |
+| `./reader.ts` | `packInlineModel, readModel, readModelContainer, Model` | Import |
+
+**Exports:**
+- Interfaces: `ModelFile`, `ModelFileOutput`
+- Types: `ModelFileFormat`
+- Functions: `modelFormatFromPath`, `modelFileName`, `readModelFile`, `convertModelFile`
+- Constants: `MODEL_FILE_FORMATS`
+
+---
+
 ### `src/model/json.ts` - json module
 
 **Internal Dependencies:**
@@ -4945,7 +4962,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `limitError` | Import |
 | `../limits.ts` | `modelLimits, ModelLimits` | Import |
 | `./arrays.ts` | `axisScope, checkArray, checkAxis, checkTable, checkTick, Axes` | Import |
-| `./container.ts` | `collectChunkUses, readContainer` | Import |
+| `./container.ts` | `collectChunkUses, readContainer, writeContainer` | Import |
 | `./digest.ts` | `modelDigest` | Import |
 | `./expand.ts` | `checkExpansion` | Import |
 | `./fields.ts` | `count, fields, invalid, list, object, own, text, unsupported, Fields` | Import |
@@ -4955,7 +4972,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `Element`, `Model`, `Checked`
-- Functions: `readModel`, `readModelAndDigest`, `readModelContainer`
+- Functions: `readModel`, `readModelAndDigest`, `packInlineModel`, `readModelContainer`
 
 ---
 
@@ -7468,7 +7485,7 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 1 file | 202 files |
+| `src/errors` | 1 file | 203 files |
 | `src/worker/protocol` | 5 files | 124 files |
 | `src/graph/text` | 1 file | 72 files |
 | `src/check/stages` | 48 files | 2 files |
@@ -7502,12 +7519,12 @@ The codebase is organized into the following modules:
 | `src/index` | 10 files | 3 files |
 | `src/markdown/blocks` | 11 files | 2 files |
 | `src/mesh/backend-pdf3d` | 13 files | 0 files |
+| `src/model/reader` | 10 files | 3 files |
 | `src/network/render` | 7 files | 6 files |
 | `src/types` | 3 files | 10 files |
 | `src/cmmn/model` | 5 files | 7 files |
 | `src/config` | 5 files | 7 files |
 | `src/core` | 11 files | 1 file |
-| `src/geojson/render` | 7 files | 5 files |
 
 ---
 
@@ -7798,12 +7815,12 @@ graph TD
         N183[digest]
         N184[expand]
         N185[fields]
-        N186[json]
-        N187[keys]
-        N188[manifest]
-        N189[names]
-        N190[numbers]
-        N191[...3 more]
+        N186[index]
+        N187[json]
+        N188[keys]
+        N189[manifest]
+        N190[names]
+        N191[...4 more]
     end
 
     subgraph Modelica
@@ -8087,14 +8104,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1151 |
+| Total Source Files | 1153 |
 | Subsystems | 44 |
-| Total Lines of Code | 163493 |
-| Total Exports | 3361 |
+| Total Lines of Code | 163752 |
+| Total Exports | 3371 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
-| Total Interfaces | 541 |
-| Total Functions | 1252 |
+| Total Interfaces | 543 |
+| Total Functions | 1257 |
 | Total Type Guards | 27 |
 | Total Enums | 0 |
 | Type-only Imports | 438 |

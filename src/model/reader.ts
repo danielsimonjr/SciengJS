@@ -1,7 +1,7 @@
 import { limitError } from "../errors.ts";
 import { modelLimits, type ModelLimits } from "../limits.ts";
 import { axisScope, checkArray, checkAxis, checkTable, checkTick, type Axes } from "./arrays.ts";
-import { collectChunkUses, readContainer } from "./container.ts";
+import { collectChunkUses, readContainer, writeContainer } from "./container.ts";
 import { modelDigest } from "./digest.ts";
 import { checkExpansion } from "./expand.ts";
 import { count, fields, invalid, list, object, own, text, unsupported, type Fields } from "./fields.ts";
@@ -353,6 +353,7 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
       }
       if (node.position !== undefined) position(node.position);
       if (type === "core:axis") checkAxis(fields(node.props), limits, scope.units);
+      if (!binary && type === "core:table" && node.recordChunks !== undefined) invalid("record chunks need a container");
       if (type === "core:table" || type === "data:table") checkTable(node.props, children);
       if (node.props !== undefined) for (const [key,value] of Object.entries(fields(node.props))) {
         if (!validFixedName(key)) invalid("invalid property name", "invalid-property");
@@ -440,14 +441,26 @@ export function readModelAndDigest(input: string | Uint8Array, overrides?: Parti
   return {checked,digest:modelDigest(checked,undefined,index)};
 }
 
+function scanContainer(text: string, limits: ModelLimits, registry: Record<string,Vocabulary>) {
+  const { checked, opaque } = validate(parseModelJson(text, limits), limits, registry, true);
+  const uses = collectChunkUses(checked.model, limits, value => opaque.has(value));
+  return { model: checked.model, uses, checked };
+}
+
+/** Pack an inline model and check the result with the same scanner as the binary reader. */
+export function packInlineModel(model: Model): Uint8Array {
+  const limits = modelLimits();
+  return writeContainer(model, new Map(), limits, text => scanContainer(text, limits, {}));
+}
+
 /** Checks versions and array uses before the container decodes a known chunk. */
 export function readModelContainer(input: Uint8Array, overrides?: Partial<ModelLimits>, registry: Record<string,Vocabulary> = {}) {
   const limits = modelLimits(overrides);
   let result: Checked | undefined;
   const decoded = readContainer(input,limits,text => {
-    const {checked,opaque} = validate(parseModelJson(text,limits),limits,registry,true);
-    result = checked;
-    return { model:checked.model,uses:collectChunkUses(checked.model,limits,value=>opaque.has(value)) };
+    const scanned = scanContainer(text, limits, registry);
+    result = scanned.checked;
+    return scanned;
   });
   return { ...result!, ...decoded };
 }

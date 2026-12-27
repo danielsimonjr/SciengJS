@@ -8,9 +8,9 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 424 |
-| Total Test Files | 475 |
-| Source Files with Tests | 323 |
+| Total Source Files | 425 |
+| Total Test Files | 476 |
+| Source Files with Tests | 324 |
 | Source Files without Tests | 101 |
 | Coverage (raw, direct-import) | **76.2%** |
 ---
@@ -438,8 +438,9 @@ The following 101 source files are not directly imported by any test file:
 | `model/container.ts` | `digest.test.ts`, `writers.test.ts`, `model-container.test.ts` |
 | `model/digest.ts` | `digest.test.ts`, `large-keys.test.ts`, `gpx.test.ts`, `vectors.test.ts` |
 | `model/expand.ts` | `reader.test.ts`, `vectors.test.ts` |
+| `model/index.ts` | `files.test.ts` |
 | `model/json.ts` | `digest.test.ts`, `controls.test.ts`, `measure.test.ts`, `large-keys.test.ts`, `blocks.test.ts`, `source.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts`, `model-json.test.ts` |
-| `model/manifest.ts` | `conformance.test.ts`, `breaks.test.ts`, `history.test.ts`, `manifest.test.ts` |
+| `model/manifest.ts` | `conformance.test.ts`, `files.test.ts`, `breaks.test.ts`, `history.test.ts`, `manifest.test.ts` |
 | `model/names.ts` | `model-json.test.ts` |
 | `model/numbers.ts` | `model-json.test.ts` |
 | `model/reader.ts` | `additional.test.ts`, `conformance.test.ts`, `digest.test.ts`, `controls.test.ts`, `mapping.test.ts`, `large-keys.test.ts`, `reader.test.ts`, `route.test.ts`, `drawing.test.ts`, `blocks.test.ts`, `source.test.ts`, `fits.test.ts`, `gpx.test.ts`, `writers.test.ts`, `vectors.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts` |
@@ -606,6 +607,7 @@ The following 101 source files are not directly imported by any test file:
 | `model/conformance.test.ts` | 4 files |
 | `model/digest-depth.test.ts` | 0 files |
 | `model/digest.test.ts` | 5 files |
+| `model/files.test.ts` | 2 files |
 | `fit2/breaks.test.ts` | 1 files |
 | `fit2/controls.test.ts` | 2 files |
 | `fit2/documents-size.test.ts` | 0 files |

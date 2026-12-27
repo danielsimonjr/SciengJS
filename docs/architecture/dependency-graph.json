@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1151,
+    "totalFiles": 1153,
     "totalModules": 3,
-    "totalExports": 3361
+    "totalExports": 3371
   },
   "modules": {
     "tools": {
@@ -13551,6 +13551,46 @@
           "own"
         ]
       },
+      "src/model/index.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "RenderError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "packInlineModel",
+              "readModel",
+              "readModelContainer",
+              "Model"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "MODEL_FILE_FORMATS",
+          "ModelFileFormat",
+          "ModelFile",
+          "ModelFileOutput",
+          "modelFormatFromPath",
+          "modelFileName",
+          "readModelFile",
+          "convertModelFile"
+        ]
+      },
       "src/model/json.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -13704,7 +13744,8 @@
             "file": "src/model/container.ts",
             "imports": [
               "collectChunkUses",
-              "readContainer"
+              "readContainer",
+              "writeContainer"
             ],
             "typeOnly": false
           },
@@ -13773,6 +13814,7 @@
           "Checked",
           "readModel",
           "readModelAndDigest",
+          "packInlineModel",
           "readModelContainer"
         ]
       },
@@ -24032,6 +24074,51 @@
         ],
         "exports": []
       },
+      "test/model/files.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/index.ts",
+            "imports": [
+              "MODEL_FILE_FORMATS",
+              "convertModelFile",
+              "modelFileName",
+              "modelFormatFromPath",
+              "readModelFile",
+              "ModelFileFormat"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "manifest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/safety/validator.ts",
+            "imports": [
+              "pack",
+              "version"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/slice/fits/route.ts",
+            "imports": [
+              "fitsToScng"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/model/fit2/audit.ts": {
         "externalDependencies": [],
         "nodeDependencies": [],
@@ -26028,6 +26115,7 @@
         "exports": [
           "routes",
           "Route",
+          "fileExports",
           "helpers",
           "sliceRoutes"
         ]
@@ -26112,7 +26200,8 @@
             "file": "test/model/routes.ts",
             "imports": [
               "routes",
-              "helpers"
+              "helpers",
+              "fileExports"
             ],
             "typeOnly": false
           },
@@ -47516,13 +47605,13 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1151,
-    "totalSourceFiles": 1151,
+    "totalTypeScriptFiles": 1153,
+    "totalSourceFiles": 1153,
     "totalModules": 3,
-    "totalLinesOfCode": 163493,
-    "totalExports": 3361,
-    "entryRoots": 405,
-    "reachableFiles": 406,
+    "totalLinesOfCode": 163752,
+    "totalExports": 3371,
+    "entryRoots": 406,
+    "reachableFiles": 407,
     "dormantFiles": 19,
     "orphanedFiles": 19,
     "testOnlyFiles": 0,
@@ -47530,23 +47619,24 @@
     "typeOnlyCircularDeps": 11,
     "totalTypeOnlyImports": 438,
     "noImporterFileCount": 15,
-    "unusedExportsCount": 155,
+    "unusedExportsCount": 157,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 7,
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 20,
-    "totalInterfaces": 541,
-    "totalFunctions": 1252,
+    "totalInterfaces": 543,
+    "totalFunctions": 1257,
     "totalTypeGuards": 27,
     "totalEnums": 0,
-    "totalConstants": 549,
+    "totalConstants": 551,
     "totalReExports": 859
   },
   "reachability": {
     "roots": [
       "src/index.ts",
+      "src/model/index.ts",
       "src/graph/index.ts",
       "src/raster/index.ts",
       "src/browser/index.ts",
@@ -47952,7 +48042,7 @@
       "src/xml/omissions.ts",
       "src/xml/strict.ts"
     ],
-    "reachableCount": 406,
+    "reachableCount": 407,
     "dormantCount": 19,
     "orphaned": [
       "trials/t1-graph/compare-layout.mjs",

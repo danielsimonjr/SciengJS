@@ -1,14 +1,14 @@
 {
   "metadata": {
-    "totalSourceFiles": 424,
-    "totalTestFiles": 475,
-    "testedCount": 323,
+    "totalSourceFiles": 425,
+    "totalTestFiles": 476,
+    "testedCount": 324,
     "untestedCount": 101,
     "coveragePercent": "76.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 424,
-      "testedActive": 323,
+      "activeFiles": 425,
+      "testedActive": 324,
       "activeUntested": 101,
       "excludedTotal": 0,
       "percent": "76.2",
@@ -328,6 +328,7 @@
     "src/model/container.ts",
     "src/model/digest.ts",
     "src/model/expand.ts",
+    "src/model/index.ts",
     "src/model/json.ts",
     "src/model/manifest.ts",
     "src/model/names.ts",
@@ -1989,6 +1990,9 @@
       "test/model/vectors.test.ts"
     ],
     "src/model/fields.ts": [],
+    "src/model/index.ts": [
+      "test/model/files.test.ts"
+    ],
     "src/model/json.ts": [
       "test/model/digest.test.ts",
       "test/model/fit2/controls.test.ts",
@@ -2003,6 +2007,7 @@
     "src/model/keys.ts": [],
     "src/model/manifest.ts": [
       "test/model/conformance.test.ts",
+      "test/model/files.test.ts",
       "test/model/fit2/breaks.test.ts",
       "test/model/history.test.ts",
       "test/model/manifest.test.ts"
@@ -3640,6 +3645,10 @@
       "src/limits.ts",
       "src/model/container.ts",
       "src/model/json.ts"
+    ],
+    "test/model/files.test.ts": [
+      "src/model/index.ts",
+      "src/model/manifest.ts"
     ],
     "test/model/fit2/breaks.test.ts": [
       "src/model/manifest.ts"

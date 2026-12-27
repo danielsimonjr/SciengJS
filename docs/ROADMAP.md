@@ -85,8 +85,11 @@ Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank sta
 
 The [research](analysis/universal-model/decision.md) examined a common model for the data from different readers.
 The internal reader checks version 0.1. It checks the structure of a document, the references between its elements,
-the sizes of arrays and the checksums of binary data. The public API has no `model` or `scng` input or output.
+the sizes of arrays and the checksums of binary data. The render API has no `model` or `scng` input or output.
 The 33 pairs with JSON output keep their 17 schemas.
+
+The [file API](superpowers/specs/scng-files.md) reads and converts `.scng` and `.scng.json` files.
+[Issue #339](https://github.com/danielsimonjr/SciengJS/issues/339) covers the file API and the local tool in scieng-mcp.
 
 [Issue #276](https://github.com/danielsimonjr/sciengjs/issues/276) lists the results by topic.
 The [first fit check](../trials/t7-universal-fit/README.md) used 177 JSON outputs from 13 schemas.
