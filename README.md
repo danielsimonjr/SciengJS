@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 55 input types, 22 output formats and 443 pairs. The section "Supported pairs" lists each pair. **Lean 4** and **YAML** each have all 22 outputs. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. A **WKT** text and a **GPX** file give a map on the same stage. An **SCXML** file gives the drawing of a state chart. A **CMMN** file gives the drawing of a case plan model. A **Modelica** text (a subset) gives the connection diagram of a model. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII), **glTF binary** (`glb`), **Wavefront OBJ**, **PLY** and **3MF**. A **LAS** tile gives a point cloud. A **USD text** file (`usda`) and a **USD package** (`usdz`) with a text file are mesh file input types too. An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. A **CDF** file of space physics data gives a plot of its variables, and the list of its variables as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 55 input types, 22 output formats and 549 pairs. The section "Supported pairs" lists each pair. **Lean 4** and **YAML** each have all 22 outputs. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. A **WKT** text and a **GPX** file give a map on the same stage. An **SCXML** file gives the drawing of a state chart. A **CMMN** file gives the drawing of a case plan model. A **Modelica** text (a subset) gives the connection diagram of a model. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII), **glTF binary** (`glb`), **Wavefront OBJ**, **PLY** and **3MF**. A **LAS** tile gives a point cloud. A **USD text** file (`usda`) and a **USD package** (`usdz`) with a text file are mesh file input types too. An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. A **CDF** file of space physics data gives a plot of its variables, and the list of its variables as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ render downloads the TeX bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -21,10 +21,11 @@ This release holds 55 input types, 22 output formats and 443 pairs. The section 
 | Mermaid (all other types) | SVG, PNG, PDF | The pinned Mermaid 11.17.2 build in the browser stage. The engine serves the build from the package. |
 | DOT, Mermaid | PDF | The SVG, printed by the browser stage |
 | HTML | PNG, PDF, MD | The browser stage for PNG and PDF; the engine's own converter on `parse5` for Markdown |
+| Every native input | SCNG, MODEL | The source file writer and the universal model codec. |
 | Each input type that has PNG | WebP, JPEG | A screenshot of the browser stage. The section "WebP and JPEG" gives the rules. |
 | Markdown document with diagram blocks | HTML, PDF | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
 | Jupyter notebook (`ipynb`, format 4) | HTML, PDF, Markdown | The engine's own notebook reader; no code runs; a Markdown cell goes through the Markdown reader; a stored PNG or JPEG becomes a `data:` image after its checks; PDF through the browser stage |
-| STEP, IGES, BREP | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STEP, IGES, BREP | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF, SCNG, MODEL | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | STL (binary or ASCII) | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
 | glTF binary (`glb`) | STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
 | Wavefront OBJ (text) | GLB, STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads no material file. |
@@ -39,7 +40,7 @@ This release holds 55 input types, 22 output formats and 443 pairs. The section 
 | CDF file (`cdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine's own reader of CDF versions 2 and 3, with no other package; the plotter for a figure of the variables; WEBP, JPEG and PDF through the browser stage. See the section "CDF files". |
 | HDF5 (`hdf5`) and netCDF-4 (`netcdf4`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine reads a subset of numeric datasets. See "HDF5 and netCDF-4 files". |
 | Classic netCDF (`netcdf`) | SVG, PNG, WEBP, JPEG, PDF, HTML, JSON | The engine reads the classic formats CDF-1, CDF-2 and CDF-5. This input differs from NASA CDF (`cdf`). |
-| CAD document | GLB, STL, 3MF, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON | The engine's own reader; the solid operations through `manifold-3d` (WASM); the engine's own USD writer; the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| CAD document | GLB, STL, 3MF, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, MD, SVG, PDF, JSON, SCNG, MODEL | The engine's own reader; the solid operations through `manifold-3d` (WASM); the engine's own USD writer; the MD report checks the design for manufacture; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
 | VCD value change dump (four-state) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own reader samples a window of the dump; the WaveDrom stage draws it. See the section "VCD". |
 | SCXML state chart | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own mapper on its strict XML reader, then Graphviz. The engine never runs the chart. See the section "SCXML". |
 | CMMN case model | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own mapper on its strict XML reader, then Graphviz. The engine never runs the case. See the section "CMMN". |
@@ -75,61 +76,102 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 
 | Input type | Output formats |
 |---|---|
-| `dot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `mermaid` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `math` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `mathml` |
-| `tikz` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
-| `plot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `csv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `tsv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `jcamp` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `smiles` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
-| `mol` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
-| `sdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `sysml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `wavedrom` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
-| `vcd` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `bpmn` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
-| `scxml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `cmmn` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `modelica` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `newick` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `dmn` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `md` |
-| `mathml` | `svg`, `png`, `webp`, `jpeg`, `pdf` |
-| `graphml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `gexf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `geojson` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `wkt` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `gpx` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `dxf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json` |
-| `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `obj` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `3mf` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `ply` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `svg`, `pdf`, `json` |
-| `usda` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `usdc` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `usdz` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf` |
-| `fits` | `png`, `webp`, `jpeg`, `json`, `svg`, `pdf`, `html` |
-| `cdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `las` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
-| `dicom` | `png`, `webp`, `jpeg`, `json` |
-| `netcdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `hdf5` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `netcdf4` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json` |
-| `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `md`, `svg`, `pdf`, `json` |
-| `xyz` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
-| `pdb` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
-| `cif` | `html`, `png`, `webp`, `jpeg`, `glb`, `json` |
-| `html` | `png`, `webp`, `jpeg`, `pdf`, `md` |
-| `markdown` | `html`, `pdf` |
-| `ipynb` | `html`, `pdf`, `md` |
+| `dot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `mermaid` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `math` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `mathml`, `scng`, `model` |
+| `tikz` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `scng`, `model` |
+| `plot` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `csv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `tsv` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `jcamp` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `smiles` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `scng`, `model` |
+| `mol` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `scng`, `model` |
+| `sdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `sysml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `wavedrom` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `scng`, `model` |
+| `vcd` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `bpmn` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `scng`, `model` |
+| `scxml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `cmmn` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `modelica` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `touchstone` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `newick` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `dmn` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `md`, `scng`, `model` |
+| `mathml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `scng`, `model` |
+| `graphml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `gexf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `geojson` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `wkt` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `gpx` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `dxf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `json`, `scng`, `model` |
+| `step` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `iges` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `brep` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `stl` | `html`, `png`, `webp`, `jpeg`, `glb`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `glb` | `html`, `png`, `webp`, `jpeg`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `obj` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `3mf` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `ply` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `svg`, `pdf`, `json`, `scng`, `model` |
+| `usda` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `usdc` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `usdz` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usda`, `u3d`, `pdf3d`, `prc`, `dxf`, `svg`, `pdf`, `scng`, `model` |
+| `fits` | `png`, `webp`, `jpeg`, `json`, `svg`, `pdf`, `html`, `scng`, `model` |
+| `cdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `las` | `html`, `png`, `webp`, `jpeg`, `glb`, `json`, `scng`, `model` |
+| `dicom` | `png`, `webp`, `jpeg`, `json`, `scng`, `model` |
+| `netcdf` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `hdf5` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `netcdf4` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `json`, `scng`, `model` |
+| `cad` | `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `md`, `svg`, `pdf`, `json`, `scng`, `model` |
+| `xyz` | `html`, `png`, `webp`, `jpeg`, `glb`, `json`, `scng`, `model` |
+| `pdb` | `html`, `png`, `webp`, `jpeg`, `glb`, `json`, `scng`, `model` |
+| `cif` | `html`, `png`, `webp`, `jpeg`, `glb`, `json`, `scng`, `model` |
+| `html` | `png`, `webp`, `jpeg`, `pdf`, `md`, `scng`, `model` |
+| `markdown` | `html`, `pdf`, `scng`, `model` |
+| `ipynb` | `html`, `pdf`, `md`, `scng`, `model` |
 | `lean` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `md`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `json`, `mathml`, `lean`, `yaml`, `scng`, `model` |
 | `yaml` | `svg`, `png`, `webp`, `jpeg`, `pdf`, `html`, `md`, `glb`, `stl`, `3mf`, `usda`, `usdz`, `u3d`, `pdf3d`, `prc`, `dxf`, `json`, `mathml`, `lean`, `yaml`, `scng`, `model` |
+
+## Model file conversion
+
+Each of the 55 inputs above can give a binary `.scng` file or an editable `.scng.json` file.
+To draw the saved source again, use `scng` or `model` as the request type.
+The source in the file determines which native outputs and options are available.
+
+```js
+import { render, packSourceFile, unpackSourceFile } from "@danielsimonjr/sciengjs";
+
+const graph = "digraph { sensor -> display }";
+const saved = await render({ type: "dot", source: graph, format: "scng" });
+const edit = await render({ type: "scng", source: saved.bytes, format: "model" });
+const png = await render({ type: "model", source: edit.bytes, format: "png", options: { scale: 2 } });
+
+const original = unpackSourceFile("graph.scng.json", edit.bytes);
+console.log(original.type, original.source);
+const image = packSourceFile("png", png.bytes);
+const recovered = unpackSourceFile("image.scng", image.bytes);
+console.log(recovered.type, recovered.source.length);
+```
+
+| Operation | API | What the result keeps |
+| --- | --- | --- |
+| Store a native input | `render` to `scng` or `model` | Source after the usual text byte order mark rule. Lean and YAML also include the structure JSON. |
+| Store one file of any non-model format | `packSourceFile(type, source, format)` | Original text or bytes. Use this for exact recovery and output files such as SVG, PNG, PDF and PRC. The default is `scng`. |
+| Recover a file | `unpackSourceFile(path, data)` | Original type and source. This also works for inputs that have no writer. |
+| Render a stored source | `render` or `renderAll` from `scng` or `model` | The usual native output. For example, a saved STEP file can give GLB or DXF. |
+| Convert a model | `render` between model formats or `convertModelFile` | A checked model. Conversion to text rejects a container with separate binary data. |
+
+The file functions check the model and the encoding. They do not run or validate the stored program.
+Treat recovered text and bytes as untrusted. Each file stores a single source. External resources stay external.
+A stored output with no reader can only be recovered. An unrelated model cannot supply a native source.
+A request for a missing conversion gives `E_UNSUPPORTED`.
+
+The model holds up to 10 MiB of original text or bytes. The model file itself can use up to 64 MiB on input to `render`.
+The render limit `maxSourceBytes` applies to the restored source.
+If a Lean or YAML structure would exceed the budget, the writer stores the source alone and warns.
+Render the saved source to `json` to get the structure again.
+The synchronous file functions run on the calling thread. Use a worker for untrusted files.
+See the [format and limits](docs/superpowers/specs/source-files.md).
 
 ## Lean and YAML files
 
@@ -347,42 +389,61 @@ A pair is written as the input type, a colon and the output format. A name that 
 
 These pairs take no option:
 
-- `dot:svg`, `dot:pdf`, `dot:json`
-- `math:svg`, `math:pdf`, `math:mathml`
-- `jcamp:svg`, `jcamp:pdf`, `jcamp:html`, `jcamp:json`
-- `smiles:svg`, `smiles:pdf`
-- `mol:svg`, `mol:pdf`
-- `sdf:json`
-- `wavedrom:svg`, `wavedrom:pdf`
-- `bpmn:svg`, `bpmn:pdf`
-- `scxml:svg`, `scxml:pdf`, `scxml:json`
-- `cmmn:svg`, `cmmn:pdf`, `cmmn:json`
-- `newick:json`
-- `mathml:svg`, `mathml:pdf`
-- `dxf:json`
-- `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`, `brep:u3d`, `brep:prc`
-- `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`, `stl:u3d`, `stl:prc`
-- `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`, `glb:u3d`, `glb:prc`
-- `usda:html`, `usda:glb`, `usda:stl`, `usda:usdz`, `usda:u3d`, `usda:prc`
-- `usdc:html`, `usdc:glb`, `usdc:stl`, `usdc:usdz`, `usdc:u3d`, `usdc:prc`
-- `usdz:html`, `usdz:glb`, `usdz:stl`, `usdz:usda`, `usdz:u3d`, `usdz:prc`
-- `obj:html`, `obj:glb`, `obj:stl`, `obj:usda`, `obj:usdz`, `obj:u3d`, `obj:prc`
-- `ply:html`, `ply:glb`, `ply:stl`, `ply:json`
-- `3mf:html`, `3mf:glb`, `3mf:stl`, `3mf:usda`, `3mf:usdz`, `3mf:u3d`, `3mf:prc`
-- `fits:json`
-- `dicom:json`
-- `cdf:json`
-- `las:json`
-- `netcdf:json`
-- `hdf5:json`
-- `netcdf4:json`
-- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:u3d`, `cad:prc`, `cad:json`
-- `xyz:json`
-- `pdb:json`
-- `cif:json`
-- `html:pdf`
+- `dot:svg`, `dot:pdf`, `dot:json`, `dot:scng`, `dot:model`
+- `math:svg`, `math:pdf`, `math:mathml`, `math:scng`, `math:model`
+- `jcamp:svg`, `jcamp:pdf`, `jcamp:html`, `jcamp:json`, `jcamp:scng`, `jcamp:model`
+- `smiles:svg`, `smiles:pdf`, `smiles:scng`, `smiles:model`
+- `mol:svg`, `mol:pdf`, `mol:scng`, `mol:model`
+- `sdf:json`, `sdf:scng`, `sdf:model`
+- `wavedrom:svg`, `wavedrom:pdf`, `wavedrom:scng`, `wavedrom:model`
+- `bpmn:svg`, `bpmn:pdf`, `bpmn:scng`, `bpmn:model`
+- `scxml:svg`, `scxml:pdf`, `scxml:json`, `scxml:scng`, `scxml:model`
+- `cmmn:svg`, `cmmn:pdf`, `cmmn:json`, `cmmn:scng`, `cmmn:model`
+- `newick:json`, `newick:scng`, `newick:model`
+- `mathml:svg`, `mathml:pdf`, `mathml:scng`, `mathml:model`
+- `dxf:json`, `dxf:scng`, `dxf:model`
+- `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`, `brep:u3d`, `brep:prc`, `brep:scng`, `brep:model`
+- `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`, `stl:u3d`, `stl:prc`, `stl:scng`, `stl:model`
+- `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`, `glb:u3d`, `glb:prc`, `glb:scng`, `glb:model`
+- `usda:html`, `usda:glb`, `usda:stl`, `usda:usdz`, `usda:u3d`, `usda:prc`, `usda:scng`, `usda:model`
+- `usdc:html`, `usdc:glb`, `usdc:stl`, `usdc:usdz`, `usdc:u3d`, `usdc:prc`, `usdc:scng`, `usdc:model`
+- `usdz:html`, `usdz:glb`, `usdz:stl`, `usdz:usda`, `usdz:u3d`, `usdz:prc`, `usdz:scng`, `usdz:model`
+- `obj:html`, `obj:glb`, `obj:stl`, `obj:usda`, `obj:usdz`, `obj:u3d`, `obj:prc`, `obj:scng`, `obj:model`
+- `ply:html`, `ply:glb`, `ply:stl`, `ply:json`, `ply:scng`, `ply:model`
+- `3mf:html`, `3mf:glb`, `3mf:stl`, `3mf:usda`, `3mf:usdz`, `3mf:u3d`, `3mf:prc`, `3mf:scng`, `3mf:model`
+- `fits:json`, `fits:scng`, `fits:model`
+- `dicom:json`, `dicom:scng`, `dicom:model`
+- `cdf:json`, `cdf:scng`, `cdf:model`
+- `las:json`, `las:scng`, `las:model`
+- `netcdf:json`, `netcdf:scng`, `netcdf:model`
+- `hdf5:json`, `hdf5:scng`, `hdf5:model`
+- `netcdf4:json`, `netcdf4:scng`, `netcdf4:model`
+- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:u3d`, `cad:prc`, `cad:json`, `cad:scng`, `cad:model`
+- `xyz:json`, `xyz:scng`, `xyz:model`
+- `pdb:json`, `pdb:scng`, `pdb:model`
+- `cif:json`, `cif:scng`, `cif:model`
+- `html:pdf`, `html:scng`, `html:model`
 - `lean:svg`, `lean:pdf`, `lean:html`, `lean:md`, `lean:glb`, `lean:stl`, `lean:3mf`, `lean:usda`, `lean:usdz`, `lean:u3d`, `lean:prc`, `lean:json`, `lean:mathml`, `lean:lean`, `lean:yaml`, `lean:scng`, `lean:model`
 - `yaml:svg`, `yaml:pdf`, `yaml:html`, `yaml:md`, `yaml:glb`, `yaml:stl`, `yaml:3mf`, `yaml:usda`, `yaml:usdz`, `yaml:u3d`, `yaml:prc`, `yaml:json`, `yaml:mathml`, `yaml:lean`, `yaml:yaml`, `yaml:scng`, `yaml:model`
+- `mermaid:scng`, `mermaid:model`
+- `tikz:scng`, `tikz:model`
+- `plot:scng`, `plot:model`
+- `csv:scng`, `csv:model`
+- `tsv:scng`, `tsv:model`
+- `sysml:scng`, `sysml:model`
+- `vcd:scng`, `vcd:model`
+- `modelica:scng`, `modelica:model`
+- `touchstone:scng`, `touchstone:model`
+- `dmn:scng`, `dmn:model`
+- `graphml:scng`, `graphml:model`
+- `gexf:scng`, `gexf:model`
+- `geojson:scng`, `geojson:model`
+- `wkt:scng`, `wkt:model`
+- `gpx:scng`, `gpx:model`
+- `step:scng`, `step:model`
+- `iges:scng`, `iges:model`
+- `markdown:scng`, `markdown:model`
+- `ipynb:scng`, `ipynb:model`
 <!-- options:end -->
 
 ## Errors
@@ -478,7 +539,7 @@ The output format `json` gives the parsed source as data. Use it to read the nod
 It checks names, references, array sizes and binary data. A loss record can identify content that a conversion omits.
 The tests map one sample of each of the 55 input types into the model and back to the data from its reader.
 The comparison starts after the reader parses the file. The model can lose details of the original file.
-For Lean and YAML, `render` can write `scng` or `model`. Read these files with the model file API.
+Each native input can give `scng` or `model`. See [model file conversion](#model-file-conversion).
 See the [coverage and limits](docs/ROADMAP.md#universal-model).
 
 ```js
@@ -595,7 +656,7 @@ A subpath call runs in the calling thread, without the worker and its limits. Us
 import { render, renderAll, capabilities } from "@danielsimonjr/sciengjs";
 ```
 
-Main exports: `render`, `renderAll`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
+Main exports: `render`, `renderAll`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES`, `OUTPUT_FORMATS`, `MODEL_INPUT_TYPES`, `packSourceFile` and `unpackSourceFile`.
 
 Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `renderAll` renders a list of requests and gives one result or one error for each request. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
 
@@ -2488,7 +2549,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | WaveDrom timing diagrams | wavedrom | svg, png and pdf: not released yet; pdf needs the browser stage. Nodes, edge arrows, `head`, `foot` and `config.hscale`: not released yet. JsonML markup in a title and the skins: not supported |
 | VCD waveform dumps | wavedrom | svg, png, webp, jpeg, pdf and json: not released yet; pdf, webp and jpeg need the browser stage. The extended VCD, real and string variables: not released yet |
 | Molecules and crystals (XYZ, PDB, CIF) | mesh | html, png, webp, jpeg, glb and json: not released yet; png, webp and jpeg need the browser stage. The symmetry operations of a space group, mmCIF, ribbons and surfaces: not released yet |
-| STEP, IGES, BREP | mesh (OpenCascade WASM) | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
+| STEP, IGES, BREP | mesh (OpenCascade WASM), SCNG, MODEL | glb, html and png: released in 0.7.0; dxf: released in 1.0.8; svg and pdf (third-angle drawing): not released yet; usda and usdz: not released yet |
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
 | PLY | mesh | The browser stage draws png, webp, jpeg and pdf. The mesh stage gives glb, html, stl, svg and json. |
 | Mesh files (STL, `glb`, OBJ, 3MF) | mesh | html, png, webp, jpeg, glb or stl, usda, usdz, dxf, svg and pdf: not released yet; png, webp, jpeg and pdf need the browser stage. The material file of OBJ: not read |

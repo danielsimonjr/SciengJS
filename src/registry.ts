@@ -1,3 +1,4 @@
+import { sourceEntries } from "./interchange/pairs.ts";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serveBundles, texCoreFiles, type BundleService, type BundleSettings } from "./tex/bundles.ts";
@@ -45,8 +46,12 @@ const texServe = (settings: BundleSettings): BundleService => serveBundles(setti
 /** The module of the call `check`. The worker calls its export `check`. */
 export const CHECK_MODULE_URL: string = backendUrl("check/backend");
 
+/** The worker that opens a model before the native stage is known. */
+export const SOURCE_MODULE_URL = backendUrl("interchange/backend");
+
 /** The backends of this build. */
 export const DEFAULT_REGISTRY: Registry = {
+  ...sourceEntries(() => ({ backend: "model/source", moduleUrl: SOURCE_MODULE_URL })),
   "dot:svg": { backend: "graph/viz", moduleUrl: backendUrl("graph/backend-svg") },
   "dot:png": { backend: "graph/viz+raster/resvg", moduleUrl: backendUrl("graph/backend-png") },
   "math:svg": { backend: "math/mathjax", moduleUrl: backendUrl("math/backend-svg") },

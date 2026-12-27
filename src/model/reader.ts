@@ -304,6 +304,33 @@ function contentBytes(value: unknown): number {
   return bytes;
 }
 
+// Only a complete source-file root qualifies. No nested document, extra property or
+// arbitrary language text gets the allowance for the file's fixed framing.
+function sourceFileSize(root: unknown): number | undefined {
+  if (!object(root) || root.type !== "doc:document" || Object.keys(root).length !== 3 ||
+      !object(root.props) || root.props.title !== "SciengJS source v1" || Object.keys(root.props).length !== 1 ||
+      !Array.isArray(root.children) || !root.children.length || root.children.length > 4) return;
+  let first: string | undefined;
+  let bytes = 0;
+  for (const [index, child] of root.children.entries()) {
+    if (!object(child) || child.type !== "doc:code" || Object.keys(child).length !== 2 ||
+        !object(child.props) || Object.keys(child.props).length !== 2) return;
+    const { language, text } = child.props;
+    if (typeof language !== "string" || typeof text !== "string" || !/^[a-z0-9]{1,32}(?:\+base64)?$/.test(language)) return;
+    if (first === undefined) first = language;
+    if (language !== first) return;
+    if (!language.endsWith("+base64")) return root.children.length === 1 ? Buffer.byteLength(text) : undefined;
+    const last = index === root.children.length - 1;
+    if ((!last && text.length !== 4 * 2 ** 20) || (index > 0 && !text.length) ||
+        text.length > 4 * 2 ** 20 || text.length % 4 !== 0) return;
+    // Verify the alphabet, padding and unused bits before counting the decoded bytes.
+    const decoded = Buffer.from(text, "base64");
+    if ((!last && decoded.length !== 3 * 2 ** 20) || decoded.toString("base64") !== text) return;
+    bytes += decoded.length;
+  }
+  return bytes;
+}
+
 function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Vocabulary>, binary: boolean) {
   const doc = fields(raw);
   const root = makeScope(doc,registry,limits);
@@ -312,7 +339,8 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
   const opaque = new WeakSet<object>();
   const entries: Entry[] = [];
   const visits: Visit[] = [{value:doc.root,scope:root,depth:1,level:doc,embeds:0}];
-  let embeds = 0, sourceBytes = 0, omitted = 0;
+  const fileSize = sourceFileSize(doc.root);
+  let embeds = 0, sourceBytes = fileSize ?? 0, omitted = 0;
   const warn = (message: string) => {
     if (checked.warnings.length < limits.maxWarnings) checked.warnings.push(message);
     else omitted++;
@@ -362,7 +390,7 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
           fields(value,["byUse"]);
         } else checkValue(value,spec,axes,limits,binary,scope);
         if (type === "unit:frame" && !scope.units?.has(text(value))) invalid("unknown frame unit");
-        if (spec !== "ref" && !(type === "core:opaque" && key !== "text")) sourceBytes += contentBytes(value);
+        if (fileSize === undefined && spec !== "ref" && !(type === "core:opaque" && key !== "text")) sourceBytes += contentBytes(value);
       }
       if (node.data !== undefined) for (const [key,value] of Object.entries(fields(node.data))) {
         const [def,name] = binding(key,scope);
@@ -448,8 +476,8 @@ function scanContainer(text: string, limits: ModelLimits, registry: Record<strin
 }
 
 /** Pack an inline model and check the result with the same scanner as the binary reader. */
-export function packInlineModel(model: Model): Uint8Array {
-  const limits = modelLimits();
+export function packInlineModel(model: Model, budget?: Pick<ModelLimits, "maxArrayBytes">): Uint8Array {
+  const limits = modelLimits(budget);
   return writeContainer(model, new Map(), limits, text => scanContainer(text, limits, {}));
 }
 

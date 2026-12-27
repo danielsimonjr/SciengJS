@@ -1,3 +1,4 @@
+import { SOURCE_PAIRS } from "./interchange/pairs.ts";
 import { BROWSER_HEADERS, NATIVE_HEADERS } from "./mermaid/diagrams.ts";
 import type { InputType, OutputFormat } from "./types.ts";
 
@@ -500,6 +501,7 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "yaml", format: "yaml", stage: "outline" },
   { type: "yaml", format: "scng", stage: "outline" },
   { type: "yaml", format: "model", stage: "outline" },
+  ...SOURCE_PAIRS,
 ];
 
 /** Returns the pair of the table, or undefined when the design does not list it. */

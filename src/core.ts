@@ -1,9 +1,10 @@
 import { runBounded } from "./batch.ts";
 import { loadConfig, MAX_BATCH_REQUESTS, type ConfigDeps, type SciengConfig } from "./config.ts";
 import { isRenderError, RenderError, copyError } from "./errors.ts";
+import { LIMITS } from "./limits.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
-import { CHECK_MODULE_URL, registryKey, type Registry } from "./registry.ts";
+import { CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, type Registry } from "./registry.ts";
 import {
   MAX_WARNING_CODE_POINTS,
   cappedDiagnostics,
@@ -18,7 +19,7 @@ import {
 } from "./diagnostics.ts";
 import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
 import { runInWorker } from "./worker/run.ts";
-import type { BackendSettings } from "./worker/protocol.ts";
+import type { BackendSettings, BackendOutput } from "./worker/protocol.ts";
 import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult, type RenderSettled } from "./types.ts";
 
 /** The MIME type of each output format. */
@@ -181,7 +182,7 @@ function sourceKind(source: unknown): string {
 }
 
 /** Rejects with E_INPUT a type that is not an input type of the design. */
-function checkInputType(type: unknown): void {
+function checkInputType(type: unknown): asserts type is InputType {
   if (!(INPUT_TYPES as readonly string[]).includes(type as string)) {
     throw new RenderError("E_INPUT", `unknown input type: ${String(type)}`);
   }
@@ -314,6 +315,28 @@ async function checkRead(
   }
 }
 
+// Decode inside a worker. Only its source type and bytes can affect native dispatch.
+// Pass no caller options to the decoder. The native pair will validate them.
+async function openModel(req: RenderRequest, cfg: SciengConfig) {
+  const { type, format, source } = req;
+  const toModel = format === "scng" || format === "model";
+  if (toModel && Object.keys(req.options ?? {}).length) {
+    throw new RenderError("E_INPUT", "model file conversion takes no options");
+  }
+  if (!(source instanceof Uint8Array) && !(type === "model" && typeof source === "string")) {
+    throw new RenderError("E_INPUT", "expected .scng bytes or .scng.json text or bytes");
+  }
+  const size = typeof source === "string" ? Buffer.byteLength(source) : source.byteLength;
+  if (size > LIMITS.maxModelBytes.default) {
+    throw new RenderError("E_LIMIT", "model file exceeds 64 MiB", { limit: "maxModelBytes" });
+  }
+  return runInWorker({
+    moduleUrl: SOURCE_MODULE_URL,
+    backend: "model/file",
+    request: { type, format, options: {}, source: ownSource(source), settings: backendSettings(cfg) },
+  }, { timeoutMs: cfg.timeoutMs, maxMemoryMb: cfg.maxMemoryMb, model: {} });
+}
+
 async function renderChecked(
   req: RenderRequest,
   options: Partial<SciengConfig>,
@@ -321,11 +344,23 @@ async function renderChecked(
   configDeps?: Partial<ConfigDeps>,
 ): Promise<RenderResult> {
   const cfg = await loadConfig(options, configDeps);
-
-  checkInputType(req.type);
+  const started = performance.now();
+  const prior: string[] = [];
   if (!(OUTPUT_FORMATS as readonly string[]).includes(req.format)) {
     throw new RenderError("E_INPUT", `unknown output format: ${String(req.format)}`);
   }
+  if (req.type === "scng" || req.type === "model") {
+    const file = await openModel(req, cfg);
+    prior.push(...(file.warnings ?? []));
+    if (req.format === "scng" || req.format === "model") {
+      return renderResult(file, req.format, "model/file");
+    }
+    if (!file.restored) throw new RenderError("E_INTERNAL", "model reader did not return a native source");
+    req.type = file.restored.type;
+    // Preserve the mark for the common text path, which removes it once.
+    req.source = file.restored.binary ? file.bytes : new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(file.bytes);
+  }
+  checkInputType(req.type);
   const pair = findPair(req.type, req.format);
   if (pair === undefined) {
     throw new RenderError("E_UNSUPPORTED", `${req.type} to ${req.format} is not a supported pair`);
@@ -345,10 +380,13 @@ async function renderChecked(
   }
 
   const settings = backendSettings(cfg);
+  if (entry.preload) {
+    settings.timeoutMs = Math.floor(cfg.timeoutMs - (performance.now() - started));
+    if (settings.timeoutMs <= 0) throw new RenderError("E_TIMEOUT", "time limit before preload");
+  }
   // A failed preload does not fail the render here. The worker gets the error and reports it at the step where it
   // loads the core bundle, so the error codes and their order stay the same as without a preload, and the worker does
   // not download the bundle again. The time of the preload counts against timeoutMs.
-  const started = performance.now();
   if (entry.preload !== undefined) {
     try {
       const preloaded = await entry.preload(settings, source);
@@ -360,6 +398,7 @@ async function renderChecked(
   const remainingMs = Math.floor(cfg.timeoutMs - (performance.now() - started));
   if (remainingMs <= 0) throw new RenderError("E_TIMEOUT", `render did not finish within ${cfg.timeoutMs} ms`);
 
+  settings.timeoutMs = remainingMs;
   // The service of the parent gives the worker the extra bundles of its source. It ends with the render, whatever the result.
   const service = entry.serve?.(settings);
   if (service !== undefined) settings.texBundles = service.port;
@@ -378,17 +417,22 @@ async function renderChecked(
           settings,
         },
       },
-      { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb },
+      { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb, ...(req.format === "scng" && { model: {} }) },
     );
   } finally {
     service?.close();
   }
 
+  if (prior.length) out.warnings = [...prior, ...(out.warnings ?? [])];
+  return renderResult(out, req.format, entry.backend);
+}
+
+function renderResult(out: BackendOutput, format: OutputFormat, backend: string): RenderResult {
   const warnings = cappedWarnings(out.warnings ?? []).map((text) => returnedText(text, MAX_WARNING_CODE_POINTS));
   return {
     bytes: out.bytes,
-    mime: MIME[req.format],
-    backend: out.backend ?? entry.backend,
+    mime: MIME[format],
+    backend: out.backend ?? backend,
     warnings,
     diagnostics: warningDiagnostics(warnings),
     ...(out.assets !== undefined && out.assets.length > 0 ? { assets: out.assets } : {}),

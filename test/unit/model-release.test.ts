@@ -13,14 +13,14 @@ test("the published schemas carry the experimental notice", () => {
   expect(readme).toContain("The `json` output and the schema files are experimental.");
 });
 
-test("only Lean and YAML write model files through render", () => {
+test("all native inputs write model files and model inputs defer to their stored type", () => {
   const hasModelKey: "model" extends keyof SciengConfig ? true : false = false;
   expect(hasModelKey).toBe(false);
   for (const name of ["model", "scng"] as const) {
     expect(INPUT_TYPES).not.toContain(name);
     expect(OUTPUT_FORMATS).toContain(name);
-    expect(PAIRS.filter(pair => pair.format === name).map(pair => pair.type)).toEqual(["lean", "yaml"]);
-    expect(Object.keys(DEFAULT_REGISTRY).filter(key => key.split(":").includes(name))).toEqual(["lean:" + name, "yaml:" + name]);
+    expect(PAIRS.filter(pair => pair.format === name).map(pair => pair.type).sort()).toEqual([...INPUT_TYPES].sort());
+    expect(Object.keys(DEFAULT_REGISTRY).filter(key => key.split(":").includes(name)).sort()).toEqual(INPUT_TYPES.map(type => type + ":" + name).sort());
   }
 });
 

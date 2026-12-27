@@ -64,6 +64,12 @@ export const INPUT_TYPES = [
 /** One input type of the design. */
 export type InputType = (typeof INPUT_TYPES)[number];
 
+/** The model inputs defer to the table of the source that a file holds. */
+export const MODEL_INPUT_TYPES = ["scng", "model"] as const;
+
+/** A native input or a model that contains one. */
+export type RenderInputType = InputType | (typeof MODEL_INPUT_TYPES)[number];
+
 /** The output formats of the design. */
 export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md", "glb", "stl", "3mf", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "json", "mathml", "lean", "yaml", "scng", "model"] as const;
 
@@ -78,7 +84,7 @@ export type RenderOptions = Record<string, unknown>;
 
 /** One render request. The source is text, or bytes for the binary input types. */
 export interface RenderRequest {
-  type: InputType;
+  type: RenderInputType;
   /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
   source: string | Uint8Array;
   format: OutputFormat;
@@ -89,7 +95,7 @@ export interface RenderRequest {
  * One render request with the options typed for its pair. An option name that the pair does not take is a compile
  * error. A pair that this release does not support, and a request with a wide type, keep the open option type.
  */
-export interface TypedRenderRequest<T extends InputType = InputType, F extends OutputFormat = OutputFormat> {
+export interface TypedRenderRequest<T extends RenderInputType = RenderInputType, F extends OutputFormat = OutputFormat> {
   type: T;
   /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
   source: string | Uint8Array;
@@ -118,7 +124,7 @@ export interface RenderResult {
   assets?: RenderAsset[];
 }
 
-/** One check request. The call `check` reads these two fields only, so a render request is also a check request. */
+/** One check request. The call `check` reads these two fields only, so a native render request is also a check request. */
 export interface CheckRequest {
   type: InputType;
   /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */

@@ -100,7 +100,7 @@ try {
     join(app, "check.mjs"),
     `import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { capabilities, check, render, renderAll, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
+import { capabilities, check, render, renderAll, packSourceFile, unpackSourceFile, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
 import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
 import plySchema from "@danielsimonjr/sciengjs/schemas/ply.schema.json" with { type: "json" };
 import { convertModelFile, modelFileName, readModelFile } from "@danielsimonjr/sciengjs/model";
@@ -125,6 +125,14 @@ for (const [type, source] of [["lean", leanText], ["yaml", yamlText]]) {
   const document = readModelFile("source.scng", result.bytes).model.root;
   if (document.children[0].props.text !== source || JSON.parse(document.children[1].props.text).schema !== type) throw new Error("bad model export for " + type);
 }
+const savedGraph = await render({ type: "dot", source: "digraph { a -> b }", format: "scng" });
+const editableGraph = await render({ type: "scng", source: savedGraph.bytes, format: "model" });
+const recoveredGraph = unpackSourceFile("diagram.scng.json", editableGraph.bytes);
+if (recoveredGraph.type !== "dot" || recoveredGraph.source !== "digraph { a -> b }") throw new Error("stored DOT changed");
+const savedImage = await render({ type: "model", source: editableGraph.bytes, format: "png" });
+const archiveImage = packSourceFile("png", savedImage.bytes);
+const recoveredImage = unpackSourceFile("diagram.scng", archiveImage.bytes);
+if (savedImage.mime !== "image/png" || !Buffer.from(savedImage.bytes).equals(recoveredImage.source)) throw new Error("PNG recovery failed");
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";

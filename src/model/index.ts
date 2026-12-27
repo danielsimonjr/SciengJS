@@ -1,3 +1,4 @@
+import { LIMITS } from "../limits.ts";
 import { RenderError } from "../errors.ts";
 import { writeModelJson } from "./json.ts";
 import { packInlineModel, readModel, readModelContainer, type Model } from "./reader.ts";
@@ -55,35 +56,41 @@ export function modelFileName(path: string, format: ModelFileFormat = "scng"): s
   return stem + descriptor(format).extension;
 }
 
+// The worker can lower the array limit. An application cannot raise the file codec budget.
+function fileBudget(maxArrayBytes?: number) {
+  const cap = LIMITS.maxArrayBytes.default;
+  return { maxArrayBytes: maxArrayBytes === undefined ? cap : Math.min(cap, maxArrayBytes) };
+}
+
 /** Validate supplied data using the file name. No file system or network access occurs. */
-export function readModelFile(path: string, source: string | Uint8Array): ModelFile {
+export function readModelFile(path: string, source: string | Uint8Array, maxArrayBytes?: number): ModelFile {
   const format = modelFormatFromPath(path);
   if (!format) throw new RenderError("E_UNSUPPORTED", "expected a .scng or .scng.json file");
   if (format === "scng") {
     if (!(source instanceof Uint8Array)) throw new RenderError("E_INPUT", ".scng requires binary input");
-    const { model, warnings, chunks, binaryBytes } = readModelContainer(source);
+    const { model, warnings, chunks, binaryBytes } = readModelContainer(source, fileBudget(maxArrayBytes));
     return { format, model, warnings, chunks, binaryBytes };
   }
-  const { model, warnings } = readModel(source);
+  const { model, warnings } = readModel(source, fileBudget(maxArrayBytes));
   return { format, model, warnings, chunks: new Map(), binaryBytes: 0 };
 }
 
 /** Convert a checked file or make a byte-exact copy. Never discard a binary payload. */
-export function convertModelFile(path: string, source: string | Uint8Array, format: ModelFileFormat = "scng"): ModelFileOutput {
+export function convertModelFile(path: string, source: string | Uint8Array, format: ModelFileFormat = "scng", maxArrayBytes?: number): ModelFileOutput {
   const { mime } = descriptor(format);
-  const input = readModelFile(path, source);
+  const input = readModelFile(path, source, maxArrayBytes);
   let bytes: Uint8Array;
   if (input.format === format) {
     bytes = typeof source === "string" ? new TextEncoder().encode(source) : new Uint8Array(source);
   } else if (format === "scng") {
-    bytes = packInlineModel(input.model);
+    bytes = packInlineModel(input.model, fileBudget(maxArrayBytes));
   } else {
     // Unknown optional vocabularies can have deferred data outside the decoded chunk map.
     if (input.binaryBytes !== 0) {
       throw new RenderError("E_UNSUPPORTED", "binary model data cannot be saved as .scng.json");
     }
     const text = writeModelJson(input.model);
-    readModel(text);
+    readModel(text, fileBudget(maxArrayBytes));
     bytes = new TextEncoder().encode(text);
   }
   return { format, bytes, mime, warnings: input.warnings };

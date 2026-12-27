@@ -1,3 +1,4 @@
+import type { RenderInputType } from "../types.ts";
 import { setFlagsFromString } from "node:v8";
 import { hostHeapFlags, startUnderOwnLimit } from "./heap-flags.ts";
 import { Worker, type WorkerOptions } from "node:worker_threads";
@@ -37,7 +38,7 @@ export interface WorkerLimits {
   /** The calls that the reap makes. A test replaces some of them, to make the reap fail on purpose. */
   reapDeps?: Partial<ReapDeps>;
   /** Creates the worker. Tests replace it with a double. */
-  createWorker?: (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker;
+  createWorker?: (entry: URL, data: WorkerJob<RenderInputType>, maxMemoryMb: number) => Worker;
 }
 
 /** The default longest wait to reap a job. It is the only place where this value is set. */
@@ -136,7 +137,7 @@ export function constructWorker(
  */
 const HOST_HEAP_FLAGS: readonly string[] = process.versions.bun === undefined ? hostHeapFlags(process.execArgv, process.env.NODE_OPTIONS) : [];
 
-function createDefaultWorker(entry: URL, data: WorkerJob, maxMemoryMb: number): Worker {
+function createDefaultWorker(entry: URL, data: WorkerJob<RenderInputType>, maxMemoryMb: number): Worker {
   return startUnderOwnLimit(HOST_HEAP_FLAGS, setFlagsFromString, () =>
     constructWorker(
       (options) => new Worker(entry, options),
@@ -176,7 +177,7 @@ function entryUrl(): URL {
  * A heap exhaustion (`ERR_WORKER_OUT_OF_MEMORY`) maps to `E_LIMIT`. The design lists the heap
  * limit as a resource limit of a source. A crash of any other kind maps to `E_INTERNAL`.
  */
-export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<BackendOutput> {
+export function runInWorker(job: WorkerJob<RenderInputType>, limits: WorkerLimits): Promise<BackendOutput> {
   return new Promise<BackendOutput>((resolve, reject) => {
     const create = limits.createWorker ?? createDefaultWorker;
     // A bad time limit rejects before any folder or worker exists.
@@ -279,6 +280,7 @@ export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<Backe
         if (msg.ok) {
           resolve({
             bytes: msg.bytes,
+            ...(msg.restored && { restored: msg.restored }),
             warnings: problems.length === 0 ? msg.warnings : withAddedWarnings(msg.warnings, problems.map(reapText)),
             backend: msg.backend,
             assets: msg.assets,

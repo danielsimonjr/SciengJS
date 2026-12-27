@@ -142,19 +142,19 @@ describe("source interchange files", () => {
     }
   });
 
-  test("the byte limits include base64 and model metadata across parts", () => {
+  test("the byte limit applies to the original data across all four parts", () => {
     for (const large of [new Uint8Array(maxBytes + 1), "λ".repeat(maxBytes / 2 + 1)]) {
       expect(rejection(() => packSourceFile("dxf", large))).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
     }
     const split = 3 * 2 ** 20;
-    const budget = Math.floor((maxBytes - "SciengJS source v1".length - 3 * "glb+base64".length) / 4) * 3;
+    const budget = maxBytes;
     const input = new Uint8Array(budget);
     input[split - 1] = 4;
     input[split] = 5;
     input[budget - 1] = 6;
     const file = returned(() => packSourceFile("glb", input, "model"));
     const doc = JSON.parse(new TextDecoder().decode(file.bytes));
-    expect(doc.root.children).toHaveLength(3);
+    expect(doc.root.children).toHaveLength(4);
     expect(doc.root.children[0].props.text).toHaveLength(4 * split / 3);
     const value = returned(() => unpackSourceFile("scene.scng.json", file.bytes));
     expect(value.source).toBeInstanceOf(Uint8Array);
@@ -162,7 +162,7 @@ describe("source interchange files", () => {
     expect(rejection(() => packSourceFile("glb", new Uint8Array(budget + 1)))).toMatchObject({
       code: "E_LIMIT", limit: "maxSourceBytes",
     });
-    doc.root.children[2].props.text += "AAAA";
+    doc.root.children[3].props.text = "AAAA" + doc.root.children[3].props.text;
     expect(rejected(doc)).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
   }, 15000);
 });

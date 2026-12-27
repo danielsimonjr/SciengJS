@@ -30,13 +30,11 @@ function checkSize(bytes: number): void {
 function checkSource(type: SourceFormat, source: string | Uint8Array): void {
   if (typeof source === "string") {
     if (binary.has(type)) throw new RenderError("E_INPUT", type + " requires bytes");
-    checkSize(Buffer.byteLength(source) + title.length + type.length);
+    checkSize(Buffer.byteLength(source));
     if (/[\ud800-\udfff]/u.test(source)) throw new RenderError("E_INPUT", "invalid Unicode in source");
   } else {
     if (!(source instanceof Uint8Array)) throw new RenderError("E_INPUT", "expected source text or bytes");
-    // The model reader charges every string property against one budget, including each language.
-    const count = Math.max(1, Math.ceil(source.byteLength / partBytes));
-    checkSize(4 * Math.ceil(source.byteLength / 3) + title.length + count * (type.length + suffix.length));
+    checkSize(source.byteLength);
     if (type !== "dxf" && !binary.has(type) && !isUtf8(source)) throw new RenderError("E_INPUT", "invalid UTF-8 in source");
   }
 }
@@ -68,10 +66,10 @@ function sourceDocument(type: SourceFormat, source: string | Uint8Array) {
 }
 
 /** Save the supplied file without interpreting its contents. Bytes retain their encoding and byte order mark. */
-export function packSourceFile(type: SourceFormat, source: string | Uint8Array, format: ModelFileFormat = "scng"): ModelFileOutput {
+export function packSourceFile(type: SourceFormat, source: string | Uint8Array, format: ModelFileFormat = "scng", maxArrayBytes?: number): ModelFileOutput {
   checkType(type);
   checkSource(type, source);
-  return convertModelFile("source.scng.json", JSON.stringify(sourceDocument(type, source)), format);
+  return convertModelFile("source.scng.json", JSON.stringify(sourceDocument(type, source)), format, maxArrayBytes);
 }
 
 function invalid(): never {
@@ -90,13 +88,13 @@ function decode(parts: string[]): Uint8Array {
 }
 
 /** Extract one complete source from a checked model, including the two earlier outline documents. */
-export function unpackSourceFile(path: string, source: string | Uint8Array): {
+export function unpackSourceFile(path: string, source: string | Uint8Array, maxArrayBytes?: number): {
   type: SourceFormat; source: string | Uint8Array; warnings: string[];
 } {
   if (typeof path !== "string" || (typeof source !== "string" && !(source instanceof Uint8Array))) {
     throw new RenderError("E_INPUT", "expected a model file name and text or bytes");
   }
-  const { model, binaryBytes, warnings } = readModelFile(path, source);
+  const { model, binaryBytes, warnings } = readModelFile(path, source, maxArrayBytes);
   const name = model.root.props?.title;
   if (binaryBytes || (name !== title && name !== "Lean 4 module" && name !== "YAML document")) {
     throw new RenderError("E_UNSUPPORTED", "expected a single source document");

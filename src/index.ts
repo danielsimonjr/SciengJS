@@ -4,7 +4,7 @@ import { returnedError } from "./diagnostics.ts";
 import { isRenderError } from "./errors.ts";
 import { DEFAULT_REGISTRY } from "./registry.ts";
 import type { SciengConfig } from "./config.ts";
-import type { Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderRequest, RenderResult, RenderSettled, TypedRenderRequest } from "./types.ts";
+import type { Capability, CheckRequest, CheckResult, RenderInputType, OutputFormat, RenderRequest, RenderResult, RenderSettled, TypedRenderRequest } from "./types.ts";
 
 export { RenderError, RENDER_ERROR_CODES, type RenderErrorCode } from "./errors.ts";
 export { DIAGNOSTIC_CODES, type Diagnostic, type DiagnosticCode, type DiagnosticSeverity } from "./diagnostics.ts";
@@ -76,10 +76,13 @@ export {
   type MoleculeCellEntry,
   type MoleculeStructure,
 } from "./structure/types.ts";
+export { packSourceFile, unpackSourceFile, type SourceFormat } from "./interchange/files.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
 export { type SciengConfig, type NetworkPolicy } from "./config.ts";
 export {
   INPUT_TYPES,
+  MODEL_INPUT_TYPES,
+  type RenderInputType,
   BINARY_INPUT_TYPES,
   OUTPUT_FORMATS,
   type InputType,
@@ -97,7 +100,7 @@ export {
 } from "./types.ts";
 
 /** Renders one source to the requested format. Rejects with a RenderError. Never falls back to another format. */
-export function render<T extends InputType, F extends OutputFormat>(req: TypedRenderRequest<T, F>, config?: Partial<SciengConfig>): Promise<RenderResult> {
+export function render<T extends RenderInputType, F extends OutputFormat>(req: TypedRenderRequest<T, F>, config?: Partial<SciengConfig>): Promise<RenderResult> {
   return renderWithRegistry(req as RenderRequest, config ?? {}, DEFAULT_REGISTRY);
 }
 

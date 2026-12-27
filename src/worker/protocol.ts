@@ -2,7 +2,7 @@ import type { ModelLimits } from "../limits.ts";
 import type { NetworkPolicy } from "../config.ts";
 import type { RenderErrorCode, ErrorLimit } from "../errors.ts";
 import type { Diagnostic } from "../diagnostics.ts";
-import type { InputType, OutputFormat, RenderAsset, RenderOptions } from "../types.ts";
+import type { InputType, RenderInputType, OutputFormat, RenderAsset, RenderOptions } from "../types.ts";
 
 /** The configuration values that a backend reads. */
 export interface BackendSettings {
@@ -56,7 +56,7 @@ export interface BackendSettings {
 }
 
 /** What the worker receives: one render request and the backend module that serves it. */
-export interface WorkerJob {
+export interface WorkerJob<T extends RenderInputType = InputType> {
   moduleUrl: string;
   /** The ports of the request that move to the worker with the job. A port that the worker uses must be in this list. */
   ports?: readonly InstanceType<typeof MessagePort>[];
@@ -68,7 +68,7 @@ export interface WorkerJob {
   /** The export of the module that the worker calls. A render calls `render`, the default. The call `check` calls `check`. */
   call?: "render" | "check";
   request: {
-    type: InputType;
+    type: T;
     format: OutputFormat;
     source: string | Uint8Array;
     options: RenderOptions;
@@ -78,6 +78,8 @@ export interface WorkerJob {
 
 /** The value that a backend module returns from `render`. */
 export interface BackendOutput {
+  /** Only the model reader returns native source metadata. The parent selects the actual writer. */
+  restored?: { type: InputType; binary: boolean };
   bytes: Uint8Array;
   warnings?: string[];
   /** The backend name of this output, when it differs from the registry entry (a route chosen per source). */
@@ -90,5 +92,5 @@ export interface BackendOutput {
 
 /** The one message that a worker sends back. */
 export type WorkerMessage =
-  | { ok: true; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[]; diagnostics?: Diagnostic[] }
+  | { ok: true; restored?: BackendOutput["restored"]; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[]; diagnostics?: Diagnostic[] }
   | { ok: false; code: string; limit?: ErrorLimit; message: string; line?: number; column?: number };
