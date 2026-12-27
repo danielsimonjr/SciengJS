@@ -151,8 +151,10 @@ static void checkModel(IFXSceneGraph* scene, U32 index, Bounds& bounds) {
         IFXVector4 c;
         OK(material->GetDiffuse(&c));
         for (int k = 0; k < 3; ++k) CHECK(std::isfinite(c[k]));
-        if (c[0] > 0.8 && c[1] < 0.2 && c[2] < 0.2) bounds.red = true;
-        if (c[0] < 0.2 && c[1] < 0.2 && c[2] > 0.8) bounds.blue = true;
+        // STEP's red and blue are mixed RGB colours. Check dominance in
+        // the decoded diffuse value for at least one used group of each.
+        if (c[0] > c[1] + 0.25 && c[0] > c[2] + 0.25) bounds.red = true;
+        if (c[2] > c[1] + 0.25 && c[2] > c[0] + 0.25) bounds.blue = true;
         ++bounds.materials;
         material->Release();
     }

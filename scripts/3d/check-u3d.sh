@@ -37,9 +37,10 @@ cd build
 export U3D_LIBDIR="$PWD" LD_LIBRARY_PATH="$PWD${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 # Each process gets a clean scene and plugin state. The last fixture is the
 # same USDC packed into USDZ and must also produce byte-identical output.
+status=0
 while read -r name parts triangles; do
   echo "Reading $name.u3d"
-  ./check-u3d "$files/$name.u3d" "$name" "$parts" "$triangles"
+  ./check-u3d "$files/$name.u3d" "$name" "$parts" "$triangles" || status=1
 done <<'FIXTURES'
 cad 1 144
 step 2 292
@@ -55,3 +56,4 @@ usdz 1 12
 binary-package 1 12
 FIXTURES
 cmp "$files/usdc.u3d" "$files/binary-package.u3d"
+exit "$status"
