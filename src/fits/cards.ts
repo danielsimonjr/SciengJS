@@ -128,7 +128,7 @@ export function continueString(previous: ReadCard | undefined, text: string, whe
   if (quoted === undefined) throw new RenderError("E_INPUT", `${where}: the string of CONTINUE has no closing quote`);
   const joined = previous.value.slice(0, -1) + quoted.text;
   if (joined.length > MAX_STRING_CHARS) {
-    throw new RenderError("E_LIMIT", `${where}: the string of ${previous.keyword} has more than ${MAX_STRING_CHARS} characters`);
+    throw new RenderError("E_LIMIT", `${where}: the string of ${previous.keyword} has more than ${MAX_STRING_CHARS} characters`, { limit: "unregistered" });
   }
   previous.value = joined;
   const comment = commentAfter(field.slice(quoted.end));

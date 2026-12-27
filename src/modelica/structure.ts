@@ -214,8 +214,8 @@ export function modelicaToGraph(model: ModelicaModel, options: ModelicaOptions):
       : options.view === "inheritance"
         ? inheritance(model)
         : packages(model);
-  if (parts.nodes.length > MAX_MODELICA_NODES) throw new RenderError("E_LIMIT", `the view has more than ${MAX_MODELICA_NODES} nodes`);
-  if (parts.edges.length > MAX_MODELICA_EDGES) throw new RenderError("E_LIMIT", `the view has more than ${MAX_MODELICA_EDGES} edges`);
+  if (parts.nodes.length > MAX_MODELICA_NODES) throw new RenderError("E_LIMIT", `the view has more than ${MAX_MODELICA_NODES} nodes`, { limit: "unregistered" });
+  if (parts.edges.length > MAX_MODELICA_EDGES) throw new RenderError("E_LIMIT", `the view has more than ${MAX_MODELICA_EDGES} edges`, { limit: "unregistered" });
   const graph: GraphStructure = { schema: "graph", version: STRUCTURE_VERSION, source: "modelica", diagram: options.view, directed: options.view !== "connections", ...parts };
   return { graph, warnings };
 }

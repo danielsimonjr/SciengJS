@@ -14,6 +14,7 @@ export async function timingDiagramToPdf(result: WavedromSvg, settings: BrowserS
     throw new RenderError(
       "E_LIMIT",
       `the pdf page of a timing diagram is at most ${MAX_SIDE} CSS pixels on each side; this diagram has width ${result.width} and height ${result.height}`,
+      { limit: "unregistered" },
     );
   }
   const draw = await drawSvgToPdf(result.svg, settings);

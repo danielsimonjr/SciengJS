@@ -514,7 +514,7 @@ describe("buildNotebook: Markdown cells and drawings", () => {
   });
 
   const failing = (code: RenderError["code"]): DrawBlock => async () => {
-    throw new RenderError(code, "the <source> is bad", { line: 9 });
+    throw new RenderError(code, "the <source> is bad", { line: 9, limit: "maxSourceBytes" });
   };
 
   test("a block that fails becomes an error box and a warning", async () => {

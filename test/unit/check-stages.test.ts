@@ -344,7 +344,7 @@ describe("cad: the document check stops at the first fault", () => {
   test("a document over the node limit gives E_LIMIT", async () => {
     const doc = { version: 1, model: { type: "union", children: [{ type: "cube", size: [1, 1, 1] }, { type: "cube", size: [1, 1, 1] }] } };
     const out = await run("cad", JSON.stringify(doc), { ...LIMITS, maxCadNodes: 2 });
-    expect(out).toEqual([{ code: "E_LIMIT", severity: "error", message: "the document has more than 2 nodes" }]);
+    expect(out).toEqual([{ code: "E_LIMIT", limit: "maxCadNodes", severity: "error", message: "the document has more than 2 nodes" }]);
   });
 
   test("a good document gives no diagnostic", async () => {

@@ -1,4 +1,4 @@
-import { isRenderError, RenderError } from "../errors.ts";
+import { isRenderError, RenderError, copyError } from "../errors.ts";
 import { MAX_DOCUMENT_WARNINGS } from "../markdown/reader.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import { stripAnsi } from "./ansi.ts";
@@ -118,9 +118,9 @@ export function planNotebook(notebook: Notebook, options: NotebookOptions, image
 
   /** Counts one image against the limits of the notebook. */
   const admit = (bytes: number): void => {
-    if (imageCount >= MAX_NOTEBOOK_IMAGES) throw new RenderError("E_LIMIT", `the notebook holds more than ${MAX_NOTEBOOK_IMAGES} images (MAX_NOTEBOOK_IMAGES)`);
+    if (imageCount >= MAX_NOTEBOOK_IMAGES) throw new RenderError("E_LIMIT", `the notebook holds more than ${MAX_NOTEBOOK_IMAGES} images (MAX_NOTEBOOK_IMAGES)`, { limit: "maxEmbeddedImages" });
     if (imageBytes + bytes > MAX_NOTEBOOK_IMAGE_BYTES) {
-      throw new RenderError("E_LIMIT", `the images of the notebook are more than ${MAX_NOTEBOOK_IMAGE_BYTES} bytes (MAX_NOTEBOOK_IMAGE_BYTES)`);
+      throw new RenderError("E_LIMIT", `the images of the notebook are more than ${MAX_NOTEBOOK_IMAGE_BYTES} bytes (MAX_NOTEBOOK_IMAGE_BYTES)`, { limit: "maxTotalImageBytes" });
     }
     imageCount += 1;
     imageBytes += bytes;
@@ -135,7 +135,7 @@ export function planNotebook(notebook: Notebook, options: NotebookOptions, image
         return run();
       } catch (error) {
         if (!isRenderError(error) || (error.code !== "E_INPUT" && error.code !== "E_LIMIT")) throw error;
-        if (options.strict) throw new RenderError(error.code, `${place}: the ${mime} output failed its checks: ${error.message}`);
+        if (options.strict) throw copyError(error, `${place}: the ${mime} output failed its checks: ${error.message}`);
         warnings.warn(`${place}: the ${mime} output is not shown: ${error.message}`);
         reasons.push(`${mime}: ${error.message}`);
         return undefined;
@@ -159,7 +159,7 @@ export function planNotebook(notebook: Notebook, options: NotebookOptions, image
     if (svg !== undefined) {
       const part = attempt("image/svg+xml", () => {
         const bytes = Buffer.byteLength(svg);
-        if (bytes > MAX_IMAGE_BYTES) throw new RenderError("E_LIMIT", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`);
+        if (bytes > MAX_IMAGE_BYTES) throw new RenderError("E_LIMIT", `the image has ${bytes} bytes; the limit is ${MAX_IMAGE_BYTES} (MAX_IMAGE_BYTES)`, { limit: "maxEmbeddedImageBytes" });
         const clean = sanitizeSvg(svg);
         admit(bytes);
         for (const warning of clean.warnings) warnings.warn(`${place}: the image/svg+xml output: ${warning}`);

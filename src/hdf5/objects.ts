@@ -12,7 +12,7 @@ export function unsupported(reason: string): never {
 
 /** Checks a count or a product before a loop or an allocation. */
 export function bounded(n: number, max: number, name: string): number {
-  if (!Number.isSafeInteger(n) || n < 0 || n > max) throw new RenderError("E_LIMIT", `HDF5: ${name} exceeds the limit of ${max}`);
+  if (!Number.isSafeInteger(n) || n < 0 || n > max) throw new RenderError("E_LIMIT", `HDF5: ${name} exceeds the limit of ${max}`, { limit: "unregistered" });
   return n;
 }
 

@@ -6,7 +6,7 @@
  * MathJax reads that text, never the source. This module imports no MathJax module.
  */
 import { readXml, xmlPosition, type XmlElement } from "../xml/strict.ts";
-import { isRenderError, RenderError } from "../errors.ts";
+import { isRenderError, RenderError, stageError, type ErrorLimit } from "../errors.ts";
 
 /** The namespace of each MathML element. */
 export const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
@@ -172,9 +172,9 @@ export function readMathml(source: string, maxMathChars: number): CheckedMathml 
     }
     throw err;
   }
-  const reject = (element: XmlElement, message: string, code: "E_INPUT" | "E_LIMIT" = "E_INPUT"): RenderError => {
+  const reject = (element: XmlElement, message: string, code: "E_INPUT" | ErrorLimit = "E_INPUT"): RenderError => {
     const position = xmlPosition(source, element.offset);
-    return new RenderError(code, `line ${position.line}: ${message}`, position);
+    return stageError(code, `line ${position.line}: ${message}`, position);
   };
 
   let elements = 0;
@@ -199,7 +199,7 @@ export function readMathml(source: string, maxMathChars: number): CheckedMathml 
     if (needChild !== undefined && name !== needChild) throw reject(element, `an ${parent!.local} element holds ${needChild} elements only; got ${element.name}`);
 
     elements += 1;
-    if (elements > maxMathChars) throw reject(element, `the MathML source holds more than ${maxMathChars} elements (maxMathChars)`, "E_LIMIT");
+    if (elements > maxMathChars) throw reject(element, `the MathML source holds more than ${maxMathChars} elements (maxMathChars)`, "maxMathChars");
 
     const count = element.children.length;
     if (name === "semantics" && count !== 1) {
@@ -218,7 +218,7 @@ export function readMathml(source: string, maxMathChars: number): CheckedMathml 
     let text = "";
     if (TOKENS.has(name)) {
       textChars += element.text.length;
-      if (textChars > maxMathChars) throw reject(element, `the token elements of the MathML source hold more than ${maxMathChars} characters (maxMathChars)`, "E_LIMIT");
+      if (textChars > maxMathChars) throw reject(element, `the token elements of the MathML source hold more than ${maxMathChars} characters (maxMathChars)`, "maxMathChars");
       text = escapeMathml(element.text);
     } else if (!BLANK.test(element.text)) {
       if (EMPTY.has(name)) throw reject(element, `the element ${name} must be empty`);

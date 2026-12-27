@@ -118,7 +118,7 @@ export function tokenize(source: string, maxTokens: number = MAX_MODELICA_TOKENS
       at = end + 2;
       continue;
     }
-    if (tokens.length >= maxTokens) throw new RenderError("E_LIMIT", `the source holds more than ${maxTokens} tokens`, { line, column });
+    if (tokens.length >= maxTokens) throw new RenderError("E_LIMIT", `the source holds more than ${maxTokens} tokens`, { limit: "unregistered", line, column });
     let kind: TokenKind;
     let end: number;
     if (ch === '"') {
@@ -151,7 +151,7 @@ export function tokenize(source: string, maxTokens: number = MAX_MODELICA_TOKENS
       }
     }
     if ((kind === "name" || kind === "quoted") && end - at > MAX_MODELICA_NAME) {
-      throw new RenderError("E_LIMIT", `an identifier is longer than ${MAX_MODELICA_NAME} characters`, { line, column });
+      throw new RenderError("E_LIMIT", `an identifier is longer than ${MAX_MODELICA_NAME} characters`, { limit: "unregistered", line, column });
     }
     const token: Token = { kind, text: source.slice(at, end), line, column, offset: at };
     if (kind === "symbol") checkBracket(token, open);

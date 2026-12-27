@@ -37,7 +37,7 @@ function bad(reason: string): never {
 
 /** Applies a limit before a loop or an allocation. */
 function limit(value: number, maximum: number, name: string): void {
-  if (value > maximum) throw new RenderError("E_LIMIT", `PLY: ${name} exceeds the limit of ${maximum}`);
+  if (value > maximum) throw new RenderError("E_LIMIT", `PLY: ${name} exceeds the limit of ${maximum}`, { limit: "unregistered" });
 }
 
 /** Resolves both sets of PLY names. A list length and an index must have an integer type. */

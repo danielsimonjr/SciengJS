@@ -32,7 +32,7 @@ const TYPES: Primitive[] = [
 ];
 
 const invalid = (message: string): RenderError => new RenderError("E_INPUT", "netcdf: " + message);
-const limit = (message: string): RenderError => new RenderError("E_LIMIT", "netcdf: " + message);
+const limit = (message: string): RenderError => new RenderError("E_LIMIT", "netcdf: " + message, { limit: "unregistered" });
 const padded = (size: number): number => Math.ceil(size / 4) * 4;
 
 /** An attribute number in a JSON header, without a loss of precision for large integers. */

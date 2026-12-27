@@ -83,7 +83,7 @@ export async function runProgram(o: RunOptions): Promise<RunResult> {
   } catch (e) {
     if (e instanceof ExitSignal) exit = e.code;
     else if (isRenderError(e)) throw e;
-    else if (e instanceof RangeError) throw new RenderError("E_LIMIT", `the TeX engine ran out of stack: ${e.message}`);
+    else if (e instanceof RangeError) throw new RenderError("E_LIMIT", `the TeX engine ran out of stack: ${e.message}`, { limit: "unregistered" });
     else throw new RenderError("E_INTERNAL", `the TeX engine failed: ${e instanceof Error ? e.message : String(e)}`);
   } finally {
     host.finish();

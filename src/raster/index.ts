@@ -77,6 +77,7 @@ export async function svgToPng(svg: string, options: SvgToPngOptions): Promise<U
       throw new RenderError(
         "E_LIMIT",
         "the PNG needs " + needed + " bytes of pixels; the limit is " + limitBytes + " bytes",
+        { limit: "maxMemoryMb" },
       );
     }
     return resvg.render().asPng();

@@ -436,8 +436,8 @@
       "id": "rs-55",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "line === undefined ? {} : { line });",
-      "replacement": "{});",
+      "original": "{ line, limit: \"maxCadFacets\" });",
+      "replacement": "{ limit: \"maxCadFacets\" });",
       "equivalent": null
     },
     {

@@ -1,0 +1,23 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "draw": {
+      "version": "0.1",
+      "minVersion": "0.1",
+      "id": "draw",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "draw:line",
+    "props": {
+      "x1": 0,
+      "y1": 1,
+      "x2": 2,
+      "y2": 3
+    }
+  }
+}

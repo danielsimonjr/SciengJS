@@ -380,15 +380,15 @@
       "id": "ni-48",
       "file": "src/ipynb/image.ts",
       "test": "test/unit/ipynb-image.test.ts",
-      "original": "if (size > maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`);",
-      "replacement": "if (size >= maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`);",
+      "original": "if (size > maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`, { limit: \"unregistered\" });",
+      "replacement": "if (size >= maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`, { limit: \"unregistered\" });",
       "equivalent": null
     },
     {
       "id": "ni-49",
       "file": "src/ipynb/image.ts",
       "test": "test/unit/ipynb-image.test.ts",
-      "original": "if (size > maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`);",
+      "original": "if (size > maxBytes) throw new RenderError(\"E_LIMIT\", `the image has ${size} bytes; ${limit}`, { limit: \"unregistered\" });",
       "replacement": "",
       "equivalent": null
     },

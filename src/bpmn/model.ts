@@ -125,7 +125,7 @@ export function readBpmn(source: string): BpmnModel {
   };
   const limit = (element: XmlElement, message: string): never => {
     const position = xmlPosition(source, element.offset);
-    throw new RenderError("E_LIMIT", `line ${position.line}: ${message}`, position);
+    throw new RenderError("E_LIMIT", `line ${position.line}: ${message}`, { ...position, limit: "unregistered" });
   };
 
   const root = document.root;

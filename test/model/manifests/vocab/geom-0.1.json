@@ -1,0 +1,966 @@
+{
+  "part": "geom",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "geom-001",
+      "name": "geom:solid",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-002",
+      "name": "geom:solid.bounds",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-003",
+      "name": "geom:solid.volume",
+      "type": "quantity:mm3",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-004",
+      "name": "geom:solid.area",
+      "type": "quantity:mm2",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-005",
+      "name": "geom:geography",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:axis"
+        ]
+      }
+    },
+    {
+      "key": "geom-006",
+      "name": "geom:geography.bounds",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-007",
+      "name": "geom:geography.features",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-008",
+      "name": "geom:geography.positions",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-009",
+      "name": "geom:geography.geometryCounts",
+      "type": "array:int32",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-010",
+      "name": "geom:cube",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-011",
+      "name": "geom:cube.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-012",
+      "name": "geom:cube.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-013",
+      "name": "geom:cube.size",
+      "type": "quantity:mm|array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-014",
+      "name": "geom:cube.center",
+      "type": "bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-015",
+      "name": "geom:cylinder",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-016",
+      "name": "geom:cylinder.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-017",
+      "name": "geom:cylinder.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-018",
+      "name": "geom:cylinder.height",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-019",
+      "name": "geom:cylinder.radius",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-020",
+      "name": "geom:cylinder.radius1",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-021",
+      "name": "geom:cylinder.radius2",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-022",
+      "name": "geom:cylinder.center",
+      "type": "bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-023",
+      "name": "geom:cylinder.segments",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-024",
+      "name": "geom:sphere",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-025",
+      "name": "geom:sphere.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-026",
+      "name": "geom:sphere.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-027",
+      "name": "geom:sphere.radius",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-028",
+      "name": "geom:sphere.segments",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-029",
+      "name": "geom:polyhedron",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-030",
+      "name": "geom:polyhedron.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-031",
+      "name": "geom:polyhedron.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-032",
+      "name": "geom:polyhedron.points",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-033",
+      "name": "geom:polyhedron.faces",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-034",
+      "name": "geom:rectangle",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-035",
+      "name": "geom:rectangle.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-036",
+      "name": "geom:rectangle.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-037",
+      "name": "geom:rectangle.size",
+      "type": "quantity:mm|array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-038",
+      "name": "geom:rectangle.center",
+      "type": "bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-039",
+      "name": "geom:circle",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-040",
+      "name": "geom:circle.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-041",
+      "name": "geom:circle.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-042",
+      "name": "geom:circle.radius",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-043",
+      "name": "geom:circle.segments",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-044",
+      "name": "geom:polygon",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "geom-045",
+      "name": "geom:polygon.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-046",
+      "name": "geom:polygon.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-047",
+      "name": "geom:polygon.points",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-048",
+      "name": "geom:extrude",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon"
+        ]
+      }
+    },
+    {
+      "key": "geom-049",
+      "name": "geom:extrude.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-050",
+      "name": "geom:extrude.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-051",
+      "name": "geom:extrude.height",
+      "type": "quantity:mm",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-052",
+      "name": "geom:extrude.twist",
+      "type": "quantity:deg",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-053",
+      "name": "geom:extrude.scale",
+      "type": "number|array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-054",
+      "name": "geom:extrude.divisions",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-055",
+      "name": "geom:extrude.center",
+      "type": "bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-056",
+      "name": "geom:revolve",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon"
+        ]
+      }
+    },
+    {
+      "key": "geom-057",
+      "name": "geom:revolve.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-058",
+      "name": "geom:revolve.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-059",
+      "name": "geom:revolve.degrees",
+      "type": "quantity:deg",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-060",
+      "name": "geom:revolve.segments",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-061",
+      "name": "geom:union",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-062",
+      "name": "geom:union.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-063",
+      "name": "geom:union.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-064",
+      "name": "geom:difference",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-065",
+      "name": "geom:difference.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-066",
+      "name": "geom:difference.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-067",
+      "name": "geom:intersection",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-068",
+      "name": "geom:intersection.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-069",
+      "name": "geom:intersection.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-070",
+      "name": "geom:translate",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-071",
+      "name": "geom:translate.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-072",
+      "name": "geom:translate.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-073",
+      "name": "geom:translate.offset",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-074",
+      "name": "geom:rotate",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-075",
+      "name": "geom:rotate.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-076",
+      "name": "geom:rotate.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-077",
+      "name": "geom:rotate.angles",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-078",
+      "name": "geom:scale",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-079",
+      "name": "geom:scale.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-080",
+      "name": "geom:scale.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-081",
+      "name": "geom:scale.factor",
+      "type": "number|array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-082",
+      "name": "geom:mirror",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "geom:cube",
+          "geom:cylinder",
+          "geom:sphere",
+          "geom:polyhedron",
+          "geom:rectangle",
+          "geom:circle",
+          "geom:polygon",
+          "geom:extrude",
+          "geom:revolve",
+          "geom:union",
+          "geom:difference",
+          "geom:intersection",
+          "geom:translate",
+          "geom:rotate",
+          "geom:scale",
+          "geom:mirror"
+        ]
+      }
+    },
+    {
+      "key": "geom-083",
+      "name": "geom:mirror.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-084",
+      "name": "geom:mirror.color",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-085",
+      "name": "geom:mirror.normal",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "geom-086",
+      "name": "geom.request.projection",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

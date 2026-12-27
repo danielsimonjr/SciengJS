@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1042,
+  "totalFiles": 1084,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 392,
-    "test-only": 5,
-    "orphan": 14,
-    "test": 582,
+    "build-entry": 406,
+    "test-only": 0,
+    "orphan": 19,
+    "test": 610,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 411,
-    "tests": 582
+    "src": 425,
+    "tests": 610
   },
   "byPackage": {
-    "(root)": 650,
-    "@danielsimonjr/sciengjs": 392
+    "(root)": 678,
+    "@danielsimonjr/sciengjs": 406
   },
   "files": [
     {
@@ -208,7 +208,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 93
+      "loc": 95
     },
     {
       "file": "src/browser/flags.ts",
@@ -537,7 +537,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 285
+      "loc": 288
     },
     {
       "file": "src/dicom/backend.ts",
@@ -572,7 +572,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 22
+      "loc": 23
     },
     {
       "file": "src/dmn/backend-png.ts",
@@ -670,7 +670,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 105
+      "loc": 107
     },
     {
       "file": "src/dxf/draw.ts",
@@ -726,7 +726,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 80
+      "loc": 110
     },
     {
       "file": "src/fits/backend-image.ts",
@@ -1161,6 +1161,13 @@
       "area": "src",
       "disposition": "build-entry",
       "loc": 232
+    },
+    {
+      "file": "src/limits.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 102
     },
     {
       "file": "src/markdown/backend-html.ts",
@@ -1856,6 +1863,97 @@
       "loc": 110
     },
     {
+      "file": "src/model/arrays.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 173
+    },
+    {
+      "file": "src/model/container.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 421
+    },
+    {
+      "file": "src/model/digest.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 292
+    },
+    {
+      "file": "src/model/expand.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 251
+    },
+    {
+      "file": "src/model/fields.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 50
+    },
+    {
+      "file": "src/model/json.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 264
+    },
+    {
+      "file": "src/model/keys.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 291
+    },
+    {
+      "file": "src/model/manifest.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 263
+    },
+    {
+      "file": "src/model/names.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 106
+    },
+    {
+      "file": "src/model/numbers.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 90
+    },
+    {
+      "file": "src/model/reader.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 429
+    },
+    {
+      "file": "src/model/schema.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 142
+    },
+    {
+      "file": "src/model/vocabulary.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 123
+    },
+    {
       "file": "src/modelica/annotation.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -2126,7 +2224,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 82
+      "loc": 83
     },
     {
       "file": "src/network/render.ts",
@@ -2154,7 +2252,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 22
+      "loc": 23
     },
     {
       "file": "src/newick/backend-png.ts",
@@ -2231,7 +2329,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 24
+      "loc": 25
     },
     {
       "file": "src/plot/backend-png.ts",
@@ -2322,7 +2420,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 107
+      "loc": 108
     },
     {
       "file": "src/raster/warnings.ts",
@@ -2735,7 +2833,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 29
+      "loc": 30
     },
     {
       "file": "src/wavedrom/backend-png.ts",
@@ -2805,14 +2903,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 91
+      "loc": 94
     },
     {
       "file": "src/worker/run.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 292
+      "loc": 306
     },
     {
       "file": "src/worker/thrown.ts",
@@ -3088,18 +3186,53 @@
       "loc": 16
     },
     {
+      "file": "test/fit/additional.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 45
+    },
+    {
+      "file": "test/fit/check.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
       "file": "test/fit/controls.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 38
+      "loc": 37
+    },
+    {
+      "file": "test/fit/controls.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 14
+    },
+    {
+      "file": "test/fit/core.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 57
+    },
+    {
+      "file": "test/fit/mappings.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 616
     },
     {
       "file": "test/fit/model.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 40
+      "loc": 42
     },
     {
       "file": "test/fit/options.test.ts",
@@ -3107,6 +3240,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 91
+    },
+    {
+      "file": "test/fit/vocab.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 66
     },
     {
       "file": "test/integration/browser-egress.test.ts",
@@ -3368,6 +3508,132 @@
       "loc": 196
     },
     {
+      "file": "test/model/anchors.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 69
+    },
+    {
+      "file": "test/model/anchors.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 70
+    },
+    {
+      "file": "test/model/benchmark.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 128
+    },
+    {
+      "file": "test/model/conformance-paths.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 122
+    },
+    {
+      "file": "test/model/conformance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 170
+    },
+    {
+      "file": "test/model/deep.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 27
+    },
+    {
+      "file": "test/model/digest-depth.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 4
+    },
+    {
+      "file": "test/model/digest-vectors.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 70
+    },
+    {
+      "file": "test/model/digest.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 152
+    },
+    {
+      "file": "test/model/history.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 61
+    },
+    {
+      "file": "test/model/history.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 172
+    },
+    {
+      "file": "test/model/json-vectors.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 54
+    },
+    {
+      "file": "test/model/large-keys.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 44
+    },
+    {
+      "file": "test/model/limits-child.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 75
+    },
+    {
+      "file": "test/model/manifest.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 49
+    },
+    {
+      "file": "test/model/manifest.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 59
+    },
+    {
+      "file": "test/model/reader.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 136
+    },
+    {
+      "file": "test/model/vectors.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 46
+    },
+    {
       "file": "test/mutation/run-mutants-policy.test.ts",
       "package": "(root)",
       "area": "tests",
@@ -3498,7 +3764,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 80
+      "loc": 82
     },
     {
       "file": "test/node/eval-render.node.mjs",
@@ -3771,7 +4037,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 778
+      "loc": 783
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -3960,7 +4226,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 89
+      "loc": 111
     },
     {
       "file": "test/support/las.ts",
@@ -4009,7 +4275,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 73
+      "loc": 85
     },
     {
       "file": "test/support/network-fixture.ts",
@@ -4639,7 +4905,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 94
+      "loc": 96
     },
     {
       "file": "test/unit/cdf-figure.test.ts",
@@ -5804,11 +6070,39 @@
       "loc": 166
     },
     {
+      "file": "test/unit/model-container.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 233
+    },
+    {
       "file": "test/unit/model-inventory.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
       "loc": 106
+    },
+    {
+      "file": "test/unit/model-json-fuzz.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 73
+    },
+    {
+      "file": "test/unit/model-json.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 117
+    },
+    {
+      "file": "test/unit/model-limits.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 161
     },
     {
       "file": "test/unit/model-numeric-parity.test.ts",
@@ -7235,21 +7529,21 @@
       "file": "trials/t7-universal-fit/check.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "orphan",
       "loc": 162
     },
     {
       "file": "trials/t7-universal-fit/controls.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "orphan",
       "loc": 14
     },
     {
       "file": "trials/t7-universal-fit/core.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "orphan",
       "loc": 266
     },
     {
@@ -7284,7 +7578,7 @@
       "file": "trials/t7-universal-fit/mappings.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "orphan",
       "loc": 576
     },
     {
@@ -7312,7 +7606,7 @@
       "file": "trials/t7-universal-fit/vocab.ts",
       "package": "(root)",
       "area": "src",
-      "disposition": "test-only",
+      "disposition": "orphan",
       "loc": 137
     }
   ],

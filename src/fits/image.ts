@@ -91,15 +91,15 @@ export function chooseImage(file: FitsFile, options: ChoiceOptions): ImageChoice
  */
 export function checkImageMemory(width: number, height: number, maxMemoryMb: number, scratch = 0): void {
   if (width * height > MAX_PIXELS) {
-    throw new RenderError("E_LIMIT", `the image has ${width} by ${height} pixels; the limit is ${MAX_PIXELS} pixels`);
+    throw new RenderError("E_LIMIT", `the image has ${width} by ${height} pixels; the limit is ${MAX_PIXELS} pixels`, { limit: "unregistered" });
   }
   if (width > MAX_SIDE || height > MAX_SIDE) {
-    throw new RenderError("E_LIMIT", `the image has ${width} by ${height} pixels; the limit of a side is ${MAX_SIDE} pixels`);
+    throw new RenderError("E_LIMIT", `the image has ${width} by ${height} pixels; the limit of a side is ${MAX_SIDE} pixels`, { limit: "unregistered" });
   }
   const need = width * height * WORK_BYTES_PER_PIXEL + scratch;
   const limit = Math.floor(maxMemoryMb * 1048576);
   if (need > limit) {
-    throw new RenderError("E_LIMIT", `the image of ${width} by ${height} pixels needs ${need} bytes of work memory; the limit of maxMemoryMb is ${limit} bytes`);
+    throw new RenderError("E_LIMIT", `the image of ${width} by ${height} pixels needs ${need} bytes of work memory; the limit of maxMemoryMb is ${limit} bytes`, { limit: "maxMemoryMb" });
   }
 }
 

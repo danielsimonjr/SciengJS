@@ -208,7 +208,7 @@ describe("the public render and check of a deep DOT source", () => {
 
   test("check gives one E_LIMIT diagnostic with the line of the brace", async () => {
     const result = await check({ type: "dot", source: nested(BOUND + 1) });
-    expect(result.diagnostics).toEqual([{ code: "E_LIMIT", severity: "error", message: LIMIT, line: BOUND + 1, column: 10 }]);
+    expect(result.diagnostics).toEqual([{ code: "E_LIMIT", limit: "unregistered", severity: "error", message: LIMIT, line: BOUND + 1, column: 10 }]);
   }, 30000);
 });
 

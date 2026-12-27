@@ -153,7 +153,7 @@ describe("the wavedrom pdf backend", () => {
 describe("the check of a wavedrom source", () => {
   const check = (value: unknown) => checkWithDeps({ type: "wavedrom", source: typeof value === "string" ? value : JSON.stringify(value) } as CheckRequest, {}, ISOLATED_CONFIG_DEPS);
   const signal = [{ name: "x", wave: "01..", node: ".a.B" }, { name: "y", wave: "0.1.", node: "..c" }];
-  const fault = (code: "E_INPUT" | "E_LIMIT" | "E_UNSUPPORTED", message: string) => ({ diagnostics: [{ code, severity: "error" as const, message }] });
+  const fault = (code: "E_INPUT" | "E_LIMIT" | "E_UNSUPPORTED", message: string) => ({ diagnostics: [{ code, ...(code === "E_LIMIT" ? { limit: "unregistered" as const } : {}), severity: "error" as const, message }] });
 
   test("a good source with each new key gives an empty list", async () => {
     expect(await check({ signal, edge: ["a~>c t"], head: { text: "H", tick: 0 }, foot: { tock: 1 }, config: { hscale: 2 } })).toEqual({ diagnostics: [] });

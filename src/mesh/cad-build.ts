@@ -166,7 +166,7 @@ class Build {
   checkFacets(solid: Solid): Solid {
     const facets = solid.numTri();
     if (facets > this.maxFacets) {
-      throw new RenderError("E_LIMIT", `the model has ${facets} facets; the limit is ${this.maxFacets}`);
+      throw new RenderError("E_LIMIT", `the model has ${facets} facets; the limit is ${this.maxFacets}`, { limit: "maxCadFacets" });
     }
     return solid;
   }
@@ -416,7 +416,7 @@ export async function drawMeshes(meshes: CadMesh[], maxFacets: number, z?: numbe
 function checkImported(meshes: CadMesh[], maxFacets: number): boolean {
   const triangles = meshes.reduce((n, mesh) => n + mesh.indices.length / 3, 0);
   if (triangles > maxFacets) {
-    throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`);
+    throw new RenderError("E_LIMIT", `the model has ${triangles} facets; the limit is ${maxFacets}`, { limit: "maxCadFacets" });
   }
   checkMeshExtent(meshes);
   return meshes.some((mesh) => mesh.colors !== undefined || mesh.faces.some((face) => face.color !== null));
@@ -521,7 +521,7 @@ function viewsReader(maxDrawingFacets: number, colored: (build: Build) => boolea
   return (solid, build) => {
     const triangles = solid.numTri();
     if (triangles > maxDrawingFacets) {
-      throw new RenderError("E_LIMIT", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`);
+      throw new RenderError("E_LIMIT", `the solid has ${triangles} triangles; the limit is ${maxDrawingFacets} (maxDrawingFacets, the limit of the drawing)`, { limit: "maxDrawingFacets" });
     }
     const { min, max } = solid.boundingBox();
     const top = contoursWithArea(build.keep(solid.project()).toPolygons());

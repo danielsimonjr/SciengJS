@@ -1,0 +1,64 @@
+{
+  "name": "test",
+  "version": "1.0",
+  "kinds": {
+    "group": {
+      "props": {
+        "label": "text"
+      },
+      "children": [
+        "test:node",
+        "test:edge",
+        "test:block",
+        "core:use",
+        "core:embed",
+        "core:axis"
+      ],
+      "sourceLevels": [
+        "layout"
+      ]
+    },
+    "node": {
+      "props": {
+        "value": "number",
+        "label": "text",
+        "values": "array",
+        "target": "ref",
+        "size": "quantity"
+      },
+      "children": [
+        "test:node"
+      ]
+    },
+    "edge": {
+      "props": {},
+      "relation": {
+        "roles": [
+          "tail",
+          "head"
+        ]
+      }
+    },
+    "block": {
+      "props": {},
+      "children": [
+        "test:node",
+        "core:use"
+      ],
+      "definition": true
+    }
+  },
+  "open": "text",
+  "request": {
+    "style": "text"
+  },
+  "unitTable": "test-units.json",
+  "keySpace": "test:node",
+  "byUse": "color",
+  "frame": "x",
+  "costUnit": "node",
+  "lowering": {
+    "level": "drawing",
+    "option": "style"
+  }
+}

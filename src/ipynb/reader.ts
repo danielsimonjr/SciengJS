@@ -120,7 +120,7 @@ function readText(value: unknown, place: string, what: string, state: ReadState,
   if (!Array.isArray(parts) || parts.some((part) => typeof part !== "string")) throw fault(`${place}: ${what} must be a string or a list of strings`);
   if (counted) {
     for (const part of parts as string[]) state.text += part.length;
-    if (state.text > MAX_NOTEBOOK_TEXT) throw new RenderError("E_LIMIT", `${place}: the text of the notebook is more than ${MAX_NOTEBOOK_TEXT} characters (MAX_NOTEBOOK_TEXT)`);
+    if (state.text > MAX_NOTEBOOK_TEXT) throw new RenderError("E_LIMIT", `${place}: the text of the notebook is more than ${MAX_NOTEBOOK_TEXT} characters (MAX_NOTEBOOK_TEXT)`, { limit: "unregistered" });
   }
   return (parts as string[]).join("");
 }
@@ -181,7 +181,7 @@ function readCell(value: unknown, number: number, state: ReadState): NotebookCel
   const outputs = Object.hasOwn(value, "outputs") ? value.outputs : [];
   if (!Array.isArray(outputs)) throw fault(`${place}: the outputs must be a list`);
   if (outputs.length > MAX_CELL_OUTPUTS) {
-    throw new RenderError("E_LIMIT", `${place}: the cell holds ${outputs.length} outputs; the limit is ${MAX_CELL_OUTPUTS} (MAX_CELL_OUTPUTS)`);
+    throw new RenderError("E_LIMIT", `${place}: the cell holds ${outputs.length} outputs; the limit is ${MAX_CELL_OUTPUTS} (MAX_CELL_OUTPUTS)`, { limit: "unregistered" });
   }
   const count = readCount(own(value, "execution_count"), place);
   return { kind: "code", source, count, outputs: outputs.map((output, index) => readOutput(output, `${place}, output ${index + 1}`, state)) };
@@ -221,7 +221,7 @@ export function readNotebook(source: string, parse: (text: string) => unknown = 
   const cells = own(parsed, "cells");
   if (!Array.isArray(cells)) throw fault("the key cells of the notebook must be a list");
   if (cells.length > MAX_NOTEBOOK_CELLS) {
-    throw new RenderError("E_LIMIT", `the notebook holds ${cells.length} cells; the limit is ${MAX_NOTEBOOK_CELLS} (MAX_NOTEBOOK_CELLS)`);
+    throw new RenderError("E_LIMIT", `the notebook holds ${cells.length} cells; the limit is ${MAX_NOTEBOOK_CELLS} (MAX_NOTEBOOK_CELLS)`, { limit: "unregistered" });
   }
   const warnings: string[] = [];
   const named = languageOf(metadata);

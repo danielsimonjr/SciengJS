@@ -92,7 +92,7 @@ export function checkChemGraph(atoms: number, bonds: readonly ChemBond[]): void 
     for (const atom of [a, b]) {
       degree[atom] = (degree[atom] as number) + 1;
       if ((degree[atom] as number) > MAX_ATOM_BONDS) {
-        throw new RenderError("E_LIMIT", `atom ${atom + 1} of the structure has more than ${MAX_ATOM_BONDS} bonds`);
+        throw new RenderError("E_LIMIT", `atom ${atom + 1} of the structure has more than ${MAX_ATOM_BONDS} bonds`, { limit: "unregistered" });
       }
     }
     const rootA = find(a);
@@ -104,7 +104,7 @@ export function checkChemGraph(atoms: number, bonds: readonly ChemBond[]): void 
   }
   const rings = bonds.length - atoms + fragments;
   if (rings > MAX_CHEM_RINGS) {
-    throw new RenderError("E_LIMIT", `the structure has ${rings} rings; the limit is ${MAX_CHEM_RINGS} rings`);
+    throw new RenderError("E_LIMIT", `the structure has ${rings} rings; the limit is ${MAX_CHEM_RINGS} rings`, { limit: "unregistered" });
   }
 }
 
@@ -135,7 +135,7 @@ function smilesError(message: string, index: number): RenderError {
 export function checkSmiles(source: string): ChemSource {
   const text = trimBlanks(source);
   if (text.length > MAX_SMILES_CHARS) {
-    throw new RenderError("E_LIMIT", `the SMILES text has ${text.length} characters; the limit is ${MAX_SMILES_CHARS} characters`);
+    throw new RenderError("E_LIMIT", `the SMILES text has ${text.length} characters; the limit is ${MAX_SMILES_CHARS} characters`, { limit: "unregistered" });
   }
   rejectControlChars(text, "SMILES text");
   let atoms = 0;
@@ -146,7 +146,7 @@ export function checkSmiles(source: string): ChemSource {
   const addAtom = (): void => {
     const atom = atoms++;
     if (atoms > MAX_CHEM_ATOMS) {
-      throw new RenderError("E_LIMIT", `the SMILES text has more than ${MAX_CHEM_ATOMS} atoms`);
+      throw new RenderError("E_LIMIT", `the SMILES text has more than ${MAX_CHEM_ATOMS} atoms`, { limit: "unregistered" });
     }
     if (previous >= 0) bonds.push([previous, atom]);
     previous = atom;
@@ -243,7 +243,7 @@ export function checkMolfile(source: string, firstLine?: number): ChemSource {
   const bondCount = readCount(counts, 3, 3, "the bond count", firstLine);
   if (atoms === 0) throw molError("the Molfile has no atom", 3, firstLine);
   if (atoms > MAX_CHEM_ATOMS) {
-    throw new RenderError("E_LIMIT", `the Molfile has ${atoms} atoms; the limit is ${MAX_CHEM_ATOMS} atoms`);
+    throw new RenderError("E_LIMIT", `the Molfile has ${atoms} atoms; the limit is ${MAX_CHEM_ATOMS} atoms`, { limit: "unregistered" });
   }
   const firstBond = 4 + atoms;
   const afterBonds = firstBond + bondCount;

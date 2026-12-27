@@ -577,7 +577,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
     if (name === null) fail("a < that starts no tag", lt);
     if (stack.length === 0 && rootSeen) fail("a second root element", lt);
     if (++elements > 1_000_000 || stack.length >= 65_536) {
-      throw new RenderError("E_LIMIT", "SVG exceeds 1000000 elements or 65536 levels");
+      throw new RenderError("E_LIMIT", "SVG exceeds 1000000 elements or 65536 levels", { limit: "unregistered" });
     }
     const parent = stack[stack.length - 1];
     const html = parent !== undefined && (parent.html || parent.name === "foreignObject");
@@ -672,7 +672,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
   }
   if (stack.length > 0) fail(`the element ${shown(stack[stack.length - 1]!.name)} has no end tag`, len);
   for (const target of targets) {
-    if (containsUse.has(target)) throw new RenderError("E_LIMIT", "an SVG use references a subtree with a use");
+    if (containsUse.has(target)) throw new RenderError("E_LIMIT", "an SVG use references a subtree with a use", { limit: "unregistered" });
   }
   if (!rootSeen) fail("no root element", 0);
   if (xlinkMissing) rootAdds += ` xmlns:xlink="${XLINK_NS}"`;

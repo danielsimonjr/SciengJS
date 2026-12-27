@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 410,
-    "totalTestFiles": 432,
-    "testedCount": 317,
-    "untestedCount": 93,
-    "coveragePercent": "77.3",
+    "totalSourceFiles": 424,
+    "totalTestFiles": 446,
+    "testedCount": 323,
+    "untestedCount": 101,
+    "coveragePercent": "76.2",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 410,
-      "testedActive": 317,
-      "activeUntested": 93,
+      "activeFiles": 424,
+      "testedActive": 323,
+      "activeUntested": 101,
       "excludedTotal": 0,
-      "percent": "77.3",
+      "percent": "76.2",
       "breakdown": {
-        "active_untested": 93
+        "active_untested": 101
       }
     }
   },
@@ -65,6 +65,9 @@
     "src/mesh/backend-u3d.ts",
     "src/mesh/grow.ts",
     "src/mesh/holes.ts",
+    "src/model/arrays.ts",
+    "src/model/fields.ts",
+    "src/model/keys.ts",
     "src/modelica/backend-json.ts",
     "src/modelica/backend-pdf.ts",
     "src/modelica/backend-png.ts",
@@ -104,13 +107,18 @@
     "trials/t3-tex/shim/index.cjs",
     "trials/t4-browser/assets/pinned.js",
     "trials/t4-browser/measure.mjs",
+    "trials/t7-universal-fit/check.ts",
+    "trials/t7-universal-fit/controls.ts",
+    "trials/t7-universal-fit/core.ts",
     "trials/t7-universal-fit/gen-cad.ts",
     "trials/t7-universal-fit/gen-opts.ts",
     "trials/t7-universal-fit/gen.ts",
     "trials/t7-universal-fit/keys.ts",
+    "trials/t7-universal-fit/mappings.ts",
     "trials/t7-universal-fit/sanity.ts",
     "trials/t7-universal-fit/stats.ts",
-    "trials/t7-universal-fit/v.ts"
+    "trials/t7-universal-fit/v.ts",
+    "trials/t7-universal-fit/vocab.ts"
   ],
   "testedFiles": [
     "src/assets.ts",
@@ -233,6 +241,7 @@
     "src/ipynb/markdown.ts",
     "src/ipynb/plan.ts",
     "src/ipynb/reader.ts",
+    "src/limits.ts",
     "src/markdown/backend-pdf.ts",
     "src/markdown/blocks.ts",
     "src/markdown/document.ts",
@@ -316,6 +325,16 @@
     "src/mesh/viewer.ts",
     "src/mesh/wall-clearance.ts",
     "src/mesh/zip.ts",
+    "src/model/container.ts",
+    "src/model/digest.ts",
+    "src/model/expand.ts",
+    "src/model/json.ts",
+    "src/model/manifest.ts",
+    "src/model/names.ts",
+    "src/model/numbers.ts",
+    "src/model/reader.ts",
+    "src/model/schema.ts",
+    "src/model/vocabulary.ts",
     "src/modelica/annotation.ts",
     "src/modelica/dot.ts",
     "src/modelica/index.ts",
@@ -424,12 +443,7 @@
     "src/worker/protocol.ts",
     "src/worker/run.ts",
     "src/worker/thrown.ts",
-    "src/xml/strict.ts",
-    "trials/t7-universal-fit/check.ts",
-    "trials/t7-universal-fit/controls.ts",
-    "trials/t7-universal-fit/core.ts",
-    "trials/t7-universal-fit/mappings.ts",
-    "trials/t7-universal-fit/vocab.ts"
+    "src/xml/strict.ts"
   ],
   "coverageMap": {
     "src/assets.ts": [
@@ -533,6 +547,7 @@
       "test/integration/browser-render.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
       "test/unit/browser-profile.test.ts",
+      "test/unit/model-limits.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/profile-singleton.test.ts",
@@ -551,6 +566,7 @@
     "src/browser/reap.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
+      "test/unit/model-limits.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
@@ -704,6 +720,7 @@
       "test/unit/cmmn-structure.test.ts"
     ],
     "src/config.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -815,6 +832,7 @@
       "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/model-inventory.test.ts",
+      "test/unit/model-limits.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
@@ -847,6 +865,7 @@
       "test/unit/dataset-render.test.ts"
     ],
     "src/diagnostics.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -900,6 +919,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-ply-render.test.ts",
       "test/unit/mesh-prc-render.test.ts",
+      "test/unit/model-limits.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/nesting.test.ts",
@@ -1006,6 +1026,7 @@
       "test/unit/dxf-text.test.ts"
     ],
     "src/errors.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -1071,6 +1092,8 @@
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-prc-render.test.ts",
       "test/unit/mesh-unit-scan.test.ts",
+      "test/unit/model-json-fuzz.test.ts",
+      "test/unit/model-limits.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/nesting.test.ts",
@@ -1291,6 +1314,7 @@
       "test/unit/nesting-scan.test.ts"
     ],
     "src/index.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -1388,6 +1412,11 @@
     "src/ipynb/reader.ts": [
       "test/unit/ipynb-document.test.ts",
       "test/unit/ipynb-reader.test.ts"
+    ],
+    "src/limits.ts": [
+      "test/model/digest.test.ts",
+      "test/unit/model-container.test.ts",
+      "test/unit/model-limits.test.ts"
     ],
     "src/markdown/backend-html.ts": [],
     "src/markdown/backend-pdf.ts": [
@@ -1917,6 +1946,56 @@
       "test/unit/mesh-zip.test.ts",
       "test/unit/usdz-read.test.ts"
     ],
+    "src/model/arrays.ts": [],
+    "src/model/container.ts": [
+      "test/model/digest.test.ts",
+      "test/unit/model-container.test.ts"
+    ],
+    "src/model/digest.ts": [
+      "test/model/digest.test.ts",
+      "test/model/large-keys.test.ts",
+      "test/model/vectors.test.ts"
+    ],
+    "src/model/expand.ts": [
+      "test/model/reader.test.ts",
+      "test/model/vectors.test.ts"
+    ],
+    "src/model/fields.ts": [],
+    "src/model/json.ts": [
+      "test/model/digest.test.ts",
+      "test/model/large-keys.test.ts",
+      "test/unit/model-container.test.ts",
+      "test/unit/model-json-fuzz.test.ts",
+      "test/unit/model-json.test.ts"
+    ],
+    "src/model/keys.ts": [],
+    "src/model/manifest.ts": [
+      "test/model/history.test.ts",
+      "test/model/manifest.test.ts"
+    ],
+    "src/model/names.ts": [
+      "test/unit/model-json.test.ts"
+    ],
+    "src/model/numbers.ts": [
+      "test/unit/model-json.test.ts"
+    ],
+    "src/model/reader.ts": [
+      "test/fit/additional.test.ts",
+      "test/model/conformance.test.ts",
+      "test/model/digest.test.ts",
+      "test/model/large-keys.test.ts",
+      "test/model/reader.test.ts",
+      "test/model/vectors.test.ts",
+      "test/unit/model-container.test.ts",
+      "test/unit/model-json-fuzz.test.ts"
+    ],
+    "src/model/schema.ts": [
+      "test/model/conformance.test.ts"
+    ],
+    "src/model/vocabulary.ts": [
+      "test/model/conformance.test.ts",
+      "test/model/vectors.test.ts"
+    ],
     "src/modelica/annotation.ts": [
       "test/unit/modelica-backends.test.ts"
     ],
@@ -2155,6 +2234,7 @@
       "test/unit/newick-draw.test.ts"
     ],
     "src/options.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -2411,6 +2491,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/sarif.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -2524,6 +2605,7 @@
       "test/unit/scxml-structure.test.ts"
     ],
     "src/structure/schemas.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/fit/options.test.ts",
       "test/integration/browser-egress.test.ts",
@@ -2609,6 +2691,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/types.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -2683,6 +2766,7 @@
       "test/unit/wavedrom-backends.test.ts"
     ],
     "src/structure/write.ts": [
+      "test/fit/additional.test.ts",
       "test/unit/dmn-structure.test.ts",
       "test/unit/structure-write.test.ts"
     ],
@@ -2818,6 +2902,7 @@
       "test/unit/options-contract.test.ts"
     ],
     "src/types.ts": [
+      "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
       "test/integration/browser-egress.test.ts",
       "test/integration/browser-element.test.ts",
@@ -3021,6 +3106,7 @@
     "src/worker/run.ts": [
       "test/integration/browser-lifetime.test.ts",
       "test/integration/mermaid-embedded-reach.test.ts",
+      "test/unit/model-limits.test.ts",
       "test/unit/nesting.test.ts",
       "test/unit/options-contract.test.ts",
       "test/unit/reap-job.test.ts",
@@ -3050,46 +3136,21 @@
     "trials/t3-tex/shim/index.cjs": [],
     "trials/t4-browser/assets/pinned.js": [],
     "trials/t4-browser/measure.mjs": [],
-    "trials/t7-universal-fit/check.ts": [
-      "test/fit/controls.test.ts",
-      "test/fit/model.test.ts",
-      "test/fit/options.test.ts"
-    ],
-    "trials/t7-universal-fit/controls.ts": [
-      "test/fit/controls.test.ts"
-    ],
-    "trials/t7-universal-fit/core.ts": [
-      "test/fit/controls.test.ts",
-      "test/fit/model.test.ts",
-      "test/fit/options.test.ts"
-    ],
+    "trials/t7-universal-fit/check.ts": [],
+    "trials/t7-universal-fit/controls.ts": [],
+    "trials/t7-universal-fit/core.ts": [],
     "trials/t7-universal-fit/gen-cad.ts": [],
     "trials/t7-universal-fit/gen-opts.ts": [],
     "trials/t7-universal-fit/gen.ts": [],
     "trials/t7-universal-fit/keys.ts": [],
-    "trials/t7-universal-fit/mappings.ts": [
-      "test/fit/controls.test.ts",
-      "test/fit/model.test.ts",
-      "test/fit/options.test.ts"
-    ],
+    "trials/t7-universal-fit/mappings.ts": [],
     "trials/t7-universal-fit/sanity.ts": [],
     "trials/t7-universal-fit/stats.ts": [],
     "trials/t7-universal-fit/v.ts": [],
-    "trials/t7-universal-fit/vocab.ts": [
-      "test/fit/controls.test.ts",
-      "test/fit/model.test.ts",
-      "test/fit/options.test.ts"
-    ]
+    "trials/t7-universal-fit/vocab.ts": []
   },
   "testToSourceMap": {
-    "test/fit/controls.test.ts": [
-      "trials/t7-universal-fit/core.ts",
-      "trials/t7-universal-fit/mappings.ts",
-      "trials/t7-universal-fit/vocab.ts",
-      "trials/t7-universal-fit/check.ts",
-      "trials/t7-universal-fit/controls.ts"
-    ],
-    "test/fit/model.test.ts": [
+    "test/fit/additional.test.ts": [
       "src/index.ts",
       "src/errors.ts",
       "src/diagnostics.ts",
@@ -3099,21 +3160,27 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts",
-      "trials/t7-universal-fit/core.ts",
-      "trials/t7-universal-fit/mappings.ts",
-      "trials/t7-universal-fit/vocab.ts",
-      "trials/t7-universal-fit/check.ts"
+      "src/model/reader.ts",
+      "src/structure/write.ts"
+    ],
+    "test/fit/controls.test.ts": [],
+    "test/fit/model.test.ts": [
+      "src/types.ts",
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts"
     ],
     "test/fit/options.test.ts": [
       "src/plot/backend-json.ts",
       "src/network/backend-json.ts",
       "src/mermaid/backend-json.ts",
       "src/sysml/backend-json.ts",
-      "src/structure/schemas.ts",
-      "trials/t7-universal-fit/core.ts",
-      "trials/t7-universal-fit/mappings.ts",
-      "trials/t7-universal-fit/vocab.ts",
-      "trials/t7-universal-fit/check.ts"
+      "src/structure/schemas.ts"
     ],
     "test/integration/browser-egress.test.ts": [
       "src/index.ts",
@@ -3506,6 +3573,41 @@
       "src/types.ts"
     ],
     "test/integration/viewer-watch.test.ts": [],
+    "test/model/anchors.test.ts": [],
+    "test/model/conformance.test.ts": [
+      "src/model/reader.ts",
+      "src/model/schema.ts",
+      "src/model/vocabulary.ts"
+    ],
+    "test/model/digest-depth.test.ts": [],
+    "test/model/digest.test.ts": [
+      "src/model/digest.ts",
+      "src/model/reader.ts",
+      "src/limits.ts",
+      "src/model/container.ts",
+      "src/model/json.ts"
+    ],
+    "test/model/history.test.ts": [
+      "src/model/manifest.ts"
+    ],
+    "test/model/large-keys.test.ts": [
+      "src/model/json.ts",
+      "src/model/digest.ts",
+      "src/model/reader.ts"
+    ],
+    "test/model/manifest.test.ts": [
+      "src/model/manifest.ts"
+    ],
+    "test/model/reader.test.ts": [
+      "src/model/reader.ts",
+      "src/model/expand.ts"
+    ],
+    "test/model/vectors.test.ts": [
+      "src/model/digest.ts",
+      "src/model/expand.ts",
+      "src/model/reader.ts",
+      "src/model/vocabulary.ts"
+    ],
     "test/mutation/run-mutants-policy.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/audit-gate.test.mjs": [],
@@ -4847,6 +4949,12 @@
       "src/mesh/threemf.ts",
       "src/mesh/zip.ts"
     ],
+    "test/unit/model-container.test.ts": [
+      "src/limits.ts",
+      "src/model/container.ts",
+      "src/model/json.ts",
+      "src/model/reader.ts"
+    ],
     "test/unit/model-inventory.test.ts": [
       "src/core.ts",
       "src/mesh/read-ply.ts",
@@ -4854,6 +4962,25 @@
       "src/pairs.ts",
       "src/structure/schemas.ts",
       "src/types.ts"
+    ],
+    "test/unit/model-json-fuzz.test.ts": [
+      "src/errors.ts",
+      "src/model/reader.ts",
+      "src/model/json.ts"
+    ],
+    "test/unit/model-json.test.ts": [
+      "src/model/json.ts",
+      "src/model/numbers.ts",
+      "src/model/names.ts"
+    ],
+    "test/unit/model-limits.test.ts": [
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/core.ts",
+      "src/limits.ts",
+      "src/worker/run.ts",
+      "src/browser/profile.ts",
+      "src/browser/reap.ts"
     ],
     "test/unit/model-numeric-parity.test.ts": [],
     "test/unit/model-plan.test.ts": [],
@@ -5994,6 +6121,18 @@
       "category": null
     },
     {
+      "file": "src/model/arrays.ts",
+      "category": null
+    },
+    {
+      "file": "src/model/fields.ts",
+      "category": null
+    },
+    {
+      "file": "src/model/keys.ts",
+      "category": null
+    },
+    {
       "file": "src/modelica/backend-json.ts",
       "category": null
     },
@@ -6150,6 +6289,18 @@
       "category": null
     },
     {
+      "file": "trials/t7-universal-fit/check.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/controls.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/core.ts",
+      "category": null
+    },
+    {
       "file": "trials/t7-universal-fit/gen-cad.ts",
       "category": null
     },
@@ -6166,6 +6317,10 @@
       "category": null
     },
     {
+      "file": "trials/t7-universal-fit/mappings.ts",
+      "category": null
+    },
+    {
       "file": "trials/t7-universal-fit/sanity.ts",
       "category": null
     },
@@ -6175,6 +6330,10 @@
     },
     {
       "file": "trials/t7-universal-fit/v.ts",
+      "category": null
+    },
+    {
+      "file": "trials/t7-universal-fit/vocab.ts",
       "category": null
     }
   ]

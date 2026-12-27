@@ -428,7 +428,7 @@
       "id": "mc-54",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "elements (maxMathChars)`, \"E_LIMIT\");",
+      "original": "elements (maxMathChars)`, \"maxMathChars\");",
       "replacement": "elements (maxMathChars)`);",
       "equivalent": null
     },
@@ -452,7 +452,7 @@
       "id": "mc-57",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "characters (maxMathChars)`, \"E_LIMIT\");",
+      "original": "characters (maxMathChars)`, \"maxMathChars\");",
       "replacement": "characters (maxMathChars)`);",
       "equivalent": null
     },
@@ -1364,16 +1364,16 @@
       "id": "mc-171",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const position = xmlPosition(source, element.offset);\n    return new RenderError(code, `line ${position.line}: ${message}`, position);",
-      "replacement": "const position = xmlPosition(source, element.offset);\n    return new RenderError(code, `line ${position.line}: ${message}`, { line: position.line });",
+      "original": "const position = xmlPosition(source, element.offset);\n    return stageError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "const position = xmlPosition(source, element.offset);\n    return stageError(code, `line ${position.line}: ${message}`, { line: position.line });",
       "equivalent": null
     },
     {
       "id": "mc-172",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const position = xmlPosition(source, element.offset);\n    return new RenderError(code, `line ${position.line}: ${message}`, position);",
-      "replacement": "const position = xmlPosition(source, 0);\n    return new RenderError(code, `line ${position.line}: ${message}`, position);",
+      "original": "const position = xmlPosition(source, element.offset);\n    return stageError(code, `line ${position.line}: ${message}`, position);",
+      "replacement": "const position = xmlPosition(source, 0);\n    return stageError(code, `line ${position.line}: ${message}`, position);",
       "equivalent": null
     },
     {

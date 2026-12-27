@@ -1,0 +1,132 @@
+{
+  "part": "chart",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "chart-001",
+      "name": "chart:figure",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "chart:axis",
+          "chart:trace",
+          "data:field"
+        ]
+      }
+    },
+    {
+      "key": "chart-002",
+      "name": "chart:figure.title",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-003",
+      "name": "chart:axis",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "chart-004",
+      "name": "chart:axis.scale",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-005",
+      "name": "chart:axis.title",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-006",
+      "name": "chart:axis.range",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-007",
+      "name": "chart:trace",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "chart-008",
+      "name": "chart:trace.kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-009",
+      "name": "chart:trace.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-010",
+      "name": "chart:trace.mode",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-011",
+      "name": "chart:trace.points",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-012",
+      "name": "chart:trace.role.x",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "chart-013",
+      "name": "chart:trace.role.y",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

@@ -169,7 +169,7 @@ function scanTex(source: string, maxNesting: number, maxChemChars: number): numb
       if (depth < chemDepth) chemDepth = -1;
     }
     if (chem > maxChemChars) {
-      throw new RenderError("E_LIMIT", `the \\ce and \\pu arguments of the math source hold more than ${maxChemChars} characters (maxChemChars)`);
+      throw new RenderError("E_LIMIT", `the \\ce and \\pu arguments of the math source hold more than ${maxChemChars} characters (maxChemChars)`, { limit: "maxChemChars" });
     }
     if (chemDepth < 0 && word !== undefined && CHEM_COMMANDS.includes(word)) chemPending = true;
     count(step);

@@ -1,0 +1,35 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [
+      {
+        "type": "core:axis",
+        "props": {
+          "name": "time",
+          "length": 2,
+          "timescale": "utc",
+          "epoch": "2026-01-01T00:00:00Z",
+          "tick": {
+            "unit": "s",
+            "ratio": [
+              1,
+              24
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

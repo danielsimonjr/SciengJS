@@ -350,3 +350,27 @@ jobs:
 
       - name: The changed lines of todo.md are Simplified Technical English
         run: bun run docs:ste:todo --since="origin/$BASE_REF"
+
+  model-history:
+    name: Model history
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+      - name: Check the contract and its change record
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          bun test test/model/manifest.test.ts test/model/anchors.test.ts test/model/history.test.ts
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            bun test/model/history.ts --check "$BASE" "$GITHUB_SHA"
+          else
+            bun test/model/history.ts --range "${BASE:-ffa0234dc6a8503ee363b5f3bc47f8b64da376bd}" "$GITHUB_SHA"
+          fi

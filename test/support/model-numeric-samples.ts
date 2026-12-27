@@ -9,10 +9,21 @@ import { STRETCHES, stretchOf } from "../../src/fits/stretch.ts";
 import { lineMiddle, mercatorY, projectX } from "../../src/geojson/project.ts";
 import { triangleNormal } from "../../src/mesh/edges.ts";
 import { readPly } from "../../src/mesh/read-ply.ts";
+import { expandUses } from "../../src/model/expand.ts";
+import { readModel } from "../../src/model/reader.ts";
 import { cellVectors } from "../../src/molecule/cell.ts";
 import { readCif } from "../../src/molecule/read-cif.ts";
 import { magnitudeOf, toDb, toPhase } from "../../src/plot/touchstone.ts";
 import { drawEdges } from "../../src/wavedrom/overlay.ts";
+
+function rotation(): number[] {
+  const scieng = { version: "0.1", minVersion: "0.1" };
+  const vocabularies = { draw: { ...scieng, id: "draw", required: true } };
+  const block = { type: "draw:block", id: "block", children: [{ type: "draw:line" }] };
+  const use = { type: "core:use", ends: [{ ref: "block", role: "definition" }], transform: [{ type: "rotate", value: 37 }] };
+  const root = { type: "draw:drawing", children: [block, use] };
+  return expandUses(readModel(JSON.stringify({ scieng, vocabularies, root })))[0].matrix;
+}
 
 function crystalValues(): number[] {
   const source = readFileSync(new URL("../corpus/molecule/monoclinic.cif", import.meta.url), "utf8")
@@ -64,6 +75,7 @@ export function samples(): Record<string, { values: number[]; scale: number }> {
     fits: { scale: 1, values: STRETCHES.map(kind => stretchOf(0.37, kind)) },
     geojson: { scale: 47, values: [mercatorY(47), projectX("equirectangular", 31, 47), ...lineMiddle([0, 0, 31, 47, 41, 38])] },
     mesh: { scale: 1, values: [...normal, ...mesh.colors!] },
+    model: { scale: 1, values: rotation() },
     molecule: { scale: 8, values: crystalValues() },
     plot: { scale: 1, values: [magnitudeOf("DB", -1, 0), toDb("RI", 0.37, 1)!, toPhase("RI", 0.37, 1)] },
     wavedrom: { scale: 47, values: waveCorners() },

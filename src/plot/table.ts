@@ -38,7 +38,7 @@ function inputError(message: string, line?: number): RenderError {
 }
 
 function limitError(message: string, line: number): RenderError {
-  return new RenderError("E_LIMIT", message, { line });
+  return new RenderError("E_LIMIT", message, { limit: "unregistered", line });
 }
 
 /**
@@ -280,7 +280,7 @@ export function tableToFigure(text: string, separator: string, options: TableOpt
 
   if (options.type === "bar") {
     if (rows * ys.length > MAX_BARS) {
-      throw new RenderError("E_LIMIT", `a bar figure of ${rows * ys.length} bars is over the limit of ${MAX_BARS} bars`);
+      throw new RenderError("E_LIMIT", `a bar figure of ${rows * ys.length} bars is over the limit of ${MAX_BARS} bars`, { limit: "unregistered" });
     }
     return barFigure(xs, ys, traceNames, layout);
   }

@@ -5,7 +5,7 @@
  * The map has no place for the elevation and the time of a point, so the mapper drops them with one warning.
  */
 import { omittedElements } from "../xml/omissions.ts";
-import { RenderError } from "../errors.ts";
+import { stageError, type ErrorLimit } from "../errors.ts";
 import { readXml, xmlAttribute, xmlPosition, type XmlElement } from "../xml/strict.ts";
 import { addPosition, addSpan, finishMap, newCounts, rangeMessage } from "./collect.ts";
 import { MAX_FEATURES, MAX_LINE_POSITIONS, MAX_POSITIONS, type GeoData, type GeoFeature, type GeoShape } from "./reader.ts";
@@ -26,9 +26,9 @@ const DECIMAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
 export function readGpx(source: string): GeoData {
   const document = readXml(source, { maxElements: MAX_GPX_ELEMENTS });
   const root = document.root;
-  const fail = (element: XmlElement, code: "E_INPUT" | "E_UNSUPPORTED" | "E_LIMIT", message: string): never => {
+  const fail = (element: XmlElement, code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, message: string): never => {
     const position = xmlPosition(source, element.offset);
-    throw new RenderError(code, `line ${position.line}: ${message}`, position);
+    throw stageError(code, `line ${position.line}: ${message}`, position);
   };
   const isGpx = (element: XmlElement, local: string): boolean => element.namespace === GPX_NAMESPACE && element.local === local;
   if (!isGpx(root, "gpx")) {
@@ -60,14 +60,14 @@ export function readGpx(source: string): GeoData {
   const readLine = (owner: XmlElement, local: string, shapes: GeoShape[]): boolean => {
     const points = owner.children.filter((child) => isGpx(child, local));
     if (points.length > MAX_LINE_POSITIONS) {
-      fail(owner, "E_LIMIT", `a route or a track segment has ${points.length} points; the limit is ${MAX_LINE_POSITIONS}`);
+      fail(owner, "unregistered", `a route or a track segment has ${points.length} points; the limit is ${MAX_LINE_POSITIONS}`);
     }
     if (points.length < 2) {
       for (const point of points) readPoint(point);
       short += 1;
       return false;
     }
-    if (counts.positions + points.length > MAX_POSITIONS) fail(owner, "E_LIMIT", `the source has more than ${MAX_POSITIONS} points`);
+    if (counts.positions + points.length > MAX_POSITIONS) fail(owner, "unregistered", `the source has more than ${MAX_POSITIONS} points`);
     counts.positions += points.length;
     const flat: number[] = [];
     for (const point of points) {
@@ -82,10 +82,10 @@ export function readGpx(source: string): GeoData {
   const features: GeoFeature[] = [];
   for (const child of root.children) {
     if (!isGpx(child, "wpt") && !isGpx(child, "rte") && !isGpx(child, "trk")) continue;
-    if (features.length >= MAX_FEATURES) fail(child, "E_LIMIT", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);
+    if (features.length >= MAX_FEATURES) fail(child, "unregistered", `the source has more than ${MAX_FEATURES} waypoints, routes and tracks`);
     const shapes: GeoShape[] = [];
     if (child.local === "wpt") {
-      if (counts.positions >= MAX_POSITIONS) fail(child, "E_LIMIT", `the source has more than ${MAX_POSITIONS} points`);
+      if (counts.positions >= MAX_POSITIONS) fail(child, "unregistered", `the source has more than ${MAX_POSITIONS} points`);
       const [lon, lat] = readPoint(child);
       counts.positions += 1;
       const flat: number[] = [];

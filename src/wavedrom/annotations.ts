@@ -87,7 +87,7 @@ const SHAPES: ReadonlyMap<string, ShapeParts> = new Map(
 export const EDGE_SHAPES: readonly string[] = [...SHAPES.keys()];
 
 const inputError = (message: string): RenderError => new RenderError("E_INPUT", message);
-const limitError = (message: string): RenderError => new RenderError("E_LIMIT", message);
+const limitError = (message: string): RenderError => new RenderError("E_LIMIT", message, { limit: "unregistered" });
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

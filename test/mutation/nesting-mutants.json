@@ -188,7 +188,7 @@
       "id": "ne-24",
       "file": "src/worker/entry.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "    if (overflow !== undefined) return { ok: false, code: overflow.code, message: overflow.message };",
+      "original": "    if (overflow !== undefined) return { ok: false, code: overflow.code, limit: overflow.limit, message: overflow.message };",
       "replacement": "",
       "equivalent": null
     }

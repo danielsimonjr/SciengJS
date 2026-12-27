@@ -1,0 +1,22 @@
+[
+  {
+    "id": "unit-good",
+    "path": "good.json",
+    "entry": "unit:frame",
+    "results": {
+      "stored": "sha256:ea83c021a37479744fe9fa436d97a0dea0b9bf3081ee9be6bca76a98b9c64c00",
+      "model": "sha256:ea83c021a37479744fe9fa436d97a0dea0b9bf3081ee9be6bca76a98b9c64c00",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:9c44d9e2e949da703505b5a2c4cd695d1f236429df0dc3bfd7c47f84e1b43cef",
+      "digest": "sha256:421989a2bfcf88f1f699f38b336d206eab97553441861e388d80b573509d050b"
+    }
+  },
+  {
+    "id": "unit-bad",
+    "path": "bad.json",
+    "entry": "unit:frame",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

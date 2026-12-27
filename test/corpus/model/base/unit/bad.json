@@ -1,0 +1,21 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "unit": {
+      "version": "0.1",
+      "minVersion": "0.1",
+      "id": "unit",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "unit:frame",
+    "props": {
+      "angle": "rad",
+      "unknown": true
+    }
+  }
+}

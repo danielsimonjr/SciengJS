@@ -63,7 +63,7 @@
       "id": "bs-8",
       "file": "src/tex/bundles.ts",
       "test": "test/unit/tex-bundle-service.test.ts",
-      "original": "? { id, error: { code: err.code, message: err.message } }",
+      "original": "? { id, error: { code: err.code, message: err.message, ...(err.limit === undefined ? {} : { limit: err.limit }) } }",
       "replacement": "? { id, error: { code: \"E_INTERNAL\", message: err.message } }",
       "equivalent": null
     },

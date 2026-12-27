@@ -2,18 +2,18 @@
   "note": "`duplicates` groups the names OWN-exported by >=2 'src' files, by name only, with no classification. `runtime` and `types` hold depgraph's classified lists of the same kind of names (see classificationNote); only TRUE_DUPLICATE entries there are merge targets.",
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
-    "duplicateCount": 17,
-    "totalSymbols": 1669,
-    "runtimeDuplicates": 9,
-    "typeDuplicates": 7,
+    "duplicateCount": 21,
+    "totalSymbols": 1730,
+    "runtimeDuplicates": 11,
+    "typeDuplicates": 9,
     "runtimeByTag": {
-      "TRUE_DUPLICATE": 9,
+      "TRUE_DUPLICATE": 11,
       "DISPATCH_VARIANT": 0,
       "ALIAS_DELEGATION": 0,
       "ALLOWLISTED": 0
     },
     "typeByTag": {
-      "TRUE_DUPLICATE": 7,
+      "TRUE_DUPLICATE": 9,
       "DISPATCH_VARIANT": 0,
       "ALIAS_DELEGATION": 0,
       "ALLOWLISTED": 0
@@ -44,6 +44,14 @@
       "src/molecule/model.ts",
       "src/wavedrom/reader.ts"
     ],
+    "Part": [
+      "src/ipynb/plan.ts",
+      "src/model/manifest.ts"
+    ],
+    "Placement": [
+      "src/model/expand.ts",
+      "src/modelica/annotation.ts"
+    ],
     "Point": [
       "src/wavedrom/overlay.ts",
       "trials/t7-universal-fit/core.ts"
@@ -64,9 +72,17 @@
       "src/check/backend.ts",
       "src/index.ts"
     ],
+    "count": [
+      "src/model/fields.ts",
+      "src/scan-work.ts"
+    ],
     "crc32": [
       "src/fits/png.ts",
       "src/mesh/zip.ts"
+    ],
+    "invalid": [
+      "src/mesh/usdc-tables.ts",
+      "src/model/fields.ts"
     ],
     "loadConfig": [
       "src/config.ts",
@@ -194,7 +210,8 @@
     ],
     "unsupported": [
       "src/hdf5/objects.ts",
-      "src/mesh/usdc-tables.ts"
+      "src/mesh/usdc-tables.ts",
+      "src/model/fields.ts"
     ]
   },
   "runtime": [
@@ -867,6 +884,32 @@
       "tag": "TRUE_DUPLICATE"
     },
     {
+      "name": "unsupported",
+      "category": "function",
+      "definers": [
+        {
+          "file": "src/hdf5/objects.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/mesh/usdc-tables.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/model/fields.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
       "name": "MAX_SIDE",
       "category": "constant",
       "definers": [
@@ -927,6 +970,26 @@
       "tag": "TRUE_DUPLICATE"
     },
     {
+      "name": "count",
+      "category": "function",
+      "definers": [
+        {
+          "file": "src/model/fields.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/scan-work.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
       "name": "crc32",
       "category": "function",
       "definers": [
@@ -938,6 +1001,26 @@
         },
         {
           "file": "src/mesh/zip.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "invalid",
+      "category": "function",
+      "definers": [
+        {
+          "file": "src/mesh/usdc-tables.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/model/fields.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -998,26 +1081,6 @@
         },
         {
           "file": "src/sysml/tokens.ts",
-          "package": "unknown",
-          "public": true,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "AMBIGUOUS",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "unsupported",
-      "category": "function",
-      "definers": [
-        {
-          "file": "src/hdf5/objects.ts",
-          "package": "unknown",
-          "public": true,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/mesh/usdc-tables.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -1086,6 +1149,46 @@
         }
       ],
       "canonicalHint": "src/sysml/parse.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "Part",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/ipynb/plan.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/model/manifest.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "Placement",
+      "category": "interface",
+      "definers": [
+        {
+          "file": "src/model/expand.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/modelica/annotation.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
       "tag": "TRUE_DUPLICATE"
     },
     {

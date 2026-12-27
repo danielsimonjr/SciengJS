@@ -181,7 +181,7 @@ export function readTouchstone(text: string, ports?: number): TouchstoneData {
 
   const commit = (numbers: readonly number[], line: number): void => {
     if (frequencies.length === MAX_TOUCHSTONE_RECORDS) {
-      throw new RenderError("E_LIMIT", `the file has more than ${MAX_TOUCHSTONE_RECORDS} data records (line ${line})`, { line });
+      throw new RenderError("E_LIMIT", `the file has more than ${MAX_TOUCHSTONE_RECORDS} data records (line ${line})`, { limit: "unregistered", line });
     }
     const frequency = numbers[0]!;
     if (frequency < 0) throw lineError(line, `the frequency ${frequency} is less than 0`);
@@ -258,7 +258,7 @@ export function readTouchstone(text: string, ports?: number): TouchstoneData {
       if (comment < 0 && text[i] === "!") comment = i;
       i += 1;
       if (i - start > MAX_TOUCHSTONE_LINE_CHARS) {
-        throw new RenderError("E_LIMIT", `line ${line} has more than ${MAX_TOUCHSTONE_LINE_CHARS} characters`, { line });
+        throw new RenderError("E_LIMIT", `line ${line} has more than ${MAX_TOUCHSTONE_LINE_CHARS} characters`, { limit: "unregistered", line });
       }
     }
     const body = text.slice(start, comment < 0 ? i : comment);

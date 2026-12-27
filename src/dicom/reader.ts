@@ -27,7 +27,7 @@ function invalid(field: string): never {
 }
 
 function limit(): never {
-  throw new RenderError("E_LIMIT", "DICOM file exceeds an image or element limit");
+  throw new RenderError("E_LIMIT", "DICOM file exceeds an image or element limit", { limit: "unregistered" });
 }
 
 function unsupported(): never {
@@ -284,7 +284,7 @@ export function imagePixels(image: DicomImage, options: Record<string, unknown>,
       || typeof windowWidth !== "number" || !Number.isFinite(windowWidth) || windowWidth < 1) invalid("window options");
   }
   const n = h.rows * h.columns;
-  if (n * 32 > memoryMb * 1048576) throw new RenderError("E_LIMIT", "DICOM image exceeds the memory limit");
+  if (n * 32 > memoryMb * 1048576) throw new RenderError("E_LIMIT", "DICOM image exceeds the memory limit", { limit: "maxMemoryMb" });
   const size = h.bitsAllocated / 8;
   const count = n * size * h.samplesPerPixel;
   let data: Uint8Array;

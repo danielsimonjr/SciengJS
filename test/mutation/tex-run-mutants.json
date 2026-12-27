@@ -36,8 +36,8 @@
       "id": "tr-5",
       "file": "src/tex/run.ts",
       "test": "test/unit/tex-run.test.ts",
-      "original": "    else if (e instanceof RangeError) throw new RenderError(\"E_LIMIT\", `the TeX engine ran out of stack: ${e.message}`);",
-      "replacement": "    else if (e instanceof TypeError) throw new RenderError(\"E_LIMIT\", `the TeX engine ran out of stack: ${e.message}`);",
+      "original": "    else if (e instanceof RangeError) throw new RenderError(\"E_LIMIT\", `the TeX engine ran out of stack: ${e.message}`, { limit: \"unregistered\" });",
+      "replacement": "    else if (e instanceof TypeError) throw new RenderError(\"E_LIMIT\", `the TeX engine ran out of stack: ${e.message}`, { limit: \"unregistered\" });",
       "equivalent": null
     },
     {

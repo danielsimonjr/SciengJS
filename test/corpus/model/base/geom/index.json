@@ -1,0 +1,22 @@
+[
+  {
+    "id": "geom-good",
+    "path": "good.json",
+    "entry": "geom:cube",
+    "results": {
+      "stored": "sha256:6f5d0386a91d7fe54f7d83c2f53ead109758145fcc63f32b4bdd47e39f76bc13",
+      "model": "sha256:6f5d0386a91d7fe54f7d83c2f53ead109758145fcc63f32b4bdd47e39f76bc13",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:848eab1d6000b718fe369c3be304bf338eb9c9ae9c0a793dfee31c1682d016a1",
+      "digest": "sha256:cc245b1ac11e86515e6c945a12b25deb9fc4aa694ef288bdc7350deeabc120e0"
+    }
+  },
+  {
+    "id": "geom-bad",
+    "path": "bad.json",
+    "entry": "geom:cube",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

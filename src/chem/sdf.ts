@@ -3,7 +3,7 @@
  * line `$$$$` after it. The reader splits the records and reads the fields in one forward scan of the lines. It keeps
  * the text of each Molfile and does not read it: the Molfile check of `source.ts` does, for each record that is used.
  */
-import { isRenderError, RenderError } from "../errors.ts";
+import { isRenderError, RenderError, copyError, stageError, type ErrorLimit } from "../errors.ts";
 import { checkMolfile, rejectControlChars, type ChemSource } from "./source.ts";
 
 /** The largest number of records of one SD file. */
@@ -49,8 +49,8 @@ export interface SdfRecord {
 }
 
 /** The error of a line of an SD file. The message starts with the one-based line, and the error holds that line. */
-function sdfError(code: "E_INPUT" | "E_LIMIT", lineIndex: number, message: string): RenderError {
-  return new RenderError(code, `SDF line ${lineIndex + 1}: ${message}`, { line: lineIndex + 1 });
+function sdfError(code: "E_INPUT" | ErrorLimit, lineIndex: number, message: string): RenderError {
+  return stageError(code, `SDF line ${lineIndex + 1}: ${message}`, { line: lineIndex + 1 });
 }
 
 /** Tells whether the line ends a record: `$$$$` at the start of the line, then blanks only. */
@@ -79,7 +79,7 @@ function checkRecordCount(lines: readonly string[]): void {
     }
   }
   if (count + (open ? 1 : 0) > MAX_SDF_RECORDS) {
-    throw new RenderError("E_LIMIT", `the SD file has more than ${MAX_SDF_RECORDS} records`);
+    throw new RenderError("E_LIMIT", `the SD file has more than ${MAX_SDF_RECORDS} records`, { limit: "unregistered" });
   }
 }
 
@@ -93,7 +93,7 @@ function fieldName(line: string, lineIndex: number): string {
   if (close <= open + 1) throw sdfError("E_INPUT", lineIndex, "the data header has no field name in angle brackets");
   const name = line.slice(open + 1, close);
   if (name.length > MAX_SDF_NAME_CHARS) {
-    throw sdfError("E_LIMIT", lineIndex, `the field name has ${name.length} characters; the limit is ${MAX_SDF_NAME_CHARS} characters`);
+    throw sdfError("unregistered", lineIndex, `the field name has ${name.length} characters; the limit is ${MAX_SDF_NAME_CHARS} characters`);
   }
   return name;
 }
@@ -124,7 +124,7 @@ export function readSdf(source: string): SdfRecord[] {
     }
     const name = (lines[start] as string).trim();
     if (name.length > MAX_SDF_NAME_CHARS) {
-      throw sdfError("E_LIMIT", start, `the first line of record ${number} has ${name.length} characters; the limit is ${MAX_SDF_NAME_CHARS} characters`);
+      throw sdfError("unregistered", start, `the first line of record ${number} has ${name.length} characters; the limit is ${MAX_SDF_NAME_CHARS} characters`);
     }
     const molfile = lines.slice(start, index + 1).join("\n") + "\n";
     index++;
@@ -139,7 +139,7 @@ export function readSdf(source: string): SdfRecord[] {
       if (!header.startsWith(">")) throw sdfError("E_INPUT", index, "the line is not a data header, an empty line or $$$$");
       const field = fieldName(header, index);
       if (names.has(field)) throw sdfError("E_INPUT", index, `record ${number} has two data fields with the name ${field}`);
-      if (fields.length === MAX_SDF_FIELDS) throw sdfError("E_LIMIT", index, `record ${number} has more than ${MAX_SDF_FIELDS} data fields`);
+      if (fields.length === MAX_SDF_FIELDS) throw sdfError("unregistered", index, `record ${number} has more than ${MAX_SDF_FIELDS} data fields`);
       names.add(field);
       const headerIndex = index++;
       const value: string[] = [];
@@ -147,7 +147,7 @@ export function readSdf(source: string): SdfRecord[] {
       while (index < lines.length && !isEmpty(lines[index] as string) && !isRecordEnd(lines[index] as string)) {
         length += (lines[index] as string).length + (value.length > 0 ? 1 : 0);
         if (length > MAX_SDF_VALUE_CHARS) {
-          throw sdfError("E_LIMIT", index, `the value of the field ${field} has more than ${MAX_SDF_VALUE_CHARS} characters`);
+          throw sdfError("unregistered", index, `the value of the field ${field} has more than ${MAX_SDF_VALUE_CHARS} characters`);
         }
         value.push(lines[index] as string);
         index++;
@@ -180,6 +180,6 @@ export function checkSdfRecord(record: SdfRecord): ChemSource {
     return checkMolfile(record.molfile, record.line);
   } catch (error) {
     if (!isRenderError(error)) throw error;
-    throw new RenderError(error.code, `SDF record ${record.number}: ${error.message}`, { line: error.line ?? record.line });
+    throw copyError(error, `SDF record ${record.number}: ${error.message}`, { line: error.line ?? record.line });
   }
 }

@@ -378,6 +378,10 @@ try {
 | `E_INTEGRITY` | a downloaded file does not have its expected hash |
 | `E_INTERNAL` | a defect in the engine. Please report the defect |
 
+For `E_LIMIT`, the `limit` field names the limit, for example `maxSourceBytes`.
+An older stage can give `unregistered` until its check has an entry in the limit registry.
+The diagnostics of `check` give the same field.
+
 An error can also carry `line` and `column`. Both are one-based. The column counts UTF-16 code units of the source line. A stage sets the column only when it knows the position. SysML, the native Mermaid layouts and the TeX package check set it. DOT and the TeX engine give the line only.
 
 ## Check a source

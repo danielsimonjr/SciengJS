@@ -124,7 +124,7 @@ const COMMENT = 999;
 /** The start of a binary DXF file. */
 const BINARY_MARK = "AutoCAD Binary DXF";
 
-const limitError = (line: number, message: string): RenderError => new RenderError("E_LIMIT", message, { line });
+const limitError = (line: number, message: string): RenderError => new RenderError("E_LIMIT", message, { limit: "unregistered", line });
 
 /**
  * Makes the record reader of one source. Each call of the result gives the next record, or undefined at the end of

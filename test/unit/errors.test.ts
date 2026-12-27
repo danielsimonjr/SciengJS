@@ -16,7 +16,7 @@ describe("RenderError", () => {
   });
 
   test("carries code, message and no position by default", () => {
-    const err = new RenderError("E_LIMIT", "source is too large");
+    const err = new RenderError("E_LIMIT", "source is too large", { limit: "maxSourceBytes" });
     expect(err).toBeInstanceOf(Error);
     expect(err).toBeInstanceOf(RenderError);
     expect(err.name).toBe("RenderError");

@@ -26,7 +26,7 @@ function occurrences(meshes: CadMesh[], limit: number, root?: CadProduct): Occur
   const nodes: Occurrence[] = [];
   const seen = new Set<number>();
   function add(name: string, part: number, children: number[]): number {
-    if (nodes.length * 32 > limit) throw new RenderError("E_LIMIT", "the PRC tree exceeds the byte limit");
+    if (nodes.length * 32 > limit) throw new RenderError("E_LIMIT", "the PRC tree exceeds the byte limit", { limit: "unregistered" });
     return nodes.push({ name, part, children }) - 1;
   }
   function leaf(index: number): number {
@@ -36,7 +36,7 @@ function occurrences(meshes: CadMesh[], limit: number, root?: CadProduct): Occur
     return add(mesh.name, index + 1, []);
   }
   function visit(node: CadProduct, depth: number): number {
-    if (depth > 256) throw new RenderError("E_LIMIT", "the PRC tree exceeds the depth limit");
+    if (depth > 256) throw new RenderError("E_LIMIT", "the PRC tree exceeds the depth limit", { limit: "unregistered" });
     const children = node.children.map((child) => visit(child, depth + 1));
     for (const index of node.meshes) children.push(leaf(index));
     return add(node.name, 0, children);
@@ -246,7 +246,7 @@ export function writePrc(meshes: CadMesh[], mm: number, maxBytes: number, root?:
     assertFinite("prc", "position", mesh.positions);
     if (mesh.normals) assertFinite("prc", "normal", mesh.normals);
     budget += 11 * (mesh.positions.length + (mesh.normals?.length ?? mesh.indices.length)) + 10 * mesh.indices.length + 128 * (mesh.faces.length + 1);
-    if (budget > limit) throw new RenderError("E_LIMIT", "the PRC geometry exceeds the byte limit");
+    if (budget > limit) throw new RenderError("E_LIMIT", "the PRC geometry exceeds the byte limit", { limit: "unregistered" });
   }
   const nodes = occurrences(meshes, limit, root);
   const parts = meshes.map(mesh => ({ mesh, groups: triangleGroups(mesh) }));
@@ -266,7 +266,7 @@ export function writePrc(meshes: CadMesh[], mm: number, maxBytes: number, root?:
     write(w);
     const stream = deflateSync(w.bytes());
     length += stream.length;
-    if (length > limit) throw new RenderError("E_LIMIT", "the PRC output exceeds the byte limit");
+    if (length > limit) throw new RenderError("E_LIMIT", "the PRC output exceeds the byte limit", { limit: "unregistered" });
     streams.push(stream);
   }
   section(w => globals(w, colours));

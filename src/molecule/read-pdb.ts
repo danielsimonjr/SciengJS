@@ -75,7 +75,7 @@ export function readPdb(source: string): Molecule {
       }
       for (let i = 1; i < serials.length; i++) pending.push([serials[0]!, serials[i]!, line]);
       if (pending.length > MAX_EXPLICIT_BONDS_PER_ATOM * MAX_ATOMS) {
-        throw new RenderError("E_LIMIT", `line ${line}: the source has more than ${MAX_EXPLICIT_BONDS_PER_ATOM * MAX_ATOMS} bonds in its CONECT records`, { line });
+        throw new RenderError("E_LIMIT", `line ${line}: the source has more than ${MAX_EXPLICIT_BONDS_PER_ATOM * MAX_ATOMS} bonds in its CONECT records`, { limit: "unregistered", line });
       }
     } else if (record === "MODEL") {
       models += 1;
@@ -114,7 +114,7 @@ export function readPdb(source: string): Molecule {
     explicitBonds.push([Math.min(a, b), Math.max(a, b)]);
   }
   if (explicitBonds.length > MAX_EXPLICIT_BONDS_PER_ATOM * atoms.length) {
-    throw new RenderError("E_LIMIT", `the CONECT records give more than ${MAX_EXPLICIT_BONDS_PER_ATOM} bonds for each atom`);
+    throw new RenderError("E_LIMIT", `the CONECT records give more than ${MAX_EXPLICIT_BONDS_PER_ATOM} bonds for each atom`, { limit: "unregistered" });
   }
   explicitBonds.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
   warnings.push(...unknownElementWarnings(atoms));

@@ -64,7 +64,7 @@ export function readNewick(source: string): NewickTree {
     const { line, column } = where(index);
     return inputError(line, message, column);
   };
-  const limit = (index: number, message: string): RenderError => new RenderError("E_LIMIT", message, where(index));
+  const limit = (index: number, message: string): RenderError => new RenderError("E_LIMIT", message, { ...where(index), limit: "unregistered" });
 
   /** Moves past whitespace and comments. A comment can hold a comment. */
   const skip = (): void => {

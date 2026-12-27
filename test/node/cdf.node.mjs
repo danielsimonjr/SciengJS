@@ -74,7 +74,9 @@ test("node renders each file of the CDF corpus through render()", async () => {
 test("node checks each bad file of the CDF corpus", async () => {
   const { check } = await import(pathToFileURL(join(dist, "index.js")).href);
   for (const [name, entry] of Object.entries(bad)) {
-    assert.deepEqual((await check({ type: "cdf", source: file(join("bad", name)) }, {})).diagnostics, [{ code: entry.code, severity: "error", message: entry.message }], name);
+    const result = await check({ type: "cdf", source: file(join("bad", name)) }, {});
+    const limit = entry.code === "E_LIMIT" ? { limit: "unregistered" } : {};
+    assert.deepEqual(result.diagnostics, [{ ...entry, ...limit, severity: "error" }], name);
   }
   assert.equal(Object.keys(bad).length, 18);
 });

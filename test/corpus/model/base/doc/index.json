@@ -1,0 +1,22 @@
+[
+  {
+    "id": "doc-good",
+    "path": "good.json",
+    "entry": "doc:heading",
+    "results": {
+      "stored": "sha256:139de7734a490d0855ff699e08c7529084a2cdba235b36b4b15b96c0a8a0a32e",
+      "model": "sha256:139de7734a490d0855ff699e08c7529084a2cdba235b36b4b15b96c0a8a0a32e",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:4959cbea37c9709ce2abd4dbcfdd87f9b11608c8670d6f06beb6c9d620355f87",
+      "digest": "sha256:a417cc3398b3d7701334a25ff8a7e07c9e0ce85128936263b92d9ddce7d969e6"
+    }
+  },
+  {
+    "id": "doc-bad",
+    "path": "bad.json",
+    "entry": "doc:heading",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

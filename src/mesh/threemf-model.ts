@@ -5,7 +5,7 @@
  * and the base materials. Each limit applies before an array grows.
  */
 import { WarningKinds } from "../diagnostics.ts";
-import { RenderError } from "../errors.ts";
+import { RenderError, stageError, type ErrorLimit } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { readXml, xmlAttribute, xmlPosition, type XmlElement } from "../xml/strict.ts";
 import { withRoom } from "./grow.ts";
@@ -124,9 +124,9 @@ const capped = (value: number): number => Math.min(value, Number.MAX_SAFE_INTEGE
  */
 export function read3mfModel(source: string, maxFacets: number, maxCopies: number = MAX_3MF_COPIES): MeshFile {
   const maxVertices = 3 * maxFacets;
-  const error = (code: "E_INPUT" | "E_UNSUPPORTED" | "E_LIMIT", offset: number, message: string): RenderError => {
+  const error = (code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, offset: number, message: string): RenderError => {
     const position = xmlPosition(source, offset);
-    return new RenderError(code, `line ${position.line}: ${message}`, position);
+    return stageError(code, `line ${position.line}: ${message}`, position);
   };
   const fail = (offset: number, message: string): RenderError => error("E_INPUT", offset, message);
 
@@ -195,7 +195,7 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
 
   const takeVertex = (element: XmlElement): void => {
     if (allVertices >= maxVertices) {
-      throw error("E_LIMIT", element.offset, `the 3mf model has more than ${maxVertices} vertices; the limit is three times the facet limit ${maxFacets}`);
+      throw error("maxCadFacets", element.offset, `the 3mf model has more than ${maxVertices} vertices; the limit is three times the facet limit ${maxFacets}`);
     }
     vertices = withRoom(vertices, 3 * vertexCount, 3);
     vertices[3 * vertexCount] = coordinate(element, "x");
@@ -206,7 +206,7 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
   };
 
   const takeTriangle = (element: XmlElement): void => {
-    if (allTriangles >= maxFacets) throw error("E_LIMIT", element.offset, `the 3mf model has more than ${maxFacets} triangles; the limit is ${maxFacets}`);
+    if (allTriangles >= maxFacets) throw error("maxCadFacets", element.offset, `the 3mf model has more than ${maxFacets} triangles; the limit is ${maxFacets}`);
     indices = withRoom(indices, 3 * triangleCount, 3);
     properties = withRoom(properties, triangleCount, 1);
     for (const [k, name] of ["v1", "v2", "v3"].entries()) {
@@ -450,10 +450,10 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
     triangles = capped(triangles + object.triangles);
     vertexSum = capped(vertexSum + object.vertices);
   }
-  if (copies > maxCopies) throw new RenderError("E_LIMIT", `the build of the 3mf model gives more than ${maxCopies} copies of objects; the limit is ${maxCopies}`);
-  if (triangles > maxFacets) throw new RenderError("E_LIMIT", `the build of the 3mf model has ${triangles} triangles; the limit is ${maxFacets}`);
+  if (copies > maxCopies) throw new RenderError("E_LIMIT", `the build of the 3mf model gives more than ${maxCopies} copies of objects; the limit is ${maxCopies}`, { limit: "unregistered" });
+  if (triangles > maxFacets) throw new RenderError("E_LIMIT", `the build of the 3mf model has ${triangles} triangles; the limit is ${maxFacets}`, { limit: "maxCadFacets" });
   if (vertexSum > maxVertices) {
-    throw new RenderError("E_LIMIT", `the build of the 3mf model has ${vertexSum} vertices; the limit is three times the facet limit ${maxFacets}`);
+    throw new RenderError("E_LIMIT", `the build of the 3mf model has ${vertexSum} vertices; the limit is three times the facet limit ${maxFacets}`, { limit: "maxCadFacets" });
   }
 
   const meshes: CadMesh[] = [];

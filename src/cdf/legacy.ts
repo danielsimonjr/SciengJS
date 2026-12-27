@@ -66,7 +66,7 @@ export function widenFile(bytes: Uint8Array, maxRecords: number): Uint8Array {
       if (entries < 0 || 20 + 12 * entries > size) throw bad();
       length += 4 * entries;
     }
-    if (records.size >= maxRecords || total + length > MAX_CONVERTED) throw new RenderError("E_LIMIT", "the converted CDF file exceeds its record or byte limit");
+    if (records.size >= maxRecords || total + length > MAX_CONVERTED) throw new RenderError("E_LIMIT", "the converted CDF file exceeds its record or byte limit", { limit: "unregistered" });
     records.set(at, { offset: total, size, kind, length });
     total += length;
     at += size;

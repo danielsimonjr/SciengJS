@@ -1,0 +1,22 @@
+[
+  {
+    "id": "draw-good",
+    "path": "good.json",
+    "entry": "draw:line",
+    "results": {
+      "stored": "sha256:ca8695d30bec356d3fbbfc01094351e82c6399ed303072d972df80bbad49689d",
+      "model": "sha256:ca8695d30bec356d3fbbfc01094351e82c6399ed303072d972df80bbad49689d",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:d04c5f604e78d8bc4a274673ea53c39e6054fd865187878814fcb871a0347d31",
+      "digest": "sha256:70f1a8343a4a969fc4d14684823ebfcd2a81924ee44428fa35f76bac10103d90"
+    }
+  },
+  {
+    "id": "draw-bad",
+    "path": "bad.json",
+    "entry": "draw:line",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

@@ -4752,3 +4752,287 @@ The file holds no exact surfaces, product manufacturing information or markups.
 The file has one file structure and a model. The writer compresses each section with zlib.
 The size check uses `maxMemoryMb` and the 32-bit offset limit of PRC. The mesh limits still apply.
 A non-finite coordinate rejects. The writer uses no external file or network request.
+
+<!-- rule: the-model-core -->
+## The model core
+
+P1 supplies an internal model for validation and for the conformance tests.
+The [decision record](../../analysis/universal-model/decision.md) defines the terms and the field tables.
+The [plan](../plans/2026-12-17-universal-model-plan.md) gives the stop criteria.
+The model uses no network access, plug-in, code from a definition or external resource.
+The caller of a public operation cannot select a model route before the go decision.
+The current structure views keep their integer versions, numbers and media types.
+
+<!-- rule: header-and-versions -->
+### Header and versions
+
+The text is a single object. The object has `scieng`, a header with `version` and `minVersion`, and `root`, an element.
+Optional fields are `vocabularies`, `source`, `positionEncoding`, `request` and `losses`.
+Each vocabulary entry has an id, a version, a minimum version and a boolean `required`.
+A header can give a list `mustUnderstand` of features.
+Each id resolves in the local registry. No id is a request for a file or a URL.
+The seven base ids are `graph`, `data`, `doc`, `chart`, `geom`, `draw` and `unit`.
+The core binds `core` without a declaration. The corpus uses the separate vocabulary `test`.
+
+For the core and each known vocabulary the version before the freeze starts at 0.1.
+At major zero the reader requires its own version. An incompatible version, a reserved feature,
+an unknown required vocabulary or an unknown required feature gives `E_UNSUPPORTED`.
+A minimum above the declared version gives `E_INPUT`. Check versions before content.
+The reader rejects an unknown field of the current version. Only the forward rules of section 9
+of the decision record apply after the freeze. An unknown optional vocabulary stays opaque.
+Still check ids, structural limits, nesting and physical chunk ranges there.
+
+<!-- rule: elements-and-scopes -->
+### Elements and scopes
+
+An element has a `type` of the form `prefix:kind`. The element can have `id`, `key`, an ordered list of `children`,
+typed `props`, namespaced `data`, `ends`, `levels`, `from`, `derived` and `position`.
+A definition can have `basePoint`. Omit empty maps and lists in the output, except for `values`,
+`dims`, `shape`, `ends` and lists that a vocabulary keeps when empty.
+The core kinds are `axis`, `table`, `embed`, `error`, `opaque`, `use`, `comment`, `view` and `unlowered`.
+
+A first walk collects the ids and the scopes. A second walk resolves references.
+Use explicit stacks and maps. A scope covers the meaning tree and each level in the tree.
+An embed creates a child scope for its own header and root. The root cannot be an embed.
+The source at the top has a type and a byte count. It holds no text.
+An embedded source can have text or a range into its parent source. The range must fit.
+A bad embedded document gives a local error element under the rules of section 11.
+An embed with source text uses that text for a new read. No embedded request can enable a network operation.
+An opaque element, an unknown optional kind and the text of a formula cannot run code.
+
+The definition of a kind lists its permitted children, properties, role counts and targets.
+A reference is an id on the same level or a pair of `up` and `id` in an outer scope.
+Each step of `up` goes to a parent. A reference cannot enter a child scope or cross levels.
+Each relation end has a role and a reference. A port, properties and a path are optional.
+Check required roles, counts and the target kinds after all ids are known.
+Follow only the explicit steps of a path. A reference property cannot point into opaque data.
+Skip a relation to an opaque element with a loss record.
+
+<!-- rule: placement-and-expansion -->
+### Placement and expansion
+
+A `core:use` has one end with role `definition`. Its target kind must permit use.
+The graph includes child, level, embedded root and definition edges.
+Reject a cycle, also in an unused definition. With an explicit stack, count placed copies
+from the drawn tree before any expansion. Count each dimension of a repeat with its positive
+whole count and each nested use per copy. Saturate at one above the limit.
+For example, two copies of a group that contains a use of three copies cost eight placements.
+Check use depth and the separate cost of the flattened result before allocation.
+
+Subtract the base point first. Apply translation, rotation in degrees, scale and matrix
+steps in list order. Apply each repeat step in its declared frame.
+Resolve each `byUse` value from the nearest use at the same property.
+In a copy, change internal references to the ids of that copy. Keep external targets.
+Visit children in source order. Never change a definition during expansion.
+
+<!-- rule: axes-quantities-and-tables -->
+### Axes, quantities and tables
+
+The unit table holds explicit codes and dimensions. A code requires the unit vocabulary.
+A value overrides the nearest frame. A frame overrides a vocabulary default.
+A source with a unit outside the table keeps `unitText` and gets a loss record.
+A time tick is a unit code and a reduced ratio of two positive 32-bit unsigned integers.
+An epoch has an explicit offset. The three forms of time coordinates follow section 6.
+
+A parent declares axes for itself and its descendants through `core:axis` children.
+Resolve them before the other children. A name cannot hide an active axis.
+An axis gives a length or a shared symbol. Every use of that symbol agrees on the length.
+Use a coordinate array or a regular start and step. A table shares its row axis across columns.
+An array gives `dtype`, `shape` and `dims`. A local dimension has a leading underscore or a
+reserved name such as `xyz`, `rgb` or `corner`.
+Check each dimension and the exact product with whole number arithmetic.
+Rank zero has one value. A zero dimension gives no values.
+Only dense arrays are available in P1. The last dimension changes fastest.
+The types are `bool`, `string`, the signed and unsigned integers of 8, 16, 32 and 64 bits,
+and the floats of 32 and 64 bits. Each array holds inline values, chunk references or neither.
+An absent payload means unread data. Check the shape even for unread data.
+Check each inline value and fill with the declared type. A false mask entry means missing.
+The physical value is `offset + scale × stored`. The defaults are zero and one respectively.
+
+<!-- rule: levels-and-loss-records -->
+### Levels and loss records
+
+A level entry has a name, a node and an origin. Its optional fields are `view`, `input`, `options` and `digest`.
+The order is meaning, layout and drawing. No level contains another level.
+Only a declared source level can have origin `source`. A cached lowering needs a valid digest.
+The digest uses vocabulary ids in place of prefixes. It includes the options of earlier lowered levels. It excludes caller options.
+Use the defaults and exclusions of section 10. Stream the canonical array bytes in little-endian order.
+Mask out absent places and use the canonical quiet NaN. A change of chunk offsets or codec keeps the digest.
+An invalid cache gives a new lowering or a loss record. A `from` link names an element above the current level.
+An unresolved link gives a warning. A placeholder preserves paint order and gives a loss when skipped.
+
+An input request records earlier options. The record has no effect on the settings or on live options.
+A loss has a code, kind, stage, detail and positive count. Only the read and lower stages persist.
+A lower record identifies the level. A path names an id or a JSON pointer.
+Positions start at line one, column one and offset zero. The default unit is UTF-16.
+A generated value has no source position. Each warning of the engine uses its own text template.
+No warning or error message comes directly from the loss text of the input.
+
+<!-- rule: conformance-and-source-coverage -->
+### Conformance and source coverage
+
+The reader treats all keys, references, binary lengths, declared sizes and requests as untrusted.
+Check quotas before work or allocation. Refuse unknown executable content and external chunks.
+A structural failure gives `E_INPUT`. A resource bound gives `E_LIMIT` with its id.
+A caller cannot raise limits in the document. Keep each failure local to the input under test.
+
+The fit test uses the fixed 177 outputs. Walk each source value and compare it to the
+typed model places and the projection. A copy of a source file inside an opaque value cannot
+stand for a typed place. For each format record the byte ranges of syntax, typed content,
+opaque content and losses. Check the union against the input length. The default budgets for
+opaque content and losses are each five percent of the source bytes. Each exception needs
+a reason in the format design. A lower value links back to the element that supplied it.
+
+<!-- rule: model-json-and-text -->
+### Model JSON and text
+
+The model reader checks the UTF-8 byte count against `maxModelBytes` before it reads the text. A byte source needs valid UTF-8 without a byte order mark. The scanner uses an explicit stack. It checks the full RFC 8259 grammar before `JSON.parse`. It permits one value and only JSON white space around it. A model document needs an object at the top.
+
+Each object, array, string value, number and literal adds one to the count for `maxJsonValues`. A key adds zero. The top value has depth 1. Each object or array inside another container adds one level. The JSON depth limit is 32,768. Each key and string has a limit of `maxStringBytes` after the scanner decodes the escapes. A limit failure gives `E_LIMIT` before the parse.
+
+Check surrogate pairs after the escape step, also when only one half has an escape. A lone surrogate gives `E_INPUT`. Compare decoded keys in each object, with no change of case or Unicode form. Sort the keys with their source lines to keep the cost at most O(k log k) for k keys. A repeat gives `E_INPUT` at the line of the second key. Thus `{"label":1,"lab\u0065l":2}` fails. Check the escape decoder and the token rules with mutants.
+
+Before the parse, refuse a number token that gives infinity, negative zero or zero from a nonzero significand. The error is `E_INPUT`. For example, `-0`, `-1e-400`, `1e-400` and `1e400` fail. The token `0e20` gives zero.
+
+The text writer uses a stack. It never gives the full document to `JSON.stringify`. The canonical form uses RFC 8785 (JCS) after the type conversions below. Compare object names for the sort by UTF-16 code units. Keep array order. The pretty form uses the same string and number texts. Only spaces, line breaks and key order can differ.
+
+<!-- rule: model-numbers -->
+### Model numbers
+
+Use the declared type of the prop, quantity or array. A fill value has the type of the array. These rules apply to the model. The existing JSON views keep their own rules for numbers.
+
+- Write `int64` and `uint64` as decimal strings. Permit zero alone or digits with no initial zero. Permit a minus sign only for a negative signed value. Check at most 19 signed or 20 unsigned digits before the range check with `BigInt`. The signed range is −2^63 through 2^63 − 1. The unsigned range is 0 through 2^64 − 1.
+- Other integers are JSON numbers in the range of the type. Counts, byte lengths and byte offsets are integers from 0 through 2^53 − 1. The scale and offset of physical values are finite numbers.
+- For `float64` use the ECMAScript number text. For both float types, use the strings `"NaN"`, `"Infinity"`, `"-Infinity"` and `"-0"` for the four special cases. Positive zero is the number `0`.
+- For `float32`, convert a finite number with `Math.fround`. Refuse overflow and a nonzero input that gives zero. For the finite result v, try p from 1 through 9. Use the first `String(Number(v.toPrecision(p)))` that gives v after conversion to float32. Thus `0.1` stays `0.1`. The value `3.4028235e38` is valid and `1e-46` fails.
+
+| Float32 value | Positive text | Negative text |
+|---|---|---|
+| 2^−96 | `1.26217745e-29` | `-1.26217745e-29` |
+| 2^87 | `1.54742505e+26` | `-1.54742505e+26` |
+| 2^90 | `1.23794004e+27` | `-1.23794004e+27` |
+
+The equality check ignores white space and the order of object keys. It compares keys by code point and typed values with `Object.is`. Thus two NaN values agree and the signs of zero matter. For two finite derived values a and b use `abs(a − b) ≤ 2^−40 × max(abs(a), abs(b), s)`. The function that gives the value specifies s, the largest absolute input in the units of the result. For example, use the longest cell edge for a cell coordinate.
+
+<!-- rule: model-names-and-identity -->
+### Model names and identity
+
+Use `Map` or objects with a null prototype for names from a document or definition. Use `Map.get` or `Object.hasOwn` to find an entry. Never copy such maps into plain objects with a spread or `Object.assign`. Refuse `__proto__`, `constructor` and `prototype` in a fixed name slot. These slots include prefixes, kinds, props, data and request names, roles, levels, written ids and axis names. Keep those three names in source keys and open slots.
+
+- A prefix matches `^[a-z][a-z0-9]{0,31}$`. Only the project ids can use the prefixes `core`, `doc`, `graph`, `data`, `chart`, `geom`, `draw` and `unit`. A version has two decimal parts with a dot between them. Each part has one through six digits and no initial zero except zero alone.
+- An id or axis name matches `^[A-Za-z0-9_.:#%~/-]{1,1024}$`. Compare ids by byte. Keys keep the original text, including the empty string. Compare keys and open names by code point. An open local name has at most 256 printable code points and no C0, C1 or bidirectional control.
+- The root of each scope has id `#root`. Only the root can use this id. Check written ids for grammar and uniqueness across all levels of the scope. Each embedded document has its own scope. Keep written ids. When two documents merge, change ids as necessary and record the loss.
+
+A reader makes ids in document order, each parent first. A vocabulary can declare one set of kinds with unique keys in the scope. For this set, use the key as the id if it passes the id rules. The key must contain none of `/`, `:`, `#` and `%`. An axis uses the same test. Otherwise an axis uses `axis:` and the escaped name.
+
+Other elements use the final parent id, a slash and a segment. Omit the parent id and slash for a child of the root. Start a segment with the prefix, a dot and the escaped local kind. Add a colon and the escaped key. For each further sibling of the same kind and key, add `#1`, `#2` and so on. With no key, use `#` and the count of earlier siblings of the same kind with no key instead of the colon and key. Escape each UTF-8 byte outside `[A-Za-z0-9_.~-]` as a percent sign and two upper-case hexadecimal digits. Level i uses the segment `core.level#i` with its zero-based index. For a path or axis name over 1,024 characters, use `h:` and the first 32 lower-case hexadecimal digits of the SHA-256 of its UTF-8 bytes.
+
+On model input make ids only for added elements and for elements that need an id for a new `from` link. Remove the ids of a replaced level first and keep its index. A copy always uses a path under its use, also in a level. For each occupied candidate try suffixes `~1`, `~2` and so on. Keep a counter for each candidate. Apply the length rule again after each suffix. A parent with no written id gives its final candidate to the child path. Leave the parent without a written id.
+
+| Case in the test vocabulary | Id |
+|---|---|
+| Root | `#root` |
+| `test:node` in the key space with key `a` | `a` |
+| Same kind with key `New York` | `test.node:New%20York` |
+| Same kind with key `__proto__` | `test.node:__proto__` |
+| Same kind with the empty key | `test.node:` |
+| First `test:edge` with no key under the root | `test.edge#0` |
+| Axes with key `x` under `f` | `f/test.axis:x` and `f/core.axis:x` |
+| Two traces with key `x` under `t` | `t/test.trace:x` and `t/test.trace:x#1` |
+| First level of `a` | `a/core.level#0` |
+| `test.group:` and 1,094 copies of `s` | `h:598b914a3568d94b2bb1988b90b5a7d3` |
+
+Check these vectors with a second implementation. Also test a replaced level, a dropped level, and a child of a parent with a suffix. Test 1,000 copies and a path of 1,024 characters that needs a suffix. Check written ids that equal a candidate with a suffix or hash. Test a copy in a drawing level and a parent with no id with and without a collision.
+
+<!-- rule: limits-of-the-model -->
+### Limits of the model
+
+The registry `LIMITS` in `src/limits.ts` gives each limit an id, a stage, a key if applicable and a default.
+The id of a limit with a key is its key. An error with code `E_LIMIT` requires a `limit` id.
+The worker, a change of the error text and the diagnostic of `check` keep that id.
+An old site can use `unregistered` until the phase of its stage. The registry excludes this value.
+A test checks the list of those sites. No new site can use that value.
+
+The following keys are internal before the go. Values are positive safe integers.
+The maximum is 2^53 − 1 unless a row gives a smaller bound.
+An unknown key or a value outside its range gives `E_CONFIG`.
+The budgets apply to the whole document unless a row names a smaller part.
+
+| Keys | Defaults in the order of the keys | What counts |
+|---|---|---|
+| `maxModelBytes`, `maxJsonValues`, `maxStringBytes` | 64 MiB, 8,000,000, 10 MiB | The JSON region, each JSON value and one key or string in UTF-8 |
+| `maxModelDepth`, `maxModelElements` | 288 (maximum 1,024), 1,000,000 | Depth in each id scope from 1 at the root, and elements over all levels and scopes |
+| `maxEnds`, `maxVocabularies`, `maxAxes` | 1,024, 64, 1,024 | Ends per relation, vocabulary entries and axes on a path |
+| `maxArrayDim`, `maxArrayElements` | 2^31 − 1 each | Each length and the exact product of the dimensions, even for an array without values |
+| `maxChunks`, `maxInlineBytes` | 65,536 (maximum 2^24), 1 MiB | Chunk entries and the text of one inline array |
+| `maxUseDepth`, `maxExpansion` | 16, 500,000 | Use depth or path length, and placed copies with repeats |
+| `maxEmbeds`, `maxEmbedDepth` | 64, 4 | Embeds with repeats and nested embeds |
+| `maxSourceBytes` | 10 MiB | Keys, free text and embedded sources in UTF-8. A writer that expands a copy counts its canonical text and decoded chunks again before expansion. |
+| `maxWarnings`, `maxReportErrors` | 100 each | Warnings and errors before the final count of more items |
+
+Three fixed bounds have no key. The ids are `maxJsonDepth` for 32,768 nested objects and arrays,
+`maxArrayRank` for 32 dimensions and `maxFromLinks` for 16 links on one lowered element.
+
+The heap limit of a worker excludes array buffers and WebAssembly memory.
+For a model input or a container output, reserve `maxArrayBytes` first.
+The default is one quarter of `maxMemoryMb` rounded down to a whole MiB.
+An explicit value in bytes must be at least 1 MiB and leave at least 16 MiB for the heap.
+Count the container buffer, decodes, copies and output once each. A view of a counted buffer adds no bytes.
+An array of chunked strings also costs 96 bytes per value.
+The worker heap gets `maxMemoryMb` minus the reserve rounded up to whole MiB.
+A default reserve that leaves less than 16 MiB gives `E_LIMIT` with id `maxMemoryMb` before the worker starts.
+WebAssembly keeps its own bound. Bun needs the explicit counters because it ignores the worker heap setting.
+
+The default of `maxMemoryMb` is 2,048 MiB and its minimum is 16 MiB.
+The grammar bounds an id or an axis name at 1,024 characters and an open key at 256 code points.
+For raster content the fixed bounds are 4 MiB per image, 8,192 pixels per side, and 16,777,216 pixels per image.
+One document holds at most 256 images and 16 MiB of images. The target stage bounds the cost of the expanded content.
+A stage without a count limit uses `maxModelElements`.
+The text rules of the engine apply to quoted text. A list in a message shows at most eight items before the remaining count.
+The time targets on Node and Bun are under 5 s for a digest and under 10 s for validation at each limit shape.
+
+<!-- rule: the-container-bytes -->
+### The container bytes
+
+The container starts at version 0.1. It follows sections 7, 9, 15 and 17 of the [decision record](../../analysis/universal-model/decision.md). All offsets start at byte zero of the input view. A chunk cannot name a path or a URL.
+
+Read the 64-byte header in this order. A short header or a bad signature gives `E_INPUT`. All numbers in the header have little-endian order.
+
+| Start | Field | Check |
+|---|---|---|
+| 0 | Eight signature bytes | `89 53 43 4e 47 0d 0a 1a` |
+| 8 | Two unsigned 16-bit numbers | Major and minor. At major 0 only the exact version passes. A different major or a different version at major 0 gives `E_UNSUPPORTED`. |
+| 12 | One unsigned 32-bit word | No flag exists yet. A set bit gives `E_INPUT`. After the freeze, in a later minor version only, bits 0 to 15 give `E_UNSUPPORTED` with the bit number. Bits 16 to 31 give one warning. |
+| 16 | JSON offset and length | The offset is 64. The length includes the spaces at the end. |
+| 32 | Binary offset and length | The offset equals the end of the JSON region. An empty region has this same offset and length zero. |
+| 48 | Trailer offset and length | Both are zero. Only a later minor version after the freeze with an ignorable bit can have a nonempty trailer. It starts at the end of the binary region. |
+
+Read each region pair as two unsigned 64-bit integers with `getBigUint64`. Check each sum as a `BigInt` before conversion. The last region ends at the file length. Check the file against `maxArrayBytes` before the worker starts. Check the padded JSON length against `maxModelBytes`.
+
+The JSON region holds one object in UTF-8 without a BOM. The last byte of the object is the closing brace. Add the least number of spaces (0 to 63) to reach a multiple of 64. A final line feed, a tab or a full block of spaces fails. Use a fatal decoder and report the file offset of bad UTF-8. Run the model scanner and rows 1 to 5 of the version table before chunk checks.
+
+A chunk reference is an object with its own `offset`, `length` and `decodedLength` fields. Each value is a safe whole number. The two lengths are positive. The offset is absolute and a multiple of 64. A known chunk also requires `codecs` and `checksum`. Its optional `endian` is `little` by default or `big`. Accept extra keys subject to the version rules. Refuse `grid` with `E_UNSUPPORTED`.
+
+- A numeric or boolean array has `chunks: [ref]` for one dense run in C order. Its decoded length equals the product of the shape times the element width. Each boolean byte is 0 or 1. An array with zero values uses `values: []`.
+- A packed mask has `mask: {chunks: [ref]}`. Its length is the value count divided by eight, rounded up. The low bit comes first. A set bit means valid. Unused high bits are zero.
+- A string array has `chunks: {offsets: ref, bytes: ref}`. The unsigned 32-bit offsets have one more entry than the value count. They start at zero, never decrease and end at the decoded byte count. Omit `bytes` exactly when this count is zero. Decode each interval as fatal UTF-8. A split character fails. The byte count cannot exceed 4,294,967,295.
+- A table stores each shared reference once in `recordChunks`. A column uses `chunks: {record: i, byteOffset: b, byteStride: s}` with a zero-based index. Columns of one record have the same positive stride and row count. Each fixed-width field fits inside the stride and no two fields overlap. The chunk holds exactly the row count times the stride in decoded bytes. Use a byte view for an unaligned field.
+
+Find each reference in the whole tree, including extra keys. A dropped embed with source text cannot have a reference in its dropped subtree. Count all references against `maxChunks`. Sort by offset. The first chunk starts at the binary offset. Each next chunk starts at the first multiple of 64 at or after the previous end. Fill each gap with zero bytes. Use the same rule for the end of the binary region. Reject an overlap, an extra block, a nonzero pad byte or a range outside the binary region. With no chunks the binary length is zero.
+
+The reader skips the codec and checksum of opaque data, unknown fields, dropped levels and unknown optional elements. Their stored bytes still count. For all other references check the complete cost before the first decode. Charge the file once, 96 bytes per chunked string value and one decoded length per compressed chunk or necessary copy. An uncompressed aligned view costs zero extra bytes. A byte swap and an alignment fix use the same copy. Include the byte offset of the input view in the alignment check. Apply `maxArrayBytes` to the sum. A bound failure gives `E_LIMIT` with the limit name. An allocation failure names `maxArrayBytes`.
+
+An empty codec list requires equal lengths. The only other list is `[{"name":"deflate"}]`. A reserved codec, chain or `params` gives `E_UNSUPPORTED`. Use RFC 1950 and `inflateSync` with `info: true` and `maxOutputLength` equal to the decoded length. Require exact input consumption and exact output length. Excess output gives `E_LIMIT`. A short output or trailing data gives `E_INPUT`. Before a swap, compare `checksum` with `sha256:` and the 64 lower-case hexadecimal digits of SHA-256 of the decoded bytes. Swap bytes with integer operations. Each other malformed field or mismatch gives `E_INPUT`.
+
+The writer uses no codec by default. It copies stored bytes and uses the canonical NaN of section 10 for computed values. Compute the padded JSON length with zero offsets first. Assign offsets, write the text again and repeat if the padded length grows. Decimal offsets only grow and each has at most 16 digits. Charge the output buffer once and run the reader checks on it before return.
+
+<!-- rule: internal-container-interface -->
+#### Internal container interface
+
+The module `src/model/container.ts` has no public export from the package. The model reader supplies the scanner and the rules for each reference. Keep that interface separate from the codecs.
+
+- `readContainer(input, limits, scan)` takes a byte view, the three limits above and a callback. The reader returns the scanned model, a map of reference objects to decoded byte views and the total charged bytes.
+- `scan(text)` checks the JSON and model versions. The callback returns `{model, uses}`. The map `uses` keys each known reference by object identity. Its entry gives the expected decoded length, element width and count of string values to charge. A missing entry marks a skipped reference. The container walks the whole model independently to check coverage of the binary region.
+- `writeContainer(model, chunks, limits, scan)` takes a private model tree and a map from its reference objects to stored bytes in file order. The writer sets the offsets, lengths, checksum and empty codec list. The writer returns one checked byte view. No stage can fetch external data through this interface.
+
+The negative vectors include an empty binary region at offset zero, 64 final spaces and two dense references in one array. Other cases are a mask with a set tail bit, a string offset inside a character and overlapping fields in a shared record. Each gives `E_INPUT`. A file one byte over the array budget gives `E_LIMIT`.

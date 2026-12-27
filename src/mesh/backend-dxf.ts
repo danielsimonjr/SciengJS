@@ -34,7 +34,7 @@ export async function render(request: WorkerJob["request"], deps: Partial<GlbDep
   const needed = dxfByteLength(contours);
   const limitBytes = Math.floor(request.settings.maxMemoryMb * 1048576);
   if (needed > limitBytes) {
-    throw new RenderError("E_LIMIT", "the dxf output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
+    throw new RenderError("E_LIMIT", "the dxf output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
   const warnings = [...fromReader, ...(colored ? ["dxf holds no colour and no name; the colours of the model are dropped"] : [])];
   return { bytes: writeDxf(contours), warnings: warnings.length > 0 ? warnings : undefined };

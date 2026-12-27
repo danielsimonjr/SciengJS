@@ -168,7 +168,7 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
 
   const spend = (amount: number, line: number): void => {
     work += amount;
-    if (work > MAX_DXF_EXPANSION) throw new RenderError("E_LIMIT", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { line });
+    if (work > MAX_DXF_EXPANSION) throw new RenderError("E_LIMIT", `the expansion of the drawing is over the limit of ${MAX_DXF_EXPANSION}`, { limit: "unregistered", line });
   };
   const placeText = (entity: DxfEntity & { text: string }): void => {
     let bytes = bytesOf.get(entity);
@@ -178,7 +178,7 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
     }
     textBytes += bytes;
     if (textBytes > MAX_DXF_TEXT_BYTES) {
-      throw new RenderError("E_LIMIT", `the text of the drawing is over the limit of ${MAX_DXF_TEXT_BYTES} bytes`, { line: entity.line });
+      throw new RenderError("E_LIMIT", `the text of the drawing is over the limit of ${MAX_DXF_TEXT_BYTES} bytes`, { limit: "unregistered", line: entity.line });
     }
   };
   const visible = (name: string): boolean => {
@@ -203,7 +203,7 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
       if (entity.kind === "INSERT") {
         const block = drawing.blocks.get(entity.block);
         if (block === undefined) continue;
-        if (depth >= MAX_DXF_DEPTH) throw new RenderError("E_LIMIT", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { line: entity.line });
+        if (depth >= MAX_DXF_DEPTH) throw new RenderError("E_LIMIT", `the inserts nest deeper than ${MAX_DXF_DEPTH} blocks`, { limit: "unregistered", line: entity.line });
         for (let row = 0; row < entity.rows; row += 1) {
           for (let column = 0; column < entity.columns; column += 1) {
             spend(1, entity.line);

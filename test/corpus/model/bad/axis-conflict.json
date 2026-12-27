@@ -1,0 +1,27 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [
+      {
+        "type": "core:axis",
+        "props": {
+          "name": "t",
+          "length": 3,
+          "symbol": "n"
+        }
+      }
+    ]
+  }
+}

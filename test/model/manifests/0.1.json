@@ -1,0 +1,2360 @@
+{
+  "part": "core",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "f001",
+      "name": "document.scieng",
+      "type": "header",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f002",
+      "name": "document.vocabularies",
+      "type": "bindings",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f003",
+      "name": "document.root",
+      "type": "element",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f004",
+      "name": "document.source",
+      "type": "source",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f005",
+      "name": "document.request",
+      "type": "map",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f006",
+      "name": "document.losses",
+      "type": "loss[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f007",
+      "name": "document.positionEncoding",
+      "type": "encoding",
+      "required": false,
+      "default": "utf16",
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f008",
+      "name": "header.version",
+      "type": "version",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f009",
+      "name": "header.minVersion",
+      "type": "version",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f010",
+      "name": "header.mustUnderstand",
+      "type": "feature[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f011",
+      "name": "binding.id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f012",
+      "name": "binding.version",
+      "type": "version",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f013",
+      "name": "binding.minVersion",
+      "type": "version",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f014",
+      "name": "binding.required",
+      "type": "bool",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f015",
+      "name": "binding.mustUnderstand",
+      "type": "feature[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f016",
+      "name": "source.type",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f017",
+      "name": "source.bytes",
+      "type": "count",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check1"
+      ]
+    },
+    {
+      "key": "f018",
+      "name": "source.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f019",
+      "name": "element.type",
+      "type": "word",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f020",
+      "name": "element.id",
+      "type": "id",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check3"
+      ]
+    },
+    {
+      "key": "f021",
+      "name": "element.key",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f022",
+      "name": "element.children",
+      "type": "element[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f023",
+      "name": "element.ends",
+      "type": "end[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f024",
+      "name": "element.levels",
+      "type": "level[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f025",
+      "name": "element.props",
+      "type": "map",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f026",
+      "name": "element.data",
+      "type": "map",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f027",
+      "name": "element.from",
+      "type": "link[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f028",
+      "name": "element.derived",
+      "type": "true|text[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f029",
+      "name": "element.position",
+      "type": "position",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f030",
+      "name": "element.basePoint",
+      "type": "number[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f031",
+      "name": "element.transform",
+      "type": "step[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f032",
+      "name": "element.repeat",
+      "type": "repeat[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f033",
+      "name": "element.recordChunks",
+      "type": "chunk[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f034",
+      "name": "level.name",
+      "type": "level-name",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f035",
+      "name": "level.node",
+      "type": "element",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f036",
+      "name": "level.origin",
+      "type": "origin",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f037",
+      "name": "level.view",
+      "type": "id",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check3"
+      ]
+    },
+    {
+      "key": "f038",
+      "name": "level.input",
+      "type": "link",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f039",
+      "name": "level.options",
+      "type": "map",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f040",
+      "name": "level.digest",
+      "type": "sha256",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f041",
+      "name": "end.role",
+      "type": "word",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f042",
+      "name": "end.ref",
+      "type": "ref",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check5"
+      ]
+    },
+    {
+      "key": "f043",
+      "name": "end.port",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f044",
+      "name": "end.path",
+      "type": "id[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f045",
+      "name": "end.props",
+      "type": "map",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f046",
+      "name": "ref.up",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f047",
+      "name": "ref.id",
+      "type": "id",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check3"
+      ]
+    },
+    {
+      "key": "f048",
+      "name": "link.id",
+      "type": "id",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check3"
+      ]
+    },
+    {
+      "key": "f049",
+      "name": "link.position",
+      "type": "position",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f050",
+      "name": "position.start",
+      "type": "point",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f051",
+      "name": "position.end",
+      "type": "point",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f052",
+      "name": "point.line",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f053",
+      "name": "point.column",
+      "type": "positive",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f054",
+      "name": "point.offset",
+      "type": "count",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check1"
+      ]
+    },
+    {
+      "key": "f055",
+      "name": "loss.code",
+      "type": "word",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f056",
+      "name": "loss.kind",
+      "type": "loss-kind",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f057",
+      "name": "loss.stage",
+      "type": "stage",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f058",
+      "name": "loss.level",
+      "type": "id",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check3"
+      ]
+    },
+    {
+      "key": "f059",
+      "name": "loss.detail",
+      "type": "json",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f060",
+      "name": "loss.count",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f061",
+      "name": "loss.path",
+      "type": "path",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f062",
+      "name": "loss.position",
+      "type": "position",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f063",
+      "name": "path.id",
+      "type": "id",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check3"
+      ]
+    },
+    {
+      "key": "f064",
+      "name": "path.pointer",
+      "type": "pointer",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f065",
+      "name": "array.dtype",
+      "type": "dtype",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f066",
+      "name": "array.shape",
+      "type": "count[]",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check4"
+      ]
+    },
+    {
+      "key": "f067",
+      "name": "array.dims",
+      "type": "id[]",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check4"
+      ]
+    },
+    {
+      "key": "f068",
+      "name": "array.values",
+      "type": "scalar[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check4"
+      ]
+    },
+    {
+      "key": "f069",
+      "name": "array.mask",
+      "type": "mask",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check4"
+      ]
+    },
+    {
+      "key": "f070",
+      "name": "array.chunks",
+      "type": "storage",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f071",
+      "name": "array.fill",
+      "type": "scalar",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f072",
+      "name": "array.unit",
+      "type": "unit",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f073",
+      "name": "array.unitText",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f074",
+      "name": "array.scale",
+      "type": "number",
+      "required": false,
+      "default": 1,
+      "formula": "offset + scale × stored",
+      "since": "0.1"
+    },
+    {
+      "key": "f075",
+      "name": "array.offset",
+      "type": "number|text",
+      "required": false,
+      "default": 0,
+      "formula": "offset + scale × stored",
+      "since": "0.1"
+    },
+    {
+      "key": "f076",
+      "name": "array.layout",
+      "type": "text",
+      "required": false,
+      "default": "dense",
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f077",
+      "name": "quantity.value",
+      "type": "number",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f078",
+      "name": "quantity.unit",
+      "type": "unit",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f079",
+      "name": "tick.unit",
+      "type": "unit",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f080",
+      "name": "tick.ratio",
+      "type": "positive[]",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f081",
+      "name": "opaque.language",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f082",
+      "name": "opaque.text",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f083",
+      "name": "step.type",
+      "type": "transform",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f084",
+      "name": "step.value",
+      "type": "number|number[]",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f085",
+      "name": "repeat.count",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f086",
+      "name": "repeat.frame",
+      "type": "word",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f087",
+      "name": "repeat.step",
+      "type": "number",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f088",
+      "name": "chunk.offset",
+      "type": "count",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check1"
+      ]
+    },
+    {
+      "key": "f089",
+      "name": "chunk.length",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f090",
+      "name": "chunk.decodedLength",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f091",
+      "name": "chunk.codecs",
+      "type": "codec[]",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f092",
+      "name": "chunk.checksum",
+      "type": "sha256",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f093",
+      "name": "chunk.endian",
+      "type": "endian",
+      "required": false,
+      "default": "little",
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f094",
+      "name": "column.record",
+      "type": "count",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check1"
+      ]
+    },
+    {
+      "key": "f095",
+      "name": "column.byteOffset",
+      "type": "count",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check1"
+      ]
+    },
+    {
+      "key": "f096",
+      "name": "column.byteStride",
+      "type": "positive",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check2"
+      ]
+    },
+    {
+      "key": "f097",
+      "name": "strings.offsets",
+      "type": "chunk",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f098",
+      "name": "strings.bytes",
+      "type": "chunk",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f099",
+      "name": "codec.name",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "f100",
+      "name": "source.range",
+      "type": "count[]",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v001",
+      "name": "int8",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v002",
+      "name": "uint8",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v003",
+      "name": "int16",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v004",
+      "name": "uint16",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v005",
+      "name": "int32",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v006",
+      "name": "uint32",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v007",
+      "name": "int64",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v008",
+      "name": "uint64",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v009",
+      "name": "float32",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v010",
+      "name": "float64",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v011",
+      "name": "string",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v012",
+      "name": "bool",
+      "type": "dtype",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v013",
+      "name": "__proto__",
+      "type": "reserved",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v014",
+      "name": "constructor",
+      "type": "reserved",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v015",
+      "name": "prototype",
+      "type": "reserved",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v016",
+      "name": "translate",
+      "type": "transform",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v017",
+      "name": "rotate",
+      "type": "transform",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v018",
+      "name": "scale",
+      "type": "transform",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v019",
+      "name": "matrix",
+      "type": "transform",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v020",
+      "name": "utf8",
+      "type": "encoding",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v021",
+      "name": "utf16",
+      "type": "encoding",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v022",
+      "name": "bytes",
+      "type": "encoding",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v023",
+      "name": "core:tick.unit",
+      "type": "feature",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v024",
+      "name": "read",
+      "type": "stage",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v025",
+      "name": "lower",
+      "type": "stage",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v026",
+      "name": "loss",
+      "type": "loss-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v027",
+      "name": "refusal",
+      "type": "loss-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v028",
+      "name": "approximation",
+      "type": "loss-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v029",
+      "name": "meaning",
+      "type": "level-name",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v030",
+      "name": "layout",
+      "type": "level-name",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v031",
+      "name": "drawing",
+      "type": "level-name",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v032",
+      "name": "source",
+      "type": "origin",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v033",
+      "name": "lowering",
+      "type": "origin",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v034",
+      "name": "little",
+      "type": "endian",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v035",
+      "name": "big",
+      "type": "endian",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v036",
+      "name": "deflate",
+      "type": "codec",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v037",
+      "name": "dense",
+      "type": "layout",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v038",
+      "name": "core:staleLevel",
+      "type": "loss-code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v039",
+      "name": "core:partialLayout",
+      "type": "loss-code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v040",
+      "name": "xor",
+      "type": "combinator",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v041",
+      "name": "together",
+      "type": "combinator",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v042",
+      "name": "implies",
+      "type": "combinator",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v043",
+      "name": "refKind",
+      "type": "combinator",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v058",
+      "name": "count",
+      "type": "combinator",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v059",
+      "name": "sameLength",
+      "type": "combinator",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v060",
+      "name": "type",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v061",
+      "name": "closedList",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v062",
+      "name": "closedSlot",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v063",
+      "name": "openSlot",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v064",
+      "name": "combinator",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v044",
+      "name": "range",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v045",
+      "name": "name",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v046",
+      "name": "count",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v047",
+      "name": "shape",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v048",
+      "name": "reference",
+      "type": "check-kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v049",
+      "name": "utc",
+      "type": "timescale",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v050",
+      "name": "tai",
+      "type": "timescale",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v051",
+      "name": "tt",
+      "type": "timescale",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v052",
+      "name": "gps",
+      "type": "timescale",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v053",
+      "name": "none",
+      "type": "timescale",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v054",
+      "name": "NaN",
+      "type": "number-text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v055",
+      "name": "Infinity",
+      "type": "number-text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v056",
+      "name": "-Infinity",
+      "type": "number-text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "v057",
+      "name": "-0",
+      "type": "number-text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "format1",
+      "name": "model",
+      "type": "format",
+      "required": false,
+      "default": "application/vnd.scieng.model+json",
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "format2",
+      "name": "scng",
+      "type": "format",
+      "required": false,
+      "default": "application/vnd.scieng.model",
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "rule1",
+      "name": "id",
+      "type": "vector",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "rule2",
+      "name": "expand",
+      "type": "vector",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "rule3",
+      "name": "digest",
+      "type": "vector",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "rule4",
+      "name": "number",
+      "type": "vector",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "rule5",
+      "name": "stringCharge",
+      "type": "bytes",
+      "required": false,
+      "default": 96,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "rule6",
+      "name": "validationOrder",
+      "type": "sequence",
+      "required": false,
+      "default": [
+        "scan",
+        "version",
+        "features",
+        "vocabularies",
+        "structure",
+        "links",
+        "limits",
+        "chunks"
+      ],
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-001",
+      "name": "core:comment",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-002",
+      "name": "core:comment.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-003",
+      "name": "core:axis",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-004",
+      "name": "core:axis.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-005",
+      "name": "core:axis.length",
+      "type": "int|text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-006",
+      "name": "core:axis.symbol",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-007",
+      "name": "core:axis.coordinates",
+      "type": "array",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-008",
+      "name": "core:axis.start",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-009",
+      "name": "core:axis.step",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-010",
+      "name": "core:axis.unit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-011",
+      "name": "core:axis.epoch",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-012",
+      "name": "core:axis.calendar",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-013",
+      "name": "core:axis.tick",
+      "type": "tick",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-014",
+      "name": "core:axis.units",
+      "type": "texts",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-015",
+      "name": "core:axis.scale",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-016",
+      "name": "core:axis.timescale",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-017",
+      "name": "core:table",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "core:axis",
+          "data:column"
+        ]
+      }
+    },
+    {
+      "key": "core-018",
+      "name": "core:table.rowAxis",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-019",
+      "name": "core:embed",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-020",
+      "name": "core:error",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-021",
+      "name": "core:error.code",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-022",
+      "name": "core:error.message",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-023",
+      "name": "core:unlowered",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-024",
+      "name": "core:view",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-025",
+      "name": "core:view.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-026",
+      "name": "core:view.target",
+      "type": "ref",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "checks": [
+        "check5"
+      ]
+    },
+    {
+      "key": "core-027",
+      "name": "core:opaque",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-028",
+      "name": "core:opaque.mediaType",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-029",
+      "name": "core:opaque.inputType",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-030",
+      "name": "core:opaque.text",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-031",
+      "name": "core:opaque.chunk",
+      "type": "chunk",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-032",
+      "name": "core:use",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "core-033",
+      "name": "core:use.color",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "core-034",
+      "name": "core:use.role.definition",
+      "type": "role",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "bound-001",
+      "name": "maxModelBytes",
+      "type": "limit",
+      "required": false,
+      "default": 67108864,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-002",
+      "name": "maxJsonValues",
+      "type": "limit",
+      "required": false,
+      "default": 8000000,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-003",
+      "name": "maxModelDepth",
+      "type": "limit",
+      "required": false,
+      "default": 288,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 1024
+      }
+    },
+    {
+      "key": "bound-004",
+      "name": "maxModelElements",
+      "type": "limit",
+      "required": false,
+      "default": 1000000,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-005",
+      "name": "maxStringBytes",
+      "type": "limit",
+      "required": false,
+      "default": 10485760,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-006",
+      "name": "maxEnds",
+      "type": "limit",
+      "required": false,
+      "default": 1024,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-007",
+      "name": "maxVocabularies",
+      "type": "limit",
+      "required": false,
+      "default": 64,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-008",
+      "name": "maxAxes",
+      "type": "limit",
+      "required": false,
+      "default": 1024,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-009",
+      "name": "maxArrayDim",
+      "type": "limit",
+      "required": false,
+      "default": 2147483647,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-010",
+      "name": "maxArrayElements",
+      "type": "limit",
+      "required": false,
+      "default": 2147483647,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-011",
+      "name": "maxArrayBytes",
+      "type": "limit",
+      "required": false,
+      "default": 536870912,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1048576,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-012",
+      "name": "maxChunks",
+      "type": "limit",
+      "required": false,
+      "default": 65536,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 16777216
+      }
+    },
+    {
+      "key": "bound-013",
+      "name": "maxInlineBytes",
+      "type": "limit",
+      "required": false,
+      "default": 1048576,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-014",
+      "name": "maxUseDepth",
+      "type": "limit",
+      "required": false,
+      "default": 16,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-015",
+      "name": "maxExpansion",
+      "type": "limit",
+      "required": false,
+      "default": 500000,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-016",
+      "name": "maxEmbeds",
+      "type": "limit",
+      "required": false,
+      "default": 64,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-017",
+      "name": "maxEmbedDepth",
+      "type": "limit",
+      "required": false,
+      "default": 4,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-018",
+      "name": "maxSourceBytes",
+      "type": "limit",
+      "required": false,
+      "default": 10485760,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-019",
+      "name": "maxReportErrors",
+      "type": "limit",
+      "required": false,
+      "default": 100,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-020",
+      "name": "maxWarnings",
+      "type": "limit",
+      "required": false,
+      "default": 100,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    {
+      "key": "bound-021",
+      "name": "maxJsonDepth",
+      "type": "fixed",
+      "required": false,
+      "default": 32768,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "bound-022",
+      "name": "maxArrayRank",
+      "type": "fixed",
+      "required": false,
+      "default": 32,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "bound-023",
+      "name": "maxFromLinks",
+      "type": "fixed",
+      "required": false,
+      "default": 16,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "check1",
+      "name": "count",
+      "type": "check",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "kind": "count",
+        "params": [
+          0,
+          9007199254740991
+        ],
+        "error": "E_INPUT"
+      },
+      "applies": [
+        "f017",
+        "f054",
+        "f088",
+        "f094",
+        "f095"
+      ]
+    },
+    {
+      "key": "check2",
+      "name": "count",
+      "type": "check",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "kind": "count",
+        "params": [
+          1,
+          9007199254740991
+        ],
+        "error": "E_INPUT"
+      },
+      "applies": [
+        "f046",
+        "f052",
+        "f053",
+        "f060",
+        "f085",
+        "f089",
+        "f090",
+        "f096"
+      ]
+    },
+    {
+      "key": "check3",
+      "name": "name",
+      "type": "check",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "kind": "name",
+        "params": "^[A-Za-z0-9_.:#%~/-]{1,1024}$",
+        "error": "E_INPUT"
+      },
+      "applies": [
+        "f020",
+        "f037",
+        "f047",
+        "f048",
+        "f058",
+        "f063"
+      ]
+    },
+    {
+      "key": "check4",
+      "name": "shape",
+      "type": "check",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "kind": "shape",
+        "params": {
+          "order": "C"
+        },
+        "error": "E_INPUT"
+      },
+      "applies": [
+        "f066",
+        "f067",
+        "f068",
+        "f069"
+      ]
+    },
+    {
+      "key": "check5",
+      "name": "reference",
+      "type": "check",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "kind": "reference",
+        "params": {
+          "scope": "local-or-ancestor"
+        },
+        "error": "E_INPUT"
+      },
+      "applies": [
+        "f042",
+        "core-026"
+      ]
+    }
+  ]
+}

@@ -166,7 +166,7 @@ describe("the check of a fits source", () => {
     expect((await check(small.subarray(0, 2880 + 12))).diagnostics).toEqual([{ code: "W_STAGE", severity: "warning", message: "the last unit does not fill its last block of 2880 bytes" }]);
   });
   test("a source over the size limit gives one E_LIMIT diagnostic, and a text source rejects", async () => {
-    expect((await check(small, { maxSourceBytes: 100 })).diagnostics).toEqual([{ code: "E_LIMIT", severity: "error", message: "source is 5760 bytes; the limit is 100" }]);
+    expect((await check(small, { maxSourceBytes: 100 })).diagnostics).toEqual([{ code: "E_LIMIT", limit: "maxSourceBytes", severity: "error", message: "source is 5760 bytes; the limit is 100" }]);
     expect((await rejectionOf(check("SIMPLE"))).code).toBe("E_INPUT");
   });
   test("a source of the other kind has no reader", async () => {

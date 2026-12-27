@@ -173,7 +173,7 @@
       "id": "st-1",
       "file": "src/tex/stage.ts",
       "test": "test/unit/tex-core-preload.test.ts",
-      "original": "  if (settings.texCoreError !== undefined) throw new RenderError(settings.texCoreError.code, settings.texCoreError.message);\n",
+      "original": "  if (settings.texCoreError !== undefined) throw copyError(settings.texCoreError, settings.texCoreError.message);\n",
       "replacement": "",
       "equivalent": null
     }

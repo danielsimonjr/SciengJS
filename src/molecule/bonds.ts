@@ -77,10 +77,10 @@ export function findBonds(atoms: readonly MoleculeAtom[]): BondSearch {
       }
     }
     if (comparisons > MAX_COMPARISONS_PER_ATOM * count) {
-      throw new RenderError("E_LIMIT", `the bond search made more than ${MAX_COMPARISONS_PER_ATOM} comparisons for each atom; the atoms are too dense`);
+      throw new RenderError("E_LIMIT", `the bond search made more than ${MAX_COMPARISONS_PER_ATOM} comparisons for each atom; the atoms are too dense`, { limit: "unregistered" });
     }
     if (bonds.length > MAX_BONDS_PER_ATOM * count) {
-      throw new RenderError("E_LIMIT", `the bond search found more than ${MAX_BONDS_PER_ATOM} bonds for each atom; the atoms are too dense`);
+      throw new RenderError("E_LIMIT", `the bond search found more than ${MAX_BONDS_PER_ATOM} bonds for each atom; the atoms are too dense`, { limit: "unregistered" });
     }
     const key = cx + size[0]! * (cy + size[1]! * cz);
     before[i] = head.get(key) ?? -1;

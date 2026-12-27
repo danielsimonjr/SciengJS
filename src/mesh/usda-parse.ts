@@ -5,7 +5,7 @@
  * composition arc rejects, and an asset path is counted only.
  */
 import { WarningKinds } from "../diagnostics.ts";
-import { RenderError, inputError, type RenderErrorCode } from "../errors.ts";
+import { RenderError, inputError, type ErrorLimit, stageError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { decodeUsdaString, nextToken, usdaScanner, type UsdaScanner, type UsdaToken } from "./usda-tokens.ts";
 
@@ -143,8 +143,8 @@ const MESH_ATTRIBUTES: readonly string[] = [
 const CLOSER: Readonly<Record<string, string>> = { "(": ")", "[": "]", "{": "}" };
 
 /** An error with the line and the column of a position. */
-function fault(code: RenderErrorCode, at: UsdaPosition, message: string): RenderError {
-  return code === "E_INPUT" ? inputError(at.line, message, at.column) : new RenderError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });
+function fault(code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, at: UsdaPosition, message: string): RenderError {
+  return code === "E_INPUT" ? inputError(at.line, message, at.column) : stageError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });
 }
 
 /** The E_INPUT error of a token that is not the expected one. */
@@ -246,7 +246,7 @@ function spend(p: Parser, kind: Budget): void {
   if (++p.used[kind] <= limit) return;
   const what = { points: "points", indices: "indexes", counts: "faces", colours: "colours" }[kind];
   const bound = kind === "counts" ? "the facet limit" : "three times the facet limit";
-  throw fault("E_LIMIT", peek(p), `the usda file has more than ${limit} ${what}; the limit is ${bound} of ${p.maxFacets}`);
+  throw fault("maxCadFacets", peek(p), `the usda file has more than ${limit} ${what}; the limit is ${bound} of ${p.maxFacets}`);
 }
 
 /**
@@ -352,7 +352,7 @@ function readAttribute(p: Parser, prim: UsdaPrim, name: string, at: UsdaToken): 
   } else if (name === "xformOpOrder") {
     const names: string[] = [];
     array(p, () => {
-      if (names.length === MAX_USDA_OPS) throw fault("E_LIMIT", peek(p), `xformOpOrder has more than ${MAX_USDA_OPS} names`);
+      if (names.length === MAX_USDA_OPS) throw fault("unregistered", peek(p), `xformOpOrder has more than ${MAX_USDA_OPS} names`);
       names.push(stringValue(p));
     });
     prim.opOrder = { names, ...here };

@@ -3,7 +3,7 @@
  * text before JSON.parse reads it. The walk of the parsed value checks each limit and each position before a
  * projection runs. A fault of a member has the path of the member in its message.
  */
-import { RenderError } from "../errors.ts";
+import { RenderError, stageError, type ErrorLimit } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 
 /** The most features of a source. */
@@ -70,8 +70,8 @@ interface ReadState {
 }
 
 /** A fault of the source. The message starts with the path of the member, when the fault has one. */
-function fault(code: "E_INPUT" | "E_UNSUPPORTED" | "E_LIMIT", path: string, message: string): RenderError {
-  return new RenderError(code, path === "" ? message : `${path}: ${message}`);
+function fault(code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, path: string, message: string): RenderError {
+  return stageError(code, path === "" ? message : `${path}: ${message}`);
 }
 
 /** The path of a member of the object at a path. */
@@ -122,7 +122,7 @@ function list(value: unknown, path: string): unknown[] {
 /** Adds the positions of one list to the count of the source, before the reader walks the list. */
 function countPositions(count: number, path: string, state: ReadState): void {
   state.positions += count;
-  if (state.positions > MAX_POSITIONS) throw fault("E_LIMIT", path, `the source has more than ${MAX_POSITIONS} positions`);
+  if (state.positions > MAX_POSITIONS) throw fault("unregistered", path, `the source has more than ${MAX_POSITIONS} positions`);
 }
 
 /** Reads one position into a flat list and widens the bounds of the source. */
@@ -145,7 +145,7 @@ function readPosition(value: unknown, path: string, out: number[], state: ReadSt
 function readLine(value: unknown, path: string, least: number, what: string, state: ReadState): number[] {
   const items = list(value, path);
   if (items.length > MAX_LINE_POSITIONS) {
-    throw fault("E_LIMIT", path, `a ring or a line has ${items.length} positions; the limit is ${MAX_LINE_POSITIONS}`);
+    throw fault("unregistered", path, `a ring or a line has ${items.length} positions; the limit is ${MAX_LINE_POSITIONS}`);
   }
   if (items.length < least) throw fault("E_INPUT", path, what);
   countPositions(items.length, path, state);
@@ -197,7 +197,7 @@ function readGeometry(value: unknown, path: string, level: number, state: ReadSt
   }
   refuseCrs(value, path);
   if (type === "GeometryCollection") {
-    if (level >= MAX_COLLECTION_NESTING) throw fault("E_LIMIT", path, `the GeometryCollection objects nest deeper than ${MAX_COLLECTION_NESTING} levels`);
+    if (level >= MAX_COLLECTION_NESTING) throw fault("unregistered", path, `the GeometryCollection objects nest deeper than ${MAX_COLLECTION_NESTING} levels`);
     const at = member(path, "geometries");
     if (!Array.isArray(value.geometries)) throw fault("E_INPUT", at, "the member must be a list of geometry objects");
     state.geometries.GeometryCollection += 1;
@@ -237,7 +237,7 @@ function readFeature(value: Record<string, unknown>, path: string, state: ReadSt
   const properties = value.properties ?? null;
   if (properties !== null && !isRecord(properties)) throw fault("E_INPUT", member(path, "properties"), "the member must be an object or null");
   if (properties !== null && Object.keys(properties).some((name) => name.length > MAX_PROPERTY_NAME_CHARS)) {
-    throw fault("E_LIMIT", member(path, "properties"), `a property name is longer than ${MAX_PROPERTY_NAME_CHARS} characters`);
+    throw fault("unregistered", member(path, "properties"), `a property name is longer than ${MAX_PROPERTY_NAME_CHARS} characters`);
   }
   const geometry = value.geometry;
   const shapes: GeoShape[] = [];
@@ -277,7 +277,7 @@ export function readGeoJson(source: string): GeoData {
     refuseCrs(parsed, "");
     const items = parsed.features;
     if (!Array.isArray(items)) throw fault("E_INPUT", "features", "the member must be a list of Feature objects");
-    if (items.length > MAX_FEATURES) throw fault("E_LIMIT", "features", `the source has ${items.length} features; the limit is ${MAX_FEATURES}`);
+    if (items.length > MAX_FEATURES) throw fault("unregistered", "features", `the source has ${items.length} features; the limit is ${MAX_FEATURES}`);
     items.forEach((item, index) => {
       const at = `features[${index}]`;
       if (!isRecord(item) || item.type !== "Feature") throw fault("E_INPUT", at, "a member of features must be an object of the type Feature");

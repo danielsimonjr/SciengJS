@@ -1,0 +1,108 @@
+{
+  "mutants": [
+    {
+      "id": "model-digest-1",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "target.setUint32(at,0x7fc00000,true)",
+      "replacement": "target.setUint32(at,0x7fc00000,false)",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-2",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "target.setBigUint64(at,0x7ff8000000000000n,true)",
+      "replacement": "target.setBigUint64(at,0x7ff8000000000000n,false)",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-3",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "if (!valid(i)) return",
+      "replacement": "if (false) return",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-4",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "item.origin === \"source\"",
+      "replacement": "item.origin === \"lowering\"",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-5",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "!scope.ids.has(String(value))",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-6",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "reference(scope,end.ref)",
+      "replacement": "void end.ref",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-7",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "out.scale ??= 1;",
+      "replacement": "out.scale ??= 2;",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-8",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "if (!skip.has(name))",
+      "replacement": "if (true)",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-9",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "inputLevel ?? root",
+      "replacement": "root",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-10",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "out.setUint16(at, Number(n), true)",
+      "replacement": "out.setUint16(at, Number(n), false)",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-11",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "out.setBigUint64(at, BigInt(n), true)",
+      "replacement": "out.setBigUint64(at, BigInt(n), false)",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-12",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "if (a.mask[i]) mask",
+      "replacement": "if (!a.mask[i]) mask",
+      "equivalent": null
+    },
+    {
+      "id": "model-digest-13",
+      "file": "src/model/digest.ts",
+      "test": "test/model/digest.test.ts",
+      "original": "if (mask) out.mask = digest(mask);",
+      "replacement": "if (mask) out.mask = null;",
+      "equivalent": null
+    }
+  ]
+}

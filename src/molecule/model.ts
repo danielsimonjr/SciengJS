@@ -80,7 +80,7 @@ export function lineReader(source: string): LineReader {
       line += 1;
       const stop = end > at && source.charCodeAt(end - 1) === 13 ? end - 1 : end;
       if (stop - at > MAX_LINE_CHARS) {
-        throw new RenderError("E_LIMIT", `line ${line} has more than ${MAX_LINE_CHARS} characters`, { line });
+        throw new RenderError("E_LIMIT", `line ${line} has more than ${MAX_LINE_CHARS} characters`, { limit: "unregistered", line });
       }
       const text = source.slice(at, stop);
       at = end + 1;
@@ -104,7 +104,7 @@ export function readCoordinate(text: string, axis: string, line: number): number
   const value = parseDecimal(text);
   if (value === undefined) throw inputError(line, `the ${axis} value "${text}" is not a decimal number`);
   if (Math.abs(value) > MAX_COORDINATE) {
-    throw new RenderError("E_LIMIT", `line ${line}: the ${axis} value ${text} is over the limit of ${MAX_COORDINATE}`, { line });
+    throw new RenderError("E_LIMIT", `line ${line}: the ${axis} value ${text} is over the limit of ${MAX_COORDINATE}`, { limit: "unregistered", line });
   }
   return value;
 }
@@ -117,7 +117,7 @@ export function cutText(text: string): string {
 /** Rejects an atom count over the limit with E_LIMIT. */
 export function checkAtomCount(count: number, line: number): void {
   if (count > MAX_ATOMS) {
-    throw new RenderError("E_LIMIT", `line ${line}: the source has more than ${MAX_ATOMS} atoms`, { line });
+    throw new RenderError("E_LIMIT", `line ${line}: the source has more than ${MAX_ATOMS} atoms`, { limit: "unregistered", line });
   }
 }
 

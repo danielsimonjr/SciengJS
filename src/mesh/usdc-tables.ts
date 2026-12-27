@@ -12,7 +12,7 @@ export function unsupported(reason: string): never {
 
 /** Applies a limit before a copy or a loop. */
 export function cap(n: number, max: number, label: string): number {
-  if (!Number.isSafeInteger(n) || n < 0 || n > max) throw new RenderError("E_LIMIT", `usdc: ${label} exceeds the limit of ${max}`);
+  if (!Number.isSafeInteger(n) || n < 0 || n > max) throw new RenderError("E_LIMIT", `usdc: ${label} exceeds the limit of ${max}`, { limit: "unregistered" });
   return n;
 }
 

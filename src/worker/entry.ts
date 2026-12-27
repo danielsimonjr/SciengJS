@@ -33,12 +33,12 @@ async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerM
     };
   } catch (err) {
     if (wasm?.tripped()) {
-      return { ok: false, code: "E_LIMIT", message: `render exceeded the WebAssembly memory limit of ${wasm.limitMb} MB` };
+      return { ok: false, code: "E_LIMIT", limit: "maxMemoryMb", message: `render exceeded the WebAssembly memory limit of ${wasm.limitMb} MB` };
     }
     const overflow = stackOverflowError(err);
-    if (overflow !== undefined) return { ok: false, code: overflow.code, message: overflow.message };
+    if (overflow !== undefined) return { ok: false, code: overflow.code, limit: overflow.limit, message: overflow.message };
     if (isRenderError(err)) {
-      return { ok: false, code: err.code, message: err.message, line: err.line, column: err.column };
+      return { ok: false, code: err.code, limit: err.limit, message: err.message, line: err.line, column: err.column };
     }
     return { ok: false, code: "E_INTERNAL", message: describeThrown(err) };
   }

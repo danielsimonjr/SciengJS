@@ -1,0 +1,172 @@
+[
+  {
+    "input": {
+      "type": "test:group",
+      "children": [
+        {
+          "type": "test:node",
+          "id": "outside"
+        },
+        {
+          "type": "test:block",
+          "id": "a",
+          "children": [
+            {
+              "type": "test:node",
+              "id": "one"
+            },
+            {
+              "type": "test:node",
+              "id": "two",
+              "props": {
+                "target": "one"
+              }
+            },
+            {
+              "type": "test:node",
+              "id": "three",
+              "props": {
+                "target": "outside"
+              }
+            }
+          ]
+        },
+        {
+          "type": "test:block",
+          "id": "b",
+          "children": [
+            {
+              "type": "core:use",
+              "ends": [
+                {
+                  "ref": "a",
+                  "role": "definition"
+                }
+              ],
+              "repeat": [
+                {
+                  "count": 2,
+                  "step": 2,
+                  "frame": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "core:use",
+          "ends": [
+            {
+              "ref": "b",
+              "role": "definition"
+            }
+          ],
+          "repeat": [
+            {
+              "count": 2,
+              "step": 10,
+              "frame": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "definition": "b",
+        "x": 0,
+        "links": []
+      },
+      {
+        "definition": "a",
+        "x": 0,
+        "links": [
+          "internal",
+          "outside"
+        ]
+      },
+      {
+        "definition": "a",
+        "x": 2,
+        "links": [
+          "internal",
+          "outside"
+        ]
+      },
+      {
+        "definition": "b",
+        "x": 10,
+        "links": []
+      },
+      {
+        "definition": "a",
+        "x": 10,
+        "links": [
+          "internal",
+          "outside"
+        ]
+      },
+      {
+        "definition": "a",
+        "x": 12,
+        "links": [
+          "internal",
+          "outside"
+        ]
+      }
+    ]
+  },
+  {
+    "input": {
+      "type": "test:group",
+      "children": [
+        {
+          "type": "test:block",
+          "id": "d",
+          "children": [
+            {
+              "type": "test:node",
+              "id": "a"
+            }
+          ],
+          "basePoint": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "core:use",
+          "ends": [
+            {
+              "ref": "d",
+              "role": "definition"
+            }
+          ],
+          "transform": [
+            {
+              "type": "translate",
+              "value": [
+                3,
+                0
+              ]
+            },
+            {
+              "type": "scale",
+              "value": [
+                4,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "definition": "d",
+        "x": 4,
+        "links": []
+      }
+    ]
+  }
+]

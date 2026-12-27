@@ -1,0 +1,22 @@
+[
+  {
+    "id": "chart-good",
+    "path": "good.json",
+    "entry": "chart:figure",
+    "results": {
+      "stored": "sha256:abbbf10b2a67cd54c4d443b99932e4fce98efa3cccb06d3c8888ab38da14439e",
+      "model": "sha256:abbbf10b2a67cd54c4d443b99932e4fce98efa3cccb06d3c8888ab38da14439e",
+      "values": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expand": "sha256:c5e401826d0fa5a37176a11e61695067a25c5687808962490e1a6f7411c86fde",
+      "digest": "sha256:0a9d0d89abd9be37ffb2e8f0b0f27663d9147d0fdb2e7c13f6dd7151168290b9"
+    }
+  },
+  {
+    "id": "chart-bad",
+    "path": "bad.json",
+    "entry": "chart:figure",
+    "rule": "closed-property",
+    "error": "E_INPUT",
+    "reserved": []
+  }
+]

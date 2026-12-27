@@ -159,7 +159,7 @@ export function nextToken(scan: UsdaScanner): UsdaToken {
   };
   if (at >= text.length) return token("end", "", at);
   if (scan.tokens >= scan.maxTokens) {
-    throw new RenderError("E_LIMIT", `line ${line}: the usda file has more than ${scan.maxTokens} tokens`, { line, column });
+    throw new RenderError("E_LIMIT", `line ${line}: the usda file has more than ${scan.maxTokens} tokens`, { limit: "unregistered", line, column });
   }
   scan.tokens++;
   const fail = (message: string): RenderError => inputError(line, message, column);

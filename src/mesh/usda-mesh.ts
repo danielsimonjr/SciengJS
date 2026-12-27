@@ -3,7 +3,7 @@
  * mesh form of the STEP reader: millimetres with the Z axis up. The reader applies the transform ops, makes a fan of
  * triangles from each face, and reads the display colour. It opens no file and makes no network request.
  */
-import { RenderError, inputError } from "../errors.ts";
+import { RenderError, inputError, stageError, type ErrorLimit } from "../errors.ts";
 import { MESH_NAME_MAX, type CadFace, type CadMesh } from "./read.ts";
 import { parseUsda, type UsdaLayer, type UsdaMesh, type UsdaPosition, type UsdaPrim } from "./usda-parse.ts";
 
@@ -91,8 +91,8 @@ function opMatrix(type: string, values: readonly number[]): Matrix {
 }
 
 /** An error with the line and the column of a position. */
-function fault(code: "E_INPUT" | "E_UNSUPPORTED" | "E_LIMIT", at: UsdaPosition, message: string): RenderError {
-  return code === "E_INPUT" ? inputError(at.line, message, at.column) : new RenderError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });
+function fault(code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, at: UsdaPosition, message: string): RenderError {
+  return code === "E_INPUT" ? inputError(at.line, message, at.column) : stageError(code, `line ${at.line}: ${message}`, { line: at.line, column: at.column });
 }
 
 /**
@@ -225,7 +225,7 @@ function buildMesh(prim: UsdaPrim, mesh: UsdaMesh, world: Matrix, parentName: st
   }
   const triangles = sum - 2 * counts.values.length;
   totals.triangles += triangles;
-  if (totals.triangles > totals.maxFacets) throw fault("E_LIMIT", counts, `the usda file has more than ${totals.maxFacets} triangles`);
+  if (totals.triangles > totals.maxFacets) throw fault("maxCadFacets", counts, `the usda file has more than ${totals.maxFacets} triangles`);
   const faces = faceGroups(mesh, counts.values, triangles, totals);
 
   const positions = new Float32Array(points.length);

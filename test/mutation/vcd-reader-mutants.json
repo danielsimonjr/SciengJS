@@ -708,16 +708,16 @@
       "id": "vr-89",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "variable.size < 1 ? \"E_INPUT\" : \"E_LIMIT\", message, { line: variable.line }",
-      "replacement": "variable.size < 1 ? \"E_LIMIT\" : \"E_INPUT\", message, { line: variable.line }",
+      "original": "variable.size < 1 ? \"E_INPUT\" : \"unregistered\", message, { line: variable.line }",
+      "replacement": "variable.size < 1 ? \"unregistered\" : \"E_INPUT\", message, { line: variable.line }",
       "equivalent": null
     },
     {
       "id": "vr-90",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "variable.size < 1 ? \"E_INPUT\" : \"E_LIMIT\", message, { line: variable.line }",
-      "replacement": "variable.size < 1 ? \"E_INPUT\" : \"E_LIMIT\", message, {}",
+      "original": "variable.size < 1 ? \"E_INPUT\" : \"unregistered\", message, { line: variable.line }",
+      "replacement": "variable.size < 1 ? \"E_INPUT\" : \"unregistered\", message, {}",
       "equivalent": null
     },
     {

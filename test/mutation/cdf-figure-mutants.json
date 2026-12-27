@@ -172,8 +172,8 @@
       "id": "cf-22",
       "file": "src/cdf/figure.ts",
       "test": "test/unit/cdf-figure.test.ts",
-      "original": "if (variable.records > MAX_CDF_PLOT_RECORDS) throw new RenderError(\"E_LIMIT\", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`);",
-      "replacement": "if (variable.records >= MAX_CDF_PLOT_RECORDS) throw new RenderError(\"E_LIMIT\", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`);",
+      "original": "if (variable.records > MAX_CDF_PLOT_RECORDS) throw new RenderError(\"E_LIMIT\", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`, { limit: \"unregistered\" });",
+      "replacement": "if (variable.records >= MAX_CDF_PLOT_RECORDS) throw new RenderError(\"E_LIMIT\", `the variable ${name} has ${variable.records} records; the limit of a figure is ${MAX_CDF_PLOT_RECORDS}`, { limit: \"unregistered\" });",
       "equivalent": null
     },
     {
@@ -764,8 +764,8 @@
       "id": "cf-96",
       "file": "src/cdf/figure.ts",
       "test": "test/unit/cdf-figure.test.ts",
-      "original": "if (traces > MAX_CDF_TRACES) throw new RenderError(\"E_LIMIT\", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`);",
-      "replacement": "if (traces >= MAX_CDF_TRACES) throw new RenderError(\"E_LIMIT\", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`);",
+      "original": "if (traces > MAX_CDF_TRACES) throw new RenderError(\"E_LIMIT\", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`, { limit: \"unregistered\" });",
+      "replacement": "if (traces >= MAX_CDF_TRACES) throw new RenderError(\"E_LIMIT\", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`, { limit: \"unregistered\" });",
       "equivalent": null
     },
     {

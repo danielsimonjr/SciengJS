@@ -47,7 +47,7 @@ function layout(unit: FitsUnit) {
   const grid = axes.map((axis, i) => Math.ceil(axis / shape[i]!));
   const table = describeTable(unit);
   if (grid.reduce((a, b) => a * b, 1) !== table.rows) invalid("row count");
-  if (table.rows > MAX_ROWS) throw new RenderError("E_LIMIT", "too many FITS tile rows");
+  if (table.rows > MAX_ROWS) throw new RenderError("E_LIMIT", "too many FITS tile rows", { limit: "unregistered" });
   const heap = numberOf(unit, "THEAP", table.rowBytes * table.rows);
   if (!Number.isSafeInteger(heap) || heap < table.rowBytes * table.rows || heap > unit.dataBytes) invalid("heap start");
   const columns = new Map<string, FitsColumn>();
@@ -90,7 +90,7 @@ function layout(unit: FitsUnit) {
   }
   const maxSamples = shape.reduce((a, b) => a * b, 1);
   const tileBytes = maxSamples * Math.max(bytes, Math.abs(bitpix) / 8, method === "RICE_1" ? 4 : 1);
-  if (tileBytes > MAX_TILE_BYTES) throw new RenderError("E_LIMIT", "FITS tile exceeds the decoded size limit");
+  if (tileBytes > MAX_TILE_BYTES) throw new RenderError("E_LIMIT", "FITS tile exceeds the decoded size limit", { limit: "unregistered" });
   const bscale = numberOf(unit, "BSCALE", 1);
   const bzero = numberOf(unit, "BZERO", 0);
   if (bscale === 0) invalid("BSCALE");
@@ -195,7 +195,7 @@ export function readTiles(bytes: Uint8Array, unit: FitsUnit, plane: number, gett
   const [width, height, depth = 1] = l.axes as [number, number, number?];
   const [tw, th, td = 1] = l.shape as [number, number, number?];
   const [nx, ny] = l.grid as [number, number];
-  if (width > 65535 || height > 65535 || width * height > 67108864) throw new RenderError("E_LIMIT", "FITS tile image exceeds the pixel limit");
+  if (width > 65535 || height > 65535 || width * height > 67108864) throw new RenderError("E_LIMIT", "FITS tile image exceeds the pixel limit", { limit: "unregistered" });
   const values = new Float64Array(width * height);
   const z = Math.floor((plane - 1) / td);
   let blank = 0;

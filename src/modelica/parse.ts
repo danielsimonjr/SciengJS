@@ -226,7 +226,7 @@ export function parseModelica(source: string, maxTokens: number = MAX_MODELICA_T
     return text;
   };
   const pathError = (token: Token): RenderError =>
-    new RenderError("E_LIMIT", `a name is longer than ${MAX_MODELICA_PATH} characters`, { line: token.line, column: token.column });
+    new RenderError("E_LIMIT", `a name is longer than ${MAX_MODELICA_PATH} characters`, { limit: "unregistered", line: token.line, column: token.column });
   /** Reads a description: a string, or strings that `+` joins. */
   const description = (): string | undefined => {
     const t = tokens[pos];

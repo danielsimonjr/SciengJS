@@ -4,7 +4,7 @@
  * two formats are the same.
  */
 import { WarningKinds } from "../diagnostics.ts";
-import { RenderError } from "../errors.ts";
+import { stageError, type ErrorLimit } from "../errors.ts";
 import { shownName, xmlLines, xmlPosition, type XmlElement } from "../xml/strict.ts";
 
 /** The most nodes of one file, with the nodes of each nested graph. */
@@ -116,9 +116,9 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
   const pending: PendingEdge[] = [];
   const ignored = new WarningKinds<{ element: XmlElement; count: number }>();
 
-  const reject = (code: "E_INPUT" | "E_LIMIT", element: XmlElement, message: string): never => {
+  const reject = (code: "E_INPUT" | ErrorLimit, element: XmlElement, message: string): never => {
     const position = xmlPosition(source, element.offset);
-    throw new RenderError(code, `line ${position.line}: ${message}`, position);
+    throw stageError(code, `line ${position.line}: ${message}`, position);
   };
   const fail = (element: XmlElement, message: string): never => reject("E_INPUT", element, message);
 
@@ -130,7 +130,7 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
       const title = name ?? id;
       if (target.names.has(title)) fail(element, `the name "${shownName(title)}" is on two ${target.what} attributes`);
       if (target.byId.size >= MAX_NETWORK_ATTRIBUTES) {
-        reject("E_LIMIT", element, `the file declares more than ${MAX_NETWORK_ATTRIBUTES} ${target.what} attributes`);
+        reject("unregistered", element, `the file declares more than ${MAX_NETWORK_ATTRIBUTES} ${target.what} attributes`);
       }
       target.names.add(title);
       target.byId.set(id, fallback === undefined ? { name: title } : { name: title, default: fallback });
@@ -138,7 +138,7 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
     node(element, id) {
       if (id === undefined) return fail(element, "the node has no id");
       if (keys.has(id)) fail(element, `the id "${shownName(id)}" is on two nodes`);
-      if (keys.size >= MAX_NETWORK_NODES) reject("E_LIMIT", element, `the file holds more than ${MAX_NETWORK_NODES} nodes`);
+      if (keys.size >= MAX_NETWORK_NODES) reject("unregistered", element, `the file holds more than ${MAX_NETWORK_NODES} nodes`);
       const node: NetworkNode = { key: keys.size, id, attributes: new Map(), line: 0 };
       keys.set(id, node.key);
       placed.push({ element, item: node });
@@ -147,7 +147,7 @@ export function networkBuilder(format: NetworkFormat, source: string, warnings: 
     edge(element, source, target, direction, attributes) {
       if (source === undefined) return fail(element, "the edge has no source");
       if (target === undefined) return fail(element, "the edge has no target");
-      if (pending.length >= MAX_NETWORK_EDGES) reject("E_LIMIT", element, `the file holds more than ${MAX_NETWORK_EDGES} edges`);
+      if (pending.length >= MAX_NETWORK_EDGES) reject("unregistered", element, `the file holds more than ${MAX_NETWORK_EDGES} edges`);
       const edge: NetworkEdge = { source: 0, target: 0, direction, attributes, line: 0 };
       pending.push({ element, source, target, edge });
       placed.push({ element, item: edge });

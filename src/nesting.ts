@@ -14,7 +14,7 @@ export const MAX_NESTING = 256;
  */
 export function nestingError(what: string, line?: number, column?: number, bound: number = MAX_NESTING): RenderError {
   const position = line === undefined ? {} : column === undefined ? { line } : { line, column };
-  return new RenderError("E_LIMIT", `the ${what} nests deeper than ${bound} levels`, position);
+  return new RenderError("E_LIMIT", `the ${what} nests deeper than ${bound} levels`, { ...position, limit: bound === MAX_NESTING ? "maxNesting" : "unregistered" });
 }
 
 /** The text of the RangeError that V8 and JavaScriptCore throw when the call stack is full. */
@@ -26,7 +26,7 @@ const STACK_OVERFLOW = /Maximum call stack size exceeded/;
  */
 export function stackOverflowError(err: unknown): RenderError | undefined {
   if (err instanceof RangeError && STACK_OVERFLOW.test(err.message)) {
-    return new RenderError("E_LIMIT", "the source nests too deep for the call stack");
+    return new RenderError("E_LIMIT", "the source nests too deep for the call stack", { limit: "unregistered" });
   }
   return undefined;
 }

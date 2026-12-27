@@ -5,7 +5,7 @@
     { "id": "wl-3", "file": "src/worker/wasm-limit.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    memories.add(this);\n", "replacement": "", "equivalent": null },
     { "id": "wl-4", "file": "src/worker/wasm-limit.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "      refused = true;\n", "replacement": "", "equivalent": null },
     { "id": "wl-5", "file": "src/worker/entry.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "    if (wasm?.tripped()) {", "replacement": "    if (false) {", "equivalent": null },
-    { "id": "wl-6", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "{ ...job, jobDir, maxMemoryMb: limits.maxMemoryMb }", "replacement": "{ ...job, jobDir }", "equivalent": null },
+    { "id": "wl-6", "file": "src/worker/run.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "{ ...job, request, jobDir, maxMemoryMb: limits.maxMemoryMb }", "replacement": "{ ...job, request, jobDir }", "equivalent": null },
     { "id": "wl-7", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "        if (open.includes(field)) return \"[cycle]\";\n", "replacement": "", "equivalent": null },
     { "id": "wl-8", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "      if (typeof field === \"bigint\") return field.toString();\n", "replacement": "", "equivalent": null },
     { "id": "wl-9", "file": "src/worker/thrown.ts", "test": "test/unit/worker-wasm-limit.test.ts", "original": "  if (value instanceof Error) return value.message !== \"\" ? value.message : value.name;", "replacement": "  if (value instanceof Error) return value.message;", "equivalent": null },

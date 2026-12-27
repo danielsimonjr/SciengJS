@@ -4,7 +4,7 @@
  * other part, so a texture or a thumbnail is never inflated. Each XML part goes through the strict XML reader. The
  * model reader is `threemf-model.ts`, and the ZIP reader is `unzip.ts`.
  */
-import { RenderError } from "../errors.ts";
+import { RenderError, copyError } from "../errors.ts";
 import { readXml, xmlAttribute, type XmlElement } from "../xml/strict.ts";
 import type { MeshFile } from "./read.ts";
 import { MAX_3MF_COPIES, read3mfModel } from "./threemf-model.ts";
@@ -69,7 +69,7 @@ export function read3mf(bytes: Uint8Array, maxFacets: number, limits: ThreeMfLim
     try {
       root = readXml(text).root;
     } catch (error) {
-      if (error instanceof RenderError) throw new RenderError(error.code, `the part ${name} of the 3mf file: ${error.message}`);
+      if (error instanceof RenderError) throw copyError(error, `the part ${name} of the 3mf file: ${error.message}`);
       throw error;
     }
     if (root.local !== local || root.namespace !== namespace) {

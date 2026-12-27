@@ -1,0 +1,228 @@
+{
+  "part": "draw",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "draw-001",
+      "name": "draw:drawing",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "children": [
+          "data:axis",
+          "draw:layer",
+          "draw:block",
+          "draw:group",
+          "draw:line",
+          "core:use"
+        ]
+      }
+    },
+    {
+      "key": "draw-002",
+      "name": "draw:drawing.unit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-003",
+      "name": "draw:drawing.extents",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-004",
+      "name": "draw:drawing.bounds",
+      "type": "array:float64",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-005",
+      "name": "draw:drawing.entityCounts",
+      "type": "array:int32",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-006",
+      "name": "draw:drawing.skippedCounts",
+      "type": "array:int32",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-007",
+      "name": "draw:layer",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "draw-008",
+      "name": "draw:layer.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-009",
+      "name": "draw:layer.visible",
+      "type": "bool",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-010",
+      "name": "draw:layer.entityCount",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-011",
+      "name": "draw:block",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "definition": true,
+        "children": [
+          "draw:line",
+          "draw:block",
+          "draw:group",
+          "core:use"
+        ]
+      }
+    },
+    {
+      "key": "draw-012",
+      "name": "draw:block.name",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-013",
+      "name": "draw:block.entityCount",
+      "type": "int",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-014",
+      "name": "draw:group",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "definition": true,
+        "children": [
+          "draw:line",
+          "draw:group",
+          "core:use"
+        ]
+      }
+    },
+    {
+      "key": "draw-015",
+      "name": "draw:line",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {
+        "byUse": [
+          "color"
+        ]
+      }
+    },
+    {
+      "key": "draw-016",
+      "name": "draw:line.x1",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-017",
+      "name": "draw:line.y1",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-018",
+      "name": "draw:line.x2",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-019",
+      "name": "draw:line.y2",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-020",
+      "name": "draw:line.color",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "draw-021",
+      "name": "draw.data.direction",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

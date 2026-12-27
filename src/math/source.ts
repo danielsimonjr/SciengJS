@@ -9,7 +9,7 @@ import type { WorkerJob } from "../worker/protocol.ts";
  */
 export function checkMathChars(source: string, maxMathChars: number): void {
   if (source.length > maxMathChars) {
-    throw new RenderError("E_LIMIT", `the math source holds ${source.length} characters; the limit is ${maxMathChars} (maxMathChars)`);
+    throw new RenderError("E_LIMIT", `the math source holds ${source.length} characters; the limit is ${maxMathChars} (maxMathChars)`, { limit: "maxMathChars" });
   }
 }
 

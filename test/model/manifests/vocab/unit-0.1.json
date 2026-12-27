@@ -1,0 +1,349 @@
+{
+  "part": "unit",
+  "version": "0.1",
+  "entries": [
+    {
+      "key": "unit-001",
+      "name": "unit:frame",
+      "type": "kind",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1",
+      "facts": {}
+    },
+    {
+      "key": "unit-002",
+      "name": "unit:frame.length",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-003",
+      "name": "unit:frame.angle",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-004",
+      "name": "unit:frame.time",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-005",
+      "name": "unit.code.1",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-006",
+      "name": "unit.code.m",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-007",
+      "name": "unit.code.cm",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-008",
+      "name": "unit.code.mm",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-009",
+      "name": "unit.code.km",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-010",
+      "name": "unit.code.um",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-011",
+      "name": "unit.code.nm",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-012",
+      "name": "unit.code.mm2",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-013",
+      "name": "unit.code.mm3",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-014",
+      "name": "unit.code.angstrom",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-015",
+      "name": "unit.code.rad",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-016",
+      "name": "unit.code.deg",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-017",
+      "name": "unit.code.s",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-018",
+      "name": "unit.code.ms",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-019",
+      "name": "unit.code.us",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-020",
+      "name": "unit.code.ns",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-021",
+      "name": "unit.code.ps",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-022",
+      "name": "unit.code.fs",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-023",
+      "name": "unit.code.Hz",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-024",
+      "name": "unit.code.kHz",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-025",
+      "name": "unit.code.MHz",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-026",
+      "name": "unit.code.GHz",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-027",
+      "name": "unit.code.dB",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-028",
+      "name": "unit.code.V",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-029",
+      "name": "unit.code.A",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-030",
+      "name": "unit.code.K",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-031",
+      "name": "unit.code.px",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-032",
+      "name": "unit.code.pt",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-033",
+      "name": "unit.code.in",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-034",
+      "name": "unit.code.ft",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-035",
+      "name": "unit.code.kg",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-036",
+      "name": "unit.code.g",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-037",
+      "name": "unit.code.mol",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    },
+    {
+      "key": "unit-038",
+      "name": "unit.code.%",
+      "type": "code",
+      "required": false,
+      "default": null,
+      "formula": null,
+      "since": "0.1"
+    }
+  ]
+}

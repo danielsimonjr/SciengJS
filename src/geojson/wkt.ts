@@ -3,7 +3,7 @@
  * text and keeps no list of tokens. Each fault has the line and the column of its token. The result is the model of
  * the GeoJSON reader, so the map stage draws it with no change.
  */
-import { RenderError } from "../errors.ts";
+import { stageError, type ErrorLimit } from "../errors.ts";
 import { count } from "../scan-work.ts";
 import { shownName } from "../xml/strict.ts";
 import { addPosition, addSpan, finishMap, newCounts, rangeMessage } from "./collect.ts";
@@ -60,11 +60,11 @@ export function readWkt(source: string): GeoData {
   /** The line of the token before the current token. */
   let lineBefore = 0;
 
-  const failAt = (code: "E_INPUT" | "E_UNSUPPORTED" | "E_LIMIT", atLine: number, atColumn: number, message: string): never => {
-    throw new RenderError(code, `line ${atLine}, column ${atColumn}: ${message}`, { line: atLine, column: atColumn });
+  const failAt = (code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit, atLine: number, atColumn: number, message: string): never => {
+    throw stageError(code, `line ${atLine}, column ${atColumn}: ${message}`, { line: atLine, column: atColumn });
   };
   /** Rejects at the current token. */
-  const fail = (message: string, code: "E_INPUT" | "E_UNSUPPORTED" | "E_LIMIT" = "E_INPUT"): never => failAt(code, tokenLine, tokenColumn, message);
+  const fail = (message: string, code: "E_INPUT" | "E_UNSUPPORTED" | ErrorLimit = "E_INPUT"): never => failAt(code, tokenLine, tokenColumn, message);
   /** The current token, for a message. */
   const found = (): string => (kind === "end" ? "the end of the source" : `"${shownName(text)}"`);
   const need = (what: string): never => fail(`${what} is necessary here, and the source has ${found()}`);
@@ -102,7 +102,7 @@ export function readWkt(source: string): GeoData {
       while (at < end) {
         const part = source.charCodeAt(at);
         if (!isLetter(part) && !startsNumber(part)) break;
-        if (at - start >= MAX_WKT_NUMBER_CHARS) fail(`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`, "E_LIMIT");
+        if (at - start >= MAX_WKT_NUMBER_CHARS) fail(`a number is longer than ${MAX_WKT_NUMBER_CHARS} characters`, "unregistered");
         at += 1;
       }
       kind = "number";
@@ -138,7 +138,7 @@ export function readWkt(source: string): GeoData {
     const range = rangeMessage(lon, lat);
     if (range !== undefined) failAt("E_INPUT", atLine, atColumn, range);
     counts.positions += 1;
-    if (counts.positions > MAX_POSITIONS) failAt("E_LIMIT", atLine, atColumn, `the source has more than ${MAX_POSITIONS} positions`);
+    if (counts.positions > MAX_POSITIONS) failAt("unregistered", atLine, atColumn, `the source has more than ${MAX_POSITIONS} positions`);
     addPosition(counts, lon, lat, out);
   };
 
@@ -161,7 +161,7 @@ export function readWkt(source: string): GeoData {
     const atColumn = tokenColumn;
     const flat: number[] = [];
     list(() => {
-      if (flat.length >= 2 * MAX_LINE_POSITIONS) fail(`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`, "E_LIMIT");
+      if (flat.length >= 2 * MAX_LINE_POSITIONS) fail(`a ring or a line has more than ${MAX_LINE_POSITIONS} positions`, "unregistered");
       position(size, flat);
     });
     if (flat.length < 2 * least) failAt("E_INPUT", atLine, atColumn, what);
@@ -220,7 +220,7 @@ export function readWkt(source: string): GeoData {
     const type = KEYWORDS[name];
     if (type === undefined) return fail(`the word "${shownName(text)}" is not a geometry keyword of WKT`);
     if (type === "GeometryCollection" && level >= MAX_COLLECTION_NESTING) {
-      fail(`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`, "E_LIMIT");
+      fail(`the GEOMETRYCOLLECTION geometries nest deeper than ${MAX_COLLECTION_NESTING} levels`, "unregistered");
     }
     next();
     if (size === 0 && kind === "word") {
@@ -282,7 +282,7 @@ export function readWkt(source: string): GeoData {
   while (kind !== "end") {
     if (kind !== "word") need("a geometry keyword");
     if (features.length > 0 && tokenLine === lineBefore) fail("a geometry must start on a new line");
-    if (features.length >= MAX_FEATURES) fail(`the source has more than ${MAX_FEATURES} geometries`, "E_LIMIT");
+    if (features.length >= MAX_FEATURES) fail(`the source has more than ${MAX_FEATURES} geometries`, "unregistered");
     if (text.toUpperCase() === "SRID") srid();
     const shapes: GeoShape[] = [];
     geometry(0, shapes);

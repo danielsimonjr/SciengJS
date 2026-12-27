@@ -1,4 +1,4 @@
-import { isRenderError, RenderError, type RenderErrorCode } from "../errors.ts";
+import { isRenderError, RenderError, type RenderErrorCode, type ErrorLimit } from "../errors.ts";
 import type { DxfGroup } from "./reader.ts";
 
 /** The 22 bytes that identify a binary DXF file. */
@@ -8,8 +8,10 @@ const SIGNATURE = new TextEncoder().encode("AutoCAD Binary DXF\r\n\x1a\0");
 export class DxfByteError extends RenderError {
   readonly byteOffset: number;
 
-  constructor(code: RenderErrorCode, byteOffset: number, reason: string) {
-    super(code, `byte ${byteOffset}: ${reason}`);
+  constructor(code: Exclude<RenderErrorCode, "E_LIMIT"> | ErrorLimit, byteOffset: number, reason: string) {
+    const message = `byte ${byteOffset}: ${reason}`;
+    if (code.startsWith("E_")) super(code as Exclude<RenderErrorCode, "E_LIMIT">, message);
+    else super("E_LIMIT", message, { limit: code as ErrorLimit });
     this.byteOffset = byteOffset;
   }
 }
@@ -21,7 +23,7 @@ export function atByteOffset<T>(binary: boolean, read: () => T): T {
     return read();
   } catch (error) {
     if (!isRenderError(error) || error.line === undefined) throw error;
-    throw new DxfByteError(error.code, error.line, error.message.replace(/^line \d+: /, ""));
+    throw new DxfByteError(error.code === "E_LIMIT" ? error.limit ?? "unregistered" : error.code, error.line, error.message.replace(/^line \d+: /, ""));
   }
 }
 
@@ -46,7 +48,7 @@ export function binaryGroups(bytes: Uint8Array, maxGroups: number): () => DxfGro
   const text = (): string => {
     const start = offset;
     while (offset < bytes.length && bytes[offset] !== 0) {
-      if (++offset - start > 16384) throw new DxfByteError("E_LIMIT", start, "DXF text exceeds the limit of 16384 bytes");
+      if (++offset - start > 16384) throw new DxfByteError("unregistered", start, "DXF text exceeds the limit of 16384 bytes");
     }
     if (offset === bytes.length) throw new DxfByteError("E_INPUT", start, "missing NUL at the end of a DXF string");
     const data = bytes.subarray(start, offset++);
@@ -89,7 +91,7 @@ export function binaryGroups(bytes: Uint8Array, maxGroups: number): () => DxfGro
   return () => {
     while (offset < bytes.length) {
       const line = offset;
-      if (++groups > maxGroups) throw new DxfByteError("E_LIMIT", line, `DXF group limit of ${maxGroups} exceeded`);
+      if (++groups > maxGroups) throw new DxfByteError("unregistered", line, `DXF group limit of ${maxGroups} exceeded`);
       let code = old ? view.getUint8(take(1)) : view.getUint16(take(2), true);
       if (old && code === 255) code = view.getUint16(take(2), true);
       const value = valueOf(code, line);

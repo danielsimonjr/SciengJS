@@ -284,8 +284,8 @@
       "id": "mt-36",
       "file": "src/modelica/tokens.ts",
       "test": "test/unit/modelica-tokens.test.ts",
-      "original": "tokens`, { line, column });",
-      "replacement": "tokens`, { line });",
+      "original": "tokens`, { limit: \"unregistered\", line, column });",
+      "replacement": "tokens`, { limit: \"unregistered\", line });",
       "equivalent": null
     },
     {
@@ -380,8 +380,8 @@
       "id": "mt-48",
       "file": "src/modelica/tokens.ts",
       "test": "test/unit/modelica-tokens.test.ts",
-      "original": "characters`, { line, column });",
-      "replacement": "characters`, { line });",
+      "original": "characters`, { limit: \"unregistered\", line, column });",
+      "replacement": "characters`, { limit: \"unregistered\", line });",
       "equivalent": null
     },
     {

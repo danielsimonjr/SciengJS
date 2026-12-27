@@ -100,7 +100,7 @@ export async function renderDataset(request: WorkerJob["request"], variables: Da
     return imageOf(request, variable, width, height, slice * width * height, [...warnings]);
   }
   if (isImageFormat(format)) throw input("a webp or jpeg image needs at least two dimensions");
-  if (width > MAX_POINTS) throw new RenderError("E_LIMIT", `a plot holds at most ${MAX_POINTS} points`);
+  if (width > MAX_POINTS) throw new RenderError("E_LIMIT", `a plot holds at most ${MAX_POINTS} points`, { limit: "unregistered" });
   const coordinate = options.x === undefined ? variable.dimensions?.at(-1) : options.x;
   const axis = variables.find((item) => item.name === coordinate && item.shape.length === 1 && item.shape[0] === width);
   if (!axis && options.x !== undefined) throw input("the option x must name a vector of the same length as the row");

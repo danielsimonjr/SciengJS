@@ -148,7 +148,7 @@ export function readCmmn(source: string): CmmnModel {
   };
   const overLimit = (element: XmlElement, message: string): never => {
     const position = xmlPosition(source, element.offset);
-    throw new RenderError("E_LIMIT", `line ${position.line}: ${message}`, position);
+    throw new RenderError("E_LIMIT", `line ${position.line}: ${message}`, { ...position, limit: "unregistered" });
   };
   const isCmmn = (element: XmlElement, local: string): boolean => element.namespace === CMMN_NAMESPACE && element.local === local;
   const childrenOf = (element: XmlElement, local: string): XmlElement[] => element.children.filter((child) => isCmmn(child, local));

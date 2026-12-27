@@ -78,5 +78,6 @@ export function checkLayoutLimits(nodes: number, edges: number, layout: NetworkL
   throw new RenderError(
     "E_LIMIT",
     `the graph has ${nodes} nodes and ${edges} edges; the layout ${layout} takes ${limit.nodes} nodes and ${limit.edges} edges; ${hint}`,
+    { limit: "unregistered" },
   );
 }

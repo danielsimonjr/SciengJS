@@ -228,7 +228,7 @@
       "id": "sr-29",
       "file": "src/scxml/model.ts",
       "test": "test/unit/scxml-model.test.ts",
-      "original": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, position);",
+      "original": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { ...position, limit: \"unregistered\" });",
       "replacement": "throw new RenderError(\"E_INPUT\", `line ${position.line}: ${message}`, position);",
       "equivalent": null
     },
@@ -236,8 +236,8 @@
       "id": "sr-30",
       "file": "src/scxml/model.ts",
       "test": "test/unit/scxml-model.test.ts",
-      "original": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, position);",
-      "replacement": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`);",
+      "original": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { ...position, limit: \"unregistered\" });",
+      "replacement": "throw new RenderError(\"E_LIMIT\", `line ${position.line}: ${message}`, { limit: \"unregistered\" });",
       "equivalent": null
     },
     {

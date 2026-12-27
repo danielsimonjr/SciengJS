@@ -395,9 +395,9 @@ function instancesOf(json: Json, doc: Document, maxFacets: number): Instance[] {
       if (info === undefined) infos.set(m, (info = meshInfoOf(doc, m)));
       triangles += info.triangles;
       vertices += info.vertices;
-      if (triangles > maxFacets) throw new RenderError("E_LIMIT", `the glb file has more than ${maxFacets} triangles; the limit is ${maxFacets}`);
+      if (triangles > maxFacets) throw new RenderError("E_LIMIT", `the glb file has more than ${maxFacets} triangles; the limit is ${maxFacets}`, { limit: "maxCadFacets" });
       if (vertices > 3 * maxFacets) {
-        throw new RenderError("E_LIMIT", `the glb file has more than ${3 * maxFacets} vertices; the limit is three for each of ${maxFacets} triangles`);
+        throw new RenderError("E_LIMIT", `the glb file has more than ${3 * maxFacets} vertices; the limit is three for each of ${maxFacets} triangles`, { limit: "maxCadFacets" });
       }
       instances.push({ name: nameOf(node.name) ?? info.name ?? DEFAULT_NAME, info, matrix });
     }

@@ -1,0 +1,39 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [
+      {
+        "type": "test:node",
+        "key": ""
+      },
+      {
+        "type": "test:node",
+        "key": "constructor"
+      },
+      {
+        "type": "test:node",
+        "key": "prototype"
+      },
+      {
+        "type": "test:node",
+        "key": "__proto__"
+      },
+      {
+        "type": "test:node",
+        "key": "New York"
+      }
+    ]
+  }
+}

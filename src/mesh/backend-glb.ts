@@ -40,11 +40,11 @@ export function checkGlbLimit(meshes: CadMesh[], maxMemoryMb: number): void {
   const limitBytes = maxMemoryMb * 1048576;
   const needed = estimateGlbBytes(meshes);
   if (needed > limitBytes) {
-    throw new RenderError("E_LIMIT", "the glb output needs " + needed + " bytes; the limit is " + limitBytes + " bytes");
+    throw new RenderError("E_LIMIT", "the glb output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
   const single = geometryBytes(meshes);
   if (single > MAX_GLB_BYTES) {
-    throw new RenderError("E_LIMIT", "the glb geometry has " + single + " bytes; a glb file holds at most " + MAX_GLB_BYTES + " bytes");
+    throw new RenderError("E_LIMIT", "the glb geometry has " + single + " bytes; a glb file holds at most " + MAX_GLB_BYTES + " bytes", { limit: "unregistered" });
   }
 }
 

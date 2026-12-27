@@ -179,7 +179,8 @@
             "file": "./errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError"
             ]
           },
           {
@@ -286,7 +287,9 @@
           {
             "file": "./errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "copyError",
+              "ErrorLimit"
             ]
           }
         ],
@@ -343,11 +346,22 @@
         "description": "The one-based source column, when the stage knows it. The column counts UTF-16 code units from the start of the line",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./limits.ts",
+            "imports": [
+              "LimitId"
+            ],
+            "typeOnly": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "RENDER_ERROR_CODES",
           "RenderError",
+          "limitError",
+          "stageError",
+          "copyError",
           "isRenderError",
           "withCleanupFailure",
           "inputError"
@@ -359,12 +373,42 @@
           "RenderErrorPosition"
         ],
         "functions": [
+          "limitError",
+          "stageError",
+          "copyError",
           "isRenderError",
           "withCleanupFailure",
           "inputError"
         ],
         "constants": [
           "RENDER_ERROR_CODES"
+        ]
+      },
+      "src/limits.ts": {
+        "description": "Only these limits are configurable in the internal model validator.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "LIMITS",
+          "modelHeapMb",
+          "modelLimits"
+        ],
+        "functions": [
+          "modelHeapMb",
+          "modelLimits"
+        ],
+        "constants": [
+          "LIMITS"
         ]
       },
       "src/nesting.ts": {
@@ -3751,7 +3795,10 @@
             "file": "../errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError",
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -5021,7 +5068,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -5384,7 +5432,8 @@
             "imports": [
               "isRenderError",
               "RenderError",
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "ErrorLimit"
             ]
           },
           {
@@ -7336,7 +7385,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -7680,7 +7730,9 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -7834,7 +7886,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -9405,7 +9458,8 @@
             "file": "../errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError"
             ]
           },
           {
@@ -9572,7 +9626,8 @@
             "file": "../errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "copyError"
             ]
           },
           {
@@ -9894,7 +9949,8 @@
             "imports": [
               "isRenderError",
               "RenderError",
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "copyError"
             ]
           },
           {
@@ -10783,7 +10839,9 @@
             "file": "../errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ]
           }
         ],
@@ -14023,7 +14081,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "copyError"
             ]
           },
           {
@@ -14426,7 +14485,9 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -14693,7 +14754,9 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError",
-              "inputError"
+              "inputError",
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -14744,7 +14807,8 @@
             "imports": [
               "RenderError",
               "inputError",
-              "RenderErrorCode"
+              "ErrorLimit",
+              "stageError"
             ]
           },
           {
@@ -14865,7 +14929,7 @@
             "file": "../errors.ts",
             "imports": [
               "isRenderError",
-              "RenderError"
+              "copyError"
             ]
           },
           {
@@ -15068,6 +15132,612 @@
         "functions": [
           "crc32",
           "writeStoredZip"
+        ]
+      }
+    },
+    "model": {
+      "src/model/arrays.ts": {
+        "description": "The same checks apply to an axis at a scope root and to a sibling declaration.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "ModelLimits"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./fields.ts",
+            "imports": [
+              "count",
+              "fields",
+              "invalid",
+              "list",
+              "object",
+              "text",
+              "unsupported",
+              "Fields"
+            ]
+          },
+          {
+            "file": "./names.ts",
+            "imports": [
+              "validId"
+            ]
+          },
+          {
+            "file": "./numbers.ts",
+            "imports": [
+              "readNumber",
+              "NumericType"
+            ]
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "writeModelJson"
+            ]
+          },
+          {
+            "file": "./vocabulary.ts",
+            "imports": [
+              "UNITS"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "checkAxis",
+          "checkTable",
+          "axisScope",
+          "checkTick",
+          "checkArray"
+        ],
+        "interfaces": [
+          "Axes"
+        ],
+        "functions": [
+          "checkAxis",
+          "checkTable",
+          "axisScope",
+          "checkTick",
+          "checkArray"
+        ]
+      },
+      "src/model/container.ts": {
+        "description": "The model scanner has already excluded cycles. Keep deep unknown fields off the call stack.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "crypto",
+            "imports": [
+              "createHash"
+            ]
+          },
+          {
+            "module": "zlib",
+            "imports": [
+              "inflateSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "ModelLimits"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "writeModelJson"
+            ]
+          },
+          {
+            "file": "./fields.ts",
+            "imports": [
+              "count",
+              "object",
+              "Fields"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "collectChunkUses",
+          "readContainer",
+          "writeContainer"
+        ],
+        "interfaces": [
+          "ChunkUse"
+        ],
+        "functions": [
+          "collectChunkUses",
+          "readContainer",
+          "writeContainer"
+        ]
+      },
+      "src/model/digest.ts": {
+        "description": "Each pass uses bounded storage, independent of the number of values.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "crypto",
+            "imports": [
+              "createHash"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError"
+            ]
+          },
+          {
+            "file": "./fields.ts",
+            "imports": [
+              "object",
+              "own",
+              "Fields"
+            ]
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "streamModelJson"
+            ]
+          },
+          {
+            "file": "./numbers.ts",
+            "imports": [
+              "readNumber",
+              "numberValue",
+              "NumericType"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "Checked",
+              "Element",
+              "Model"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "modelDigest"
+        ],
+        "functions": [
+          "modelDigest"
+        ]
+      },
+      "src/model/expand.ts": {
+        "description": "One scan per placed definition. Repeated uses multiply the resulting cost.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "./fields.ts",
+            "imports": [
+              "count",
+              "fields",
+              "invalid",
+              "list",
+              "object",
+              "text"
+            ]
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "streamModelJson"
+            ]
+          },
+          {
+            "file": "./names.ts",
+            "imports": [
+              "IdScope"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "Checked",
+              "Element"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "checkExpansion",
+          "expandUses"
+        ],
+        "interfaces": [
+          "Placement"
+        ],
+        "functions": [
+          "checkExpansion",
+          "expandUses"
+        ]
+      },
+      "src/model/fields.ts": {
+        "description": "fields module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "invalid",
+          "unsupported",
+          "object",
+          "fields",
+          "count",
+          "list",
+          "text",
+          "own"
+        ],
+        "functions": [
+          "invalid",
+          "unsupported",
+          "object",
+          "fields",
+          "count",
+          "list",
+          "text",
+          "own"
+        ]
+      },
+      "src/model/json.ts": {
+        "description": "json module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS",
+              "modelLimits",
+              "ModelLimits"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseModelJson",
+          "writeModelJson",
+          "streamModelJson"
+        ],
+        "functions": [
+          "parseModelJson",
+          "writeModelJson",
+          "streamModelJson"
+        ]
+      },
+      "src/model/keys.ts": {
+        "description": "keys module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "entryKeys"
+        ],
+        "constants": [
+          "entryKeys"
+        ]
+      },
+      "src/model/manifest.ts": {
+        "description": "The first column is permanent. Names and wire types may change under the version rules.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE",
+              "UNITS",
+              "Vocabulary"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "./keys.ts",
+            "imports": [
+              "entryKeys"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "manifest"
+        ],
+        "interfaces": [
+          "Entry",
+          "Part"
+        ],
+        "functions": [
+          "manifest"
+        ]
+      },
+      "src/model/names.ts": {
+        "description": "names module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "crypto",
+            "imports": [
+              "createHash"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "validFixedName",
+          "validPrefix",
+          "validVersion",
+          "validId",
+          "validOpenName",
+          "axisName",
+          "makeId",
+          "IdScope"
+        ],
+        "classes": [
+          "IdScope"
+        ],
+        "interfaces": [
+          "IdParts"
+        ],
+        "functions": [
+          "validFixedName",
+          "validPrefix",
+          "validVersion",
+          "validId",
+          "validOpenName",
+          "axisName",
+          "makeId"
+        ]
+      },
+      "src/model/numbers.ts": {
+        "description": "numbers module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readNumber",
+          "numberValue",
+          "equalDerived",
+          "equal"
+        ],
+        "functions": [
+          "readNumber",
+          "numberValue",
+          "equalDerived",
+          "equal"
+        ]
+      },
+      "src/model/reader.ts": {
+        "description": "Charge the decoded payload, including strings that live outside the JSON region.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "modelLimits",
+              "ModelLimits"
+            ]
+          },
+          {
+            "file": "./arrays.ts",
+            "imports": [
+              "axisScope",
+              "checkArray",
+              "checkAxis",
+              "checkTable",
+              "checkTick",
+              "Axes"
+            ]
+          },
+          {
+            "file": "./container.ts",
+            "imports": [
+              "collectChunkUses",
+              "readContainer"
+            ]
+          },
+          {
+            "file": "./digest.ts",
+            "imports": [
+              "modelDigest"
+            ]
+          },
+          {
+            "file": "./expand.ts",
+            "imports": [
+              "checkExpansion"
+            ]
+          },
+          {
+            "file": "./fields.ts",
+            "imports": [
+              "count",
+              "fields",
+              "invalid",
+              "list",
+              "object",
+              "own",
+              "text",
+              "unsupported",
+              "Fields"
+            ]
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "parseModelJson"
+            ]
+          },
+          {
+            "file": "./names.ts",
+            "imports": [
+              "validFixedName",
+              "validId",
+              "validOpenName",
+              "validPrefix",
+              "validVersion"
+            ]
+          },
+          {
+            "file": "./vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE",
+              "UNITS",
+              "Kind",
+              "Vocabulary"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readModel",
+          "readModelAndDigest",
+          "readModelContainer"
+        ],
+        "interfaces": [
+          "Element",
+          "Model",
+          "Checked"
+        ],
+        "functions": [
+          "readModel",
+          "readModelAndDigest",
+          "readModelContainer"
+        ]
+      },
+      "src/model/schema.ts": {
+        "description": "schema module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./vocabulary.ts",
+            "imports": [
+              "BASE",
+              "CORE",
+              "Vocabulary"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "engineChecks",
+          "modelSchema"
+        ],
+        "functions": [
+          "modelSchema"
+        ],
+        "constants": [
+          "engineChecks"
+        ]
+      },
+      "src/model/vocabulary.ts": {
+        "description": "vocabulary module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "UNITS",
+          "BASE",
+          "CORE"
+        ],
+        "interfaces": [
+          "Kind",
+          "Vocabulary"
+        ],
+        "constants": [
+          "UNITS",
+          "BASE",
+          "CORE"
         ]
       }
     },
@@ -17143,7 +17813,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -19991,7 +20662,9 @@
               "isRenderError",
               "RENDER_ERROR_CODES",
               "RenderError",
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "copyError",
+              "ErrorLimit"
             ]
           },
           {
@@ -20637,7 +21310,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "copyError"
             ]
           },
           {
@@ -21097,7 +21771,8 @@
             "file": "../errors.ts",
             "imports": [
               "inputError",
-              "RenderError"
+              "RenderError",
+              "stageError"
             ]
           },
           {
@@ -21884,6 +22559,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../limits.ts",
+            "imports": [
+              "ModelLimits"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "../config.ts",
             "imports": [
               "NetworkPolicy"
@@ -21893,7 +22575,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderErrorCode"
+              "RenderErrorCode",
+              "ErrorLimit"
             ],
             "typeOnly": true
           },
@@ -21985,7 +22668,17 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError",
-              "withCleanupFailure"
+              "withCleanupFailure",
+              "copyError",
+              "limitError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "modelHeapMb",
+              "modelLimits",
+              "ModelLimits"
             ]
           },
           {
@@ -22154,7 +22847,9 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "RenderError"
+              "RenderError",
+              "stageError",
+              "ErrorLimit"
             ]
           },
           {
@@ -22832,6 +23527,17 @@
       },
       {
         "members": [
+          "src/errors.ts",
+          "src/limits.ts"
+        ],
+        "cycle": [
+          "src/errors.ts",
+          "src/limits.ts",
+          "src/errors.ts"
+        ]
+      },
+      {
+        "members": [
           "src/fits/image.ts",
           "src/fits/tiles.ts"
         ],
@@ -22854,6 +23560,18 @@
           "src/options.ts",
           "src/geojson/project.ts"
         ]
+      },
+      {
+        "members": [
+          "src/model/digest.ts",
+          "src/model/expand.ts",
+          "src/model/reader.ts"
+        ],
+        "cycle": [
+          "src/model/digest.ts",
+          "src/model/reader.ts",
+          "src/model/digest.ts"
+        ]
       }
     ]
   },
@@ -22867,6 +23585,7 @@
         "src/core.ts",
         "src/diagnostics.ts",
         "src/errors.ts",
+        "src/limits.ts",
         "src/nesting.ts",
         "src/options.ts",
         "src/pairs.ts",
@@ -23227,6 +23946,24 @@
         "src/mesh/viewer.ts",
         "src/mesh/wall-clearance.ts",
         "src/mesh/zip.ts"
+      ]
+    },
+    {
+      "name": "Model",
+      "files": [
+        "src/model/arrays.ts",
+        "src/model/container.ts",
+        "src/model/digest.ts",
+        "src/model/expand.ts",
+        "src/model/fields.ts",
+        "src/model/json.ts",
+        "src/model/keys.ts",
+        "src/model/manifest.ts",
+        "src/model/names.ts",
+        "src/model/numbers.ts",
+        "src/model/reader.ts",
+        "src/model/schema.ts",
+        "src/model/vocabulary.ts"
       ]
     },
     {

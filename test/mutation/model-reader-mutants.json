@@ -1,0 +1,212 @@
+{
+  "mutants": [
+    {
+      "id": "model-reader-1",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "scope.ids.has(node.id)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-2",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "steps=count(ref.up,1)",
+      "replacement": "steps=0",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-3",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "counts.get(\"head\") !== 1",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-4",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "entries.length >= limits.maxModelElements",
+      "replacement": "entries.length > limits.maxModelElements",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-5",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!validId(node.id)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-6",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "shape.length !== dims.length",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-7",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!localNames.has(dim) && !/^_.+/.test(dim)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-8",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "values.length !== length",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-9",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "mask.some(b => typeof b !== \"boolean\")",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-10",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "whole > (1n << 64n)",
+      "replacement": "whole >= (1n << 64n)",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-11",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "Number.isInteger(n)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-12",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "String(n) !== offset",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-13",
+      "file": "src/model/arrays.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "value.scale === 0",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-14",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "active.has(node)",
+      "replacement": "active.has(node) || node.type === \"core:use\"",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-15",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "root.count > limits.maxExpansion",
+      "replacement": "root.count >= limits.maxExpansion",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-16",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "n*(sub.count+1)",
+      "replacement": "n*sub.count",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-17",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "-point[i]",
+      "replacement": "point[i]",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-18",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "(index % n)*Number(repeat.step)",
+      "replacement": "0",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-19",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "names.get(ref) ?? ref",
+      "replacement": "ref",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-20",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "copy.props[name] = use.props![name]",
+      "replacement": "copy.props[name] = name",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-21",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "matrix = multiply(matrix,placement(node,target,index))",
+      "replacement": "matrix = placement(node,target,index)",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-22",
+      "file": "src/model/expand.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "Math.min(cap,n*bytes)",
+      "replacement": "Math.min(cap,bytes)",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-23",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "if (def?.open) sourceBytes",
+      "replacement": "if (false) sourceBytes",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-24",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "sourceBytes += contentBytes(value);\n      }\n      if (node.derived",
+      "replacement": "sourceBytes += 0;\n      }\n      if (node.derived",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-25",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "bytes += Buffer.byteLength(text(s));",
+      "replacement": "bytes += 0;",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-26",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "(props.mediaType === undefined) === (props.inputType === undefined)",
+      "replacement": "false",
+      "equivalent": null
+    }
+  ]
+}

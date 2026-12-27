@@ -244,15 +244,15 @@
       "id": "sdf-31",
       "file": "src/chem/sdf.ts",
       "test": "test/unit/chem-sdf.test.ts",
-      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n    throw sdfError(\"E_LIMIT\", lineIndex,",
-      "replacement": "if (name.length >= MAX_SDF_NAME_CHARS) {\n    throw sdfError(\"E_LIMIT\", lineIndex,",
+      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n    throw sdfError(\"unregistered\", lineIndex,",
+      "replacement": "if (name.length >= MAX_SDF_NAME_CHARS) {\n    throw sdfError(\"unregistered\", lineIndex,",
       "equivalent": null
     },
     {
       "id": "sdf-32",
       "file": "src/chem/sdf.ts",
       "test": "test/unit/chem-sdf.test.ts",
-      "original": "throw sdfError(\"E_LIMIT\", lineIndex, `the field name has",
+      "original": "throw sdfError(\"unregistered\", lineIndex, `the field name has",
       "replacement": "throw sdfError(\"E_INPUT\", lineIndex, `the field name has",
       "equivalent": null
     },
@@ -380,16 +380,16 @@
       "id": "sdf-48",
       "file": "src/chem/sdf.ts",
       "test": "test/unit/chem-sdf.test.ts",
-      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", start,",
-      "replacement": "if (name.length >= MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", start,",
+      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"unregistered\", start,",
+      "replacement": "if (name.length >= MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"unregistered\", start,",
       "equivalent": null
     },
     {
       "id": "sdf-49",
       "file": "src/chem/sdf.ts",
       "test": "test/unit/chem-sdf.test.ts",
-      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", start,",
-      "replacement": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"E_LIMIT\", index,",
+      "original": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"unregistered\", start,",
+      "replacement": "if (name.length > MAX_SDF_NAME_CHARS) {\n      throw sdfError(\"unregistered\", index,",
       "equivalent": null
     },
     {
@@ -596,7 +596,7 @@
       "id": "sdf-75",
       "file": "src/chem/sdf.ts",
       "test": "test/unit/chem-sdf.test.ts",
-      "original": "throw new RenderError(error.code, `SDF record ${record.number}: ${error.message}`,",
+      "original": "throw copyError(error, `SDF record ${record.number}: ${error.message}`,",
       "replacement": "throw new RenderError(\"E_INPUT\", `SDF record ${record.number}: ${error.message}`,",
       "equivalent": null
     },
@@ -604,8 +604,8 @@
       "id": "sdf-76",
       "file": "src/chem/sdf.ts",
       "test": "test/unit/chem-sdf.test.ts",
-      "original": "throw new RenderError(error.code, `SDF record ${record.number}: ${error.message}`,",
-      "replacement": "throw new RenderError(error.code, `SDF record ${record.line}: ${error.message}`,",
+      "original": "throw copyError(error, `SDF record ${record.number}: ${error.message}`,",
+      "replacement": "throw copyError(error, `SDF record ${record.line}: ${error.message}`,",
       "equivalent": null
     },
     {
