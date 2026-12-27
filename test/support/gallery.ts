@@ -69,6 +69,8 @@ const GALLERY_FORMATS: Partial<Record<InputType, OutputFormat[]>> = {
   html: ["md", "png"],
   markdown: ["html"],
   ipynb: ["html", "md"],
+  lean: ["svg", "md"],
+  yaml: ["svg", "md"],
 };
 
 /** The folders of the corpus, and the input type of each file extension in them. */
@@ -115,6 +117,8 @@ const SOURCE_DIRS: { dir: string; byExtension: Record<string, InputType> }[] = [
   { dir: "html", byExtension: { ".html": "html" } },
   { dir: "markdown", byExtension: { ".md": "markdown" } },
   { dir: "ipynb", byExtension: { ".ipynb": "ipynb" } },
+  { dir: "lean", byExtension: { ".lean": "lean" } },
+  { dir: "yaml", byExtension: { ".yaml": "yaml", ".yml": "yaml" } },
 ];
 
 /** One fixture: a source file and one output format. */

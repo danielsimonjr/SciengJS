@@ -120,6 +120,8 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   html: () => REMOTE_PAGE,
   markdown: () => REMOTE_DOCUMENT,
   ipynb: () => REMOTE_NOTEBOOK,
+  lean: () => 'import Std\ndef url := "http://127.0.0.1:9/lean"',
+  yaml: () => 'url: "http://127.0.0.1:9/yaml"',
 };
 
 /**

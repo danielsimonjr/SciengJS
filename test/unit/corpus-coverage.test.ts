@@ -84,6 +84,8 @@ const ROWS: Record<InputType, CorpusRow> = {
   html: { folders: ["html"], extension: ".html", expect: { kind: "file", ending: ".md" } },
   markdown: { folders: ["markdown"], extension: ".md", expect: { kind: "file", ending: ".expected.html" } },
   ipynb: { folders: ["ipynb"], extension: ".ipynb", expect: { kind: "file", ending: ".expected.html" } },
+  lean: { folders: ["lean"], extension: ".lean", expect: SVG },
+  yaml: { folders: ["yaml"], extension: ".yaml", expect: SVG },
 };
 
 /** The sample sources of one input type: the files of its folders that end with its extension and are not an expected file. */

@@ -68,6 +68,9 @@ describe("listFixtures", () => {
       write("cad/k.json");
       write("html/x.html");
       write("html/x.md");
+      write("lean/data.lean");
+      write("yaml/config.yaml");
+      write("yaml/values.yml");
       const entries = listFixtures(root);
       expect(entries.map((e) => `${e.type}/${e.file}/${e.format}`)).toEqual([
         "dot/a.dot/svg",
@@ -91,6 +94,12 @@ describe("listFixtures", () => {
         "cad/k.json/pdf",
         "html/x.html/png",
         "html/x.html/md",
+        "lean/data.lean/svg",
+        "lean/data.lean/md",
+        "yaml/config.yaml/svg",
+        "yaml/config.yaml/md",
+        "yaml/values.yml/svg",
+        "yaml/values.yml/md",
       ]);
     } finally {
       rmSync(root, { recursive: true, force: true });
