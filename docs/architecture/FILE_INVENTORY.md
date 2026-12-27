@@ -823,7 +823,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/cad-names.test.ts` | (root) | tests | test | 250 |
 | `test/unit/cad-numeric-contract.test.ts` | (root) | tests | test | 502 |
 | `test/unit/cad-walk-order.test.ts` | (root) | tests | test | 79 |
-| `test/unit/capability-routes.test.ts` | (root) | tests | test | 179 |
+| `test/unit/capability-routes.test.ts` | (root) | tests | test | 180 |
 | `test/unit/cdf-backends.test.ts` | (root) | tests | test | 228 |
 | `test/unit/cdf-corpus.test.ts` | (root) | tests | test | 96 |
 | `test/unit/cdf-figure.test.ts` | (root) | tests | test | 279 |
@@ -920,7 +920,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/html-output-safety.test.ts` | (root) | tests | test | 144 |
 | `test/unit/image-formats.test.ts` | (root) | tests | test | 219 |
 | `test/unit/index-exports.test.ts` | (root) | tests | test | 9 |
-| `test/unit/interchange-files.test.ts` | (root) | tests | test | 168 |
+| `test/unit/interchange-files.test.ts` | (root) | tests | test | 179 |
 | `test/unit/interchange-pairs.test.ts` | (root) | tests | test | 112 |
 | `test/unit/interchange-render.test.ts` | (root) | tests | test | 93 |
 | `test/unit/ipynb-ansi.test.ts` | (root) | tests | test | 138 |

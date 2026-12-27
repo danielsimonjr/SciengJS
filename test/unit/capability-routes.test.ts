@@ -164,14 +164,15 @@ describe("the readiness of a route follows the registry and the browser path", (
   });
 });
 
-describe("a TikZ pair says that the TeX bundles are a need of every render", () => {
-  test("each TikZ pair has the note, and no other pair has one except the Mermaid svg and png pairs", async () => {
+describe("TikZ drawings use TeX bundles and source files need no drawing stage", () => {
+  test("only TikZ drawings and the native Mermaid views have notes", async () => {
     const caps = await capabilitiesOf();
     for (const cap of caps) {
       const hasNote = cap.note !== undefined;
-      const expected = cap.type === "tikz" || (cap.type === "mermaid" && cap.format !== "pdf" && cap.format !== "webp" && cap.format !== "jpeg");
+      const drawing = cap.type === "tikz" && ["svg", "png", "pdf", "webp", "jpeg"].includes(cap.format);
+      const expected = drawing || (cap.type === "mermaid" && ["svg", "png", "json"].includes(cap.format));
       expect(hasNote).toBe(expected);
-      if (cap.type === "tikz") {
+      if (drawing) {
         expect(cap.note).toBe("the TeX bundles load on first use from texBundleUrl or cacheDir; a download needs allowNetwork tex-bundles");
       }
     }

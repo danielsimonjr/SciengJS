@@ -166,3 +166,14 @@ describe("source interchange files", () => {
     expect(rejected(doc)).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
   }, 15000);
 });
+
+test("an oversized derived view leaves a recoverable source with a warning", () => {
+  const source = "title: " + "A".repeat(maxBytes / 2);
+  const view = readOutline("yaml", source);
+  const file = saveOutline(view, source, "model");
+  expect(file.warnings?.join(" ")).toContain("Only the source fits");
+  const restored = unpackSourceFile("source.scng.json", file.bytes);
+  expect(restored.type).toBe("yaml");
+  expect(restored.source).toBe(source);
+  expect(readOutline("yaml", String(restored.source))).toEqual(view);
+}, 30000);
