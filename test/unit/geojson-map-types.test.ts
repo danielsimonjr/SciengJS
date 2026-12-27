@@ -35,7 +35,7 @@ const scratch = makeScratch("scieng-map-types-");
 const ASSETS = makeAssetsFolder(scratch, "assets", realFiles());
 afterAll(() => removeScratch(scratch));
 const LIMITS = { maxMathChars: 20000, maxChemChars: 2000, maxCadNodes: 10000, maxCadFacets: 2000000 };
-const FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "json"] as const;
+const FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "json", "scng", "model"] as const;
 const WIDE = "lines and polygons with a longitude span over 180 degrees: 1; such a shape can cross the antimeridian and then draws as a band across the page";
 const TAGS = "geometries with a Z, M or ZM tag: 4; the reader drops each extra ordinate";
 const DROPPED = (count: number): string => `points with an elevation or a time: ${count}; the reader drops each elevation and each time`;
@@ -113,11 +113,11 @@ describe("the map stage reads each of its types", () => {
 });
 
 describe("the wkt and gpx pairs in the tables", () => {
-  test("each type has the six pairs of geojson, with the same stage and the same options", () => {
+  test("each type has the eight pairs of geojson, with the same stage and the same options", () => {
     const rows = (type: string): unknown[] => PAIRS.filter((pair) => pair.type === type).map((pair) => [pair.format, pair.stage]);
     for (const type of MAP_TYPES) {
       expect([type, rows(type)]).toEqual([type, rows("geojson")]);
-      expect(rows(type)).toHaveLength(6);
+      expect(rows(type)).toHaveLength(FORMATS.length);
       for (const format of FORMATS) {
         expect([type, format, OPTION_TABLE[`${type}:${format}`]]).toEqual([type, format, OPTION_TABLE[`geojson:${format}`]]);
         expect(OPTION_TABLE[`${type}:${format}`]).toBeDefined();
@@ -140,6 +140,7 @@ describe("the wkt and gpx pairs in the tables", () => {
     for (const type of MAP_TYPES) {
       const of = (format: string) => caps.find((c) => c.type === type && c.format === format);
       for (const format of ["svg", "png", "json"]) expect(of(format)).toMatchObject({ stage: "geojson", ready: true });
+      for (const format of ["scng", "model"]) expect(of(format)).toMatchObject({ stage: "model", ready: true });
       for (const format of ["webp", "jpeg", "pdf"]) expect(of(format)).toMatchObject({ stage: "browser", ready: false });
     }
   });

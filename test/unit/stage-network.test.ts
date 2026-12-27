@@ -70,6 +70,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   dot: () => text("dot/basic.dot"),
   mermaid: () => text("mermaid/class-inheritance.mmd"),
   math: () => "\\frac{a+b}{c-d}",
+  tikz: () => text("tikz/preamble-bare.tex"),
   plot: () => text("plot/line.json"),
   csv: () => text("csv/quotes.csv"),
   tsv: () => text("tsv/plain.tsv"),
@@ -126,13 +127,13 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
 
 /**
  * The reason why a pair has no check here, or undefined when it has one. A pair of the browser stage starts a
- * browser: its egress has its own gates. A TikZ pair downloads the TeX bundles by design.
+ * browser: its egress has its own gates. The TeX stage can download bundles. The model stage only stores the TikZ text.
  */
 function exclusion(pair: PairSpec): string | undefined {
   if (pair.stage === "browser") {
     return "the browser stage starts a browser process; test/integration/browser-egress.test.ts and the browser gates cover its egress";
   }
-  if (pair.type === "tikz") {
+  if (pair.stage === "tex") {
     return "the TeX stage downloads its bundles under allowNetwork tex-bundles; test/unit/tex-bundle-download.test.ts counts the requests";
   }
   return undefined;
@@ -186,11 +187,11 @@ describe("the check itself", () => {
     expect([...covered].map(String).sort()).toEqual(Object.keys(SAMPLES).sort());
   });
 
-  test("an excluded pair is a pair of the browser stage or of the TikZ type, and it gives its reason", () => {
+  test("an excluded pair uses the browser or TeX stage, and it gives its reason", () => {
     const excluded = PAIRS.filter((p) => exclusion(p) !== undefined);
     expect(excluded.length).toBeGreaterThan(0);
     for (const pair of excluded) {
-      expect(pair.stage === "browser" || pair.type === "tikz").toBe(true);
+      expect(pair.stage === "browser" || (pair.type === "tikz" && pair.stage === "tex")).toBe(true);
       expect(exclusion(pair)).toMatch(/\.test\.ts|browser gates/);
     }
   });

@@ -42,11 +42,11 @@ const built = buildCdf({
 const LIMITS = { maxMathChars: 8000, maxChemChars: 1000, maxCadNodes: 1000, maxCadFacets: 1000 };
 
 describe("the cdf input type", () => {
-  test("the type is a byte type with seven pairs and a check", () => {
+  test("the type is a byte type with nine pairs and a check", () => {
     expect(INPUT_TYPES).toContain("cdf");
     expect(BINARY_INPUT_TYPES).toContain("cdf");
     expect((CHECKED_TYPES as readonly string[]).includes("cdf")).toBe(true);
-    expect(PAIRS.filter((pair) => pair.type === "cdf").map((pair) => `${pair.format}:${pair.stage}`)).toEqual(["svg:plot", "png:plot", "webp:browser", "jpeg:browser", "pdf:browser", "html:plot", "json:cdf"]);
+    expect(PAIRS.filter((pair) => pair.type === "cdf").map((pair) => `${pair.format}:${pair.stage}`)).toEqual(["svg:plot", "png:plot", "webp:browser", "jpeg:browser", "pdf:browser", "html:plot", "json:cdf", "scng:model", "model:model"]);
     expect(Object.fromEntries(["svg", "png", "webp", "jpeg", "pdf", "html", "json"].map((format) => [format, DEFAULT_REGISTRY[`cdf:${format}` as keyof typeof DEFAULT_REGISTRY]?.backend]))).toEqual({
       svg: "plot/svg",
       png: "plot/svg+raster/resvg",

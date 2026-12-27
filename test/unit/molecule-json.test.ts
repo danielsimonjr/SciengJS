@@ -41,7 +41,7 @@ async function structure(type: MoleculeType, source: string): Promise<{ value: M
 describe("the tables of the json pairs", () => {
   test("each molecule type goes to json through the mesh stage, with no option", () => {
     for (const type of TYPES) {
-      expect(PAIRS.filter((pair) => pair.type === type).map((pair) => pair.format)).toEqual(["html", "png", "webp", "jpeg", "glb", "json"]);
+      expect(PAIRS.filter((pair) => pair.type === type).map((pair) => pair.format)).toEqual(["html", "png", "webp", "jpeg", "glb", "json", "scng", "model"]);
       expect(PAIRS.find((pair) => pair.type === type && pair.format === "json")!.stage).toBe("mesh");
       expect(DEFAULT_REGISTRY[`${type}:json`]!.backend).toBe("mesh/molecule+structure");
       expect(OPTION_TABLE[`${type}:json`]).toEqual({});

@@ -4,8 +4,7 @@ import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Worker } from "node:worker_threads";
 import { RenderError } from "../../src/errors.ts";
-import { runInWorker, type ReapDeps } from "../../src/worker/run.ts";
-import type { WorkerJob } from "../../src/worker/protocol.ts";
+import { runInWorker, type ReapDeps, type WorkerLimits } from "../../src/worker/run.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
 import { TEST_REGISTRY } from "../support/test-registry.ts";
@@ -27,7 +26,7 @@ type Answer = "silence" | "heap" | { ok: false; code: string; message: string } 
  * `silence` never answers, so that the time limit ends the render. `terminate` is the stop of the worker, and it
  * resolves unless the test gives another one.
  */
-function workerThat(answer: Answer, terminate: () => Promise<number> = () => Promise.resolve(1)): (entry: URL, data: WorkerJob, maxMemoryMb: number) => Worker {
+function workerThat(answer: Answer, terminate: () => Promise<number> = () => Promise.resolve(1)): NonNullable<WorkerLimits["createWorker"]> {
   return (_entry, data) => {
     const jobDir = data.jobDir!;
     folders.push(jobDir);

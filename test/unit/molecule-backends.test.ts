@@ -28,12 +28,11 @@ const DRAWING_OPTIONS: Record<(typeof TYPES)[number], string[]> = { xyz: ["style
 const SAMPLE: Record<(typeof TYPES)[number], string> = { xyz: "water.xyz", pdb: "peptide.pdb", cif: "nacl-p1.cif" };
 
 describe("the tables of the molecule input types", () => {
-  test("each type goes to html, png, webp, jpeg and glb through the mesh stage and the browser stage", () => {
+  test("each molecule type has the expected mesh, browser and model pairs", () => {
     for (const type of TYPES) {
       expect(isMoleculeType(type)).toBe(true);
       const pairs = PAIRS.filter((pair) => pair.type === type).map((pair) => `${pair.format}:${pair.stage}`);
-      expect(pairs).toHaveLength(6);
-      expect(pairs.slice(0, 5)).toEqual(["html:mesh", "png:browser", "webp:browser", "jpeg:browser", "glb:mesh"]);
+      expect(pairs).toEqual(["html:mesh", "png:browser", "webp:browser", "jpeg:browser", "glb:mesh", "json:mesh", "scng:model", "model:model"]);
       expect(DEFAULT_REGISTRY[`${type}:glb`]!.backend).toBe("mesh/molecule+glb");
       expect(DEFAULT_REGISTRY[`${type}:html`]!.backend).toBe("mesh/molecule+viewer");
       for (const format of ["png", "webp", "jpeg"]) expect(DEFAULT_REGISTRY[`${type}:${format}`]!.backend).toBe("mesh/molecule+viewer+browser/chromium");
