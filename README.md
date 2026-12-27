@@ -136,10 +136,12 @@ The registry `src/pairs.ts` holds these pairs. The call `capabilities` reports t
 
 Each of the 55 inputs above can give a binary `.scng` file or an editable `.scng.json` file.
 To draw the saved source again, use `scng` or `model` as the request type.
-The source in the file determines which native outputs and options are available.
+Each of the **65 stored formats** can give SVG, PNG, WebP, JPEG, PDF, HTML and JSON.
+The source determines the additional native outputs and options. For either model type,
+use `modelBasicRoutes()` to list the 455 basic routes and `capabilities()` for native stages.
 
 ```js
-import { render, packSourceFile, unpackSourceFile } from "@danielsimonjr/sciengjs";
+import { render, packSourceFile, unpackSourceFile, MODEL_BASIC_FORMATS } from "@danielsimonjr/sciengjs";
 
 const graph = "digraph { sensor -> display }";
 const saved = await render({ type: "dot", source: graph, format: "scng" });
@@ -151,6 +153,12 @@ console.log(original.type, original.source);
 const image = packSourceFile("png", png.bytes);
 const recovered = unpackSourceFile("image.scng", image.bytes);
 console.log(recovered.type, recovered.source.length);
+
+// Set SCIENG_BROWSER for browser outputs. Use edit.bytes with type "model" for .scng.json.
+for (const format of MODEL_BASIC_FORMATS) {
+  const output = await render({ type: "scng", source: image.bytes, format });
+  console.log(format, output.mime, output.bytes.length, output.warnings);
+}
 ```
 
 | Operation | API | What the result keeps |
@@ -158,12 +166,16 @@ console.log(recovered.type, recovered.source.length);
 | Store a native input | `render` to `scng` or `model` | Source after the usual text byte order mark rule. Lean and YAML also include the structure JSON. |
 | Store one file of any non-model format | `packSourceFile(type, source, format)` | Original text or bytes. Use this for exact recovery and output files such as SVG, PNG, PDF and PRC. The default is `scng`. |
 | Recover a file | `unpackSourceFile(path, data)` | Original type and source. This also works for inputs that have no writer. |
-| Render a stored source | `render` or `renderAll` from `scng` or `model` | The usual native output. For example, a saved STEP file can give GLB or DXF. |
+| Render a stored source | `render` or `renderAll` from `scng` or `model` | A basic output or a native output. A saved STEP file can also give GLB or DXF. |
 | Convert a model | `render` between model formats or `convertModelFile` | A checked model. Conversion to text rejects a container with separate binary data. |
 
 The file functions check the model and the encoding. They do not run or validate the stored program.
 Treat recovered text and bytes as untrusted. Each file stores a single source. External resources stay external.
-A stored output with no reader can only be recovered. An unrelated model cannot supply a native source.
+Use a model with one stored source. An unrelated model cannot supply a native source.
+Native routes retain their options. A new view takes no options. Check the warnings before use.
+An SVG can contain a raster image. A PDF view can show only the first page or a poster.
+JSON gives native data if available, the original JSON for a JSON file, or a record with the complete source.
+Do not share the record if the source is private. See the [stage requirements and limits](docs/superpowers/specs/basic-exports.md).
 A request for a missing conversion gives `E_UNSUPPORTED`.
 
 The model holds up to 10 MiB of original text or bytes. The model file itself can use up to 64 MiB on input to `render`.
@@ -656,7 +668,7 @@ A subpath call runs in the calling thread, without the worker and its limits. Us
 import { render, renderAll, capabilities } from "@danielsimonjr/sciengjs";
 ```
 
-Main exports: `render`, `renderAll`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES`, `OUTPUT_FORMATS`, `MODEL_INPUT_TYPES`, `packSourceFile` and `unpackSourceFile`.
+Main exports: `render`, `renderAll`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES`, `OUTPUT_FORMATS`, `MODEL_INPUT_TYPES`, `MODEL_BASIC_FORMATS`, `modelBasicRoutes`, `packSourceFile` and `unpackSourceFile`.
 
 Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `renderAll` renders a list of requests and gives one result or one error for each request. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
 

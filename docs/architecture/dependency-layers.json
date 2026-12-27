@@ -203,8 +203,17 @@
             ]
           },
           {
+            "file": "./interchange/basic-routes.ts",
+            "imports": [
+              "isBasicFormat",
+              "isNativeSource"
+            ]
+          },
+          {
             "file": "./registry.ts",
             "imports": [
+              "BASIC_MODULE_URL",
+              "BackendEntry",
               "CHECK_MODULE_URL",
               "SOURCE_MODULE_URL",
               "registryKey",
@@ -243,7 +252,8 @@
             "file": "./worker/protocol.ts",
             "imports": [
               "BackendSettings",
-              "BackendOutput"
+              "BackendOutput",
+              "WorkerInputType"
             ],
             "typeOnly": true
           },
@@ -708,6 +718,7 @@
         "exports": [
           "CHECK_MODULE_URL",
           "SOURCE_MODULE_URL",
+          "BASIC_MODULE_URL",
           "DEFAULT_REGISTRY",
           "registryKey"
         ],
@@ -720,6 +731,7 @@
         "constants": [
           "CHECK_MODULE_URL",
           "SOURCE_MODULE_URL",
+          "BASIC_MODULE_URL",
           "DEFAULT_REGISTRY"
         ]
       },
@@ -6715,12 +6727,14 @@
         "exports": [
           "crc32",
           "writeGreyPng",
-          "writeRgbPng"
+          "writeRgbPng",
+          "pngRows"
         ],
         "functions": [
           "crc32",
           "writeGreyPng",
-          "writeRgbPng"
+          "writeRgbPng",
+          "pngRows"
         ]
       },
       "src/fits/reader.ts": {
@@ -9101,6 +9115,16 @@
             "reExport": true
           },
           {
+            "file": "./interchange/basic-routes.ts",
+            "imports": [
+              "MODEL_BASIC_FORMATS",
+              "modelBasicRoutes",
+              "ModelBasicFormat",
+              "ModelBasicRoute"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./interchange/files.ts",
             "imports": [
               "packSourceFile",
@@ -9227,6 +9251,10 @@
           "MoleculeAtomEntry",
           "MoleculeCellEntry",
           "MoleculeStructure",
+          "MODEL_BASIC_FORMATS",
+          "modelBasicRoutes",
+          "ModelBasicFormat",
+          "ModelBasicRoute",
           "packSourceFile",
           "unpackSourceFile",
           "SourceFormat",
@@ -9333,6 +9361,10 @@
           "MoleculeAtomEntry",
           "MoleculeCellEntry",
           "MoleculeStructure",
+          "MODEL_BASIC_FORMATS",
+          "modelBasicRoutes",
+          "ModelBasicFormat",
+          "ModelBasicRoute",
           "packSourceFile",
           "unpackSourceFile",
           "SourceFormat",
@@ -9398,13 +9430,149 @@
             ]
           },
           {
+            "file": "../mesh/read-ply.ts",
+            "imports": [
+              "isPlyPointCloud"
+            ]
+          },
+          {
+            "file": "../mermaid/common.ts",
+            "imports": [
+              "routesToBrowser"
+            ]
+          },
+          {
             "file": "../types.ts",
             "imports": [
-              "BINARY_INPUT_TYPES",
-              "INPUT_TYPES",
-              "InputType",
               "RenderInputType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./basic-routes.ts",
+            "imports": [
+              "basicVia",
+              "isBasicFormat",
+              "isNativeSource"
             ]
+          },
+          {
+            "file": "./files.ts",
+            "imports": [
+              "isBinarySource",
+              "packSourceFile",
+              "unpackSourceFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/interchange/basic-routes.ts": {
+        "description": "basic-routes module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../pairs.ts",
+            "imports": [
+              "findPair"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "INPUT_TYPES",
+              "OUTPUT_FORMATS",
+              "InputType",
+              "OutputFormat"
+            ]
+          },
+          {
+            "file": "./files.ts",
+            "imports": [
+              "SourceFormat"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MODEL_BASIC_FORMATS",
+          "isNativeSource",
+          "isBasicFormat",
+          "basicVia",
+          "modelBasicRoutes"
+        ],
+        "interfaces": [
+          "ModelBasicRoute"
+        ],
+        "functions": [
+          "isNativeSource",
+          "isBasicFormat",
+          "basicVia",
+          "modelBasicRoutes"
+        ],
+        "constants": [
+          "MODEL_BASIC_FORMATS"
+        ]
+      },
+      "src/interchange/basic.ts": {
+        "description": "Reuse a native writer with its default options inside the same worker and time budget.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../outline/rows.ts",
+            "imports": [
+              "jsonNumber",
+              "outlineRows"
+            ]
+          },
+          {
+            "file": "../outline/views.ts",
+            "imports": [
+              "drawing"
+            ]
+          },
+          {
+            "file": "../registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY",
+              "registryKey"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "InputType"
+            ],
+            "typeOnly": true
           },
           {
             "file": "../worker/protocol.ts",
@@ -9417,8 +9585,28 @@
           {
             "file": "./files.ts",
             "imports": [
-              "packSourceFile",
-              "unpackSourceFile"
+              "SourceFormat"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./media.ts",
+            "imports": [
+              "fromSvg",
+              "pngSvg",
+              "renderMedia"
+            ]
+          },
+          {
+            "file": "./documents.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./binary.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -9428,6 +9616,298 @@
         ],
         "functions": [
           "render"
+        ]
+      },
+      "src/interchange/binary-check.ts": {
+        "description": "binary-check module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "inflateSync"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "check",
+          "checkSize",
+          "inflate"
+        ],
+        "functions": [
+          "check",
+          "checkSize",
+          "inflate"
+        ]
+      },
+      "src/interchange/binary-mesh.ts": {
+        "description": "binary-mesh module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../mesh/prc-bits.ts",
+            "imports": [
+              "EXPONENTS"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./binary-check.ts",
+            "imports": [
+              "check",
+              "checkSize",
+              "inflate"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "meshPreview"
+        ],
+        "functions": [
+          "meshPreview"
+        ]
+      },
+      "src/interchange/binary-page.ts": {
+        "description": "binary-page module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeXml"
+            ]
+          },
+          {
+            "file": "./binary-check.ts",
+            "imports": [
+              "check",
+              "checkSize"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "pageSvg"
+        ],
+        "functions": [
+          "pageSvg"
+        ]
+      },
+      "src/interchange/binary-pdf.ts": {
+        "description": "binary-pdf module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../fits/png.ts",
+            "imports": [
+              "pngRows",
+              "writeRgbPng"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "./binary-check.ts",
+            "imports": [
+              "check",
+              "checkSize",
+              "inflate"
+            ]
+          },
+          {
+            "file": "./binary-page.ts",
+            "imports": [
+              "pageSvg"
+            ]
+          },
+          {
+            "file": "./media.ts",
+            "imports": [
+              "pngSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "pdfPreview"
+        ],
+        "functions": [
+          "pdfPreview"
+        ]
+      },
+      "src/interchange/binary.ts": {
+        "description": "binary module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerInputType",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./binary-check.ts",
+            "imports": [
+              "check",
+              "checkSize"
+            ]
+          },
+          {
+            "file": "./binary-mesh.ts",
+            "imports": [
+              "meshPreview"
+            ]
+          },
+          {
+            "file": "./binary-pdf.ts",
+            "imports": [
+              "pdfPreview"
+            ]
+          },
+          {
+            "file": "./media.ts",
+            "imports": [
+              "fromSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderBinary"
+        ],
+        "functions": [
+          "renderBinary"
+        ]
+      },
+      "src/interchange/documents.ts": {
+        "description": "Use the HTML and PDF page builders for a restored document. Capture the entire scrollable area, including content",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf",
+              "DEFAULT_HEIGHT",
+              "DEFAULT_SCALE",
+              "DEFAULT_WIDTH",
+              "rasterFormatOf"
+            ]
+          },
+          {
+            "file": "../browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY",
+              "svgPageHtml"
+            ]
+          },
+          {
+            "file": "../browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../ipynb/document.ts",
+            "imports": [
+              "buildNotebook"
+            ]
+          },
+          {
+            "file": "../ipynb/plan.ts",
+            "imports": [
+              "readNotebookOptions"
+            ]
+          },
+          {
+            "file": "../markdown/document.ts",
+            "imports": [
+              "buildDocument",
+              "DocumentPage"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendSettings",
+              "BackendOutput",
+              "WorkerInputType",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./media.ts",
+            "imports": [
+              "pngSvg"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderDocument"
+        ],
+        "functions": [
+          "renderDocument"
         ]
       },
       "src/interchange/files.ts": {
@@ -9489,12 +9969,132 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "isBinarySource",
           "packSourceFile",
           "unpackSourceFile"
         ],
         "functions": [
+          "isBinarySource",
           "packSourceFile",
           "unpackSourceFile"
+        ]
+      },
+      "src/interchange/media-webp.ts": {
+        "description": "Bound the dimensions before Chromium decodes a still WebP. Skip padded metadata chunks. An extended",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../ipynb/image.ts",
+            "imports": [
+              "MAX_IMAGE_PIXELS",
+              "MAX_IMAGE_SIDE",
+              "PixelSize"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "webpSize"
+        ],
+        "functions": [
+          "webpSize"
+        ]
+      },
+      "src/interchange/media.ts": {
+        "description": "The SVG sanitizer accepts PNG and JPEG images. Decode WebP into a transparent PNG in a private",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "browserPathOf",
+              "checkImageSize",
+              "DEFAULT_QUALITY"
+            ]
+          },
+          {
+            "file": "../browser/page.ts",
+            "imports": [
+              "scriptJson",
+              "svgPageHtml"
+            ]
+          },
+          {
+            "file": "../browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "svgDocumentToPng"
+            ]
+          },
+          {
+            "file": "../ipynb/image.ts",
+            "imports": [
+              "checkImage",
+              "MAX_IMAGE_BYTES",
+              "ImageMime",
+              "PixelSize"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "drawSvgToImage",
+              "drawSvgToPdf"
+            ]
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerInputType",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./media-webp.ts",
+            "imports": [
+              "webpSize"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "pngSvg",
+          "fromSvg",
+          "renderMedia"
+        ],
+        "functions": [
+          "pngSvg",
+          "fromSvg",
+          "renderMedia"
         ]
       },
       "src/interchange/pairs.ts": {
@@ -14341,10 +14941,14 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "EXPONENTS",
           "PrcBits"
         ],
         "classes": [
           "PrcBits"
+        ],
+        "constants": [
+          "EXPONENTS"
         ]
       },
       "src/mesh/prc.ts": {
@@ -14551,7 +15155,7 @@
         ]
       },
       "src/mesh/read-ply.ts": {
-        "description": "read-ply module",
+        "description": "Select the point viewer for model files with no face records. The chosen backend still validates every record",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -14571,12 +15175,14 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "isPlyPointCloud",
           "readPly"
         ],
         "interfaces": [
           "PlyFile"
         ],
         "functions": [
+          "isPlyPointCloud",
           "readPly"
         ]
       },
@@ -19065,7 +19671,8 @@
           {
             "file": "../errors.ts",
             "imports": [
-              "limitError"
+              "limitError",
+              "RenderError"
             ]
           },
           {
@@ -19091,14 +19698,14 @@
           {
             "file": "../yaml/index.ts",
             "imports": [
-              "parseYaml",
-              "YamlValue"
+              "parseYaml"
             ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "readOutline",
+          "jsonNumber",
           "outlineRows"
         ],
         "interfaces": [
@@ -19106,6 +19713,7 @@
         ],
         "functions": [
           "readOutline",
+          "jsonNumber",
           "outlineRows"
         ]
       },
@@ -23279,13 +23887,6 @@
         ],
         "internalDependencies": [
           {
-            "file": "../types.ts",
-            "imports": [
-              "RenderInputType"
-            ],
-            "typeOnly": true
-          },
-          {
             "file": "../errors.ts",
             "imports": [
               "RenderError",
@@ -23298,6 +23899,7 @@
             "file": "./protocol.ts",
             "imports": [
               "BackendOutput",
+              "WorkerInputType",
               "WorkerJob",
               "WorkerMessage"
             ],
@@ -23369,6 +23971,20 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../interchange/basic-routes.ts",
+            "imports": [
+              "ModelBasicRoute"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../interchange/files.ts",
+            "imports": [
+              "SourceFormat"
+            ],
+            "typeOnly": true
+          },
           {
             "file": "../limits.ts",
             "imports": [
@@ -23470,13 +24086,6 @@
         ],
         "internalDependencies": [
           {
-            "file": "../types.ts",
-            "imports": [
-              "RenderInputType"
-            ],
-            "typeOnly": true
-          },
-          {
             "file": "./heap-flags.ts",
             "imports": [
               "hostHeapFlags",
@@ -23511,6 +24120,7 @@
             "file": "./protocol.ts",
             "imports": [
               "BackendOutput",
+              "WorkerInputType",
               "WorkerJob",
               "WorkerMessage"
             ],
@@ -24730,7 +25340,17 @@
       "name": "Interchange",
       "files": [
         "src/interchange/backend.ts",
+        "src/interchange/basic-routes.ts",
+        "src/interchange/basic.ts",
+        "src/interchange/binary-check.ts",
+        "src/interchange/binary-mesh.ts",
+        "src/interchange/binary-page.ts",
+        "src/interchange/binary-pdf.ts",
+        "src/interchange/binary.ts",
+        "src/interchange/documents.ts",
         "src/interchange/files.ts",
+        "src/interchange/media-webp.ts",
+        "src/interchange/media.ts",
         "src/interchange/pairs.ts"
       ]
     },

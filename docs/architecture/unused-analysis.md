@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 19
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 145
+- **Potentially unused exports**: 144
   - **Unreferenced anywhere**: 9
-  - **Referenced in their own module**: 136
+  - **Referenced in their own module**: 135
   - **Not classified**: 0
 
 ## Caveats
@@ -133,7 +133,8 @@ No other file imports these names, but their own module uses them.
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`
 - `src/html/fetch-image.ts`: `ImageFetcherOptions`
 - `src/html/md.ts`: `PageOptions`, `PageResult`
-- `src/ipynb/image.ts`: `DecodedBase64`, `PixelSize`
+- `src/interchange/basic.ts`: `render`
+- `src/ipynb/image.ts`: `DecodedBase64`
 - `src/ipynb/markdown.ts`: `NotebookMarkdown`
 - `src/ipynb/plan.ts`: `NOT_SHOWN`, `NotebookPlan`, `TextRole`, `WarningList`
 - `src/markdown/blocks.ts`: `DIAGRAM_LANGUAGES`, `DiagramSvg`
@@ -174,7 +175,6 @@ No other file imports these names, but their own module uses them.
 - `src/plot/ticks.ts`: `DateTick`, `LogTick`
 - `src/raster/index.ts`: `SvgToPngOptions`
 - `src/raster/warnings.ts`: `CoverageTest`
-- `src/registry.ts`: `BackendEntry`
 - `src/scxml/backend-pdf.ts`: `render`
 - `src/scxml/backend-png.ts`: `render`
 - `src/structure/types.ts`: `PlotRecord`

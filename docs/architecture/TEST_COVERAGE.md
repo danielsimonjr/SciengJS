@@ -8,16 +8,16 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 440 |
-| Total Test Files | 487 |
-| Source Files with Tests | 333 |
-| Source Files without Tests | 107 |
-| Coverage (raw, direct-import) | **75.7%** |
+| Total Source Files | 450 |
+| Total Test Files | 492 |
+| Source Files with Tests | 338 |
+| Source Files without Tests | 112 |
+| Coverage (raw, direct-import) | **75.1%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 107 source files are not directly imported by any test file:
+The following 112 source files are not directly imported by any test file:
 
 ### bpmn/
 
@@ -92,6 +92,11 @@ The following 107 source files are not directly imported by any test file:
 ### interchange/
 
 - `src/interchange/backend.ts`
+- `src/interchange/basic.ts`
+- `src/interchange/binary-check.ts`
+- `src/interchange/binary-mesh.ts`
+- `src/interchange/binary-page.ts`
+- `src/interchange/binary-pdf.ts`
 - `src/interchange/pairs.ts`
 
 ### ipynb/
@@ -296,10 +301,10 @@ The following 107 source files are not directly imported by any test file:
 | `cmmn/model.ts` | `cmmn-backends.test.ts`, `cmmn-corpus.test.ts`, `cmmn-dot.test.ts`, `cmmn-model.test.ts`, `cmmn-structure.test.ts`, `cmmndi.test.ts` |
 | `cmmn/render.ts` | `cmmn-corpus.test.ts`, `cmmn-dot.test.ts`, `cmmndi.test.ts` |
 | `cmmn/structure.ts` | `cmmn-corpus.test.ts`, `cmmn-structure.test.ts` |
-| `src/config.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `release-requirements.test.mjs`, `assets.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `config-assets.test.ts`, `config.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `heap-floor-bun.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-large.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-release.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `readme-config.test.ts`, `render-all.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `src/config.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `release-requirements.test.mjs`, `assets.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `config-assets.test.ts`, `config.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `heap-floor-bun.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-large.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `model-release.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `readme-config.test.ts`, `render-all.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `src/core.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `capability-routes.test.ts`, `cdf-backends.test.ts`, `cdf-corpus.test.ts`, `check.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `fits-corpus.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `format-pairs.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `image-formats.test.ts`, `interchange-render.test.ts`, `las.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-corpus.test.ts`, `mesh-file-corpus.test.ts`, `mesh-file-render.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `mesh-viewer.test.ts`, `model-inventory.test.ts`, `model-limits.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `pdf3d-render.test.ts`, `plot-html.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `render-bom.test.ts`, `render.test.ts`, `returned-error.test.ts`, `source-bytes.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-wiring.test.ts`, `tex-core-preload.test.ts`, `u3d-render.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
 | `dataset/render.ts` | `dataset-render.test.ts` |
-| `src/diagnostics.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check-stages.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-limits.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
+| `src/diagnostics.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check-stages.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `model-limits.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
 | `dicom/reader.ts` | `array-budgets.test.ts`, `dicom.test.ts` |
 | `dmn/backend-json.ts` | `dmn-corpus.test.ts`, `dmn-structure.test.ts` |
 | `dmn/backend-md.ts` | `dmn-corpus.test.ts`, `dmn-md.test.ts` |
@@ -319,7 +324,7 @@ The following 107 source files are not directly imported by any test file:
 | `dxf/reader.ts` | `blocks.test.ts`, `dxf-backends.test.ts`, `dxf-binary.test.ts`, `dxf-corpus.test.ts`, `dxf-expand.test.ts`, `dxf-reader.test.ts` |
 | `dxf/render.ts` | `blocks.test.ts`, `dxf-backends.test.ts`, `dxf-corpus.test.ts`, `dxf-draw.test.ts` |
 | `dxf/text.ts` | `dxf-text.test.ts` |
-| `src/errors.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `browser-capture.test.ts`, `cad-deep-nesting.test.ts`, `cad-document.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cleanup-failure.test.ts`, `cmmn-backends.test.ts`, `config-assets.test.ts`, `dxf-binary-render.test.ts`, `error-column.test.ts`, `errors.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `ipynb-reader.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mathml-check.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-ply-render.test.ts`, `mesh-png-order.test.ts`, `mesh-prc-render.test.ts`, `mesh-unit-scan.test.ts`, `model-json-fuzz.test.ts`, `model-limits.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `ply-schema.test.ts`, `reap-job.test.ts`, `render-all.test.ts`, `render-cleanup.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `svg-sanitize-html.test.ts`, `svg-sanitize.test.ts`, `svg-stage-png.test.ts`, `tex-bundle-service.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usda-tokens.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts` |
+| `src/errors.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `browser-capture.test.ts`, `cad-deep-nesting.test.ts`, `cad-document.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cleanup-failure.test.ts`, `cmmn-backends.test.ts`, `config-assets.test.ts`, `dxf-binary-render.test.ts`, `error-column.test.ts`, `errors.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `graph-dot.test.ts`, `graph-png.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `ipynb-reader.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mathml-check.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-ply-render.test.ts`, `mesh-png-order.test.ts`, `mesh-prc-render.test.ts`, `mesh-unit-scan.test.ts`, `model-basic.test.ts`, `model-json-fuzz.test.ts`, `model-limits.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `plot-control.test.ts`, `plot-reader.test.ts`, `plot-svg.test.ts`, `plot-ticks.test.ts`, `ply-schema.test.ts`, `reap-job.test.ts`, `render-all.test.ts`, `render-cleanup.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `svg-sanitize-html.test.ts`, `svg-sanitize.test.ts`, `svg-stage-png.test.ts`, `tex-bundle-service.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usda-tokens.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts` |
 | `fits/backend-image.ts` | `fits-backends.test.ts` |
 | `fits/backend-json.ts` | `fits-backends.test.ts` |
 | `fits/backend-plot.ts` | `fits-table-backends.test.ts` |
@@ -327,7 +332,7 @@ The following 107 source files are not directly imported by any test file:
 | `fits/cards.ts` | `fits-cards.test.ts` |
 | `fits/content.ts` | `fits-table-backends.test.ts`, `fits-table-corpus.test.ts` |
 | `fits/image.ts` | `array-budgets.test.ts`, `fits-image.test.ts`, `fits-tiles.test.ts` |
-| `fits/png.ts` | `fits-png.test.ts`, `pdf3d.test.ts` |
+| `fits/png.ts` | `fits-png.test.ts`, `interchange-binary.test.ts`, `pdf3d.test.ts` |
 | `fits/reader.ts` | `fits.test.ts`, `fits-image.test.ts`, `fits-reader.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `fits-table-figure.test.ts`, `fits-table.test.ts`, `fits-tiles.test.ts` |
 | `fits/render.ts` | `fits.test.ts`, `writers.test.ts`, `fits-image.test.ts`, `fits-tiles.test.ts` |
 | `fits/rice.ts` | `fits-tiles.test.ts` |
@@ -360,8 +365,13 @@ The following 107 source files are not directly imported by any test file:
 | `html/fetch-image.ts` | `html-address.test.ts`, `html-fetch-image.test.ts` |
 | `html/images.ts` | `html-convert-escape.test.ts`, `html-md-render.test.ts` |
 | `html/md.ts` | `html-address.test.ts`, `html-convert-escape.test.ts`, `html-md-render.test.ts`, `nesting-scan.test.ts` |
-| `src/index.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
-| `interchange/files.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-files.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `src/index.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `interchange/basic-routes.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `interchange/binary.ts` | `interchange-binary.test.ts` |
+| `interchange/documents.ts` | `interchange-documents.test.ts` |
+| `interchange/files.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-files.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `interchange/media-webp.ts` | `interchange-media.test.ts` |
+| `interchange/media.ts` | `interchange-media.test.ts` |
 | `ipynb/ansi.ts` | `ipynb-ansi.test.ts` |
 | `ipynb/backend-md.ts` | `ipynb-document.test.ts` |
 | `ipynb/backend-pdf.ts` | `ipynb-document.test.ts` |
@@ -427,23 +437,23 @@ The following 107 source files are not directly imported by any test file:
 | `mesh/index.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/las.ts` | `array-budgets.test.ts`, `las.test.ts` |
 | `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
-| `mesh/pdf3d.ts` | `pdf3d.test.ts` |
+| `mesh/pdf3d.ts` | `interchange-binary.test.ts`, `pdf3d.test.ts` |
 | `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/prc-bits.ts` | `mesh-prc.test.ts` |
-| `mesh/prc.ts` | `mesh-prc.test.ts` |
+| `mesh/prc.ts` | `interchange-binary.test.ts`, `mesh-prc.test.ts` |
 | `mesh/read-3mf.ts` | `mesh-viewer.test.ts`, `format-pairs.test.ts`, `mesh-file-render.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `outline-mesh.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-glb.ts` | `mesh-viewer.test.ts`, `array-budgets.test.ts`, `mesh-file-render.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `molecule-backends.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-obj.ts` | `mesh-viewer.test.ts`, `geometry.test.ts`, `mesh-file-render.test.ts`, `mesh-read-obj.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-ply.ts` | `mesh-viewer.test.ts`, `geometry-size.test.ts`, `geometry.test.ts`, `array-budgets.test.ts`, `mesh-file-render.test.ts`, `mesh-ply.test.ts`, `mesh-usd.test.ts`, `model-inventory.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-stl.ts` | `mesh-viewer.test.ts`, `array-budgets.test.ts`, `format-pairs.test.ts`, `mesh-file-render.test.ts`, `mesh-read-stl.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `reader-losses.test.ts`, `usd-source-render.test.ts` |
 | `mesh/read-usd.ts` | `usd-source-render.test.ts` |
-| `mesh/read.ts` | `mesh-viewer.test.ts`, `geometry-size.test.ts`, `geometry.test.ts`, `cad-numeric-contract.test.ts`, `format-pairs.test.ts`, `glb-writer.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `u3d.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
+| `mesh/read.ts` | `mesh-viewer.test.ts`, `geometry-size.test.ts`, `geometry.test.ts`, `cad-numeric-contract.test.ts`, `format-pairs.test.ts`, `glb-writer.test.ts`, `interchange-binary.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `u3d.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/section-index.ts` | `mesh-section-index.test.ts` |
 | `mesh/stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/structure.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `structure-write.test.ts`, `usd-source-render.test.ts` |
 | `mesh/threemf-model.ts` | `mesh-3mf-copies.test.ts`, `mesh-3mf-model.test.ts`, `mesh-read-3mf.test.ts` |
 | `mesh/threemf.ts` | `mesh-viewer.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `mesh-zip.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
-| `mesh/u3d.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `u3d.test.ts`, `usd-source-render.test.ts` |
+| `mesh/u3d.ts` | `mesh-viewer.test.ts`, `interchange-binary.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `u3d.test.ts`, `usd-source-render.test.ts` |
 | `mesh/unzip.ts` | `mesh-unzip.test.ts`, `usdz-read.test.ts` |
 | `mesh/usd.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/usda-mesh.ts` | `mesh-viewer.test.ts`, `format-pairs.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `outline-mesh.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdc.test.ts` |
@@ -506,12 +516,12 @@ The following 107 source files are not directly imported by any test file:
 | `newick/draw.ts` | `newick-draw.test.ts` |
 | `newick/reader.ts` | `newick-backends.test.ts`, `newick-draw.test.ts`, `newick-reader.test.ts` |
 | `newick/render.ts` | `newick-backends.test.ts`, `newick-corpus.test.ts`, `newick-draw.test.ts` |
-| `src/options.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `cmmn-backends.test.ts`, `dmn-backends.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-binary-render.test.ts`, `fits-table-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `image-formats.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `mesh-usd.test.ts`, `modelica-backends.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `options-table.test.ts`, `outline.test.ts`, `plot-jcamp-render.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `src/options.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `cmmn-backends.test.ts`, `dmn-backends.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-binary-render.test.ts`, `fits-table-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `image-formats.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `mesh-usd.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `options-table.test.ts`, `outline.test.ts`, `plot-jcamp-render.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `outline/mesh.ts` | `outline-mesh.test.ts` |
 | `outline/model.ts` | `interchange-files.test.ts` |
 | `outline/rows.ts` | `interchange-files.test.ts`, `outline-mesh.test.ts` |
 | `outline/translate.ts` | `outline-translate.test.ts` |
-| `src/pairs.ts` | `docs-truth.test.mjs`, `browser-pdf-pairs.test.ts`, `cdf-backends.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `corpus-coverage.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `fits-table-backends.test.ts`, `geojson-map-types.test.ts`, `image-formats.test.ts`, `interchange-pairs.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `obj-3mf-render.test.ts`, `options-export.test.ts`, `options-render.test.ts`, `options-table.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `stage-network.test.ts`, `tex-wiring.test.ts`, `usd-source-render.test.ts` |
+| `src/pairs.ts` | `docs-truth.test.mjs`, `browser-pdf-pairs.test.ts`, `cdf-backends.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `corpus-coverage.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `fits-table-backends.test.ts`, `geojson-map-types.test.ts`, `image-formats.test.ts`, `interchange-pairs.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `model-basic.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `obj-3mf-render.test.ts`, `options-export.test.ts`, `options-render.test.ts`, `options-table.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `stage-network.test.ts`, `tex-wiring.test.ts`, `usd-source-render.test.ts` |
 | `plot/backend-json.ts` | `options.test.ts`, `structure-json.test.ts` |
 | `plot/backend-pdf.ts` | `plot-pdf.test.ts` |
 | `plot/backend-svg.ts` | `cdf-backends.test.ts` |
@@ -527,17 +537,17 @@ The following 107 source files are not directly imported by any test file:
 | `raster/index.ts` | `graph-network.test.ts`, `mermaid-xml.test.ts`, `raster.test.ts`, `svg-output-safety.test.ts` |
 | `raster/warnings.ts` | `raster-warnings.test.ts` |
 | `src/registry.ts` | `browser-pdf-pairs.test.ts`, `browser-stage.test.ts`, `capability-routes.test.ts`, `cdf-backends.test.ts`, `cdf-corpus.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `fits-backends.test.ts`, `fits-corpus.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `format-pairs.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-png.test.ts`, `graph-registry.test.ts`, `image-formats.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `las.test.ts`, `markdown-document.test.ts`, `math-registry.test.ts`, `mermaid-registry.test.ts`, `mesh-corpus.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-corpus.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-glb.test.ts`, `mesh-large.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `mesh-viewer.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `pdf3d-render.test.ts`, `plot-html.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-registry.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `render-bom.test.ts`, `returned-error.test.ts`, `source-bytes.test.ts`, `stage-network.test.ts`, `tex-bundle-download.test.ts`, `tex-bundle-wiring.test.ts`, `tex-core-preload.test.ts`, `tex-wiring.test.ts`, `u3d-render.test.ts`, `usd-source-render.test.ts`, `vcd-backends.test.ts`, `warning-cap.test.ts`, `warning-text.test.ts`, `wavedrom-backends.test.ts` |
-| `src/sarif.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `src/sarif.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `src/scan-work.ts` | `bpmn-linear-scan.test.ts`, `geojson-wkt.test.ts`, `ipynb-ansi.test.ts`, `math-char-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-section-index.test.ts`, `mesh-unit-scan.test.ts`, `nesting-scan.test.ts`, `nesting.test.ts`, `tex-core-preload.test.ts`, `tex-detect-scale.test.ts`, `vcd-reader.test.ts` |
 | `scxml/backend-json.ts` | `scxml-structure.test.ts` |
 | `scxml/dot.ts` | `scxml-dot.test.ts` |
 | `scxml/model.ts` | `reader-losses.test.ts`, `scxml-backends.test.ts`, `scxml-corpus.test.ts`, `scxml-dot.test.ts`, `scxml-model.test.ts`, `scxml-structure.test.ts` |
 | `scxml/render.ts` | `scxml-corpus.test.ts`, `scxml-dot.test.ts` |
 | `scxml/structure.ts` | `scxml-corpus.test.ts`, `scxml-structure.test.ts` |
-| `structure/schemas.ts` | `additional.test.ts`, `model.test.ts`, `options.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `chem-sdf-render.test.ts`, `cmmn-backends.test.ts`, `dicom.test.ts`, `dmn-corpus.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `dxf-binary-render.test.ts`, `fits-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `las.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-inventory.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
-| `structure/types.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dmn-structure.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `structure-write.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `structure/schemas.ts` | `additional.test.ts`, `model.test.ts`, `options.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `chem-sdf-render.test.ts`, `cmmn-backends.test.ts`, `dicom.test.ts`, `dmn-corpus.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `dxf-binary-render.test.ts`, `fits-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `las.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `model-inventory.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `structure/types.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `dmn-structure.test.ts`, `dxf-binary-render.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `structure-write.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `structure/write.ts` | `additional.test.ts`, `dmn-structure.test.ts`, `structure-write.test.ts` |
-| `svg/safe.ts` | `drawing.test.ts`, `writers.test.ts`, `bpmn-svg.test.ts`, `cdf-backends.test.ts`, `chem-draw.test.ts`, `dmn-table.test.ts`, `dxf-draw.test.ts`, `fits-backends.test.ts`, `geojson-draw.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mermaid-xml.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `newick-draw.test.ts`, `structure-json.test.ts`, `structure-write.test.ts`, `svg-animation.test.ts`, `svg-sanitize-html.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
+| `svg/safe.ts` | `drawing.test.ts`, `writers.test.ts`, `bpmn-svg.test.ts`, `cdf-backends.test.ts`, `chem-draw.test.ts`, `dmn-table.test.ts`, `dxf-draw.test.ts`, `fits-backends.test.ts`, `geojson-draw.test.ts`, `interchange-media.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mermaid-xml.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `newick-draw.test.ts`, `structure-json.test.ts`, `structure-write.test.ts`, `svg-animation.test.ts`, `svg-sanitize-html.test.ts`, `svg-sanitize.test.ts`, `tex-svg-sanitize.test.ts` |
 | `sysml/backend-json.ts` | `options.test.ts`, `structure-json.test.ts` |
 | `sysml/backend-png.ts` | `svg-stage-png.test.ts` |
 | `sysml/parse.ts` | `nesting.test.ts`, `structure-json.test.ts`, `sysml-parse.test.ts`, `sysml-views.test.ts` |
@@ -562,7 +572,7 @@ The following 107 source files are not directly imported by any test file:
 | `tex/vfs.ts` | `tex-host-names.test.ts`, `tex-run.test.ts`, `tex-vfs.test.ts` |
 | `tex/wasm.ts` | `tex-run.test.ts` |
 | `src/timer.ts` | `options-contract.test.ts` |
-| `src/types.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `fit.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `capability-routes.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `corpus-coverage.test.ts`, `dxf-backends.test.ts`, `dxf-binary-render.test.ts`, `error-column.test.ts`, `fits-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `image-formats.test.ts`, `index-exports.test.ts`, `interchange-files.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `mesh-usd.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `modelica-backends.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `options-render.test.ts`, `options-table.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `render-bom.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `structure-json.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `src/types.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `fit.test.ts`, `docs-truth.test.mjs`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `capability-routes.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `cmmn-backends.test.ts`, `corpus-coverage.test.ts`, `dxf-backends.test.ts`, `dxf-binary-render.test.ts`, `error-column.test.ts`, `fits-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `image-formats.test.ts`, `index-exports.test.ts`, `interchange-files.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-3mf.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `mesh-usd.test.ts`, `model-basic.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `modelica-backends.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `options-render.test.ts`, `options-table.test.ts`, `outline.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `render-bom.test.ts`, `render.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `structure-json.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `vcd/backend-json.ts` | `vcd-backends.test.ts` |
 | `vcd/backend-pdf.ts` | `vcd-backends.test.ts` |
 | `vcd/backend-svg.ts` | `vcd-backends.test.ts` |
@@ -576,7 +586,7 @@ The following 107 source files are not directly imported by any test file:
 | `wavedrom/reader.ts` | `stage-bounds.test.ts`, `vcd-sample.test.ts`, `wavedrom-annotations.test.ts`, `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts`, `wavedrom-reader.test.ts` |
 | `wavedrom/render.ts` | `wavedrom-backends.test.ts`, `wavedrom-corpus.test.ts`, `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts` |
 | `worker/heap-flags.ts` | `worker-heap-flags.test.ts` |
-| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `cmmn-structure.test.ts`, `dmn-corpus.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `math-backends.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm-reach.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `mesh-usd.test.ts`, `network-structure.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `outline-mesh.test.ts`, `plot-pdf.test.ts`, `scxml-structure.test.ts`, `stage-network.test.ts`, `structure-json.test.ts`, `svg-stage-png.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
+| `worker/protocol.ts` | `browser-element.test.ts`, `browser-stage.test.ts`, `cad-build.test.ts`, `cad-names.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `cmmn-structure.test.ts`, `dmn-corpus.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `geojson-backends.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `graph-png.test.ts`, `graph-svg-backend.test.ts`, `interchange-binary.test.ts`, `interchange-documents.test.ts`, `interchange-media.test.ts`, `math-backends.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm-cost.test.ts`, `mesh-dfm-curved.test.ts`, `mesh-dfm-orientation.test.ts`, `mesh-dfm-reach.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-limit.test.ts`, `mesh-png-order.test.ts`, `mesh-usd.test.ts`, `network-structure.test.ts`, `newick-backends.test.ts`, `obj-3mf-render.test.ts`, `outline-mesh.test.ts`, `plot-pdf.test.ts`, `scxml-structure.test.ts`, `stage-network.test.ts`, `structure-json.test.ts`, `svg-stage-png.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `worker/run.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `writers.test.ts`, `model-limits.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `warning-cap.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `worker/thrown.ts` | `worker-wasm-limit.test.ts` |
 | `xml/strict.ts` | `writers.test.ts`, `bpmn-linear-scan.test.ts`, `bpmn-xml.test.ts`, `geojson-gpx.test.ts`, `mathml-output.test.ts`, `svg-sanitize-html.test.ts`, `xml-take.test.ts` |
@@ -589,47 +599,48 @@ The following 107 source files are not directly imported by any test file:
 
 | Test File | Imports from Source |
 |-----------|---------------------|
-| `fit/additional.test.ts` | 12 files |
+| `fit/additional.test.ts` | 13 files |
 | `fit/controls.test.ts` | 0 files |
-| `fit/model.test.ts` | 10 files |
+| `fit/model.test.ts` | 11 files |
 | `fit/options.test.ts` | 5 files |
-| `integration/browser-egress.test.ts` | 10 files |
-| `integration/browser-element.test.ts` | 10 files |
-| `integration/browser-lifetime.test.ts` | 14 files |
-| `integration/browser-navigation.test.ts` | 10 files |
-| `integration/browser-render.test.ts` | 13 files |
+| `integration/browser-egress.test.ts` | 11 files |
+| `integration/browser-element.test.ts` | 11 files |
+| `integration/browser-lifetime.test.ts` | 15 files |
+| `integration/browser-navigation.test.ts` | 11 files |
+| `integration/browser-render.test.ts` | 14 files |
 | `integration/browser-svg-page-policy.test.ts` | 2 files |
-| `integration/cdf-image-formats.test.ts` | 10 files |
-| `integration/chem-pdf.test.ts` | 10 files |
-| `integration/dicom-images.test.ts` | 10 files |
-| `integration/fits-image-formats.test.ts` | 10 files |
-| `integration/fits-table-formats.test.ts` | 10 files |
-| `integration/format-pairs.test.ts` | 10 files |
+| `integration/cdf-image-formats.test.ts` | 11 files |
+| `integration/chem-pdf.test.ts` | 11 files |
+| `integration/dicom-images.test.ts` | 11 files |
+| `integration/fits-image-formats.test.ts` | 11 files |
+| `integration/fits-table-formats.test.ts` | 11 files |
+| `integration/format-pairs.test.ts` | 11 files |
 | `integration/gallery.test.ts` | 0 files |
-| `integration/image-formats.test.ts` | 10 files |
-| `integration/ipynb-pdf.test.ts` | 12 files |
-| `integration/las-images.test.ts` | 10 files |
-| `integration/markdown-pdf.test.ts` | 12 files |
-| `integration/mermaid-browser-capture.test.ts` | 14 files |
-| `integration/mermaid-browser-corpus.test.ts` | 11 files |
-| `integration/mermaid-browser.test.ts` | 10 files |
-| `integration/mermaid-embedded-reach.test.ts` | 13 files |
-| `integration/mesh-viewer.test.ts` | 48 files |
-| `integration/molecule-viewer.test.ts` | 11 files |
-| `integration/obj-3mf-browser.test.ts` | 10 files |
+| `integration/image-formats.test.ts` | 11 files |
+| `integration/interchange-ply.test.ts` | 11 files |
+| `integration/ipynb-pdf.test.ts` | 13 files |
+| `integration/las-images.test.ts` | 11 files |
+| `integration/markdown-pdf.test.ts` | 13 files |
+| `integration/mermaid-browser-capture.test.ts` | 15 files |
+| `integration/mermaid-browser-corpus.test.ts` | 12 files |
+| `integration/mermaid-browser.test.ts` | 11 files |
+| `integration/mermaid-embedded-reach.test.ts` | 14 files |
+| `integration/mesh-viewer.test.ts` | 49 files |
+| `integration/molecule-viewer.test.ts` | 12 files |
+| `integration/obj-3mf-browser.test.ts` | 11 files |
 | `integration/page-checker.test.ts` | 0 files |
-| `integration/pdf-pages.test.ts` | 10 files |
-| `integration/plot-pdf.test.ts` | 11 files |
-| `integration/svg-output-safety-browser.test.ts` | 10 files |
-| `integration/tex-font-rdf.test.ts` | 10 files |
+| `integration/pdf-pages.test.ts` | 11 files |
+| `integration/plot-pdf.test.ts` | 12 files |
+| `integration/svg-output-safety-browser.test.ts` | 11 files |
+| `integration/tex-font-rdf.test.ts` | 11 files |
 | `integration/tex-fontenc.test.ts` | 2 files |
 | `integration/tex-latin-modern.test.ts` | 3 files |
 | `integration/tex-libraries.test.ts` | 2 files |
 | `integration/tex-render.test.ts` | 1 files |
-| `integration/tex-special-markup.test.ts` | 10 files |
+| `integration/tex-special-markup.test.ts` | 11 files |
 | `integration/tikz-corpus.test.ts` | 0 files |
-| `integration/tikz-render.test.ts` | 10 files |
-| `integration/usd-browser.test.ts` | 10 files |
+| `integration/tikz-render.test.ts` | 11 files |
+| `integration/usd-browser.test.ts` | 11 files |
 | `integration/viewer-watch.test.ts` | 0 files |
 | `model/anchors.test.ts` | 0 files |
 | `model/conformance.test.ts` | 4 files |
@@ -728,10 +739,10 @@ The following 107 source files are not directly imported by any test file:
 | `unit/browser-stage.test.ts` | 5 files |
 | `unit/browser-wait-exit.test.ts` | 1 files |
 | `unit/cad-build.test.ts` | 7 files |
-| `unit/cad-deep-nesting.test.ts` | 12 files |
+| `unit/cad-deep-nesting.test.ts` | 13 files |
 | `unit/cad-document.test.ts` | 2 files |
 | `unit/cad-names.test.ts` | 12 files |
-| `unit/cad-numeric-contract.test.ts` | 13 files |
+| `unit/cad-numeric-contract.test.ts` | 14 files |
 | `unit/cad-walk-order.test.ts` | 2 files |
 | `unit/capability-routes.test.ts` | 5 files |
 | `unit/cdf-backends.test.ts` | 11 files |
@@ -742,7 +753,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/cdf-time.test.ts` | 1 files |
 | `unit/cdf-values.test.ts` | 2 files |
 | `unit/check-stages.test.ts` | 2 files |
-| `unit/check.test.ts` | 12 files |
+| `unit/check.test.ts` | 13 files |
 | `unit/chem-corpus.test.ts` | 1 files |
 | `unit/chem-draw.test.ts` | 2 files |
 | `unit/chem-render.test.ts` | 13 files |
@@ -751,7 +762,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/chem-sdf.test.ts` | 2 files |
 | `unit/chem-source.test.ts` | 2 files |
 | `unit/cleanup-failure.test.ts` | 1 files |
-| `unit/cmmn-backends.test.ts` | 11 files |
+| `unit/cmmn-backends.test.ts` | 12 files |
 | `unit/cmmn-corpus.test.ts` | 3 files |
 | `unit/cmmn-dot.test.ts` | 3 files |
 | `unit/cmmn-model.test.ts` | 2 files |
@@ -774,7 +785,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/dmn-table.test.ts` | 3 files |
 | `unit/dot-omissions.test.ts` | 1 files |
 | `unit/dxf-backends.test.ts` | 13 files |
-| `unit/dxf-binary-render.test.ts` | 10 files |
+| `unit/dxf-binary-render.test.ts` | 11 files |
 | `unit/dxf-binary.test.ts` | 2 files |
 | `unit/dxf-corpus.test.ts` | 3 files |
 | `unit/dxf-draw.test.ts` | 4 files |
@@ -797,8 +808,8 @@ The following 107 source files are not directly imported by any test file:
 | `unit/fits-table-figure.test.ts` | 3 files |
 | `unit/fits-table.test.ts` | 2 files |
 | `unit/fits-tiles.test.ts` | 5 files |
-| `unit/format-pairs.test.ts` | 23 files |
-| `unit/gallery-page.test.ts` | 10 files |
+| `unit/format-pairs.test.ts` | 24 files |
+| `unit/gallery-page.test.ts` | 11 files |
 | `unit/geojson-backends.test.ts` | 10 files |
 | `unit/geojson-corpus.test.ts` | 3 files |
 | `unit/geojson-draw.test.ts` | 4 files |
@@ -809,7 +820,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/geojson-wkt.test.ts` | 3 files |
 | `unit/glb-writer.test.ts` | 2 files |
 | `unit/graph-corpus.test.ts` | 1 files |
-| `unit/graph-dot-nesting.test.ts` | 15 files |
+| `unit/graph-dot-nesting.test.ts` | 16 files |
 | `unit/graph-dot.test.ts` | 2 files |
 | `unit/graph-image.test.ts` | 1 files |
 | `unit/graph-large.test.ts` | 0 files |
@@ -818,7 +829,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/graph-png.test.ts` | 5 files |
 | `unit/graph-registry.test.ts` | 2 files |
 | `unit/graph-svg-backend.test.ts` | 4 files |
-| `unit/hdf5-render.test.ts` | 10 files |
+| `unit/hdf5-render.test.ts` | 11 files |
 | `unit/hdf5.test.ts` | 1 files |
 | `unit/heap-floor-bun.test.ts` | 1 files |
 | `unit/html-address.test.ts` | 3 files |
@@ -826,25 +837,28 @@ The following 107 source files are not directly imported by any test file:
 | `unit/html-convert.test.ts` | 1 files |
 | `unit/html-fetch-image.test.ts` | 2 files |
 | `unit/html-md-reader.test.ts` | 1 files |
-| `unit/html-md-render.test.ts` | 12 files |
-| `unit/html-output-safety.test.ts` | 10 files |
+| `unit/html-md-render.test.ts` | 13 files |
+| `unit/html-output-safety.test.ts` | 11 files |
 | `unit/image-formats.test.ts` | 7 files |
-| `unit/index-exports.test.ts` | 10 files |
+| `unit/index-exports.test.ts` | 11 files |
+| `unit/interchange-binary.test.ts` | 7 files |
+| `unit/interchange-documents.test.ts` | 2 files |
 | `unit/interchange-files.test.ts` | 6 files |
-| `unit/interchange-pairs.test.ts` | 13 files |
-| `unit/interchange-render.test.ts` | 13 files |
+| `unit/interchange-media.test.ts` | 4 files |
+| `unit/interchange-pairs.test.ts` | 14 files |
+| `unit/interchange-render.test.ts` | 14 files |
 | `unit/ipynb-ansi.test.ts` | 2 files |
-| `unit/ipynb-document.test.ts` | 22 files |
+| `unit/ipynb-document.test.ts` | 23 files |
 | `unit/ipynb-image.test.ts` | 1 files |
 | `unit/ipynb-reader.test.ts` | 3 files |
 | `unit/las.test.ts` | 5 files |
 | `unit/lean.test.ts` | 2 files |
-| `unit/markdown-document.test.ts` | 16 files |
+| `unit/markdown-document.test.ts` | 17 files |
 | `unit/markdown-inline-svg.test.ts` | 1 files |
 | `unit/markdown-reader.test.ts` | 3 files |
 | `unit/math-backends.test.ts` | 9 files |
-| `unit/math-char-limit.test.ts` | 14 files |
-| `unit/math-chem-limit.test.ts` | 11 files |
+| `unit/math-char-limit.test.ts` | 15 files |
+| `unit/math-chem-limit.test.ts` | 12 files |
 | `unit/math-corpus.test.ts` | 0 files |
 | `unit/math-font-ranges.test.ts` | 1 files |
 | `unit/math-registry.test.ts` | 2 files |
@@ -857,11 +871,11 @@ The following 107 source files are not directly imported by any test file:
 | `unit/mermaid-class.test.ts` | 3 files |
 | `unit/mermaid-common.test.ts` | 1 files |
 | `unit/mermaid-corpus.test.ts` | 1 files |
-| `unit/mermaid-linear-scan.test.ts` | 15 files |
+| `unit/mermaid-linear-scan.test.ts` | 16 files |
 | `unit/mermaid-network.test.ts` | 0 files |
 | `unit/mermaid-registry.test.ts` | 2 files |
 | `unit/mermaid-render.test.ts` | 0 files |
-| `unit/mermaid-route-lenient.test.ts` | 10 files |
+| `unit/mermaid-route-lenient.test.ts` | 11 files |
 | `unit/mermaid-routing-scan.test.ts` | 1 files |
 | `unit/mermaid-routing.test.ts` | 1 files |
 | `unit/mermaid-sequence.test.ts` | 3 files |
@@ -876,25 +890,25 @@ The following 107 source files are not directly imported by any test file:
 | `unit/mesh-dfm-orientation.test.ts` | 3 files |
 | `unit/mesh-dfm-reach.test.ts` | 2 files |
 | `unit/mesh-dfm.test.ts` | 5 files |
-| `unit/mesh-drawing-limit.test.ts` | 15 files |
-| `unit/mesh-drawing-svg.test.ts` | 19 files |
+| `unit/mesh-drawing-limit.test.ts` | 16 files |
+| `unit/mesh-drawing-svg.test.ts` | 20 files |
 | `unit/mesh-drawing.test.ts` | 7 files |
 | `unit/mesh-dxf.test.ts` | 8 files |
 | `unit/mesh-edges-linear.test.ts` | 3 files |
 | `unit/mesh-edges.test.ts` | 1 files |
 | `unit/mesh-file-corpus.test.ts` | 2 files |
-| `unit/mesh-file-drawing.test.ts` | 20 files |
-| `unit/mesh-file-render.test.ts` | 48 files |
+| `unit/mesh-file-drawing.test.ts` | 21 files |
+| `unit/mesh-file-render.test.ts` | 49 files |
 | `unit/mesh-finite.test.ts` | 17 files |
 | `unit/mesh-glb.test.ts` | 3 files |
 | `unit/mesh-holes.test.ts` | 3 files |
 | `unit/mesh-large.test.ts` | 3 files |
 | `unit/mesh-limit.test.ts` | 3 files |
-| `unit/mesh-ply-render.test.ts` | 10 files |
+| `unit/mesh-ply-render.test.ts` | 11 files |
 | `unit/mesh-ply.test.ts` | 1 files |
 | `unit/mesh-png-order.test.ts` | 5 files |
 | `unit/mesh-points.test.ts` | 2 files |
-| `unit/mesh-prc-render.test.ts` | 10 files |
+| `unit/mesh-prc-render.test.ts` | 11 files |
 | `unit/mesh-prc.test.ts` | 2 files |
 | `unit/mesh-read-3mf.test.ts` | 4 files |
 | `unit/mesh-read-glb.test.ts` | 2 files |
@@ -908,6 +922,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/mesh-viewer-script.test.ts` | 2 files |
 | `unit/mesh-viewer.test.ts` | 5 files |
 | `unit/mesh-zip.test.ts` | 2 files |
+| `unit/model-basic.test.ts` | 12 files |
 | `unit/model-container.test.ts` | 4 files |
 | `unit/model-inventory.test.ts` | 6 files |
 | `unit/model-json-fuzz.test.ts` | 3 files |
@@ -916,7 +931,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/model-numeric-parity.test.ts` | 0 files |
 | `unit/model-plan.test.ts` | 0 files |
 | `unit/model-release.test.ts` | 4 files |
-| `unit/modelica-backends.test.ts` | 18 files |
+| `unit/modelica-backends.test.ts` | 19 files |
 | `unit/modelica-corpus.test.ts` | 3 files |
 | `unit/modelica-parse.test.ts` | 2 files |
 | `unit/modelica-tokens.test.ts` | 2 files |
@@ -925,14 +940,14 @@ The following 107 source files are not directly imported by any test file:
 | `unit/molecule-bonds.test.ts` | 3 files |
 | `unit/molecule-cell.test.ts` | 1 files |
 | `unit/molecule-cif.test.ts` | 3 files |
-| `unit/molecule-json.test.ts` | 26 files |
+| `unit/molecule-json.test.ts` | 27 files |
 | `unit/molecule-mesh.test.ts` | 5 files |
 | `unit/molecule-pdb.test.ts` | 3 files |
 | `unit/molecule-xyz.test.ts` | 3 files |
 | `unit/nesting-scan.test.ts` | 4 files |
-| `unit/nesting.test.ts` | 20 files |
+| `unit/nesting.test.ts` | 21 files |
 | `unit/netcdf.test.ts` | 3 files |
-| `unit/network-backends.test.ts` | 13 files |
+| `unit/network-backends.test.ts` | 14 files |
 | `unit/network-corpus.test.ts` | 2 files |
 | `unit/network-dot.test.ts` | 6 files |
 | `unit/network-gexf.test.ts` | 1 files |
@@ -945,15 +960,15 @@ The following 107 source files are not directly imported by any test file:
 | `unit/no-bun-api.test.ts` | 0 files |
 | `unit/no-sandbox-flag.test.ts` | 0 files |
 | `unit/obj-3mf-corpus.test.ts` | 0 files |
-| `unit/obj-3mf-render.test.ts` | 48 files |
-| `unit/options-contract.test.ts` | 15 files |
-| `unit/options-export.test.ts` | 11 files |
+| `unit/obj-3mf-render.test.ts` | 49 files |
+| `unit/options-contract.test.ts` | 16 files |
+| `unit/options-export.test.ts` | 12 files |
 | `unit/options-render.test.ts` | 2 files |
 | `unit/options-table.test.ts` | 4 files |
 | `unit/options-types-gate.test.ts` | 0 files |
 | `unit/outline-mesh.test.ts` | 6 files |
 | `unit/outline-translate.test.ts` | 6 files |
-| `unit/outline.test.ts` | 12 files |
+| `unit/outline.test.ts` | 13 files |
 | `unit/page-checker-io.test.ts` | 0 files |
 | `unit/pdf3d-render.test.ts` | 2 files |
 | `unit/pdf3d.test.ts` | 2 files |
@@ -975,7 +990,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/plot-touchstone-corpus.test.ts` | 2 files |
 | `unit/plot-touchstone-render.test.ts` | 5 files |
 | `unit/plot-touchstone.test.ts` | 1 files |
-| `unit/ply-schema.test.ts` | 12 files |
+| `unit/ply-schema.test.ts` | 13 files |
 | `unit/process-group.test.ts` | 1 files |
 | `unit/process-guard.test.ts` | 1 files |
 | `unit/process-list.test.ts` | 0 files |
@@ -988,15 +1003,15 @@ The following 107 source files are not directly imported by any test file:
 | `unit/readme-mermaid.test.ts` | 0 files |
 | `unit/reap-job.test.ts` | 4 files |
 | `unit/remove-temp-folder.test.ts` | 0 files |
-| `unit/render-all.test.ts` | 13 files |
+| `unit/render-all.test.ts` | 14 files |
 | `unit/render-bom.test.ts` | 3 files |
 | `unit/render-cleanup.test.ts` | 3 files |
 | `unit/render-page-config.test.ts` | 2 files |
 | `unit/render.test.ts` | 4 files |
-| `unit/returned-error.test.ts` | 12 files |
+| `unit/returned-error.test.ts` | 13 files |
 | `unit/review-page.test.ts` | 0 files |
-| `unit/sarif.test.ts` | 11 files |
-| `unit/scxml-backends.test.ts` | 11 files |
+| `unit/sarif.test.ts` | 12 files |
+| `unit/scxml-backends.test.ts` | 12 files |
 | `unit/scxml-corpus.test.ts` | 3 files |
 | `unit/scxml-dot.test.ts` | 4 files |
 | `unit/scxml-model.test.ts` | 1 files |
@@ -1010,7 +1025,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/svg-animation.test.ts` | 1 files |
 | `unit/svg-compare.test.ts` | 0 files |
 | `unit/svg-labels.test.ts` | 0 files |
-| `unit/svg-output-safety.test.ts` | 11 files |
+| `unit/svg-output-safety.test.ts` | 12 files |
 | `unit/svg-sanitize-html.test.ts` | 3 files |
 | `unit/svg-sanitize.test.ts` | 2 files |
 | `unit/svg-stage-png.test.ts` | 5 files |
@@ -1025,7 +1040,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/tex-bundle-wiring.test.ts` | 5 files |
 | `unit/tex-bundles.test.ts` | 1 files |
 | `unit/tex-core-preload.test.ts` | 6 files |
-| `unit/tex-detect-scale.test.ts` | 13 files |
+| `unit/tex-detect-scale.test.ts` | 14 files |
 | `unit/tex-detect.test.ts` | 1 files |
 | `unit/tex-dvi.test.ts` | 1 files |
 | `unit/tex-folder.test.ts` | 0 files |
@@ -1049,14 +1064,14 @@ The following 107 source files are not directly imported by any test file:
 | `unit/u3d-render.test.ts` | 2 files |
 | `unit/u3d.test.ts` | 2 files |
 | `unit/usd-corpus.test.ts` | 0 files |
-| `unit/usd-source-render.test.ts` | 48 files |
+| `unit/usd-source-render.test.ts` | 49 files |
 | `unit/usda-mesh.test.ts` | 3 files |
 | `unit/usda-parse.test.ts` | 2 files |
 | `unit/usda-tokens.test.ts` | 2 files |
-| `unit/usdc-render.test.ts` | 10 files |
+| `unit/usdc-render.test.ts` | 11 files |
 | `unit/usdc.test.ts` | 4 files |
 | `unit/usdz-read.test.ts` | 5 files |
-| `unit/vcd-backends.test.ts` | 18 files |
+| `unit/vcd-backends.test.ts` | 19 files |
 | `unit/vcd-corpus.test.ts` | 3 files |
 | `unit/vcd-reader.test.ts` | 2 files |
 | `unit/vcd-sample.test.ts` | 3 files |
@@ -1064,7 +1079,7 @@ The following 107 source files are not directly imported by any test file:
 | `unit/warning-cap.test.ts` | 6 files |
 | `unit/warning-text.test.ts` | 3 files |
 | `unit/wavedrom-annotations.test.ts` | 2 files |
-| `unit/wavedrom-backends.test.ts` | 16 files |
+| `unit/wavedrom-backends.test.ts` | 17 files |
 | `unit/wavedrom-corpus.test.ts` | 1 files |
 | `unit/wavedrom-draw.test.ts` | 3 files |
 | `unit/wavedrom-overlay.test.ts` | 3 files |

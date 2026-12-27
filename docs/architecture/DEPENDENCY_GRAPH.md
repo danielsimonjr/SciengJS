@@ -90,7 +90,7 @@ The codebase is organized into the following modules:
 - **hdf5**: 4 files
 - **html**: 7 files
 - **entry**: 1 file
-- **interchange**: 3 files
+- **interchange**: 13 files
 - **ipynb**: 9 files
 - **lean**: 3 files
 - **markdown**: 7 files
@@ -191,11 +191,12 @@ The codebase is organized into the following modules:
 | `./limits.ts` | `LIMITS` | Import |
 | `./options.ts` | `checkOptions` | Import |
 | `./pairs.ts` | `PAIRS, findPair` | Import |
-| `./registry.ts` | `CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, Registry` | Import |
+| `./interchange/basic-routes.ts` | `isBasicFormat, isNativeSource` | Import |
+| `./registry.ts` | `BASIC_MODULE_URL, BackendEntry, CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, Registry` | Import |
 | `./diagnostics.ts` | `MAX_WARNING_CODE_POINTS, cappedDiagnostics, cappedWarnings, errorDiagnostic, isSourceFault, returnedDiagnostic, returnedError, returnedText, warningDiagnostic, Diagnostic` | Import |
 | `./check/stages.ts` | `CHECKED_TYPES, noCheck` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
-| `./worker/protocol.ts` | `BackendSettings, BackendOutput` | Import (type-only) |
+| `./worker/protocol.ts` | `BackendSettings, BackendOutput, WorkerInputType` | Import (type-only) |
 | `./types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderOptions, RenderRequest, RenderResult, RenderSettled` | Import |
 
 **Exports:**
@@ -347,7 +348,7 @@ The codebase is organized into the following modules:
 - Interfaces: `BackendEntry`
 - Types: `Registry`
 - Functions: `registryKey`
-- Constants: `CHECK_MODULE_URL`, `SOURCE_MODULE_URL`, `DEFAULT_REGISTRY`
+- Constants: `CHECK_MODULE_URL`, `SOURCE_MODULE_URL`, `BASIC_MODULE_URL`, `DEFAULT_REGISTRY`
 
 ---
 
@@ -2146,7 +2147,7 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
-- Functions: `crc32`, `writeGreyPng`, `writeRgbPng`
+- Functions: `crc32`, `writeGreyPng`, `writeRgbPng`, `pngRows`
 
 ---
 
@@ -2901,6 +2902,7 @@ The codebase is organized into the following modules:
 | `./sarif.ts` | `toSarif, SarifLocation, SarifLog, SarifOptions, SarifResult, SarifRule` | Re-export |
 | `./options.ts` | `OPTION_TABLE, BooleanSpec, EnumSpec, NumberSpec, OptionSpec, OptionsFor, OptionsOf, PairKey, StringSpec` | Re-export |
 | `./structure/types.ts` | `STRUCTURE_VERSION, DecisionEdge, DecisionInput, DecisionNode, DecisionOutput, DecisionRule, DecisionStructure, DecisionTable, DrawingBox, DrawingKindCount, DrawingLayer, DrawingStructure, GraphEdge, GraphGroup, GraphNode, FitsCardStructure, FitsStructure, FitsUnitStructure, CdfAttributeStructure, CdfEntryStructure, LasHeader, LasStructure, PlySummary, DicomStructure, CdfStructure, DatasetStructure, DatasetAttribute, CdfVariableStructure, GraphStructure, LeanStructure, YamlStructure, PlotAxis, PlotStructure, PlotTrace, RecordField, RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode, SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope, WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry, MoleculeStructure` | Re-export |
+| `./interchange/basic-routes.ts` | `MODEL_BASIC_FORMATS, modelBasicRoutes, ModelBasicFormat, ModelBasicRoute` | Re-export |
 | `./interchange/files.ts` | `packSourceFile, unpackSourceFile, SourceFormat` | Re-export |
 | `./structure/schemas.ts` | `STRUCTURE_SCHEMAS` | Re-export |
 | `./config.ts` | `SciengConfig, NetworkPolicy` | Re-export (type-only) |
@@ -2923,10 +2925,11 @@ The codebase is organized into the following modules:
   RecordsStructure, SequenceActor, SequenceMessage, SequenceNote, SequenceStructure, SolidNode,
   SolidStructure, TreeNode, TreeStructure, MapStructure, Structure, StructureRecord, WaveformScope,
   WaveformSignal, WaveformStructure, WaveformVariable, MoleculeAtomEntry, MoleculeCellEntry,
-  MoleculeStructure, packSourceFile, unpackSourceFile, SourceFormat, STRUCTURE_SCHEMAS, SciengConfig,
-  NetworkPolicy, INPUT_TYPES, MODEL_INPUT_TYPES, RenderInputType, BINARY_INPUT_TYPES, OUTPUT_FORMATS,
-  InputType, OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult,
-  RenderSettled, RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
+  MoleculeStructure, MODEL_BASIC_FORMATS, modelBasicRoutes, ModelBasicFormat, ModelBasicRoute,
+  packSourceFile, unpackSourceFile, SourceFormat, STRUCTURE_SCHEMAS, SciengConfig, NetworkPolicy,
+  INPUT_TYPES, MODEL_INPUT_TYPES, RenderInputType, BINARY_INPUT_TYPES, OUTPUT_FORMATS, InputType,
+  OutputFormat, RenderOptions, RenderRequest, TypedRenderRequest, RenderResult, RenderSettled,
+  RenderAsset, CheckRequest, CheckResult, Capability, CapabilityRoute
   ```
 
 
@@ -2949,12 +2952,154 @@ The codebase is organized into the following modules:
 | `../dxf/binary.ts` | `isBinaryDxf` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../model/index.ts` | `convertModelFile` | Import |
-| `../types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, InputType, RenderInputType` | Import |
+| `../mesh/read-ply.ts` | `isPlyPointCloud` | Import |
+| `../mermaid/common.ts` | `routesToBrowser` | Import |
+| `../types.ts` | `RenderInputType` | Import (type-only) |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
-| `./files.ts` | `packSourceFile, unpackSourceFile` | Import |
+| `./basic-routes.ts` | `basicVia, isBasicFormat, isNativeSource` | Import |
+| `./files.ts` | `isBinarySource, packSourceFile, unpackSourceFile` | Import |
 
 **Exports:**
 - Functions: `render`
+
+---
+
+### `src/interchange/basic-routes.ts` - basic-routes module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../pairs.ts` | `findPair` | Import |
+| `../types.ts` | `INPUT_TYPES, OUTPUT_FORMATS, InputType, OutputFormat` | Import |
+| `./files.ts` | `SourceFormat` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `ModelBasicRoute`
+- Types: `ModelBasicFormat`
+- Functions: `isNativeSource`, `isBasicFormat`, `basicVia`, `modelBasicRoutes`
+- Constants: `MODEL_BASIC_FORMATS`
+
+---
+
+### `src/interchange/basic.ts` - Reuse a native writer with its default options inside the same worker and time budget.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../outline/rows.ts` | `jsonNumber, outlineRows` | Import |
+| `../outline/views.ts` | `drawing` | Import |
+| `../registry.ts` | `DEFAULT_REGISTRY, registryKey` | Import |
+| `../types.ts` | `InputType` | Import (type-only) |
+| `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
+| `./files.ts` | `SourceFormat` | Import (type-only) |
+| `./media.ts` | `fromSvg, pngSvg, renderMedia` | Import |
+| `./documents.ts` | `*` | Import |
+| `./binary.ts` | `*` | Import |
+
+**Exports:**
+- Functions: `render`
+
+---
+
+### `src/interchange/binary-check.ts` - binary-check module
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `zlib` | `inflateSync` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError, RenderError` | Import |
+
+**Exports:**
+- Functions: `check`, `checkSize`, `inflate`
+
+---
+
+### `src/interchange/binary-mesh.ts` - binary-mesh module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError` | Import |
+| `../mesh/prc-bits.ts` | `EXPONENTS` | Import |
+| `../worker/protocol.ts` | `BackendSettings` | Import (type-only) |
+| `./binary-check.ts` | `check, checkSize, inflate` | Import |
+
+**Exports:**
+- Functions: `meshPreview`
+
+---
+
+### `src/interchange/binary-page.ts` - binary-page module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError` | Import |
+| `../svg/safe.ts` | `escapeXml` | Import |
+| `./binary-check.ts` | `check, checkSize` | Import |
+
+**Exports:**
+- Functions: `pageSvg`
+
+---
+
+### `src/interchange/binary-pdf.ts` - binary-pdf module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError` | Import |
+| `../fits/png.ts` | `pngRows, writeRgbPng` | Import |
+| `../limits.ts` | `LIMITS` | Import |
+| `./binary-check.ts` | `check, checkSize, inflate` | Import |
+| `./binary-page.ts` | `pageSvg` | Import |
+| `./media.ts` | `pngSvg` | Import |
+
+**Exports:**
+- Functions: `pdfPreview`
+
+---
+
+### `src/interchange/binary.ts` - binary module
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../worker/protocol.ts` | `BackendOutput, WorkerInputType, WorkerJob` | Import (type-only) |
+| `./binary-check.ts` | `check, checkSize` | Import |
+| `./binary-mesh.ts` | `meshPreview` | Import |
+| `./binary-pdf.ts` | `pdfPreview` | Import |
+| `./media.ts` | `fromSvg` | Import |
+
+**Exports:**
+- Functions: `renderBinary`
+
+---
+
+### `src/interchange/documents.ts` - Use the HTML and PDF page builders for a restored document. Capture the entire scrollable area, including content
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../browser/input.ts` | `blockedWarnings, browserPathOf, DEFAULT_HEIGHT, DEFAULT_SCALE, DEFAULT_WIDTH, rasterFormatOf` | Import |
+| `../browser/page.ts` | `SVG_PAGE_POLICY, svgPageHtml` | Import |
+| `../browser/render.ts` | `renderHtmlPage` | Import |
+| `../diagnostics.ts` | `withAddedWarnings` | Import |
+| `../graph/text.ts` | `sourceText` | Import |
+| `../ipynb/document.ts` | `buildNotebook` | Import |
+| `../ipynb/plan.ts` | `readNotebookOptions` | Import |
+| `../markdown/document.ts` | `buildDocument, DocumentPage` | Import |
+| `../worker/protocol.ts` | `BackendSettings, BackendOutput, WorkerInputType, WorkerJob` | Import (type-only) |
+| `./media.ts` | `pngSvg` | Import |
+
+**Exports:**
+- Functions: `renderDocument`
 
 ---
 
@@ -2977,7 +3122,41 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Types: `SourceFormat`
-- Functions: `packSourceFile`, `unpackSourceFile`
+- Functions: `isBinarySource`, `packSourceFile`, `unpackSourceFile`
+
+---
+
+### `src/interchange/media-webp.ts` - Bound the dimensions before Chromium decodes a still WebP. Skip padded metadata chunks. An extended
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `limitError, RenderError` | Import |
+| `../ipynb/image.ts` | `MAX_IMAGE_PIXELS, MAX_IMAGE_SIDE, PixelSize` | Import |
+
+**Exports:**
+- Functions: `webpSize`
+
+---
+
+### `src/interchange/media.ts` - The SVG sanitizer accepts PNG and JPEG images. Decode WebP into a transparent PNG in a private
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../browser/input.ts` | `browserPathOf, checkImageSize, DEFAULT_QUALITY` | Import |
+| `../browser/page.ts` | `scriptJson, svgPageHtml` | Import |
+| `../browser/render.ts` | `renderHtmlPage` | Import |
+| `../errors.ts` | `limitError, RenderError` | Import |
+| `../graph/backend-png.ts` | `svgDocumentToPng` | Import |
+| `../ipynb/image.ts` | `checkImage, MAX_IMAGE_BYTES, ImageMime, PixelSize` | Import |
+| `../mermaid/browser.ts` | `drawSvgToImage, drawSvgToPdf` | Import |
+| `../svg/safe.ts` | `sanitizeSvg` | Import |
+| `../worker/protocol.ts` | `BackendOutput, WorkerInputType, WorkerJob` | Import (type-only) |
+| `./media-webp.ts` | `webpSize` | Import |
+
+**Exports:**
+- Functions: `pngSvg`, `fromSvg`, `renderMedia`
 
 ---
 
@@ -4499,6 +4678,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `PrcBits`
+- Constants: `EXPONENTS`
 
 ---
 
@@ -4571,7 +4751,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/read-ply.ts` - read-ply module
+### `src/mesh/read-ply.ts` - Select the point viewer for model files with no face records. The chosen backend still validates every record
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4581,7 +4761,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `PlyFile`
-- Functions: `readPly`
+- Functions: `isPlyPointCloud`, `readPly`
 
 ---
 
@@ -6011,16 +6191,16 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../errors.ts` | `limitError` | Import |
+| `../errors.ts` | `limitError, RenderError` | Import |
 | `../lean/index.ts` | `parseLean` | Import |
 | `../limits.ts` | `LIMITS` | Import |
 | `../structure/types.ts` | `LeanStructure, YamlStructure` | Import (type-only) |
-| `../yaml/index.ts` | `parseYaml, YamlValue` | Import |
+| `../yaml/index.ts` | `parseYaml` | Import |
 
 **Exports:**
 - Interfaces: `OutlineRow`
 - Types: `Outline`
-- Functions: `readOutline`, `outlineRows`
+- Functions: `readOutline`, `jsonNumber`, `outlineRows`
 
 ---
 
@@ -7358,9 +7538,8 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../types.ts` | `RenderInputType` | Import (type-only) |
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
-| `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
+| `./protocol.ts` | `BackendOutput, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
 | `../diagnostics.ts` | `cappedDiagnostics, cappedWarnings` | Import |
 | `../browser/profile.ts` | `setProfileRoot` | Import |
 | `../browser/launcher.ts` | `parentLauncher, setBrowserLauncher` | Import |
@@ -7383,6 +7562,8 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../interchange/basic-routes.ts` | `ModelBasicRoute` | Import (type-only) |
+| `../interchange/files.ts` | `SourceFormat` | Import (type-only) |
 | `../limits.ts` | `ModelLimits` | Import (type-only) |
 | `../config.ts` | `NetworkPolicy` | Import (type-only) |
 | `../errors.ts` | `RenderErrorCode, ErrorLimit` | Import (type-only) |
@@ -7391,7 +7572,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `BackendSettings`, `WorkerJob`, `BackendOutput`
-- Types: `WorkerMessage`
+- Types: `WorkerInputType`, `WorkerMessage`
 
 ---
 
@@ -7411,12 +7592,11 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../types.ts` | `RenderInputType` | Import (type-only) |
 | `./heap-flags.ts` | `hostHeapFlags, startUnderOwnLimit` | Import |
 | `../errors.ts` | `RenderError, withCleanupFailure, copyError, limitError` | Import |
 | `../limits.ts` | `modelHeapMb, modelLimits, ModelLimits` | Import |
 | `../timer.ts` | `checkDelay, startTimer` | Import |
-| `./protocol.ts` | `BackendOutput, WorkerJob, WorkerMessage` | Import (type-only) |
+| `./protocol.ts` | `BackendOutput, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
 | `./thrown.ts` | `describeThrown` | Import |
 | `../diagnostics.ts` | `withAddedWarnings` | Import |
 | `../browser/profile.ts` | `JOB_PREFIX` | Re-export |
@@ -7785,46 +7965,46 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 1 file | 213 files |
-| `src/worker/protocol` | 5 files | 128 files |
-| `src/graph/text` | 1 file | 73 files |
+| `src/errors` | 1 file | 220 files |
+| `src/worker/protocol` | 7 files | 133 files |
+| `src/graph/text` | 1 file | 75 files |
+| `src/svg/safe` | 2 files | 51 files |
 | `src/check/stages` | 50 files | 2 files |
-| `src/svg/safe` | 2 files | 49 files |
-| `src/mermaid/browser` | 6 files | 26 files |
+| `src/mermaid/browser` | 6 files | 27 files |
+| `src/diagnostics` | 1 file | 31 files |
 | `src/options` | 16 files | 16 files |
-| `src/diagnostics` | 1 file | 30 files |
 | `src/mesh/backend-glb` | 14 files | 16 files |
 | `src/structure/types` | 2 files | 28 files |
 | `src/browser/backend-svg-image` | 28 files | 1 file |
-| `src/graph/backend-png` | 8 files | 20 files |
+| `src/graph/backend-png` | 8 files | 21 files |
 | `src/mesh/read` | 3 files | 24 files |
 | `src/nesting` | 1 file | 25 files |
 | `src/structure/write` | 3 files | 23 files |
+| `src/browser/render` | 12 files | 12 files |
+| `src/browser/input` | 1 file | 22 files |
 | `src/graph/dot` | 7 files | 16 files |
 | `src/mesh/index` | 23 files | 0 files |
-| `src/browser/render` | 12 files | 10 files |
-| `src/browser/input` | 1 file | 20 files |
 | `src/xml/strict` | 3 files | 18 files |
+| `src/limits` | 1 file | 17 files |
 | `src/types` | 3 files | 15 files |
-| `src/limits` | 1 file | 16 files |
+| `src/mermaid/common` | 4 files | 13 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/fits/content` | 13 files | 3 files |
-| `src/mermaid/common` | 4 files | 12 files |
 | `src/dataset/render` | 12 files | 3 files |
+| `src/index` | 12 files | 3 files |
 | `src/outline/mesh` | 14 files | 1 file |
 | `src/plot/backend-svg` | 7 files | 8 files |
+| `src/core` | 13 files | 1 file |
 | `src/dmn/render` | 8 files | 6 files |
-| `src/index` | 11 files | 3 files |
+| `src/interchange/media` | 10 files | 4 files |
 | `src/math/source` | 6 files | 8 files |
 | `src/mesh/backend-pdf3d` | 13 files | 1 file |
 | `src/scan-work` | 0 files | 14 files |
-| `src/core` | 12 files | 1 file |
 | `src/dmn/model` | 4 files | 9 files |
 | `src/fits/reader` | 2 files | 11 files |
 | `src/geojson/reader` | 2 files | 11 files |
+| `src/ipynb/document` | 10 files | 3 files |
 | `src/markdown/blocks` | 11 files | 2 files |
-| `src/model/reader` | 10 files | 3 files |
-| `src/network/render` | 7 files | 6 files |
 
 ---
 
@@ -8047,370 +8227,378 @@ graph TD
 
     subgraph Interchange
         N132[backend]
-        N133[files]
-        N134[pairs]
+        N133[basic-routes]
+        N134[basic]
+        N135[binary-check]
+        N136[binary-mesh]
+        N137[binary-page]
+        N138[binary-pdf]
+        N139[binary]
+        N140[documents]
+        N141[files]
+        N142[...3 more]
     end
 
     subgraph Ipynb
-        N135[ansi]
-        N136[backend-html]
-        N137[backend-md]
-        N138[backend-pdf]
-        N139[document]
-        N140[image]
-        N141[markdown]
-        N142[plan]
-        N143[reader]
+        N143[ansi]
+        N144[backend-html]
+        N145[backend-md]
+        N146[backend-pdf]
+        N147[document]
+        N148[image]
+        N149[markdown]
+        N150[plan]
+        N151[reader]
     end
 
     subgraph Lean
-        N144[headers]
-        N145[index]
-        N146[reader]
+        N152[headers]
+        N153[index]
+        N154[reader]
     end
 
     subgraph Markdown
-        N147[backend-html]
-        N148[backend-pdf]
-        N149[blocks]
-        N150[document]
-        N151[inline-svg]
-        N152[inline]
-        N153[reader]
+        N155[backend-html]
+        N156[backend-pdf]
+        N157[blocks]
+        N158[document]
+        N159[inline-svg]
+        N160[inline]
+        N161[reader]
     end
 
     subgraph Math
-        N154[backend-mathml-pdf]
-        N155[backend-mathml-png]
-        N156[backend-mathml-svg]
-        N157[backend-mathml]
-        N158[backend-pdf]
-        N159[backend-png]
-        N160[backend-svg]
-        N161[font-ranges]
-        N162[index]
-        N163[mathml-draw]
-        N164[...5 more]
-    end
-
-    subgraph Mermaid
-        N165[backend-json]
+        N162[backend-mathml-pdf]
+        N163[backend-mathml-png]
+        N164[backend-mathml-svg]
+        N165[backend-mathml]
         N166[backend-pdf]
         N167[backend-png]
         N168[backend-svg]
-        N169[browser]
-        N170[class]
-        N171[common]
-        N172[diagrams]
-        N173[index]
-        N174[line-reader]
-        N175[...5 more]
+        N169[font-ranges]
+        N170[index]
+        N171[mathml-draw]
+        N172[...5 more]
+    end
+
+    subgraph Mermaid
+        N173[backend-json]
+        N174[backend-pdf]
+        N175[backend-png]
+        N176[backend-svg]
+        N177[browser]
+        N178[class]
+        N179[common]
+        N180[diagrams]
+        N181[index]
+        N182[line-reader]
+        N183[...5 more]
     end
 
     subgraph Mesh
-        N176[backend-3mf]
-        N177[backend-dfm]
-        N178[backend-dxf]
-        N179[backend-glb]
-        N180[backend-html]
-        N181[backend-json]
-        N182[backend-las]
-        N183[backend-pdf]
-        N184[backend-pdf3d]
-        N185[backend-ply]
-        N186[...52 more]
+        N184[backend-3mf]
+        N185[backend-dfm]
+        N186[backend-dxf]
+        N187[backend-glb]
+        N188[backend-html]
+        N189[backend-json]
+        N190[backend-las]
+        N191[backend-pdf]
+        N192[backend-pdf3d]
+        N193[backend-ply]
+        N194[...52 more]
     end
 
     subgraph Model
-        N187[arrays]
-        N188[container]
-        N189[digest]
-        N190[expand]
-        N191[fields]
-        N192[index]
-        N193[json]
-        N194[keys]
-        N195[manifest]
-        N196[names]
-        N197[...4 more]
+        N195[arrays]
+        N196[container]
+        N197[digest]
+        N198[expand]
+        N199[fields]
+        N200[index]
+        N201[json]
+        N202[keys]
+        N203[manifest]
+        N204[names]
+        N205[...4 more]
     end
 
     subgraph Modelica
-        N198[annotation]
-        N199[backend-json]
-        N200[backend-pdf]
-        N201[backend-png]
-        N202[backend-svg]
-        N203[dot]
-        N204[index]
-        N205[layout]
-        N206[parse]
-        N207[render]
-        N208[...2 more]
+        N206[annotation]
+        N207[backend-json]
+        N208[backend-pdf]
+        N209[backend-png]
+        N210[backend-svg]
+        N211[dot]
+        N212[index]
+        N213[layout]
+        N214[parse]
+        N215[render]
+        N216[...2 more]
     end
 
     subgraph Molecule
-        N209[backend-json]
-        N210[bonds]
-        N211[build]
-        N212[cell]
-        N213[elements]
-        N214[index]
-        N215[model]
-        N216[read-cif]
-        N217[read-pdb]
-        N218[read-xyz]
-        N219[...3 more]
+        N217[backend-json]
+        N218[bonds]
+        N219[build]
+        N220[cell]
+        N221[elements]
+        N222[index]
+        N223[model]
+        N224[read-cif]
+        N225[read-pdb]
+        N226[read-xyz]
+        N227[...3 more]
     end
 
     subgraph Netcdf
-        N220[backend]
-        N221[reader]
+        N228[backend]
+        N229[reader]
     end
 
     subgraph Network
-        N222[backend-json]
-        N223[backend-pdf]
-        N224[backend-png]
-        N225[backend-svg]
-        N226[dot]
-        N227[gexf]
-        N228[graphml]
-        N229[index]
-        N230[labels]
-        N231[model]
-        N232[...3 more]
+        N230[backend-json]
+        N231[backend-pdf]
+        N232[backend-png]
+        N233[backend-svg]
+        N234[dot]
+        N235[gexf]
+        N236[graphml]
+        N237[index]
+        N238[labels]
+        N239[model]
+        N240[...3 more]
     end
 
     subgraph Newick
-        N233[backend-json]
-        N234[backend-pdf]
-        N235[backend-png]
-        N236[backend-svg]
-        N237[draw]
-        N238[index]
-        N239[reader]
-        N240[render]
+        N241[backend-json]
+        N242[backend-pdf]
+        N243[backend-png]
+        N244[backend-svg]
+        N245[draw]
+        N246[index]
+        N247[reader]
+        N248[render]
     end
 
     subgraph Outline
-        N241[backend]
-        N242[mesh]
-        N243[model]
-        N244[rows]
-        N245[translate]
-        N246[views]
+        N249[backend]
+        N250[mesh]
+        N251[model]
+        N252[rows]
+        N253[translate]
+        N254[views]
     end
 
     subgraph Plot
-        N247[backend-html]
-        N248[backend-json]
-        N249[backend-pdf]
-        N250[backend-png]
-        N251[backend-svg]
-        N252[control]
-        N253[index]
-        N254[jcamp]
-        N255[plotter]
-        N256[reader]
-        N257[...4 more]
+        N255[backend-html]
+        N256[backend-json]
+        N257[backend-pdf]
+        N258[backend-png]
+        N259[backend-svg]
+        N260[control]
+        N261[index]
+        N262[jcamp]
+        N263[plotter]
+        N264[reader]
+        N265[...4 more]
     end
 
     subgraph Raster
-        N258[index]
-        N259[warnings]
+        N266[index]
+        N267[warnings]
     end
 
     subgraph Scxml
-        N260[backend-json]
-        N261[backend-pdf]
-        N262[backend-png]
-        N263[backend-svg]
-        N264[dot]
-        N265[index]
-        N266[model]
-        N267[render]
-        N268[structure]
+        N268[backend-json]
+        N269[backend-pdf]
+        N270[backend-png]
+        N271[backend-svg]
+        N272[dot]
+        N273[index]
+        N274[model]
+        N275[render]
+        N276[structure]
     end
 
     subgraph Structure
-        N269[schemas]
-        N270[types]
-        N271[write]
+        N277[schemas]
+        N278[types]
+        N279[write]
     end
 
     subgraph Svg
-        N272[safe]
+        N280[safe]
     end
 
     subgraph Sysml
-        N273[backend-json]
-        N274[backend-pdf]
-        N275[backend-png]
-        N276[backend-svg]
-        N277[index]
-        N278[parse]
-        N279[render]
-        N280[structure]
-        N281[tokens]
-        N282[views]
+        N281[backend-json]
+        N282[backend-pdf]
+        N283[backend-png]
+        N284[backend-svg]
+        N285[index]
+        N286[parse]
+        N287[render]
+        N288[structure]
+        N289[tokens]
+        N290[views]
     end
 
     subgraph Tex
-        N283[backend-pdf]
-        N284[backend-png]
-        N285[backend-svg]
-        N286[bundles]
-        N287[detect]
-        N288[dvi]
-        N289[fontmap]
-        N290[host]
-        N291[index]
-        N292[preamble]
-        N293[...8 more]
+        N291[backend-pdf]
+        N292[backend-png]
+        N293[backend-svg]
+        N294[bundles]
+        N295[detect]
+        N296[dvi]
+        N297[fontmap]
+        N298[host]
+        N299[index]
+        N300[preamble]
+        N301[...8 more]
     end
 
     subgraph Vcd
-        N294[backend-json]
-        N295[backend-pdf]
-        N296[backend-png]
-        N297[backend-svg]
-        N298[index]
-        N299[reader]
-        N300[render]
-        N301[sample]
-        N302[structure]
+        N302[backend-json]
+        N303[backend-pdf]
+        N304[backend-png]
+        N305[backend-svg]
+        N306[index]
+        N307[reader]
+        N308[render]
+        N309[sample]
+        N310[structure]
     end
 
     subgraph Wavedrom
-        N303[annotations]
-        N304[backend-pdf]
-        N305[backend-png]
-        N306[backend-svg]
-        N307[draw]
-        N308[index]
-        N309[overlay]
-        N310[reader]
-        N311[render]
+        N311[annotations]
+        N312[backend-pdf]
+        N313[backend-png]
+        N314[backend-svg]
+        N315[draw]
+        N316[index]
+        N317[overlay]
+        N318[reader]
+        N319[render]
     end
 
     subgraph Worker
-        N312[entry]
-        N313[heap-flags]
-        N314[protocol]
-        N315[run]
-        N316[thrown]
-        N317[wasm-limit]
+        N320[entry]
+        N321[heap-flags]
+        N322[protocol]
+        N323[run]
+        N324[thrown]
+        N325[wasm-limit]
     end
 
     subgraph Xml
-        N318[omissions]
-        N319[strict]
+        N326[omissions]
+        N327[strict]
     end
 
     subgraph Yaml
-        N320[index]
-        N321[reader]
-        N322[scalar]
+        N328[index]
+        N329[reader]
+        N330[scalar]
     end
 
     subgraph Trials/t1-graph
-        N323[compare-layout.mjs]
-        N324[make-sources.mjs]
-        N325[measure.mjs]
+        N331[compare-layout.mjs]
+        N332[make-sources.mjs]
+        N333[measure.mjs]
     end
 
     subgraph Trials/t2-mesh
-        N326[measure.mjs]
+        N334[measure.mjs]
     end
 
     subgraph Trials/t3-tex
-        N327[index.cjs]
+        N335[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N328[pinned.js]
-        N329[measure.mjs]
+        N336[pinned.js]
+        N337[measure.mjs]
     end
 
     subgraph Trials/t7-universal-fit
-        N330[check]
-        N331[controls]
-        N332[core]
-        N333[gen-cad]
-        N334[gen-opts]
-        N335[gen]
-        N336[keys]
-        N337[mappings]
-        N338[sanity]
-        N339[stats]
-        N340[...2 more]
+        N338[check]
+        N339[controls]
+        N340[core]
+        N341[gen-cad]
+        N342[gen-opts]
+        N343[gen]
+        N344[keys]
+        N345[mappings]
+        N346[sanity]
+        N347[stats]
+        N348[...2 more]
     end
 
     N0 --> N5
-    N11 --> N169
+    N11 --> N177
     N11 --> N119
-    N11 --> N314
+    N11 --> N322
     N11 --> N18
     N12 --> N112
     N12 --> N119
-    N12 --> N314
+    N12 --> N322
     N12 --> N18
-    N13 --> N314
+    N13 --> N322
     N13 --> N119
     N13 --> N18
-    N14 --> N319
+    N14 --> N327
     N14 --> N17
     N15 --> N119
     N15 --> N17
-    N16 --> N319
+    N16 --> N327
     N16 --> N17
     N16 --> N14
     N16 --> N19
     N16 --> N15
     N16 --> N18
-    N17 --> N318
+    N17 --> N326
     N17 --> N4
     N17 --> N5
     N17 --> N14
-    N17 --> N319
+    N17 --> N327
     N18 --> N115
-    N18 --> N272
+    N18 --> N280
     N18 --> N15
     N18 --> N17
     N18 --> N19
-    N19 --> N272
+    N19 --> N280
     N19 --> N14
     N19 --> N17
-    N20 --> N314
+    N20 --> N322
     N20 --> N27
-    N21 --> N314
+    N21 --> N322
     N21 --> N27
     N22 --> N112
     N22 --> N119
     N22 --> N5
-    N22 --> N169
-    N22 --> N171
-    N22 --> N314
+    N22 --> N177
+    N22 --> N179
+    N22 --> N322
     N22 --> N27
     N22 --> N113
+    N22 --> N176
     N22 --> N168
-    N22 --> N160
-    N22 --> N285
-    N22 --> N251
+    N22 --> N293
+    N22 --> N259
     N22 --> N47
-    N22 --> N276
-    N22 --> N306
-    N22 --> N297
+    N22 --> N284
+    N22 --> N314
+    N22 --> N305
     N22 --> N13
-    N22 --> N263
+    N22 --> N271
     N22 --> N56
-    N22 --> N202
-    N22 --> N236
+    N22 --> N210
+    N22 --> N244
     N22 --> N70
-    N22 --> N156
-    N22 --> N241
-    N22 --> N225
+    N22 --> N164
+    N22 --> N249
+    N22 --> N233
     N22 --> N102
     N22 --> N80
     N23 --> N5
@@ -8419,9 +8607,9 @@ graph TD
     N26 --> N23
     N26 --> N25
     N27 --> N5
-    N29 --> N272
+    N29 --> N280
     N31 --> N5
-    N31 --> N271
+    N31 --> N279
 ```
 
 ---
@@ -8431,17 +8619,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1179 |
+| Total Source Files | 1195 |
 | Subsystems | 48 |
-| Total Lines of Code | 166727 |
-| Total Exports | 3419 |
-| Total Re-exports | 871 |
+| Total Lines of Code | 168233 |
+| Total Exports | 3450 |
+| Total Re-exports | 875 |
 | Total Classes | 21 |
-| Total Interfaces | 548 |
-| Total Functions | 1280 |
-| Total Type Guards | 29 |
+| Total Interfaces | 549 |
+| Total Functions | 1301 |
+| Total Type Guards | 33 |
 | Total Enums | 0 |
-| Type-only Imports | 453 |
+| Type-only Imports | 466 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 7 |
 | Files in Runtime Cycles | 0 |

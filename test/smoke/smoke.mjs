@@ -100,7 +100,7 @@ try {
     join(app, "check.mjs"),
     `import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { capabilities, check, render, renderAll, packSourceFile, unpackSourceFile, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
+import { MODEL_BASIC_FORMATS, modelBasicRoutes, capabilities, check, render, renderAll, packSourceFile, unpackSourceFile, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
 import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
 import plySchema from "@danielsimonjr/sciengjs/schemas/ply.schema.json" with { type: "json" };
 import { convertModelFile, modelFileName, readModelFile } from "@danielsimonjr/sciengjs/model";
@@ -133,6 +133,11 @@ const savedImage = await render({ type: "model", source: editableGraph.bytes, fo
 const archiveImage = packSourceFile("png", savedImage.bytes);
 const recoveredImage = unpackSourceFile("diagram.scng", archiveImage.bytes);
 if (savedImage.mime !== "image/png" || !Buffer.from(savedImage.bytes).equals(recoveredImage.source)) throw new Error("PNG recovery failed");
+if (modelBasicRoutes().length !== 65 * MODEL_BASIC_FORMATS.length) throw new Error("incomplete basic model outputs");
+const page = await render({ type: "model", source: editableGraph.bytes, format: "html" });
+if (!new TextDecoder().decode(page.bytes).includes("<svg")) throw new Error("missing graph on HTML page");
+const record = JSON.parse(new TextDecoder().decode((await render({ type: "scng", source: archiveImage.bytes, format: "json" })).bytes));
+if (record.schema !== "source-file" || !Buffer.from(record.data, record.encoding).equals(savedImage.bytes)) throw new Error("incomplete PNG source record");
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";

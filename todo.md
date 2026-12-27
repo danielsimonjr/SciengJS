@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Basic model outputs (issue 347). Give seven outputs for each of the 65 stored formats.
+- five-axis (basic outputs). Speed: reuse a native writer in one render worker. Stability: keep native options. Reliability: check both models and all seven outputs. Security: bound image and document views. Maintainability: derive the routes from existing pairs.
+
 - [x] Source files in both model formats (issue 344). Store and recover each format and render the stored source.
 - five-axis (source files). Speed: skip the drawing on storage. Stability: keep text and bytes distinct. Reliability: test every native input. Security: check the model in a worker before a render. Maintainability: derive the pairs from the input registry.
 

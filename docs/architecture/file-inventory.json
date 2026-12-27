@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1179,
+  "totalFiles": 1195,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 422,
+    "build-entry": 432,
     "test-only": 0,
     "orphan": 19,
-    "test": 689,
+    "test": 695,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 441,
-    "tests": 689
+    "src": 451,
+    "tests": 695
   },
   "byPackage": {
-    "(root)": 757,
-    "@danielsimonjr/sciengjs": 422
+    "(root)": 763,
+    "@danielsimonjr/sciengjs": 432
   },
   "files": [
     {
@@ -285,7 +285,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1036
+      "loc": 1049
     },
     {
       "file": "src/cdf/backend-json.ts",
@@ -523,7 +523,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 478
+      "loc": 505
     },
     {
       "file": "src/dataset/render.ts",
@@ -1097,21 +1097,91 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 139
+      "loc": 140
     },
     {
       "file": "src/interchange/backend.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 27
+      "loc": 35
+    },
+    {
+      "file": "src/interchange/basic-routes.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 51
+    },
+    {
+      "file": "src/interchange/basic.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 77
+    },
+    {
+      "file": "src/interchange/binary-check.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 29
+    },
+    {
+      "file": "src/interchange/binary-mesh.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 161
+    },
+    {
+      "file": "src/interchange/binary-page.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 102
+    },
+    {
+      "file": "src/interchange/binary-pdf.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 119
+    },
+    {
+      "file": "src/interchange/binary.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 23
+    },
+    {
+      "file": "src/interchange/documents.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 52
     },
     {
       "file": "src/interchange/files.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 130
+      "loc": 135
+    },
+    {
+      "file": "src/interchange/media-webp.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 50
+    },
+    {
+      "file": "src/interchange/media.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 111
     },
     {
       "file": "src/interchange/pairs.ts",
@@ -1755,7 +1825,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 243
+      "loc": 251
     },
     {
       "file": "src/mesh/read-stl.ts",
@@ -2378,7 +2448,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 51
+      "loc": 78
     },
     {
       "file": "src/outline/translate.ts",
@@ -2525,7 +2595,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 504
+      "loc": 507
     },
     {
       "file": "src/sarif.ts",
@@ -2630,7 +2700,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 691
+      "loc": 692
     },
     {
       "file": "src/sysml/backend-json.ts",
@@ -2980,7 +3050,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 58
+      "loc": 57
     },
     {
       "file": "src/worker/heap-flags.ts",
@@ -2994,14 +3064,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 96
+      "loc": 103
     },
     {
       "file": "src/worker/run.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 308
+      "loc": 307
     },
     {
       "file": "src/worker/thrown.ts",
@@ -3457,6 +3527,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 225
+    },
+    {
+      "file": "test/integration/interchange-ply.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 54
     },
     {
       "file": "test/integration/ipynb-pdf.test.ts",
@@ -4621,11 +4698,18 @@
       "loc": 241
     },
     {
+      "file": "test/smoke/basic-exports.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 65
+    },
+    {
       "file": "test/smoke/smoke.mjs",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 813
+      "loc": 818
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -6154,11 +6238,32 @@
       "loc": 9
     },
     {
+      "file": "test/unit/interchange-binary.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 163
+    },
+    {
+      "file": "test/unit/interchange-documents.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 90
+    },
+    {
       "file": "test/unit/interchange-files.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
       "loc": 179
+    },
+    {
+      "file": "test/unit/interchange-media.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 150
     },
     {
       "file": "test/unit/interchange-pairs.test.ts",
@@ -6585,7 +6690,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 58
+      "loc": 68
     },
     {
       "file": "test/unit/mesh-png-order.test.ts",
@@ -6698,6 +6803,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 166
+    },
+    {
+      "file": "test/unit/model-basic.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 96
     },
     {
       "file": "test/unit/model-container.test.ts",

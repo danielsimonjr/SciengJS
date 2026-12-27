@@ -1,3 +1,4 @@
+import type { ModelBasicRoute } from "../interchange/basic-routes.ts";
 import type { SourceFormat } from "../interchange/files.ts";
 import type { ModelLimits } from "../limits.ts";
 import type { NetworkPolicy } from "../config.ts";
@@ -73,6 +74,8 @@ export interface WorkerJob<T extends WorkerInputType = InputType> {
   call?: "render" | "check";
   request: {
     type: T;
+    /** The intermediate drawing of a basic output, selected by the model reader. */
+    drawing?: "png" | "svg";
     format: OutputFormat;
     source: string | Uint8Array;
     options: RenderOptions;
@@ -83,7 +86,7 @@ export interface WorkerJob<T extends WorkerInputType = InputType> {
 /** The value that a backend module returns from `render`. */
 export interface BackendOutput {
   /** Only the model reader returns source metadata. The parent selects the actual writer. */
-  restored?: { type: SourceFormat; binary: boolean; record: boolean };
+  restored?: { type: SourceFormat; binary: boolean; via: ModelBasicRoute["via"] };
   bytes: Uint8Array;
   warnings?: string[];
   /** The backend name of this output, when it differs from the registry entry (a route chosen per source). */

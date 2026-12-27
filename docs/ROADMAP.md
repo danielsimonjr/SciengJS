@@ -86,6 +86,7 @@ Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank sta
 The [research](analysis/universal-model/decision.md) examined a common model for the data from different readers.
 The internal reader checks version 0.1. It checks the structure of a document, the references between its elements,
 the sizes of arrays and the checksums of binary data. The render API writes both model file formats for every input and can draw the saved source again.
+All 65 stored formats have [seven basic outputs](superpowers/specs/basic-exports.md).
 [Issue 344](https://github.com/danielsimonjr/SciengJS/issues/344) covers [file recovery and rendering](superpowers/specs/source-files.md).
 The 35 pairs with JSON output use 19 schemas.
 

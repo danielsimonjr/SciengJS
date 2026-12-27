@@ -49,6 +49,9 @@ export const CHECK_MODULE_URL: string = backendUrl("check/backend");
 /** The worker that opens a model before the native stage is known. */
 export const SOURCE_MODULE_URL = backendUrl("interchange/backend");
 
+/** The worker for the additional basic outputs of a stored source. */
+export const BASIC_MODULE_URL = backendUrl("interchange/basic");
+
 /** The backends of this build. */
 export const DEFAULT_REGISTRY: Registry = {
   ...sourceEntries(() => ({ backend: "model/source", moduleUrl: SOURCE_MODULE_URL })),
