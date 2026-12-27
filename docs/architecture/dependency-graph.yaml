@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1179
+  totalFiles: 1199
   totalModules: 3
-  totalExports: 3419
+  totalExports: 3454
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1663,6 +1663,7 @@ modules:
         - CDF_TIMES
         - CdfPlotOptions
         - cdfToFigure
+        - cdfPlotFigure
     src/cdf/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1794,7 +1795,7 @@ modules:
           typeOnly: true
         - file: src/cdf/figure.ts
           imports:
-            - cdfToFigure
+            - cdfPlotFigure
             - CdfPlotOptions
           typeOnly: false
         - file: src/cdf/source.ts
@@ -2817,8 +2818,15 @@ modules:
             - PAIRS
             - findPair
           typeOnly: false
+        - file: src/interchange/basic-routes.ts
+          imports:
+            - isBasicFormat
+            - isNativeSource
+          typeOnly: false
         - file: src/registry.ts
           imports:
+            - BASIC_MODULE_URL
+            - BackendEntry
             - CHECK_MODULE_URL
             - SOURCE_MODULE_URL
             - registryKey
@@ -2850,6 +2858,7 @@ modules:
           imports:
             - BackendSettings
             - BackendOutput
+            - WorkerInputType
           typeOnly: true
         - file: src/types.ts
           imports:
@@ -2919,6 +2928,10 @@ modules:
             - '*'
           typeOnly: false
         - file: src/plot/backend-png.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/browser/backend-svg-image.ts
           imports:
             - '*'
           typeOnly: false
@@ -4283,6 +4296,7 @@ modules:
         - crc32
         - writeGreyPng
         - writeRgbPng
+        - pngRows
     src/fits/reader.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -5663,6 +5677,13 @@ modules:
             - MoleculeCellEntry
             - MoleculeStructure
           typeOnly: false
+        - file: src/interchange/basic-routes.ts
+          imports:
+            - MODEL_BASIC_FORMATS
+            - modelBasicRoutes
+            - ModelBasicFormat
+            - ModelBasicRoute
+          typeOnly: false
         - file: src/interchange/files.ts
           imports:
             - packSourceFile
@@ -5775,6 +5796,10 @@ modules:
         - MoleculeAtomEntry
         - MoleculeCellEntry
         - MoleculeStructure
+        - MODEL_BASIC_FORMATS
+        - modelBasicRoutes
+        - ModelBasicFormat
+        - ModelBasicRoute
         - packSourceFile
         - unpackSourceFile
         - SourceFormat
@@ -5820,13 +5845,94 @@ modules:
           imports:
             - convertModelFile
           typeOnly: false
+        - file: src/mesh/read-ply.ts
+          imports:
+            - isPlyPointCloud
+          typeOnly: false
+        - file: src/mermaid/common.ts
+          imports:
+            - routesToBrowser
+          typeOnly: false
         - file: src/types.ts
           imports:
-            - BINARY_INPUT_TYPES
-            - INPUT_TYPES
-            - InputType
             - RenderInputType
+          typeOnly: true
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/interchange/basic-routes.ts
+          imports:
+            - basicVia
+            - isBasicFormat
+            - isNativeSource
           typeOnly: false
+        - file: src/interchange/files.ts
+          imports:
+            - isBinarySource
+            - packSourceFile
+            - unpackSourceFile
+          typeOnly: false
+      exports:
+        - render
+    src/interchange/basic-routes.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/pairs.ts
+          imports:
+            - findPair
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - INPUT_TYPES
+            - OUTPUT_FORMATS
+            - InputType
+            - OutputFormat
+          typeOnly: false
+        - file: src/interchange/files.ts
+          imports:
+            - SourceFormat
+          typeOnly: true
+      exports:
+        - MODEL_BASIC_FORMATS
+        - ModelBasicFormat
+        - ModelBasicRoute
+        - isNativeSource
+        - isBasicFormat
+        - basicVia
+        - modelBasicRoutes
+    src/interchange/basic.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/outline/rows.ts
+          imports:
+            - jsonNumber
+            - outlineRows
+          typeOnly: false
+        - file: src/outline/views.ts
+          imports:
+            - drawing
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+            - registryKey
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - InputType
+          typeOnly: true
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -5834,11 +5940,200 @@ modules:
           typeOnly: true
         - file: src/interchange/files.ts
           imports:
-            - packSourceFile
-            - unpackSourceFile
+            - SourceFormat
+          typeOnly: true
+        - file: src/interchange/media.ts
+          imports:
+            - fromSvg
+            - pngSvg
+            - renderMedia
+          typeOnly: false
+        - file: src/interchange/documents.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/interchange/binary.ts
+          imports:
+            - '*'
           typeOnly: false
       exports:
         - render
+    src/interchange/binary-check.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+            - RenderError
+          typeOnly: false
+      exports:
+        - check
+        - checkSize
+        - inflate
+    src/interchange/binary-mesh.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/mesh/triangle-view.ts
+          imports:
+            - triangleView
+            - ReadMesh
+          typeOnly: false
+        - file: src/mesh/prc-bits.ts
+          imports:
+            - EXPONENTS
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendSettings
+          typeOnly: true
+        - file: src/interchange/binary-check.ts
+          imports:
+            - check
+            - checkSize
+            - inflate
+          typeOnly: false
+      exports:
+        - meshPreview
+    src/interchange/binary-page.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+          typeOnly: false
+        - file: src/interchange/binary-check.ts
+          imports:
+            - check
+            - checkSize
+          typeOnly: false
+      exports:
+        - pageSvg
+    src/interchange/binary-pdf.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+          typeOnly: false
+        - file: src/fits/png.ts
+          imports:
+            - pngRows
+            - writeRgbPng
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: src/interchange/binary-check.ts
+          imports:
+            - check
+            - checkSize
+            - inflate
+          typeOnly: false
+        - file: src/interchange/binary-page.ts
+          imports:
+            - pageSvg
+          typeOnly: false
+        - file: src/interchange/media.ts
+          imports:
+            - pngSvg
+          typeOnly: false
+      exports:
+        - pdfPreview
+    src/interchange/binary.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerInputType
+            - WorkerJob
+          typeOnly: true
+        - file: src/interchange/binary-check.ts
+          imports:
+            - check
+            - checkSize
+          typeOnly: false
+        - file: src/interchange/binary-mesh.ts
+          imports:
+            - meshPreview
+          typeOnly: false
+        - file: src/interchange/binary-pdf.ts
+          imports:
+            - pdfPreview
+          typeOnly: false
+        - file: src/interchange/media.ts
+          imports:
+            - fromSvg
+          typeOnly: false
+      exports:
+        - renderBinary
+    src/interchange/documents.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - blockedWarnings
+            - browserPathOf
+            - DEFAULT_HEIGHT
+            - DEFAULT_SCALE
+            - DEFAULT_WIDTH
+            - rasterFormatOf
+          typeOnly: false
+        - file: src/browser/page.ts
+          imports:
+            - SVG_PAGE_POLICY
+            - svgPageHtml
+          typeOnly: false
+        - file: src/browser/render.ts
+          imports:
+            - renderHtmlPage
+          typeOnly: false
+        - file: src/diagnostics.ts
+          imports:
+            - withAddedWarnings
+          typeOnly: false
+        - file: src/graph/text.ts
+          imports:
+            - sourceText
+          typeOnly: false
+        - file: src/ipynb/document.ts
+          imports:
+            - buildNotebook
+          typeOnly: false
+        - file: src/ipynb/plan.ts
+          imports:
+            - readNotebookOptions
+          typeOnly: false
+        - file: src/markdown/document.ts
+          imports:
+            - buildDocument
+            - DocumentPage
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendSettings
+            - BackendOutput
+            - WorkerInputType
+            - WorkerJob
+          typeOnly: true
+        - file: src/interchange/media.ts
+          imports:
+            - pngSvg
+          typeOnly: false
+      exports:
+        - renderDocument
     src/interchange/files.ts:
       externalDependencies: []
       nodeDependencies:
@@ -5875,8 +6170,84 @@ modules:
           typeOnly: false
       exports:
         - SourceFormat
+        - isBinarySource
         - packSourceFile
         - unpackSourceFile
+    src/interchange/media-webp.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+            - RenderError
+          typeOnly: false
+        - file: src/ipynb/image.ts
+          imports:
+            - MAX_IMAGE_PIXELS
+            - MAX_IMAGE_SIDE
+            - PixelSize
+          typeOnly: false
+      exports:
+        - webpSize
+    src/interchange/media.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/browser/input.ts
+          imports:
+            - browserPathOf
+            - checkImageSize
+            - DEFAULT_QUALITY
+          typeOnly: false
+        - file: src/browser/page.ts
+          imports:
+            - scriptJson
+            - svgPageHtml
+          typeOnly: false
+        - file: src/browser/render.ts
+          imports:
+            - renderHtmlPage
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - limitError
+            - RenderError
+          typeOnly: false
+        - file: src/graph/backend-png.ts
+          imports:
+            - svgDocumentToPng
+          typeOnly: false
+        - file: src/ipynb/image.ts
+          imports:
+            - checkImage
+            - MAX_IMAGE_BYTES
+            - ImageMime
+            - PixelSize
+          typeOnly: false
+        - file: src/mermaid/browser.ts
+          imports:
+            - drawSvgToImage
+            - drawSvgToPdf
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerInputType
+            - WorkerJob
+          typeOnly: true
+        - file: src/interchange/media-webp.ts
+          imports:
+            - webpSize
+          typeOnly: false
+      exports:
+        - pngSvg
+        - fromSvg
+        - renderMedia
     src/interchange/pairs.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7705,8 +8076,13 @@ modules:
             - readCadRequest
             - readMeshes
           typeOnly: false
+        - file: src/mesh/triangle-view.ts
+          imports:
+            - triangleView
+          typeOnly: false
         - file: src/mesh/cad-build.ts
           imports:
+            - OpenMeshError
             - CadViews
             - drawCadViews
             - drawMeshViews
@@ -8082,6 +8458,7 @@ modules:
         - CadDrawing
         - drawCad
         - drawMeshes
+        - OpenMeshError
         - CadViews
         - drawCadViews
         - drawMeshViews
@@ -8619,6 +8996,7 @@ modules:
             - RenderError
           typeOnly: false
       exports:
+        - EXPONENTS
         - PrcBits
     src/mesh/prc.ts:
       externalDependencies: []
@@ -8748,6 +9126,7 @@ modules:
           typeOnly: true
       exports:
         - PlyFile
+        - isPlyPointCloud
         - readPly
     src/mesh/read-stl.ts:
       externalDependencies: []
@@ -8948,6 +9327,26 @@ modules:
         - escapeAttribute
         - threemfByteLength
         - write3mf
+    src/mesh/triangle-view.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+            - RenderError
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendSettings
+          typeOnly: true
+      exports:
+        - ReadMesh
+        - triangleView
     src/mesh/u3d.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -11458,6 +11857,7 @@ modules:
         - file: src/errors.ts
           imports:
             - limitError
+            - RenderError
           typeOnly: false
         - file: src/lean/index.ts
           imports:
@@ -11475,12 +11875,12 @@ modules:
         - file: src/yaml/index.ts
           imports:
             - parseYaml
-            - YamlValue
           typeOnly: false
       exports:
         - Outline
         - OutlineRow
         - readOutline
+        - jsonNumber
         - outlineRows
     src/outline/translate.ts:
       externalDependencies: []
@@ -12127,6 +12527,7 @@ modules:
         - Registry
         - CHECK_MODULE_URL
         - SOURCE_MODULE_URL
+        - BASIC_MODULE_URL
         - DEFAULT_REGISTRY
         - registryKey
     src/sarif.ts:
@@ -14030,10 +14431,6 @@ modules:
       nodeDependencies:
         - node:worker_threads
       internalDependencies:
-        - file: src/types.ts
-          imports:
-            - RenderInputType
-          typeOnly: true
         - file: src/errors.ts
           imports:
             - RenderError
@@ -14044,6 +14441,7 @@ modules:
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
+            - WorkerInputType
             - WorkerJob
             - WorkerMessage
           typeOnly: true
@@ -14087,6 +14485,14 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/interchange/basic-routes.ts
+          imports:
+            - ModelBasicRoute
+          typeOnly: true
+        - file: src/interchange/files.ts
+          imports:
+            - SourceFormat
+          typeOnly: true
         - file: src/limits.ts
           imports:
             - ModelLimits
@@ -14114,6 +14520,7 @@ modules:
           typeOnly: true
       exports:
         - BackendSettings
+        - WorkerInputType
         - WorkerJob
         - BackendOutput
         - WorkerMessage
@@ -14128,10 +14535,6 @@ modules:
         - node:v8
         - node:worker_threads
       internalDependencies:
-        - file: src/types.ts
-          imports:
-            - RenderInputType
-          typeOnly: true
         - file: src/worker/heap-flags.ts
           imports:
             - hostHeapFlags
@@ -14158,6 +14561,7 @@ modules:
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
+            - WorkerInputType
             - WorkerJob
             - WorkerMessage
           typeOnly: true
@@ -15899,6 +16303,78 @@ modules:
         - file: test/support/rejections.ts
           imports:
             - rejectionOf
+          typeOnly: false
+      exports: []
+    test/integration/interchange-cdf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - packSourceFile
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - inspectPdf
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - countDarkPixels
+            - decodePng
+          typeOnly: false
+      exports: []
+    test/integration/interchange-ply.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - packSourceFile
+            - render
+          typeOnly: false
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeScratch
+            - makeThreeAssetsFolder
+            - removeScratch
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+          typeOnly: false
+        - file: test/support/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: test/support/pdf-inspect.ts
+          imports:
+            - inspectPdf
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
           typeOnly: false
       exports: []
     test/integration/ipynb-pdf.test.ts:
@@ -19860,6 +20336,14 @@ modules:
             - unpinnedActions
             - usesOf
           typeOnly: false
+      exports: []
+    test/smoke/basic-exports.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:crypto
+        - node:fs
+      internalDependencies: []
       exports: []
     test/smoke/smoke.mjs:
       externalDependencies: []
@@ -25128,6 +25612,119 @@ modules:
             - INPUT_TYPES
           typeOnly: false
       exports: []
+    test/unit/interchange-binary.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:zlib
+      internalDependencies:
+        - file: src/fits/png.ts
+          imports:
+            - writeRgbPng
+          typeOnly: false
+        - file: src/interchange/binary.ts
+          imports:
+            - renderBinary
+          typeOnly: false
+        - file: src/mesh/pdf3d.ts
+          imports:
+            - writePdf3d
+          typeOnly: false
+        - file: src/mesh/prc.ts
+          imports:
+            - writePrc
+          typeOnly: false
+        - file: src/mesh/read.ts
+          imports:
+            - CadMesh
+          typeOnly: true
+        - file: src/mesh/u3d.ts
+          imports:
+            - writeU3d
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendSettings
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+            - resolved
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/interchange-cdf.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/cdf/plot-input.ts
+          imports:
+            - cdfPlotInput
+          typeOnly: false
+        - file: src/plot/table.ts
+          imports:
+            - TableFigure
+          typeOnly: true
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/cdf-files.ts
+          imports:
+            - buildCdf
+            - CDF_CHAR
+            - CDF_EPOCH
+            - CDF_INT2
+            - CDF_REAL8
+            - VariableSpec
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/interchange-documents.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/interchange/documents.ts
+          imports:
+            - renderDocument
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+          typeOnly: false
+        - file: test/support/notebook-corpus.ts
+          imports:
+            - NOTEBOOKS
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - countDarkPixels
+            - decodePng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+      exports: []
     test/unit/interchange-files.test.ts:
       externalDependencies:
         - bun:test
@@ -25166,6 +25763,55 @@ modules:
           imports:
             - rejection
             - returned
+          typeOnly: false
+      exports: []
+    test/unit/interchange-media.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/interchange/media.ts
+          imports:
+            - fromSvg
+            - pngSvg
+            - renderMedia
+          typeOnly: false
+        - file: src/interchange/media-webp.ts
+          imports:
+            - webpSize
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/support/assets-fixture.ts
+          imports:
+            - makeAssetsFolder
+            - makeScratch
+            - realFiles
+            - removeScratch
+          typeOnly: false
+        - file: test/support/notebook-images.ts
+          imports:
+            - jpegHeader
+            - pngHeader
+            - tinyPng
+          typeOnly: false
+        - file: test/support/png-decode.ts
+          imports:
+            - decodePng
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - returned
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
           typeOnly: false
       exports: []
     test/unit/interchange-pairs.test.ts:
@@ -27120,6 +27766,7 @@ modules:
       internalDependencies:
         - file: src/mesh/read-ply.ts
           imports:
+            - isPlyPointCloud
             - readPly
           typeOnly: false
       exports: []
@@ -27641,6 +28288,27 @@ modules:
             - writeStoredZip
           typeOnly: false
       exports: []
+    test/unit/model-basic.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - INPUT_TYPES
+            - OUTPUT_FORMATS
+            - MODEL_BASIC_FORMATS
+            - modelBasicRoutes
+            - packSourceFile
+            - render
+            - renderAll
+            - unpackSourceFile
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - findPair
+          typeOnly: false
+      exports: []
     test/unit/model-container.test.ts:
       externalDependencies:
         - bun:test
@@ -27665,6 +28333,32 @@ modules:
         - file: src/model/reader.ts
           imports:
             - readModelContainer
+          typeOnly: false
+      exports: []
+    test/unit/model-dataset-image.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/hdf5/backend.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: src/netcdf/backend.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/image-size.ts
+          imports:
+            - isJpeg
+            - isWebp
+            - jpegSize
+            - webpSize
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
           typeOnly: false
       exports: []
     test/unit/model-inventory.test.ts:
@@ -32233,33 +32927,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1179
-  totalSourceFiles: 1179
+  totalTypeScriptFiles: 1199
+  totalSourceFiles: 1199
   totalModules: 3
-  totalLinesOfCode: 166727
-  totalExports: 3419
-  entryRoots: 421
-  reachableFiles: 422
+  totalLinesOfCode: 168482
+  totalExports: 3454
+  entryRoots: 432
+  reachableFiles: 433
   dormantFiles: 19
   orphanedFiles: 19
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 12
-  totalTypeOnlyImports: 453
+  totalTypeOnlyImports: 469
   noImporterFileCount: 15
-  unusedExportsCount: 145
+  unusedExportsCount: 143
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 7
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 20
-  totalClasses: 21
-  totalInterfaces: 548
-  totalFunctions: 1280
-  totalTypeGuards: 29
+  totalClasses: 22
+  totalInterfaces: 549
+  totalFunctions: 1303
+  totalTypeGuards: 33
   totalEnums: 0
-  totalConstants: 554
-  totalReExports: 871
+  totalConstants: 557
+  totalReExports: 875
 reachability:
   roots:
     - src/index.ts
@@ -32422,7 +33116,17 @@ reachability:
     - src/html/images.ts
     - src/html/md.ts
     - src/interchange/backend.ts
+    - src/interchange/basic-routes.ts
+    - src/interchange/basic.ts
+    - src/interchange/binary-check.ts
+    - src/interchange/binary-mesh.ts
+    - src/interchange/binary-page.ts
+    - src/interchange/binary-pdf.ts
+    - src/interchange/binary.ts
+    - src/interchange/documents.ts
     - src/interchange/files.ts
+    - src/interchange/media-webp.ts
+    - src/interchange/media.ts
     - src/interchange/pairs.ts
     - src/ipynb/ansi.ts
     - src/ipynb/backend-html.ts
@@ -32518,6 +33222,7 @@ reachability:
     - src/mesh/structure.ts
     - src/mesh/threemf-model.ts
     - src/mesh/threemf.ts
+    - src/mesh/triangle-view.ts
     - src/mesh/u3d.ts
     - src/mesh/unzip.ts
     - src/mesh/usd.ts
@@ -32683,7 +33388,7 @@ reachability:
     - src/xml/strict.ts
     - src/yaml/reader.ts
     - src/yaml/scalar.ts
-  reachableCount: 422
+  reachableCount: 433
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

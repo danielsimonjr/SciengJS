@@ -99,7 +99,8 @@ export async function renderDataset(request: WorkerJob["request"], variables: Da
     const height = shape.at(-2)!;
     return imageOf(request, variable, width, height, slice * width * height, [...warnings]);
   }
-  if (isImageFormat(format)) throw input("a webp or jpeg image needs at least two dimensions");
+  // A model can also export the line plot of a vector. Native image requests still require a plane.
+  if (isImageFormat(format) && !request.fromModel) throw input("a webp or jpeg image needs at least two dimensions");
   if (width > MAX_POINTS) throw new RenderError("E_LIMIT", `a plot holds at most ${MAX_POINTS} points`, { limit: "unregistered" });
   const coordinate = options.x === undefined ? variable.dimensions?.at(-1) : options.x;
   const axis = variables.find((item) => item.name === coordinate && item.shape.length === 1 && item.shape[0] === width);
@@ -121,9 +122,11 @@ export async function renderDataset(request: WorkerJob["request"], variables: Da
   };
   const backend = format === "svg" ? await import("../plot/backend-svg.ts")
     : format === "png" ? await import("../plot/backend-png.ts")
+    : isImageFormat(format) ? await import("../browser/backend-svg-image.ts")
     : format === "pdf" ? await import("../plot/backend-pdf.ts")
     : await import("../plot/backend-html.ts");
-  const out = await backend.render({ ...request, type: "plot", source: JSON.stringify(figure), options: {} });
+  const plotOptions = isImageFormat(format) ? { quality: options.quality } : {};
+  const out = await backend.render({ ...request, type: "plot", source: JSON.stringify(figure), options: plotOptions });
   const omitted = width - x.length;
   return { ...out, warnings: [...warnings, ...(omitted ? [`the plot omits ${omitted} missing point(s)`] : []), ...(out.warnings ?? [])] };
 }

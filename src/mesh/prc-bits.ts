@@ -6,7 +6,7 @@ import { RenderError } from "../errors.ts";
  * 8137 encoder of Asymptote by comparing +1.123456789012345 and its negative
  * times each power of two. The first differing bit is the sign after the code.
  */
-const EXPONENTS = [
+export const EXPONENTS: readonly number[] = [
   8029756, 81376, 502110, 4014879, 8029757, 8029760, 1263433, 1263437, 8029761, 8029762, 8029763, 8029764,
   8029765, 8029766, 8029767, 8029768, 8029769, 8029770, 8029771, 8029772, 8029773, 8029774, 8029775, 8029776,
   8029777, 8029778, 8029779, 8029780, 8029781, 8029782, 8029783, 8029784, 8029785, 8029786, 8029787, 8029788,

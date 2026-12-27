@@ -101,9 +101,11 @@ export interface ScreenshotRequest {
   height: number;
   scale: number;
   selector?: string;
+  /** Capture the entire scrollable page instead of the viewport when no element or diagram is selected. */
+  fullPage?: boolean;
   /** The quality of a webp or a jpeg, a whole number from 1 to 100. An absent value gives DEFAULT_QUALITY. A png has none. */
   quality?: number;
-  /** The memory limit of the render, in megabytes. A webp or a jpeg whose RGBA pixels need more rejects with E_LIMIT. */
+  /** The memory limit of the render, in megabytes. A full page, webp or jpeg whose RGBA pixels need more rejects with E_LIMIT. */
   maxMemoryMb?: number;
 }
 
@@ -613,8 +615,8 @@ async function capture(cdp: CdpConnection, req: HtmlPageRequest, step: CaptureSt
   } else if (isScreenshot(req) && req.fitToDiagram === true) {
     if (req.rasterUnits === true) await useRasterUnits(cdp, s);
     bytes = await drawDiagram(cdp, s, req);
-  } else if (isScreenshot(req) && req.selector !== undefined) {
-    const shot = await screenshotElement(cdp, s, req.selector, req);
+  } else if (isScreenshot(req) && (req.selector !== undefined || req.fullPage === true)) {
+    const shot = await screenshotBox(cdp, s, req);
     bytes = shot.bytes;
     warnings = shot.warnings;
   } else if (isScreenshot(req)) {
@@ -678,12 +680,9 @@ async function awaitDoneReport(cdp: CdpConnection, s: string): Promise<DoneRepor
 }
 
 /**
- * Captures the box of the first element of a selector. The selector goes to the page as the argument of a function call
- * (ELEMENT_FINDER), never as script text. The box is checked before the capture, and the device scale of the page
- * (set at the start of the capture) gives the pixel size.
+ * Read the box of the first matching element. The selector goes to ELEMENT_FINDER as data, never as script text.
  */
-async function screenshotElement(cdp: CdpConnection, s: string, selector: string, shot: ScreenshotRequest): Promise<{ bytes: Uint8Array; warnings: string[] }> {
-  const scale = shot.scale;
+async function elementReport(cdp: CdpConnection, s: string, selector: string): Promise<unknown> {
   const root = (await cdp.send("Runtime.evaluate", { expression: "document" }, s)) as { result?: { objectId?: string } };
   const objectId = root.result?.objectId;
   if (objectId === undefined) throw new RenderError("E_INTERNAL", "the page has no document object");
@@ -693,8 +692,22 @@ async function screenshotElement(cdp: CdpConnection, s: string, selector: string
     s,
   )) as { result?: { value?: unknown }; exceptionDetails?: unknown };
   if (reply.exceptionDetails !== undefined) throw new RenderError("E_INTERNAL", "the page did not report the element");
-  const { clip, warnings } = checkElementReport(selector, reply.result?.value, scale);
-  if (shot.format !== "png") {
+  return reply.result?.value;
+}
+
+/** Apply the element size limits to a selected element or to the entire page before the browser captures pixels. */
+async function screenshotBox(cdp: CdpConnection, s: string, shot: ScreenshotRequest): Promise<{ bytes: Uint8Array; warnings: string[] }> {
+  const { selector, scale } = shot;
+  let report: unknown;
+  if (selector !== undefined) {
+    report = await elementReport(cdp, s, selector);
+  } else {
+    // The scrollable area includes content that extends beyond the root element's bounding box.
+    const metrics = (await cdp.send("Page.getLayoutMetrics", {}, s)) as { cssContentSize: DiagramBox };
+    report = { count: 1, ...metrics.cssContentSize };
+  }
+  const { clip, warnings } = checkElementReport(selector ?? ":root", report, scale);
+  if (selector === undefined || shot.format !== "png") {
     checkImageSize(shot.format, Math.round(clip.width * scale), Math.round(clip.height * scale), shot.maxMemoryMb ?? Number.POSITIVE_INFINITY);
   }
   const data = (await cdp.send(

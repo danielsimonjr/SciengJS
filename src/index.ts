@@ -76,6 +76,7 @@ export {
   type MoleculeCellEntry,
   type MoleculeStructure,
 } from "./structure/types.ts";
+export { MODEL_BASIC_FORMATS, modelBasicRoutes, type ModelBasicFormat, type ModelBasicRoute } from "./interchange/basic-routes.ts";
 export { packSourceFile, unpackSourceFile, type SourceFormat } from "./interchange/files.ts";
 export { STRUCTURE_SCHEMAS } from "./structure/schemas.ts";
 export { type SciengConfig, type NetworkPolicy } from "./config.ts";

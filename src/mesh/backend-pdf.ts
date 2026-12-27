@@ -4,7 +4,8 @@ import { drawSvgToPdf } from "../mermaid/browser.ts";
 import { FORBIDDEN_CHAR_WARNING, holdsForbiddenChar } from "../svg/safe.ts";
 import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { type GlbDeps, readCadRequest, readMeshes } from "./backend-glb.ts";
-import { type CadViews, drawCadViews, drawMeshViews } from "./cad-build.ts";
+import { triangleView } from "./triangle-view.ts";
+import { OpenMeshError, type CadViews, drawCadViews, drawMeshViews } from "./cad-build.ts";
 import { drawingByteLength, layoutViews, writeCadDrawingSvg } from "./drawing.ts";
 
 
@@ -27,7 +28,7 @@ function readTitle(pair: string, options: Record<string, unknown>, fallback: str
  * the dxf output does, and the default title is model. For a file, the option check runs before the read of the source.
  * The result also holds the warnings of the reader of a file.
  */
-async function readViews(request: WorkerJob["request"], format: string, deps: Partial<GlbDeps>): Promise<{ views: CadViews; title: string; warnings: string[] }> {
+async function readViews(request: WorkerJob["request"], format: string, deps: Partial<GlbDeps>): Promise<{ views: CadViews; title: string; warnings: string[] } | { svg: string; title: string; warnings: string[] }> {
   const { maxCadFacets, maxDrawingFacets } = request.settings;
   const pair = `${request.type} to ${format}`;
   if (request.type === "cad") {
@@ -38,7 +39,19 @@ async function readViews(request: WorkerJob["request"], format: string, deps: Pa
   const title = readTitle(pair, request.options, "model");
   const warnings: string[] = [];
   const meshes = await readMeshes({ ...request, options: {} }, deps, warnings);
-  return { views: await drawMeshViews(meshes, maxCadFacets, maxDrawingFacets), title, warnings };
+  try {
+    return { views: await drawMeshViews(meshes, maxCadFacets, maxDrawingFacets), title, warnings };
+  } catch (error) {
+    if (!request.fromModel || !(error instanceof OpenMeshError)) throw error;
+    const svg = triangleView(request.settings, read => {
+      for (const mesh of meshes) {
+        let at = 0;
+        read(mesh.positions, mesh.indices.length / 3, () => mesh.indices[at++]);
+      }
+    }, title);
+    warnings.unshift("No closed solid. This is an isometric view of the triangles with approximate depth order and no surface colours.");
+    return { svg, warnings, title };
+  }
 }
 
 /**
@@ -51,7 +64,12 @@ async function readViews(request: WorkerJob["request"], format: string, deps: Pa
  */
 export async function cadDrawingSvg(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<{ svg: string; warnings: string[] }> {
   const format = request.format === "svg" ? "svg" : "pdf";
-  const { views, title, warnings: fromReader } = await readViews(request, format, deps);
+  const result = await readViews(request, format, deps);
+  const { title, warnings: fromReader } = result;
+  const warnings: string[] = [...fromReader];
+  if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);
+  if ("svg" in result) return { svg: result.svg, warnings };
+  const { views } = result;
   if (views.top.length === 0) throw new RenderError("E_INPUT", "the drawing holds no contour");
   const needed = drawingByteLength(views);
   const limitBytes = Math.floor(request.settings.maxMemoryMb * 1048576);
@@ -59,8 +77,6 @@ export async function cadDrawingSvg(request: WorkerJob["request"], deps: Partial
     throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
   const svg = writeCadDrawingSvg(views, { title, format });
-  const warnings: string[] = [...fromReader];
-  if (holdsForbiddenChar(title)) warnings.push(FORBIDDEN_CHAR_WARNING);
   if (!layoutViews(views).fits) warnings.push("the model does not fit the sheet at 1:100");
   if (views.colored) {
     warnings.push((format === "svg" ? "the svg drawing" : "pdf") + " holds no colour; the colours of the model are dropped");

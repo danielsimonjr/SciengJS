@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "cdf-model-1",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "fromModel && options.y === undefined",
+      "replacement": "fromModel || options.y === undefined",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-2",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "of [true, false]",
+      "replacement": "of [false, true]",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-3",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "variable === x || isTime(variable)",
+      "replacement": "isTime(variable)",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-4",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "records !== xs.length",
+      "replacement": "records === xs.length",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-5",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "if (width > MAX_CDF_TRACES)",
+      "replacement": "if (width >= MAX_CDF_TRACES)",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-6",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "remaining < 0",
+      "replacement": "remaining <= 0",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-7",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "xs[Math.floor(i / width)]",
+      "replacement": "xs[i % width]",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-8",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "present.add(i % width)",
+      "replacement": "present.add(0)",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-9",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "present.size === width",
+      "replacement": "present.size > 0",
+      "equivalent": null
+    },
+    {
+      "id": "cdf-model-10",
+      "file": "src/cdf/figure.ts",
+      "test": "test/unit/interchange-cdf.test.ts",
+      "original": "automatic && y.length === 1",
+      "replacement": "automatic && y.length > 1",
+      "equivalent": null
+    }
+  ]
+}

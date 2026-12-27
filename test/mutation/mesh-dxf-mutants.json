@@ -84,8 +84,8 @@
    "id": "dxf-11",
    "file": "src/mesh/cad-build.ts",
    "test": "test/unit/mesh-dxf.test.ts",
-   "original": "if (solid.volume() < 0) throw new RenderError(\"E_INPUT\", `mesh ${name}",
-   "replacement": "if (solid.volume() < -1) throw new RenderError(\"E_INPUT\", `mesh ${name}",
+   "original": "if (solid.volume() < 0) throw new OpenMeshError(\"E_INPUT\", `mesh ${name}",
+   "replacement": "if (solid.volume() < -1) throw new OpenMeshError(\"E_INPUT\", `mesh ${name}",
    "equivalent": null
   }
  ]

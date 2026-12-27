@@ -77,7 +77,7 @@ export async function renderPng(request: WorkerJob["request"], bundledFontPath: 
  * Rasterizes one SVG document to PNG at the given scale. The font follows render: the rasterFont setting when set,
  * else the bundled font in the assets folder. The Mermaid PNG backend uses this function.
  */
-export async function svgDocumentToPng(svg: string, request: WorkerJob["request"], scale = 1): Promise<BackendOutput> {
+export async function svgDocumentToPng(svg: string, request: Pick<WorkerJob["request"], "settings">, scale = 1): Promise<BackendOutput> {
   const font = fontOf(request.settings, bundledFontPathIn(request.settings.assetsUrl));
   const bytes = await svgToPng(svg, {
     scale,

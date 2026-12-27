@@ -54,9 +54,9 @@ for (const type of ["scng", "model"] as const) {
     }
   });
 
-  test(type + " cannot render an output-only file or use stored options", async () => {
+  test(type + " rejects non-basic image outputs and stored options", async () => {
     const image = packSourceFile("svg", "<svg/>", type);
-    await expect(render({ type, source: image.bytes, format: "svg" })).rejects.toMatchObject({ code: "E_UNSUPPORTED" });
+    await expect(render({ type, source: image.bytes, format: "stl" })).rejects.toMatchObject({ code: "E_UNSUPPORTED" });
     const file = packSourceFile("dot", dot, "model");
     const data = JSON.parse(decode(file.bytes));
     data.root.props.allowNetwork = "all";

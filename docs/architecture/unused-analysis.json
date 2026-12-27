@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 145,
+    "unusedExportCount": 143,
     "unreferencedAnywhereCount": 9,
-    "referencedInModuleCount": 136,
+    "referencedInModuleCount": 134,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 15
   },
@@ -150,9 +150,6 @@
       "DOT_MAX_RECORD_NESTING",
       "MODEL_DOT_MAX_NESTING"
     ],
-    "src/hdf5/backend.ts": [
-      "render"
-    ],
     "src/hdf5/storage.ts": [
       "Budget"
     ],
@@ -174,9 +171,11 @@
       "PageOptions",
       "PageResult"
     ],
+    "src/interchange/basic.ts": [
+      "render"
+    ],
     "src/ipynb/image.ts": [
-      "DecodedBase64",
-      "PixelSize"
+      "DecodedBase64"
     ],
     "src/ipynb/markdown.ts": [
       "NotebookMarkdown"
@@ -323,9 +322,6 @@
     ],
     "src/raster/warnings.ts": [
       "CoverageTest"
-    ],
-    "src/registry.ts": [
-      "BackendEntry"
     ],
     "src/scxml/backend-pdf.ts": [
       "render"

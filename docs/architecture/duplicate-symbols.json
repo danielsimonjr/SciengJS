@@ -3,7 +3,7 @@
   "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
     "duplicateCount": 21,
-    "totalSymbols": 1773,
+    "totalSymbols": 1802,
     "runtimeDuplicates": 11,
     "typeDuplicates": 9,
     "runtimeByTag": {
@@ -70,7 +70,8 @@
     ],
     "check": [
       "src/check/backend.ts",
-      "src/index.ts"
+      "src/index.ts",
+      "src/interchange/binary-check.ts"
     ],
     "count": [
       "src/model/fields.ts",
@@ -134,6 +135,7 @@
       "src/html/backend-md.ts",
       "src/index.ts",
       "src/interchange/backend.ts",
+      "src/interchange/basic.ts",
       "src/ipynb/backend-html.ts",
       "src/ipynb/backend-md.ts",
       "src/ipynb/backend-pdf.ts",
@@ -463,6 +465,12 @@
         },
         {
           "file": "src/interchange/backend.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/interchange/basic.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"
@@ -898,6 +906,32 @@
       "tag": "TRUE_DUPLICATE"
     },
     {
+      "name": "check",
+      "category": "function",
+      "definers": [
+        {
+          "file": "src/check/backend.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/index.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/interchange/binary-check.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "AMBIGUOUS",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
       "name": "unsupported",
       "category": "function",
       "definers": [
@@ -955,26 +989,6 @@
         },
         {
           "file": "src/wavedrom/reader.ts",
-          "package": "unknown",
-          "public": true,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "AMBIGUOUS",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "check",
-      "category": "function",
-      "definers": [
-        {
-          "file": "src/check/backend.ts",
-          "package": "unknown",
-          "public": true,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/index.ts",
           "package": "unknown",
           "public": true,
           "tag": "PLAIN"

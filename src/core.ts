@@ -4,7 +4,8 @@ import { isRenderError, RenderError, copyError } from "./errors.ts";
 import { LIMITS } from "./limits.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
-import { CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, type Registry } from "./registry.ts";
+import { isBasicFormat, isNativeSource } from "./interchange/basic-routes.ts";
+import { BASIC_MODULE_URL, type BackendEntry, CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, type Registry } from "./registry.ts";
 import {
   MAX_WARNING_CODE_POINTS,
   cappedDiagnostics,
@@ -19,7 +20,7 @@ import {
 } from "./diagnostics.ts";
 import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
 import { runInWorker } from "./worker/run.ts";
-import type { BackendSettings, BackendOutput } from "./worker/protocol.ts";
+import type { BackendSettings, BackendOutput, WorkerInputType } from "./worker/protocol.ts";
 import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult, type RenderSettled } from "./types.ts";
 
 /** The MIME type of each output format. */
@@ -349,16 +350,31 @@ async function renderChecked(
   if (!(OUTPUT_FORMATS as readonly string[]).includes(req.format)) {
     throw new RenderError("E_INPUT", `unknown output format: ${String(req.format)}`);
   }
-  if (req.type === "scng" || req.type === "model") {
+  const fromModel = req.type === "scng" || req.type === "model";
+  if (fromModel) {
     const file = await openModel(req, cfg);
     prior.push(...(file.warnings ?? []));
     if (req.format === "scng" || req.format === "model") {
       return renderResult(file, req.format, "model/file");
     }
-    if (!file.restored) throw new RenderError("E_INTERNAL", "model reader did not return a native source");
-    req.type = file.restored.type;
-    // Preserve the mark for the common text path, which removes it once.
-    req.source = file.restored.binary ? file.bytes : new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(file.bytes);
+    if (!file.restored) throw new RenderError("E_INTERNAL", "model reader did not return a source");
+    const { type, binary, via } = file.restored;
+    const reader = type === "md" ? "markdown" : type;
+    const raw = binary ? file.bytes : new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(file.bytes);
+    if (isNativeSource(reader) && (via === "native" || via === "markdown")) {
+      req.type = reader;
+      req.source = raw;
+    } else {
+      if (!isBasicFormat(req.format)) throw new RenderError("E_UNSUPPORTED", `${type} to ${req.format} is not a supported pair`);
+      if (Object.keys(req.options ?? {}).length) throw new RenderError("E_INPUT", "a basic model view takes no options");
+      if (file.bytes.length > cfg.maxSourceBytes) throw sourceSizeError(file.bytes.length, cfg.maxSourceBytes);
+      const source = via !== "source" && typeof raw === "string" ? stripByteOrderMark(raw) : raw;
+      // The TeX service belongs to the parent, including when the SVG goes inside a page.
+      const tex = type === "tikz" && via === "svg" ? registry["tikz:svg"] : undefined;
+      const entry = { ...tex, backend: "model/" + via, moduleUrl: BASIC_MODULE_URL };
+      const drawing = via === "png" || via === "svg" ? via : undefined;
+      return dispatch({ type, format: req.format, drawing }, source, entry, cfg, started, prior);
+    }
   }
   checkInputType(req.type);
   const pair = findPair(req.type, req.format);
@@ -379,6 +395,18 @@ async function renderChecked(
     throw new RenderError("E_STAGE_MISSING", "the browser stage needs SCIENG_BROWSER or the browser configuration key");
   }
 
+  return dispatch(req, source, entry, cfg, started, prior, fromModel);
+}
+
+async function dispatch(
+  req: { type: WorkerInputType; format: OutputFormat; options?: RenderOptions; drawing?: "png" | "svg" },
+  source: string | Uint8Array,
+  entry: BackendEntry,
+  cfg: SciengConfig,
+  started: number,
+  prior: string[],
+  fromModel = false,
+): Promise<RenderResult> {
   const settings = backendSettings(cfg);
   if (entry.preload) {
     settings.timeoutMs = Math.floor(cfg.timeoutMs - (performance.now() - started));
@@ -411,6 +439,8 @@ async function renderChecked(
         ...(service === undefined ? {} : { ports: [service.port] }),
         request: {
           type: req.type,
+          ...(fromModel && { fromModel }),
+          ...(req.drawing && { drawing: req.drawing }),
           format: req.format,
           source,
           options: (req.options ?? {}) as RenderOptions,

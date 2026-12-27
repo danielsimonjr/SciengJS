@@ -1,6 +1,6 @@
 import { RenderError } from "../errors.ts";
 import type { WorkerJob } from "../worker/protocol.ts";
-import { cdfToFigure, type CdfPlotOptions } from "./figure.ts";
+import { cdfPlotFigure, type CdfPlotOptions } from "./figure.ts";
 import { cdfBytes } from "./source.ts";
 
 const CDF_OPTIONS = ["x", "y", "time", "title"];
@@ -16,6 +16,6 @@ export function cdfPlotInput(request: WorkerJob["request"], extra: readonly stri
     if (CDF_OPTIONS.includes(key)) options[key] = value;
     else if (!extra.includes(key)) throw new RenderError("E_INPUT", `cdf takes no option ${key}`);
   }
-  const read = cdfToFigure(cdfBytes(request.source), options as CdfPlotOptions);
+  const read = cdfPlotFigure(cdfBytes(request.source), options as CdfPlotOptions, request.fromModel === true);
   return { source: read.figure, lenient: false, warnings: read.warnings };
 }

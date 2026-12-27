@@ -8,7 +8,7 @@ export function readPlyRequest(request: WorkerJob["request"]): PlyFile {
   for (const key of Object.keys(request.options)) throw new RenderError("E_INPUT", `ply takes no option ${key}`);
   const { maxCadFacets, maxMemoryMb } = request.settings;
   const file = readPly(request.source, maxCadFacets, maxMemoryMb);
-  if (file.mesh.points && !["json", "glb", "html", "png"].includes(request.format)) {
+  if (file.mesh.points && !["json", "glb", "html", "png", "webp", "jpeg"].includes(request.format)) {
     throw new RenderError("E_UNSUPPORTED", `a PLY point cloud cannot go to ${request.format}`);
   }
   return file;

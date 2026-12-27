@@ -17,6 +17,11 @@ const maxBytes = LIMITS.maxSourceBytes.default;
 // A full part takes 4 MiB of ASCII, within the model string limit. Only the last part can need padding.
 const partBytes = 3 * 2 ** 20;
 
+/** Formats for which recovery must give bytes, even when the data happens to be valid UTF-8. */
+export function isBinarySource(type: SourceFormat): boolean {
+  return binary.has(type);
+}
+
 function checkType(type: string): asserts type is SourceFormat {
   if (!types.has(type) || type === "model" || type === "scng") {
     throw new RenderError("E_UNSUPPORTED", "unknown or nested source format");
