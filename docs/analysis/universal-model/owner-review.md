@@ -1,11 +1,13 @@
-# Owner review before P1
+# Owner review of the universal model
 
 This worksheet supports [issue 270](https://github.com/danielsimonjr/SciengJS/issues/270).
 It records no signature. The [plan](../../superpowers/plans/2026-12-17-universal-model-plan.md#signatures)
 gives the rules for each act of the owner.
 
 The [P1 decision](signatures/kill.md) accepts chat approval for the core phase only.
-Use the following checks for the work after P1.
+The later [interim decision](signatures/interim-p1.md) replaces the P1 tag with a verified commit and contract digest.
+The current account can merge work before the pilot. Keep all technical gates.
+Verify the independent controls before the first pilot decision and the tag controls before any publication.
 
 ## Independent review (Q23)
 
