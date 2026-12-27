@@ -4,6 +4,41 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-27
+
+### Added
+
+- The DXF stage reads binary DXF files. Give the bytes of the file to the renderer or the check. A diagnostic of a binary source gives the byte offset of the fault.
+- The `cdf` input reads NASA CDF versions 2 and 3 with RLE, Huffman, adaptive Huffman and gzip compression of a variable or the whole file.
+- The `netcdf` input reads classic CDF-1, CDF-2 and CDF-5 files. It gives a plot of a row, a colour image of a plane or the header as JSON. The `cdf` input still reads NASA CDF.
+- The CMMN reader now uses the positions of a complete diagram. Partial positions give a warning and the graph stage sets the layout.
+- Read DICOM files for image previews. Select a frame and a grey window, check the file layout or read the permitted image tags as JSON. The preview is not a diagnostic image.
+- Read FITS images with GZIP_1, GZIP_2 or RICE_1 tiles. Select a plane, draw the image or check the tile descriptors. The reader supports both subtractive dither methods.
+- The engine reads a subset of HDF5 and netCDF-4 files. Select a numeric dataset to draw a plot or an image. The JSON output gives the header of the file.
+- Read a LAS tile as a point cloud. Draw it by class, height or stored colour. Read the header as JSON or check the file layout.
+- Read and check Lean 4 outlines and YAML data. Convert either input to all 22 formats, including Lean, YAML, binary `.scng` and editable `.scng.json`.
+- All 65 source formats in `.scng` and `.scng.json` can give SVG, PNG, WebP, JPEG, PDF, HTML and JSON. Use `modelBasicRoutes()` to list the routes. See the [basic outputs](https://github.com/danielsimonjr/SciengJS/blob/v1.4.0/docs/superpowers/specs/basic-exports.md) for the limits of static views and the JSON source record.
+- The internal model reader checks the text and binary forms of a document. An error with the code `E_LIMIT` gives the name of the limit in `limit`. An older check can give `unregistered` until its stage has a limit in the registry.
+- Write all 55 input types to binary `.scng` and editable `.scng.json` files. Render a saved source or recover the original file with `unpackSourceFile`. Use `packSourceFile` for any file format, including output files. In TypeScript, `RenderRequest.type` now accepts `scng` and `model`. The `check` function still takes a native input type.
+- The experimental `pdf3d` output embeds a U3D or PRC model and a poster in one PDF page. The poster needs the browser stage.
+- Use the JSON Schema file and the type `PlySummary` to read PLY element and triangle counts. The output stays the same.
+- The engine reads PLY meshes and point clouds, with vertex colours and normals. The check reads the full file. The JSON output gives the counts of the elements and the triangle count.
+- Eleven mesh inputs have an Adobe PRC 8137 output. The file holds a product tree and triangle meshes with part names, normals and face colours.
+- The JSON output records the options that select columns, traces, network labels and the quantity of a Touchstone figure. The outputs of plot, Mermaid and SysML keep the explicit `lenient` option. Each warning for a skipped construct gives its number and the total.
+- The experimental `./model` module reads and converts Scieng Universal Model files. Use `.scng` for a binary container and `.scng.json` for UTF-8 text.
+- Write a triangle mesh as an experimental Universal 3D file. The file includes normals and face group colours.
+- The engine reads binary USD files and USD packages with a binary root layer. The reader takes a subset of the crate format and uses the same mesh builder as the USD text reader.
+
+### Fixed
+
+- The 3D PDF writer now declares PDF 1.7 for both models and keeps the four views free of reflection. The USDZ writer can put the Y axis up for ARKit. Its default stays Z.
+- The browser client reduces the wait for the port file near the page deadline. It no longer starts a DevTools socket after that deadline. A timeout gives the time that the socket had and the time that it used.
+- An empty CDF variable needs no row map. The TeX reader also checks the size of a local bundle during the read.
+- DOT to JSON gives a warning for each source assignment of an attribute whose name starts with `_`. The graph still omits these attributes.
+- The GPX, HTML, binary STL, BPMN, SCXML, DMN and GraphML readers give warnings for content that they ignored without a warning before. Each warning gives the count for one kind of content.
+- The readers keep a limited list of warnings as they read the source. If a check finds more than 100 errors, it gives the first 100 errors and one `E_LIMIT` diagnostic.
+- The SVG output has limits on the number and depth of elements. It drops document type declarations and checks the size of each PNG and JPEG image. It rejects a reference from a `use` element to a tree with a `use` element.
+
 ## [1.3.4] - 2026-12-22
 
 ### Fixed
