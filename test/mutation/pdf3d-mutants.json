@@ -63,6 +63,46 @@
       "original": "/3DA << /A /XA",
       "replacement": "/3DA << /A /PO",
       "equivalent": null
+    },
+    {
+      "id": "pdf3d-8",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "[-a,-a,0]",
+      "replacement": "[a,a,0]",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-9",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "distance / 3",
+      "replacement": "distance / 2",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-10",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "distance * 2",
+      "replacement": "distance * 3",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-11",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "%PDF-1.7",
+      "replacement": "%PDF-1.6",
+      "equivalent": null
+    },
+    {
+      "id": "pdf3d-12",
+      "file": "src/mesh/pdf3d.ts",
+      "test": "test/unit/pdf3d.test.ts",
+      "original": "\"Right\", [0,-1,0]",
+      "replacement": "\"Right\", [0,1,0]",
+      "equivalent": null
     }
   ]
 }
