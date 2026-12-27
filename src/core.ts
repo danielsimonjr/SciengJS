@@ -350,7 +350,8 @@ async function renderChecked(
   if (!(OUTPUT_FORMATS as readonly string[]).includes(req.format)) {
     throw new RenderError("E_INPUT", `unknown output format: ${String(req.format)}`);
   }
-  if (req.type === "scng" || req.type === "model") {
+  const fromModel = req.type === "scng" || req.type === "model";
+  if (fromModel) {
     const file = await openModel(req, cfg);
     prior.push(...(file.warnings ?? []));
     if (req.format === "scng" || req.format === "model") {
@@ -394,7 +395,7 @@ async function renderChecked(
     throw new RenderError("E_STAGE_MISSING", "the browser stage needs SCIENG_BROWSER or the browser configuration key");
   }
 
-  return dispatch(req, source, entry, cfg, started, prior);
+  return dispatch(req, source, entry, cfg, started, prior, fromModel);
 }
 
 async function dispatch(
@@ -404,6 +405,7 @@ async function dispatch(
   cfg: SciengConfig,
   started: number,
   prior: string[],
+  fromModel = false,
 ): Promise<RenderResult> {
   const settings = backendSettings(cfg);
   if (entry.preload) {
@@ -437,6 +439,7 @@ async function dispatch(
         ...(service === undefined ? {} : { ports: [service.port] }),
         request: {
           type: req.type,
+          ...(fromModel && { fromModel }),
           ...(req.drawing && { drawing: req.drawing }),
           format: req.format,
           source,

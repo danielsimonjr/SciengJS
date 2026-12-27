@@ -52,3 +52,24 @@ for (const [type, format] of [["model", "webp"], ["scng", "jpeg"], ["scng", "svg
     }
   }, LIMITS.browserTestMs);
 }
+
+test("an open PLY surface has a model view while its direct solid drawing still rejects", async () => {
+  const bytes = load("little");
+  await expect(render({ type: "ply", source: bytes, format: "svg" })).rejects.toMatchObject({ code: "E_INPUT" });
+  const source = packSourceFile("ply", bytes).bytes;
+  const result = await render({ type: "scng", source, format: "svg" });
+  const svg = new TextDecoder().decode(result.bytes);
+  expect(svg.match(/<path /g)).toHaveLength(2);
+  expect(result.warnings.join(" ")).toContain("isometric");
+  await expect(render({ type: "scng", source, format: "svg" }, { maxDrawingFacets: 1 }))
+    .rejects.toMatchObject({ code: "E_LIMIT", limit: "maxDrawingFacets" });
+  const bad = packSourceFile("ply", bytes.slice(0, -1)).bytes;
+  await expect(render({ type: "scng", source: bad, format: "svg" })).rejects.toMatchObject({ code: "E_INPUT" });
+}, 30000);
+
+test.skipIf(!haveBrowser)("an open mesh in an editable model gives a static PDF", async () => {
+  const source = packSourceFile("ply", load("little"), "model").bytes;
+  const result = await render({ type: "model", source, format: "pdf" }, config);
+  expect(result.warnings.join(" ")).toContain("isometric");
+  expect(new TextDecoder().decode(result.bytes.slice(0, 5))).toBe("%PDF-");
+}, LIMITS.browserTestMs);

@@ -74,6 +74,8 @@ export interface WorkerJob<T extends WorkerInputType = InputType> {
   call?: "render" | "check";
   request: {
     type: T;
+    /** Only the parent may enable alternate views for a native pair restored from a model. */
+    fromModel?: boolean;
     /** The intermediate drawing of a basic output, selected by the model reader. */
     drawing?: "png" | "svg";
     format: OutputFormat;

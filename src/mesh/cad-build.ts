@@ -443,6 +443,9 @@ function checkMeshExtent(meshes: CadMesh[]): void {
   });
 }
 
+/** A valid surface that cannot supply the closed volume of a technical drawing. */
+export class OpenMeshError extends RenderError {}
+
 /**
  * Reads each mesh as a closed solid and joins the solids by a union. A mesh with no closed volume rejects with E_INPUT.
  * The Manifold constructor throws on a mesh that is no closed solid. withSolidOf checks the status and the facets of the union.
@@ -458,9 +461,11 @@ function importedSolid(build: Build, meshes: CadMesh[]): Solid {
       solid = build.keep(build.keep(new Manifold(welded)).removeDegenerates());
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      throw new RenderError("E_INPUT", `mesh ${name} is not a closed solid: its vertices could not be welded into a closed solid (${reason})`);
+      const Failure = error instanceof build.m.ManifoldError && "code" in error && error.code === "NotManifold"
+        ? OpenMeshError : RenderError;
+      throw new Failure("E_INPUT", `mesh ${name} is not a closed solid: its vertices could not be welded into a closed solid (${reason})`);
     }
-    if (solid.volume() < 0) throw new RenderError("E_INPUT", `mesh ${name} is not a closed solid: its faces turn inward`);
+    if (solid.volume() < 0) throw new OpenMeshError("E_INPUT", `mesh ${name} is not a closed solid: its faces turn inward`);
     return solid;
   });
   if (parts.length === 1) return parts[0]!;

@@ -1,9 +1,7 @@
-import { limitError } from "../errors.ts";
+import { triangleView, type ReadMesh } from "../mesh/triangle-view.ts";
 import { EXPONENTS } from "../mesh/prc-bits.ts";
 import type { BackendSettings } from "../worker/protocol.ts";
 import { check, checkSize, inflate } from "./binary-check.ts";
-
-type ReadMesh = (positions: Float32Array, count: number, next: () => number) => void;
 
 /** The fixed-resolution CLOD base mesh blocks follow the declaration section. */
 function u3d(view: DataView, read: ReadMesh): void {
@@ -115,47 +113,11 @@ function prc(view: DataView, budget: number, read: ReadMesh): void {
   check(uint() === 0 && remaining() < 8 && bits(remaining()) === 0);
 }
 
-/** Draw the triangles in isometric projection, back to front by centroid. Open surfaces need no solid reconstruction. */
+/** Read the triangle data in the supported U3D or PRC profile and produce a static view. */
 export function meshPreview(type: "prc" | "u3d", bytes: Uint8Array, settings: BackendSettings, budget: number): string {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
-  const triangles: { depth: number; points: number[] }[] = [];
-  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity, parts = 0;
-  const read: ReadMesh = (positions, count, next) => {
-    check(Number.isInteger(count) && count > 0);
-    check(positions.every(Number.isFinite), "non-finite mesh coordinate");
-    const total = triangles.length + count;
-    if (++parts > settings.maxCadNodes) throw limitError("maxCadNodes", "too many mesh parts");
-    if (total > settings.maxCadFacets) throw limitError("maxCadFacets", "too many mesh facets");
-    if (total > settings.maxDrawingFacets) throw limitError("maxDrawingFacets", "too many drawing facets");
-    checkSize(total * 512 + positions.byteLength, budget);
-    for (let i = 0; i < count; i++) {
-      const points: number[] = [];
-      let depth = 0;
-      for (let j = 0; j < 3; j++) {
-        const index = next();
-        check(Number.isInteger(index) && index < positions.length / 3, "invalid mesh index");
-        const [x, y, z] = positions.subarray(3 * index, 3 * index + 3);
-        const u = (x + y) * Math.sqrt(3), v = x - y - 2 * z;
-        depth += x - y + z;
-        points.push(u, v);
-        left = Math.min(left, u);
-        right = Math.max(right, u);
-        top = Math.min(top, v);
-        bottom = Math.max(bottom, v);
-      }
-      triangles.push({ depth, points });
-    }
-  };
-  if (type === "u3d") u3d(view, read);
-  else prc(view, budget, read);
-  const scale = Math.min(880 / (right - left), 640 / (bottom - top));
-  check(scale > 0 && Number.isFinite(scale));
-  const cx = (left + right) / 2, cy = (top + bottom) / 2;
-  const paths = triangles.sort((a, b) => a.depth - b.depth).map(({ points }) => {
-    const p = points.map((v, i) => (i % 2 ? 360 + (v - cy) * scale : 480 + (v - cx) * scale).toFixed(2));
-    return '<path d="M' + p.join(" ") + 'Z"/>';
+  return triangleView(settings, read => {
+    if (type === "u3d") u3d(view, read);
+    else prc(view, budget, read);
   });
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">' +
-    '<rect width="960" height="720" fill="white"/><g fill="#c4e3ed" stroke="#235373" stroke-width="0.8" stroke-linejoin="round">' +
-    paths.join("") + "</g></svg>";
 }

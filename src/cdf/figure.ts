@@ -127,17 +127,7 @@ function indexTexts(variable: CdfVariable): string[] {
   return sizes.length === 0 ? [""] : texts.map((text) => `[${text}]`);
 }
 
-/**
- * Builds a figure of the plot subset from the variables of a CDF file. The option `y` names the variables of the
- * traces and `x` names the variable of the horizontal axis. A time variable as `x` gives seconds from its first value,
- * or dates in UTC on a date axis with `time: "date"`. A value with no number gives no point. The record reader and
- * the value reader check the file, so their rejections apply.
- */
-export function cdfToFigure(bytes: Uint8Array, options: CdfPlotOptions = {}): { figure: TableFigure; warnings: string[] } {
-  checkOptions(options);
-  const file = readCdf(bytes);
-  const warnings = [...file.warnings];
-  if (file.variables.length === 0) throw input("the file has no variable");
+function namedSeries(file: CdfFile, options: CdfPlotOptions): CdfVariable[] {
   if (options.y === undefined) {
     const names = file.variables.map((variable) => variable.name);
     const more = names.length > NAMES_SHOWN ? ` and ${names.length - NAMES_SHOWN} more` : "";
@@ -158,6 +148,55 @@ export function cdfToFigure(bytes: Uint8Array, options: CdfPlotOptions = {}): { 
     selected.push(variable);
   }
   if (traces > MAX_CDF_TRACES) throw new RenderError("E_LIMIT", `the figure has ${traces} traces; the limit is ${MAX_CDF_TRACES}`, { limit: "unregistered" });
+  return selected;
+}
+
+/** Prefer a series of several records. Try a single record only if the file has no usable longer series. */
+function modelSeries(bytes: Uint8Array, file: CdfFile, x: CdfVariable | undefined, xs: number[] | undefined) {
+  // Bound the search, including discarded fill values, to the value count of one full figure.
+  let remaining = MAX_CDF_PLOT_RECORDS * MAX_CDF_TRACES;
+  for (const multiple of [true, false]) {
+    for (const variable of file.variables) {
+      if (variable === x || isTime(variable) || variable.type.kind === "char" || variable.elements !== 1) continue;
+      if (variable.sparse || variable.compression === "unknown" || variable.compression === "zstd") continue;
+      if (!variable.segments.length || variable.records > MAX_CDF_PLOT_RECORDS) continue;
+      const records = variable.recordVariance ? variable.records : 1;
+      if ((records > 1) !== multiple || (xs && records !== xs.length)) continue;
+      const width = valuesInRecord(variable);
+      if (width > MAX_CDF_TRACES) continue;
+      remaining -= records * width;
+      if (remaining < 0) throw input("automatic CDF selection reached the figure size limit. Set option y to choose a variable");
+      const result = readValues(bytes, file, variable);
+      const ys = plainValues(variable, result.values);
+      // Each vector component needs a point with both coordinates present.
+      const present = new Set<number>();
+      for (let i = 0; i < ys.length && present.size < width; i++) {
+        if (Number.isFinite(ys[i]) && (!xs || Number.isFinite(xs[Math.floor(i / width)]))) present.add(i % width);
+      }
+      if (present.size === width) return { variable, ys, ...result };
+    }
+  }
+  throw input("the CDF file has no numeric series suitable for the selected horizontal axis");
+}
+
+/**
+ * Builds a figure of the plot subset from the variables of a CDF file. The option `y` names the variables of the
+ * traces and `x` names the variable of the horizontal axis. A time variable as `x` gives seconds from its first value,
+ * or dates in UTC on a date axis with `time: "date"`. A value with no number gives no point. The record reader and
+ * the value reader check the file, so their rejections apply.
+ */
+export function cdfToFigure(bytes: Uint8Array, options: CdfPlotOptions = {}): { figure: TableFigure; warnings: string[] } {
+  return cdfPlotFigure(bytes, options, false);
+}
+
+/** Only a worker rendering a model file can select a default series when the caller omits y. */
+export function cdfPlotFigure(bytes: Uint8Array, options: CdfPlotOptions, fromModel: boolean): { figure: TableFigure; warnings: string[] } {
+  checkOptions(options);
+  const file = readCdf(bytes);
+  const warnings = [...file.warnings];
+  if (file.variables.length === 0) throw input("the file has no variable");
+  const automatic = fromModel && options.y === undefined;
+  const selected = automatic ? [] : namedSeries(file, options);
 
   // The variable of the horizontal axis.
   const asDate = options.time === "date";
@@ -190,10 +229,20 @@ export function cdfToFigure(bytes: Uint8Array, options: CdfPlotOptions = {}): { 
     if (none > 0) warnings.push(`the x variable ${xVariable.name}: ${none} record(s) have no value and give no point`);
   }
 
+  let automaticValues: number[] | undefined;
+  if (automatic) {
+    const choice = modelSeries(bytes, file, xVariable, xs);
+    selected.push(choice.variable);
+    read.push(choice.values);
+    automaticValues = choice.ys;
+    warnings.unshift(`Selected CDF variable ${choice.variable.name} for y. Set option y to choose a different series.`);
+    warnings.push(...choice.warnings);
+  }
+
   const data: Array<Record<string, unknown>> = [];
   selected.forEach((variable, k) => {
     const values = read[k]!;
-    const ys = plainValues(variable, values);
+    const ys = automaticValues ?? plainValues(variable, values);
     const texts = indexTexts(variable);
     let dropped = 0;
     for (let position = 0; position < values.perRecord; position++) {
@@ -212,7 +261,7 @@ export function cdfToFigure(bytes: Uint8Array, options: CdfPlotOptions = {}): { 
       }
       const name = `${variable.name}${texts[position]!}`;
       if (y.length === 0) throw input(`the trace ${name} has no point`);
-      data.push({ type: "scatter", mode: "lines", name, x, y });
+      data.push({ type: "scatter", mode: automatic && y.length === 1 ? "markers" : "lines", name, x, y });
     }
     if (dropped > 0) warnings.push(`the variable ${variable.name}: ${dropped} value(s) give no point, because they are not finite or are the fill value`);
   });

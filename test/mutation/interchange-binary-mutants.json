@@ -42,7 +42,7 @@
     },
     {
       "id": "interchange-binary-6",
-      "file": "src/interchange/binary-mesh.ts",
+      "file": "src/mesh/triangle-view.ts",
       "test": "test/unit/interchange-binary.test.ts",
       "original": "index < positions.length / 3",
       "replacement": "index <= positions.length / 3",
@@ -50,7 +50,7 @@
     },
     {
       "id": "interchange-binary-7",
-      "file": "src/interchange/binary-mesh.ts",
+      "file": "src/mesh/triangle-view.ts",
       "test": "test/unit/interchange-binary.test.ts",
       "original": "positions.every(Number.isFinite)",
       "replacement": "true",
@@ -58,7 +58,7 @@
     },
     {
       "id": "interchange-binary-8",
-      "file": "src/interchange/binary-mesh.ts",
+      "file": "src/mesh/triangle-view.ts",
       "test": "test/unit/interchange-binary.test.ts",
       "original": "triangles.length + count",
       "replacement": "count",
@@ -66,7 +66,7 @@
     },
     {
       "id": "interchange-binary-9",
-      "file": "src/interchange/binary-mesh.ts",
+      "file": "src/mesh/triangle-view.ts",
       "test": "test/unit/interchange-binary.test.ts",
       "original": "++parts > settings.maxCadNodes",
       "replacement": "++parts >= settings.maxCadNodes + 2",
