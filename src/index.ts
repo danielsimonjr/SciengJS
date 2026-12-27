@@ -50,6 +50,8 @@ export {
   type DatasetAttribute,
   type CdfVariableStructure,
   type GraphStructure,
+  type LeanStructure,
+  type YamlStructure,
   type PlotAxis,
   type PlotStructure,
   type PlotTrace,

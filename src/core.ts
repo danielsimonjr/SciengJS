@@ -41,6 +41,10 @@ const MIME: Record<OutputFormat, string> = {
   dxf: "image/vnd.dxf",
   json: "application/json",
   mathml: "application/mathml+xml",
+  lean: "text/plain; charset=utf-8",
+  yaml: "application/yaml",
+  scng: "application/vnd.scieng.model",
+  model: "application/vnd.scieng.model+json",
 };
 
 const encoder = new TextEncoder();

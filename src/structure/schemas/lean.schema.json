@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/lean.schema.json",
+  "title": "Lean 4 module outline",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "imports",
+    "declarations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lean"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "lean"
+      ]
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "declarations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "line"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

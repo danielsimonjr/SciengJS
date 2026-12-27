@@ -45,12 +45,14 @@ function safeCopy(value: unknown, path: string, walk: SafeWalk): unknown {
 
 /**
  * Writes one structure as JSON text: an indent of two spaces and a line feed at the end. Each string and each key
- * goes through the forbidden-character rule, and the output warns when the rule changed one. A number that is not
+ * goes through the forbidden-character rule except YAML data, whose keys must remain distinct. A number that is not
  * finite rejects with E_INPUT. A text over maxMemoryMb, in UTF-8 bytes, rejects with E_LIMIT.
  */
 export function writeStructure(structure: Structure, maxMemoryMb: number): StructureOutput {
   const walk: SafeWalk = { changed: false };
-  const text = JSON.stringify(safeCopy(structure, "$", walk), null, 2) + "\n";
+  // The YAML reader already checks every scalar. Keep null and escaped controls in this JSON tree.
+  const data = structure.schema === "yaml" ? structure : safeCopy(structure, "$", walk);
+  const text = JSON.stringify(data, null, 2) + "\n";
   const limitBytes = Math.floor(maxMemoryMb * 1048576);
   const size = Buffer.byteLength(text, "utf8");
   if (size > limitBytes) {

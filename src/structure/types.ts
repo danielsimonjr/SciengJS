@@ -1,3 +1,21 @@
+import type { LeanOutline } from "../lean/index.ts";
+import type { YamlValue } from "../yaml/index.ts";
+
+/** The imports and named declarations of a Lean 4 file. */
+export interface LeanStructure extends LeanOutline {
+  schema: "lean";
+  version: 1;
+  source: "lean";
+}
+
+/** The data tree of one YAML document. */
+export interface YamlStructure {
+  schema: "yaml";
+  version: 1;
+  source: "yaml";
+  value: YamlValue;
+}
+
 /**
  * The types of the JSON output. PLY gives a summary. Each other output has a schema field.
  * The package ships the same schemas as JSON Schema files in `schemas/`. A field that the source does not give is
@@ -397,7 +415,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | DatasetStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = LeanStructure | YamlStructure | GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | DatasetStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {

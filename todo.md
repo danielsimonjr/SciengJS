@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Lean 4 and YAML (issues 342 and 343). Read, check and convert each file to all 22 formats.
+- five-axis (Lean and YAML). Speed: read the source once per output. Stability: retain the source in both model files. Reliability: check the data after a round trip. Security: never execute input. Maintainability: use the existing mesh and browser writers.
+
 - [ ] Interactive PDF (issue 268). The U3D page and its poster have tests. Check the interactive views in a viewer and verify the PDF/E rules.
 - five-axis (3D PDF). Speed: one model read. Stability: the flat PDF stays the same. Reliability: tests check each offset. Security: no script starts. Maintainability: the poster and the annotation use one image.
 

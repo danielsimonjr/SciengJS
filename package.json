@@ -89,6 +89,14 @@
       "types": "./dist/modelica/index.d.ts",
       "default": "./dist/modelica/index.js"
     },
+    "./yaml": {
+      "types": "./dist/yaml/index.d.ts",
+      "default": "./dist/yaml/index.js"
+    },
+    "./lean": {
+      "types": "./dist/lean/index.d.ts",
+      "default": "./dist/lean/index.js"
+    },
     "./newick": {
       "types": "./dist/newick/index.d.ts",
       "default": "./dist/newick/index.js"
@@ -114,6 +122,8 @@
       "default": "./dist/tex/index.js"
     },
     "./schemas/graph.schema.json": "./dist/structure/schemas/graph.schema.json",
+    "./schemas/yaml.schema.json": "./dist/structure/schemas/yaml.schema.json",
+    "./schemas/lean.schema.json": "./dist/structure/schemas/lean.schema.json",
     "./schemas/sequence.schema.json": "./dist/structure/schemas/sequence.schema.json",
     "./schemas/plot.schema.json": "./dist/structure/schemas/plot.schema.json",
     "./schemas/solid.schema.json": "./dist/structure/schemas/solid.schema.json",
