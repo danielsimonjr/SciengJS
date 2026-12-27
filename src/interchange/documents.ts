@@ -6,7 +6,7 @@ import { sourceText } from "../graph/text.ts";
 import { buildNotebook } from "../ipynb/document.ts";
 import { readNotebookOptions } from "../ipynb/plan.ts";
 import { buildDocument, type DocumentPage } from "../markdown/document.ts";
-import type { BackendSettings, BackendOutput, WorkerJob } from "../worker/protocol.ts";
+import type { BackendSettings, BackendOutput, WorkerInputType, WorkerJob } from "../worker/protocol.ts";
 import { pngSvg } from "./media.ts";
 
 type DocumentType = "html" | "markdown" | "ipynb";
@@ -21,7 +21,7 @@ async function documentPage(type: DocumentType, source: string, settings: Backen
  * Use the HTML and PDF page builders for a restored document. Capture the entire scrollable area, including content
  * beyond the viewport. The browser stage checks its size before capture and rejects oversized pages.
  */
-export async function renderDocument(type: DocumentType, request: WorkerJob["request"]): Promise<BackendOutput> {
+export async function renderDocument(type: DocumentType, request: WorkerJob<WorkerInputType>["request"]): Promise<BackendOutput> {
   const { settings, format } = request;
   const browser = browserPathOf(settings.browser);
   const page = await documentPage(type, sourceText(request.source), { ...settings, allowNetwork: "none" });

@@ -379,7 +379,7 @@ function readAttributes(svg: string, i: number): { attrs: Attr[]; end: number; s
 }
 
 /** The reason to remove an attribute, or undefined to keep it. A namespace that is not the expected one removes the element. */
-function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | "drop" | "element" {
+function attributeVerdict(element: string, html: boolean, attr: Attr, allowLinks: boolean): "keep" | "drop" | "element" {
   const { name, value } = attr;
   if (name === "xmlns") return value === (html ? XHTML_NS : SVG_NS) ? "keep" : "element";
   if (name === "xmlns:xlink") return !html && value === XLINK_NS ? "keep" : "element";
@@ -387,6 +387,7 @@ function attributeVerdict(element: string, html: boolean, attr: Attr): "keep" | 
   const allowed = (html ? XHTML_ATTRIBUTES : SVG_ATTRIBUTES).has(name) || /^(?:data|aria)-[a-z0-9._-]+$/.test(name);
   if (!allowed) return "drop";
   if (name === "href" || name === "xlink:href") {
+    if (element === "a" && !allowLinks && !value.trim().startsWith("#")) return "drop";
     if (element === "a") return linkUrlAllowed(value) ? "keep" : "drop";
     return resourceAllowed(element, value) ? "keep" : "element";
   }
@@ -422,9 +423,9 @@ function placeWarning(name: string, parent: Open, attrs: Attr[], selfClose: bool
  * becomes UTF-8, because each caller writes the output as UTF-8 bytes. A clean SVG comes out with the same bytes when no
  * such change applies. A text that is not well-formed XML rejects with E_INPUT: the sanitiser never repairs markup. An
  * XML declaration must follow the XML 1.0 grammar. A warning shows at most MAX_NAME_SHOWN characters of a name, and at
- * most MAX_WARNINGS distinct warnings come out.
+ * most MAX_WARNINGS distinct warnings come out. With allowLinks false, anchors can only link within this SVG.
  */
-export function sanitizeSvg(input: string): SanitizeResult {
+export function sanitizeSvg(input: string, { allowLinks = true } = {}): SanitizeResult {
   const warnings = new Set<string>();
   let moreWarnings = false;
   const warn = (warning: string): void => {
@@ -607,7 +608,7 @@ export function sanitizeSvg(input: string): SanitizeResult {
       }
       const drops: Attr[] = [];
       for (const attr of removed ? [] : attrs) {
-        const verdict = attributeVerdict(name[0], html, attr);
+        const verdict = attributeVerdict(name[0], html, attr, allowLinks);
         const href = attr.name === "href" || attr.name === "xlink:href";
         if (verdict === "keep" && href && name[0] === "image" && !allowImage(attr.value)) {
           removed = true;
