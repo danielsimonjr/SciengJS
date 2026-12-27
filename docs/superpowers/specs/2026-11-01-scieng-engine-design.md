@@ -4710,7 +4710,14 @@ the memory limit of the request. The limits of the source and the worker apply.
 
 ### 3D PDF
 
-- The output `pdf3d` is a one-page PDF 1.6 file. The output `pdf` stays a drawing.
+- The output `pdf3d` is a one-page PDF 1.7 file. The output `pdf` stays a drawing.
+- Both stream types use the lighting scheme and render mode of PDF 1.7.
+  See the [3D view table](https://github.com/pdf-association/arlington-pdf-model/blob/322cf4186d54bbfe1712c81c6bc617da8488904b/tsv/1.7/3DView.tsv).
+- Use a right-handed camera frame. The first three vectors point left, up and forward.
+  The fourth vector is the eye. The eye plus the orbit distance along the third vector gives the model centre.
+  Use a 45 degree field of view on the shorter side and explicit near and far planes.
+  Put the near plane at one third of the orbit distance and the far plane at twice that distance.
+  Both planes must clear the sphere around the model.
 - CAD, STEP, IGES, BREP, STL, GLB, OBJ, 3MF, USDA, USDC and USDZ use the U3D writer. The input options of that writer apply.
 - The poster comes from a browser render of the model at 960 by 720 pixels. The page and the annotation use the same image. The page has a fixed title.
 - The user must activate the model. The document has no script, attachment, external action or automatic start. The views are front, top, right and isometric.
@@ -4720,14 +4727,14 @@ the memory limit of the request. The limits of the source and the worker apply.
 
 The 3D PDF output needs a U3D stream. The cad, step, iges, brep, stl, glb, obj, 3mf, usda, usdc and usdz inputs also give this stream as a file.
 The writer uses ECMA-363, third edition, June 2006. Section 9.4.1.2 permits the profile bits for no compression and defined units together.
-Each compressed index field then holds a plain little-endian U32. The major version stays negative until a compliance check, per section 9.4.1.1.
+Each compressed index field then holds a plain little-endian U32. The version field is 0 for compatibility with the IFX reader. The profile remains experimental.
 Each mesh has one model and one base mesh with fixed resolution (section 9.6.1). Each face group has a material and a shader.
 The scene includes a view and a light. The writer omits textures, animation and vertex colours.
 The input limits stay in force. The writer checks block sizes and maxMemoryMb before output allocation.
 A person has yet to check the result in another viewer.
 
 The format check used the IFX loader of `ningfei/u3d` at commit `5c141d9`.
-The loader rejected the provisional version. With version 0, the loader read the files of all ten cases in `test/unit/u3d-render.test.ts`.
+The loader rejected the provisional version. With version 0, the loader read the ten cases of the initial test set.
 The check read the first mesh and its first diffuse colour in each file.
 The cube of `test/unit/u3d.test.ts` gave 12 faces, 8 positions, 12 normals, two materials and a red first material.
 The writer now uses version 0 for this profile. The check covers the file structure and data only.
