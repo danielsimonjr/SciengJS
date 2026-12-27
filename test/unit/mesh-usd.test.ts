@@ -519,6 +519,12 @@ describe("the usda backend", () => {
     expect(text(zipped["model.usda"]!)).toBe(TRIANGLE_USDA);
   });
 
+  test("the low-level writer rejects an invalid up axis from JavaScript", () => {
+    // @ts-expect-error A JavaScript caller can supply an unknown axis.
+    const err = rejection(() => writeUsdz([plate()], { upAxis: "X" }));
+    expect(err).toMatchObject({ code: "E_INPUT", message: "usdz upAxis must be Y or Z" });
+  });
+
   test("a Y-up package turns the root once and preserves local geometry and units", async () => {
     const mesh = plate();
     const pack = async (options: Record<string, unknown>) =>
