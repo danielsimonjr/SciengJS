@@ -25,8 +25,12 @@ The calling code must treat the returned content as untrusted.
 - Keep the [Lean and YAML](lean-yaml.md) two-block representation for those render pairs.
   Check the stored structure against a fresh read before recovery.
 - Require an exact source document. Extra children, mixed formats and unknown settings cannot become render instructions.
-  Source payloads and all strings together must fit the 10 MiB core source budget.
-  This includes the size increase from base64, metadata and any additional text view.
+  Charge the original bytes to the 10 MiB source limit. A complete version 1 source document
+  uses one format token of at most 32 characters, or at most four base64 blocks with the same token.
+  Count the text as UTF-8 or count the bytes represented by canonical base64. Exclude the fixed title and format tokens.
+  Other documents keep the usual charge for every string property. A Lean or YAML view that would exceed
+  that budget uses the single source form with a warning. Render to JSON to obtain the view again.
+  The model input has a separate 64 MiB file limit. The configured source limit applies to the restored source.
   A size above a limit gives `E_LIMIT`. Bad data gives `E_INPUT`. An unsupported profile gives `E_UNSUPPORTED`.
 
 ## Render a model file

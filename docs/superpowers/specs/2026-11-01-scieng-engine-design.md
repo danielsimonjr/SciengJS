@@ -4983,7 +4983,7 @@ The budgets apply to the whole document unless a row names a smaller part.
 | `maxChunks`, `maxInlineBytes` | 65,536 (maximum 2^24), 1 MiB | Chunk entries and the text of one inline array |
 | `maxUseDepth`, `maxExpansion` | 16, 500,000 | Use depth or path length, and placed copies with repeats |
 | `maxEmbeds`, `maxEmbedDepth` | 64, 4 | Embeds with repeats and nested embeds |
-| `maxSourceBytes` | 10 MiB | Keys, free text and embedded sources in UTF-8. A writer that expands a copy counts its canonical text and decoded chunks again before expansion. |
+| `maxSourceBytes` | 10 MiB | Keys, free text and embedded sources in UTF-8. For a [source file](source-files.md) count the original bytes. A writer that expands a copy counts its canonical text and decoded chunks again before expansion. |
 | `maxWarnings`, `maxReportErrors` | 100 each | Warnings and errors before the final count of more items |
 
 Three fixed bounds have no key. The ids are `maxJsonDepth` for 32,768 nested objects and arrays,
