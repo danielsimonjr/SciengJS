@@ -27,6 +27,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ## Scope
 
+All native inputs can write both model formats. See [source file conversion](source-files.md) for model inputs and file recovery.
+
 ### In scope
 
 | Input | Source format | Outputs | Stage |
