@@ -1,0 +1,6 @@
+{
+  "units": ["check3", "f037", "f058"],
+  "adds": [],
+  "results": [],
+  "note": "Apply the existing ID check to view and loss IDs. Require a root view and a level node at their respective targets. The new negative cases leave earlier expected results unchanged."
+}

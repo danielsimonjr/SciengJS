@@ -16,7 +16,7 @@ export interface Element extends Fields {
   children?: Element[];
   ends?: Fields[];
   props?: Fields;
-  levels?: { node: Element; name: string; origin: string }[];
+  levels?: { node: Element; name: string; origin: string; view?: string }[];
 }
 
 /** The model header and meaning tree. The public registry does not expose this type. */
@@ -41,13 +41,14 @@ type Scope = {
   units?: ReadonlySet<string>;
   parent?: Scope;
   ids: Map<string, Entry>;
+  views: Set<string>;
   bindings: Map<string, Vocabulary | undefined>;
   doc: Fields;
 };
 type Entry = {
   scope: Scope;
   node: Element;
-  level: object;
+  level: Fields;
   kind?: Kind;
   opaque: boolean;
   owner?: Element;
@@ -57,7 +58,7 @@ type Visit = {
   value: unknown;
   scope: Scope;
   depth: number;
-  level: object;
+  level: Fields;
   axes?: Axes;
   parent?: Entry;
   owner?: Element;
@@ -124,7 +125,7 @@ function makeScope(doc: Fields, registry: Record<string,Vocabulary>, limits: Mod
     }
   }
   if (fields(doc.root).type === "core:embed") invalid("root embed");
-  return {doc, parent, ids:new Map(), bindings, units};
+  return {doc, parent, ids:new Map(), views:new Set(), bindings, units};
 }
 
 function position(value: unknown): void {
@@ -181,6 +182,10 @@ function checkValue(value: unknown, spec: string | undefined, axes: Axes, limits
 
 function checkLinks(entry: Entry, checked: Checked, warn: (message:string)=>void): void {
   const {node,kind,type,scope} = entry;
+  // Check forward references after the walk has collected the root views of this scope.
+  for (const level of node.levels ?? []) {
+    if (level.view !== undefined && !scope.views.has(level.view)) invalid("missing root view");
+  }
   const roles = kind?.relation?.roles;
   if (roles && node.ends === undefined) invalid("missing ends");
   if (!roles && node.ends !== undefined) invalid("unexpected ends");
@@ -245,13 +250,18 @@ function losses(scope: Scope, warn: (message:string)=>void): void {
     binding(text(loss.code),scope);
     count(loss.count,1);
     if (loss.detail === undefined || (loss.stage === "lower") !== (loss.level !== undefined)) invalid("incomplete loss");
-    if (loss.level !== undefined && !scope.ids.has(text(loss.level))) invalid("missing loss level");
+    if (loss.level !== undefined) {
+      if (!validId(loss.level)) invalid("invalid loss level id");
+      const target = scope.ids.get(loss.level);
+      if (!target || target.level.node !== target.node) invalid("missing loss level");
+    }
     if (loss.position !== undefined) position(loss.position);
     if (loss.path !== undefined) {
       const path = fields(loss.path,["id","pointer"]);
       if (Object.keys(path).length !== 1) invalid("ambiguous loss target");
       if (path.id !== undefined) {
-        if (!scope.ids.has(text(path.id))) warn("unresolved loss id");
+        if (!validId(path.id)) invalid("invalid loss path id");
+        if (!scope.ids.has(path.id)) warn("unresolved loss id");
       } else {
         const pointer = text(path.pointer);
         if (pointer === "") continue;
@@ -312,6 +322,7 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
     if (node.id !== undefined) {
       if (!validId(node.id) || scope.ids.has(node.id) || (node.id === "#root" && node !== scope.doc.root)) invalid("duplicate or invalid id");
       scope.ids.set(node.id,entry);
+      if (type === "core:view" && visit.parent?.node === scope.doc.root) scope.views.add(node.id);
     }
     const children = list(node.children,true);
     const axes = axisScope(children,visit.axes,limits);
@@ -373,6 +384,7 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
       const rank = ["meaning","layout","drawing"].indexOf(name);
       if (rank < 0 || rank < previous || (rank === 2 && (node !== scope.doc.root || rank === previous))) invalid("level name or placement");
       previous = rank;
+      if (l.view !== undefined && !validId(l.view)) invalid("invalid level view id");
       if (l.input !== undefined && (l.origin !== "lowering" || !earlier.has(text(l.input)))) invalid("invalid lowering input");
       if (l.origin === "lowering" && object(l.node) && validId(l.node.id)) earlier.add(l.node.id);
       if (l.origin === "source") {

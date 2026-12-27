@@ -439,11 +439,11 @@ The following 101 source files are not directly imported by any test file:
 | `model/digest.ts` | `digest.test.ts`, `large-keys.test.ts`, `vectors.test.ts` |
 | `model/expand.ts` | `reader.test.ts`, `vectors.test.ts` |
 | `model/json.ts` | `digest.test.ts`, `large-keys.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts`, `model-json.test.ts` |
-| `model/manifest.ts` | `history.test.ts`, `manifest.test.ts` |
+| `model/manifest.ts` | `conformance.test.ts`, `history.test.ts`, `manifest.test.ts` |
 | `model/names.ts` | `model-json.test.ts` |
 | `model/numbers.ts` | `model-json.test.ts` |
 | `model/reader.ts` | `additional.test.ts`, `conformance.test.ts`, `digest.test.ts`, `large-keys.test.ts`, `reader.test.ts`, `vectors.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts` |
-| `model/schema.ts` | `conformance.test.ts` |
+| `model/schema.ts` | `conformance.test.ts`, `reader.test.ts` |
 | `model/vocabulary.ts` | `conformance.test.ts`, `vectors.test.ts` |
 | `modelica/annotation.ts` | `modelica-backends.test.ts` |
 | `modelica/dot.ts` | `modelica-backends.test.ts`, `modelica-views.test.ts` |
@@ -603,13 +603,13 @@ The following 101 source files are not directly imported by any test file:
 | `integration/usd-browser.test.ts` | 9 files |
 | `integration/viewer-watch.test.ts` | 0 files |
 | `model/anchors.test.ts` | 0 files |
-| `model/conformance.test.ts` | 3 files |
+| `model/conformance.test.ts` | 4 files |
 | `model/digest-depth.test.ts` | 0 files |
 | `model/digest.test.ts` | 5 files |
 | `model/history.test.ts` | 1 files |
 | `model/large-keys.test.ts` | 3 files |
 | `model/manifest.test.ts` | 1 files |
-| `model/reader.test.ts` | 2 files |
+| `model/reader.test.ts` | 3 files |
 | `model/snapshot-app.test.ts` | 0 files |
 | `model/vectors.test.ts` | 4 files |
 | `mutation/run-mutants-policy.test.ts` | 0 files |

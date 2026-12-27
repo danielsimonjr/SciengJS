@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
 import { readModel } from "../../src/model/reader.ts";
 import { expandUses } from "../../src/model/expand.ts";
+import { modelSchema } from "../../src/model/schema.ts";
+import { validate } from "../support/json-schema.ts";
 
 const version = { version: "0.1", minVersion: "0.1" };
 const graph = { ...version, id: "graph", required: true };
@@ -133,4 +135,70 @@ test("a flattening writer charges each copy before it allocates any placement", 
   expect(expandUses(readModel(text,{maxSourceBytes:max}))).toHaveLength(10);
   const small = readModel(text,{maxSourceBytes:max-1});
   expect(()=>expandUses(small)).toThrow(expect.objectContaining({limit:"maxSourceBytes"}));
+});
+
+const layout = {
+  name: "layout", origin: "lowering", digest: "sha256:" + "0".repeat(64),
+  node: { type: "graph:node", id: "layout" },
+};
+const diagram = { type: "core:view", id: "diagram" };
+const loss = { code: "core:partialLayout", kind: "loss", stage: "read", count: 1, detail: {} };
+const inputError = expect.objectContaining({ code: "E_INPUT" });
+
+test("each level view names a direct core:view child of the root in its own scope", () => {
+  function page(children: unknown[], view: string) {
+    return { ...root(children), levels: [{ ...layout, view }] };
+  }
+  expect(() => readModel(doc([], { root: page([diagram], "diagram") }))).not.toThrow();
+  for (const invalid of [
+    page([], "missing"), page([a], "a"), page([], "layout"),
+    page([{ ...a, children: [diagram] }], "diagram"),
+  ]) {
+    expect(() => readModel(doc([], { root: invalid }))).toThrow(inputError);
+  }
+  const embedded = (children: unknown[]) => doc([], {
+    vocabularies: { doc: { ...graph, id: "doc" } },
+    root: { type: "doc:document", children: [
+      diagram, { type: "core:embed", scieng: version, source: { type: "text", bytes: 0 },
+        vocabularies: { graph }, root: page(children, "diagram") },
+    ] },
+  });
+  expect(() => readModel(embedded([diagram]))).not.toThrow();
+  expect(() => readModel(embedded([]))).toThrow(inputError);
+});
+
+test("lowering losses identify the node of a level entry", () => {
+  const read = (level: string) => readModel(doc([], {
+    root: { ...root([a]), levels: [{ ...layout, node: { ...layout.node, children: [{ type: "core:comment", id: "inside" }] } }] },
+    losses: [{ ...loss, stage: "lower", level }],
+  }));
+  expect(() => read("layout")).not.toThrow();
+  for (const level of ["missing", "a", "inside"]) expect(() => read(level)).toThrow(inputError);
+});
+
+test("well-formed missing loss and source ids give warnings", () => {
+  const read = (id: string) => readModel(doc([], {
+    root: { ...root([a]), levels: [{ ...layout, node: { ...layout.node, from: [{ id }] } }] },
+    losses: [{ ...loss, path: { id } }],
+  }));
+  expect(read("a").warnings).toEqual([]);
+  expect(read("missing").warnings).toEqual(["unresolved source link", "unresolved loss id"]);
+});
+
+test("the schema and reader reject malformed ids in levels, links, loss records and tables", () => {
+  const schema = modelSchema();
+  for (const id of [7, "", "bad id", "constructor", "prototype", "__proto__", "x".repeat(1025)]) {
+    for (const source of [
+      doc([], { root: { ...root([diagram]), levels: [{ ...layout, view: id }] } }),
+      doc([], { root: { ...root([]), levels: [{ ...layout, input: id }] } }),
+      doc([], { root: { ...root([]), levels: [{ ...layout, node: { ...layout.node, from: [{ id }] } }] } }),
+      doc([], { losses: [{ ...loss, path: { id } }] }),
+      doc([], { losses: [{ ...loss, stage: "lower", level: id }] }),
+      doc([], { root: { type: "core:table", props: { rowAxis: id } } }),
+      doc([], { vocabularies: { data: { ...graph, id: "data" } }, root: { type: "data:table", props: { rowAxis: id } } }),
+    ]) {
+      expect(() => readModel(source)).toThrow(inputError);
+      expect(validate(schema, JSON.parse(source)).length).toBeGreaterThan(0);
+    }
+  }
 });

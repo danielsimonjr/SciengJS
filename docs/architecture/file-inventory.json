@@ -1937,14 +1937,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 429
+      "loc": 441
     },
     {
       "file": "src/model/schema.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 142
+      "loc": 143
     },
     {
       "file": "src/model/vocabulary.ts",
@@ -3540,7 +3540,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 170
+      "loc": 252
     },
     {
       "file": "test/model/deep.ts",
@@ -3624,7 +3624,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 136
+      "loc": 204
     },
     {
       "file": "test/model/snapshot-app.test.ts",

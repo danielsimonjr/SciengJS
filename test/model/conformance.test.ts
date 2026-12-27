@@ -2,6 +2,7 @@ import { conformancePaths, containerPaths } from "./conformance-paths.ts";
 import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
+import { manifest } from "../../src/model/manifest.ts";
 import { readModel } from "../../src/model/reader.ts";
 import { modelSchema, engineChecks } from "../../src/model/schema.ts";
 import { BASE, UNITS, type Vocabulary } from "../../src/model/vocabulary.ts";
@@ -13,7 +14,48 @@ const vocabulary = JSON.parse(read("test-vocabulary.json")) as Vocabulary;
 vocabulary.units = new Set<string>(JSON.parse(read("test-units.json")));
 const registry = { test: vocabulary };
 const schema = modelSchema(registry);
-const design = readFileSync(new URL("../../docs/superpowers/specs/2026-11-01-scieng-engine-design.md", import.meta.url), "utf8");
+const parts = manifest();
+const hostileNames = parts.find(part => part.part === "core")!.entries.filter(entry => entry.type === "reserved");
+
+// The corpus rule IDs predate the stable entry links. Several rules can test one field.
+const badRules: Record<string, string[]> = {
+  "id-grammar": ["f020"], "duplicate-id": ["f020"], "missing-reference": ["check5"],
+  "root-only": ["f020"], "closed-object": ["f003"], "property-type": ["f025"],
+  "open-key": ["f026"], "missing-ends": ["f023"], "level-origin": ["f036"],
+  "array-size": ["f066"], "axis-resolution": ["f067"], "mask-size": ["f069"],
+  "array-range": ["f068"], version: ["f008"], rank: ["f066"], period: ["f009"],
+  "part-count": ["core-014"], "part-unit": ["core-014"], "tick-unreduced": ["f080"],
+  "missing-offset": ["core-011"], "invalid-timescale": ["core-016"], "axis-conflict": ["core-006"],
+  "negative-length": ["core-005"], "unit-override": ["f072", "f078"],
+  "missing-view": ["f037"], "non-view-target": ["f037"], "missing-loss-level": ["f058"],
+  "nested-view": ["f037"], "non-level-target": ["f058"],
+};
+
+// Each path selects the actual rejected name. An @ selects a map key.
+const nameSlots: Record<string, [string, string]> = {
+  "element.id": ["invalid-id", "root.id"],
+  "element.type": ["invalid-kind", "root.type"],
+  "element.props": ["invalid-property", "root.props.@"],
+  "element.data": ["invalid-data", "root.data.@"],
+  "document.request": ["invalid-request", "request.@"],
+  "document.vocabularies": ["invalid-prefix", "vocabularies.@"],
+  "end.role": ["invalid-role", "root.children.0.ends.0.role"],
+  "level.name": ["invalid-level", "root.levels.0.name"],
+  "array.dims": ["invalid-dim", "root.props.values.dims.0"],
+  "core:axis.name": ["invalid-axis", "root.children.0.props.name"],
+  "level.view": ["invalid-id", "root.levels.0.view"],
+  "level.input": ["invalid-id", "root.levels.1.input"],
+  "end.ref": ["invalid-ref", "root.children.0.ends.0.ref"],
+  "end.path": ["invalid-id", "root.children.0.ends.0.path.0"],
+  "ref.id": ["invalid-ref", "root.children.0.root.props.target.id"],
+  "link.id": ["invalid-id", "root.levels.0.node.from.0.id"],
+  "loss.level": ["invalid-id", "losses.0.level"],
+  "path.id": ["invalid-id", "losses.0.path.id"],
+  "core:axis.symbol": ["invalid-axis", "root.children.0.props.symbol"],
+  "core:table.rowAxis": ["invalid-axis", "root.props.rowAxis"],
+  "core:view.target": ["invalid-ref", "root.children.1.props.target"],
+  "reference": ["invalid-ref", "root.props.target"],
+};
 
 interface Case {
   id: string;
@@ -25,6 +67,7 @@ interface Case {
   engineOnly?: string;
   vector?: string;
   reserved?: string[];
+  slot?: string;
 }
 
 test("the core corpus pins its vocabulary and unit table", () => {
@@ -44,21 +87,60 @@ for (const name of ["", ...Object.keys(BASE)]) {
     const paths = name ? [""] : ["good/", "bad/", "container/"];
     const actual = paths.flatMap(path => readdirSync(new URL(prefix + path, folder))
       .filter(file => file.endsWith(".json") && file !== "index.json").map(file => path + file));
-    expect([...new Set(cases.map(item => item.path))].sort()).toEqual(actual.sort());
+    const files = actual.flatMap(path => {
+      if (!path.startsWith("container/")) return [path];
+      const vectors: {name: string}[] = JSON.parse(read(path));
+      return vectors.map(vector => path + "#" + vector.name);
+    });
+    expect(cases.map(item => item.path + (item.vector ? "#" + item.vector : "")).sort()).toEqual(files.sort());
+    const covered = new Set<string>();
     for (const item of cases) {
       expect(ids.has(item.id)).toBe(false);
       ids.add(item.id);
-      if (name) expect(Object.hasOwn(BASE[name].kinds, item.entry.slice(name.length + 1))).toBe(true);
-      else expect(design.includes("<!-- rule: " + item.entry + " -->")).toBe(true);
+      const part = parts.find(part => part.part === (name || (item.vector ? "container" : "core")))!;
+      const entry = part.entries.find(entry => name ? entry.name === item.entry : entry.key === item.entry);
+      expect(entry, item.id).toBeDefined();
+      if (name) expect(entry!.type).toBe("kind");
+      if (item.slot !== undefined) expect(item.slot).toBe(entry!.name);
+      if (item.path.startsWith("bad/") || (name && item.path === "bad.json")) expect(item.error).toBeTruthy();
       if (item.error) {
-        expect(item.rule).toBeTruthy();
-        expect(Array.isArray(item.reserved)).toBe(true);
+        // P1 has no entries disabled by the freeze. The three forbidden names are permanent.
+        expect(item.reserved).toEqual([]);
+        if (name) expect(item.rule).toBe("closed-property");
+        else if (item.vector) expect(item.rule).toBe(item.id);
+        else if (item.rule && Object.hasOwn(badRules, item.rule)) expect(badRules[item.rule]).toContain(item.entry);
+        else {
+          expect(item.slot).toBe(entry!.name);
+          expect(Object.hasOwn(nameSlots, entry!.name), item.id).toBe(true);
+          const [rule, path] = nameSlots[entry!.name];
+          expect(item.rule).toBe(rule);
+          let value = JSON.parse(read(item.path));
+          const field = item.path === "bad/axis-root.json" ? "root.props.name" : path;
+          for (const key of field.split(".")) value = key === "@" ? Object.keys(value)[0] : value[key];
+          const local = ["invalid-kind", "invalid-data", "invalid-request"].includes(rule) ? value.split(":")[1] : value;
+          const word = hostileNames.find(entry => entry.name === local);
+          expect(word, item.id).toBeDefined();
+          covered.add(item.slot + "/" + word!.key);
+        }
       }
       if (item.vector) {
         const vectors = JSON.parse(read(item.path));
         const vector = vectors.find((v: {name:string}) => v.name === item.vector);
         expect(vector.error).toBe(item.error ?? null);
         if (!item.error) expect(item.results).toEqual(containerPaths(vector.hex));
+      }
+    }
+    if (!name) {
+      // A new identifier or reference slot must extend the negative corpus.
+      const core = parts.find(part => part.part === "core")!;
+      for (const entry of core.entries) {
+        if (entry.type === "id" || entry.type === "ref") expect(Object.hasOwn(nameSlots, entry.name), entry.name).toBe(true);
+      }
+      for (const slot of Object.keys(nameSlots)) {
+        for (const word of hostileNames) expect(covered.has(slot + "/" + word.key), slot + "/" + word.name).toBe(true);
+      }
+      for (const [rule, keys] of Object.entries(badRules)) {
+        for (const key of keys) expect(cases.some(item => item.rule === rule && item.entry === key), rule + "/" + key).toBe(true);
       }
     }
   });
