@@ -23,14 +23,14 @@ Four counted ratios above 16 stop the work. No rounded number enters that test.
 No type can disappear from the report.
 
 These readers have no original source positions in the native result of the probe.
-The list is 3mf, bpmn, brep, cad, cif, dicom, dmn, dot, geojson, glb, gpx, hdf5, iges, ipynb, math,
-mol, netcdf, netcdf4, newick, obj, pdb, plot, ply, smiles, step, stl, usdc, usdz, wavedrom, wkt and xyz.
+- 3mf, bpmn, brep, cad, cif, dicom, dmn, dot, geojson, glb, gpx, hdf5, iges, ipynb, math.
+- mol, netcdf, netcdf4, newick, obj, pdb, plot, ply, smiles, step, stl, usdc, usdz, wavedrom, wkt and xyz.
 Repeat the DOT test after the addition of positions.
 
 ## What the check covers
 
 The test uses the native reader result before a view drops details.
-The lexical model of TikZ uses control sequences, groups and the preamble. It does not execute TeX.
+The lexical model of TikZ uses control sequences, groups and the preamble. The reader does not execute TeX.
 The math reader uses the XML tree of the generated MathML. Its offsets refer to that tree.
 The HTML adapter removes the parent cycle. The child order supplies the same relation.
 The dataset adapter reads each sample of each lazy variable.
@@ -43,3 +43,14 @@ Equal records can share a set of typed columns. DOT nodes use core IDs and edges
 The tests check the wire document with the P1 reader.
 They compare the result of the inverse mapping with the native result by leaf type, count and structure.
 There is no exception for a loss or for opaque content in this mapping.
+
+## Reproduction
+
+The [report](fit2-results.md) gives the sizes, the fields and the source of each limit.
+Run `bun test test/model/fit2` for the fixture checks and the recorded results.
+The full size job also needs the [scientific writers](../../../test/model/fit2/science/generate.py).
+Use the commands at the top of that file to install the pinned versions in a new Python 3.12 environment.
+Set `SCIENG_SIZE_PYTHON` to its Python executable.
+Run `bun test/model/fit2/check.ts` to repeat all 106 measurements.
+Run `bun test/model/fit2/breaks.ts "$(git rev-parse HEAD)"` to count the changes from the interim baseline.
+A zero count before the P1b snapshot gives no evidence about the later slice.

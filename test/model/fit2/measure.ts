@@ -50,6 +50,7 @@ function pack(array: Fields, chunks: Chunks): Fields {
   if (!Array.isArray(values) || !values.length) return array;
   if (array.chunks !== undefined) invalid("mixed array storage");
   const inline = jsonBytes(array);
+  if (inline <= 128) return array;
   const dtype = String(array.dtype);
   const step = width.get(dtype);
   if (!step && dtype !== "string") invalid("unsupported probe array type");

@@ -1,4 +1,4 @@
-"""Optional size probes. Use the writers of the pinned corpus outside CI.
+"""File writers for the size job and local reproductions.
 
 Run these commands from the repository root with CPython 3.12 on Linux.
 Use a new virtual environment outside the checkout.

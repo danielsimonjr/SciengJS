@@ -166,7 +166,7 @@ function netcdf(target: number) {
   return bytes;
 }
 
-// Use only the optional corpus writers in a local probe. CI has no Python package dependency.
+// Only the full size job needs Python. The fixture suite runs on every platform.
 function external(name: string, target: number) {
   const python = process.env.SCIENG_SIZE_PYTHON;
   if (!python) throw new Error("Set SCIENG_SIZE_PYTHON for the optional corpus writers");
@@ -186,11 +186,9 @@ function external(name: string, target: number) {
 export const scienceSize: Record<string, (targetBytes: number) => Uint8Array | Promise<Uint8Array>> = {
   plot, csv: size => table(size, "csv"), tsv: size => table(size, "tsv"), jcamp, wavedrom, vcd, touchstone,
   fits, las, dicom, netcdf,
-  ...(process.env.SCIENG_SIZE_PYTHON ? {
-    cdf: (size: number) => external("cdf", size),
-    hdf5: (size: number) => external("hdf5", size),
-    netcdf4: (size: number) => external("netcdf4", size),
-  } : {}),
+  cdf: (size: number) => external("cdf", size),
+  hdf5: (size: number) => external("hdf5", size),
+  netcdf4: (size: number) => external("netcdf4", size),
 };
 
 export const scienceCaps: Record<string, { bytes: number; key?: string }> = {

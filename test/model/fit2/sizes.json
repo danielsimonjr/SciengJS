@@ -1,0 +1,638 @@
+{
+  "dot": [
+    {
+      "source": 102323,
+      "json": 475883,
+      "arrays": 0
+    },
+    {
+      "source": 1047453,
+      "json": 4738120,
+      "arrays": 0
+    }
+  ],
+  "mermaid": [
+    {
+      "source": 102350,
+      "json": 1094303,
+      "arrays": 0
+    },
+    {
+      "source": 1048542,
+      "json": 11226845,
+      "arrays": 0
+    }
+  ],
+  "math": [
+    {
+      "source": 738,
+      "json": 90385,
+      "arrays": 0
+    },
+    {
+      "source": 7874,
+      "json": 921862,
+      "arrays": 0
+    }
+  ],
+  "tikz": [
+    {
+      "source": 102319,
+      "json": 1491248,
+      "arrays": 0
+    },
+    {
+      "source": 1048561,
+      "json": 14928708,
+      "arrays": 0
+    }
+  ],
+  "plot": [
+    {
+      "source": 102394,
+      "json": 103950,
+      "arrays": 0
+    },
+    {
+      "source": 1048571,
+      "json": 1050134,
+      "arrays": 0
+    }
+  ],
+  "csv": [
+    {
+      "source": 102386,
+      "json": 137653,
+      "arrays": 0
+    },
+    {
+      "source": 1048571,
+      "json": 337988,
+      "arrays": 1280829
+    }
+  ],
+  "tsv": [
+    {
+      "source": 102397,
+      "json": 215501,
+      "arrays": 0
+    },
+    {
+      "source": 1048573,
+      "json": 567616,
+      "arrays": 1915592
+    }
+  ],
+  "jcamp": [
+    {
+      "source": 102392,
+      "json": 63323,
+      "arrays": 64568
+    },
+    {
+      "source": 1048565,
+      "json": 1399,
+      "arrays": 1226768
+    }
+  ],
+  "smiles": [
+    {
+      "source": 26,
+      "json": 2181,
+      "arrays": 0
+    },
+    {
+      "source": 431,
+      "json": 8334,
+      "arrays": 3584
+    }
+  ],
+  "mol": [
+    {
+      "source": 4266,
+      "json": 3107,
+      "arrays": 0
+    },
+    {
+      "source": 46490,
+      "json": 22726,
+      "arrays": 0
+    }
+  ],
+  "sdf": [
+    {
+      "source": 47850,
+      "json": 190613,
+      "arrays": 0
+    },
+    {
+      "source": 479450,
+      "json": 1908904,
+      "arrays": 0
+    }
+  ],
+  "sysml": [
+    {
+      "source": 101956,
+      "json": 526123,
+      "arrays": 0
+    },
+    {
+      "source": 1046920,
+      "json": 5317320,
+      "arrays": 0
+    }
+  ],
+  "wavedrom": [
+    {
+      "source": 1142,
+      "json": 20732,
+      "arrays": 0
+    },
+    {
+      "source": 11441,
+      "json": 193846,
+      "arrays": 0
+    }
+  ],
+  "vcd": [
+    {
+      "source": 102007,
+      "json": 389883,
+      "arrays": 0
+    },
+    {
+      "source": 1048414,
+      "json": 4039050,
+      "arrays": 0
+    }
+  ],
+  "bpmn": [
+    {
+      "source": 101688,
+      "json": 98127,
+      "arrays": 0
+    },
+    {
+      "source": 1047178,
+      "json": 989896,
+      "arrays": 0
+    }
+  ],
+  "scxml": [
+    {
+      "source": 6289,
+      "json": 21759,
+      "arrays": 0
+    },
+    {
+      "source": 67189,
+      "json": 234799,
+      "arrays": 0
+    }
+  ],
+  "cmmn": [
+    {
+      "source": 23752,
+      "json": 17950,
+      "arrays": 45
+    },
+    {
+      "source": 241539,
+      "json": 170631,
+      "arrays": 494
+    }
+  ],
+  "modelica": [
+    {
+      "source": 2110,
+      "json": 12276,
+      "arrays": 0
+    },
+    {
+      "source": 21346,
+      "json": 175935,
+      "arrays": 0
+    }
+  ],
+  "touchstone": [
+    {
+      "source": 102390,
+      "json": 12537,
+      "arrays": 80128
+    },
+    {
+      "source": 1048565,
+      "json": 141335,
+      "arrays": 811520
+    }
+  ],
+  "newick": [
+    {
+      "source": 2792,
+      "json": 68891,
+      "arrays": 0
+    },
+    {
+      "source": 28344,
+      "json": 666342,
+      "arrays": 0
+    }
+  ],
+  "dmn": [
+    {
+      "source": 6372,
+      "json": 13901,
+      "arrays": 0
+    },
+    {
+      "source": 64546,
+      "json": 172728,
+      "arrays": 0
+    }
+  ],
+  "mathml": [
+    {
+      "source": 20680,
+      "json": 236903,
+      "arrays": 0
+    },
+    {
+      "source": 210936,
+      "json": 2426853,
+      "arrays": 0
+    }
+  ],
+  "graphml": [
+    {
+      "source": 45954,
+      "json": 75555,
+      "arrays": 0
+    },
+    {
+      "source": 463814,
+      "json": 761997,
+      "arrays": 0
+    }
+  ],
+  "gexf": [
+    {
+      "source": 44969,
+      "json": 155362,
+      "arrays": 0
+    },
+    {
+      "source": 455561,
+      "json": 1572726,
+      "arrays": 0
+    }
+  ],
+  "geojson": [
+    {
+      "source": 101435,
+      "json": 129822,
+      "arrays": 0
+    },
+    {
+      "source": 1048510,
+      "json": 1331548,
+      "arrays": 0
+    }
+  ],
+  "wkt": [
+    {
+      "source": 11098,
+      "json": 72231,
+      "arrays": 0
+    },
+    {
+      "source": 111875,
+      "json": 722441,
+      "arrays": 0
+    }
+  ],
+  "gpx": [
+    {
+      "source": 102115,
+      "json": 164397,
+      "arrays": 0
+    },
+    {
+      "source": 1048342,
+      "json": 1678911,
+      "arrays": 0
+    }
+  ],
+  "dxf": [
+    {
+      "source": 101384,
+      "json": 56640,
+      "arrays": 9984
+    },
+    {
+      "source": 1046229,
+      "json": 567731,
+      "arrays": 106240
+    }
+  ],
+  "step": [
+    {
+      "source": 94675,
+      "json": 29932,
+      "arrays": 15264
+    },
+    {
+      "source": 1039883,
+      "json": 319146,
+      "arrays": 165360
+    }
+  ],
+  "iges": [
+    {
+      "source": 100197,
+      "json": 22958,
+      "arrays": 0
+    },
+    {
+      "source": 1039068,
+      "json": 235442,
+      "arrays": 0
+    }
+  ],
+  "brep": [
+    {
+      "source": 98076,
+      "json": 18517,
+      "arrays": 22464
+    },
+    {
+      "source": 1047357,
+      "json": 192711,
+      "arrays": 239616
+    }
+  ],
+  "stl": [
+    {
+      "source": 100582,
+      "json": 57747,
+      "arrays": 0
+    },
+    {
+      "source": 1046170,
+      "json": 607294,
+      "arrays": 0
+    }
+  ],
+  "glb": [
+    {
+      "source": 102288,
+      "json": 1196,
+      "arrays": 101520
+    },
+    {
+      "source": 1048372,
+      "json": 1205,
+      "arrays": 1047600
+    }
+  ],
+  "obj": [
+    {
+      "source": 102192,
+      "json": 198680,
+      "arrays": 0
+    },
+    {
+      "source": 1048256,
+      "json": 1881599,
+      "arrays": 0
+    }
+  ],
+  "3mf": [
+    {
+      "source": 100662,
+      "json": 100064,
+      "arrays": 0
+    },
+    {
+      "source": 1047648,
+      "json": 1047861,
+      "arrays": 0
+    }
+  ],
+  "ply": [
+    {
+      "source": 102377,
+      "json": 55082,
+      "arrays": 95472
+    },
+    {
+      "source": 1048555,
+      "json": 610222,
+      "arrays": 980208
+    }
+  ],
+  "usda": [
+    {
+      "source": 101216,
+      "json": 391166,
+      "arrays": 0
+    },
+    {
+      "source": 1048049,
+      "json": 4052789,
+      "arrays": 0
+    }
+  ],
+  "usdc": [
+    {
+      "source": 102151,
+      "json": 263580,
+      "arrays": 0
+    },
+    {
+      "source": 1048441,
+      "json": 2786683,
+      "arrays": 0
+    }
+  ],
+  "usdz": [
+    {
+      "source": 102297,
+      "json": 263625,
+      "arrays": 0
+    },
+    {
+      "source": 1048334,
+      "json": 2786058,
+      "arrays": 0
+    }
+  ],
+  "fits": [
+    {
+      "source": 100800,
+      "json": 51298,
+      "arrays": 0
+    },
+    {
+      "source": 1048320,
+      "json": 572445,
+      "arrays": 0
+    }
+  ],
+  "cdf": [
+    {
+      "source": 102396,
+      "json": 251414,
+      "arrays": 0
+    },
+    {
+      "source": 1048576,
+      "json": 1437,
+      "arrays": 8329096
+    }
+  ],
+  "las": [
+    {
+      "source": 102365,
+      "json": 48553,
+      "arrays": 33060
+    },
+    {
+      "source": 1048566,
+      "json": 483300,
+      "arrays": 339936
+    }
+  ],
+  "dicom": [
+    {
+      "source": 102146,
+      "json": 980,
+      "arrays": 101760
+    },
+    {
+      "source": 1046914,
+      "json": 986,
+      "arrays": 1046528
+    }
+  ],
+  "netcdf": [
+    {
+      "source": 102396,
+      "json": 79934,
+      "arrays": 0
+    },
+    {
+      "source": 1048572,
+      "json": 770659,
+      "arrays": 0
+    }
+  ],
+  "hdf5": [
+    {
+      "source": 101200,
+      "json": 16551,
+      "arrays": 0
+    },
+    {
+      "source": 1045812,
+      "json": 151095,
+      "arrays": 0
+    }
+  ],
+  "netcdf4": [
+    {
+      "source": 100000,
+      "json": 36350,
+      "arrays": 0
+    },
+    {
+      "source": 1046288,
+      "json": 393490,
+      "arrays": 0
+    }
+  ],
+  "cad": [
+    {
+      "source": 47078,
+      "json": 154765,
+      "arrays": 0
+    },
+    {
+      "source": 472638,
+      "json": 1545148,
+      "arrays": 0
+    }
+  ],
+  "xyz": [
+    {
+      "source": 101893,
+      "json": 69130,
+      "arrays": 0
+    },
+    {
+      "source": 1045382,
+      "json": 713723,
+      "arrays": 0
+    }
+  ],
+  "pdb": [
+    {
+      "source": 101339,
+      "json": 34813,
+      "arrays": 0
+    },
+    {
+      "source": 1047627,
+      "json": 367372,
+      "arrays": 0
+    }
+  ],
+  "cif": [
+    {
+      "source": 102343,
+      "json": 46972,
+      "arrays": 15520
+    },
+    {
+      "source": 1047817,
+      "json": 480377,
+      "arrays": 156784
+    }
+  ],
+  "html": [
+    {
+      "source": 101377,
+      "json": 2699019,
+      "arrays": 0
+    },
+    {
+      "source": 1048241,
+      "json": 28804595,
+      "arrays": 0
+    }
+  ],
+  "markdown": [
+    {
+      "source": 102067,
+      "json": 737667,
+      "arrays": 0
+    },
+    {
+      "source": 1048200,
+      "json": 7544603,
+      "arrays": 0
+    }
+  ],
+  "ipynb": [
+    {
+      "source": 60357,
+      "json": 85138,
+      "arrays": 0
+    },
+    {
+      "source": 603877,
+      "json": 847979,
+      "arrays": 0
+    }
+  ]
+}

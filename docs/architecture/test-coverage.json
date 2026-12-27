@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 424,
-    "totalTestFiles": 447,
+    "totalTestFiles": 461,
     "testedCount": 323,
     "untestedCount": 101,
     "coveragePercent": "76.2",
@@ -1789,6 +1789,7 @@
     ],
     "src/mesh/read-obj.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/model/fit2/geometry.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-read-obj.test.ts",
       "test/unit/mesh-usd.test.ts",
@@ -1797,6 +1798,8 @@
     ],
     "src/mesh/read-ply.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/model/fit2/geometry-size.test.ts",
+      "test/model/fit2/geometry.test.ts",
       "test/unit/array-budgets.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-ply.test.ts",
@@ -1820,6 +1823,8 @@
     ],
     "src/mesh/read.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/model/fit2/geometry-size.test.ts",
+      "test/model/fit2/geometry.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
       "test/unit/glb-writer.test.ts",
       "test/unit/mesh-dxf.test.ts",
@@ -1904,12 +1909,14 @@
       "test/unit/usdc.test.ts"
     ],
     "src/mesh/usda-parse.ts": [
+      "test/model/fit2/geometry.test.ts",
       "test/unit/usda-parse.test.ts"
     ],
     "src/mesh/usda-tokens.ts": [
       "test/unit/usda-tokens.test.ts"
     ],
     "src/mesh/usdc-tables.ts": [
+      "test/model/fit2/geometry-size.test.ts",
       "test/unit/usdc.test.ts"
     ],
     "src/mesh/usdc.ts": [
@@ -1922,6 +1929,7 @@
     ],
     "src/mesh/usdz-read.ts": [
       "test/integration/mesh-viewer.test.ts",
+      "test/model/fit2/geometry-size.test.ts",
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
@@ -1963,6 +1971,8 @@
     "src/model/fields.ts": [],
     "src/model/json.ts": [
       "test/model/digest.test.ts",
+      "test/model/fit2/controls.test.ts",
+      "test/model/fit2/measure.test.ts",
       "test/model/large-keys.test.ts",
       "test/unit/model-container.test.ts",
       "test/unit/model-json-fuzz.test.ts",
@@ -1971,6 +1981,7 @@
     "src/model/keys.ts": [],
     "src/model/manifest.ts": [
       "test/model/conformance.test.ts",
+      "test/model/fit2/breaks.test.ts",
       "test/model/history.test.ts",
       "test/model/manifest.test.ts"
     ],
@@ -1984,6 +1995,8 @@
       "test/fit/additional.test.ts",
       "test/model/conformance.test.ts",
       "test/model/digest.test.ts",
+      "test/model/fit2/controls.test.ts",
+      "test/model/fit2/mapping.test.ts",
       "test/model/large-keys.test.ts",
       "test/model/reader.test.ts",
       "test/model/vectors.test.ts",
@@ -2017,6 +2030,7 @@
       "test/unit/modelica-views.test.ts"
     ],
     "src/modelica/parse.ts": [
+      "test/model/fit2/structures-size.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/modelica-corpus.test.ts",
       "test/unit/modelica-parse.test.ts",
@@ -2027,6 +2041,7 @@
       "test/unit/modelica-corpus.test.ts"
     ],
     "src/modelica/structure.ts": [
+      "test/model/fit2/structures-size.test.ts",
       "test/unit/modelica-backends.test.ts",
       "test/unit/modelica-corpus.test.ts",
       "test/unit/modelica-views.test.ts"
@@ -2934,6 +2949,7 @@
       "test/integration/tex-special-markup.test.ts",
       "test/integration/tikz-render.test.ts",
       "test/integration/usd-browser.test.ts",
+      "test/model/fit2/fit.test.ts",
       "test/scripts/docs-truth.test.mjs",
       "test/unit/cad-deep-nesting.test.ts",
       "test/unit/cad-numeric-contract.test.ts",
@@ -3590,6 +3606,44 @@
       "src/model/container.ts",
       "src/model/json.ts"
     ],
+    "test/model/fit2/breaks.test.ts": [
+      "src/model/manifest.ts"
+    ],
+    "test/model/fit2/controls.test.ts": [
+      "src/model/reader.ts",
+      "src/model/json.ts"
+    ],
+    "test/model/fit2/documents-size.test.ts": [],
+    "test/model/fit2/documents.test.ts": [],
+    "test/model/fit2/fit.test.ts": [
+      "src/types.ts"
+    ],
+    "test/model/fit2/geometry-size.test.ts": [
+      "src/mesh/usdz-read.ts",
+      "src/mesh/usdc-tables.ts",
+      "src/mesh/read.ts",
+      "src/mesh/read-ply.ts"
+    ],
+    "test/model/fit2/geometry.test.ts": [
+      "src/mesh/read-obj.ts",
+      "src/mesh/read.ts",
+      "src/mesh/read-ply.ts",
+      "src/mesh/usda-parse.ts"
+    ],
+    "test/model/fit2/mapping.test.ts": [
+      "src/model/reader.ts"
+    ],
+    "test/model/fit2/measure.test.ts": [
+      "src/model/json.ts"
+    ],
+    "test/model/fit2/report.test.ts": [],
+    "test/model/fit2/science-size.test.ts": [],
+    "test/model/fit2/science.test.ts": [],
+    "test/model/fit2/structures-size.test.ts": [
+      "src/modelica/structure.ts",
+      "src/modelica/parse.ts"
+    ],
+    "test/model/fit2/structures.test.ts": [],
     "test/model/history.test.ts": [
       "src/model/manifest.ts"
     ],
