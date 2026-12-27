@@ -667,7 +667,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/docs-truth.test.mjs` | (root) | tests | test | 261 |
 | `test/scripts/embedded-version-lib.test.mjs` | (root) | tests | test | 41 |
 | `test/scripts/embedded-versions.test.mjs` | (root) | tests | test | 69 |
-| `test/scripts/mermaid-licenses.test.mjs` | (root) | tests | test | 79 |
+| `test/scripts/mermaid-licenses.test.mjs` | (root) | tests | test | 84 |
 | `test/scripts/mutation-ci.test.mjs` | (root) | tests | test | 94 |
 | `test/scripts/mutation-plan.test.mjs` | (root) | tests | test | 93 |
 | `test/scripts/own-temp-child.test.mjs` | (root) | tests | test | 82 |
