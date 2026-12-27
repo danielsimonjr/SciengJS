@@ -10,7 +10,7 @@ SciengJS turns diagram source into images on your own machine. It sends no sourc
 
 ## What this release does
 
-This release holds 55 input types, 22 output formats and 549 pairs. The section "Supported pairs" lists each pair. **Lean 4** and **YAML** each have all 22 outputs. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. A **WKT** text and a **GPX** file give a map on the same stage. An **SCXML** file gives the drawing of a state chart. A **CMMN** file gives the drawing of a case plan model. A **Modelica** text (a subset) gives the connection diagram of a model. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII), **glTF binary** (`glb`), **Wavefront OBJ**, **PLY** and **3MF**. A **LAS** tile gives a point cloud. A **USD text** file (`usda`) and a **USD package** (`usdz`) with a text file are mesh file input types too. An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. A **CDF** file of space physics data gives a plot of its variables, and the list of its variables as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ drawing downloads the TeX bundles. Saving the source as a model needs no bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
+This release holds 55 input types, 22 output formats and 549 pairs. The section "Supported pairs" lists each pair. **Lean 4** and **YAML** each have all 22 outputs. The input types are **Graphviz DOT**, **Mermaid** (every diagram type), **LaTeX math**, **TikZ** (with circuitikz, tikz-cd and chemfig) and **Plotly plots**. A **CSV** or **TSV** table of numbers gives a plot. A **Touchstone** file gives a plot of its network parameters. A **JCAMP-DX** spectrum gives a plot. A **SMILES** text or a V2000 **Molfile** gives the drawing of a chemical structure. An **SD file** (`sdf`) of many Molfiles gives one structure or a grid of structures. The other input types are **SysML v2** (a textual subset), **WaveDrom** timing diagrams, **VCD** waveform dumps and **BPMN 2.0** process diagrams. **DMN** decision models, **Newick** trees, **GraphML** and **GEXF** network graphs, presentation **MathML**, **DXF** drawings and **HTML** are input types too. LaTeX math also gives MathML text. A **GeoJSON** text gives a map of its features. A **WKT** text and a **GPX** file give a map on the same stage. An **SCXML** file gives the drawing of a state chart. A **CMMN** file gives the drawing of a case plan model. A **Modelica** text (a subset) gives the connection diagram of a model. A **Markdown** document and a **Jupyter notebook** (`ipynb`) give a page. The CAD input types are the CAD files **STEP**, **IGES** and **BREP**, and **CAD documents** (a CSG model in JSON). The mesh file input types are **STL** (binary or ASCII), **glTF binary** (`glb`), **Wavefront OBJ**, **PLY** and **3MF**. A **LAS** tile gives a point cloud. The mesh stage also reads **USD text** (`usda`), **binary USD** (`usdc`) and **USD packages** (`usdz`). An **XYZ** file or a **PDB** file of atom positions gives a molecule in the 3D viewer. A **CIF** file gives a crystal with its unit cell. A **FITS** file of astronomy data gives a grey image and its header cards as data. A **CDF** file of space physics data gives a plot of its variables, and the list of its variables as data. The DXF drawing of a CAD file takes the option `z` only, and its coordinates are in millimeters. The option `linearUnit` of STEP and IGES sets the unit of the GLB: `millimeter` (the default), `centimeter`, `meter`, `inch` or `foot`. The reader converts the length unit that the file declares. A unit that the reader cannot convert rejects with `E_UNSUPPORTED`, and the message names the unit. The first TikZ drawing downloads the TeX bundles. Saving the source as a model needs no bundles. The browser stage draws the Mermaid types other than class, state and sequence, and every PDF.
 
 | Input | Output | Engine |
 |---|---|---|
@@ -32,7 +32,7 @@ This release holds 55 input types, 22 output formats and 549 pairs. The section 
 | PLY | GLB, STL, HTML, PNG, WEBP, JPEG, SVG, PDF, JSON | The engine reads ASCII and binary data. A point cloud gives GLB, HTML, PNG and JSON only. |
 | 3MF | GLB, STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own ZIP reader with size limits, and the strict XML reader for the model part. The reader inflates with `node:zlib`. |
 | USD text (`usda`) | GLB, STL, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader of a subset of the USD text form, with no other package. The reader opens no other file and makes no request. See the section "USD input". |
-| USD package (`usdz`) | GLB, STL, USDA, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own ZIP reader (the reader of 3MF), for stored entries only, with no other package. The reader reads the first entry, which must be a USD text file. A package with a binary `usdc` file rejects. |
+| USD package (`usdz`) | GLB, STL, USDA, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own ZIP reader (the reader of 3MF), for stored entries only, with no other package. The first entry can be a USD text file or a supported binary USD layer. |
 | Binary USD (`usdc`) | GLB, STL, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine reads a subset of the crate format. See "USD input". |
 | FITS file (`fits`) | PNG, WEBP, JPEG, JSON, SVG, PDF, HTML | The engine's own reader and its own PNG writer, with no other package; a table through the plot stage; WEBP, JPEG and PDF through the browser stage. See the section "FITS files". |
 | LAS point cloud (`las`) | HTML, PNG, WEBP, JPEG, GLB, JSON | LAS 1.2 to 1.4, formats 0 to 3 and 6 to 8. Use small files or tiles within `maxSourceBytes`. No LAZ. |
@@ -379,6 +379,7 @@ A pair is written as the input type, a colon and the output format. A name that 
 | `vcd:svg`, `vcd:png`, `vcd:webp`, `vcd:jpeg`, `vcd:pdf`, `vcd:json` | `to` | a whole number from 1 to 9007199254740991 | The time where the window ends. The default is 32 steps after `from`, and not after the last time of the dump plus 1 step. |
 | `csv:svg`, `csv:png`, `csv:webp`, `csv:jpeg`, `csv:pdf`, `csv:html`, `csv:json`, `tsv:svg`, `tsv:png`, `tsv:webp`, `tsv:jpeg`, `tsv:pdf`, `tsv:html`, `tsv:json` | `type` | line, scatter or bar | The trace type. The default is `line`. |
 | `fits:png`, `fits:webp`, `fits:jpeg`, `fits:svg`, `fits:pdf`, `fits:html` | `type` | line, scatter or bar | For a table: the trace type. The default is `line`. |
+| `step:usdz`, `iges:usdz`, `brep:usdz`, `stl:usdz`, `glb:usdz`, `usda:usdz`, `usdc:usdz`, `obj:usdz`, `3mf:usdz`, `cad:usdz`, `lean:usdz`, `yaml:usdz` | `upAxis` | Z or Y | The up axis of the USD package. Use `Y` for ARKit. The default is `Z`. |
 | `netcdf:svg`, `netcdf:png`, `netcdf:webp`, `netcdf:jpeg`, `netcdf:pdf`, `netcdf:html`, `hdf5:svg`, `hdf5:png`, `hdf5:webp`, `hdf5:jpeg`, `hdf5:pdf`, `hdf5:html`, `netcdf4:svg`, `netcdf4:png`, `netcdf4:webp`, `netcdf4:jpeg`, `netcdf4:pdf`, `netcdf4:html` | `variable` | a string of 1 to 256 characters | The numeric variable to draw. The default is the first array other than a coordinate. |
 | `dmn:svg`, `dmn:png`, `dmn:webp`, `dmn:jpeg`, `dmn:pdf` | `view` | auto, diagram or table | The view to draw. The default is `auto`: the table of a file with one decision table, else the requirements diagram. |
 | `modelica:svg`, `modelica:png`, `modelica:webp`, `modelica:jpeg`, `modelica:pdf`, `modelica:json` | `view` | connections, inheritance or package | The view to draw. The default is `connections`. |
@@ -414,15 +415,15 @@ These pairs take no option:
 - `newick:json`, `newick:scng`, `newick:model`
 - `mathml:svg`, `mathml:pdf`, `mathml:scng`, `mathml:model`
 - `dxf:json`, `dxf:scng`, `dxf:model`
-- `brep:html`, `brep:glb`, `brep:usda`, `brep:usdz`, `brep:u3d`, `brep:prc`, `brep:scng`, `brep:model`
-- `stl:html`, `stl:glb`, `stl:usda`, `stl:usdz`, `stl:u3d`, `stl:prc`, `stl:scng`, `stl:model`
-- `glb:html`, `glb:stl`, `glb:usda`, `glb:usdz`, `glb:u3d`, `glb:prc`, `glb:scng`, `glb:model`
-- `usda:html`, `usda:glb`, `usda:stl`, `usda:usdz`, `usda:u3d`, `usda:prc`, `usda:scng`, `usda:model`
-- `usdc:html`, `usdc:glb`, `usdc:stl`, `usdc:usdz`, `usdc:u3d`, `usdc:prc`, `usdc:scng`, `usdc:model`
+- `brep:html`, `brep:glb`, `brep:usda`, `brep:u3d`, `brep:prc`, `brep:scng`, `brep:model`
+- `stl:html`, `stl:glb`, `stl:usda`, `stl:u3d`, `stl:prc`, `stl:scng`, `stl:model`
+- `glb:html`, `glb:stl`, `glb:usda`, `glb:u3d`, `glb:prc`, `glb:scng`, `glb:model`
+- `usda:html`, `usda:glb`, `usda:stl`, `usda:u3d`, `usda:prc`, `usda:scng`, `usda:model`
+- `usdc:html`, `usdc:glb`, `usdc:stl`, `usdc:u3d`, `usdc:prc`, `usdc:scng`, `usdc:model`
 - `usdz:html`, `usdz:glb`, `usdz:stl`, `usdz:usda`, `usdz:u3d`, `usdz:prc`, `usdz:scng`, `usdz:model`
-- `obj:html`, `obj:glb`, `obj:stl`, `obj:usda`, `obj:usdz`, `obj:u3d`, `obj:prc`, `obj:scng`, `obj:model`
+- `obj:html`, `obj:glb`, `obj:stl`, `obj:usda`, `obj:u3d`, `obj:prc`, `obj:scng`, `obj:model`
 - `ply:html`, `ply:glb`, `ply:stl`, `ply:json`, `ply:scng`, `ply:model`
-- `3mf:html`, `3mf:glb`, `3mf:stl`, `3mf:usda`, `3mf:usdz`, `3mf:u3d`, `3mf:prc`, `3mf:scng`, `3mf:model`
+- `3mf:html`, `3mf:glb`, `3mf:stl`, `3mf:usda`, `3mf:u3d`, `3mf:prc`, `3mf:scng`, `3mf:model`
 - `fits:json`, `fits:scng`, `fits:model`
 - `dicom:json`, `dicom:scng`, `dicom:model`
 - `cdf:json`, `cdf:scng`, `cdf:model`
@@ -430,13 +431,13 @@ These pairs take no option:
 - `netcdf:json`, `netcdf:scng`, `netcdf:model`
 - `hdf5:json`, `hdf5:scng`, `hdf5:model`
 - `netcdf4:json`, `netcdf4:scng`, `netcdf4:model`
-- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:usdz`, `cad:u3d`, `cad:prc`, `cad:json`, `cad:scng`, `cad:model`
+- `cad:html`, `cad:glb`, `cad:stl`, `cad:3mf`, `cad:usda`, `cad:u3d`, `cad:prc`, `cad:json`, `cad:scng`, `cad:model`
 - `xyz:json`, `xyz:scng`, `xyz:model`
 - `pdb:json`, `pdb:scng`, `pdb:model`
 - `cif:json`, `cif:scng`, `cif:model`
 - `html:pdf`, `html:scng`, `html:model`
-- `lean:svg`, `lean:pdf`, `lean:html`, `lean:md`, `lean:glb`, `lean:stl`, `lean:3mf`, `lean:usda`, `lean:usdz`, `lean:u3d`, `lean:prc`, `lean:json`, `lean:mathml`, `lean:lean`, `lean:yaml`, `lean:scng`, `lean:model`
-- `yaml:svg`, `yaml:pdf`, `yaml:html`, `yaml:md`, `yaml:glb`, `yaml:stl`, `yaml:3mf`, `yaml:usda`, `yaml:usdz`, `yaml:u3d`, `yaml:prc`, `yaml:json`, `yaml:mathml`, `yaml:lean`, `yaml:yaml`, `yaml:scng`, `yaml:model`
+- `lean:svg`, `lean:pdf`, `lean:html`, `lean:md`, `lean:glb`, `lean:stl`, `lean:3mf`, `lean:usda`, `lean:u3d`, `lean:prc`, `lean:json`, `lean:mathml`, `lean:lean`, `lean:yaml`, `lean:scng`, `lean:model`
+- `yaml:svg`, `yaml:pdf`, `yaml:html`, `yaml:md`, `yaml:glb`, `yaml:stl`, `yaml:3mf`, `yaml:usda`, `yaml:u3d`, `yaml:prc`, `yaml:json`, `yaml:mathml`, `yaml:lean`, `yaml:yaml`, `yaml:scng`, `yaml:model`
 - `mermaid:scng`, `mermaid:model`
 - `tikz:scng`, `tikz:model`
 - `plot:scng`, `plot:model`
@@ -1532,7 +1533,10 @@ OBJ:
 
 ### Interactive 3D PDF
 
-The experimental `pdf3d` format writes a PDF 1.6 page with an embedded U3D model by default. Set `modelFormat` to `prc` for a PDF 1.7 page with Adobe extension level 3 and a PRC 8137 model. The browser draws a poster of the same model. A viewer without 3D support shows that poster. A compatible viewer can activate the model on request. The views are isometric, front, top and right. The file has no script. This output has no PDF/E certification. The `pdf` format keeps the flat drawing.
+The experimental `pdf3d` format writes a PDF 1.7 page with an embedded U3D model by default. Set `modelFormat` to `prc` for Adobe extension level 3 and a PRC 8137 model. The browser draws a poster of the same model. A viewer without 3D support shows that poster. A compatible viewer can activate the model on request. The views are isometric, front, top and right. The file has no script. This output has no PDF/E certification. The `pdf` format keeps the flat drawing.
+
+Acrobat Reader disables 3D content by default. Only activate files that you trust. Keep the default security settings.
+See the [3D reader checks and sample files](docs/analysis/3d-exchange.md).
 
 ### Experimental U3D output
 
@@ -1544,7 +1548,7 @@ STEP and IGES use the unit of `linearUnit`. The other inputs use millimetres.
 
 ### PRC output
 
-The output format `prc` gives an Adobe PRC 8137 file (`model/prc`). It takes `cad`, `step`, `iges`, `brep`, `stl`, `glb`, `obj`, `3mf`, `usda` and `usdz`.
+The output format `prc` gives an Adobe PRC 8137 file (`model/prc`). It takes `cad`, `step`, `iges`, `brep`, `stl`, `glb`, `obj`, `3mf`, `usda`, `usdc` and `usdz`.
 
 - The writer gives each mesh a part with its name, triangles, face colours and normals. A missing normal list gives one normal per triangle.
 - A STEP file keeps the product groups of the reader. A CAD document gives one part after the solid operations.
@@ -1554,7 +1558,7 @@ The output format `prc` gives an Adobe PRC 8137 file (`model/prc`). It takes `ca
 
 ### USD output
 
-The output formats `usda` and `usdz` give a Universal Scene Description (USD) file. The input types are `cad`, `step`, `iges`, `brep`, `stl`, `glb`, `obj` and `3mf`.
+The output formats `usda` and `usdz` give a Universal Scene Description (USD) file. Both take `cad`, `step`, `iges`, `brep`, `stl`, `glb`, `obj`, `3mf` and `usdc`. You can also convert between `usda` and `usdz`.
 
 ```js
 import { writeFileSync } from "node:fs";
@@ -1562,19 +1566,20 @@ import { render } from "@danielsimonjr/sciengjs";
 
 const source = JSON.stringify({ version: 1, model: { type: "cube", size: [40, 20, 10], name: "block", color: [0.9, 0.3, 0.1] } });
 const text = await render({ type: "cad", source, format: "usda" });
-const pack = await render({ type: "cad", source, format: "usdz" });
+const pack = await render({ type: "cad", source, format: "usdz", options: { upAxis: "Y" } });
 writeFileSync("block.usdz", pack.bytes);
 ```
 
-- `usda` is USD as text. `usdz` is a ZIP package that holds the same text as the file `model.usda`.
-- The model is in millimeters with the Z axis up: the file holds `metersPerUnit = 0.001` and `upAxis = "Z"`.
-- A STEP or IGES render takes the option `linearUnit`. The value of `metersPerUnit` follows the option. The other input types take no option.
+- `usda` is USD as text. `usdz` is a ZIP package with one file, `model.usda`.
+- By default the model uses millimeters with Z up. The package then holds the same text as the `usda` output.
+- For an ARKit viewer, select `upAxis: "Y"` on `usdz`. The writer turns the root by −90 degrees about X. Each local mesh keeps its points, normals and face order.
+- A STEP or IGES render takes the option `linearUnit`. The value of `metersPerUnit` follows the option.
 - Each mesh is one `Xform` with one `Mesh`, below the root prim `model`. A mesh with normals keeps them.
 - A USD name holds ASCII letters, digits and the underscore only. The writer puts an underscore in the place of each other character. A second prim with the same name gets a number at its end. The first name stays as the `displayName`.
 - The colours are `primvars:displayColor` and one `UsdPreviewSurface` material for each group of faces.
 - The package entry is stored with no compression, and its data starts at byte 64. The same model always gives the same bytes.
 - The engine writes no binary USD (`usdc`), no texture, no animation, no camera and no light.
-- OpenUSD 26.11 opens both outputs, and its validators report no error. No one opened a `usdz` output with AR Quick Look on a device.
+- See the [OpenUSD checks](docs/analysis/3d-exchange.md). Checks in AR Quick Look and Preview remain open.
 - The functions `writeUsda` and `writeUsdz` of `@danielsimonjr/sciengjs/mesh` turn meshes into the bytes of each format.
 
 ### USD input
@@ -2565,7 +2570,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | CAD documents | mesh (`manifold-3d`) | glb, stl, html and png: released in 0.8.0; 3mf: released in 1.0.4; dxf: released in 1.0.5; md (design for manufacture): released in 1.0.6; pdf (third-angle drawing): released in 1.0.8; svg (the same drawing, with no browser): not released yet; usda and usdz: not released yet |
 | PLY | mesh | The browser stage draws png, webp, jpeg and pdf. The mesh stage gives glb, html, stl, svg and json. |
 | Mesh files (STL, `glb`, OBJ, 3MF) | mesh | html, png, webp, jpeg, glb or stl, usda, usdz, dxf, svg and pdf: not released yet; png, webp, jpeg and pdf need the browser stage. The material file of OBJ: not read |
-| USD text files (`usda`) and USD packages (`usdz`) | mesh | html, png, webp, jpeg, glb, stl, usda, usdz, dxf, svg and pdf: not released yet; png, webp, jpeg and pdf need the browser stage. The binary form `usdc`: planned, see [#253](https://github.com/danielsimonjr/sciengjs/issues/253) |
+| USD text (`usda`), binary USD (`usdc`) and USD packages (`usdz`) | mesh | See [USD input](#usd-input) for the supported layers. The browser stage draws the page and the images. |
 | Structure output (`json`) | each stage with a `json` pair | dot, mermaid (class, state, sequence), sysml, graphml, gexf, plot, csv, tsv, touchstone, jcamp, sdf, vcd, scxml, cmmn, modelica, dmn, newick, geojson, wkt, gpx, dxf, fits, cdf, las, dicom, cad, xyz, pdb and cif: not released yet |
 | FITS files | fits | json, png, webp and jpeg of an image: not released yet; webp and jpeg need the browser stage. A table to svg, png, pdf, html, webp and jpeg through the plot stage: not released yet |
 | LAS | mesh | The browser stage draws png, webp and jpeg. The mesh stage gives glb, html and json. |
