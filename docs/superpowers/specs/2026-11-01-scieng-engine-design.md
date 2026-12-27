@@ -221,7 +221,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 
 `check` reads one source and returns its diagnostics. The call returns no output of a render. A model host calls it to correct a source before a render.
 
-- The request has a `type` and a `source`. `check` reads these two fields only, so a render request is also a check request. `check` takes no options: it reads each source with the strict grammar, as a render without `lenient`.
+- The request has a `type` and a `source`. `check` reads these two fields only, so a native render request is also a check request. `check` takes no options: it reads each source with the strict grammar, as a render without `lenient`.
 - `check` reads the request and the configuration as `render` does. A request that is not an object, an unknown input type and a source of the wrong kind reject with `E_INPUT`. A bad configuration rejects with `E_CONFIG`. A defect of the engine rejects with `E_INTERNAL`.
 - Each fault of the source is a diagnostic, not a rejection. A source with no fault gives an empty list.
 - `check` removes one byte order mark, then applies `maxSourceBytes`. A source over the limit gives one `E_LIMIT` diagnostic, and no worker starts.

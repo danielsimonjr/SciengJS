@@ -13,7 +13,7 @@ Both calls take data in memory. For untrusted data use a worker with time and me
 
 The source type can be any native input type or any output format except the two model formats.
 For example, use `dot` to store DOT text, `pdf` to store a PDF file or `png` to store a PNG file.
-A source file preserves one file, including a byte order mark. It does not collect side files or resolve links.
+A source file preserves one file, including a byte order mark. The writer does not collect side files or resolve links.
 An archive checks its representation and encoding. To check the source language use `check` or render it.
 The calling code must treat the returned content as untrusted.
 
