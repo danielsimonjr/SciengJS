@@ -3174,12 +3174,12 @@ The `md` output is a report of the design for manufacture (DFM) of the model:
 
 #### USD output
 
-The `usda` output is a Universal Scene Description (USD) file as text. The `usdz` output is a USD package. The input types are `cad`, `step`, `iges`, `brep`, `stl` and `glb`. The writer is the code of the engine, with no other package.
+The `usda` output is a Universal Scene Description (USD) file as text. The `usdz` output is a USD package. The inputs include `cad`, `step`, `iges`, `brep`, `stl`, `glb`, `obj`, `3mf`, `usda`, `usdc` and `usdz`. A USD source cannot have its own format as the output. The engine writes the file without another package.
 
 The stage data and the prims:
 
-- The first line is `#usda 1.0`. The stage data holds `defaultPrim = "model"`, `metersPerUnit` and `upAxis = "Z"`.
-- The mesh stage works in millimetres with the Z axis up. Thus `metersPerUnit` is `0.001`, and the writer turns no axis.
+- The first line is `#usda 1.0`. The stage data holds `defaultPrim = "model"`, `metersPerUnit` and `upAxis`. The default axis is `Z`.
+- The mesh stage works in millimetres with the Z axis up. Thus `metersPerUnit` is `0.001` by default.
 - A STEP or IGES render takes the option `linearUnit`, as the `glb` output does. The value of `metersPerUnit` follows the option: `0.001` for `millimeter`, `0.01` for `centimeter`, `1` for `meter`, `0.0254` for `inch` and `0.3048` for `foot`.
 - The STL reader and the glTF reader convert no unit and turn no axis. The USD output reads their numbers as millimetres with Z up, as the `dxf` output does.
 - The root prim is the `Xform` with the name `model`. Each mesh with a triangle is one `Xform` under the root, with one `Mesh` prim `mesh` under it. A mesh with no triangle is not written. If no mesh has a triangle, the writer rejects with `E_INPUT`.
@@ -3212,13 +3212,15 @@ The limits:
 
 The `usdz` package:
 
-- The package is a ZIP archive with one entry, `model.usda`, which is the text of the `usda` output. The USD file is thus the first entry.
+- The package is a ZIP archive with one entry, `model.usda`. By default it holds the text of the `usda` output.
+- The `usdz` output takes the option `upAxis`. The values are `Z` (the default) and `Y` (for the OpenUSD ARKit checks). Other values give `E_INPUT`.
+- For `Y`, the writer sets `upAxis = "Y"` and turns the root by −90 degrees about X. This maps each point `(x, y, z)` to `(x, z, -y)` in world space. The points, normals and face order in each local mesh stay the same.
 - The entry is stored without compression and without encryption, with a fixed date and its CRC-32.
 - The data of each entry starts at a multiple of 64 bytes from the start of the package. The extra field of the local header holds the padding: the header ID `0x1986`, the length and zero bytes.
 - The ZIP code is one module of the mesh stage. The `3mf` writer and the `usdz` writer use it.
 - The package holds no texture and no second layer. The binary form `usdc`, animation, cameras, lights and instancing are out of scope.
 
-The owner can change four decisions. The root name is `model`, and the entry name is `model.usda`. An identifier has 64 characters or fewer. A mesh without normals gets no `normals`. The engine has no USD reader, so its tests check the text and the ZIP structure. No one opened a `usdz` output with AR Quick Look on a device. That measure is open.
+The owner can change four decisions. The root name is `model`, and the entry name is `model.usda`. An identifier has 64 characters or fewer. A mesh without normals gets no `normals`. Tests check the text, the ZIP structure and the meshes after a round trip. No one opened a `usdz` output with AR Quick Look on a device. That measure is open.
 
 ### STEP, IGES, BREP
 
@@ -3319,7 +3321,7 @@ The decoded data cannot exceed 64 MiB per block and 128 MiB in total. The facet 
 #### USD input pairs, options and limits
 
 - Pairs: `usda` goes to `html`, `png`, `webp`, `jpeg`, `glb`, `stl`, `usdz`, `dxf`, `svg` and `pdf`.
-- Options: `html`, `glb`, `stl` and `usdz` take no option. `png`, `webp` and `jpeg` take the options of a mesh file. `dxf` takes `z`. `svg` and `pdf` take `title`.
+- Options: `html`, `glb` and `stl` take no option. `usdz` takes `upAxis`. `png`, `webp` and `jpeg` take the options of a mesh file. `dxf` takes `z`. `svg` and `pdf` take `title`.
 - A source that is bytes rejects with `E_INPUT`.
 - A check of a `usda` source runs the reader and draws nothing. The reader stops at the first fault. The diagnostic has the line and the column.
 - Limits: the source size (`maxSourceBytes`), the triangle count (`maxCadFacets`), the time of the render (`timeoutMs`), the nesting and the token count.
