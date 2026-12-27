@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1122
+**Total files**: 1127
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 406 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 19 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 648 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 653 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1122** | |
+| **Total** | **1127** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 425 |
-| `tests` | 648 |
+| `tests` | 653 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 716 |
+| `(root)` | 721 |
 | `@danielsimonjr/sciengjs` | 406 |
 
 ## All files
@@ -596,6 +596,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/manifest.test.ts` | (root) | tests | test | 49 |
 | `test/model/manifest.ts` | (root) | tests | test | 59 |
 | `test/model/reader.test.ts` | (root) | tests | test | 204 |
+| `test/model/routes.ts` | (root) | tests | test | 24 |
+| `test/model/safety/backend.ts` | (root) | tests | test | 50 |
+| `test/model/safety/limits.test.ts` | (root) | tests | test | 76 |
+| `test/model/safety/routes.test.ts` | (root) | tests | test | 46 |
+| `test/model/safety/validator.ts` | (root) | tests | test | 54 |
 | `test/model/snapshot-app.test.ts` | (root) | tests | test | 84 |
 | `test/model/vectors.test.ts` | (root) | tests | test | 46 |
 | `test/mutation/run-mutants-policy.test.ts` | (root) | tests | test | 210 |
