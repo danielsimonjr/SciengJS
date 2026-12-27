@@ -79,6 +79,22 @@
       "original": "maxMemoryMb * 1048576",
       "replacement": "Infinity",
       "equivalent": null
+    },
+    {
+      "id": "ply-11",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "element.rows > 0",
+      "replacement": "element.rows >= 0",
+      "equivalent": null
+    },
+    {
+      "id": "ply-12",
+      "file": "src/mesh/read-ply.ts",
+      "test": "test/unit/mesh-ply.test.ts",
+      "original": "element.name === \"face\" && element.rows",
+      "replacement": "element.name === \"vertex\" && element.rows",
+      "equivalent": null
     }
   ]
 }

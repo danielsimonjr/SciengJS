@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { readPly } from "../../src/mesh/read-ply.ts";
+import { isPlyPointCloud, readPly } from "../../src/mesh/read-ply.ts";
 
 const load = (file: string) => readFileSync(new URL(`../corpus/ply/${file}.ply`, import.meta.url));
 const ascii = load("square").toString();
@@ -55,4 +55,14 @@ end_header
   expect([...mesh.normals!]).toEqual([0, 1, 0]);
   expect(warnings.length).toBeGreaterThan(0);
   expect(() => parse(source.replace("2 1 2", "-1"))).toThrow(/PLY/);
+});
+
+test("the PLY header selects the viewer only for absent or empty face tables", () => {
+  const zero = Buffer.from(ascii.replace("element face 1", "element face 0").replace("4 0 1 2 3\n", ""));
+  for (const source of [load("points"), zero]) {
+    expect(isPlyPointCloud(source)).toBe(true);
+    expect(readPly(source, 4).mesh.points).toBe(true);
+  }
+  for (const name of ["square", "big", "little", "tetrahedron"]) expect(isPlyPointCloud(load(name))).toBe(false);
+  expect(() => isPlyPointCloud(Buffer.from("ply\n"))).toThrow(/PLY/);
 });

@@ -93,6 +93,14 @@ function header(bytes: Uint8Array) {
   return { elements, offset, encoding: format[1] };
 }
 
+/**
+ * Select the point viewer for model files with no face records. The chosen backend still validates every record
+ * with readPly. Each valid face contributes at least one triangle.
+ */
+export function isPlyPointCloud(bytes: Uint8Array): boolean {
+  return !header(bytes).elements.some(element => element.name === "face" && element.rows > 0);
+}
+
 /** Reads a scalar of the declared type and checks that the cursor stays in the body. */
 function cursor(bytes: Uint8Array, offset: number, encoding: string) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
