@@ -46,7 +46,9 @@ This record can include private data from the original file. The record is disti
 ## Stage requirements and limits
 
 A route describes the normal method. The source can select another method as shown below.
-A failed native render does not cause a second attempt with less strict limits.
+A valid mesh with open surfaces can give an isometric triangle view when there is no closed solid to draw.
+Keep the drawing limits. Report the approximate depth order and any loss of colour.
+A failed source read or a size error does not select a different writer.
 
 | `via` | Method and limits |
 | --- | --- |
@@ -64,6 +66,14 @@ For a new SVG view use the raster stage for PNG and a browser for WebP, JPEG and
 A raster file or embedded PNG can have at most 4 MiB, 8192 pixels per side
 and 16777216 pixels in total. These limits also apply to the decoded PNG of a WebP file.
 A source that exceeds a limit can still permit recovery.
+
+### Plots of scientific data
+
+For a CDF plot without `y`, choose a numeric series that meets the plot limits.
+Prefer a series with more than one record. Name the selection in a warning.
+Use the supplied variable if the caller sets `y`. A direct CDF plot still requires `y`.
+For a one-dimensional netCDF, netCDF-4 or HDF5 variable, use the line plot for WebP and JPEG.
+Keep the colour map for a two-dimensional plane.
 
 ### Static binary views
 
