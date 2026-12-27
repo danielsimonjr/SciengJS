@@ -34,6 +34,8 @@
     "dist/structure/schemas/sequence.schema.json",
     "dist/structure/schemas/solid.schema.json",
     "dist/structure/schemas/tree.schema.json",
+    "dist/structure/schemas/lean.schema.json",
+    "dist/structure/schemas/yaml.schema.json",
     "dist/structure/schemas/waveform.schema.json",
     "dist/structure/schemas/molecule.schema.json",
     "assets/index_bg.wasm",
