@@ -52,15 +52,19 @@ for (const type of ["cad", "step", "iges", "brep", "stl", "glb", "obj", "3mf", "
   const paths = cases[type].startsWith("mesh/") ? [cases[type]] :
     readdirSync("test/corpus/" + type).filter(name => name.endsWith("." + ext)).sort().map(name => type + "/" + name);
   for (const path of paths) {
-    const name = "usdz/" + path.replace("/", "-") + ".usdz";
     const request = input(type, path);
-    manifest[name] = await measure(request, path);
-    save(name, (await render({ ...request, format: "usdz" }, config)).bytes);
-    review(name, "AR Quick Look");
-    review(name, "Preview");
+    const expected = await measure(request, path);
+    for (const axis of ["Z", "Y"]) {
+      const name = "usdz/" + axis + "-" + path.replace("/", "-") + ".usdz";
+      manifest[name] = { ...expected, axis };
+      const options = axis === "Y" ? { upAxis: axis } : {};
+      save(name, (await render({ ...request, format: "usdz", options }, config)).bytes);
+      review(name, "AR Quick Look");
+      review(name, "Preview");
+    }
   }
 }
-assert.equal(Object.keys(manifest).length, 27);
-save("usdz.json", JSON.stringify(manifest, null, 2));
+assert.equal(Object.keys(manifest).length, 54);
+save("usdz/manifest.json", JSON.stringify(manifest, null, 2));
 save("review.csv", rows.join("\n") + "\n");
 console.log("Rendered", Object.keys(cases).length, "model sets and", Object.keys(manifest).length, "USDZ files");

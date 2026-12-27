@@ -1,7 +1,4 @@
-/**
- * The `usda` and `usdz` outputs of the mesh stage (design section "USD output"). The tests check the text of the `usda` output and the ZIP structure of the `usdz` package. A second ZIP reader (fflate,
- * which three ships) opens the package.
- */
+/** Check USD text, the ZIP structure and the orientation of the meshes after a round trip. */
 import { describe, expect, test } from "bun:test";
 // @ts-expect-error: three ships fflate as plain JavaScript with no types.
 import { gzipSync, unzipSync } from "three/examples/jsm/libs/fflate.module.js";

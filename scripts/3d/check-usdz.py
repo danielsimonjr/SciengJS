@@ -43,15 +43,22 @@ def check(path, expected):
     stage = Usd.Stage.Open(str(path))
     assert stage.GetDefaultPrim().GetName() == "model"
     assert UsdGeom.GetStageMetersPerUnit(stage) == 0.001
+    assert UsdGeom.GetStageUpAxis(stage) == expected["axis"]
     meshes = [UsdGeom.Mesh(p) for p in stage.Traverse() if p.IsA(UsdGeom.Mesh)]
     assert len(meshes) == len(expected["parts"])
     points = []
     for mesh, part in zip(meshes, expected["parts"]):
-        points.extend(check_mesh(mesh, part))
+        transform = mesh.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+        for point in check_mesh(mesh, part):
+            x, y, z = point
+            world = transform.Transform(point)
+            target = (x, z, -y) if expected["axis"] == "Y" else (x, y, z)
+            assert math.dist(world, target) < 1e-6 * max(1, math.hypot(*target))
+            points.append(point)
     for key, func in [("min", min), ("max", max)]:
         bound = [func(axis) for axis in zip(*points)]
         assert math.dist(bound, expected[key]) < 1e-5, (bound, expected[key])
-    checker = UsdUtils.ComplianceChecker(arkit=True)
+    checker = UsdUtils.ComplianceChecker(arkit=expected["axis"] == "Y")
     checker.CheckCompliance(str(path))
     for warning in checker.GetWarnings():
         print(path.name, warning)
@@ -63,11 +70,11 @@ if __name__ == "__main__":
         raise RuntimeError("Enable Python assertions for this check")
     folder = Path(sys.argv[1]).resolve()
     print("OpenUSD", Usd.GetVersion())
-    manifest = json.loads((folder / "usdz.json").read_text(encoding="utf-8"))
+    manifest = json.loads((folder / "usdz/manifest.json").read_text(encoding="utf-8"))
     failures = {}
     for name, expected in manifest.items():
         issues = check(folder / name, expected)
         if issues:
             failures[name] = issues
         print(name, issues or "passed")
-    assert len(manifest) == 27 and not failures, len(failures)
+    assert len(manifest) == 54 and not failures, len(failures)

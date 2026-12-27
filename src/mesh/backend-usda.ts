@@ -8,13 +8,18 @@ import { USD_METERS_PER_UNIT, usdaByteLength, usdzByteLength, writeUsda, writeUs
 const WRITERS = { usda: { byteLength: usdaByteLength, write: writeUsda }, usdz: { byteLength: usdzByteLength, write: writeUsdz } };
 
 /**
- * Renders a mesh source to one of the USD output formats. The reader checks the options: a STEP or IGES render takes
- * linearUnit, and each other input type takes no option. The value of metersPerUnit follows linearUnit. An output over
- * maxMemoryMb rejects with E_LIMIT before the writer starts.
+ * Renders a mesh source to one of the USD output formats. A package can select its up axis.
+ * A STEP or IGES render takes linearUnit. The value of metersPerUnit follows linearUnit.
+ * An output over maxMemoryMb rejects with E_LIMIT before the writer starts.
  */
 export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
   const warnings: string[] = [];
-  const meshes = await readMeshes(request, deps, warnings);
+  const { upAxis = "Z", ...options } = request.options;
+  if (format === "usdz" && upAxis !== "Y" && upAxis !== "Z") {
+    throw new RenderError("E_INPUT", "usdz upAxis must be Y or Z");
+  }
+  const input = format === "usdz" ? { ...request, options } : request;
+  const meshes = await readMeshes(input, deps, warnings);
   const unit = (request.options.linearUnit ?? "millimeter") as LinearUnit;
   const { byteLength, write } = WRITERS[format];
   const needed = byteLength(meshes);
@@ -22,7 +27,7 @@ export async function renderUsd(format: "usda" | "usdz", request: WorkerJob["req
   if (needed > limitBytes) {
     throw new RenderError("E_LIMIT", "the " + format + " output needs " + needed + " bytes; the limit is " + limitBytes + " bytes", { limit: "maxMemoryMb" });
   }
-  return { bytes: write(meshes, { metersPerUnit: USD_METERS_PER_UNIT[unit] }), warnings: warnings.length > 0 ? warnings : undefined };
+  return { bytes: write(meshes, { upAxis: upAxis === "Y" ? "Y" : "Z", metersPerUnit: USD_METERS_PER_UNIT[unit] }), warnings: warnings.length > 0 ? warnings : undefined };
 }
 
 /**
