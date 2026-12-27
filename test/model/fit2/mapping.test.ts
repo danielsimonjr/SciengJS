@@ -46,3 +46,12 @@ test("a domain cannot add a property or hide a reference in a value", async () =
   doc.root.props = { name: "a" };
   expect(() => scan(readModel(JSON.stringify(doc), {}, registry))).toThrow(/reference/);
 });
+
+test("YAML mapping keys stay data even when they are not vocabulary names", () => {
+  const native = { "lab 2": { "μ/s": true, "a:b": "ok" }, "0": 3 };
+  const { doc, registry } = encode("yaml", 42, native);
+  const checked = readModel(JSON.stringify(doc), {}, registry);
+  scan(checked);
+  expect(checked.model.root.props).toBeUndefined();
+  expect(decode(checked.model.root)).toStrictEqual(native);
+});

@@ -85,15 +85,16 @@ Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank sta
 
 The [research](analysis/universal-model/decision.md) examined a common model for the data from different readers.
 The internal reader checks version 0.1. It checks the structure of a document, the references between its elements,
-the sizes of arrays and the checksums of binary data. The render API has no `model` or `scng` input or output.
-The 33 pairs with JSON output keep their 17 schemas.
+the sizes of arrays and the checksums of binary data. The render API writes both model file formats for [Lean](https://github.com/danielsimonjr/SciengJS/issues/342)
+and [YAML](https://github.com/danielsimonjr/SciengJS/issues/343).
+The 35 pairs with JSON output use 19 schemas.
 
 The [file API](superpowers/specs/scng-files.md) reads and converts `.scng` and `.scng.json` files.
 [Issue #339](https://github.com/danielsimonjr/SciengJS/issues/339) covers the file API and the local tool in scieng-mcp.
 
 [Issue #276](https://github.com/danielsimonjr/sciengjs/issues/276) lists the results by topic.
 The [first fit check](../trials/t7-universal-fit/README.md) used 177 JSON outputs from 13 schemas.
-The [second fit check](analysis/universal-model/fit2-results.md) used one sample for each of 53 native input types.
+The [second fit check](analysis/universal-model/fit2-results.md) used one sample for each of 55 native input types.
 In these samples, each value from the reader came back from the model. A reader can omit data before this check.
 The [six drawing and document tests](analysis/universal-model/slice-probes.md) cover selected files only.
 

@@ -110,6 +110,21 @@ const modelFile = convertModelFile("smoke.scng.json", modelSource);
 if (modelName !== "smoke.scng" || readModelFile(modelName, modelFile.bytes).model.root.props.text !== "sample") {
   throw new Error("model file conversion failed");
 }
+import { parseLean } from "@danielsimonjr/sciengjs/lean";
+import { parseYaml } from "@danielsimonjr/sciengjs/yaml";
+import leanSchema from "@danielsimonjr/sciengjs/schemas/lean.schema.json" with { type: "json" };
+import yamlSchema from "@danielsimonjr/sciengjs/schemas/yaml.schema.json" with { type: "json" };
+if (leanSchema.$id !== STRUCTURE_SCHEMAS.lean.$id || yamlSchema.$id !== STRUCTURE_SCHEMAS.yaml.$id) throw new Error("outline schemas differ");
+const yamlText = "items: [1, true, null]";
+const leanText = new TextDecoder().decode((await render({ type: "yaml", source: yamlText, format: "lean" })).bytes);
+if (parseLean(leanText).declarations[0].name !== "sciengData") throw new Error("expected a Lean data definition");
+const yamlAgain = await render({ type: "lean", source: leanText, format: "yaml" });
+if (JSON.stringify(parseYaml(new TextDecoder().decode(yamlAgain.bytes))) !== JSON.stringify(parseYaml(yamlText))) throw new Error("YAML data changed");
+for (const [type, source] of [["lean", leanText], ["yaml", yamlText]]) {
+  const result = await render({ type, source, format: "scng" });
+  const document = readModelFile("source.scng", result.bytes).model.root;
+  if (document.children[0].props.text !== source || JSON.parse(document.children[1].props.text).schema !== type) throw new Error("bad model export for " + type);
+}
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";

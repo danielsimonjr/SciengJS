@@ -634,5 +634,29 @@
       "json": 847979,
       "arrays": 0
     }
+  ],
+  "lean": [
+    {
+      "source": 81602,
+      "json": 32983,
+      "arrays": 0
+    },
+    {
+      "source": 817628,
+      "json": 340868,
+      "arrays": 0
+    }
+  ],
+  "yaml": [
+    {
+      "source": 102278,
+      "json": 405677,
+      "arrays": 0
+    },
+    {
+      "source": 1048470,
+      "json": 4139140,
+      "arrays": 0
+    }
   ]
 }

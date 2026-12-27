@@ -48,6 +48,19 @@ function ipynb(target: number) {
     JSON.stringify(metadata).slice(0, -1) + ',"cells":[', "]}", MAX_NOTEBOOK_CELLS);
 }
 
+function lean(target: number) {
+  const module = source("lean");
+  const start = module.indexOf("namespace Demo");
+  // One import for the file and two declarations per namespace.
+  const count = Math.floor((LIMITS.maxLeanEntries.default - 1) / 2);
+  return repeat(target, i => module.slice(start).replace(/\bDemo\b/g, "Demo" + i) + "\n", module.slice(0, start), "", count);
+}
+
+function yaml(target: number) {
+  const sensor = source("yaml").trimEnd().replace(/^/gm, "  ");
+  return repeat(target, i => "-\n" + sensor.replace("T-07", "T-07-" + i) + "\n");
+}
+
 function html(target: number) {
   const page = source("html");
   const start = page.indexOf("<section>");
@@ -66,18 +79,21 @@ function tikz(target: number) {
 }
 
 export const documentsSize: Record<string, (targetBytes: number) => Uint8Array> = {
-  math, mathml, markdown, ipynb, html, tikz,
+  math, mathml, markdown, ipynb, html, tikz, lean, yaml,
 };
 export const documentsCaps: Record<string, { bytes: number; key?: string }> = {
   math: { bytes: math(Infinity).length, key: "maxMathChars" },
   mathml: { bytes: mathml(Infinity).length, key: "maxMathChars" },
   ipynb: { bytes: ipynb(Infinity).length },
+  lean: { bytes: lean(Infinity).length },
 };
 export const documentsNotes: Record<string, string> = {
   math: "Repeat matrices with distinct subscripts up to the 8000-character limit.",
   mathml: "Repeat the formula in one row up to 8000 elements or token characters.",
   markdown: "Repeat sections with distinct headings and links. Rendering has a separate limit of 64 diagram blocks.",
   ipynb: "Repeat cells with their outputs and new IDs up to 2000 cells. Rendering limits diagrams and formulas to 64.",
+  lean: "Keep one import. Copy each pair of declarations in a new namespace up to the fixed entry limit.",
+  yaml: "Repeat the sensor records in a sequence with distinct sensor names.",
   html: "Repeat body sections with new IDs and matching references. Parse offline without script execution.",
   tikz: "Repeat named node pairs and arrows under one preamble. Check the lexical model without running TeX.",
 };

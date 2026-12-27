@@ -1,0 +1,244 @@
+{
+  "mutants": [
+    {
+      "id": "lean-1",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (!name) throw inputError",
+      "replacement": "if (false) throw inputError",
+      "equivalent": null
+    },
+    {
+      "id": "lean-2",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "name.length > nameLimit",
+      "replacement": "name.length >= nameLimit",
+      "equivalent": null
+    },
+    {
+      "id": "lean-3",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "Buffer.byteLength(source) >",
+      "replacement": "source.length >",
+      "equivalent": null
+    },
+    {
+      "id": "lean-4",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "scopes.length === MAX_NESTING",
+      "replacement": "scopes.length > MAX_NESTING",
+      "equivalent": null
+    },
+    {
+      "id": "lean-5",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (namespace) prefix",
+      "replacement": "if (true) prefix",
+      "equivalent": null
+    },
+    {
+      "id": "lean-6",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "scope.label !== label",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "lean-7",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "prefix = scope.prior;",
+      "replacement": "prefix = \"\";",
+      "equivalent": null
+    },
+    {
+      "id": "lean-8",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (head === \"instance\" && !second) continue;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "lean-9",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "imports.length + declarations.length === entryLimit",
+      "replacement": "declarations.length === entryLimit",
+      "equivalent": null
+    },
+    {
+      "id": "lean-10",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "words.length > index + 1",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "lean-11",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "second === \"all\" ? 2 : 1",
+      "replacement": "1",
+      "equivalent": null
+    },
+    {
+      "id": "lean-12",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "local.slice(7)",
+      "replacement": "local",
+      "equivalent": null
+    },
+    {
+      "id": "lean-13",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "!imports.length && !declarations.length",
+      "replacement": "!imports.length || !declarations.length",
+      "equivalent": null
+    },
+    {
+      "id": "lean-14",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "declarations.push({ kind, name: checkedName(name, line), line });",
+      "replacement": "declarations.push({ kind, name, line });",
+      "equivalent": null
+    },
+    {
+      "id": "lean-15",
+      "file": "src/lean/reader.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (second === \"\" || third !== undefined)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "lean-16",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (++depth > MAX_NESTING)",
+      "replacement": "if (++depth >= MAX_NESTING)",
+      "equivalent": null
+    },
+    {
+      "id": "lean-17",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (--depth === 0) return;",
+      "replacement": "if (--depth <= 1) return;",
+      "equivalent": null
+    },
+    {
+      "id": "lean-18",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "throw inputError(from, \"unclosed Lean comment\");",
+      "replacement": "return;",
+      "equivalent": null
+    },
+    {
+      "id": "lean-19",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "throw inputError(from, \"unclosed Lean literal\");",
+      "replacement": "return;",
+      "equivalent": null
+    },
+    {
+      "id": "lean-20",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "const end = at + hashes;",
+      "replacement": "const end = at;",
+      "equivalent": null
+    },
+    {
+      "id": "lean-21",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "line++;",
+      "replacement": "line += 2;",
+      "equivalent": null
+    },
+    {
+      "id": "lean-22",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (groups.length === MAX_NESTING)",
+      "replacement": "if (groups.length > MAX_NESTING)",
+      "equivalent": null
+    },
+    {
+      "id": "lean-23",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (groups.pop()?.end !== ch)",
+      "replacement": "if (!groups.pop())",
+      "equivalent": null
+    },
+    {
+      "id": "lean-24",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (groups.length) throw inputError",
+      "replacement": "if (false) throw inputError",
+      "equivalent": null
+    },
+    {
+      "id": "lean-25",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (source[at] === \"«\") throw inputError",
+      "replacement": "if (false) throw inputError",
+      "equivalent": null
+    },
+    {
+      "id": "lean-26",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "&& modifiers.has(word)",
+      "replacement": "&& false",
+      "equivalent": null
+    },
+    {
+      "id": "lean-27",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "groups.length === 0 && words.length < 4",
+      "replacement": "words.length < 4",
+      "equivalent": null
+    },
+    {
+      "id": "lean-28",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (attribute || (ch === \"(\"",
+      "replacement": "if (attribute || (ch === \"[\"",
+      "equivalent": null
+    },
+    {
+      "id": "lean-29",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (attribute || (ch === \"(\"",
+      "replacement": "if (false || (ch === \"(\"",
+      "equivalent": null
+    },
+    {
+      "id": "lean-30",
+      "file": "src/lean/headers.ts",
+      "test": "test/unit/lean.test.ts",
+      "original": "if (words.length) yield",
+      "replacement": "if (false) yield",
+      "equivalent": null
+    }
+  ]
+}

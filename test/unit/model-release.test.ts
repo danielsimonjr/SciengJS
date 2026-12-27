@@ -13,30 +13,16 @@ test("the published schemas carry the experimental notice", () => {
   expect(readme).toContain("The `json` output and the schema files are experimental.");
 });
 
-test("internal model formats stay outside the public API without a release decision", () => {
-  for (const decision of ["", "Act: no-go", "Discuss go", "Act: go\nAct: no-go"]) {
-    expect(hasGo(decision)).toBe(false);
-  }
-  expect(hasGo("Act: go\nDate: 2026-12-26")).toBe(true);
-  const file = new URL("../../docs/analysis/universal-model/signatures/go.md", import.meta.url);
-  const approved = existsSync(file) && hasGo(readFileSync(file, "utf8"));
-  // The compiler checks this flag when the interface changes.
+test("only Lean and YAML write model files through render", () => {
   const hasModelKey: "model" extends keyof SciengConfig ? true : false = false;
-  if (approved) return;
   expect(hasModelKey).toBe(false);
-  for (const name of ["model", "scng"]) {
+  for (const name of ["model", "scng"] as const) {
     expect(INPUT_TYPES).not.toContain(name);
-    expect(OUTPUT_FORMATS).not.toContain(name);
-    expect(PAIRS.filter(pair => pair.type === name || pair.format === name)).toEqual([]);
-    expect(Object.keys(DEFAULT_REGISTRY).filter(key => key.split(":").includes(name))).toEqual([]);
+    expect(OUTPUT_FORMATS).toContain(name);
+    expect(PAIRS.filter(pair => pair.format === name).map(pair => pair.type)).toEqual(["lean", "yaml"]);
+    expect(Object.keys(DEFAULT_REGISTRY).filter(key => key.split(":").includes(name))).toEqual(["lean:" + name, "yaml:" + name]);
   }
 });
-
-// Q23 protects the file. This guard checks only the decision field.
-function hasGo(text: string): boolean {
-  const acts = text.split(/\r?\n/).filter(line => /^Act:/i.test(line.trim()));
-  return acts.length === 1 && acts[0].trim() === "Act: go";
-}
 
 test("the model core needs a nonempty kill criterion before P1", () => {
   for (const heading of ["## The model core", "### The model core ###\r\n", "The model core\n---"]) {

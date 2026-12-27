@@ -425,6 +425,7 @@
       "InputType",
       "LasHeader",
       "LasStructure",
+      "LeanStructure",
       "MapStructure",
       "MoleculeAtomEntry",
       "MoleculeCellEntry",
@@ -476,6 +477,7 @@
       "WaveformSignal",
       "WaveformStructure",
       "WaveformVariable",
+      "YamlStructure",
       "capabilities",
       "check",
       "loadConfig",
@@ -708,6 +710,11 @@
       "render",
       "stripAnsi",
       "warningList"
+    ],
+    "lean": [
+      "LeanDeclaration",
+      "LeanOutline",
+      "parseLean"
     ],
     "markdown": [
       "BLOCK_ERROR_CODES",
@@ -1233,6 +1240,21 @@
       "renderNewickSvg",
       "scaleBarLength"
     ],
+    "outline": [
+      "drawing",
+      "html",
+      "isLeanDocument",
+      "leanToYaml",
+      "markdown",
+      "mathml",
+      "outlineRows",
+      "readOutline",
+      "render",
+      "renderOutlineMesh",
+      "saveOutline",
+      "writeYaml",
+      "yamlToLean"
+    ],
     "plot": [
       "AsdfLine",
       "BodeNumbers",
@@ -1659,6 +1681,12 @@
       "xmlAttribute",
       "xmlLines",
       "xmlPosition"
+    ],
+    "yaml": [
+      "YamlLine",
+      "YamlValue",
+      "fitsImplicitKey",
+      "parseYaml"
     ]
   }
 }

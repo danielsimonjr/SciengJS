@@ -44,16 +44,16 @@
       "id": "sw-6",
       "file": "src/structure/write.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "JSON.stringify(safeCopy(structure, \"$\", walk), null, 2) + \"\\n\"",
-      "replacement": "JSON.stringify(safeCopy(structure, \"$\", walk), null, 2)",
+      "original": "JSON.stringify(data, null, 2) + \"\\n\"",
+      "replacement": "JSON.stringify(data, null, 2)",
       "equivalent": null
     },
     {
       "id": "sw-7",
       "file": "src/structure/write.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "JSON.stringify(safeCopy(structure, \"$\", walk), null, 2)",
-      "replacement": "JSON.stringify(safeCopy(structure, \"$\", walk))",
+      "original": "JSON.stringify(data, null, 2)",
+      "replacement": "JSON.stringify(data)",
       "equivalent": null
     },
     {

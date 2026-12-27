@@ -86,6 +86,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 | `html` | an HTML document | png, pdf, md | browser, html |
 | `markdown` | the Markdown subset of section "Markdown documents" | html, pdf | markdown, browser |
 | `ipynb` | a Jupyter notebook of format 4, see section "Jupyter notebooks" | html, pdf, md | markdown, browser |
+| `lean` | [Lean 4 source](lean-yaml.md) | all formats | outline, mesh, browser |
+| `yaml` | [YAML 1.2 data](lean-yaml.md) | all formats | outline, mesh, browser |
 | each input type that has `png` | as its row above | webp, jpeg | browser |
 
 `png` of an SVG that the engine draws comes from the raster stage (resvg), with no browser. `png` of an SVG that the browser stage draws comes from a browser screenshot. Those SVGs can hold `foreignObject` labels, and resvg does not render them. `pdf` needs the browser stage. The stage column of the table names the stage that decides whether a pair is ready on a machine. A pair that needs the browser stage lists `browser`. Any other pair lists the stage that draws its vector output, and a `png` that comes from the raster stage needs no other stage. So `dot` to `png` lists `graph`, and `dot` to `pdf` lists `browser`.
@@ -108,9 +110,9 @@ export type InputType =
   | "wkt" | "gpx"
   | "graphml" | "gexf"
   | "mathml"
-  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "las" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb";
+  | "step" | "iges" | "brep" | "stl" | "glb" | "obj" | "3mf" | "usda" | "usdz" | "fits" | "cdf" | "las" | "cad" | "xyz" | "pdb" | "cif" | "html" | "markdown" | "ipynb" | "lean" | "yaml";
 
-export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "dxf" | "json" | "mathml";
+export type OutputFormat = "svg" | "png" | "webp" | "jpeg" | "pdf" | "html" | "md" | "glb" | "stl" | "3mf" | "usda" | "usdz" | "u3d" | "pdf3d" | "prc" | "dxf" | "json" | "mathml" | "lean" | "yaml" | "scng" | "model";
 
 export interface RenderRequest {
   type: InputType;
@@ -272,6 +274,8 @@ A reader stops at its first fault, or it continues to the error limit. This tabl
 | `math` | The length check, the nesting scan and the TeX parser of MathJax, with no SVG output. | One. MathJax stops at the first error. | A glyph that the math font does not hold. |
 | `mathml` | The strict XML reader and the MathML checker, with no MathJax load. | One. The reader and the checker stop at the first fault. | A glyph that the math font does not hold, and a fault that only MathJax finds. |
 | `ipynb` | The nesting scan, `JSON.parse` and the reader of the notebook structure. The check reads no image and draws nothing. | One. The reader stops at the first fault. | A fault of a Markdown cell, of an image or of a formula. Only a render finds it. |
+| `lean` | The source outline reader. | One. | Proof and type errors. |
+| `yaml` | The data reader. | One. | Errors in the data rules of an application. |
 | `tikz` | None. Only a run of TeX finds a fault. | One `I_NO_CHECK`. | All faults. |
 | `html` | None. An HTML parser accepts each text. | One `I_NO_CHECK`. | All faults. |
 | `step`, `iges`, `brep` | None. Only the import of the solid finds a fault. | One `I_NO_CHECK`. | All faults. |
@@ -362,19 +366,21 @@ The output format `json` gives the parsed source as data. A caller reads the nod
 
 The `json` output and the `./schemas/*` exports are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The label stays until the owner removes it, after the universal model decides the future form of the output.
 
-- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `las`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif` and `dxf`.
+- Each pair goes from an input type to `json`. The input types are `dot`, `mermaid`, `sysml`, `plot`, `csv`, `tsv`, `touchstone`, `jcamp`, `sdf`, `cad`, `newick` and `vcd`. The list continues with `fits`, `cdf`, `las`, `geojson`, `wkt`, `gpx`, `scxml`, `cmmn`, `modelica`, `dmn`, `xyz`, `pdb`, `cif`, `dxf`, `lean` and `yaml`.
 - The Mermaid pair takes a class diagram, a state diagram or a sequence diagram. Each other Mermaid type rejects with `E_UNSUPPORTED`, because the browser stage gives no model.
 - Each stage uses the reader that its drawing uses. Thus a source that rejects for `svg` rejects for `json` with the same error, and the warnings of the reader are the same.
 - The output holds only data that the source gives or that the stage already computes. The output holds no layout position and no size of a drawing.
 - The output starts no browser and makes no network request.
 
-#### The fourteen schemas
+#### The structure schemas
 
 Each output is one JSON object of one schema. The field `schema` names the schema, the field `version` holds its version, and the field `source` holds the input type.
 
 | Schema | Inputs | Content |
 |---|---|---|
 | `graph` | `dot`, `mermaid` (class and state), `sysml`, `graphml`, `gexf`, `scxml`, `cmmn`, `modelica` | `directed`, `nodes`, `edges` and `groups` |
+| `lean` | `lean` | `imports` and `declarations` |
+| `yaml` | `yaml` | `value` |
 | `sequence` | `mermaid` (sequence) | `actors`, `messages` and `notes` |
 | `plot` | `plot`, `csv`, `tsv`, `touchstone`, `jcamp` | `traces` and `axes`; for `jcamp`, also `records` |
 | `solid` | `cad` | `nodes`, `bounds`, `volume` and `area` |
@@ -525,6 +531,8 @@ The package exports one subpath per stage. A caller that imports `@danielsimonjr
 | `./scxml` | the SCXML mapper, its DOT writer, its graph structure and the SVG render |
 | `./cmmn` | the CMMN mapper, its DOT writer, its graph structure and the SVG render |
 | `./modelica` | the Modelica tokenizer and parser, the views, the DOT writer, the graph structure and the SVG render |
+| `./lean` | the Lean 4 module outline reader |
+| `./yaml` | the YAML data reader |
 | `./newick` | the Newick reader, the tree layout and the SVG writer of the tree |
 | `./dxf` | the DXF reader, the block expansion, the arc geometry and the SVG writer of the drawing |
 | `./dmn` | the DMN mapper, the DOT writer of the requirements diagram and the SVG writer of the decision table |

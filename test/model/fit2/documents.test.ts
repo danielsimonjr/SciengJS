@@ -3,7 +3,7 @@ import { documents, documentPositions } from "./documents.ts";
 import { fixture } from "./fixtures.ts";
 
 test("formulae retain XML trees and mark positions only for original sources", async () => {
-  expect(documentPositions.slice().sort()).toEqual(["html", "markdown", "mathml", "tikz"]);
+  expect(documentPositions.slice().sort()).toEqual(["html", "lean", "markdown", "mathml", "tikz"]);
   const math = await documents.math(fixture("math"));
   expect(math).toHaveProperty("root.local", "math");
   expect(math).toHaveProperty("root.children.0");
@@ -35,4 +35,24 @@ test("TikZ retains the preamble, bundle decisions and commands with grouped argu
   expect(picture).toHaveProperty("tokens.1.group.0.text", "amsmath");
   expect(picture).toHaveProperty("tokens", expect.arrayContaining([expect.objectContaining({ command: "draw" })]));
   expect(() => documents.tikz(new TextEncoder().encode("\\node{x"))).toThrow();
+});
+
+test("Lean declarations keep qualified names and source lines", async () => {
+  const outline = await documents.lean(fixture("lean"));
+  expect(outline).toEqual({
+    imports: ["Std"],
+    declarations: [
+      { kind: "def", name: "Demo.succOf", line: 6 },
+      { kind: "theorem", name: "Demo.succOf_zero", line: 8 },
+    ],
+  });
+});
+
+test("YAML keeps booleans, Unicode, lists and null values", async () => {
+  const data = await documents.yaml(fixture("yaml"));
+  expect(data).toEqual({
+    sensor: "T-07", active: true, unit: "°C",
+    samples: [{ time: 0, value: 21.5 }, { time: 1, value: null }],
+    limits: [0, 50],
+  });
 });

@@ -66,6 +66,8 @@ const FORMAT: Record<InputType, OutputFormat> = {
   html: "md",
   markdown: "html",
   ipynb: "html",
+  lean: "json",
+  yaml: "json",
 };
 
 const TEXT_TYPES = INPUT_TYPES.filter((t) => !(BINARY_INPUT_TYPES as readonly string[]).includes(t));
@@ -80,7 +82,7 @@ const echo = async (type: InputType, source: string | Uint8Array, config = {}): 
 
 describe("the byte order mark of a text source", () => {
   test("the table covers every text input type", () => {
-    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "jcamp", "smiles", "mol", "sdf", "sysml", "wavedrom", "vcd", "bpmn", "scxml", "cmmn", "modelica", "touchstone", "newick", "dmn", "mathml", "graphml", "gexf", "geojson", "wkt", "gpx", "dxf", "obj", "usda", "cad", "xyz", "pdb", "cif", "html", "markdown", "ipynb"]);
+    expect(TEXT_TYPES).toEqual(["dot", "mermaid", "math", "tikz", "plot", "csv", "tsv", "jcamp", "smiles", "mol", "sdf", "sysml", "wavedrom", "vcd", "bpmn", "scxml", "cmmn", "modelica", "touchstone", "newick", "dmn", "mathml", "graphml", "gexf", "geojson", "wkt", "gpx", "dxf", "obj", "usda", "cad", "xyz", "pdb", "cif", "html", "markdown", "ipynb", "lean", "yaml"]);
   });
 
   for (const type of TEXT_TYPES) {

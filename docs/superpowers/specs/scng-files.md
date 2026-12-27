@@ -55,4 +55,4 @@ The JSON limit is 64 MiB. The array budget is 512 MiB and includes the container
 For untrusted data use a worker with time and memory limits. The functions run in the calling thread.
 An unknown file ending, an unsupported version or a conversion that would lose data gives `E_UNSUPPORTED`.
 Malformed data gives `E_INPUT`. A size above a limit gives `E_LIMIT`.
-The render API keeps its existing input types, output formats and JSON views.
+The render API writes both formats for [Lean and YAML](lean-yaml.md). Use the file API to read a model.

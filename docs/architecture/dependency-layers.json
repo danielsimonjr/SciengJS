@@ -1599,6 +1599,12 @@
             ]
           },
           {
+            "file": "../outline/backend.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../network/backend-svg.ts",
             "imports": [
               "*"
@@ -3309,6 +3315,18 @@
           },
           {
             "file": "../ipynb/reader.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../lean/index.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../yaml/index.ts",
             "imports": [
               "*"
             ]
@@ -9022,6 +9040,8 @@
               "DatasetAttribute",
               "CdfVariableStructure",
               "GraphStructure",
+              "LeanStructure",
+              "YamlStructure",
               "PlotAxis",
               "PlotStructure",
               "PlotTrace",
@@ -9139,6 +9159,8 @@
           "DatasetAttribute",
           "CdfVariableStructure",
           "GraphStructure",
+          "LeanStructure",
+          "YamlStructure",
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
@@ -9238,6 +9260,8 @@
           "DatasetAttribute",
           "CdfVariableStructure",
           "GraphStructure",
+          "LeanStructure",
+          "YamlStructure",
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
@@ -9747,6 +9771,101 @@
           "MAX_CELL_OUTPUTS",
           "MAX_NOTEBOOK_TEXT",
           "USED_MIME_TYPES"
+        ]
+      }
+    },
+    "lean": {
+      "src/lean/headers.ts": {
+        "description": "Reads up to four words of each command line outside groups. That covers a keyword, a second",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": []
+      },
+      "src/lean/index.ts": {
+        "description": "Package entry point for lean (re-exports 3 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "parseLean",
+              "LeanDeclaration",
+              "LeanOutline"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseLean",
+          "LeanDeclaration",
+          "LeanOutline"
+        ],
+        "reExported": [
+          "parseLean",
+          "LeanDeclaration",
+          "LeanOutline"
+        ]
+      },
+      "src/lean/reader.ts": {
+        "description": "An escaped identifier can contain dots. Each part of a dotted namespace opens a scope.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "limitError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "./headers.ts",
+            "imports": [
+              "headers"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseLean"
+        ],
+        "interfaces": [
+          "LeanDeclaration",
+          "LeanOutline"
+        ],
+        "functions": [
+          "parseLean"
         ]
       }
     },
@@ -18480,6 +18599,388 @@
         ]
       }
     },
+    "outline": {
+      "src/outline/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./rows.ts",
+            "imports": [
+              "outlineRows",
+              "readOutline"
+            ]
+          },
+          {
+            "file": "./translate.ts",
+            "imports": [
+              "isLeanDocument",
+              "leanToYaml",
+              "writeYaml",
+              "yamlToLean"
+            ]
+          },
+          {
+            "file": "./views.ts",
+            "imports": [
+              "drawing",
+              "html",
+              "markdown",
+              "mathml"
+            ]
+          },
+          {
+            "file": "./model.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../graph/backend-png.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mermaid/browser.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./mesh.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/outline/mesh.ts": {
+        "description": "A bar per row, in millimetres. Read from high Y to low Y, with 1 mm gaps.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../mesh/backend-3mf.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-dxf.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-glb.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-pdf3d.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-prc.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-stl.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-u3d.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-usda.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/backend-usdz.ts",
+            "imports": [
+              "render"
+            ]
+          },
+          {
+            "file": "../mesh/cad-builder.ts",
+            "imports": [
+              "cadDocument",
+              "cube",
+              "translate",
+              "union"
+            ]
+          },
+          {
+            "file": "../mesh/cad-document.ts",
+            "imports": [
+              "Rgb"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./rows.ts",
+            "imports": [
+              "OutlineRow"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "renderOutlineMesh"
+        ],
+        "functions": [
+          "renderOutlineMesh"
+        ]
+      },
+      "src/outline/model.ts": {
+        "description": "model module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../model/index.ts",
+            "imports": [
+              "convertModelFile",
+              "ModelFileFormat"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./rows.ts",
+            "imports": [
+              "Outline"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "saveOutline"
+        ],
+        "functions": [
+          "saveOutline"
+        ]
+      },
+      "src/outline/rows.ts": {
+        "description": "rows module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../lean/index.ts",
+            "imports": [
+              "parseLean"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../structure/types.ts",
+            "imports": [
+              "LeanStructure",
+              "YamlStructure"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../yaml/index.ts",
+            "imports": [
+              "parseYaml",
+              "YamlValue"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readOutline",
+          "outlineRows"
+        ],
+        "interfaces": [
+          "OutlineRow"
+        ],
+        "functions": [
+          "readOutline",
+          "outlineRows"
+        ]
+      },
+      "src/outline/translate.ts": {
+        "description": "JSON quoting also works for YAML. Escape control and line separator characters that JSON can leave intact.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "util",
+            "imports": [
+              "isDeepStrictEqual"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "isRenderError",
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../lean/index.ts",
+            "imports": [
+              "parseLean",
+              "LeanOutline"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../yaml/index.ts",
+            "imports": [
+              "parseYaml",
+              "YamlValue"
+            ]
+          },
+          {
+            "file": "../yaml/scalar.ts",
+            "imports": [
+              "fitsImplicitKey"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "writeYaml",
+          "isLeanDocument",
+          "yamlToLean",
+          "leanToYaml"
+        ],
+        "functions": [
+          "writeYaml",
+          "isLeanDocument",
+          "yamlToLean",
+          "leanToYaml"
+        ]
+      },
+      "src/outline/views.ts": {
+        "description": "views module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "escapeHtmlText",
+              "escapeXml",
+              "FORBIDDEN_CHAR_WARNING",
+              "sanitizeSvg",
+              "xmlSafe"
+            ]
+          },
+          {
+            "file": "./rows.ts",
+            "imports": [
+              "OutlineRow"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "markdown",
+          "html",
+          "mathml",
+          "drawing"
+        ],
+        "functions": [
+          "markdown",
+          "html",
+          "mathml",
+          "drawing"
+        ]
+      }
+    },
     "plot": {
       "src/plot/backend-html.ts": {
         "description": "backend-html module",
@@ -19867,12 +20368,29 @@
         "description": "The types of the JSON output. PLY gives a summary. Each other output has a schema field.",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../lean/index.ts",
+            "imports": [
+              "LeanOutline"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../yaml/index.ts",
+            "imports": [
+              "YamlValue"
+            ],
+            "typeOnly": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "STRUCTURE_VERSION"
         ],
         "interfaces": [
+          "LeanStructure",
+          "YamlStructure",
           "GraphNode",
           "GraphEdge",
           "GraphGroup",
@@ -22960,6 +23478,97 @@
         ]
       }
     },
+    "yaml": {
+      "src/yaml/index.ts": {
+        "description": "Package entry point for yaml (re-exports 2 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "parseYaml",
+              "YamlValue"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseYaml",
+          "YamlValue"
+        ],
+        "reExported": [
+          "parseYaml",
+          "YamlValue"
+        ]
+      },
+      "src/yaml/reader.ts": {
+        "description": "reader module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "limitError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../nesting.ts",
+            "imports": [
+              "MAX_NESTING",
+              "nestingError"
+            ]
+          },
+          {
+            "file": "./scalar.ts",
+            "imports": [
+              "YamlLine"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseYaml"
+        ],
+        "functions": [
+          "parseYaml"
+        ]
+      },
+      "src/yaml/scalar.ts": {
+        "description": "The scalar grammar of the YAML 1.2.2 core schema, section 10.3.2.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "inputError",
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "fitsImplicitKey",
+          "YamlLine"
+        ],
+        "classes": [
+          "YamlLine"
+        ],
+        "functions": [
+          "fitsImplicitKey"
+        ]
+      }
+    },
     "trials/t1-graph": {
       "trials/t1-graph/compare-layout.mjs": {
         "description": "Trial T1: compare the node layout of two Graphviz SVG files of the same DOT source.",
@@ -23888,6 +24497,14 @@
       ]
     },
     {
+      "name": "Lean",
+      "files": [
+        "src/lean/headers.ts",
+        "src/lean/index.ts",
+        "src/lean/reader.ts"
+      ]
+    },
+    {
       "name": "Markdown",
       "files": [
         "src/markdown/backend-html.ts",
@@ -24099,6 +24716,17 @@
       ]
     },
     {
+      "name": "Outline",
+      "files": [
+        "src/outline/backend.ts",
+        "src/outline/mesh.ts",
+        "src/outline/model.ts",
+        "src/outline/rows.ts",
+        "src/outline/translate.ts",
+        "src/outline/views.ts"
+      ]
+    },
+    {
       "name": "Plot",
       "files": [
         "src/plot/backend-html.ts",
@@ -24234,6 +24862,14 @@
       "files": [
         "src/xml/omissions.ts",
         "src/xml/strict.ts"
+      ]
+    },
+    {
+      "name": "Yaml",
+      "files": [
+        "src/yaml/index.ts",
+        "src/yaml/reader.ts",
+        "src/yaml/scalar.ts"
       ]
     },
     {

@@ -17,7 +17,7 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "fits", "cdf", "usda", "usdc", "usdz", "ply", "las", "dicom", "netcdf", "hdf5", "netcdf4"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "lean", "yaml", "fits", "cdf", "usda", "usdc", "usdz", "ply", "las", "dicom", "netcdf", "hdf5", "netcdf4"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
 type ByteCheckedType = "fits" | "cdf" | "usdc" | "usdz" | "ply" | "las" | "dicom" | "netcdf" | "hdf5" | "netcdf4";
@@ -329,6 +329,8 @@ const STAGE_CHECKS: Record<Exclude<(typeof CHECKED_TYPES)[number], ByteCheckedTy
   dxf: checkDxfSource,
   cad: checkCadSource,
   ipynb: checkNotebookSource,
+  lean: async (source) => { (await import("../lean/index.ts")).parseLean(source); },
+  yaml: async (source) => { (await import("../yaml/index.ts")).parseYaml(source); },
   xyz: checkMoleculeSource("xyz"),
   pdb: checkMoleculeSource("pdb"),
   cif: checkMoleculeSource("cif"),

@@ -1,0 +1,84 @@
+{
+  "mutants": [
+    {
+      "id": "outline-mesh-1",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "3 * depth",
+      "replacement": "depth",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-2",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "4 * (rows.length - 1 - index)",
+      "replacement": "4 * index",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-3",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "4 + Math.min(64, label.length)",
+      "replacement": "4 + label.length",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-4",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "2 + Math.min(32, value.length)",
+      "replacement": "2 + value.length",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-5",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "slice(0, 128)",
+      "replacement": "slice(0, 129)",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-6",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "index + 1",
+      "replacement": "index",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-7",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "colour(kind)",
+      "replacement": "colour(\"number\")",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-8",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "bars.length === 1",
+      "replacement": "bars.length >= 1",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-9",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "[warning, ...(output.warnings ?? [])]",
+      "replacement": "[warning]",
+      "equivalent": null
+    },
+    {
+      "id": "outline-mesh-10",
+      "file": "src/outline/mesh.ts",
+      "test": "test/unit/outline-mesh.test.ts",
+      "original": "type: \"cad\", source:",
+      "replacement": "type: \"cad\", options: {}, source:",
+      "equivalent": null
+    }
+  ]
+}
