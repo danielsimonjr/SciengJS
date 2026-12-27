@@ -1,0 +1,39 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [],
+    "levels": [
+      {
+        "name": "layout",
+        "origin": "lowering",
+        "node": {
+          "type": "test:node",
+          "id": "prior"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "drawing",
+        "origin": "lowering",
+        "node": {
+          "type": "test:node",
+          "id": "last"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "input": "__proto__"
+      }
+    ]
+  }
+}

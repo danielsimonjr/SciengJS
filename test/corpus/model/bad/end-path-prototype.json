@@ -1,0 +1,59 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [
+      {
+        "type": "test:edge",
+        "ends": [
+          {
+            "role": "tail",
+            "ref": "a",
+            "path": [
+              "prototype"
+            ]
+          },
+          {
+            "role": "head",
+            "ref": "b"
+          }
+        ]
+      },
+      {
+        "type": "test:block",
+        "id": "block",
+        "children": [
+          {
+            "type": "test:node",
+            "id": "a"
+          }
+        ]
+      },
+      {
+        "type": "test:node",
+        "id": "b"
+      },
+      {
+        "type": "core:use",
+        "id": "placed",
+        "ends": [
+          {
+            "role": "definition",
+            "ref": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -317,8 +317,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/model/manifest.ts` | @danielsimonjr/sciengjs | src | build-entry | 263 |
 | `src/model/names.ts` | @danielsimonjr/sciengjs | src | build-entry | 106 |
 | `src/model/numbers.ts` | @danielsimonjr/sciengjs | src | build-entry | 90 |
-| `src/model/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 429 |
-| `src/model/schema.ts` | @danielsimonjr/sciengjs | src | build-entry | 142 |
+| `src/model/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 441 |
+| `src/model/schema.ts` | @danielsimonjr/sciengjs | src | build-entry | 143 |
 | `src/model/vocabulary.ts` | @danielsimonjr/sciengjs | src | build-entry | 123 |
 | `src/modelica/annotation.ts` | @danielsimonjr/sciengjs | src | build-entry | 105 |
 | `src/modelica/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 18 |
@@ -546,7 +546,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/anchors.ts` | (root) | tests | test | 70 |
 | `test/model/benchmark.ts` | (root) | tests | test | 128 |
 | `test/model/conformance-paths.ts` | (root) | tests | test | 122 |
-| `test/model/conformance.test.ts` | (root) | tests | test | 170 |
+| `test/model/conformance.test.ts` | (root) | tests | test | 252 |
 | `test/model/deep.ts` | (root) | tests | test | 27 |
 | `test/model/digest-depth.test.ts` | (root) | tests | test | 4 |
 | `test/model/digest-vectors.ts` | (root) | tests | test | 70 |
@@ -558,7 +558,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/limits-child.ts` | (root) | tests | test | 75 |
 | `test/model/manifest.test.ts` | (root) | tests | test | 49 |
 | `test/model/manifest.ts` | (root) | tests | test | 59 |
-| `test/model/reader.test.ts` | (root) | tests | test | 136 |
+| `test/model/reader.test.ts` | (root) | tests | test | 204 |
 | `test/model/snapshot-app.test.ts` | (root) | tests | test | 84 |
 | `test/model/vectors.test.ts` | (root) | tests | test | 46 |
 | `test/mutation/run-mutants-policy.test.ts` | (root) | tests | test | 210 |

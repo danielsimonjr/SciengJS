@@ -91,6 +91,7 @@ export function modelSchema(registry: Record<string,Vocabulary> = {}): Schema {
     for (const [local, kind] of Object.entries(vocab.kinds)) {
       const type = prefix + ":" + local;
       const props = slots(kind.props);
+      if (type === "core:table" || type === "data:table") props.rowAxis = id;
       if (type === "core:axis") {
         props.name = props.symbol = id;
         props.length = { oneOf: [natural, id] };
@@ -114,7 +115,7 @@ export function modelSchema(registry: Record<string,Vocabulary> = {}): Schema {
   }
   const level = object({
     name: { enum: ["meaning","layout","drawing"] }, origin: { enum: ["source","lowering"] }, node: element,
-    options: { type: "object" }, digest: str, view: str, input: {},
+    options: { type: "object" }, digest: str, view: id, input: id,
   }, ["name","node","origin"]);
   const vector = { ...list(num), minItems: 2, maxItems: 3 };
   const step = {

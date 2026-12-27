@@ -207,6 +207,86 @@
       "original": "(props.mediaType === undefined) === (props.inputType === undefined)",
       "replacement": "false",
       "equivalent": null
+    },
+    {
+      "id": "model-reader-27",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!scope.views.has(level.view)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-28",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "type === \"core:view\" && visit.parent?.node === scope.doc.root",
+      "replacement": "type === \"core:view\"",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-29",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "type === \"core:view\" && visit.parent?.node === scope.doc.root",
+      "replacement": "visit.parent?.node === scope.doc.root",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-30",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!target || target.level.node !== target.node",
+      "replacement": "!target",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-31",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!validId(path.id)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-32",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!scope.ids.has(path.id)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-33",
+      "file": "src/model/reader.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "!validId(source.id)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-34",
+      "file": "src/model/schema.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "view: id, input: id",
+      "replacement": "view: str, input: id",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-35",
+      "file": "src/model/schema.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "view: id, input: id",
+      "replacement": "view: id, input: {}",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-36",
+      "file": "src/model/schema.ts",
+      "test": "test/model/reader.test.ts",
+      "original": "props.rowAxis = id",
+      "replacement": "props.rowAxis = str",
+      "equivalent": null
     }
   ]
 }

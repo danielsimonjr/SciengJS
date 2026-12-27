@@ -1,0 +1,35 @@
+{
+  "scieng": {
+    "version": "0.1",
+    "minVersion": "0.1"
+  },
+  "vocabularies": {
+    "test": {
+      "version": "1.0",
+      "minVersion": "1.0",
+      "id": "test",
+      "required": true
+    }
+  },
+  "root": {
+    "type": "test:group",
+    "children": [],
+    "id": "meaning",
+    "levels": [
+      {
+        "name": "layout",
+        "origin": "lowering",
+        "node": {
+          "type": "test:node",
+          "id": "layout",
+          "from": [
+            {
+              "id": "constructor"
+            }
+          ]
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  }
+}

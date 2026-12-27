@@ -16144,6 +16144,10 @@ modules:
             - conformancePaths
             - containerPaths
           typeOnly: false
+        - file: src/model/manifest.ts
+          imports:
+            - manifest
+          typeOnly: false
         - file: src/model/reader.ts
           imports:
             - readModel
@@ -16444,6 +16448,14 @@ modules:
         - file: src/model/expand.ts
           imports:
             - expandUses
+          typeOnly: false
+        - file: src/model/schema.ts
+          imports:
+            - modelSchema
+          typeOnly: false
+        - file: test/support/json-schema.ts
+          imports:
+            - validate
           typeOnly: false
       exports: []
     test/model/snapshot-app.test.ts:
@@ -29199,7 +29211,7 @@ statistics:
   totalTypeScriptFiles: 1085
   totalSourceFiles: 1085
   totalModules: 3
-  totalLinesOfCode: 157384
+  totalLinesOfCode: 157547
   totalExports: 3248
   entryRoots: 405
   reachableFiles: 406

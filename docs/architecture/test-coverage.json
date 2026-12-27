@@ -1970,6 +1970,7 @@
     ],
     "src/model/keys.ts": [],
     "src/model/manifest.ts": [
+      "test/model/conformance.test.ts",
       "test/model/history.test.ts",
       "test/model/manifest.test.ts"
     ],
@@ -1990,7 +1991,8 @@
       "test/unit/model-json-fuzz.test.ts"
     ],
     "src/model/schema.ts": [
-      "test/model/conformance.test.ts"
+      "test/model/conformance.test.ts",
+      "test/model/reader.test.ts"
     ],
     "src/model/vocabulary.ts": [
       "test/model/conformance.test.ts",
@@ -3575,6 +3577,7 @@
     "test/integration/viewer-watch.test.ts": [],
     "test/model/anchors.test.ts": [],
     "test/model/conformance.test.ts": [
+      "src/model/manifest.ts",
       "src/model/reader.ts",
       "src/model/schema.ts",
       "src/model/vocabulary.ts"
@@ -3600,7 +3603,8 @@
     ],
     "test/model/reader.test.ts": [
       "src/model/reader.ts",
-      "src/model/expand.ts"
+      "src/model/expand.ts",
+      "src/model/schema.ts"
     ],
     "test/model/snapshot-app.test.ts": [],
     "test/model/vectors.test.ts": [

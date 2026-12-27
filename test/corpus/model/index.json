@@ -2,7 +2,7 @@
   {
     "id": "core-good-empty",
     "path": "good/empty.json",
-    "entry": "model-names-and-identity",
+    "entry": "f003",
     "results": {
       "stored": "sha256:87c89bcf145577211d748f42bb7437b15c237c336bddc6c3d48ff4067ac0d5c5",
       "model": "sha256:87c89bcf145577211d748f42bb7437b15c237c336bddc6c3d48ff4067ac0d5c5",
@@ -14,7 +14,7 @@
   {
     "id": "core-good-source-keys",
     "path": "good/source-keys.json",
-    "entry": "model-names-and-identity",
+    "entry": "f021",
     "results": {
       "stored": "sha256:b2b6b9ddaa41594813fe2e025adb00a43adabb4e9b710cc3519627024185df9b",
       "model": "sha256:b2b6b9ddaa41594813fe2e025adb00a43adabb4e9b710cc3519627024185df9b",
@@ -26,7 +26,7 @@
   {
     "id": "core-good-open-data",
     "path": "good/open-data.json",
-    "entry": "model-names-and-identity",
+    "entry": "f026",
     "results": {
       "stored": "sha256:770eb6d64208ed7e027d96bcda3f589e9292f3dd6dd8c124b8991930ceeb8e96",
       "model": "sha256:770eb6d64208ed7e027d96bcda3f589e9292f3dd6dd8c124b8991930ceeb8e96",
@@ -38,7 +38,7 @@
   {
     "id": "core-good-link",
     "path": "good/link.json",
-    "entry": "model-names-and-identity",
+    "entry": "check5",
     "results": {
       "stored": "sha256:85bed3c47f15a5c1ff5dbb7d90253bc4768773cf971d940c2f97577a308d316a",
       "model": "sha256:85bed3c47f15a5c1ff5dbb7d90253bc4768773cf971d940c2f97577a308d316a",
@@ -50,7 +50,7 @@
   {
     "id": "core-good-definition",
     "path": "good/definition.json",
-    "entry": "model-names-and-identity",
+    "entry": "rule2",
     "results": {
       "stored": "sha256:ade4d3b220f451bc5f7401a4931912e7a553c5818072d141e20b538e8b7024bb",
       "model": "sha256:ade4d3b220f451bc5f7401a4931912e7a553c5818072d141e20b538e8b7024bb",
@@ -62,7 +62,7 @@
   {
     "id": "core-good-source-level",
     "path": "good/source-level.json",
-    "entry": "model-names-and-identity",
+    "entry": "f024",
     "results": {
       "stored": "sha256:aedb5cd96eb640989dceb266a228edd8141dbd2adc6be3a9a12a5fe552607a59",
       "model": "sha256:aedb5cd96eb640989dceb266a228edd8141dbd2adc6be3a9a12a5fe552607a59",
@@ -74,7 +74,7 @@
   {
     "id": "core-good-loss",
     "path": "good/loss.json",
-    "entry": "model-names-and-identity",
+    "entry": "f006",
     "results": {
       "stored": "sha256:d43382bf05645787be4160b459e245651b46c4ba3daa9b68a96b79a52b8a1274",
       "model": "sha256:d43382bf05645787be4160b459e245651b46c4ba3daa9b68a96b79a52b8a1274",
@@ -86,7 +86,7 @@
   {
     "id": "core-good-request",
     "path": "good/request.json",
-    "entry": "model-names-and-identity",
+    "entry": "f005",
     "results": {
       "stored": "sha256:e88e022af76515eb33ff644b41028606d2ef3dc3f4b840c2cbc9735915cb30fe",
       "model": "sha256:e88e022af76515eb33ff644b41028606d2ef3dc3f4b840c2cbc9735915cb30fe",
@@ -98,7 +98,7 @@
   {
     "id": "core-good-position",
     "path": "good/position.json",
-    "entry": "model-names-and-identity",
+    "entry": "f029",
     "results": {
       "stored": "sha256:d292a6a6102a8b65659caa35cda75714d8654ec04705e251fb8c5066bb2a2941",
       "model": "sha256:d292a6a6102a8b65659caa35cda75714d8654ec04705e251fb8c5066bb2a2941",
@@ -110,7 +110,7 @@
   {
     "id": "core-good-embed",
     "path": "good/embed.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-019",
     "results": {
       "stored": "sha256:39ee9d2c32c4ae94e832db81318389dbdb8515755783f96a5dfcb62746135f72",
       "model": "sha256:39ee9d2c32c4ae94e832db81318389dbdb8515755783f96a5dfcb62746135f72",
@@ -122,7 +122,7 @@
   {
     "id": "core-good-floats",
     "path": "good/floats.json",
-    "entry": "model-numbers",
+    "entry": "rule4",
     "results": {
       "stored": "sha256:58e2673612275e9daf1a599425f38cb49780a76e22b7743a41117f1f752175ee",
       "model": "sha256:58e2673612275e9daf1a599425f38cb49780a76e22b7743a41117f1f752175ee",
@@ -134,7 +134,7 @@
   {
     "id": "core-good-mask",
     "path": "good/mask.json",
-    "entry": "model-numbers",
+    "entry": "f069",
     "results": {
       "stored": "sha256:0281c0eeee036af2a255f5ec2ce4288006c686cdd163855672d3ce476b788525",
       "model": "sha256:0281c0eeee036af2a255f5ec2ce4288006c686cdd163855672d3ce476b788525",
@@ -146,7 +146,7 @@
   {
     "id": "core-good-ints",
     "path": "good/ints.json",
-    "entry": "model-numbers",
+    "entry": "f065",
     "results": {
       "stored": "sha256:0ce3cd613498170e1a0a816dace12cf7a1f840765359c13a4406f5cafb1255c7",
       "model": "sha256:0ce3cd613498170e1a0a816dace12cf7a1f840765359c13a4406f5cafb1255c7",
@@ -158,7 +158,7 @@
   {
     "id": "core-good-empty-array",
     "path": "good/empty-array.json",
-    "entry": "model-numbers",
+    "entry": "f068",
     "results": {
       "stored": "sha256:bc4e56e2b5232640f49ead2bbaf9356aad43d35ad995e6244e70b89bd281dc48",
       "model": "sha256:bc4e56e2b5232640f49ead2bbaf9356aad43d35ad995e6244e70b89bd281dc48",
@@ -170,7 +170,7 @@
   {
     "id": "core-good-scalar",
     "path": "good/scalar.json",
-    "entry": "model-numbers",
+    "entry": "f066",
     "results": {
       "stored": "sha256:0af5a236e6e40885ef7b00834887ad372f91b24cf77a775bf11ce384ebbab16b",
       "model": "sha256:0af5a236e6e40885ef7b00834887ad372f91b24cf77a775bf11ce384ebbab16b",
@@ -182,7 +182,7 @@
   {
     "id": "core-good-axis",
     "path": "good/axis.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-003",
     "results": {
       "stored": "sha256:ab3774aae3080169e448abb40c9d599d473d4b263e4d2110b2ef2680b1f33432",
       "model": "sha256:ab3774aae3080169e448abb40c9d599d473d4b263e4d2110b2ef2680b1f33432",
@@ -194,223 +194,250 @@
   {
     "id": "core-bad-id-constructor",
     "path": "bad/id-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f020",
     "rule": "invalid-id",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.id"
   },
   {
     "id": "core-bad-kind-constructor",
     "path": "bad/kind-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f019",
     "rule": "invalid-kind",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.type"
   },
   {
     "id": "core-bad-property-constructor",
     "path": "bad/property-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f025",
     "rule": "invalid-property",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.props"
   },
   {
     "id": "core-bad-ref-constructor",
     "path": "bad/ref-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "check5",
     "rule": "invalid-ref",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "reference"
   },
   {
     "id": "core-bad-dim-constructor",
     "path": "bad/dim-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f067",
     "rule": "invalid-dim",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "array.dims"
   },
   {
     "id": "core-bad-axis-constructor",
     "path": "bad/axis-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-004",
     "rule": "invalid-axis",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "core:axis.name"
   },
   {
     "id": "core-bad-role-constructor",
     "path": "bad/role-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f041",
     "rule": "invalid-role",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "end.role"
   },
   {
     "id": "core-bad-prefix-constructor",
     "path": "bad/prefix-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f002",
     "rule": "invalid-prefix",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "document.vocabularies"
   },
   {
     "id": "core-bad-request-constructor",
     "path": "bad/request-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f005",
     "rule": "invalid-request",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "document.request"
   },
   {
     "id": "core-bad-id-prototype",
     "path": "bad/id-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f020",
     "rule": "invalid-id",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.id"
   },
   {
     "id": "core-bad-kind-prototype",
     "path": "bad/kind-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f019",
     "rule": "invalid-kind",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.type"
   },
   {
     "id": "core-bad-property-prototype",
     "path": "bad/property-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f025",
     "rule": "invalid-property",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.props"
   },
   {
     "id": "core-bad-ref-prototype",
     "path": "bad/ref-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "check5",
     "rule": "invalid-ref",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "reference"
   },
   {
     "id": "core-bad-dim-prototype",
     "path": "bad/dim-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f067",
     "rule": "invalid-dim",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "array.dims"
   },
   {
     "id": "core-bad-axis-prototype",
     "path": "bad/axis-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-004",
     "rule": "invalid-axis",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "core:axis.name"
   },
   {
     "id": "core-bad-role-prototype",
     "path": "bad/role-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f041",
     "rule": "invalid-role",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "end.role"
   },
   {
     "id": "core-bad-prefix-prototype",
     "path": "bad/prefix-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f002",
     "rule": "invalid-prefix",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "document.vocabularies"
   },
   {
     "id": "core-bad-request-prototype",
     "path": "bad/request-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f005",
     "rule": "invalid-request",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "document.request"
   },
   {
     "id": "core-bad-id-__proto__",
     "path": "bad/id-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f020",
     "rule": "invalid-id",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.id"
   },
   {
     "id": "core-bad-kind-__proto__",
     "path": "bad/kind-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f019",
     "rule": "invalid-kind",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.type"
   },
   {
     "id": "core-bad-property-__proto__",
     "path": "bad/property-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f025",
     "rule": "invalid-property",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "element.props"
   },
   {
     "id": "core-bad-ref-__proto__",
     "path": "bad/ref-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "check5",
     "rule": "invalid-ref",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "reference"
   },
   {
     "id": "core-bad-dim-__proto__",
     "path": "bad/dim-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f067",
     "rule": "invalid-dim",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "array.dims"
   },
   {
     "id": "core-bad-axis-__proto__",
     "path": "bad/axis-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-004",
     "rule": "invalid-axis",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "core:axis.name"
   },
   {
     "id": "core-bad-role-__proto__",
     "path": "bad/role-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f041",
     "rule": "invalid-role",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "end.role"
   },
   {
     "id": "core-bad-prefix-__proto__",
     "path": "bad/prefix-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f002",
     "rule": "invalid-prefix",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "document.vocabularies"
   },
   {
     "id": "core-bad-request-__proto__",
     "path": "bad/request-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f005",
     "rule": "invalid-request",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "document.request"
   },
   {
     "id": "core-bad-bad-id",
     "path": "bad/bad-id.json",
-    "entry": "model-names-and-identity",
+    "entry": "f020",
     "rule": "id-grammar",
     "error": "E_INPUT",
     "reserved": []
@@ -418,7 +445,7 @@
   {
     "id": "core-bad-duplicate-id",
     "path": "bad/duplicate-id.json",
-    "entry": "model-names-and-identity",
+    "entry": "f020",
     "rule": "duplicate-id",
     "error": "E_INPUT",
     "reserved": [],
@@ -427,7 +454,7 @@
   {
     "id": "core-bad-dangling",
     "path": "bad/dangling.json",
-    "entry": "model-names-and-identity",
+    "entry": "check5",
     "rule": "missing-reference",
     "error": "E_INPUT",
     "reserved": [],
@@ -436,7 +463,7 @@
   {
     "id": "core-bad-root-id",
     "path": "bad/root-id.json",
-    "entry": "model-names-and-identity",
+    "entry": "f020",
     "rule": "root-only",
     "error": "E_INPUT",
     "reserved": [],
@@ -445,7 +472,7 @@
   {
     "id": "core-bad-unknown-field",
     "path": "bad/unknown-field.json",
-    "entry": "model-names-and-identity",
+    "entry": "f003",
     "rule": "closed-object",
     "error": "E_INPUT",
     "reserved": []
@@ -453,7 +480,7 @@
   {
     "id": "core-bad-bad-type",
     "path": "bad/bad-type.json",
-    "entry": "model-names-and-identity",
+    "entry": "f025",
     "rule": "property-type",
     "error": "E_INPUT",
     "reserved": []
@@ -461,7 +488,7 @@
   {
     "id": "core-bad-bad-data",
     "path": "bad/bad-data.json",
-    "entry": "model-names-and-identity",
+    "entry": "f026",
     "rule": "open-key",
     "error": "E_INPUT",
     "reserved": [],
@@ -470,7 +497,7 @@
   {
     "id": "core-bad-missing-ends",
     "path": "bad/missing-ends.json",
-    "entry": "model-names-and-identity",
+    "entry": "f023",
     "rule": "missing-ends",
     "error": "E_INPUT",
     "reserved": []
@@ -478,7 +505,7 @@
   {
     "id": "core-bad-level-origin",
     "path": "bad/level-origin.json",
-    "entry": "model-names-and-identity",
+    "entry": "f036",
     "rule": "level-origin",
     "error": "E_INPUT",
     "reserved": []
@@ -486,7 +513,7 @@
   {
     "id": "core-bad-shape",
     "path": "bad/shape.json",
-    "entry": "model-numbers",
+    "entry": "f066",
     "rule": "array-size",
     "error": "E_INPUT",
     "reserved": [],
@@ -495,7 +522,7 @@
   {
     "id": "core-bad-dimension",
     "path": "bad/dimension.json",
-    "entry": "model-numbers",
+    "entry": "f067",
     "rule": "axis-resolution",
     "error": "E_INPUT",
     "reserved": [],
@@ -504,7 +531,7 @@
   {
     "id": "core-bad-mask",
     "path": "bad/mask.json",
-    "entry": "model-numbers",
+    "entry": "f069",
     "rule": "mask-size",
     "error": "E_INPUT",
     "reserved": [],
@@ -513,7 +540,7 @@
   {
     "id": "core-bad-int-range",
     "path": "bad/int-range.json",
-    "entry": "model-numbers",
+    "entry": "f068",
     "rule": "array-range",
     "error": "E_INPUT",
     "reserved": [],
@@ -522,7 +549,7 @@
   {
     "id": "core-bad-version",
     "path": "bad/version.json",
-    "entry": "model-names-and-identity",
+    "entry": "f008",
     "rule": "version",
     "error": "E_UNSUPPORTED",
     "reserved": []
@@ -530,7 +557,7 @@
   {
     "id": "core-bad-rank",
     "path": "bad/rank.json",
-    "entry": "limits-of-the-model",
+    "entry": "f066",
     "rule": "rank",
     "error": "E_LIMIT",
     "reserved": []
@@ -539,7 +566,7 @@
     "id": "container-vectors-0",
     "path": "container/vectors.json",
     "vector": "empty",
-    "entry": "the-container-bytes",
+    "entry": "c02",
     "results": {
       "stored": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     }
@@ -548,7 +575,7 @@
     "id": "container-vectors-1",
     "path": "container/vectors.json",
     "vector": "binary offset zero",
-    "entry": "the-container-bytes",
+    "entry": "c05",
     "rule": "container-vectors-1",
     "reserved": [],
     "error": "E_INPUT"
@@ -557,7 +584,7 @@
     "id": "container-vectors-2",
     "path": "container/vectors.json",
     "vector": "64 final spaces",
-    "entry": "the-container-bytes",
+    "entry": "c07",
     "rule": "container-vectors-2",
     "reserved": [],
     "error": "E_INPUT"
@@ -566,7 +593,7 @@
     "id": "container-vectors-3",
     "path": "container/vectors.json",
     "vector": "plain",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "results": {
       "stored": "sha256:3fc5ba618dc9ce5a50c0dc89888eb458ffb1943b908988759943749453914f94"
     }
@@ -575,7 +602,7 @@
     "id": "container-vectors-4",
     "path": "container/vectors.json",
     "vector": "zlib",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "results": {
       "stored": "sha256:cd32d5661eb0d12b57e9c2df872c7153db4553b295ffc3c57c24e77c5ac03ae8"
     }
@@ -584,7 +611,7 @@
     "id": "container-vectors-5",
     "path": "container/vectors.json",
     "vector": "two runs",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "rule": "container-vectors-5",
     "reserved": [],
     "error": "E_INPUT"
@@ -593,7 +620,7 @@
     "id": "container-vectors-6",
     "path": "container/vectors.json",
     "vector": "mask tail",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "rule": "container-vectors-6",
     "reserved": [],
     "error": "E_INPUT"
@@ -602,7 +629,7 @@
     "id": "container-vectors-7",
     "path": "container/vectors.json",
     "vector": "record overlap",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "rule": "container-vectors-7",
     "reserved": [],
     "error": "E_INPUT"
@@ -611,7 +638,7 @@
     "id": "container-vectors-8",
     "path": "container/vectors.json",
     "vector": "split UTF-8",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "rule": "container-vectors-8",
     "reserved": [],
     "error": "E_INPUT"
@@ -620,7 +647,7 @@
     "id": "container-records-0",
     "path": "container/records.json",
     "vector": "shared record",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "results": {
       "stored": "sha256:86a507b87b38401e303e40a047fbff88918361e1740e8cfc71d4cfc793c37cef"
     }
@@ -629,7 +656,7 @@
     "id": "container-records-1",
     "path": "container/records.json",
     "vector": "overlapping columns",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "rule": "container-records-1",
     "reserved": [],
     "error": "E_INPUT"
@@ -638,7 +665,7 @@
     "id": "container-records-2",
     "path": "container/records.json",
     "vector": "bad record boolean",
-    "entry": "the-container-bytes",
+    "entry": "c06",
     "rule": "container-records-2",
     "reserved": [],
     "error": "E_INPUT"
@@ -646,58 +673,64 @@
   {
     "id": "core-bad-data-constructor",
     "path": "bad/data-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f026",
     "rule": "invalid-data",
     "error": "E_INPUT",
     "reserved": [],
-    "engineOnly": "names"
+    "engineOnly": "names",
+    "slot": "element.data"
   },
   {
     "id": "core-bad-level-constructor",
     "path": "bad/level-constructor.json",
-    "entry": "model-names-and-identity",
+    "entry": "f034",
     "rule": "invalid-level",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "level.name"
   },
   {
     "id": "core-bad-data-prototype",
     "path": "bad/data-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f026",
     "rule": "invalid-data",
     "error": "E_INPUT",
     "reserved": [],
-    "engineOnly": "names"
+    "engineOnly": "names",
+    "slot": "element.data"
   },
   {
     "id": "core-bad-level-prototype",
     "path": "bad/level-prototype.json",
-    "entry": "model-names-and-identity",
+    "entry": "f034",
     "rule": "invalid-level",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "level.name"
   },
   {
     "id": "core-bad-data-__proto__",
     "path": "bad/data-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f026",
     "rule": "invalid-data",
     "error": "E_INPUT",
     "reserved": [],
-    "engineOnly": "names"
+    "engineOnly": "names",
+    "slot": "element.data"
   },
   {
     "id": "core-bad-level-__proto__",
     "path": "bad/level-__proto__.json",
-    "entry": "model-names-and-identity",
+    "entry": "f034",
     "rule": "invalid-level",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "level.name"
   },
   {
     "id": "core-good-part",
     "path": "good/part.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-014",
     "results": {
       "stored": "sha256:0162abf2544139b4ed5a806ed84e05f03285b66249962dbf4cb1699c9609ff1c",
       "model": "sha256:0162abf2544139b4ed5a806ed84e05f03285b66249962dbf4cb1699c9609ff1c",
@@ -709,7 +742,7 @@
   {
     "id": "core-bad-part-count",
     "path": "bad/part-count.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-014",
     "rule": "part-count",
     "error": "E_INPUT",
     "reserved": [],
@@ -718,7 +751,7 @@
   {
     "id": "core-bad-part-unit",
     "path": "bad/part-unit.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-014",
     "rule": "part-unit",
     "error": "E_INPUT",
     "reserved": [],
@@ -727,7 +760,7 @@
   {
     "id": "core-bad-tick-unreduced",
     "path": "bad/tick-unreduced.json",
-    "entry": "model-names-and-identity",
+    "entry": "f080",
     "rule": "tick-unreduced",
     "error": "E_INPUT",
     "reserved": [],
@@ -736,7 +769,7 @@
   {
     "id": "core-good-time",
     "path": "good/time.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-013",
     "results": {
       "stored": "sha256:5eaac10daa7c7fc294bc2c2d42ed6f1d785ed9bec6b09cf5dc66ddf2aa4a8324",
       "model": "sha256:5eaac10daa7c7fc294bc2c2d42ed6f1d785ed9bec6b09cf5dc66ddf2aa4a8324",
@@ -748,7 +781,7 @@
   {
     "id": "core-bad-epoch",
     "path": "bad/epoch.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-011",
     "rule": "missing-offset",
     "error": "E_INPUT",
     "reserved": [],
@@ -757,7 +790,7 @@
   {
     "id": "core-bad-timescale",
     "path": "bad/timescale.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-016",
     "rule": "invalid-timescale",
     "error": "E_INPUT",
     "reserved": []
@@ -765,7 +798,7 @@
   {
     "id": "core-bad-axis-conflict",
     "path": "bad/axis-conflict.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-006",
     "rule": "axis-conflict",
     "error": "E_INPUT",
     "reserved": [],
@@ -774,7 +807,7 @@
   {
     "id": "core-good-symbol-only",
     "path": "good/symbol-only.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-006",
     "results": {
       "stored": "sha256:7822d02bb74ca047a4af954b3163da04dd9e89b2802412d0ff8aac2c349ea593",
       "model": "sha256:7822d02bb74ca047a4af954b3163da04dd9e89b2802412d0ff8aac2c349ea593",
@@ -786,7 +819,7 @@
   {
     "id": "core-bad-axis-negative",
     "path": "bad/axis-negative.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-005",
     "rule": "negative-length",
     "error": "E_INPUT",
     "reserved": []
@@ -794,15 +827,16 @@
   {
     "id": "core-bad-axis-root",
     "path": "bad/axis-root.json",
-    "entry": "model-names-and-identity",
+    "entry": "core-004",
     "rule": "invalid-axis",
     "error": "E_INPUT",
-    "reserved": []
+    "reserved": [],
+    "slot": "core:axis.name"
   },
   {
     "id": "core-bad-version-period",
     "path": "bad/version-period.json",
-    "entry": "model-names-and-identity",
+    "entry": "f009",
     "rule": "period",
     "error": "E_INPUT",
     "reserved": []
@@ -810,7 +844,7 @@
   {
     "id": "core-good-quantity",
     "path": "good/quantity.json",
-    "entry": "model-names-and-identity",
+    "entry": "f078",
     "results": {
       "stored": "sha256:b70bbf5a23dcb0ec0e75a3ca1b63636cfe30df8866dbb62ba97b5b3aba2fd158",
       "model": "sha256:b70bbf5a23dcb0ec0e75a3ca1b63636cfe30df8866dbb62ba97b5b3aba2fd158",
@@ -822,7 +856,7 @@
   {
     "id": "core-bad-unit-table",
     "path": "bad/unit-table.json",
-    "entry": "model-names-and-identity",
+    "entry": "f078",
     "rule": "unit-override",
     "error": "E_INPUT",
     "reserved": [],
@@ -831,7 +865,7 @@
   {
     "id": "core-good-array-unit",
     "path": "good/array-unit.json",
-    "entry": "model-names-and-identity",
+    "entry": "f072",
     "results": {
       "stored": "sha256:6adc9fe304f7f1bb7542ce12e6323f3ee0ef9ee93389190fda88079bfe101f25",
       "model": "sha256:6adc9fe304f7f1bb7542ce12e6323f3ee0ef9ee93389190fda88079bfe101f25",
@@ -843,10 +877,357 @@
   {
     "id": "core-bad-array-unit-invalid",
     "path": "bad/array-unit-invalid.json",
-    "entry": "model-names-and-identity",
+    "entry": "f072",
     "rule": "unit-override",
     "error": "E_INPUT",
     "reserved": [],
     "engineOnly": "numeric"
+  },
+  {
+    "id": "core-bad-level-view-constructor",
+    "path": "bad/level-view-constructor.json",
+    "entry": "f037",
+    "rule": "invalid-id",
+    "slot": "level.view",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-level-input-constructor",
+    "path": "bad/level-input-constructor.json",
+    "entry": "f038",
+    "rule": "invalid-id",
+    "slot": "level.input",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-end-ref-constructor",
+    "path": "bad/end-ref-constructor.json",
+    "entry": "f042",
+    "rule": "invalid-ref",
+    "slot": "end.ref",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-end-path-constructor",
+    "path": "bad/end-path-constructor.json",
+    "entry": "f044",
+    "rule": "invalid-id",
+    "slot": "end.path",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-ref-id-constructor",
+    "path": "bad/ref-id-constructor.json",
+    "entry": "f047",
+    "rule": "invalid-ref",
+    "slot": "ref.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-link-id-constructor",
+    "path": "bad/link-id-constructor.json",
+    "entry": "f048",
+    "rule": "invalid-id",
+    "slot": "link.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-loss-level-constructor",
+    "path": "bad/loss-level-constructor.json",
+    "entry": "f058",
+    "rule": "invalid-id",
+    "slot": "loss.level",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-path-id-constructor",
+    "path": "bad/path-id-constructor.json",
+    "entry": "f063",
+    "rule": "invalid-id",
+    "slot": "path.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-symbol-constructor",
+    "path": "bad/axis-symbol-constructor.json",
+    "entry": "core-006",
+    "rule": "invalid-axis",
+    "slot": "core:axis.symbol",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-table-row-axis-constructor",
+    "path": "bad/table-row-axis-constructor.json",
+    "entry": "core-018",
+    "rule": "invalid-axis",
+    "slot": "core:table.rowAxis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-view-target-constructor",
+    "path": "bad/view-target-constructor.json",
+    "entry": "core-026",
+    "rule": "invalid-ref",
+    "slot": "core:view.target",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-level-view-prototype",
+    "path": "bad/level-view-prototype.json",
+    "entry": "f037",
+    "rule": "invalid-id",
+    "slot": "level.view",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-level-input-prototype",
+    "path": "bad/level-input-prototype.json",
+    "entry": "f038",
+    "rule": "invalid-id",
+    "slot": "level.input",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-end-ref-prototype",
+    "path": "bad/end-ref-prototype.json",
+    "entry": "f042",
+    "rule": "invalid-ref",
+    "slot": "end.ref",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-end-path-prototype",
+    "path": "bad/end-path-prototype.json",
+    "entry": "f044",
+    "rule": "invalid-id",
+    "slot": "end.path",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-ref-id-prototype",
+    "path": "bad/ref-id-prototype.json",
+    "entry": "f047",
+    "rule": "invalid-ref",
+    "slot": "ref.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-link-id-prototype",
+    "path": "bad/link-id-prototype.json",
+    "entry": "f048",
+    "rule": "invalid-id",
+    "slot": "link.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-loss-level-prototype",
+    "path": "bad/loss-level-prototype.json",
+    "entry": "f058",
+    "rule": "invalid-id",
+    "slot": "loss.level",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-path-id-prototype",
+    "path": "bad/path-id-prototype.json",
+    "entry": "f063",
+    "rule": "invalid-id",
+    "slot": "path.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-symbol-prototype",
+    "path": "bad/axis-symbol-prototype.json",
+    "entry": "core-006",
+    "rule": "invalid-axis",
+    "slot": "core:axis.symbol",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-table-row-axis-prototype",
+    "path": "bad/table-row-axis-prototype.json",
+    "entry": "core-018",
+    "rule": "invalid-axis",
+    "slot": "core:table.rowAxis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-view-target-prototype",
+    "path": "bad/view-target-prototype.json",
+    "entry": "core-026",
+    "rule": "invalid-ref",
+    "slot": "core:view.target",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-level-view-__proto__",
+    "path": "bad/level-view-__proto__.json",
+    "entry": "f037",
+    "rule": "invalid-id",
+    "slot": "level.view",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-level-input-__proto__",
+    "path": "bad/level-input-__proto__.json",
+    "entry": "f038",
+    "rule": "invalid-id",
+    "slot": "level.input",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-end-ref-__proto__",
+    "path": "bad/end-ref-__proto__.json",
+    "entry": "f042",
+    "rule": "invalid-ref",
+    "slot": "end.ref",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-end-path-__proto__",
+    "path": "bad/end-path-__proto__.json",
+    "entry": "f044",
+    "rule": "invalid-id",
+    "slot": "end.path",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-ref-id-__proto__",
+    "path": "bad/ref-id-__proto__.json",
+    "entry": "f047",
+    "rule": "invalid-ref",
+    "slot": "ref.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-link-id-__proto__",
+    "path": "bad/link-id-__proto__.json",
+    "entry": "f048",
+    "rule": "invalid-id",
+    "slot": "link.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-loss-level-__proto__",
+    "path": "bad/loss-level-__proto__.json",
+    "entry": "f058",
+    "rule": "invalid-id",
+    "slot": "loss.level",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-path-id-__proto__",
+    "path": "bad/path-id-__proto__.json",
+    "entry": "f063",
+    "rule": "invalid-id",
+    "slot": "path.id",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-axis-symbol-__proto__",
+    "path": "bad/axis-symbol-__proto__.json",
+    "entry": "core-006",
+    "rule": "invalid-axis",
+    "slot": "core:axis.symbol",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-table-row-axis-__proto__",
+    "path": "bad/table-row-axis-__proto__.json",
+    "entry": "core-018",
+    "rule": "invalid-axis",
+    "slot": "core:table.rowAxis",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-view-target-__proto__",
+    "path": "bad/view-target-__proto__.json",
+    "entry": "core-026",
+    "rule": "invalid-ref",
+    "slot": "core:view.target",
+    "error": "E_INPUT",
+    "reserved": []
+  },
+  {
+    "id": "core-bad-missing-view",
+    "path": "bad/missing-view.json",
+    "entry": "f037",
+    "rule": "missing-view",
+    "slot": "level.view",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-non-view-target",
+    "path": "bad/non-view-target.json",
+    "entry": "f037",
+    "rule": "non-view-target",
+    "slot": "level.view",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-missing-loss-level",
+    "path": "bad/missing-loss-level.json",
+    "entry": "f058",
+    "rule": "missing-loss-level",
+    "slot": "loss.level",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-nested-view",
+    "path": "bad/nested-view.json",
+    "entry": "f037",
+    "rule": "nested-view",
+    "slot": "level.view",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
+  },
+  {
+    "id": "core-bad-non-level-target",
+    "path": "bad/non-level-target.json",
+    "entry": "f058",
+    "rule": "non-level-target",
+    "slot": "loss.level",
+    "error": "E_INPUT",
+    "reserved": [],
+    "engineOnly": "identity"
   }
 ]

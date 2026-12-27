@@ -8089,7 +8089,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 1085 |
 | Subsystems | 44 |
-| Total Lines of Code | 157384 |
+| Total Lines of Code | 157547 |
 | Total Exports | 3248 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
