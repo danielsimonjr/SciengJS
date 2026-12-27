@@ -2,11 +2,46 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1199
+  totalFiles: 1202
   totalModules: 3
-  totalExports: 3454
+  totalExports: 3457
 modules:
   tools:
+    scripts/3d/cases.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports:
+        - cases
+        - input
+    scripts/3d/check-prc.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: scripts/3d/cases.mjs
+          imports:
+            - cases
+            - input
+          typeOnly: false
+      exports: []
+    scripts/3d/render.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: scripts/3d/cases.mjs
+          imports:
+            - cases
+            - input
+          typeOnly: false
+      exports: []
     scripts/browser-soak.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -8351,6 +8386,7 @@ modules:
             - USD_METERS_PER_UNIT
             - usdaByteLength
             - usdzByteLength
+            - usdUpAxis
             - writeUsda
             - writeUsdz
           typeOnly: false
@@ -9417,6 +9453,7 @@ modules:
       exports:
         - USD_METERS_PER_UNIT
         - UsdOptions
+        - usdUpAxis
         - floatText
         - usdIdentifier
         - uniqueIdentifier
@@ -32927,11 +32964,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1199
-  totalSourceFiles: 1199
+  totalTypeScriptFiles: 1202
+  totalSourceFiles: 1202
   totalModules: 3
-  totalLinesOfCode: 168482
-  totalExports: 3454
+  totalLinesOfCode: 168799
+  totalExports: 3457
   entryRoots: 432
   reachableFiles: 433
   dormantFiles: 19
@@ -32949,10 +32986,10 @@ statistics:
   typeOnlyFilesInCycles: 20
   totalClasses: 22
   totalInterfaces: 549
-  totalFunctions: 1303
+  totalFunctions: 1305
   totalTypeGuards: 33
   totalEnums: 0
-  totalConstants: 557
+  totalConstants: 558
   totalReExports: 875
 reachability:
   roots:

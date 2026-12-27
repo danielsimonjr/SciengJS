@@ -1,0 +1,44 @@
+{
+  "mutants": [
+    {
+      "id": "usdz-axis-0",
+      "file": "src/mesh/usd.ts",
+      "test": "test/unit/mesh-usd.test.ts",
+      "original": "xformOp:rotateX = -90",
+      "replacement": "xformOp:rotateX = 90",
+      "equivalent": null
+    },
+    {
+      "id": "usdz-axis-1",
+      "file": "src/mesh/usd.ts",
+      "test": "test/unit/mesh-usd.test.ts",
+      "original": "usdUpAxis(options.upAxis, format) === \"Y\"",
+      "replacement": "usdUpAxis(options.upAxis, format) === \"Z\"",
+      "equivalent": null
+    },
+    {
+      "id": "usdz-axis-2",
+      "file": "src/mesh/usd.ts",
+      "test": "test/unit/mesh-usd.test.ts",
+      "original": "uniform token[] xformOpOrder",
+      "replacement": "uniform token[] otherOrder",
+      "equivalent": null
+    },
+    {
+      "id": "usdz-axis-3",
+      "file": "src/mesh/usd.ts",
+      "test": "test/unit/mesh-usd.test.ts",
+      "original": "if (value === \"Y\" || value === \"Z\") return value;",
+      "replacement": "if (value !== undefined) return value;",
+      "equivalent": null
+    },
+    {
+      "id": "usdz-axis-4",
+      "file": "src/mesh/backend-usda.ts",
+      "test": "test/unit/mesh-usd.test.ts",
+      "original": "format === \"usdz\" ? { ...request, options } : request",
+      "replacement": "{ ...request, options }",
+      "equivalent": null
+    }
+  ]
+}

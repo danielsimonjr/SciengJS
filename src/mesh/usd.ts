@@ -36,8 +36,17 @@ const USDZ_OVERHEAD = 256;
 export interface UsdOptions {
   /** The length of one unit in metres, a finite number larger than 0. The default is 0.001: the mesh stage works in millimetres. */
   metersPerUnit?: number;
+  /** With Y up, the root turns the model from the Z axis to the Y axis. */
+  upAxis?: "Y" | "Z";
   /** The output format that an error message names. */
   format?: "usda" | "usdz";
+}
+
+/** Check the up axis for a call from JavaScript or a worker. */
+export function usdUpAxis(value: unknown, format: string): "Y" | "Z" {
+  if (value === undefined) return "Z";
+  if (value === "Y" || value === "Z") return value;
+  throw new RenderError("E_INPUT", `${format} upAxis must be Y or Z`);
 }
 
 /**
@@ -274,9 +283,11 @@ function usdaText(meshes: CadMesh[], options: UsdOptions): string {
     solids.push(solidPrim(mesh, uniqueIdentifier(mesh.name, usedSolids, solidSuffixes), materials, format));
   }
   if (solids.length === 0) throw new RenderError("E_INPUT", "the meshes hold no triangles");
-  const out = ["#usda 1.0", "(", `    defaultPrim = "${ROOT}"`, `    metersPerUnit = ${metersPerUnit}`, '    upAxis = "Z"', ")", ""];
+  const yUp = usdUpAxis(options.upAxis, format) === "Y";
+  const props = yUp ? ['float xformOp:rotateX = -90', 'uniform token[] xformOpOrder = ["xformOp:rotateX"]'] : [];
+  const out = ["#usda 1.0", "(", `    defaultPrim = "${ROOT}"`, `    metersPerUnit = ${metersPerUnit}`, yUp ? '    upAxis = "Y"' : '    upAxis = "Z"', ")", ""];
   const looks: Prim = { type: "Scope", name: LOOKS, meta: [], props: [], children: materials.prims };
-  pushPrim(out, { type: "Xform", name: ROOT, meta: [], props: [], children: [...solids, looks] }, "");
+  pushPrim(out, { type: "Xform", name: ROOT, meta: [], props, children: [...solids, looks] }, "");
   out.push("");
   return out.join("\n");
 }

@@ -34,12 +34,12 @@ function decimal(n: number): string {
   return n.toFixed(9).replace(/\.?0+$/, "");
 }
 
-/** A camera-to-world transform. The third column points from the camera to the centre of the model. */
-function view(name: string, right: number[], up: number[], forward: number[], scene: SceneBounds): string {
+/** The camera axes point left, up and towards the model centre. The cross product of left and up gives the third axis. */
+function view(name: string, left: number[], up: number[], forward: number[], scene: SceneBounds): string {
   const distance = Math.max(scene.radius * 3, 1e-6);
   const eye = scene.center.map((c, i) => c - distance * forward[i]!);
-  const matrix = [...right, ...up, ...forward, ...eye].map(decimal).join(" ");
-  return `<< /Type /3DView /XN (${name}) /IN (${name}) /MS /M /C2W [${matrix}] /CO ${decimal(distance)} /P << /Subtype /P /FOV 45 >> /LS << /Subtype /CAD >> /RM << /Subtype /Solid >> >>`;
+  const matrix = [...left, ...up, ...forward, ...eye].map(decimal).join(" ");
+  return `<< /Type /3DView /XN (${name}) /IN (${name}) /MS /M /C2W [${matrix}] /CO ${decimal(distance)} /P << /Subtype /P /FOV 45 /PS /Min /CS /XNF /N ${decimal(distance / 3)} /F ${decimal(distance * 2)} >> /LS << /Subtype /CAD >> /RM << /Subtype /Solid >> >>`;
 }
 
 /** Write a single PDF page. The annotation and the page share a poster for viewers without 3D support. */
@@ -66,7 +66,7 @@ export function writePdf3d(model: Uint8Array, png: Uint8Array, scene: SceneBound
   };
   const { width, height, parts } = posterData(png);
   const prc = format === "prc";
-  append(Buffer.from(`%PDF-1.${prc ? 7 : 6}\n%\xe2\xe3\xcf\xd3\n`, "latin1"));
+  append(Buffer.from(`%PDF-1.7\n%\xe2\xe3\xcf\xd3\n`, "latin1"));
   const extensions = prc ? " /Extensions << /ADBE << /BaseVersion /1.7 /ExtensionLevel 3 >> >>" : "";
   object(`<< /Type /Catalog /Pages 2 0 R${extensions} >>`);
   object("<< /Type /Pages /Count 1 /Kids [3 0 R] >>");
@@ -78,10 +78,10 @@ export function writePdf3d(model: Uint8Array, png: Uint8Array, scene: SceneBound
   object("<< /Type /Annot /Subtype /3D /P 3 0 R /Rect [36 20 756 560] /F 4 /Contents (3D model) /AP << /N 6 0 R >> /3DD 9 0 R /3DV 10 0 R /3DA << /A /XA /D /PI >> >>");
   object(`/Type /3D /Subtype /${prc ? "PRC" : "U3D"} /VA [10 0 R 11 0 R 12 0 R 13 0 R] /DV 10 0 R`, [model]);
   const a = 1 / Math.sqrt(2), b = 1 / Math.sqrt(6), c = 1 / Math.sqrt(3);
-  object(view("Isometric", [a,a,0], [-b,b,2*b], [-c,c,-c], scene));
-  object(view("Front", [1,0,0], [0,0,1], [0,1,0], scene));
-  object(view("Top", [1,0,0], [0,1,0], [0,0,-1], scene));
-  object(view("Right", [0,1,0], [0,0,1], [-1,0,0], scene));
+  object(view("Isometric", [-a,-a,0], [-b,b,2*b], [-c,c,-c], scene));
+  object(view("Front", [-1,0,0], [0,0,1], [0,1,0], scene));
+  object(view("Top", [-1,0,0], [0,1,0], [0,0,-1], scene));
+  object(view("Right", [0,-1,0], [0,0,1], [-1,0,0], scene));
   const start = size;
   append(ascii(`xref\n0 ${offsets.length+1}\n0000000000 65535 f \n`));
   offsets.forEach(offset => append(ascii(`${String(offset).padStart(10, "0")} 00000 n \n`)));

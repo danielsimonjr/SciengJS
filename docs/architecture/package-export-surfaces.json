@@ -1031,6 +1031,7 @@
       "uniqueIdentifier",
       "unsupported",
       "usdIdentifier",
+      "usdUpAxis",
       "usdaByteLength",
       "usdaScanner",
       "usdzByteLength",

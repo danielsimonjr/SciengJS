@@ -4333,7 +4333,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-usda.ts` - Renders a mesh source to one of the USD output formats. The reader checks the options: a STEP or IGES render takes
+### `src/mesh/backend-usda.ts` - Renders a mesh source to one of the USD output formats. A package can select its up axis.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4342,7 +4342,7 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `GlbDeps, readMeshes` | Import |
 | `./read.ts` | `LinearUnit` | Import (type-only) |
-| `./usd.ts` | `USD_METERS_PER_UNIT, usdaByteLength, usdzByteLength, writeUsda, writeUsdz` | Import |
+| `./usd.ts` | `USD_METERS_PER_UNIT, usdaByteLength, usdzByteLength, usdUpAxis, writeUsda, writeUsdz` | Import |
 
 **Exports:**
 - Functions: `renderUsd`, `render`
@@ -4954,7 +4954,13 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `UsdOptions`
-- Functions: `floatText`, `usdIdentifier`, `uniqueIdentifier`, `escapeUsdString`, `usdaByteLength`, `usdzByteLength`, `writeUsda`, `writeUsdz`
+- Functions:
+
+  ```text
+  usdUpAxis, floatText, usdIdentifier, uniqueIdentifier, escapeUsdString, usdaByteLength,
+  usdzByteLength, writeUsda, writeUsdz
+  ```
+
 - Constants: `USD_METERS_PER_UNIT`
 
 ---
@@ -8637,14 +8643,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1199 |
+| Total Source Files | 1202 |
 | Subsystems | 48 |
-| Total Lines of Code | 168482 |
-| Total Exports | 3454 |
+| Total Lines of Code | 168799 |
+| Total Exports | 3457 |
 | Total Re-exports | 875 |
 | Total Classes | 22 |
 | Total Interfaces | 549 |
-| Total Functions | 1303 |
+| Total Functions | 1305 |
 | Total Type Guards | 33 |
 | Total Enums | 0 |
 | Type-only Imports | 469 |

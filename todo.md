@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Check 3D exchange files with independent readers (issues 245, 266, 267 and 268). The device and viewer checks remain open.
+- five-axis (3D exchange). Speed: turn the root once. Stability: keep the default USDZ bytes. Reliability: check each camera and both USDZ axes. Security: load only known samples. Maintainability: keep external readers in one manual workflow.
+
 - [x] Basic model outputs (issue 347). Give seven outputs for each of the 65 stored formats.
 - five-axis (basic outputs). Speed: reuse a native writer in one render worker. Stability: keep native options. Reliability: check both models and all seven outputs. Security: bound image and document views. Maintainability: derive the routes from existing pairs.
 

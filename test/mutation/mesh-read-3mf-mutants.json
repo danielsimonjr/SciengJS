@@ -1732,8 +1732,8 @@
       "id": "mf-217",
       "file": "src/mesh/backend-usda.ts",
       "test": "test/unit/obj-3mf-render.test.ts",
-      "original": "  const meshes = await readMeshes(request, deps, warnings);\n  const unit",
-      "replacement": "  const meshes = await readMeshes(request, deps);\n  const unit",
+      "original": "  const meshes = await readMeshes(input, deps, warnings);\n  const unit",
+      "replacement": "  const meshes = await readMeshes(input, deps);\n  const unit",
       "equivalent": null
     },
     {

@@ -1,8 +1,4 @@
-/**
- * The `usda` and `usdz` outputs of the mesh stage (design section "USD output"). The engine has no USD reader, so the
- * tests hold the text of the `usda` output and the ZIP structure of the `usdz` package. A second ZIP reader (fflate,
- * which three ships) opens the package.
- */
+/** Check USD text, the ZIP structure and the orientation of the meshes after a round trip. */
 import { describe, expect, test } from "bun:test";
 // @ts-expect-error: three ships fflate as plain JavaScript with no types.
 import { gzipSync, unzipSync } from "three/examples/jsm/libs/fflate.module.js";
@@ -523,6 +519,32 @@ describe("the usda backend", () => {
     expect(text(zipped["model.usda"]!)).toBe(TRIANGLE_USDA);
   });
 
+  test("the low-level writer rejects an invalid up axis from JavaScript", () => {
+    // @ts-expect-error A JavaScript caller can supply an unknown axis.
+    const err = rejection(() => writeUsdz([plate()], { upAxis: "X" }));
+    expect(err).toMatchObject({ code: "E_INPUT", message: "usdz upAxis must be Y or Z" });
+  });
+
+  test("a Y-up package turns the root once and preserves local geometry and units", async () => {
+    const mesh = plate();
+    const pack = async (options: Record<string, unknown>) =>
+      (await renderUsdz(fileRequest("step", "usdz", options), fake(mesh))).bytes;
+    const bytes = await pack({ upAxis: "Y" });
+    const layer = text(unzipSync(bytes)["model.usda"]);
+    expect(layer).toContain('upAxis = "Y"');
+    expect(layer).toContain('float xformOp:rotateX = -90');
+    expect(layer).toContain('uniform token[] xformOpOrder = ["xformOp:rotateX"]');
+    const back = meshStage.readUsdz(bytes, 2).meshes[0]!;
+    expect(back.positions).toEqual(mesh.positions);
+    expect(back.indices).toEqual(mesh.indices);
+    expect(await pack({ upAxis: "Z" })).toEqual(await pack({}));
+    const inch = await pack({ upAxis: "Y", linearUnit: "inch" });
+    expect(text(unzipSync(inch)["model.usda"])).toContain("metersPerUnit = 0.0254");
+    expect(await rejectionOf(pack({ upAxis: "X" }))).toMatchObject({ code: "E_INPUT" });
+    const invalid = renderUsda(fileRequest("step", "usda", { upAxis: "Y" }), fake(mesh));
+    expect(await rejectionOf(invalid)).toMatchObject({ code: "E_INPUT" });
+  });
+
   test("an unknown option or an unknown unit rejects with E_INPUT", async () => {
     expect(await rejectionOf(renderUsda(fileRequest("step", "usda", { linearUnit: "mile" }), fake(triangle("t"))))).toMatchObject({ code: "E_INPUT" });
     expect(await rejectionOf(renderUsda(fileRequest("step", "usda", { z: 1 }), fake(triangle("t"))))).toMatchObject({ code: "E_INPUT" });
@@ -619,7 +641,9 @@ describe("the pairs of the USD outputs", () => {
         expect(findPair(type, format)).toMatchObject({ type, format, stage: "mesh" });
         expect(DEFAULT_REGISTRY[`${type}:${format}`]?.moduleUrl).toContain(`/mesh/backend-${format}.`);
         const options = Object.keys(OPTION_TABLE[`${type}:${format}`]!);
-        expect(options).toEqual(type === "step" || type === "iges" ? ["linearUnit"] : []);
+        const expected = type === "step" || type === "iges" ? ["linearUnit"] : [];
+        if (format === "usdz") expected.push("upAxis");
+        expect(options).toEqual(expected);
       }
     }
     expect(DEFAULT_REGISTRY["cad:usda"]!.backend).toBe("mesh/manifold+usda");

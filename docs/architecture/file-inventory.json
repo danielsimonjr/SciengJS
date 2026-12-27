@@ -1,26 +1,47 @@
 {
-  "totalFiles": 1199,
+  "totalFiles": 1202,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 433,
     "test-only": 0,
     "orphan": 19,
     "test": 698,
-    "tool": 49,
+    "tool": 52,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "tools": 49,
+    "tools": 52,
     "src": 452,
     "tests": 698
   },
   "byPackage": {
-    "(root)": 766,
+    "(root)": 769,
     "@danielsimonjr/sciengjs": 433
   },
   "files": [
+    {
+      "file": "scripts/3d/cases.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 13
+    },
+    {
+      "file": "scripts/3d/check-prc.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 157
+    },
+    {
+      "file": "scripts/3d/render.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 78
+    },
     {
       "file": "scripts/browser-soak.mjs",
       "package": "(root)",
@@ -1650,7 +1671,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 34
+      "loc": 37
     },
     {
       "file": "src/mesh/backend-usdz.ts",
@@ -1909,7 +1930,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 326
+      "loc": 337
     },
     {
       "file": "src/mesh/usda-mesh.ts",
@@ -2427,7 +2448,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 790
+      "loc": 791
     },
     {
       "file": "src/outline/backend.ts",
@@ -6802,7 +6823,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 660
+      "loc": 684
     },
     {
       "file": "test/unit/mesh-viewer-script.test.ts",
@@ -7131,7 +7152,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 626
+      "loc": 627
     },
     {
       "file": "test/unit/options-types-gate.test.ts",
@@ -7180,7 +7201,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 51
+      "loc": 80
     },
     {
       "file": "test/unit/plot-control.test.ts",
