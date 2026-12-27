@@ -20,9 +20,19 @@ Keep the evidence of access in the repository settings. Keep credentials and pri
 7. List the installed apps and their permissions for the owner. Check that no app can write settings, environments, secrets or workflows. Check that no deploy key has write access. Verify the checks, the tags and the releases with the access of the lead.
 8. Record the results and any missing controls. After P1 the owner verifies the controls and merges each separate signature pull request. The lead cannot merge that request.
 
+### Proposed exception for the P1 snapshot
+
+The owner chose the [design for a dedicated GitHub App](snapshot-app.md). No access has changed.
+Keep the ban on an App bypass until the owner approves the exception to Q23.
+
+1. Check that only `.github/workflows/model-snapshot.yml` on `refs/heads/main` can use the App.
+2. Limit the exception to this App and the creation rule in a separate ruleset for `refs/tags/model-snapshot-p1` only. Keep the ban on an App bypass for updates, deletion and all other tags.
+3. Require a separate review by the owner in the protected environment before the workflow creates the tag.
+4. Remove the exception after creation. Require a new decision for each later snapshot.
+
 ### Required pull request checks
 
-These 16 names come from [CI on the inventory change](https://github.com/danielsimonjr/SciengJS/actions/runs/52011198658)
+These 17 names come from [CI on the P1 change](https://github.com/danielsimonjr/SciengJS/actions/runs/52029108872)
 and [ci.yml](../../../.github/workflows/ci.yml). The last two checks run only on pull requests.
 
 | Group | Check names |
@@ -32,6 +42,7 @@ and [ci.yml](../../../.github/workflows/ci.yml). The last two checks run only on
 | Browser on Bun | `browser gates (ubuntu-latest, bun)`, `browser gates (macos-latest, bun)`, `browser gates (windows-latest, bun)` |
 | Browser on Node | `browser gates (ubuntu-latest, node)`, `browser gates (macos-latest, node)`, `browser gates (windows-latest, node)` |
 | Documents | `Architecture docs` |
+| Model | `Model history` |
 | Pull request | `change fragment`, `prose of todo.md` |
 
 ## Stop criteria for the owner to review

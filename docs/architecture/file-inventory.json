@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1084,
+  "totalFiles": 1085,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 406,
     "test-only": 0,
     "orphan": 19,
-    "test": 610,
+    "test": 611,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 425,
-    "tests": 610
+    "tests": 611
   },
   "byPackage": {
-    "(root)": 678,
+    "(root)": 679,
     "@danielsimonjr/sciengjs": 406
   },
   "files": [
@@ -3625,6 +3625,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 136
+    },
+    {
+      "file": "test/model/snapshot-app.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
     },
     {
       "file": "test/model/vectors.test.ts",
