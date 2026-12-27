@@ -7,7 +7,8 @@ const bounds = { center: [0, 0, 0], radius: 2 };
 test("all object offsets and binary stream lengths are byte offsets", () => {
   const file = Buffer.from(writePdf3d(binary, poster, bounds, 1));
   const pdf = file.toString("latin1");
-  expect(pdf.startsWith("%PDF-1.6")).toBe(true);
+  expect(pdf.startsWith("%PDF-1.7")).toBe(true);
+  expect(pdf).not.toContain("/Extensions");
   const start = Number(/startxref\n(\d+)/.exec(pdf)![1]);
   const table = pdf.slice(start).split("\n");
   expect(table[0]).toBe("xref");
@@ -49,3 +50,31 @@ test("a PRC stream declares the Adobe extension in PDF 1.7", () => {
   expect(pdf).toContain("PRC\0example");
   expect(pdf).not.toContain("/Subtype /U3D");
 });
+
+for (const format of ["u3d", "prc"] as const) {
+  test(format + " has four right-handed views aimed at the same off-centre model", () => {
+    const scene = { center: [22, -15, 0.25], radius: 3.5 };
+    const pdf = Buffer.from(writePdf3d(binary, poster, scene, 1, format)).toString("latin1");
+    const views = [...pdf.matchAll(/\/XN \((\w+)\).*?\/C2W \[([^\]]+)\] \/CO ([\d.]+)/g)];
+    expect(views.map(v => v[1])).toEqual(["Isometric", "Front", "Top", "Right"]);
+    for (const [, name, axes, distance] of views) {
+      const values = axes!.split(" ").map(Number);
+      const [x, y, z, i, j, k, u, v, w] = values;
+      expect(values).toHaveLength(12);
+      expect(y*k - z*j).toBeCloseTo(u, 7);
+      expect(z*i - x*k).toBeCloseTo(v, 7);
+      expect(x*j - y*i).toBeCloseTo(w, 7);
+      for (let axis = 0; axis < 3; axis++) {
+        expect(values[9 + axis] + Number(distance) * values[6 + axis]).toBeCloseTo(scene.center[axis], 7);
+      }
+      if (name === "Front") expect([x,y,z,i,j,k,u,v,w]).toEqual([-1,0,0,0,0,1,0,1,0]);
+      if (name === "Right") expect([x,y,z,i,j,k,u,v,w]).toEqual([0,-1,0,0,0,1,-1,0,0]);
+      if (name === "Top") expect([x,y,z,i,j,k,u,v,w]).toEqual([-1,0,0,0,1,0,0,0,-1]);
+    }
+  });
+
+  test(format + " gives each perspective view a near plane, a far plane and a short-side field of view", () => {
+    const pdf = Buffer.from(writePdf3d(binary, poster, bounds, 1, format)).toString("latin1");
+    expect(pdf.match(/\/Subtype \/P \/FOV 45 \/PS \/Min \/CS \/XNF \/N 2 \/F 12\b/g)).toHaveLength(4);
+  });
+}
