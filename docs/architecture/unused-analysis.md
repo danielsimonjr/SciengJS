@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 19
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 157
+- **Potentially unused exports**: 149
   - **Unreferenced anywhere**: 10
-  - **Referenced in their own module**: 147
+  - **Referenced in their own module**: 139
   - **Not classified**: 0
 
 ## Caveats
@@ -114,7 +114,6 @@ No other file imports these names, but their own module uses them.
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/processes.ts`: `ProcStat`
 - `src/browser/profile.ts`: `UnreadableRecord`
-- `src/browser/render.ts`: `CaptureTimeoutFacts`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `PortWait`, `REMOVE_PEER_INTERFACES`, `RenderDeps`, `ScreenshotRequest`, `StepRecord`
 - `src/cdf/compression.ts`: `MAX_EXPANDED_BYTES`
 - `src/check/stages.ts`: `CheckLimits`
 - `src/chem/draw.ts`: `ChemCanvas`

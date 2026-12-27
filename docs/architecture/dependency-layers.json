@@ -2360,7 +2360,9 @@
           "MAX_BLOCKED_URLS",
           "MAX_BLOCKED_URL_CHARS",
           "PAGE_URL",
+          "watchChild",
           "portTimeoutMessage",
+          "waitForBrowser",
           "REMOVE_PEER_INTERFACES",
           "capturePage",
           "describeCaptureTimeout",
@@ -2382,7 +2384,9 @@
           "RenderDeps"
         ],
         "functions": [
+          "watchChild",
           "portTimeoutMessage",
+          "waitForBrowser",
           "capturePage",
           "describeCaptureTimeout",
           "encoding",

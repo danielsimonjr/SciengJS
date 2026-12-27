@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { makeBrowserMeasure, DEFAULTS, main, parseOptions, percentile, renderSummary, runSoak, summarize } from "../../scripts/browser-soak.mjs";
+import * as render from "../../src/browser/render.ts";
 import { stepsOf, usesOf } from "../support/workflow-policy.mjs";
 
 const repo = resolve(import.meta.dir, "..", "..");
@@ -75,6 +76,17 @@ describe("renderSummary", () => {
   test("a run with no failed start says so", () => {
     expect(renderSummary(summarize([{ index: 1, ok: true, spawnToPortMs: 1, portToSocketMs: 1 }]), { label: "x" })).toContain("No start failed.");
   });
+
+  test("the first start and the first start that worked stay distinct", () => {
+    const summary = summarize([
+      { index: 1, ok: false, step: "port", error: "late", waitMs: 60001, browserState: "running" },
+      { index: 2, ok: true, spawnToPortMs: 4500, portToSocketMs: 850 },
+      { index: 3, ok: true, spawnToPortMs: 200, portToSocketMs: 20 },
+    ]);
+    const report = renderSummary(summary, { label: "test" });
+    expect(report).toContain("First start failed at the port step.");
+    expect(report).toContain("First successful start (2) took 4500 ms to the port and 850 ms from the port to the socket.");
+  });
 });
 
 describe("runSoak", () => {
@@ -131,14 +143,19 @@ describe("main", () => {
     const out = join(folder, "soak.ndjson");
     const summary = join(folder, "summary.md");
     made.files.push(out, summary);
-    const code = await main([`--starts=3`, `--out=${out}`, `--summary=${summary}`, "--label=test"], env, {
+    const image = { ImageOS: "win25", ImageVersion: "20261103.298.1" };
+    const code = await main([`--starts=3`, `--out=${out}`, `--summary=${summary}`, "--label=test"], { ...env, ...image }, {
       engine: {},
       measure: async (index) => ({ spawnToPortMs: index, portToSocketMs: 1 }),
     });
     expect(code).toBe(0);
     const lines = readFileSync(out, "utf8").trim().split("\n").map((line) => JSON.parse(line));
     expect(lines.map((l) => [l.index, l.ok])).toEqual([[1, true], [2, true], [3, true]]);
-    expect(readFileSync(summary, "utf8")).toContain("## Browser soak: test");
+    const report = readFileSync(summary, "utf8");
+    expect(report).toContain("## Browser soak: test");
+    expect(report).toContain(`bun ${Bun.version}`);
+    expect(report).toContain("win25 20261103.298.1");
+    expect(report).toContain("First successful start (1) took 1 ms to the port and 1 ms from the port to the socket.");
   });
 
   test("it exits 1 when a start failed, and it still writes each record", async () => {
@@ -204,27 +221,35 @@ describe("the soak workflow", () => {
 });
 
 describe("failed start measurements", () => {
-  for (const mode of ["socket", "exit", "signal", "port"]) {
+  for (const mode of ["socket", "exit", "signal", "port", "spawn"]) {
     test(`the ${mode} failure keeps the elapsed wait and the process state before cleanup`, async () => {
       const profile = tempFolder();
-      const child = { once() {}, exitCode: mode === "exit" ? 7 : null, signalCode: mode === "signal" ? "SIGTERM" : null };
+      const child = {
+        once(event, listener) { if (mode === "spawn" && event === "error") listener(new Error("cannot spawn")); },
+        exitCode: mode === "exit" ? 7 : null, signalCode: mode === "signal" ? "SIGTERM" : null,
+      };
       if (mode === "socket") {
         const file = join(profile, "DevToolsActivePort");
         made.files.push(file);
         writeFileSync(file, "9222\n/devtools/browser/test");
       }
       const engine = {
+        watchChild: render.watchChild, waitForBrowser: render.waitForBrowser,
         makeProfile: () => profile, startRefusingProxy: () => ({ port: 1, close() {} }),
         forcedBrowserFlags: () => [], browserEnv: () => ({}), launchBrowser: () => child,
         connectCdp() { throw new Error("socket timed out"); },
-        killTree() { child.exitCode = 99; }, waitForExit() {}, removeProfile() {},
+        killTree() { child.exitCode = 99; }, waitForExit() { return true; }, removeProfile() {},
       };
-      const measure = makeBrowserMeasure(engine, { browser: here, stepTimeoutMs: 1, pollMs: 1, removeMs: 1 });
+      const measure = makeBrowserMeasure(engine, { browser: here, stepTimeoutMs: mode === "socket" ? 5000 : 1, pollMs: 1, removeMs: 1 });
       const [record] = await runSoak(1, measure);
-      const step = mode === "socket" ? "socket" : "port";
+      const step = mode === "socket" || mode === "spawn" ? mode : "port";
       const state = mode === "exit" ? "exit 7" : mode === "signal" ? "signal SIGTERM" : "running";
       expect(record).toMatchObject({ ok: false, step, browserState: state });
       expect(record.waitMs).toBeGreaterThanOrEqual(0);
+      if (mode === "port") {
+        expect(record.code).toBe("E_TIMEOUT");
+        expect(record.error).toContain("the port file never existed");
+      }
       if (mode === "signal") expect(record.error).toContain("SIGTERM");
       if (mode === "socket") expect(record.spawnToPortMs).toBeGreaterThanOrEqual(0);
       else expect(record.spawnToPortMs).toBeUndefined();
@@ -234,4 +259,38 @@ describe("failed start measurements", () => {
       expect(child.exitCode).toBe(99);
     });
   }
+
+  test("cleanup failures cannot hide a socket failure or stop the remaining cleanup", async () => {
+    const cleanup = [];
+    const child = { once() {}, exitCode: null, signalCode: null };
+    const engine = {
+      makeProfile: tempFolder, startRefusingProxy: () => ({ port: 1, close() { cleanup.push("proxy"); } }),
+      forcedBrowserFlags: () => [], browserEnv: () => ({}), launchBrowser: () => child,
+      watchChild: render.watchChild,
+      waitForBrowser: () => "ws://127.0.0.1:9222/devtools/browser/test",
+      connectCdp() { throw new Error("socket timed out"); },
+      killTree() { cleanup.push("kill"); child.exitCode = 99; throw new Error("kill failed"); },
+      waitForExit() { cleanup.push("exit"); return true; },
+      removeProfile() { cleanup.push("profile"); throw new Error("profile held"); },
+    };
+    const [record] = await runSoak(1, makeBrowserMeasure(engine, { browser: here, stepTimeoutMs: 100, pollMs: 1, removeMs: 1 }));
+    expect(cleanup).toEqual(["kill", "exit", "proxy", "profile"]);
+    expect(record).toMatchObject({ ok: false, step: "socket", browserState: "running", error: "socket timed out", cleanupError: "kill failed; profile held" });
+    expect(record.waitMs).toBeGreaterThanOrEqual(0);
+    expect(record.spawnToPortMs).toBeGreaterThanOrEqual(0);
+    expect(renderSummary(summarize([record]), { label: "test" })).toContain("kill failed; profile held");
+  });
+
+  test("a browser that does not exit after a successful start fails at cleanup", async () => {
+    const engine = {
+      makeProfile: tempFolder, startRefusingProxy: () => ({ port: 1, close() {} }),
+      forcedBrowserFlags: () => [], browserEnv: () => ({}), launchBrowser: () => ({ once() {}, exitCode: null, signalCode: null }),
+      watchChild: render.watchChild,
+      waitForBrowser: () => "ws://127.0.0.1:9222/devtools/browser/test",
+      connectCdp: () => ({ close() {} }), killTree() {}, waitForExit() { return false; }, removeProfile() {},
+    };
+    const [record] = await runSoak(1, makeBrowserMeasure(engine, { browser: here, stepTimeoutMs: 100, pollMs: 1, removeMs: 1 }));
+    expect(record).toMatchObject({ ok: false, step: "cleanup", error: "the browser did not exit" });
+    expect(record.portToSocketMs).toBeGreaterThanOrEqual(0);
+  });
 });

@@ -1,8 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import type { ChildProcess } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { MessageChannel } from "node:worker_threads";
 import { isLaunchRequest, parentLauncher, parentRecordCheck, serveLaunch, waitForExits, type BrowserProcess, type LaunchEvent } from "../../src/browser/launcher.ts";
-import { portTimeoutMessage } from "../../src/browser/render.ts";
+import { portTimeoutMessage, waitForBrowser } from "../../src/browser/render.ts";
 
 /** A parent side on the other end of the channel: it serves each launch request and keeps each started process. */
 function parentSide(): { launch: ReturnType<typeof parentLauncher>; started: ChildProcess[]; close: () => void } {
@@ -80,6 +83,45 @@ describe("parentRecordCheck: the parent answers for the browsers that it started
   });
   test("an id that no child has goes to the fallback", () => {
     expect(parentRecordCheck([child(43, null)], () => undefined)({ pid: 44, image: "chrome.exe" }, "job")).toBeUndefined();
+  });
+});
+
+describe("the last port poll shares the page deadline with the socket", () => {
+  // The file appears at 47,981 ms. A fixed 100 ms sleep from 47,950 wakes after the 48 s deadline.
+  async function poll(delay: number) {
+    const folder = mkdtempSync(join(tmpdir(), "sciengjs-port-"));
+    let time = 47950;
+    let written = false;
+    const clock = {
+      now: () => time,
+      sleep: async (ms: number) => {
+        time += ms + delay;
+        if (time >= 47981 && !written) {
+          writeFileSync(join(folder, "DevToolsActivePort"), "9222\r\n/devtools/browser/test");
+          written = true;
+        }
+      },
+    };
+    try {
+      const state = { browser: "chrome", exited: false, code: null, signal: null };
+      const address = await waitForBrowser(folder, state, 48000, time, undefined, clock);
+      return { address, time };
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }
+
+  test("a port in the final interval still leaves time to connect", async () => {
+    const result = await poll(0);
+    expect(result.address).toBe("ws://127.0.0.1:9222/devtools/browser/test");
+    expect(result.time).toBeLessThan(48000);
+  });
+
+  test("a delayed wake with a valid port reports the spent budget at the port step", async () => {
+    await expect(poll(100)).rejects.toMatchObject({
+      code: "E_TIMEOUT",
+      message: expect.stringContaining("no time left to open the DevTools socket"),
+    });
   });
 });
 

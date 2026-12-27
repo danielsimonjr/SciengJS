@@ -117,6 +117,26 @@ describe("CdpConnection deadlines", () => {
 });
 
 describe("connectCdp", () => {
+  test("no socket starts after the page budget ran out while waiting for the port", async () => {
+    let started = false;
+    const opened = connectCdp("ws://x", Date.now() - 1, () => {
+      started = true;
+      return new FakeSocket();
+    }, () => "the browser is still running");
+    await expect(opened).rejects.toMatchObject({ code: "E_TIMEOUT", message: expect.stringContaining("before the DevTools socket") });
+    expect(started).toBe(false);
+  });
+
+  test("a late open cannot beat the timeout callback on a busy thread", async () => {
+    const socket = new FakeSocket();
+    let now = 47000;
+    const opened = connectCdp("ws://x", 48000, () => socket, undefined, () => now);
+    now = 48002;
+    socket.deliver("open", {});
+    await expect(opened).rejects.toMatchObject({ code: "E_TIMEOUT", message: expect.stringContaining("1000 ms") });
+    expect(socket.closed).toBe(true);
+  });
+
   test("resolves with a connection on open", async () => {
     const socket = new FakeSocket();
     const opened = connectCdp("ws://x", Date.now() + 5000, () => socket);

@@ -9,7 +9,7 @@
 // Each option has an environment variable: SCIENG_BROWSER, SOAK_STARTS, SCIENG_DIST, SOAK_OUT, SOAK_SUMMARY,
 // SOAK_STEP_TIMEOUT_MS, SOAK_POLL_MS and SOAK_LABEL. The built package (bun run build) must exist in the dist folder.
 // Exit codes: 0 every start worked, 1 at least one start failed, 2 the options or the built package are wrong.
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -53,8 +53,13 @@ export function summarize(records) {
     starts: records.length,
     ok: ok.length,
     failed: records.length - ok.length,
+    first: records[0],
+    firstSuccess: ok[0],
     metrics,
-    failures: records.filter((r) => !r.ok).map((r) => ({ index: r.index, step: r.step, error: r.error, spawnToPortMs: r.spawnToPortMs ?? null, waitMs: r.waitMs ?? null, browserState: r.browserState ?? "-" })),
+    failures: records.filter((r) => !r.ok).map((r) => ({
+      index: r.index, step: r.step, error: [r.code, r.error, r.cleanupError && `(cleanup: ${r.cleanupError})`].filter(Boolean).join(" "),
+      spawnToPortMs: r.spawnToPortMs ?? null, waitMs: r.waitMs ?? null, browserState: r.browserState ?? "-",
+    })),
   };
 }
 
@@ -66,10 +71,16 @@ export function renderSummary(summary, meta) {
     `## Browser soak: ${meta.label}`,
     "",
     `${summary.starts} starts, ${summary.ok} worked, ${summary.failed} failed. Times in milliseconds.`,
+  ];
+  if (meta.runtime) lines.push(`Runtime: ${meta.runtime}.${meta.image ? ` Runner image: ${meta.image}.` : ""}`);
+  if (summary.first && !summary.first.ok) lines.push(`First start failed at the ${summary.first.step} step.`);
+  const first = summary.firstSuccess;
+  if (first) lines.push(`First successful start (${first.index}) took ${fixed(first.spawnToPortMs)} ms to the port and ${fixed(first.portToSocketMs)} ms from the port to the socket.`);
+  lines.push(
     "",
     "| step | min | p50 | p90 | p99 | max |",
     "|---|---|---|---|---|---|",
-  ];
+  );
   for (const { key, title } of METRICS) {
     const m = summary.metrics[key];
     lines.push(`| ${title} | ${fixed(m.min)} | ${fixed(m.p50)} | ${fixed(m.p90)} | ${fixed(m.p99)} | ${fixed(m.max)} |`);
@@ -134,8 +145,6 @@ export async function runSoak(starts, measure, onRecord = () => {}) {
   return records;
 }
 
-const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-
 /** A failed step of one start, with the times that exist at that point. */
 function stepError(step, message, times = {}) {
   return Object.assign(new Error(message), { step, times });
@@ -158,12 +167,14 @@ export function makeBrowserMeasure(engine, options) {
   const isWindows = process.platform === "win32";
   return async function measure() {
     const profile = engine.makeProfile();
-    const proxy = await engine.startRefusingProxy();
+    let proxy;
     let child;
     let cdp;
+    let times;
+    let failure;
     try {
+      proxy = await engine.startRefusingProxy();
       const t0 = performance.now();
-      let error;
       try {
         child = await engine.launchBrowser(browser, [...engine.forcedBrowserFlags({ profileDir: profile, proxyPort: proxy.port }), "about:blank"], {
           stdio: "ignore",
@@ -172,61 +183,52 @@ export function makeBrowserMeasure(engine, options) {
           env: engine.browserEnv(profile),
         });
       } catch (err) {
-        throw stepError("spawn", err.message);
+        throw stepError("spawn", err.message, { code: err.code });
       }
-      child.once("error", (err) => {
-        error = err;
-      });
+      const state = engine.watchChild(child, browser);
       // Capture the state here. The cleanup below can change both the exit code and the signal.
-      const browserState = () => child.exitCode !== null ? `exit ${child.exitCode}` : child.signalCode ? `signal ${child.signalCode}` : "running";
+      const browserState = () => state.code !== null ? `exit ${state.code}` : state.signal ? `signal ${state.signal}` : "running";
       const waiting = performance.now();
       let address;
       try {
-        address = await waitForPort(profile, child, () => error, stepTimeoutMs, pollMs);
+        address = await engine.waitForBrowser(profile, state, Date.now() + stepTimeoutMs, Math.round(waiting - t0), pollMs);
       } catch (err) {
-        throw stepError(err.step ?? "port", err.message, { waitMs: performance.now() - waiting, browserState: browserState() });
+        throw stepError(state.error ? "spawn" : "port", err.message, { code: err.code, waitMs: performance.now() - waiting, browserState: browserState() });
       }
       const spawnToPortMs = performance.now() - t0;
       const t1 = performance.now();
       try {
         cdp = await engine.connectCdp(address, Date.now() + stepTimeoutMs);
       } catch (err) {
-        throw stepError("socket", err.message, { spawnToPortMs, waitMs: performance.now() - t1, browserState: browserState() });
+        throw stepError("socket", err.message, { code: err.code, spawnToPortMs, waitMs: performance.now() - t1, browserState: browserState() });
       }
-      return { spawnToPortMs, portToSocketMs: performance.now() - t1 };
-    } finally {
-      cdp?.close();
-      if (child !== undefined) {
-        engine.killTree(child);
-        await engine.waitForExit(child, Date.now() + options.removeMs);
-      }
-      await proxy.close();
-      await engine.removeProfile(profile, options.removeMs);
+      times = { spawnToPortMs, portToSocketMs: performance.now() - t1 };
+    } catch (err) {
+      failure = err;
     }
-  };
-}
 
-/** Polls the port file of the profile. The file holds the port on the first line and the socket path on the second. */
-async function waitForPort(profile, child, spawnError, timeoutMs, pollMs) {
-  const file = join(profile, "DevToolsActivePort");
-  const end = Date.now() + timeoutMs;
-  for (;;) {
-    if (spawnError() !== undefined) throw stepError("spawn", spawnError().message);
-    if (child.exitCode !== null) throw stepError("port", `the browser exited with ${child.exitCode} before it published its port`);
-    if (child.signalCode) throw stepError("port", `the browser stopped with ${child.signalCode} before it published its port`);
-    if (existsSync(file)) {
-      try {
-        const lines = readFileSync(file, "utf8").split(/\r?\n/);
-        const port = Number(lines[0]);
-        if (Number.isInteger(port) && port > 0 && (lines[1] ?? "") !== "") return `ws://127.0.0.1:${port}${lines[1]}`;
-      } catch (err) {
-        // A file that the browser still holds is read again at the next poll.
-        if (!["EBUSY", "EPERM", "ENOENT"].includes(err.code)) throw err;
-      }
+    // A failure of the cleanup must not replace the observations of the failed start.
+    const problems = [];
+    const clean = async (step) => {
+      try { await step(); } catch (err) { problems.push(err.message); }
+    };
+    if (cdp) await clean(() => cdp.close());
+    if (child) {
+      await clean(() => engine.killTree(child));
+      await clean(async () => {
+        if (!(await engine.waitForExit(child, Date.now() + options.removeMs))) throw new Error("the browser did not exit");
+      });
     }
-    if (Date.now() >= end) throw stepError("port", `the browser did not publish its port in ${timeoutMs} ms`);
-    await sleep(pollMs);
-  }
+    if (proxy) await clean(() => proxy.close());
+    await clean(() => engine.removeProfile(profile, options.removeMs));
+    if (problems.length) {
+      const cleanupError = problems.join("; ");
+      if (!failure) throw stepError("cleanup", cleanupError, times);
+      failure.times = { ...failure.times, cleanupError };
+    }
+    if (failure) throw failure;
+    return times;
+  };
 }
 
 /** Runs the command. Returns the exit code. */
@@ -240,10 +242,12 @@ export async function main(argv, env = process.env, deps = {}) {
     if (options.out !== null) writeFileSync(options.out, "");
     const records = await runSoak(options.starts, measure, (record) => {
       if (options.out !== null) appendFileSync(options.out, `${JSON.stringify(record)}\n`);
-      if (!record.ok) console.log(`start ${record.index} failed at the step ${record.step}: ${record.error}`);
+      if (!record.ok) console.log(`Failed browser start: ${JSON.stringify(record)}`);
     });
     const summary = summarize(records);
-    const text = renderSummary(summary, { label: options.label });
+    const runtime = globalThis.Bun ? `bun ${globalThis.Bun.version}` : `node ${process.version}`;
+    const image = [env.ImageOS, env.ImageVersion].filter(Boolean).join(" ");
+    const text = renderSummary(summary, { label: options.label, runtime, image });
     console.log(text);
     if (options.summary !== null) writeFileSync(options.summary, text);
     return summary.failed === 0 ? 0 : 1;
