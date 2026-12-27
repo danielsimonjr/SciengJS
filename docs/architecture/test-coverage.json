@@ -585,6 +585,7 @@
       "test/integration/markdown-pdf.test.ts",
       "test/integration/mermaid-browser-capture.test.ts",
       "test/integration/mesh-viewer.test.ts",
+      "test/scripts/browser-soak.test.mjs",
       "test/unit/browser-capture.test.ts",
       "test/unit/browser-env.test.ts",
       "test/unit/browser-kill-tree.test.ts",
@@ -3768,7 +3769,9 @@
     "test/mutation/run-mutants-policy.test.ts": [],
     "test/mutation/run-mutants.test.ts": [],
     "test/scripts/audit-gate.test.mjs": [],
-    "test/scripts/browser-soak.test.mjs": [],
+    "test/scripts/browser-soak.test.mjs": [
+      "src/browser/render.ts"
+    ],
     "test/scripts/build-changelog.test.mjs": [],
     "test/scripts/check-installed.test.mjs": [],
     "test/scripts/ci-coverage.test.mjs": [],

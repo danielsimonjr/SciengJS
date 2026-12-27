@@ -881,7 +881,13 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `PinnedBytes`, `ScreenshotRequest`, `HtmlPageResult`, `PortWait`, `StepRecord`, `CaptureTimeoutFacts`, `RenderDeps`
 - Types: `HtmlFormat`, `HtmlPageRequest`
-- Functions: `portTimeoutMessage`, `capturePage`, `describeCaptureTimeout`, `encoding`, `waitForExit`, `killTree`, `browserEnv`, `renderHtmlPage`
+- Functions:
+
+  ```text
+  watchChild, portTimeoutMessage, waitForBrowser, capturePage, describeCaptureTimeout, encoding,
+  waitForExit, killTree, browserEnv, renderHtmlPage
+  ```
+
 - Constants: `MAX_BLOCKED_URLS`, `MAX_BLOCKED_URL_CHARS`, `PAGE_URL`, `REMOVE_PEER_INTERFACES`, `RASTER_UNIT_FACTOR`, `RASTER_UNITS_SCRIPT`
 
 ---
@@ -8106,12 +8112,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 1153 |
 | Subsystems | 44 |
-| Total Lines of Code | 163752 |
-| Total Exports | 3371 |
+| Total Lines of Code | 163907 |
+| Total Exports | 3373 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
 | Total Interfaces | 543 |
-| Total Functions | 1257 |
+| Total Functions | 1259 |
 | Total Type Guards | 27 |
 | Total Enums | 0 |
 | Type-only Imports | 438 |

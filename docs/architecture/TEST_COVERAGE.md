@@ -252,7 +252,7 @@ The following 101 source files are not directly imported by any test file:
 | `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `mermaid-embedded-reach.test.ts`, `writers.test.ts`, `browser-profile.test.ts`, `model-limits.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `profile-singleton.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts`, `warning-cap.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
 | `browser/reap.ts` | `browser-lifetime.test.ts`, `mermaid-embedded-reach.test.ts`, `writers.test.ts`, `model-limits.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `reap-job.test.ts`, `warning-cap.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
-| `browser/render.ts` | `browser-render.test.ts`, `ipynb-pdf.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-capture.test.ts`, `browser-env.test.ts`, `browser-kill-tree.test.ts`, `browser-launcher.test.ts`, `browser-wait-exit.test.ts`, `image-formats.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
+| `browser/render.ts` | `browser-render.test.ts`, `ipynb-pdf.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `browser-soak.test.mjs`, `browser-capture.test.ts`, `browser-env.test.ts`, `browser-kill-tree.test.ts`, `browser-launcher.test.ts`, `browser-wait-exit.test.ts`, `image-formats.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts` |
 | `cdf/backend-json.ts` | `cdf-backends.test.ts` |
 | `cdf/compression.ts` | `cdf-nasa.test.ts` |
 | `cdf/figure.ts` | `cdf-figure.test.ts`, `cdf-nasa.test.ts` |
@@ -644,7 +644,7 @@ The following 101 source files are not directly imported by any test file:
 | `mutation/run-mutants-policy.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
 | `scripts/audit-gate.test.mjs` | 0 files |
-| `scripts/browser-soak.test.mjs` | 0 files |
+| `scripts/browser-soak.test.mjs` | 1 files |
 | `scripts/build-changelog.test.mjs` | 0 files |
 | `scripts/check-installed.test.mjs` | 0 files |
 | `scripts/ci-coverage.test.mjs` | 0 files |

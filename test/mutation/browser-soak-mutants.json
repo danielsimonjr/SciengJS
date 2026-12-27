@@ -15,6 +15,13 @@
     { "id": "bs-13", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "return summary.failed === 0 ? 0 : 1;", "replacement": "return 0;", "equivalent": null },
     { "id": "bs-14", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (!existsSync(options.browser))", "replacement": "if (false)", "equivalent": null },
     { "id": "bs-15", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "starts: 200,", "replacement": "starts: 20,", "equivalent": null },
-    { "id": "bs-16", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (!record.ok) console.log(", "replacement": "if (false) console.log(", "equivalent": "The line only prints a failed start to the log. The record and the summary hold the same text, and a test does not read the log." }
+    { "id": "bs-16", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (!record.ok) console.log(", "replacement": "if (false) console.log(", "equivalent": "The line only prints a failed start to the log. The record and the summary hold the same text, and a test does not read the log." },
+    { "id": "bs-17", "file": "src/browser/render.ts", "test": "test/unit/browser-launcher.test.ts", "original": "Math.min(pollMs, Math.ceil(left / 10))", "replacement": "pollMs", "equivalent": null },
+    { "id": "bs-18", "file": "src/browser/render.ts", "test": "test/unit/browser-launcher.test.ts", "original": "if (left <= 0) {\n      if (address !== undefined)", "replacement": "if (left <= 0 && !address) {\n      if (address !== undefined)", "equivalent": null },
+    { "id": "bs-19", "file": "src/browser/cdp.ts", "test": "test/unit/browser-cdp.test.ts", "original": "if (budget <= 0) {", "replacement": "if (false) {", "equivalent": null },
+    { "id": "bs-20", "file": "src/browser/cdp.ts", "test": "test/unit/browser-cdp.test.ts", "original": "if (now() >= deadline) timeout();", "replacement": "if (false) timeout();", "equivalent": null },
+    { "id": "bs-21", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "firstSuccess: ok[0],", "replacement": "firstSuccess: records[0],", "equivalent": null },
+    { "id": "bs-22", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "failure.times = { ...failure.times, cleanupError };", "replacement": "failure.times = { cleanupError };", "equivalent": null },
+    { "id": "bs-23", "file": "scripts/browser-soak.mjs", "test": "test/scripts/browser-soak.test.mjs", "original": "if (!(await engine.waitForExit(child, Date.now() + options.removeMs)))", "replacement": "if (false)", "equivalent": null }
   ]
 }

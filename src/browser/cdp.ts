@@ -194,8 +194,14 @@ export function connectCdp(
   deadline: number,
   makeSocket: (address: string) => CdpSocket = runtimeSocket,
   context?: () => string,
+  now = Date.now,
 ): Promise<CdpConnection> {
-  const started = Date.now();
+  const started = now();
+  const budget = deadline - started;
+  const more = (): string => context === undefined ? "" : `; ${context()}`;
+  if (budget <= 0) {
+    return Promise.reject(new RenderError("E_TIMEOUT", `the deadline passed before the DevTools socket could start${more()}`));
+  }
   const socket = makeSocket(address);
   return new Promise<CdpConnection>((resolve, reject) => {
     let settled = false;
@@ -205,15 +211,20 @@ export function connectCdp(
       clearTimeout(timer);
       fn();
     };
-    const timer = startTimer(() => {
+    const timeout = (): void => {
       settle(() => {
+        const elapsed = now() - started;
         socket.close();
-        const waited = ((Date.now() - started) / 1000).toFixed(1);
-        const more = context === undefined ? "" : `; ${context()}`;
-        reject(new RenderError("E_TIMEOUT", `the DevTools socket ${address} did not open in time: it waited ${waited} s${more}`));
+        const waited = (elapsed / 1000).toFixed(1);
+        reject(new RenderError("E_TIMEOUT", `the DevTools socket ${address} did not open in time: it waited ${waited} s; elapsed ${elapsed} ms, budget ${budget} ms${more()}`));
       });
-    }, Math.max(0, Math.ceil(deadline - Date.now())));
-    socket.addEventListener("open", () => settle(() => resolve(new CdpConnection(socket))));
+    };
+    const timer = startTimer(timeout, Math.max(0, Math.ceil(deadline - now())));
+    // A busy event loop can deliver the open event before an overdue timer.
+    socket.addEventListener("open", () => {
+      if (now() >= deadline) timeout();
+      else settle(() => resolve(new CdpConnection(socket)));
+    });
     const fail = (): void => settle(() => reject(new RenderError("E_STAGE_MISSING", `cannot open the DevTools socket ${address}`)));
     socket.addEventListener("error", fail);
     socket.addEventListener("close", fail);

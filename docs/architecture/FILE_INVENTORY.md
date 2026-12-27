@@ -44,7 +44,7 @@ This report lists each source file that the map census finds, with a disposition
 
 | File | Package | Area | Disposition | Lines |
 | --- | --- | --- | --- | --: |
-| `scripts/browser-soak.mjs` | (root) | tools | tool | 259 |
+| `scripts/browser-soak.mjs` | (root) | tools | tool | 263 |
 | `scripts/build-changelog.mjs` | (root) | tools | tool | 220 |
 | `scripts/check-audit.mjs` | (root) | tools | tool | 150 |
 | `scripts/check-installed.mjs` | (root) | tools | tool | 158 |
@@ -69,7 +69,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 17 |
 | `src/browser/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 27 |
 | `src/browser/backend-svg-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 75 |
-| `src/browser/cdp.ts` | @danielsimonjr/sciengjs | src | build-entry | 221 |
+| `src/browser/cdp.ts` | @danielsimonjr/sciengjs | src | build-entry | 232 |
 | `src/browser/element.ts` | @danielsimonjr/sciengjs | src | build-entry | 95 |
 | `src/browser/flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 51 |
 | `src/browser/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 5 |
@@ -81,7 +81,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/browser/profile.ts` | @danielsimonjr/sciengjs | src | build-entry | 167 |
 | `src/browser/proxy.ts` | @danielsimonjr/sciengjs | src | build-entry | 77 |
 | `src/browser/reap.ts` | @danielsimonjr/sciengjs | src | build-entry | 139 |
-| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 1017 |
+| `src/browser/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 1036 |
 | `src/cdf/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 18 |
 | `src/cdf/compression.ts` | @danielsimonjr/sciengjs | src | build-entry | 166 |
 | `src/cdf/figure.ts` | @danielsimonjr/sciengjs | src | build-entry | 228 |
@@ -662,7 +662,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/node/worker-execargv.node.mjs` | (root) | tests | test | 33 |
 | `test/node/worker.node.mjs` | (root) | tests | test | 45 |
 | `test/scripts/audit-gate.test.mjs` | (root) | tests | test | 157 |
-| `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 237 |
+| `test/scripts/browser-soak.test.mjs` | (root) | tests | test | 296 |
 | `test/scripts/build-changelog.test.mjs` | (root) | tests | test | 423 |
 | `test/scripts/check-installed.test.mjs` | (root) | tests | test | 133 |
 | `test/scripts/ci-coverage.test.mjs` | (root) | tests | test | 112 |
@@ -787,13 +787,13 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/bpmn-svg.test.ts` | (root) | tests | test | 256 |
 | `test/unit/bpmn-xml.test.ts` | (root) | tests | test | 555 |
 | `test/unit/browser-capture.test.ts` | (root) | tests | test | 181 |
-| `test/unit/browser-cdp.test.ts` | (root) | tests | test | 157 |
+| `test/unit/browser-cdp.test.ts` | (root) | tests | test | 177 |
 | `test/unit/browser-element.test.ts` | (root) | tests | test | 144 |
 | `test/unit/browser-env.test.ts` | (root) | tests | test | 13 |
 | `test/unit/browser-flags.test.ts` | (root) | tests | test | 62 |
 | `test/unit/browser-input.test.ts` | (root) | tests | test | 124 |
 | `test/unit/browser-kill-tree.test.ts` | (root) | tests | test | 28 |
-| `test/unit/browser-launcher.test.ts` | (root) | tests | test | 97 |
+| `test/unit/browser-launcher.test.ts` | (root) | tests | test | 139 |
 | `test/unit/browser-page.test.ts` | (root) | tests | test | 47 |
 | `test/unit/browser-pdf-pairs.test.ts` | (root) | tests | test | 33 |
 | `test/unit/browser-pinned.test.ts` | (root) | tests | test | 99 |

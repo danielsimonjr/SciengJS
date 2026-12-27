@@ -143,9 +143,11 @@
       "spawnHere",
       "startRefusingProxy",
       "svgPageHtml",
+      "waitForBrowser",
       "waitForExit",
       "waitForExits",
-      "waitForGroupsGone"
+      "waitForGroupsGone",
+      "watchChild"
     ],
     "cdf": [
       "CDF_TIMES",

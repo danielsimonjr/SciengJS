@@ -150,9 +150,9 @@ interface LaunchState {
   signal: NodeJS.Signals | null;
 }
 
-
-function watchChild(child: BrowserProcess, browser: string): LaunchState {
-  const state: LaunchState = { browser, exited: false, code: null, signal: null };
+/** Tracks a browser for the render and the start soak. */
+export function watchChild(child: BrowserProcess, browser: string): LaunchState {
+  const state: LaunchState = { browser, exited: hasExited(child), code: child.exitCode, signal: child.signalCode };
   child.once("error", (err) => {
     state.error = err;
   });
@@ -199,9 +199,16 @@ function profileEntries(profile: string): string[] {
 }
 
 /** Waits for the DevTools port file. Returns the WebSocket address of the browser. `launchMs` is the launch delay for the message. */
-async function waitForBrowser(profile: string, state: LaunchState, deadline: number, launchMs: number): Promise<string> {
+export async function waitForBrowser(
+  profile: string,
+  state: LaunchState,
+  deadline: number,
+  launchMs: number,
+  pollMs = POLL_MS,
+  clock = { now: Date.now, sleep },
+): Promise<string> {
   const file = join(profile, PORT_FILE);
-  const started = Date.now();
+  const started = clock.now();
   let fileSeen = false;
   let readError: string | undefined;
   for (;;) {
@@ -214,25 +221,37 @@ async function waitForBrowser(profile: string, state: LaunchState, deadline: num
         `the browser exited with ${state.code ?? state.signal} before it published its DevTools port`,
       );
     }
+    let address: string | undefined;
     if (existsSync(file)) {
       fileSeen = true;
       try {
         const lines = readFileSync(file, "utf8").split(/\r?\n/);
         const port = Number(lines[0]);
         if (Number.isInteger(port) && port > 0 && (lines[1] ?? "") !== "") {
-          return `ws://127.0.0.1:${port}${lines[1]}`;
+          address = `ws://127.0.0.1:${port}${lines[1]}`;
         }
       } catch (err) {
         readError = (err as NodeJS.ErrnoException).code ?? "";
         if (!HELD_READ_CODES.has(readError)) throw err;
       }
     }
-    if (Date.now() >= deadline) {
-      const wait: PortWait = { launchMs, waitedMs: Date.now() - started, fileSeen, running: !state.exited, entries: profileEntries(profile) };
+    // A late wake or a slow read can consume the rest of the page budget, even with a valid file.
+    const now = clock.now();
+    const left = deadline - now;
+    if (left <= 0) {
+      if (address !== undefined) {
+        throw new RenderError("E_TIMEOUT",
+          `the DevTools port was read with no time left to open the DevTools socket: launch delay ${launchMs} ms, ` +
+          `port wait ${now - started} ms, ${-left} ms past the deadline, the browser is still running`,
+        );
+      }
+      const wait: PortWait = { launchMs, waitedMs: now - started, fileSeen, running: !state.exited, entries: profileEntries(profile) };
       if (readError !== undefined) wait.readError = readError;
       throw new RenderError("E_TIMEOUT", portTimeoutMessage(wait));
     }
-    await sleep(POLL_MS);
+    if (address !== undefined) return address;
+    // Keep the normal interval for a cold start. Spend at most a tenth of the time left on one sleep.
+    await clock.sleep(Math.min(pollMs, Math.ceil(left / 10)));
   }
 }
 
@@ -936,16 +955,16 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
     }
     state = watchChild(child, req.browser);
     const launched = Date.now();
-    const address = await waitForBrowser(profile, state, deadline, launched - (deadline - pageBudgetMs));
+    const launchMs = launched - (deadline - pageBudgetMs);
+    const address = await waitForBrowser(profile, state, deadline, launchMs);
     const portMs = Date.now() - launched;
     const portSeconds = (portMs / 1000).toFixed(1);
     const launch = state;
     const browserState = (): string => (launch.exited ? `exited with ${launch.code ?? launch.signal}` : "is still running");
     const connecting = Date.now();
-    cdp = await connectCdp(address, deadline, undefined, () => {
-      const browser = launch.exited ? `exited with ${launch.code ?? launch.signal}` : "is still running";
-      return `the browser published its port ${portSeconds} s after the launch, and the browser ${browser}`;
-    });
+    cdp = await connectCdp(address, deadline, undefined, () =>
+      `the launch took ${launchMs} ms, the browser published its port ${portSeconds} s after the launch, and the browser ${browserState()}`,
+    );
     const socketSeconds = ((Date.now() - connecting) / 1000).toFixed(1);
     cdp.setDeadline(deadline);
     result = await capturePage(

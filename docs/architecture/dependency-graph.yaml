@@ -4,7 +4,7 @@ metadata:
   language: typescript
   totalFiles: 1153
   totalModules: 3
-  totalExports: 3371
+  totalExports: 3373
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -1560,8 +1560,10 @@ modules:
         - ScreenshotRequest
         - HtmlPageRequest
         - HtmlPageResult
+        - watchChild
         - PortWait
         - portTimeoutMessage
+        - waitForBrowser
         - REMOVE_PEER_INTERFACES
         - capturePage
         - StepRecord
@@ -18972,6 +18974,10 @@ modules:
             - runSoak
             - summarize
           typeOnly: false
+        - file: src/browser/render.ts
+          imports:
+            - '*'
+          typeOnly: false
         - file: test/support/workflow-policy.mjs
           imports:
             - stepsOf
@@ -21139,6 +21145,9 @@ modules:
         - bun:test
       nodeDependencies:
         - node:child_process
+        - node:fs
+        - node:os
+        - node:path
         - node:worker_threads
       internalDependencies:
         - file: src/browser/launcher.ts
@@ -21154,6 +21163,7 @@ modules:
         - file: src/browser/render.ts
           imports:
             - portTimeoutMessage
+            - waitForBrowser
           typeOnly: false
       exports: []
     test/unit/browser-page.test.ts:
@@ -31341,8 +31351,8 @@ statistics:
   totalTypeScriptFiles: 1153
   totalSourceFiles: 1153
   totalModules: 3
-  totalLinesOfCode: 163752
-  totalExports: 3371
+  totalLinesOfCode: 163907
+  totalExports: 3373
   entryRoots: 406
   reachableFiles: 407
   dormantFiles: 19
@@ -31352,7 +31362,7 @@ statistics:
   typeOnlyCircularDeps: 11
   totalTypeOnlyImports: 438
   noImporterFileCount: 15
-  unusedExportsCount: 157
+  unusedExportsCount: 149
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 7
@@ -31360,7 +31370,7 @@ statistics:
   typeOnlyFilesInCycles: 19
   totalClasses: 20
   totalInterfaces: 543
-  totalFunctions: 1257
+  totalFunctions: 1259
   totalTypeGuards: 27
   totalEnums: 0
   totalConstants: 551

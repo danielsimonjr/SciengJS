@@ -26,7 +26,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 259
+      "loc": 263
     },
     {
       "file": "scripts/build-changelog.mjs",
@@ -201,7 +201,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 221
+      "loc": 232
     },
     {
       "file": "src/browser/element.ts",
@@ -285,7 +285,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1017
+      "loc": 1036
     },
     {
       "file": "src/cdf/backend-json.ts",
@@ -4352,7 +4352,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 237
+      "loc": 296
     },
     {
       "file": "test/scripts/build-changelog.test.mjs",
@@ -5227,7 +5227,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 157
+      "loc": 177
     },
     {
       "file": "test/unit/browser-element.test.ts",
@@ -5269,7 +5269,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 97
+      "loc": 139
     },
     {
       "file": "test/unit/browser-page.test.ts",
