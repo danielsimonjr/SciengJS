@@ -25,7 +25,7 @@ CMAKE
 # This legacy reader predates C++17 and CMake 4.
 cmake -S src -B build -DU3D_SHARED=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=11 \
-  -DCMAKE_CXX_FLAGS_RELEASE='-O1 -DNDEBUG' \
+  -DCMAKE_CXX_FLAGS_RELEASE='-O1 -g1 -DNDEBUG' \
   -DCMAKE_CXX_FLAGS='-fpermissive -Wno-narrowing -include cstdint -include cstring -include climits -include cstdlib -include cstdio -include cmath'
 if ! cmake --build build --parallel 3 --target check-u3d >build.log 2>&1; then
   grep -i -C2 'error:' build.log | head -80 || true
@@ -39,7 +39,10 @@ export U3D_LIBDIR="$PWD" LD_LIBRARY_PATH="$PWD${LD_LIBRARY_PATH:+:$LD_LIBRARY_PA
 # same USDC packed into USDZ and must also produce byte-identical output.
 while read -r name parts triangles; do
   echo "Reading $name.u3d"
-  ./check-u3d "$files/$name.u3d" "$name" "$parts" "$triangles"
+  stdbuf -o0 ./check-u3d "$files/$name.u3d" "$name" "$parts" "$triangles" || {
+    gdb -batch -ex run -ex bt --args ./check-u3d "$files/$name.u3d" "$name" "$parts" "$triangles"
+    exit 1
+  }
 done <<'FIXTURES'
 cad 1 144
 step 2 292
