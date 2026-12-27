@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1084,
+    "totalFiles": 1085,
     "totalModules": 3,
     "totalExports": 3248
   },
@@ -24311,6 +24311,16 @@
         ],
         "exports": []
       },
+      "test/model/snapshot-app.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [],
+        "exports": []
+      },
       "test/model/vectors.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -44189,10 +44199,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1084,
-    "totalSourceFiles": 1084,
+    "totalTypeScriptFiles": 1085,
+    "totalSourceFiles": 1085,
     "totalModules": 3,
-    "totalLinesOfCode": 157300,
+    "totalLinesOfCode": 157384,
     "totalExports": 3248,
     "entryRoots": 405,
     "reachableFiles": 406,

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 424,
-    "totalTestFiles": 446,
+    "totalTestFiles": 447,
     "testedCount": 323,
     "untestedCount": 101,
     "coveragePercent": "76.2",
@@ -3602,6 +3602,7 @@
       "src/model/reader.ts",
       "src/model/expand.ts"
     ],
+    "test/model/snapshot-app.test.ts": [],
     "test/model/vectors.test.ts": [
       "src/model/digest.ts",
       "src/model/expand.ts",

@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1084
+**Total files**: 1085
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 406 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 19 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 610 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 611 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1084** | |
+| **Total** | **1085** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 425 |
-| `tests` | 610 |
+| `tests` | 611 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 678 |
+| `(root)` | 679 |
 | `@danielsimonjr/sciengjs` | 406 |
 
 ## All files
@@ -559,6 +559,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/manifest.test.ts` | (root) | tests | test | 49 |
 | `test/model/manifest.ts` | (root) | tests | test | 59 |
 | `test/model/reader.test.ts` | (root) | tests | test | 136 |
+| `test/model/snapshot-app.test.ts` | (root) | tests | test | 84 |
 | `test/model/vectors.test.ts` | (root) | tests | test | 46 |
 | `test/mutation/run-mutants-policy.test.ts` | (root) | tests | test | 210 |
 | `test/mutation/run-mutants.mjs` | (root) | tests | test | 409 |

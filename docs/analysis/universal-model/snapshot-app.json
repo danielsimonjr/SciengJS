@@ -1,0 +1,151 @@
+{
+  "status": "design_only",
+  "enabled": false,
+  "policy_revision": "sciengjs-p1-review-1",
+  "repository": {
+    "id": 1441516516,
+    "full_name": "danielsimonjr/SciengJS",
+    "owner_id": 1813231,
+    "ref": "refs/heads/main"
+  },
+  "target": {
+    "ref": "refs/tags/model-snapshot-p1",
+    "prior_snapshot_count": 0,
+    "allow_update": false,
+    "allow_delete": false,
+    "other_phases": false
+  },
+  "oidc": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "audience": "urn:sciengjs:1441516516:snapshot:p1",
+    "exact_subject": null,
+    "workflow_ref": "danielsimonjr/SciengJS/.github/workflows/model-snapshot.yml@refs/heads/main",
+    "event_name": "workflow_dispatch",
+    "ref_type": "branch",
+    "runner_environment": "github-hosted",
+    "environment": "model-snapshot",
+    "run_attempt": "1"
+  },
+  "deployment": {
+    "app_id": null,
+    "installation_id": null,
+    "workflow_id": null,
+    "approved_publisher_workflow_sha256": null,
+    "approved_ci_workflow_sha256": null,
+    "environment_id": null,
+    "dispatcher_id": null,
+    "owner_reviewer_id": 1813231,
+    "approved_ruleset_ids": null,
+    "approved_policy_sha256": null
+  },
+  "permissions": {
+    "contents": "write",
+    "actions": "read",
+    "metadata": "read"
+  },
+  "ci": {
+    "workflow_id": 403948121,
+    "path": ".github/workflows/ci.yml",
+    "event": "push",
+    "require_all_success": [
+      "Architecture docs",
+      "Model history",
+      "browser gates (macos-latest, bun)",
+      "browser gates (macos-latest, node)",
+      "browser gates (ubuntu-latest, bun)",
+      "browser gates (ubuntu-latest, node)",
+      "browser gates (windows-latest, bun)",
+      "browser gates (windows-latest, node)",
+      "built package smoke test (macos-latest)",
+      "built package smoke test (ubuntu-latest)",
+      "built package smoke test (windows-latest)",
+      "built package under Node 24",
+      "bun test (macos-latest)",
+      "bun test (ubuntu-latest)",
+      "bun test (windows-latest)"
+    ],
+    "pr_only": [
+      "change fragment",
+      "prose of todo.md"
+    ]
+  },
+  "unapproved_ruleset_templates": [
+    {
+      "name": "P1 creation only",
+      "target": "tag",
+      "enforcement": "disabled",
+      "conditions": {
+        "ref_name": {
+          "include": [
+            "refs/tags/model-snapshot-p1"
+          ],
+          "exclude": []
+        }
+      },
+      "rules": [
+        {
+          "type": "creation"
+        }
+      ],
+      "bypass_actors": [
+        {
+          "actor_type": "Integration",
+          "actor_id": "<APP_ID>",
+          "bypass_mode": "always"
+        }
+      ]
+    },
+    {
+      "name": "All other snapshot creation",
+      "target": "tag",
+      "enforcement": "disabled",
+      "conditions": {
+        "ref_name": {
+          "include": [
+            "refs/tags/model-snapshot-*",
+            "refs/tags/model-snapshot-*/**/*"
+          ],
+          "exclude": [
+            "refs/tags/model-snapshot-p1"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "creation"
+        }
+      ],
+      "bypass_actors": []
+    },
+    {
+      "name": "Snapshot immutability",
+      "target": "tag",
+      "enforcement": "disabled",
+      "conditions": {
+        "ref_name": {
+          "include": [
+            "refs/tags/model-snapshot-*",
+            "refs/tags/model-snapshot-*/**/*"
+          ],
+          "exclude": []
+        }
+      },
+      "rules": [
+        {
+          "type": "update"
+        },
+        {
+          "type": "deletion"
+        }
+      ],
+      "bypass_actors": []
+    }
+  ],
+  "reference_only": {
+    "commit": "ade5c49d7a3051e183888c63778e652fa9c75d01",
+    "preflight_only_sha256": "f915d9802dc5fb2109243f15305f42a1d2d949be15d466dd218b551d9786ded5",
+    "ci_sha256": "feedd3bf61fc742288e3fbb9ef44d16822308a85b7a96f35a1b237c4fec6a653",
+    "push_run_id": 52034004214,
+    "contract_sha256": "dd3dd8555b7f7071ca9c3d17ee1a20dfb3e35b7894ffabc4b88f7754806cb61a"
+  }
+}

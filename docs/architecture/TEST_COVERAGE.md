@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 424 |
-| Total Test Files | 446 |
+| Total Test Files | 447 |
 | Source Files with Tests | 323 |
 | Source Files without Tests | 101 |
 | Coverage (raw, direct-import) | **76.2%** |
@@ -610,6 +610,7 @@ The following 101 source files are not directly imported by any test file:
 | `model/large-keys.test.ts` | 3 files |
 | `model/manifest.test.ts` | 1 files |
 | `model/reader.test.ts` | 2 files |
+| `model/snapshot-app.test.ts` | 0 files |
 | `model/vectors.test.ts` | 4 files |
 | `mutation/run-mutants-policy.test.ts` | 0 files |
 | `mutation/run-mutants.test.ts` | 0 files |
