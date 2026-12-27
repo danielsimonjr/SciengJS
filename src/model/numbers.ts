@@ -10,7 +10,7 @@ const RANGES = {
 } as const;
 
 function invalid(): never {
-  throw new RenderError("E_INPUT", "invalid typed number");
+  throw Object.assign(new RenderError("E_INPUT", "invalid typed number"), { rule: "array-range" });
 }
 
 function float32(value: number): number {

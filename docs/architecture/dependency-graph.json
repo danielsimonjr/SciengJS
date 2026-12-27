@@ -23844,7 +23844,9 @@
           {
             "file": "src/model/reader.ts",
             "imports": [
-              "readModel"
+              "readModel",
+              "readModelAndDigest",
+              "readModelContainer"
             ],
             "typeOnly": false
           },
@@ -24893,7 +24895,8 @@
           {
             "file": "test/model/fit2/fixtures.ts",
             "imports": [
-              "fixture"
+              "fixture",
+              "inventory"
             ],
             "typeOnly": false
           },
@@ -26921,7 +26924,8 @@
           {
             "file": "src/model/reader.ts",
             "imports": [
-              "readModel"
+              "readModel",
+              "Element"
             ],
             "typeOnly": false
           },
@@ -27476,6 +27480,13 @@
             "file": "src/graph/dot.ts",
             "imports": [
               "modelDotToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/fits/render.ts",
+            "imports": [
+              "renderFitsPng"
             ],
             "typeOnly": false
           },
@@ -40682,7 +40693,22 @@
           {
             "file": "src/types.ts",
             "imports": [
+              "INPUT_TYPES",
               "OUTPUT_FORMATS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/registry.ts",
+            "imports": [
+              "DEFAULT_REGISTRY"
             ],
             "typeOnly": false
           }
@@ -47493,7 +47519,7 @@
     "totalTypeScriptFiles": 1151,
     "totalSourceFiles": 1151,
     "totalModules": 3,
-    "totalLinesOfCode": 163320,
+    "totalLinesOfCode": 163493,
     "totalExports": 3361,
     "entryRoots": 405,
     "reachableFiles": 406,

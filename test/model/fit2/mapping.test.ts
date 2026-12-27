@@ -3,13 +3,18 @@ import { expect, test } from "bun:test";
 import { readModel } from "../../../src/model/reader.ts";
 import { encode, decode } from "./mapping.ts";
 import { account, scan } from "./audit.ts";
-import { fixture } from "./fixtures.ts";
+import { fixture, inventory } from "./fixtures.ts";
 import { structures } from "./structures.ts";
 import { geometry } from "./geometry.ts";
 import { science } from "./science.ts";
 
-const readers = { ...structures, ...geometry, ...science, ...documents };
-for (const [type, reader] of Object.entries(readers)) {
+// Keep duplicate names visible. A spread can silently replace the reader from another group.
+const readers = [structures, geometry, science, documents].flatMap(group => Object.entries(group));
+test("each fixture belongs to exactly one reader group", () => {
+  expect(readers.map(([type]) => type).sort()).toEqual([...inventory.keys()].sort());
+});
+
+for (const [type, reader] of readers) {
   test(type + " keeps the native values and their places in a checked P1 model", async () => {
     const bytes = fixture(type);
     const native = await reader(bytes);

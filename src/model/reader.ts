@@ -71,15 +71,15 @@ const extras: Record<string,string[]> = {
   "core:embed":header, "core:use":["transform","repeat"], "core:table":["recordChunks"],
 };
 
-function version(v: Fields, current = "0.1"): void {
-  if (!validVersion(v.version) || !validVersion(v.minVersion)) invalid("invalid version");
+function version(v: Fields, item: string, current = "0.1"): void {
+  if (!validVersion(v.version) || !validVersion(v.minVersion)) invalid("invalid version", "version");
   const [a,b] = v.version.split(".").map(Number);
   const [c,d] = v.minVersion.split(".").map(Number);
-  if (c > a || (c === a && d > b)) invalid("minimum version exceeds version");
-  if (a === 0 && v.minVersion !== v.version) invalid("first-period minimum differs from version");
-  if (v.version !== current) unsupported("expected version " + current);
+  if (c > a || (c === a && d > b)) invalid("minimum version exceeds version", "period");
+  if (a === 0 && v.minVersion !== v.version) invalid("first-period minimum differs from version", "period");
+  if (v.version !== current) unsupported(item + " version " + v.version + ", expected " + current, "version");
   for (const feature of list(v.mustUnderstand,true)) {
-    if (text(feature) !== "core:tick.unit") unsupported("unknown required feature");
+    if (text(feature) !== "core:tick.unit") unsupported("unknown required feature", "feature");
   }
 }
 
@@ -91,21 +91,22 @@ function binding(name: string, scope: Scope): [Vocabulary | undefined,string] {
 }
 
 function makeScope(doc: Fields, registry: Record<string,Vocabulary>, limits: ModelLimits, parent?: Scope): Scope {
-  if (!parent) fields(doc,header);
-  version(fields(doc.scieng,["version","minVersion","mustUnderstand"]));
+  // Fields introduced by a newer writer must not hide a version refusal.
+  const scieng = fields(doc.scieng);
+  version(scieng,"core");
   const entries = doc.vocabularies === undefined ? [] : Object.entries(fields(doc.vocabularies));
   if (entries.length > limits.maxVocabularies) throw limitError("maxVocabularies","too many vocabularies");
   const bindings = new Map<string,Vocabulary|undefined>([["core",CORE]]);
   let units: ReadonlySet<string> | undefined;
   for (const [prefix,raw] of entries) {
-    if (!validPrefix(prefix) || prefix === "core") invalid("invalid vocabulary prefix");
-    const v = fields(raw,["id","version","minVersion","required","mustUnderstand"]);
+    if (!validPrefix(prefix) || prefix === "core") invalid("invalid vocabulary prefix", "invalid-prefix");
+    const v = fields(raw);
     const id = text(v.id);
     if (!/^[!-~]{1,256}$/.test(id) || id === "core" || (own(BASE,prefix) && prefix !== id) ||
       typeof v.required !== "boolean" || !validVersion(v.version) || !validVersion(v.minVersion)) invalid("invalid vocabulary binding");
     const def = own(BASE,id) ?? own(registry,id);
     if (!def && v.required) unsupported("unknown required vocabulary");
-    if (def) version(v, def.version);
+    if (def) version(v, def.name, def.version);
     const table = def === BASE.unit ? UNITS : def?.units;
     if (table) {
       if (units && units !== table) invalid("ambiguous unit table");
@@ -113,6 +114,9 @@ function makeScope(doc: Fields, registry: Record<string,Vocabulary>, limits: Mod
     }
     bindings.set(prefix,def);
   }
+  if (!parent) fields(doc,header);
+  fields(scieng,["version","minVersion","mustUnderstand"]);
+  for (const [,raw] of entries) fields(raw,["id","version","minVersion","required","mustUnderstand"]);
   if (doc.positionEncoding !== undefined && !["utf8","utf16","bytes"].includes(text(doc.positionEncoding))) invalid("position encoding");
   if (doc.source !== undefined || parent) {
     const src = fields(doc.source,parent ? ["type","bytes","text","range"] : ["type","bytes"]);
@@ -146,14 +150,14 @@ function resolve(entry: Entry, ref: unknown): Entry {
     for (let steps=count(ref.up,1);steps;steps--) scope = scope.parent ?? invalid("reference leaves the document");
     id = ref.id;
   }
-  if (!validId(id)) invalid("invalid reference");
+  if (!validId(id)) invalid("invalid reference", "invalid-ref");
   const target = scope.ids.get(id);
-  if (!target || (scope === entry.scope ? target.level !== entry.level : target.level !== scope.doc)) invalid("missing or cross-level target");
+  if (!target || (scope === entry.scope ? target.level !== entry.level : target.level !== scope.doc)) invalid("missing or cross-level target", "missing-reference");
   return target;
 }
 
 function checkValue(value: unknown, spec: string | undefined, axes: Axes, limits: ModelLimits, binary: boolean, scope: Scope): void {
-  if (!spec) invalid("undeclared property");
+  if (!spec) invalid("undeclared property", "closed-property");
   for (const branch of spec.split("|")) {
     const [type,tag] = branch.split(":");
     if ((type === "text" && typeof value === "string") || (type === "number" && Number.isFinite(value)) ||
@@ -169,7 +173,7 @@ function checkValue(value: unknown, spec: string | undefined, axes: Axes, limits
     }
     if (type === "quantity" && typeof value.unit === "string" && Number.isFinite(value.value)) {
       fields(value,["value","unit"]);
-      if (!scope.units?.has(value.unit) || (tag && value.unit !== tag)) invalid("unexpected unit");
+      if (!scope.units?.has(value.unit) || (tag && value.unit !== tag)) invalid("unexpected unit", "unit-override");
       return;
     }
     if (type === "array" && value.dtype !== undefined && (!tag || value.dtype === tag)) {
@@ -177,24 +181,29 @@ function checkValue(value: unknown, spec: string | undefined, axes: Axes, limits
       return checkArray(value,axes,limits,binary,scope.units);
     }
   }
-  invalid("property type mismatch");
+  invalid("property type mismatch", "property-type");
 }
 
 function checkLinks(entry: Entry, checked: Checked, warn: (message:string)=>void): void {
   const {node,kind,type,scope} = entry;
   // Check forward references after the walk has collected the root views of this scope.
   for (const level of node.levels ?? []) {
-    if (level.view !== undefined && !scope.views.has(level.view)) invalid("missing root view");
+    if (level.view !== undefined && !scope.views.has(level.view)) {
+      const target = scope.ids.get(level.view);
+      if (!target) invalid("missing root view", "missing-view");
+      if (target.type !== "core:view") invalid("target is not a view", "non-view-target");
+      invalid("view is not a direct child of the root", "nested-view");
+    }
   }
   const roles = kind?.relation?.roles;
-  if (roles && node.ends === undefined) invalid("missing ends");
+  if (roles && node.ends === undefined) invalid("missing ends", "missing-ends");
   if (!roles && node.ends !== undefined) invalid("unexpected ends");
   const counts = new Map<string,number>();
   const ends = list(node.ends,true);
   if (ends.length > checked.limits.maxEnds) throw limitError("maxEnds","too many relation ends");
   for (const raw of ends) {
     const end = fields(raw,["ref","role","port","props","path"]);
-    if (!validFixedName(end.role) || !roles?.includes(end.role)) invalid("unknown end role");
+    if (!validFixedName(end.role) || !roles?.includes(end.role)) invalid("unknown end role", "invalid-role");
     counts.set(end.role,(counts.get(end.role) ?? 0)+1);
     const target = resolve(entry,end.ref);
     if (end.port !== undefined) {
@@ -206,7 +215,8 @@ function checkLinks(entry: Entry, checked: Checked, warn: (message:string)=>void
     if (path.length > checked.limits.maxUseDepth) throw limitError("maxUseDepth","end path too long");
     let next = target;
     for (let i = path.length-1; i >= 0; --i) {
-      const hop = resolve(entry,text(path[i]));
+      if (!validId(path[i])) invalid("invalid path id", "invalid-id");
+      const hop = resolve(entry,path[i]);
       const destination = hop.type === "core:use" ? hop.node.ends?.[0]?.ref :
         (["typing","inherits"].filter(key=>hop.kind?.props[key]==="ref").map(key=>hop.node.props?.[key])
           .find(value=>value !== undefined && resolve(hop,value).node===next.owner));
@@ -234,7 +244,7 @@ function checkLinks(entry: Entry, checked: Checked, warn: (message:string)=>void
     if (links.length > 16) throw limitError("maxFromLinks","too many source links");
     for (const link of links) {
       const source = fields(link,["id","position"]);
-      if (!validId(source.id)) invalid("invalid source link");
+      if (!validId(source.id)) invalid("invalid source link", "invalid-id");
       if (source.position !== undefined) position(source.position);
       const higher = scope.ids.get(source.id);
       if (!higher) warn("unresolved source link");
@@ -251,16 +261,17 @@ function losses(scope: Scope, warn: (message:string)=>void): void {
     count(loss.count,1);
     if (loss.detail === undefined || (loss.stage === "lower") !== (loss.level !== undefined)) invalid("incomplete loss");
     if (loss.level !== undefined) {
-      if (!validId(loss.level)) invalid("invalid loss level id");
+      if (!validId(loss.level)) invalid("invalid loss level id", "invalid-id");
       const target = scope.ids.get(loss.level);
-      if (!target || target.level.node !== target.node) invalid("missing loss level");
+      if (!target) invalid("missing loss level", "missing-loss-level");
+      if (target.level.node !== target.node) invalid("loss target is not a level", "non-level-target");
     }
     if (loss.position !== undefined) position(loss.position);
     if (loss.path !== undefined) {
       const path = fields(loss.path,["id","pointer"]);
       if (Object.keys(path).length !== 1) invalid("ambiguous loss target");
       if (path.id !== undefined) {
-        if (!validId(path.id)) invalid("invalid loss path id");
+        if (!validId(path.id)) invalid("invalid loss path id", "invalid-id");
         if (!scope.ids.has(path.id)) warn("unresolved loss id");
       } else {
         const pointer = text(path.pointer);
@@ -313,14 +324,16 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
     if (depth > limits.maxModelDepth) throw limitError("maxModelDepth","model too deep");
     const node = fields(visit.value) as Element;
     const [vocab,local] = binding(text(node.type),scope);
-    if (!validFixedName(local)) invalid("invalid kind name");
+    if (!validFixedName(local)) invalid("invalid kind name", "invalid-kind");
     const kind = own(vocab?.kinds,local);
     const type = vocab ? vocab.name + ":" + local : node.type;
     const isOpaque = !!visit.opaque || !vocab;
     const entry: Entry = {scope,level,node,kind,type,owner:visit.owner,opaque:isOpaque};
     entries.push(entry);
     if (node.id !== undefined) {
-      if (!validId(node.id) || scope.ids.has(node.id) || (node.id === "#root" && node !== scope.doc.root)) invalid("duplicate or invalid id");
+      if (!validId(node.id)) invalid("invalid id", validFixedName(node.id) ? "id-grammar" : "invalid-id");
+      if (node.id === "#root" && node !== scope.doc.root) invalid("root id on a child", "root-only");
+      if (scope.ids.has(node.id)) invalid("duplicate or invalid id", "duplicate-id");
       scope.ids.set(node.id,entry);
       if (type === "core:view" && visit.parent?.node === scope.doc.root) scope.views.add(node.id);
     }
@@ -341,22 +354,18 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
       if (node.position !== undefined) position(node.position);
       if (type === "core:axis") checkAxis(fields(node.props), limits, scope.units);
       if (type === "core:table" || type === "data:table") checkTable(node.props, children);
-      if (type === "unit:frame") {
-        for (const code of Object.values(node.props ?? {})) {
-          if (!scope.units?.has(text(code))) invalid("unknown frame unit");
-        }
-      }
       if (node.props !== undefined) for (const [key,value] of Object.entries(fields(node.props))) {
-        if (!validFixedName(key)) invalid("invalid property name");
+        if (!validFixedName(key)) invalid("invalid property name", "invalid-property");
         const spec = own(kind.props,key);
         if (visit.owner && kind.byUse?.includes(key) && object(value) && value.byUse === true) {
           fields(value,["byUse"]);
         } else checkValue(value,spec,axes,limits,binary,scope);
+        if (type === "unit:frame" && !scope.units?.has(text(value))) invalid("unknown frame unit");
         if (spec !== "ref" && !(type === "core:opaque" && key !== "text")) sourceBytes += contentBytes(value);
       }
       if (node.data !== undefined) for (const [key,value] of Object.entries(fields(node.data))) {
         const [def,name] = binding(key,scope);
-        if (!(def?.open ? validOpenName(name) : validFixedName(name))) invalid("invalid data name");
+        if (!(def?.open ? validOpenName(name) : validFixedName(name))) invalid("invalid data name", def?.open ? "open-key" : "invalid-data");
         if (def) checkValue(value,own(def.data,name) ?? def.open,axes,limits,binary,scope);
         if (def?.open) sourceBytes += Buffer.byteLength(name);
         sourceBytes += contentBytes(value);
@@ -382,14 +391,17 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
       const l = fields(rawLevel,["name","node","origin","digest","options","view","input"]);
       const name = text(l.name);
       const rank = ["meaning","layout","drawing"].indexOf(name);
-      if (rank < 0 || rank < previous || (rank === 2 && (node !== scope.doc.root || rank === previous))) invalid("level name or placement");
+      if (rank < 0 || rank < previous || (rank === 2 && (node !== scope.doc.root || rank === previous))) invalid("level name or placement", "invalid-level");
       previous = rank;
-      if (l.view !== undefined && !validId(l.view)) invalid("invalid level view id");
-      if (l.input !== undefined && (l.origin !== "lowering" || !earlier.has(text(l.input)))) invalid("invalid lowering input");
+      if (l.view !== undefined && !validId(l.view)) invalid("invalid level view id", "invalid-id");
+      if (l.input !== undefined) {
+        if (!validId(l.input)) invalid("invalid lowering input id", "invalid-id");
+        if (l.origin !== "lowering" || !earlier.has(l.input)) invalid("invalid lowering input");
+      }
       if (l.origin === "lowering" && object(l.node) && validId(l.node.id)) earlier.add(l.node.id);
       if (l.origin === "source") {
         if (!kind?.sourceLevels?.includes(name)) invalid("undeclared source level");
-      } else if (l.origin !== "lowering") invalid("unknown level origin");
+      } else if (l.origin !== "lowering") invalid("unknown level origin", "level-origin");
       else if (typeof l.digest !== "string" || !/^sha256:[a-f0-9]{64}$/.test(l.digest)) invalid("invalid lowering digest");
       visits.push({value:l.node,level:l,scope,depth:depth+1,embeds:visit.embeds,opaque:isOpaque});
     }
@@ -398,7 +410,7 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
   for (const scope of scopes) {
     if (scope.doc.request !== undefined) for (const [key,value] of Object.entries(fields(scope.doc.request))) {
       const [def,name] = binding(key,scope);
-      if (!validFixedName(name) || /^(?:max[A-Z]|allowNetwork|timeoutMs|browser|assetsUrl|cacheDir)/.test(name)) invalid("unsafe request key");
+      if (!validFixedName(name) || /^(?:max[A-Z]|allowNetwork|timeoutMs|browser|assetsUrl|cacheDir)/.test(name)) invalid("unsafe request key", "invalid-request");
       const axes = axisScope([],undefined,limits);
       checkValue(value,own(def?.request,name),axes,limits,binary,scope);
     }

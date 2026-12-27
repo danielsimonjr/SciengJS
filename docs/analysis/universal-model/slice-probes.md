@@ -1,4 +1,4 @@
-# Tests before the pilot
+# Six tests of internal model conversions
 
 The [second fit check](fit2.md) tests the internal reader results.
 The tests in `test/model/slice/` exercise six paths on small sources.
@@ -35,8 +35,5 @@ The test fails on an unread entry outside the list of section 9 of the [decision
 Each worker test disables network access. The tests check the SVG outputs with both HTML and XML readers.
 Run `bun test test/model/slice` to repeat the checks.
 
-These tests prepare the work before the pilot.
-The interim decision names only the P1 baseline. The decision gives no permission to create a tag.
-The P1b and end snapshots remain pending.
-The prototype vocabularies and observation file stay under the test directory until the slice has its start snapshot.
-The final route checks, the end record and the pilot require those later steps.
+The prototype vocabularies and the observation file are part of the tests.
+See the [roadmap](../../ROADMAP.md#universal-model) for the scope of the internal model.

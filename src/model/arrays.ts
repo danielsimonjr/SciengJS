@@ -24,11 +24,12 @@ function axis(scope: Axes, name: string): number | string | undefined {
 
 // The same checks apply to an axis at a scope root and to a sibling declaration.
 function axisLength(props: Fields, limits: ModelLimits): string | number {
-  if (!validId(props.name)) invalid("invalid axis name");
-  if ((props.length === undefined) === (props.symbol === undefined)) invalid("expected one axis length or symbol");
+  if (!validId(props.name)) invalid("invalid axis name", "invalid-axis");
+  if ((props.length === undefined) === (props.symbol === undefined)) invalid("expected one axis length or symbol", "axis-conflict");
   const length = props.length ?? props.symbol;
+  if (typeof length === "number" && length < 0) invalid("negative axis length", "negative-length");
   if (typeof length === "string") {
-    if (!validId(length)) invalid("invalid axis symbol");
+    if (!validId(length)) invalid("invalid axis symbol", "invalid-axis");
   } else if (count(length) > limits.maxArrayDim) throw limitError("maxArrayDim", "axis too long");
   if ((props.start === undefined) !== (props.step === undefined) ||
       (props.coordinates !== undefined && props.start !== undefined)) invalid("inconsistent axis coordinates");
@@ -48,20 +49,21 @@ export function checkAxis(props: Fields, limits: ModelLimits, units?: ReadonlySe
   const length = axisLength(props, limits);
   if (props.units !== undefined) {
     const codes = list(props.units);
-    if (props.name !== "_part" || codes.length !== length || codes.some(code => !units?.has(text(code)))) invalid("invalid part units");
+    if (props.name !== "_part" || codes.length !== length) invalid("wrong count of part units", "part-count");
+    if (codes.some(code => !units?.has(text(code)))) invalid("unknown part unit", "part-unit");
   }
   if (props.unit !== undefined && !units?.has(text(props.unit))) invalid("unknown axis unit");
   if (props.tick !== undefined && !units) invalid("a tick requires a unit vocabulary");
-  if (props.timescale !== undefined && !["utc", "tai", "tt", "gps", "none"].includes(text(props.timescale))) invalid("unknown time scale");
+  if (props.timescale !== undefined && !["utc", "tai", "tt", "gps", "none"].includes(text(props.timescale))) invalid("unknown time scale", "invalid-timescale");
   if (props.epoch !== undefined && !/^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:(?:[0-5]\d|60)(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(text(props.epoch))) {
-    invalid("an epoch needs an explicit offset");
+    invalid("an epoch needs an explicit offset", "missing-offset");
   }
 }
 
 /** A column can add dimensions after the shared row dimension. */
 export function checkTable(props: Fields | undefined, children: unknown[]): void {
   let row = props?.rowAxis;
-  if (row !== undefined && !validId(row)) invalid("invalid row axis");
+  if (row !== undefined && !validId(row)) invalid("invalid row axis", "invalid-axis");
   let rows: number | undefined;
   for (const child of children) {
     if (!object(child) || !object(child.props) || !object(child.props.values)) continue;
@@ -80,7 +82,7 @@ export function axisScope(children: unknown[], parent: Axes | undefined, limits:
   for (const child of children) {
     if (!object(child) || child.type !== "core:axis") continue;
     const props = fields(child.props);
-    if (!validId(props.name) || axis(scope, props.name) !== undefined) invalid("duplicate or invalid axis");
+    if (!validId(props.name) || axis(scope, props.name) !== undefined) invalid("duplicate or invalid axis", "invalid-axis");
     if (scope.count >= limits.maxAxes) throw limitError("maxAxes", "too many axes");
     scope.sizes.set(props.name, axisLength(props, limits));
     scope.count++;
@@ -96,7 +98,7 @@ export function checkTick(value: unknown, units: ReadonlySet<string> = UNITS): v
   let a = count(pair[0],1), b = count(pair[1],1);
   if (pair.length !== 2 || Math.max(a,b) > 0xffffffff) invalid("tick range");
   while (b) [a,b] = [b,a % b];
-  if (a !== 1) invalid("tick is not reduced");
+  if (a !== 1) invalid("tick is not reduced", "tick-unreduced");
 }
 
 const types = new Set(["int8","int16","int32","int64","uint8","uint16","uint32","uint64","float32","float64","string","bool"]);
@@ -118,17 +120,17 @@ export function checkArray(value: Fields, axes: Axes, limits: ModelLimits, binar
   if (!types.has(dtype)) unsupported("array type");
   const shape = list(value.shape), dims = list(value.dims);
   if (shape.length !== dims.length) invalid("dimension count differs from rank");
-  if (shape.length > 32) throw limitError("maxArrayRank","array rank exceeds 32");
+  if (shape.length > 32) throw Object.assign(limitError("maxArrayRank","array rank exceeds 32"), { rule: "rank" });
   let product = 1n;
   for (let i = 0; i < shape.length; i++) {
     const size = count(shape[i]);
     if (size > limits.maxArrayDim) throw limitError("maxArrayDim","dimension too long");
     product *= BigInt(size);
     const dim = text(dims[i]);
-    if (!validId(dim)) invalid("invalid dimension name");
+    if (!validId(dim)) invalid("invalid dimension name", "invalid-dim");
     const declared = axis(axes,dim);
     if (declared === undefined) {
-      if (!localNames.has(dim) && !/^_.+/.test(dim)) invalid("unknown dimension");
+      if (!localNames.has(dim) && !/^_.+/.test(dim)) invalid("unknown dimension", "axis-resolution");
     } else if (typeof declared === "number") {
       if (size !== declared) invalid("axis length mismatch");
     } else {
@@ -139,7 +141,7 @@ export function checkArray(value: Fields, axes: Axes, limits: ModelLimits, binar
   }
   if (product > BigInt(limits.maxArrayElements)) throw limitError("maxArrayElements","array has too many elements");
   const length = Number(product);
-  if (value.unit !== undefined && (!units.has(text(value.unit)) || value.unitText !== undefined)) invalid("invalid array unit");
+  if (value.unit !== undefined && (!units.has(text(value.unit)) || value.unitText !== undefined)) invalid("invalid array unit", "unit-override");
   if (value.unitText !== undefined) text(value.unitText);
   if (value.scale !== undefined || value.offset !== undefined) {
     if (dtype === "bool" || dtype === "string") invalid("invalid array scale or offset");
@@ -161,13 +163,13 @@ export function checkArray(value: Fields, axes: Axes, limits: ModelLimits, binar
   if (value.chunks !== undefined && (!binary || value.values !== undefined || length === 0)) invalid("invalid chunk storage");
   if (value.values !== undefined) {
     const values = list(value.values);
-    if (values.length !== length) invalid("array shape mismatch");
+    if (values.length !== length) invalid("array shape mismatch", "array-size");
     for (const item of values) scalar(dtype,item);
     if (Buffer.byteLength(writeModelJson(value)) > limits.maxInlineBytes) throw limitError("maxInlineBytes","inline array too large");
   } else if (!length) invalid("an empty array needs an empty values list");
   if (value.mask !== undefined) {
     if (binary && object(value.mask) && value.mask.chunks !== undefined) return;
     const mask = list(value.mask);
-    if (mask.length !== length || mask.some(b => typeof b !== "boolean")) invalid("invalid mask");
+    if (mask.length !== length || mask.some(b => typeof b !== "boolean")) invalid("invalid mask", "mask-size");
   }
 }

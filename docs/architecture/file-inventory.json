@@ -1867,14 +1867,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 173
+      "loc": 175
     },
     {
       "file": "src/model/container.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 421
+      "loc": 424
     },
     {
       "file": "src/model/digest.ts",
@@ -1937,7 +1937,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 441
+      "loc": 453
     },
     {
       "file": "src/model/schema.ts",
@@ -3540,7 +3540,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 252
+      "loc": 318
     },
     {
       "file": "test/model/deep.ts",
@@ -3575,7 +3575,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 75
+      "loc": 87
     },
     {
       "file": "test/model/fit2/breaks.test.ts",
@@ -3603,7 +3603,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 92
+      "loc": 110
     },
     {
       "file": "test/model/fit2/documents-size.test.ts",
@@ -3708,7 +3708,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 43
+      "loc": 48
     },
     {
       "file": "test/model/fit2/mapping.ts",
@@ -4023,7 +4023,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 194
+      "loc": 234
     },
     {
       "file": "test/model/slice/gpx/route.ts",
@@ -4079,7 +4079,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 100
+      "loc": 103
     },
     {
       "file": "test/model/snapshot-app.test.ts",
@@ -6585,14 +6585,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 102
+      "loc": 108
     },
     {
       "file": "test/unit/model-release.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 62
+      "loc": 68
     },
     {
       "file": "test/unit/modelica-backends.test.ts",

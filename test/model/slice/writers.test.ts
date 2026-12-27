@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { parse } from "parse5";
 import { modelDotToSvg } from "../../../src/graph/dot.ts";
+import { renderFitsPng } from "../../../src/fits/render.ts";
 import { readModel, readModelContainer } from "../../../src/model/reader.ts";
 import { writeContainer, collectChunkUses } from "../../../src/model/container.ts";
 import { modelLimits } from "../../../src/limits.ts";
@@ -70,7 +71,9 @@ for (const { route, format } of sliceRoutes) {
       request: { type: "fits", format: "json", source, options: { route }, settings: testSettings({allowNetwork:"none"}) },
     },{ model: {}, timeoutMs: 15000, maxMemoryMb: 2048 });
     if (format === "png") {
-      expect([...result.bytes.slice(0,8)]).toEqual([137,80,78,71,13,10,26,10]);
+      // The extra comment and the endian conversion must preserve every pixel.
+      const { png } = renderFitsPng(file("fits/float32.fits"), {}, 128);
+      expect(result.bytes).toEqual(png);
       return;
     }
     const output = new TextDecoder().decode(result.bytes);

@@ -204,40 +204,40 @@
       "id": "fit2-audit-map-key",
       "file": "test/model/fit2/audit.ts",
       "test": "test/model/fit2/controls.test.ts",
-      "original": "walk(k, visit); walk(v, visit);",
-      "replacement": "walk(v, visit);",
+      "original": "compare([...before.entries()], [...after.entries()]);",
+      "replacement": "compare([...before.values()], [...after.values()]);",
       "equivalent": null
     },
     {
       "id": "fit2-audit-zero",
       "file": "test/model/fit2/audit.ts",
       "test": "test/model/fit2/controls.test.ts",
-      "original": "Object.is(v, -0) ? negativeZero : v",
-      "replacement": "v",
+      "original": "!Object.is(before, after)",
+      "replacement": "before !== after",
       "equivalent": null
     },
     {
       "id": "fit2-audit-missing",
       "file": "test/model/fit2/audit.ts",
       "test": "test/model/fit2/controls.test.ts",
-      "original": "if (bag.size || !leaves)",
-      "replacement": "if (!leaves)",
+      "original": "if (!Object.hasOwn(after, name)) throw Error(\"missing native field \" + name);",
+      "replacement": "if (!Object.hasOwn(after, name)) continue;",
       "equivalent": null
     },
     {
       "id": "fit2-audit-empty",
       "file": "test/model/fit2/audit.ts",
       "test": "test/model/fit2/controls.test.ts",
-      "original": "if (bag.size || !leaves)",
-      "replacement": "if (bag.size)",
+      "original": "if (!leaves) throw Error(\"missing native leaves\");",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "fit2-audit-extra",
       "file": "test/model/fit2/audit.ts",
       "test": "test/model/fit2/controls.test.ts",
-      "original": "if (!n) throw Error(\"extra or changed model leaf\");",
-      "replacement": "if (!n) return;",
+      "original": "if (before.length !== after.length)",
+      "replacement": "if (before.length > after.length)",
       "equivalent": null
     },
     {

@@ -3,7 +3,7 @@ import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { manifest } from "../../src/model/manifest.ts";
-import { readModel } from "../../src/model/reader.ts";
+import { readModel, readModelAndDigest, readModelContainer } from "../../src/model/reader.ts";
 import { modelSchema, engineChecks } from "../../src/model/schema.ts";
 import { BASE, UNITS, type Vocabulary } from "../../src/model/vocabulary.ts";
 import { validate } from "../support/json-schema.ts";
@@ -29,6 +29,18 @@ const badRules: Record<string, string[]> = {
   "negative-length": ["core-005"], "unit-override": ["f072", "f078"],
   "missing-view": ["f037"], "non-view-target": ["f037"], "missing-loss-level": ["f058"],
   "nested-view": ["f037"], "non-level-target": ["f058"],
+};
+
+// Wire rule ids identify individual vectors. Two distinct vectors test the same overlap diagnostic.
+const wireErrors: Record<string, string> = {
+  "container-vectors-1": "SCNG: invalid JSON region",
+  "container-vectors-2": "SCNG: bad JSON padding",
+  "container-vectors-5": "SCNG: expected a single run",
+  "container-vectors-6": "SCNG: invalid mask tail",
+  "container-vectors-7": "SCNG: overlapping record fields",
+  "container-vectors-8": "SCNG invalid string bytes",
+  "container-records-1": "SCNG: overlapping record fields",
+  "container-records-2": "SCNG: invalid record boolean",
 };
 
 // Each path selects the actual rejected name. An @ selects a map key.
@@ -127,7 +139,11 @@ for (const name of ["", ...Object.keys(BASE)]) {
         const vectors = JSON.parse(read(item.path));
         const vector = vectors.find((v: {name:string}) => v.name === item.vector);
         expect(vector.error).toBe(item.error ?? null);
-        if (!item.error) expect(item.results).toEqual(containerPaths(vector.hex));
+        if (item.error) {
+          const message = wireErrors[item.rule!];
+          expect(message, item.id).toBeDefined();
+          expect(() => containerPaths(vector.hex), item.id).toThrow(expect.objectContaining({ code: item.error, message }));
+        } else expect(item.results).toEqual(containerPaths(vector.hex));
       }
     }
     if (!name) {
@@ -150,7 +166,7 @@ for (const name of ["", ...Object.keys(BASE)]) {
       const source = read(prefix + item.path);
       const document = JSON.parse(source);
       const check = () => readModel(source, {}, registry);
-      if (item.error) expect(check).toThrow(expect.objectContaining({ code: item.error }));
+      if (item.error) expect(check).toThrow(expect.objectContaining({ code: item.error, rule: item.rule }));
       else {
         const checked = check();
         expect(checked.model).toEqual(document);
@@ -163,6 +179,56 @@ for (const name of ["", ...Object.keys(BASE)]) {
     });
   }
 }
+
+// Derive the next minor from the live manifest so that this test cannot age into a valid case.
+for (const { part, version } of parts) {
+  const [major, minor] = version.split(".").map(Number);
+  if (major !== 0) continue;
+  const future = major + "." + (minor + 1);
+  const mismatch = expect.objectContaining({
+    code: "E_UNSUPPORTED", rule: "version", message: expect.stringContaining(part + " version " + future + ", expected " + version),
+  });
+  if (part === "container") {
+    test("a future container version precedes flags and content", () => {
+      const vector = JSON.parse(read("container/vectors.json")).find((v: { name: string }) => v.name === "empty");
+      const bytes = Buffer.from(vector.hex, "hex");
+      bytes.writeUInt16LE(minor + 1, 10);
+      bytes[12] = 1;
+      expect(() => readModelContainer(bytes)).toThrow(mismatch);
+    });
+    continue;
+  }
+  test("version precedence for " + part, () => {
+    const current = parts.find(p => p.part === "core")!.version;
+    const core = { version: current, minVersion: current };
+    for (const required of part === "core" ? [true] : [true, false]) {
+      function doc(minVersion: string) {
+        const header = { version: future, minVersion, futureField: 1 };
+        const binding = { ...header, id: part, required };
+        return JSON.stringify({
+          scieng: part === "core" ? header : core,
+          vocabularies: part === "core" ? {} : { [part]: binding },
+          root: { type: "core:comment" }, futureField: 1,
+        });
+      }
+      for (const reader of [readModel, readModelAndDigest]) {
+        expect(() => reader(doc(future))).toThrow(mismatch);
+        for (const minimum of [version, major + "." + (minor + 2)]) {
+          expect(() => reader(doc(minimum))).toThrow(expect.objectContaining({ code: "E_INPUT", rule: "period" }));
+        }
+      }
+    }
+  });
+}
+
+test("a current header checks required features before content", () => {
+  const current = parts.find(p => p.part === "core")!.version;
+  const readFeature = (feature: string) => readModel(JSON.stringify({
+    scieng: { version: current, minVersion: current, mustUnderstand: [feature] }, root: { type: "core:comment" },
+  }));
+  expect(() => readFeature("core:tick.unit")).not.toThrow();
+  expect(() => readFeature("core:future")).toThrow(expect.objectContaining({ code: "E_UNSUPPORTED", rule: "feature" }));
+});
 
 test("schema checks follow deep recursive references without recursion in the test runner", () => {
   let root: object = {};

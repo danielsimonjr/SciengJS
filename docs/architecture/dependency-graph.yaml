@@ -16153,6 +16153,8 @@ modules:
         - file: src/model/reader.ts
           imports:
             - readModel
+            - readModelAndDigest
+            - readModelContainer
           typeOnly: false
         - file: src/model/schema.ts
           imports:
@@ -16813,6 +16815,7 @@ modules:
         - file: test/model/fit2/fixtures.ts
           imports:
             - fixture
+            - inventory
           typeOnly: false
         - file: test/model/fit2/structures.ts
           imports:
@@ -18084,6 +18087,7 @@ modules:
         - file: src/model/reader.ts
           imports:
             - readModel
+            - Element
           typeOnly: false
         - file: test/support/svg-compare.ts
           imports:
@@ -18436,6 +18440,10 @@ modules:
         - file: src/graph/dot.ts
           imports:
             - modelDotToSvg
+          typeOnly: false
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
           typeOnly: false
         - file: src/model/reader.ts
           imports:
@@ -26998,7 +27006,16 @@ modules:
           typeOnly: true
         - file: src/types.ts
           imports:
+            - INPUT_TYPES
             - OUTPUT_FORMATS
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
           typeOnly: false
       exports: []
     test/unit/modelica-backends.test.ts:
@@ -31263,7 +31280,7 @@ statistics:
   totalTypeScriptFiles: 1151
   totalSourceFiles: 1151
   totalModules: 3
-  totalLinesOfCode: 163320
+  totalLinesOfCode: 163493
   totalExports: 3361
   entryRoots: 405
   reachableFiles: 406

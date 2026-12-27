@@ -1,7 +1,9 @@
 import { expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import type { SciengConfig } from "../../src/config.ts";
-import { OUTPUT_FORMATS } from "../../src/types.ts";
+import { INPUT_TYPES, OUTPUT_FORMATS } from "../../src/types.ts";
+import { PAIRS } from "../../src/pairs.ts";
+import { DEFAULT_REGISTRY } from "../../src/registry.ts";
 import pkg from "../../package.json" with { type: "json" };
 
 test("the published schemas carry the experimental notice", () => {
@@ -11,7 +13,7 @@ test("the published schemas carry the experimental notice", () => {
   expect(readme).toContain("The `json` output and the schema files are experimental.");
 });
 
-test("only an explicit go permits public model options or outputs", () => {
+test("internal model formats stay outside the public API without a release decision", () => {
   for (const decision of ["", "Act: no-go", "Discuss go", "Act: go\nAct: no-go"]) {
     expect(hasGo(decision)).toBe(false);
   }
@@ -22,8 +24,12 @@ test("only an explicit go permits public model options or outputs", () => {
   const hasModelKey: "model" extends keyof SciengConfig ? true : false = false;
   if (approved) return;
   expect(hasModelKey).toBe(false);
-  expect(OUTPUT_FORMATS).not.toContain("model");
-  expect(OUTPUT_FORMATS).not.toContain("scng");
+  for (const name of ["model", "scng"]) {
+    expect(INPUT_TYPES).not.toContain(name);
+    expect(OUTPUT_FORMATS).not.toContain(name);
+    expect(PAIRS.filter(pair => pair.type === name || pair.format === name)).toEqual([]);
+    expect(Object.keys(DEFAULT_REGISTRY).filter(key => key.split(":").includes(name))).toEqual([]);
+  }
 });
 
 // Q23 protects the file. This guard checks only the decision field.

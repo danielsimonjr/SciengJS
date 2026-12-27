@@ -1174,6 +1174,7 @@
     ],
     "src/fits/render.ts": [
       "test/model/slice/fits/fits.test.ts",
+      "test/model/slice/writers.test.ts",
       "test/unit/fits-image.test.ts",
       "test/unit/fits-tiles.test.ts"
     ],
@@ -2388,6 +2389,7 @@
       "test/unit/mesh-file-render.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/model-inventory.test.ts",
+      "test/unit/model-release.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/obj-3mf-render.test.ts",
@@ -2507,6 +2509,7 @@
       "test/unit/mesh-usd.test.ts",
       "test/unit/mesh-viewer.test.ts",
       "test/unit/model-inventory.test.ts",
+      "test/unit/model-release.test.ts",
       "test/unit/molecule-backends.test.ts",
       "test/unit/molecule-json.test.ts",
       "test/unit/newick-backends.test.ts",
@@ -3736,6 +3739,7 @@
     "test/model/slice/recorder.test.ts": [],
     "test/model/slice/writers.test.ts": [
       "src/graph/dot.ts",
+      "src/fits/render.ts",
       "src/model/reader.ts",
       "src/model/container.ts",
       "src/limits.ts",
@@ -5133,7 +5137,9 @@
     "test/unit/model-plan.test.ts": [],
     "test/unit/model-release.test.ts": [
       "src/config.ts",
-      "src/types.ts"
+      "src/types.ts",
+      "src/pairs.ts",
+      "src/registry.ts"
     ],
     "test/unit/modelica-backends.test.ts": [
       "src/index.ts",

@@ -4,14 +4,14 @@ import { modelDigest } from "../../../../src/model/digest.ts";
 import { readFileSync } from "node:fs";
 import { GPX_NAMESPACE, readGpx } from "../../../../src/geojson/gpx.ts";
 import { readMapOptions, renderGeoJsonSvg } from "../../../../src/geojson/render.ts";
-import { readModel } from "../../../../src/model/reader.ts";
+import { readModel, type Element } from "../../../../src/model/reader.ts";
 import { normalizeSvg } from "../../../support/svg-compare.ts";
 import { elevationProfile, gpxToModel, inspectGpx, modelToMap, modelToSvg, registry } from "./route.ts";
 
 const corpus = (file: string) => readFileSync(new URL("../../../corpus/gpx/" + file, import.meta.url), "utf8");
 const wrap = (body: string) => '<gpx xmlns="' + GPX_NAMESPACE + '">' + body + "</gpx>";
 const full = { projection: "mercator", label: "name", graticule: true, scaleBar: true, width: 640, height: 480 };
-const losses = {
+const losses: Record<string, [string, number][]> = {
   mixed: [["metadataName", 1], ["metadataLink", 1], ["metadataTime", 1], ["metadataBounds", 1], ["extensions", 1]],
   route: [["elevationOrTime", 1], ["routePointName", 2]],
   track: [["elevationOrTime", 7], ["extensions", 1]],
@@ -19,13 +19,49 @@ const losses = {
   waypoints: [["elevationOrTime", 1]],
 };
 
+// Count a dropped point only once, even if both its height and time have a
+// source range. All omission counts must have evidence in the typed tree.
+function coveredLosses(root: Element, typed: Set<string>) {
+  const counts = new Map<string, number>();
+  function visit(node: Element, path: string, parent?: string) {
+    function add(code: string, field = "type") {
+      expect(typed.has(path + "/" + field)).toBe(true);
+      counts.set(code, (counts.get(code) ?? 0) + 1);
+    }
+    const children = node.children ?? [];
+    if (node.type === "gpx:extensions") add("extensions");
+    if (parent === "gpx:metadata") {
+      if (node.type === "gpx:metadataName") add("metadataName", "props/value");
+      if (node.type === "gpx:metadataTime") add("metadataTime", "props/value");
+      if (node.type === "gpx:link") add("metadataLink", "props/href");
+      if (node.type === "gpx:bounds") add("metadataBounds", "props/bounds/values/0");
+    }
+    if (node.type === "gpx:routePoint" && node.props?.name !== undefined) add("routePointName", "props/name");
+    if (node.props?.elevation !== undefined || node.props?.time !== undefined) {
+      if (node.props.time !== undefined) expect(typed.has(path + "/props/time")).toBe(true);
+      add("elevationOrTime", node.props.elevation === undefined ? "props/time" : "props/elevation/value");
+    }
+    if ((node.type === "gpx:route" || node.type === "gpx:segment") && children.length < 2) add("shortLine");
+    children.forEach((child, i) => visit(child, path + "/children/" + i, node.type));
+  }
+  visit(root, "/root");
+  return counts;
+}
+
+function warning(code: string, count: number) {
+  if (code === "shortLine") return `routes and track segments with fewer than two points: ${count}; such a line draws nothing`;
+  if (code === "elevationOrTime") return `points with an elevation or a time: ${count}; the reader drops each elevation and each time`;
+  const label = code.replace(/[A-Z]/g, letter => " " + letter.toLowerCase());
+  return `the reader ignores ${label} (${count} in the file)`;
+}
+
 for (const [file, expected] of Object.entries(losses)) {
   test(file + " preserves the native map, reports the losses and renders both SVG variants", () => {
     const source = corpus(file + ".gpx");
     const { wire: model, coverage } = inspectGpx(source);
     const parsed = JSON.parse(model);
     let at = 0;
-    let typed = 0;
+    const typed = new Set<string>();
     for (const range of coverage) {
       expect(range.start).toBe(at);
       expect(range.end).toBeGreaterThan(at);
@@ -33,11 +69,11 @@ for (const [file, expected] of Object.entries(losses)) {
       if (range.kind === "typed") {
         const value = range.pointer.slice(1).split("/").reduce((v, k) => v[k], parsed);
         expect(value).toBeDefined();
-        typed += range.end - range.start;
+        typed.add(range.pointer);
       } else expect(range.kind).toBe("syntax");
     }
     expect(at).toBe(Buffer.byteLength(source));
-    expect(typed).toBeGreaterThan(0);
+    expect(typed.size).toBeGreaterThan(0);
     const checked = readModel(model, {}, registry);
     expect(checked.warnings).toEqual([]);
     expect(checked.model.source).toEqual({ type: "gpx", bytes: Buffer.byteLength(source) });
@@ -50,6 +86,8 @@ for (const [file, expected] of Object.entries(losses)) {
     expect(model).not.toContain("core:opaque");
     expect(modelToSvg(model).svg).not.toContain("example.invalid/never-read");
     const native = readGpx(source);
+    expect(coveredLosses(checked.model.root, typed)).toEqual(new Map(expected));
+    expect(native.warnings).toEqual(expected.map(([code, count]) => warning(code, count)));
     expect(checked.model.losses).toEqual(expected.map(([code, count]) => ({
       code: "gpx:" + code, kind: "loss", stage: "lower", level: "map", count, path: { id: "#root" },
       detail: { target: "map" },
@@ -122,7 +160,9 @@ test("the SVG route validates the P1 model and the GPX coordinate semantics on e
 test("empty and wide maps retain their native drawing warnings", () => {
   const line = '<rte><rtept lat="1" lon="-170"/><rtept lat="2" lon="170"/></rte>';
   for (const source of [wrap(""), wrap(line)]) {
-    expect(modelToMap(gpxToModel(source))).toEqual(readGpx(source));
+    const model = gpxToModel(source);
+    expect(readModel(model, {}, registry).model.losses).toEqual([]);
+    expect(modelToMap(model)).toEqual(readGpx(source));
   }
 });
 
