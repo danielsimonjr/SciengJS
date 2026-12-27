@@ -374,6 +374,7 @@
       "expandDrawing",
       "finiteBox",
       "insertMatrix",
+      "isBinaryDxf",
       "multiply",
       "readDxf",
       "readDxfPage",
@@ -426,6 +427,7 @@
       "LasHeader",
       "LasStructure",
       "LeanStructure",
+      "MODEL_INPUT_TYPES",
       "MapStructure",
       "MoleculeAtomEntry",
       "MoleculeCellEntry",
@@ -449,6 +451,7 @@
       "RenderAsset",
       "RenderError",
       "RenderErrorCode",
+      "RenderInputType",
       "RenderOptions",
       "RenderRequest",
       "RenderResult",
@@ -467,6 +470,7 @@
       "SequenceStructure",
       "SolidNode",
       "SolidStructure",
+      "SourceFormat",
       "StringSpec",
       "Structure",
       "StructureRecord",
@@ -481,9 +485,11 @@
       "capabilities",
       "check",
       "loadConfig",
+      "packSourceFile",
       "render",
       "renderAll",
-      "toSarif"
+      "toSarif",
+      "unpackSourceFile"
     ],
     "fits": [
       "ASINH_FACTOR",
@@ -682,6 +688,13 @@
       "isDropped",
       "prescanHtmlDepth",
       "render"
+    ],
+    "interchange": [
+      "SOURCE_PAIRS",
+      "packSourceFile",
+      "render",
+      "sourceEntries",
+      "unpackSourceFile"
     ],
     "ipynb": [
       "IMAGE_NOT_SHOWN",
@@ -1367,6 +1380,7 @@
       "MODELICA_CLASS_MAX",
       "MODELICA_LAYOUTS",
       "MODELICA_VIEWS",
+      "MODEL_INPUT_TYPES",
       "MOLECULE_STYLES",
       "NEWICK_LAYOUTS",
       "OPTION_TABLE",
@@ -1375,6 +1389,7 @@
       "RENDER_ERROR_CODES",
       "RESVG_WASM_FILE",
       "RenderError",
+      "SOURCE_MODULE_URL",
       "SYSML_VIEWS",
       "ScanLimitError",
       "TABLE_TITLE_MAX",
