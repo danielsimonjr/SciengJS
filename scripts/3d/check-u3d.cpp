@@ -18,6 +18,11 @@
 #include "IFXCoreServices.h"
 #include "IFXGUID.h"
 #include "IFXCOM.h"
+#include "IFXModel.h"
+#include "IFXModifierChain.h"
+#include "IFXShaderLitTexture.h"
+#include "IFXShaderList.h"
+#include "IFXShadingModifier.h"
 #include "IFXAuthorMesh.h"
 #include "IFXAuthorCLODResource.h"
 #include "IFXLoadManager.h"
@@ -28,33 +33,49 @@
 #include "IFXPalette.h"
 #include "IFXReadBuffer.h"
 
+// The pinned Linux plugin dereferences its destroyed texture ID manager in
+// CIFXTextureObject::Shutdown during dlclose. Avoid that static destructor
+// after releasing the scene and uninitializing IFXCOM in this single-file process.
+[[noreturn]] static void finish(int code) {
+    std::fflush(nullptr);
+    std::_Exit(code);
+}
+
 #define CHECK(expr) do { if (!(expr)) { \
     std::fprintf(stderr, "line %d: check failed: %s\n", __LINE__, #expr); \
-    std::exit(1); \
+    finish(1); \
 } } while (false)
 #define OK(expr) do { IFXRESULT result_ = (expr); if (IFXFAILURE(result_)) { \
     std::fprintf(stderr, "line %d: %s failed (0x%08x)\n", __LINE__, #expr, unsigned(result_)); \
-    std::exit(1); \
+    finish(1); \
 } } while (false)
 
 static void expectNear(double actual, double expected) {
     if (std::abs(actual - expected) <= 1e-6 * (1 + std::abs(expected))) return;
     std::fprintf(stderr, "expected %g, got %g\n", expected, actual);
-    std::exit(1);
+    finish(1);
 }
 
 template<class T>
-static T* lookup(IFXSceneGraph* scene, IFXSceneGraph::EIFXPalette kind,
-                 const wchar_t* name, IFXREFIID iid) {
+static T* resourceAt(IFXSceneGraph* scene, IFXSceneGraph::EIFXPalette kind, U32 id, IFXREFIID iid) {
     IFXPalette* palette = nullptr;
     OK(scene->GetPalette(kind, &palette));
-    U32 id;
-    OK(palette->Find(name, &id));
+    CHECK(id != 0); // IFX reserves palette slot zero for a default resource.
     T* result = nullptr;
     OK(palette->GetResourcePtr(id, iid, (void**)&result));
     palette->Release();
     CHECK(result);
     return result;
+}
+
+template<class T>
+static T* node(IFXSceneGraph* scene, const wchar_t* name, IFXREFIID iid) {
+    IFXPalette* palette = nullptr;
+    OK(scene->GetPalette(IFXSceneGraph::NODE, &palette));
+    U32 id;
+    OK(palette->Find(name, &id));
+    palette->Release();
+    return resourceAt<T>(scene, IFXSceneGraph::NODE, id, iid);
 }
 
 struct Bounds {
@@ -69,8 +90,10 @@ struct Bounds {
 static void checkModel(IFXSceneGraph* scene, U32 index, Bounds& bounds) {
     wchar_t name[64];
     std::swprintf(name, 64, L"Model%u", unsigned(index));
-    auto resource = lookup<IFXAuthorCLODResource>(
-        scene, IFXSceneGraph::GENERATOR, name, IID_IFXAuthorCLODResource);
+    auto model = node<IFXModel>(scene, name, IID_IFXModel);
+    CHECK(model->GetVisibility() == 3);
+    auto resource = resourceAt<IFXAuthorCLODResource>(
+        scene, IFXSceneGraph::GENERATOR, model->GetResourceIndex(), IID_IFXAuthorCLODResource);
     IFXAuthorCLODMesh* mesh = nullptr;
     OK(resource->GetAuthorMesh(mesh));
     CHECK(mesh);
@@ -105,24 +128,51 @@ static void checkModel(IFXSceneGraph* scene, U32 index, Bounds& bounds) {
         CHECK(group < desc->NumMaterials);
         used[group] = true;
     }
+    // Follow the model's actual shading modifier through to each material.
+    IFXModifierChain* chain = nullptr;
+    OK(model->GetModifierChain(&chain));
+    IFXModifier* modifier = nullptr;
+    OK(chain->GetModifier(1, modifier));
+    IFXShadingModifier* shading = nullptr;
+    OK(modifier->QueryInterface(IID_IFXShadingModifier, (void**)&shading));
     for (U32 group = 0; group < desc->NumMaterials; ++group) {
         if (!used[group]) continue;
-        std::swprintf(name, 64, L"Model%u_%u", unsigned(index), unsigned(group));
-        auto material = lookup<IFXMaterialResource>(
-            scene, IFXSceneGraph::MATERIAL, name, IID_IFXMaterialResource);
+        IFXShaderList* list = nullptr;
+        OK(shading->GetElementShaderList(group, &list));
+        CHECK(list && list->GetNumShaders() == 1);
+        U32 shaderId;
+        OK(list->GetShader(0, &shaderId));
+        list->Release();
+        auto shader = resourceAt<IFXShaderLitTexture>(
+            scene, IFXSceneGraph::SHADER, shaderId, IID_IFXShaderLitTexture);
+        auto material = resourceAt<IFXMaterialResource>(
+            scene, IFXSceneGraph::MATERIAL, shader->GetMaterialID(), IID_IFXMaterialResource);
+        shader->Release();
         IFXVector4 c;
         OK(material->GetDiffuse(&c));
         for (int k = 0; k < 3; ++k) CHECK(std::isfinite(c[k]));
-        if (c[0] > 0.8 && c[1] < 0.2 && c[2] < 0.2) bounds.red = true;
-        if (c[0] < 0.2 && c[1] < 0.2 && c[2] > 0.8) bounds.blue = true;
+        // STEP's red and blue are mixed RGB colours. Check dominance in
+        // the decoded diffuse value for at least one used group of each.
+        if (c[0] > c[1] + 0.25 && c[0] > c[2] + 0.25) bounds.red = true;
+        if (c[2] > c[1] + 0.25 && c[2] > c[0] + 0.25) bounds.blue = true;
         ++bounds.materials;
         material->Release();
     }
+    shading->Release();
+    modifier->Release();
+    chain->Release();
+    model->Release();
     mesh->Release();
     resource->Release();
 }
 
 static void checkScene(IFXSceneGraph* scene, const std::string& name, U32 parts, U32 faces) {
+    IFXPalette* generators = nullptr;
+    OK(scene->GetPalette(IFXSceneGraph::GENERATOR, &generators));
+    U32 count;
+    OK(generators->GetPaletteSize(&count));
+    generators->Release();
+    CHECK(count == parts + 1); // Includes IFX's default generator.
     Bounds bounds;
     for (U32 i = 0; i < parts; ++i) checkModel(scene, i, bounds);
     std::printf("%s: %u models, %u triangles, %u materials, red=%d blue=%d\n",
@@ -131,7 +181,15 @@ static void checkScene(IFXSceneGraph* scene, const std::string& name, U32 parts,
     CHECK(bounds.faces == faces);
     if (name == "step" || name == "usda") CHECK(bounds.red && bounds.blue);
 
-    auto view = lookup<IFXView>(scene, IFXSceneGraph::NODE, L"View", IID_IFXView);
+    auto view = node<IFXView>(scene, L"View", IID_IFXView);
+    U32 viewId;
+    OK(view->GetViewResourceID(&viewId));
+    auto root = resourceAt<IFXViewResource>(scene, IFXSceneGraph::VIEW, viewId, IID_IFXViewResource);
+    CHECK(root->GetNumRenderPasses() == 1);
+    U32 nodeId, instance;
+    OK(root->GetRootNode(&nodeId, &instance));
+    CHECK(nodeId == 0 && instance == 0);
+    root->Release();
     F32 degrees;
     OK(view->GetProjection(&degrees));
     expectNear(degrees, 45);
@@ -155,7 +213,11 @@ static void checkScene(IFXSceneGraph* scene, const std::string& name, U32 parts,
     }
     view->Release();
 
-    auto light = lookup<IFXLightResource>(scene, IFXSceneGraph::LIGHT, L"Light", IID_IFXLightResource);
+    auto emitter = node<IFXLight>(scene, L"Light", IID_IFXLight);
+    U32 lightId;
+    OK(emitter->GetLightResourceID(&lightId));
+    emitter->Release();
+    auto light = resourceAt<IFXLightResource>(scene, IFXSceneGraph::LIGHT, lightId, IID_IFXLightResource);
     CHECK(light->GetType() == IFXLightResource::DIRECTIONAL);
     CHECK(light->GetAttributes() & IFXLightResource::ENABLED);
     expectNear(light->GetIntensity(), 1);
@@ -196,4 +258,5 @@ int main(int argc, char** argv) {
     loader->Release();
     core->Release();
     OK(IFXCOMUninitialize());
+    finish(0);
 }
