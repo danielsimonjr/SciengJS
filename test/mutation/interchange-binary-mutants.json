@@ -1,0 +1,148 @@
+{
+  "mutants": [
+    {
+      "id": "interchange-binary-1",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "word(3) === 8137",
+      "replacement": "word(3) !== 8137",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-2",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "2 ** (index - 149)",
+      "replacement": "2 ** (index - 150)",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-3",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "(bits(1) ? -1 : 1)",
+      "replacement": "(bits(1) ? 1 : -1)",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-4",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "256 * mantissa",
+      "replacement": "128 * mantissa",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-5",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "word(at + 4) < normals",
+      "replacement": "word(at + 4) <= 0",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-6",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "index < positions.length / 3",
+      "replacement": "index <= positions.length / 3",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-7",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "positions.every(Number.isFinite)",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-8",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "triangles.length + count",
+      "replacement": "count",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-9",
+      "file": "src/interchange/binary-mesh.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "++parts > settings.maxCadNodes",
+      "replacement": "++parts >= settings.maxCadNodes + 2",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-10",
+      "file": "src/interchange/binary-check.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "Math.min(budget, 64 * 1024 * 1024)",
+      "replacement": "1",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-11",
+      "file": "src/interchange/binary-pdf.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "if (three) check",
+      "replacement": "if (!three) check",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-12",
+      "file": "src/interchange/binary-pdf.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "3 + Number(filtered)",
+      "replacement": "3 - Number(filtered)",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-13",
+      "file": "src/interchange/binary-pdf.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "xref + header[0].length",
+      "replacement": "xref + header[0].length + 1",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-14",
+      "file": "src/interchange/binary-page.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "value + code - first",
+      "replacement": "value + code - last",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-15",
+      "file": "src/interchange/binary-page.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "a * w + c * h + e",
+      "replacement": "a * w + c * h",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-16",
+      "file": "src/interchange/binary-page.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "h\" + -w",
+      "replacement": "h\" + w",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-17",
+      "file": "src/interchange/binary-page.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "255 * Math.min",
+      "replacement": "254 * Math.min",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-binary-18",
+      "file": "src/interchange/binary-page.ts",
+      "test": "test/unit/interchange-binary.test.ts",
+      "original": "escapeXml(label)",
+      "replacement": "label",
+      "equivalent": null
+    }
+  ]
+}

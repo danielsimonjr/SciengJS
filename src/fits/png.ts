@@ -58,8 +58,8 @@ export function writeRgbPng(width: number, height: number, pixels: Uint8Array): 
   return pngRows(width, height, rows, 2);
 }
 
-/** Writes the chunks shared by the grey and RGB writers. */
-function pngRows(width: number, height: number, rows: Uint8Array, colorType: 0 | 2): Uint8Array {
+/** Encode filtered rows with their leading PNG filter bytes. Colour type 0 is grey and 2 is RGB. */
+export function pngRows(width: number, height: number, rows: Uint8Array, colorType: 0 | 2): Uint8Array {
   const data = deflateSync(rows);
   const header = new Uint8Array(IHDR_BYTES);
   const view = new DataView(header.buffer);
