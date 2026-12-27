@@ -1,8 +1,8 @@
 # Second fit results
 
-The [protocol](fit2.md) sets the minimum at 40 types. The test counted 40.
+The [protocol](fit2.md) sets the minimum at 40 types. The test counted 41.
 Of these, 2 have a ratio above 16. The size row does not stop the work.
-All 53 fixture mappings have zero loss leaves and zero opaque bytes.
+All 55 fixture mappings have zero loss leaves and zero opaque bytes.
 The sizes are bytes. The leaf count and source positions refer to the [original files](size-inventory.md).
 The two model sizes include canonical JSON and array payloads. The ratio uses their difference.
 The [raw measurements](../../../test/model/fit2/sizes.json) separate the two parts.
@@ -33,6 +33,7 @@ The [raw measurements](../../../test/model/fit2/sizes.json) separate the two par
 | ipynb | 64 | no | capped at 603877 bytes | no | 60357 | 603877 | 85138 | 847979 | 1.404 |
 | jcamp | 159 | yes | measured | yes | 102392 | 1048565 | 127891 | 1228167 | 1.163 |
 | las | 65 | yes | measured | yes | 102365 | 1048566 | 81613 | 823236 | 0.784 |
+| lean | 7 | yes | capped at 817628 bytes | no | 81602 | 817628 | 32983 | 340868 | 0.418 |
 | markdown | 95 | yes | measured | yes | 102067 | 1048200 | 737667 | 7544603 | 7.194 |
 | math | 293 | no | capped at 7874 bytes (maxMathChars 8000) | yes | 738 | 7874 | 90385 | 921862 | 116.519 |
 | mathml | 302 | yes | capped at 210936 bytes (maxMathChars 8000) | yes | 20680 | 210936 | 236903 | 2426853 | 11.511 |
@@ -62,6 +63,7 @@ The [raw measurements](../../../test/model/fit2/sizes.json) separate the two par
 | wavedrom | 267 | no | capped at 11441 bytes | no | 1142 | 11441 | 20732 | 193846 | 16.809 |
 | wkt | 23 | no | capped at 111875 bytes | no | 11098 | 111875 | 72231 | 722441 | 6.452 |
 | xyz | 50 | no | measured | yes | 101893 | 1045382 | 69130 | 713723 | 0.683 |
+| yaml | 9 | no | measured | yes | 102278 | 1048470 | 405677 | 4139140 | 3.946 |
 
 ## Sources above the ratio
 
@@ -141,6 +143,7 @@ The larger probes also use these storage fields and container rules.
 - `ipynb` Repeat cells with their outputs and new IDs up to 2000 cells. Rendering limits diagrams and formulas to 64.
 - `jcamp` Repeat the infrared samples in AFFN form with one coordinate per sample. Update LASTX and NPOINTS.
 - `las` Repeat the five points and update the LAS 1.4 point and first-return counts.
+- `lean` Keep one import. Copy each pair of declarations in a new namespace up to the fixed entry limit.
 - `markdown` Repeat sections with distinct headings and links. Rendering has a separate limit of 64 diagram blocks.
 - `math` Repeat matrices with distinct subscripts up to the 8000-character limit.
 - `mathml` Repeat the formula in one row up to 8000 elements or token characters.
@@ -170,3 +173,4 @@ The larger probes also use these storage fields and container rules.
 - `wavedrom` Repeat named signals with their bus labels up to the fixed 256-row limit.
 - `wkt` Repeat the rows and shift the point longitude. Copy 626 exceeds the fixed 5000 geometries.
 - `xyz` Translate the atom coordinates and update the atom count.
+- `yaml` Repeat the sensor records in a sequence with distinct sensor names.

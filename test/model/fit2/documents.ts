@@ -2,6 +2,7 @@ import TexParser from "@mathjax/src/js/input/tex/TexParser.js";
 import { parse, type DefaultTreeAdapterMap } from "parse5";
 import { checkHtmlDepth, prescanHtmlDepth } from "../../../src/html/convert.ts";
 import { readNotebook } from "../../../src/ipynb/reader.ts";
+import { parseLean } from "../../../src/lean/index.ts";
 import { LIMITS } from "../../../src/limits.ts";
 import { readMarkdown } from "../../../src/markdown/reader.ts";
 import { mathToMathml } from "../../../src/math/mathml-write.ts";
@@ -10,6 +11,7 @@ import { checkMathChars } from "../../../src/math/source.ts";
 import { detectBundles, sanitize } from "../../../src/tex/detect.ts";
 import { splitPreamble } from "../../../src/tex/preamble.ts";
 import { readXml } from "../../../src/xml/strict.ts";
+import { parseYaml } from "../../../src/yaml/index.ts";
 
 const text = (bytes: Uint8Array) => new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 
@@ -76,8 +78,10 @@ export const documents: Record<string, (bytes: Uint8Array) => unknown | Promise<
   },
   markdown: bytes => readMarkdown(text(bytes)),
   ipynb: bytes => readNotebook(text(bytes)),
+  lean: bytes => parseLean(text(bytes)),
+  yaml: bytes => parseYaml(text(bytes)),
   html, tikz,
 };
 
 // The offsets of generated MathML refer to the conversion, not the original TeX source.
-export const documentPositions = ["mathml", "markdown", "html", "tikz"];
+export const documentPositions = ["mathml", "markdown", "html", "tikz", "lean"];

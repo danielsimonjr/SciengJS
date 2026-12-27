@@ -123,7 +123,8 @@ export function encode(type: string, bytes: number, native: unknown) {
       if (type === "dot" && role === "edges") node.type = prefix + "edge";
       for (const [field,v] of Object.entries(value)) {
         if (field === "id" && node.id) continue;
-        if (direct(v)) (node.props ??= Object.create(null))[field] = v;
+        // YAML keys come from the document. Only named vocabulary fields can be properties.
+        if (type !== "yaml" && direct(v)) (node.props ??= Object.create(null))[field] = v;
         else (node.children ??= []).push(visit(v, field));
       }
     } else if (direct(value)) {

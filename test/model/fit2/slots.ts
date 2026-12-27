@@ -52,6 +52,8 @@ export const slots: Record<string, [string, string, string]> = {
   "mathml": ["name namespace local value text", "offset elements textChars", ""],
   "markdown": ["kind text url language", "level line start hidden", "ordered"],
   "ipynb": ["language kind source name text text/plain image/png ename evalue text/latex image/svg+xml", "minor count", ""],
+  "lean": ["kind name", "line", ""],
+  "yaml": ["", "", ""],
   "html": ["nodeName mode name publicId systemId tagName value namespaceURI", "startLine startCol startOffset endLine endCol endOffset", ""],
   "tikz": ["command text", "bodyStart offset", "latinModern"],
 };

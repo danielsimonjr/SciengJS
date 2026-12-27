@@ -1,6 +1,6 @@
 # Source files for the model size test
 
-This worksheet has no signature. It gives the input files for the [size test](../../superpowers/plans/2026-12-17-universal-model-plan.md#the-kill-criterion). The byte counts and SHA-256 values are for the files at `a4c43869830f08d279da7804af15c06d861947a4`. No model size, ratio or limit result is available.
+This worksheet has no signature. It gives the input files for the [size test](../../superpowers/plans/2026-12-17-universal-model-plan.md#the-kill-criterion). The first 53 files come from `a4c43869830f08d279da7804af15c06d861947a4`. The Lean and YAML rows use the new document samples. The [results](fit2-results.md) give the sizes and ratios.
 
 ## Selection
 
@@ -65,10 +65,12 @@ Use the type of the corpus test to separate files with the same format. The `.h5
 | `html` | `html/render-html-six.html` | 4656 | `672b23b8d358235f8a849bb34dc7f9c90b8ed748083b0afd5e2807c397a1e74a` | Copy body sections with new IDs. Keep network access off. |
 | `markdown` | `markdown/report.md` | 710 | `5043ce9e84ebbd5b100388901e1abb1ab6c5b2892eeb9d4e57e77a54cb9acad9` | Repeat the sections. Update headings and local links. |
 | `ipynb` | `ipynb/analysis.ipynb` | 4196 | `286647240a5328051097c70278e9831bd3d21fba959e0949fda86a7ffa8621f3` | Copy the cells with their outputs. Give each cell a new ID. |
+| `lean` | `lean/sample.lean` | 167 | `f07986ab6301a7d7d9dbe348d5eddd60e2af0370b60cac3e541c96084b6eee86` | Keep one import. Repeat the declarations in new namespaces. |
+| `yaml` | `yaml/sample.yaml` | 153 | `193174d133b2fcc14bca7f7f40831290ce03ab2560f340e7a81668a8b1690c95` | Copy the sensor records in one sequence. Change each sensor name. |
 
 ## Work before the size test
 
-All 53 rows await a generator and a check of the generated inputs. Use the same settings for the two sizes. Start with the default settings. Record each limit key and its value, including `maxMathChars` for math and `maxChemChars` for SMILES and MOL. Keep the source positions that the reader gives. List the readers with no positions at P1b. Repeat the test at the end of the slice if a reader then gives positions.
+Each row needs a generator and a check of the generated inputs. Use the same settings for the two sizes. Start with the default settings. Record each limit key and its value, including `maxMathChars` for math and `maxChemChars` for SMILES and MOL. Keep the source positions that the reader gives. List the readers with no positions at P1b. Repeat the test at the end of the slice if a reader then gives positions.
 
 1. Generate valid inputs near 100 KiB and 1 MiB. Record the actual sizes. If a limit stops the reader below 1 MiB, find the largest accepted size `N` in bytes. Use sizes near `N/10` and `N`.
 2. Record the state of each type and the reason. Use `measured`, `capped at N bytes` or `not measured`. The owner must set the minimum count of measured types. A limit with a key counts at the specified setting. For a limit with no key, report the ratio but exclude it from the count.
