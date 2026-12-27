@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 19
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 146
-  - **Unreferenced anywhere**: 8
-  - **Referenced in their own module**: 138
+- **Potentially unused exports**: 145
+  - **Unreferenced anywhere**: 9
+  - **Referenced in their own module**: 136
   - **Not classified**: 0
 
 ## Caveats
@@ -79,6 +79,7 @@ No other file imports these names, and their own module does not use them.
 
 - `src/check/backend.ts`: `check`
 - `src/dicom/backend.ts`: `render`
+- `src/interchange/backend.ts`: `render`
 - `src/ipynb/backend-html.ts`: `render`
 - `src/markdown/backend-html.ts`: `render`
 - `src/mesh/backend-las.ts`: `render`
@@ -90,6 +91,7 @@ No other file imports these names, and their own module does not use them.
 
 - `src/check/backend.ts` `check`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/check/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'check' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/dicom/backend.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/dicom/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/interchange/backend.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/interchange/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/ipynb/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/ipynb/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/markdown/backend-html.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/markdown/backend-html.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/mesh/backend-las.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/mesh/backend-las.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -154,7 +156,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`
 - `src/model/container.ts`: `ChunkUse`
-- `src/model/index.ts`: `ModelFile`, `ModelFileOutput`
+- `src/model/index.ts`: `ModelFile`
 - `src/modelica/backend-pdf.ts`: `render`
 - `src/modelica/backend-png.ts`: `render`
 - `src/molecule/bonds.ts`: `MIN_CELL`
@@ -185,7 +187,7 @@ No other file imports these names, but their own module uses them.
 - `src/wavedrom/backend-png.ts`: `render`
 - `src/wavedrom/overlay.ts`: `Point`
 - `src/worker/heap-flags.ts`: `StartedWorker`
-- `src/worker/run.ts`: `WorkerExit`, `WorkerLimits`
+- `src/worker/run.ts`: `WorkerExit`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`
 - `trials/t7-universal-fit/core.ts`: `CheckResult`, `DOC_FIELDS`, `DTYPES`, `KindDef`, `Loss`, `NODE_FIELDS`, `OpaqueField`, `Point`, `Position`, `Scalar`, `VType`
 

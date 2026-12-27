@@ -1,0 +1,124 @@
+{
+  "mutants": [
+    {
+      "id": "interchange-files-1",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "type === \"model\" || type === \"scng\"",
+      "replacement": "type === \"model\"",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-2",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "type !== \"dxf\" && !binary.has(type)",
+      "replacement": "!binary.has(type)",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-3",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "!isUtf8(source)",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-4",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "if (binary.has(type))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-5",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "bytes > maxBytes",
+      "replacement": "bytes >= maxBytes",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-6",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "const partBytes = 3 *",
+      "replacement": "const partBytes = 2 *",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-7",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "Buffer.from(part).toString(\"base64\")",
+      "replacement": "Buffer.from(part).toString(\"base64url\")",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-8",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "format: ModelFileFormat = \"scng\"",
+      "replacement": "format: ModelFileFormat = \"model\"",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-9",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "typeof path !== \"string\"",
+      "replacement": "typeof path === \"string\"",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-10",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "name !== title && name !== \"Lean 4 module\"",
+      "replacement": "name !== title",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-11",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "const encoded = language.endsWith(suffix);",
+      "replacement": "const encoded = false;",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-12",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "const value = encoded ? decode(parts)",
+      "replacement": "const value = encoded ? decode(parts.slice(0,1))",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-13",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "if (!isDeepStrictEqual(model, expected))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-14",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "JSON.stringify(readOutline(type, value))",
+      "replacement": "\"{}\"",
+      "equivalent": null
+    },
+    {
+      "id": "interchange-files-15",
+      "file": "src/interchange/files.ts",
+      "test": "test/unit/interchange-files.test.ts",
+      "original": "return { type, source: value, warnings };",
+      "replacement": "return { type, source: value, warnings: [\"lost\"] };",
+      "equivalent": null
+    }
+  ]
+}

@@ -20,7 +20,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
   switch (format) {
     case "json": return writeStructure(doc, settings.maxMemoryMb);
     case "scng":
-    case "model": return (await import("./model.ts")).saveOutline(doc, source, format);
+    case "model": return (await import("./model.ts")).saveOutline(doc, source, format, settings.model?.maxArrayBytes);
     case "lean":
       if (doc.schema === "lean") return output(source);
       return output(yamlToLean(doc.value), isLeanDocument(doc.value)

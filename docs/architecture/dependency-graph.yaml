@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1172
+  totalFiles: 1179
   totalModules: 3
-  totalExports: 3404
+  totalExports: 3419
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -2804,6 +2804,10 @@ modules:
             - RenderError
             - copyError
           typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
         - file: src/options.ts
           imports:
             - checkOptions
@@ -2816,6 +2820,7 @@ modules:
         - file: src/registry.ts
           imports:
             - CHECK_MODULE_URL
+            - SOURCE_MODULE_URL
             - registryKey
             - Registry
           typeOnly: false
@@ -2844,6 +2849,7 @@ modules:
         - file: src/worker/protocol.ts
           imports:
             - BackendSettings
+            - BackendOutput
           typeOnly: true
         - file: src/types.ts
           imports:
@@ -3536,6 +3542,7 @@ modules:
             - DxfGroup
           typeOnly: true
       exports:
+        - isBinaryDxf
         - DxfByteError
         - atByteOffset
         - binaryGroups
@@ -5558,7 +5565,7 @@ modules:
             - Capability
             - CheckRequest
             - CheckResult
-            - InputType
+            - RenderInputType
             - OutputFormat
             - RenderRequest
             - RenderResult
@@ -5656,6 +5663,12 @@ modules:
             - MoleculeCellEntry
             - MoleculeStructure
           typeOnly: false
+        - file: src/interchange/files.ts
+          imports:
+            - packSourceFile
+            - unpackSourceFile
+            - SourceFormat
+          typeOnly: false
         - file: src/structure/schemas.ts
           imports:
             - STRUCTURE_SCHEMAS
@@ -5668,6 +5681,8 @@ modules:
         - file: src/types.ts
           imports:
             - INPUT_TYPES
+            - MODEL_INPUT_TYPES
+            - RenderInputType
             - BINARY_INPUT_TYPES
             - OUTPUT_FORMATS
             - InputType
@@ -5760,10 +5775,15 @@ modules:
         - MoleculeAtomEntry
         - MoleculeCellEntry
         - MoleculeStructure
+        - packSourceFile
+        - unpackSourceFile
+        - SourceFormat
         - STRUCTURE_SCHEMAS
         - SciengConfig
         - NetworkPolicy
         - INPUT_TYPES
+        - MODEL_INPUT_TYPES
+        - RenderInputType
         - BINARY_INPUT_TYPES
         - OUTPUT_FORMATS
         - InputType
@@ -5783,6 +5803,92 @@ modules:
         - renderAll
         - capabilities
         - loadConfig
+    src/interchange/backend.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:buffer
+      internalDependencies:
+        - file: src/dxf/binary.ts
+          imports:
+            - isBinaryDxf
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/model/index.ts
+          imports:
+            - convertModelFile
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - INPUT_TYPES
+            - InputType
+            - RenderInputType
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - WorkerJob
+          typeOnly: true
+        - file: src/interchange/files.ts
+          imports:
+            - packSourceFile
+            - unpackSourceFile
+          typeOnly: false
+      exports:
+        - render
+    src/interchange/files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:buffer
+        - node:util
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+            - RenderError
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: src/model/index.ts
+          imports:
+            - convertModelFile
+            - readModelFile
+            - ModelFileFormat
+            - ModelFileOutput
+          typeOnly: false
+        - file: src/outline/rows.ts
+          imports:
+            - readOutline
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - INPUT_TYPES
+            - OUTPUT_FORMATS
+            - InputType
+            - OutputFormat
+          typeOnly: false
+      exports:
+        - SourceFormat
+        - packSourceFile
+        - unpackSourceFile
+    src/interchange/pairs.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/types.ts
+          imports:
+            - INPUT_TYPES
+            - InputType
+          typeOnly: false
+      exports:
+        - SOURCE_PAIRS
+        - sourceEntries
     src/ipynb/ansi.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9314,6 +9420,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -11086,6 +11196,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/interchange/pairs.ts
+          imports:
+            - sourceEntries
+          typeOnly: false
         - file: src/browser/input.ts
           imports:
             - MAX_SCALE
@@ -11314,6 +11428,14 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/interchange/files.ts
+          imports:
+            - packSourceFile
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
         - file: src/model/index.ts
           imports:
             - convertModelFile
@@ -11420,6 +11542,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/interchange/pairs.ts
+          imports:
+            - SOURCE_PAIRS
+          typeOnly: false
         - file: src/mermaid/diagrams.ts
           imports:
             - BROWSER_HEADERS
@@ -11985,6 +12111,10 @@ modules:
         - node:path
         - node:url
       internalDependencies:
+        - file: src/interchange/pairs.ts
+          imports:
+            - sourceEntries
+          typeOnly: false
         - file: src/tex/bundles.ts
           imports:
             - serveBundles
@@ -11996,6 +12126,7 @@ modules:
         - BackendEntry
         - Registry
         - CHECK_MODULE_URL
+        - SOURCE_MODULE_URL
         - DEFAULT_REGISTRY
         - registryKey
     src/sarif.ts:
@@ -13283,6 +13414,8 @@ modules:
       exports:
         - INPUT_TYPES
         - InputType
+        - MODEL_INPUT_TYPES
+        - RenderInputType
         - OUTPUT_FORMATS
         - OutputFormat
         - BINARY_INPUT_TYPES
@@ -13897,6 +14030,10 @@ modules:
       nodeDependencies:
         - node:worker_threads
       internalDependencies:
+        - file: src/types.ts
+          imports:
+            - RenderInputType
+          typeOnly: true
         - file: src/errors.ts
           imports:
             - RenderError
@@ -13970,6 +14107,7 @@ modules:
         - file: src/types.ts
           imports:
             - InputType
+            - RenderInputType
             - OutputFormat
             - RenderAsset
             - RenderOptions
@@ -13990,6 +14128,10 @@ modules:
         - node:v8
         - node:worker_threads
       internalDependencies:
+        - file: src/types.ts
+          imports:
+            - RenderInputType
+          typeOnly: true
         - file: src/worker/heap-flags.ts
           imports:
             - hostHeapFlags
@@ -24986,6 +25128,117 @@ modules:
             - INPUT_TYPES
           typeOnly: false
       exports: []
+    test/unit/interchange-files.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/interchange/files.ts
+          imports:
+            - packSourceFile
+            - unpackSourceFile
+            - SourceFormat
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: src/model/index.ts
+          imports:
+            - readModelFile
+            - ModelFileFormat
+          typeOnly: false
+        - file: src/outline/model.ts
+          imports:
+            - saveOutline
+          typeOnly: false
+        - file: src/outline/rows.ts
+          imports:
+            - readOutline
+          typeOnly: false
+        - file: src/types.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - INPUT_TYPES
+            - OUTPUT_FORMATS
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejection
+            - returned
+          typeOnly: false
+      exports: []
+    test/unit/interchange-pairs.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - BINARY_INPUT_TYPES
+            - INPUT_TYPES
+            - OPTION_TABLE
+            - OUTPUT_FORMATS
+            - packSourceFile
+            - render
+            - unpackSourceFile
+            - SourceFormat
+          typeOnly: false
+        - file: src/model/index.ts
+          imports:
+            - convertModelFile
+            - MODEL_FILE_FORMATS
+            - readModelFile
+            - ModelFileFormat
+          typeOnly: false
+        - file: src/pairs.ts
+          imports:
+            - PAIRS
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/model/fit2/fixtures.ts
+          imports:
+            - fixture
+            - inventory
+          typeOnly: false
+        - file: test/support/notebook-images.ts
+          imports:
+            - tinyPng
+          typeOnly: false
+      exports: []
+    test/unit/interchange-render.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - packSourceFile
+            - render
+            - renderAll
+            - unpackSourceFile
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - renderWithRegistry
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - DEFAULT_REGISTRY
+          typeOnly: false
+        - file: test/support/test-registry.ts
+          imports:
+            - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: src/model/index.ts
+          imports:
+            - readModelFile
+          typeOnly: false
+      exports: []
     test/unit/ipynb-ansi.test.ts:
       externalDependencies:
         - bun:test
@@ -28726,6 +28979,10 @@ modules:
           imports:
             - PAIRS
           typeOnly: false
+        - file: src/types.ts
+          imports:
+            - INPUT_TYPES
+          typeOnly: false
         - file: src/range.ts
           imports:
             - describeNumber
@@ -30024,6 +30281,20 @@ modules:
         - file: test/support/settings.ts
           imports:
             - testSettings
+          typeOnly: false
+      exports: []
+    test/unit/source-budget.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - returned
           typeOnly: false
       exports: []
     test/unit/source-bytes.test.ts:
@@ -31847,11 +32118,8 @@ modules:
           imports:
             - runInWorker
             - ReapDeps
+            - WorkerLimits
           typeOnly: false
-        - file: src/worker/protocol.ts
-          imports:
-            - WorkerJob
-          typeOnly: true
         - file: test/support/rejections.ts
           imports:
             - rejectionOf
@@ -31965,33 +32233,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1172
-  totalSourceFiles: 1172
+  totalTypeScriptFiles: 1179
+  totalSourceFiles: 1179
   totalModules: 3
-  totalLinesOfCode: 165934
-  totalExports: 3404
-  entryRoots: 418
-  reachableFiles: 419
+  totalLinesOfCode: 166727
+  totalExports: 3419
+  entryRoots: 421
+  reachableFiles: 422
   dormantFiles: 19
   orphanedFiles: 19
   testOnlyFiles: 0
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 11
-  totalTypeOnlyImports: 451
+  typeOnlyCircularDeps: 12
+  totalTypeOnlyImports: 453
   noImporterFileCount: 15
-  unusedExportsCount: 146
+  unusedExportsCount: 145
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 7
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 19
+  typeOnlyFilesInCycles: 20
   totalClasses: 21
   totalInterfaces: 548
-  totalFunctions: 1275
-  totalTypeGuards: 28
+  totalFunctions: 1280
+  totalTypeGuards: 29
   totalEnums: 0
-  totalConstants: 551
-  totalReExports: 866
+  totalConstants: 554
+  totalReExports: 871
 reachability:
   roots:
     - src/index.ts
@@ -32153,6 +32421,9 @@ reachability:
     - src/html/fetch-image.ts
     - src/html/images.ts
     - src/html/md.ts
+    - src/interchange/backend.ts
+    - src/interchange/files.ts
+    - src/interchange/pairs.ts
     - src/ipynb/ansi.ts
     - src/ipynb/backend-html.ts
     - src/ipynb/backend-md.ts
@@ -32412,7 +32683,7 @@ reachability:
     - src/xml/strict.ts
     - src/yaml/reader.ts
     - src/yaml/scalar.ts
-  reachableCount: 419
+  reachableCount: 422
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

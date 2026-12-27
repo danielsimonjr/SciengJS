@@ -1,3 +1,4 @@
+import { sourceEntries } from "./interchange/pairs.ts";
 import { MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE } from "./browser/input.ts";
 import { RenderError } from "./errors.ts";
 import { describeNumber, inRange, type NumberRange } from "./range.ts";
@@ -710,6 +711,7 @@ export const OPTION_TABLE = freezeDeep({
   "yaml:yaml": NONE,
   "yaml:scng": NONE,
   "yaml:model": NONE,
+  ...sourceEntries(() => NONE),
 } as const satisfies Record<string, Record<string, OptionSpec>>);
 
 /** The key of one supported pair, as `type:format`. */

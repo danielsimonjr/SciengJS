@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Source files in both model formats (issue 344). Store and recover each format and render the stored source.
+- five-axis (source files). Speed: skip the drawing on storage. Stability: keep text and bytes distinct. Reliability: test every native input. Security: check the model in a worker before a render. Maintainability: derive the pairs from the input registry.
+
 - [x] Lean 4 and YAML (issues 342 and 343). Read, check and convert each file to all 22 formats.
 - five-axis (Lean and YAML). Speed: read the source once per output. Stability: retain the source in both model files. Reliability: check the data after a round trip. Security: never execute input. Maintainability: use the existing mesh and browser writers.
 

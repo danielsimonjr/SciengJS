@@ -55,8 +55,8 @@ function colouredTriangles(bytes: Uint8Array): string[] {
 const BOX_SUMMARY = { materials: 1, primitives: 1, triangles: 12, min: [0, 0, 0], max: [10, 20, 30] };
 
 describe("the pairs of the obj and 3mf inputs", () => {
-  test("each type goes to html, png, webp, jpeg, glb, stl, usda, usdz, u3d, pdf3d, prc, dxf, svg and pdf", () => {
-    const formats = ["html", "png", "webp", "jpeg", "glb", "stl", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf"];
+  test("each type goes to html, png, webp, jpeg, glb, stl, usda, usdz, u3d, pdf3d, prc, dxf, svg, pdf, scng and model", () => {
+    const formats = ["html", "png", "webp", "jpeg", "glb", "stl", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "svg", "pdf", "scng", "model"];
     expect(formatsOf("obj")).toEqual(formats);
     expect(formatsOf("3mf")).toEqual(formats);
     expect(INPUT_TYPES).toContain("obj");
@@ -65,6 +65,12 @@ describe("the pairs of the obj and 3mf inputs", () => {
 
   test("each pair has the stage of the same stl pair, a backend and a row of options", () => {
     for (const pair of PAIRS.filter((p) => p.type === "obj" || p.type === "3mf")) {
+      if (pair.format === "scng" || pair.format === "model") {
+        expect(pair.stage).toBe("model");
+        expect(DEFAULT_REGISTRY[registryKey(pair.type, pair.format)]?.backend).toBe("model/source");
+        expect(OPTION_TABLE[`${pair.type}:${pair.format}`]).toEqual({});
+        continue;
+      }
       const image = pair.format === "webp" || pair.format === "jpeg";
       expect(`${pair.type}:${pair.format} ${pair.stage}`).toBe(`${pair.type}:${pair.format} ${pair.format === "png" || pair.format === "pdf" || pair.format === "pdf3d" || image ? "browser" : "mesh"}`);
       const entry = DEFAULT_REGISTRY[registryKey(pair.type, pair.format)];

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { checkOptions, OPTION_TABLE, type OptionSpec } from "../../src/options.ts";
 import { PAIRS } from "../../src/pairs.ts";
+import { INPUT_TYPES } from "../../src/types.ts";
 import { describeNumber, inRange } from "../../src/range.ts";
 import { OPTION_BLOCK_END, OPTION_BLOCK_START, optionMarkdown } from "../../tools/options-readme.ts";
 import { rejection } from "../support/rejections.ts";
@@ -443,8 +444,6 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "lean:mathml": [],
   "lean:lean": [],
   "lean:yaml": [],
-  "lean:scng": [],
-  "lean:model": [],
   "yaml:svg": [],
   "yaml:png": ["scale"],
   "yaml:webp": ["scale", "quality"],
@@ -465,9 +464,13 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "yaml:mathml": [],
   "yaml:lean": [],
   "yaml:yaml": [],
-  "yaml:scng": [],
-  "yaml:model": [],
 };
+
+// Both storage formats take no options, including the Lean and YAML document views.
+for (const type of INPUT_TYPES) {
+  READ_IN_SRC[type + ":scng"] = [];
+  READ_IN_SRC[type + ":model"] = [];
+}
 
 const tableOf = (key: string): Record<string, OptionSpec> => (OPTION_TABLE as Record<string, Record<string, OptionSpec>>)[key]!;
 

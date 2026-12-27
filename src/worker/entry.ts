@@ -1,3 +1,4 @@
+import type { RenderInputType } from "../types.ts";
 import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, WorkerJob, WorkerMessage } from "./protocol.ts";
@@ -14,10 +15,10 @@ import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
  * A backend error that is a RenderError keeps its code. A refused WebAssembly growth and a full call stack map to
  * E_LIMIT. Any other thrown value maps to E_INTERNAL, with a message that names its kind and its content.
  */
-async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerMessage> {
+async function run(job: WorkerJob<RenderInputType>, wasm: WasmLimit | undefined): Promise<WorkerMessage> {
   try {
     const call = job.call === "check" ? "check" : "render";
-    const mod = (await import(job.moduleUrl)) as Partial<Record<string, (req: WorkerJob["request"]) => BackendOutput | Promise<BackendOutput>>>;
+    const mod = (await import(job.moduleUrl)) as Partial<Record<string, (req: WorkerJob<RenderInputType>["request"]) => BackendOutput | Promise<BackendOutput>>>;
     const run = mod[call];
     if (typeof run !== "function") {
       throw new RenderError("E_INTERNAL", `backend module ${job.moduleUrl} exports no ${call} function`);
@@ -26,6 +27,7 @@ async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerM
     return {
       ok: true,
       bytes: out.bytes,
+      ...(out.restored && { restored: out.restored }),
       warnings: cappedWarnings(out.warnings ?? []),
       backend: out.backend,
       assets: out.assets,
@@ -44,7 +46,7 @@ async function run(job: WorkerJob, wasm: WasmLimit | undefined): Promise<WorkerM
   }
 }
 
-const job = workerData as WorkerJob;
+const job = workerData as WorkerJob<RenderInputType>;
 setProfileRoot(job.jobDir);
 // The parent starts each browser, so that the parent reads its exit after this worker ends at any point.
 if (parentPort !== null) setBrowserLauncher(parentLauncher(parentPort));

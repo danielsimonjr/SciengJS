@@ -15,7 +15,7 @@ test("every model export belongs to the file API, a validator route or an intern
     const { imports, exports } = scanner.scan(text);
     if (!file.startsWith("model/")) {
       for (const dependency of imports) {
-        if (file === "outline/model.ts" && dependency.path === "../model/index.ts") {
+        if (["outline/model.ts", "interchange/files.ts", "interchange/backend.ts"].includes(file) && dependency.path === "../model/index.ts") {
           expect(dependency.kind).toBe("import-statement");
           continue;
         }

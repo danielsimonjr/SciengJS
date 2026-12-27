@@ -4,6 +4,11 @@ import type { DxfGroup } from "./reader.ts";
 /** The 22 bytes that identify a binary DXF file. */
 const SIGNATURE = new TextEncoder().encode("AutoCAD Binary DXF\r\n\x1a\0");
 
+/** Check the prefix when a file can hold either text DXF or binary groups. */
+export function isBinaryDxf(bytes: Uint8Array): boolean {
+  return SIGNATURE.every((value, i) => bytes[i] === value);
+}
+
 /** A binary source position counts bytes from zero. It never gives a line number. */
 export class DxfByteError extends RenderError {
   readonly byteOffset: number;
@@ -29,7 +34,7 @@ export function atByteOffset<T>(binary: boolean, read: () => T): T {
 
 /** Gives a function that reads one group at a time, with the same value text as the ASCII reader. */
 export function binaryGroups(bytes: Uint8Array, maxGroups: number): () => DxfGroup | undefined {
-  if (!SIGNATURE.every((value, i) => bytes[i] === value)) throw new DxfByteError("E_INPUT", 0, "invalid binary DXF signature");
+  if (!isBinaryDxf(bytes)) throw new DxfByteError("E_INPUT", 0, "invalid binary DXF signature");
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let offset = SIGNATURE.length;
   // The first record starts with 0 and a non-empty name. A second zero is the high byte of a two-byte code.

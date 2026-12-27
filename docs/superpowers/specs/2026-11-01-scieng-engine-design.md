@@ -27,6 +27,8 @@ The engine holds every renderer. The adapter holds no rendering logic. The adapt
 
 ## Scope
 
+All native inputs can write both model formats. See [source file conversion](source-files.md) for model inputs and file recovery.
+
 ### In scope
 
 | Input | Source format | Outputs | Stage |
@@ -219,7 +221,7 @@ A `RenderError` can carry a `line` and a `column`. Each is one-based. A stage th
 
 `check` reads one source and returns its diagnostics. The call returns no output of a render. A model host calls it to correct a source before a render.
 
-- The request has a `type` and a `source`. `check` reads these two fields only, so a render request is also a check request. `check` takes no options: it reads each source with the strict grammar, as a render without `lenient`.
+- The request has a `type` and a `source`. `check` reads these two fields only, so a native render request is also a check request. `check` takes no options: it reads each source with the strict grammar, as a render without `lenient`.
 - `check` reads the request and the configuration as `render` does. A request that is not an object, an unknown input type and a source of the wrong kind reject with `E_INPUT`. A bad configuration rejects with `E_CONFIG`. A defect of the engine rejects with `E_INTERNAL`.
 - Each fault of the source is a diagnostic, not a rejection. A source with no fault gives an empty list.
 - `check` removes one byte order mark, then applies `maxSourceBytes`. A source over the limit gives one `E_LIMIT` diagnostic, and no worker starts.
@@ -4981,7 +4983,7 @@ The budgets apply to the whole document unless a row names a smaller part.
 | `maxChunks`, `maxInlineBytes` | 65,536 (maximum 2^24), 1 MiB | Chunk entries and the text of one inline array |
 | `maxUseDepth`, `maxExpansion` | 16, 500,000 | Use depth or path length, and placed copies with repeats |
 | `maxEmbeds`, `maxEmbedDepth` | 64, 4 | Embeds with repeats and nested embeds |
-| `maxSourceBytes` | 10 MiB | Keys, free text and embedded sources in UTF-8. A writer that expands a copy counts its canonical text and decoded chunks again before expansion. |
+| `maxSourceBytes` | 10 MiB | Keys, free text and embedded sources in UTF-8. For a [source file](source-files.md) count the original bytes. A writer that expands a copy counts its canonical text and decoded chunks again before expansion. |
 | `maxWarnings`, `maxReportErrors` | 100 each | Warnings and errors before the final count of more items |
 
 Three fixed bounds have no key. The ids are `maxJsonDepth` for 32,768 nested objects and arrays,

@@ -42,7 +42,8 @@ It reads the literal as data and checks the generated form. It never evaluates a
 For either input, use `scng` for a binary `.scng` file or `model` for editable `.scng.json`.
 Use the [model file codec](scng-files.md) and the document vocabulary.
 The root `doc:document` has two `doc:code` children. The first holds the source with its language.
-The second holds the structure JSON. Both representations must pass the same model checks.
+The second holds the structure JSON. Both representations must pass the same model checks. If the additional view exceeds the model budget,
+store the [source alone](source-files.md) and give a warning. The JSON writer can build the view again.
 
 ## Show the structure
 

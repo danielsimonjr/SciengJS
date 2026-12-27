@@ -184,6 +184,12 @@
             ]
           },
           {
+            "file": "./limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
             "file": "./options.ts",
             "imports": [
               "checkOptions"
@@ -200,6 +206,7 @@
             "file": "./registry.ts",
             "imports": [
               "CHECK_MODULE_URL",
+              "SOURCE_MODULE_URL",
               "registryKey",
               "Registry"
             ]
@@ -235,7 +242,8 @@
           {
             "file": "./worker/protocol.ts",
             "imports": [
-              "BackendSettings"
+              "BackendSettings",
+              "BackendOutput"
             ],
             "typeOnly": true
           },
@@ -443,6 +451,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./interchange/pairs.ts",
+            "imports": [
+              "sourceEntries"
+            ]
+          },
+          {
             "file": "./browser/input.ts",
             "imports": [
               "MAX_SCALE",
@@ -601,6 +615,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "./interchange/pairs.ts",
+            "imports": [
+              "SOURCE_PAIRS"
+            ]
+          },
+          {
             "file": "./mermaid/diagrams.ts",
             "imports": [
               "BROWSER_HEADERS",
@@ -669,6 +689,12 @@
         ],
         "internalDependencies": [
           {
+            "file": "./interchange/pairs.ts",
+            "imports": [
+              "sourceEntries"
+            ]
+          },
+          {
             "file": "./tex/bundles.ts",
             "imports": [
               "serveBundles",
@@ -681,6 +707,7 @@
         "workspaceDependencies": [],
         "exports": [
           "CHECK_MODULE_URL",
+          "SOURCE_MODULE_URL",
           "DEFAULT_REGISTRY",
           "registryKey"
         ],
@@ -692,6 +719,7 @@
         ],
         "constants": [
           "CHECK_MODULE_URL",
+          "SOURCE_MODULE_URL",
           "DEFAULT_REGISTRY"
         ]
       },
@@ -822,6 +850,7 @@
         "workspaceDependencies": [],
         "exports": [
           "INPUT_TYPES",
+          "MODEL_INPUT_TYPES",
           "OUTPUT_FORMATS",
           "BINARY_INPUT_TYPES"
         ],
@@ -837,6 +866,7 @@
         ],
         "constants": [
           "INPUT_TYPES",
+          "MODEL_INPUT_TYPES",
           "OUTPUT_FORMATS",
           "BINARY_INPUT_TYPES"
         ]
@@ -5468,6 +5498,7 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "isBinaryDxf",
           "DxfByteError",
           "atByteOffset",
           "binaryGroups"
@@ -5476,6 +5507,7 @@
           "DxfByteError"
         ],
         "functions": [
+          "isBinaryDxf",
           "atByteOffset",
           "binaryGroups"
         ]
@@ -8953,7 +8985,7 @@
               "Capability",
               "CheckRequest",
               "CheckResult",
-              "InputType",
+              "RenderInputType",
               "OutputFormat",
               "RenderRequest",
               "RenderResult",
@@ -9069,6 +9101,15 @@
             "reExport": true
           },
           {
+            "file": "./interchange/files.ts",
+            "imports": [
+              "packSourceFile",
+              "unpackSourceFile",
+              "SourceFormat"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./structure/schemas.ts",
             "imports": [
               "STRUCTURE_SCHEMAS"
@@ -9088,6 +9129,8 @@
             "file": "./types.ts",
             "imports": [
               "INPUT_TYPES",
+              "MODEL_INPUT_TYPES",
+              "RenderInputType",
               "BINARY_INPUT_TYPES",
               "OUTPUT_FORMATS",
               "InputType",
@@ -9184,10 +9227,15 @@
           "MoleculeAtomEntry",
           "MoleculeCellEntry",
           "MoleculeStructure",
+          "packSourceFile",
+          "unpackSourceFile",
+          "SourceFormat",
           "STRUCTURE_SCHEMAS",
           "SciengConfig",
           "NetworkPolicy",
           "INPUT_TYPES",
+          "MODEL_INPUT_TYPES",
+          "RenderInputType",
           "BINARY_INPUT_TYPES",
           "OUTPUT_FORMATS",
           "InputType",
@@ -9285,10 +9333,15 @@
           "MoleculeAtomEntry",
           "MoleculeCellEntry",
           "MoleculeStructure",
+          "packSourceFile",
+          "unpackSourceFile",
+          "SourceFormat",
           "STRUCTURE_SCHEMAS",
           "SciengConfig",
           "NetworkPolicy",
           "INPUT_TYPES",
+          "MODEL_INPUT_TYPES",
+          "RenderInputType",
           "BINARY_INPUT_TYPES",
           "OUTPUT_FORMATS",
           "InputType",
@@ -9310,6 +9363,163 @@
           "renderAll",
           "capabilities",
           "loadConfig"
+        ]
+      }
+    },
+    "interchange": {
+      "src/interchange/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "buffer",
+            "imports": [
+              "isUtf8"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../dxf/binary.ts",
+            "imports": [
+              "isBinaryDxf"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../model/index.ts",
+            "imports": [
+              "convertModelFile"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "BINARY_INPUT_TYPES",
+              "INPUT_TYPES",
+              "InputType",
+              "RenderInputType"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./files.ts",
+            "imports": [
+              "packSourceFile",
+              "unpackSourceFile"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/interchange/files.ts": {
+        "description": "A full part takes 4 MiB of ASCII, within the model string limit. Only the last part can need padding.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "buffer",
+            "imports": [
+              "isUtf8"
+            ]
+          },
+          {
+            "module": "util",
+            "imports": [
+              "isDeepStrictEqual"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../model/index.ts",
+            "imports": [
+              "convertModelFile",
+              "readModelFile",
+              "ModelFileFormat",
+              "ModelFileOutput"
+            ]
+          },
+          {
+            "file": "../outline/rows.ts",
+            "imports": [
+              "readOutline"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "BINARY_INPUT_TYPES",
+              "INPUT_TYPES",
+              "OUTPUT_FORMATS",
+              "InputType",
+              "OutputFormat"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "packSourceFile",
+          "unpackSourceFile"
+        ],
+        "functions": [
+          "packSourceFile",
+          "unpackSourceFile"
+        ]
+      },
+      "src/interchange/pairs.ts": {
+        "description": "The two outline writers also include parsed data and already have their own pairs.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../types.ts",
+            "imports": [
+              "INPUT_TYPES",
+              "InputType"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "SOURCE_PAIRS",
+          "sourceEntries"
+        ],
+        "functions": [
+          "sourceEntries"
+        ],
+        "constants": [
+          "SOURCE_PAIRS"
         ]
       }
     },
@@ -15555,10 +15765,16 @@
         ]
       },
       "src/model/index.ts": {
-        "description": "Entry point exporting 5 symbols",
+        "description": "The worker can lower the array limit. An application cannot raise the file codec budget.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -18799,6 +19015,18 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../interchange/files.ts",
+            "imports": [
+              "packSourceFile"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
           {
             "file": "../model/index.ts",
             "imports": [
@@ -23051,6 +23279,13 @@
         ],
         "internalDependencies": [
           {
+            "file": "../types.ts",
+            "imports": [
+              "RenderInputType"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "../errors.ts",
             "imports": [
               "RenderError",
@@ -23167,6 +23402,7 @@
             "file": "../types.ts",
             "imports": [
               "InputType",
+              "RenderInputType",
               "OutputFormat",
               "RenderAsset",
               "RenderOptions"
@@ -23233,6 +23469,13 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "../types.ts",
+            "imports": [
+              "RenderInputType"
+            ],
+            "typeOnly": true
+          },
           {
             "file": "./heap-flags.ts",
             "imports": [
@@ -24217,6 +24460,7 @@
       {
         "members": [
           "src/geojson/project.ts",
+          "src/interchange/pairs.ts",
           "src/mesh/las.ts",
           "src/mesh/read.ts",
           "src/options.ts",
@@ -24480,6 +24724,14 @@
       "name": "Entry",
       "files": [
         "src/index.ts"
+      ]
+    },
+    {
+      "name": "Interchange",
+      "files": [
+        "src/interchange/backend.ts",
+        "src/interchange/files.ts",
+        "src/interchange/pairs.ts"
       ]
     },
     {

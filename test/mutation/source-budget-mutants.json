@@ -1,0 +1,108 @@
+{
+  "mutants": [
+    {
+      "id": "source-budget-root-shape",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "Object.keys(root).length !== 3 ||",
+      "replacement": "false ||",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-title",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "root.props.title !== \"SciengJS source v1\" ||",
+      "replacement": "false ||",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-empty-children",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "!root.children.length || root.children.length > 4",
+      "replacement": "root.children.length > 4",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-code-shape",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "Object.keys(child).length !== 2 ||",
+      "replacement": "false ||",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-language",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "!/^[a-z0-9]{1,32}(?:\\+base64)?$/.test(language)",
+      "replacement": "!/^[a-z0-9]{1,32}(?:\\+base64)?$/i.test(language)",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-multiple-text",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "root.children.length === 1 ? Buffer.byteLength(text) : undefined",
+      "replacement": "Buffer.byteLength(text)",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-text-size",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "root.children.length === 1 ? Buffer.byteLength(text) : undefined",
+      "replacement": "root.children.length === 1 ? text.length : undefined",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-part-size",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "const last = index === root.children.length - 1;",
+      "replacement": "const last = true;",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-canonical",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "decoded.toString(\"base64\") !== text",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-decoded-size",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "bytes += decoded.length;",
+      "replacement": "bytes += text.length;",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-count",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "sourceBytes = fileSize ?? 0",
+      "replacement": "sourceBytes = 0",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-zero",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "fileSize === undefined && spec !== \"ref\"",
+      "replacement": "!fileSize && spec !== \"ref\"",
+      "equivalent": null
+    },
+    {
+      "id": "source-budget-exact",
+      "file": "src/model/reader.ts",
+      "test": "test/unit/source-budget.test.ts",
+      "original": "sourceBytes > limits.maxSourceBytes",
+      "replacement": "sourceBytes >= limits.maxSourceBytes",
+      "equivalent": null
+    }
+  ]
+}
