@@ -39,6 +39,7 @@ See the [USDZ, PRC and PDF run](https://github.com/danielsimonjr/SciengJS/action
 - [IFX](https://github.com/ningfei/u3d/tree/5c141d9f0d366357e2b7cf93af2eade284a334be) reads the U3D models. The checks cover triangles, indices, normals, colours, units, projection, clipping and light.
   Each file has its own process. After IFX shutdown the test exits directly to avoid a fault in the Linux texture plugin during cleanup.
 - [PRCTools](https://github.com/vectorgraphics/asymptote/tree/3a73c3571a795e63e4f682931d81a64e4e180a63/prc/PRCTools) reads Adobe PRC 8137. The checks compare the part tree, names, positions, normals, triangle indices, styles and units to the input meshes.
+  The first box in `colours.usda` gives a separate check of the visible faces and the colours of all six sides.
 - For STEP, look for a red cube and a blue cylinder. The PRC tree has two parts and five product occurrences. The IGES cube measures 10 mm on each axis.
 - Compare the initial U3D view, lighting and face colours in a second viewer. For PRC, inspect the tree and the units as well.
 

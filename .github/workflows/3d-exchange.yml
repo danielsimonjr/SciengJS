@@ -76,6 +76,7 @@ jobs:
           bun run docs:check
           git diff --stat -- docs/architecture
           git diff --full-index -U0 -- docs/architecture
+      - run: node tools/options-readme.ts --write && git diff --exit-code -- README.md
       - run: bun run typecheck
         if: ${{ !cancelled() }}
       - run: bun run build

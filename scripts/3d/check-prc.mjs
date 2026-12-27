@@ -2,13 +2,13 @@
 // This is a check of the corpus. Do not open arbitrary files with the external reader.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cases, input } from "./cases.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig } from "../../dist/config.js";
 import { readMeshes } from "../../dist/mesh/backend-glb.js";
 import { triangleGroups, DEFAULT_COLOUR } from "../../dist/mesh/glb.js";
 import { readCad } from "../../dist/mesh/read.js";
+import { cases, input } from "./cases.mjs";
 
 const [folder, reader] = process.argv.slice(2);
 const settings = await loadConfig({ allowNetwork: "none" });
@@ -44,13 +44,14 @@ function compare(values, expected, what) {
 
 // Use child links from the independent reader to recover the ordered product tree.
 function checkTree(lines, meshes, root) {
-  const parts = sections(lines, "Part Definition");
+  const tree = lines.slice(lines.indexOf("--Tree--"), lines.indexOf("--Tessellation--"));
+  const parts = sections(tree.slice(0, tree.indexOf("--Product Occurrence--")), "Part Definition");
   assert.equal(parts.length, meshes.length);
   for (const [i, part] of parts.entries()) {
     assert.equal(field(part, "Name").value, '"' + meshes[i].name + '"');
     assert.equal(Number(field(part, "index_tessellation").value), i);
   }
-  const nodes = sections(lines, "Product Occurrence");
+  const nodes = sections(tree, "Product Occurrence");
   assert.equal(Number(field(lines, "index_position + 1 =").value), nodes.length);
   assert.equal(Number(field(lines, "index_product_occurence").value), nodes.length);
   assert.equal(field(lines, "active?").value, "yes");
@@ -78,7 +79,10 @@ function checkTree(lines, meshes, root) {
   return nodes.length;
 }
 
-function checkTess(lines, mesh, styles) {
+// The first box in colours.usda has six quads. Each quad gives two triangles.
+const boxColours = [[1, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 0.5]];
+
+function checkTess(lines, mesh, styles, checkBox) {
   compare(list(lines, "number_of_coordinates"), mesh.positions, "positions");
   const normals = list(lines, "number_of_normal_coordinates");
   if (mesh.normals) compare(normals, mesh.normals, "normals");
@@ -102,11 +106,15 @@ function checkTess(lines, mesh, styles) {
   let at = 0;
   for (const [i, face] of faces.entries()) {
     const group = groups[i];
+    assert.equal(field(face, "size_of_line_attributes").value, "1");
+    assert.equal(field(face, "used_entities_flag").value, "2");
+    assert.equal(field(face, "behaviour").value, "1");
     const style = Number(field(face, "index_of_line_style").value);
     compare(styles[style], group.colour ?? DEFAULT_COLOUR, "face colour");
     assert.equal(Number(field(face, "start_triangulated").value), at);
     assert.deepEqual(list(face, "size_of_sizes_triangulated"), [group.triangles.length]);
     for (const t of group.triangles) {
+      if (checkBox) compare(styles[style], boxColours[Math.floor(t / 2)], "box face colour");
       for (const v of mesh.indices.subarray(t * 3, t * 3 + 3)) {
         assert.equal(indices[at++], 3 * (mesh.normals ? v : t));
         assert.equal(indices[at++], 3 * v);
@@ -114,6 +122,8 @@ function checkTess(lines, mesh, styles) {
     }
   }
   assert.equal(indices.length, at);
+  assert.equal(at, 2 * mesh.indices.length);
+  if (checkBox) assert.equal(at / 6, 2 * boxColours.length);
   return at / 6;
 }
 
@@ -142,6 +152,6 @@ for (const [id, path] of Object.entries(cases)) {
   const tess = sections(lines, "3D Tessellation");
   assert.equal(tess.length, meshes.length);
   let count = 0;
-  for (const [i, lines] of tess.entries()) count += checkTess(lines, meshes[i], styles);
+  for (const [i, lines] of tess.entries()) count += checkTess(lines, meshes[i], styles, id === "usda" && i === 0);
   console.log("PRC", id, meshes.length, "parts", occurrenceCount, "occurrences", count, "triangles", colours.length, "RGB styles, 1 mm");
 }
