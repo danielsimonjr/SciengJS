@@ -3575,14 +3575,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 61
+      "loc": 88
     },
     {
       "file": "test/model/history.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 172
+      "loc": 213
     },
     {
       "file": "test/model/json-vectors.ts",

@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 1085,
     "totalModules": 3,
-    "totalExports": 3248
+    "totalExports": 3250
   },
   "modules": {
     "tools": {
@@ -24032,13 +24032,17 @@
         "externalDependencies": [
           "bun:test"
         ],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          "node:fs"
+        ],
         "internalDependencies": [
           {
             "file": "test/model/history.ts",
             "imports": [
               "changes",
               "cover",
+              "interimP1",
+              "rowStarts",
               "Snapshot"
             ],
             "typeOnly": false
@@ -24087,7 +24091,9 @@
         "exports": [
           "Snapshot",
           "changes",
-          "cover"
+          "cover",
+          "interimP1",
+          "rowStarts"
         ]
       },
       "test/model/json-vectors.ts": {
@@ -44223,8 +44229,8 @@
     "totalTypeScriptFiles": 1085,
     "totalSourceFiles": 1085,
     "totalModules": 3,
-    "totalLinesOfCode": 157547,
-    "totalExports": 3248,
+    "totalLinesOfCode": 157615,
+    "totalExports": 3250,
     "entryRoots": 405,
     "reachableFiles": 406,
     "dormantFiles": 19,
@@ -44242,10 +44248,10 @@
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 20,
     "totalInterfaces": 540,
-    "totalFunctions": 1191,
+    "totalFunctions": 1192,
     "totalTypeGuards": 27,
     "totalEnums": 0,
-    "totalConstants": 503,
+    "totalConstants": 504,
     "totalReExports": 859
   },
   "reachability": {

@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "bun:test";
-import { changes, cover, type Snapshot } from "./history.ts";
+import { changes, cover, interimP1, rowStarts, type Snapshot } from "./history.ts";
 import { manifest } from "../../src/model/manifest.ts";
 
 function start(): Snapshot {
@@ -58,4 +59,30 @@ test("records must explain the old and new result of each changed file", () => {
   expect(()=>cover(diff,[record])).not.toThrow();
   expect(()=>cover(diff,[{...record,results:[{...row,link:"missing"}]}])).toThrow();
   expect(()=>cover(diff,[{...record,results:[{...row,next:null}]}])).toThrow();
+});
+
+test("the approved commit and contract digest agree with the owner record", () => {
+  const record = readFileSync(new URL("../../docs/analysis/universal-model/signatures/interim-p1.md", import.meta.url), "utf8");
+  expect(record).toContain("Commit: `" + interimP1.commit + "`");
+  expect(record).toContain("Contract SHA-256: `" + interimP1.digest + "`");
+});
+
+test("the P1 start stays fixed across later commits and precedes P1b", () => {
+  const { commit, digest } = interimP1;
+  const history = ["old", commit, "later", "second", "tip"];
+  const starts = rowStarts(history, digest, {});
+  expect(starts("old")).toEqual([]);
+  expect(starts(commit)).toEqual([commit]);
+  expect(starts("later")).toEqual([commit]);
+  expect(starts("tip")).toEqual([commit]);
+  const tagged = rowStarts(history, digest, {p1:commit, p1b:"second"});
+  expect(tagged("later")).toEqual([commit]);
+  expect(tagged("second")).toEqual([commit,"second"]);
+  expect(tagged("tip")).toEqual([commit,"second"]);
+  expect(() => starts("unknown")).toThrow();
+  expect(() => rowStarts(["unrelated"],digest,{})).toThrow();
+  expect(() => rowStarts(history,"0".repeat(64),{})).toThrow();
+  expect(() => rowStarts(history,digest,{p1:"later"})).toThrow();
+  expect(() => rowStarts(history,digest,{p1b:"old"})).toThrow();
+  expect(() => rowStarts(history,digest,{p1b:commit})).toThrow();
 });

@@ -551,8 +551,8 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/digest-depth.test.ts` | (root) | tests | test | 4 |
 | `test/model/digest-vectors.ts` | (root) | tests | test | 70 |
 | `test/model/digest.test.ts` | (root) | tests | test | 152 |
-| `test/model/history.test.ts` | (root) | tests | test | 61 |
-| `test/model/history.ts` | (root) | tests | test | 172 |
+| `test/model/history.test.ts` | (root) | tests | test | 88 |
+| `test/model/history.ts` | (root) | tests | test | 213 |
 | `test/model/json-vectors.ts` | (root) | tests | test | 54 |
 | `test/model/large-keys.test.ts` | (root) | tests | test | 44 |
 | `test/model/limits-child.ts` | (root) | tests | test | 75 |
