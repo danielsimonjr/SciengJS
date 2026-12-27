@@ -86,3 +86,17 @@ test("the P1 start stays fixed across later commits and precedes P1b", () => {
   expect(() => rowStarts(history,digest,{p1b:"old"})).toThrow();
   expect(() => rowStarts(history,digest,{p1b:commit})).toThrow();
 });
+
+test("a new required property counts only when its kind belonged to the start tree", () => {
+  const first = start();
+  const existing = first.entries.find(e => e.type === "kind")!;
+  const kind = { ...existing, key:"new-kind", name:"core:new" };
+  const before = start();
+  before.entries.push(kind);
+  const after = structuredClone(before);
+  const prop = { ...kind, key:"new-prop", name:kind.name + ".name", type:"text", required:true };
+  const oldProp = { ...prop, key:"old-prop", name:existing.name + ".name" };
+  after.entries.push(prop, oldProp);
+  expect(changes(before, after, first)).toMatchObject({units:[oldProp.key], adds:[prop.key]});
+  expect(changes(first, after, first)).toMatchObject({units:[oldProp.key], adds:[kind.key, prop.key]});
+});

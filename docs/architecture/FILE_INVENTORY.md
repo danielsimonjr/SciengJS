@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1085
+**Total files**: 1122
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 406 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 19 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 611 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 648 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 49 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1085** | |
+| **Total** | **1122** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 425 |
-| `tests` | 611 |
+| `tests` | 648 |
 | `tools` | 49 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 679 |
+| `(root)` | 716 |
 | `@danielsimonjr/sciengjs` | 406 |
 
 ## All files
@@ -551,8 +551,45 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/digest-depth.test.ts` | (root) | tests | test | 4 |
 | `test/model/digest-vectors.ts` | (root) | tests | test | 70 |
 | `test/model/digest.test.ts` | (root) | tests | test | 152 |
-| `test/model/history.test.ts` | (root) | tests | test | 88 |
-| `test/model/history.ts` | (root) | tests | test | 213 |
+| `test/model/fit2/audit.ts` | (root) | tests | test | 75 |
+| `test/model/fit2/breaks.test.ts` | (root) | tests | test | 126 |
+| `test/model/fit2/breaks.ts` | (root) | tests | test | 141 |
+| `test/model/fit2/check.ts` | (root) | tests | test | 18 |
+| `test/model/fit2/controls.test.ts` | (root) | tests | test | 92 |
+| `test/model/fit2/documents-size.test.ts` | (root) | tests | test | 18 |
+| `test/model/fit2/documents-size.ts` | (root) | tests | test | 83 |
+| `test/model/fit2/documents.test.ts` | (root) | tests | test | 38 |
+| `test/model/fit2/documents.ts` | (root) | tests | test | 83 |
+| `test/model/fit2/fit.test.ts` | (root) | tests | test | 9 |
+| `test/model/fit2/fixtures.ts` | (root) | tests | test | 21 |
+| `test/model/fit2/geometry-size.test.ts` | (root) | tests | test | 62 |
+| `test/model/fit2/geometry-size.ts` | (root) | tests | test | 116 |
+| `test/model/fit2/geometry.test.ts` | (root) | tests | test | 78 |
+| `test/model/fit2/geometry.ts` | (root) | tests | test | 50 |
+| `test/model/fit2/geometry/cad.ts` | (root) | tests | test | 139 |
+| `test/model/fit2/geometry/crate.ts` | (root) | tests | test | 157 |
+| `test/model/fit2/geometry/scale.ts` | (root) | tests | test | 18 |
+| `test/model/fit2/inventory.ts` | (root) | tests | test | 19 |
+| `test/model/fit2/mapping.test.ts` | (root) | tests | test | 43 |
+| `test/model/fit2/mapping.ts` | (root) | tests | test | 181 |
+| `test/model/fit2/measure.test.ts` | (root) | tests | test | 82 |
+| `test/model/fit2/measure.ts` | (root) | tests | test | 131 |
+| `test/model/fit2/report.test.ts` | (root) | tests | test | 23 |
+| `test/model/fit2/report.ts` | (root) | tests | test | 92 |
+| `test/model/fit2/sample.ts` | (root) | tests | test | 19 |
+| `test/model/fit2/science-size.test.ts` | (root) | tests | test | 40 |
+| `test/model/fit2/science-size.ts` | (root) | tests | test | 213 |
+| `test/model/fit2/science.test.ts` | (root) | tests | test | 81 |
+| `test/model/fit2/science.ts` | (root) | tests | test | 92 |
+| `test/model/fit2/slots.ts` | (root) | tests | test | 57 |
+| `test/model/fit2/structures-size.test.ts` | (root) | tests | test | 32 |
+| `test/model/fit2/structures-size.ts` | (root) | tests | test | 100 |
+| `test/model/fit2/structures.test.ts` | (root) | tests | test | 49 |
+| `test/model/fit2/structures.ts` | (root) | tests | test | 82 |
+| `test/model/fit2/structures/graphs.ts` | (root) | tests | test | 54 |
+| `test/model/fit2/structures/molecules.ts` | (root) | tests | test | 71 |
+| `test/model/history.test.ts` | (root) | tests | test | 102 |
+| `test/model/history.ts` | (root) | tests | test | 216 |
 | `test/model/json-vectors.ts` | (root) | tests | test | 54 |
 | `test/model/large-keys.test.ts` | (root) | tests | test | 44 |
 | `test/model/limits-child.ts` | (root) | tests | test | 75 |

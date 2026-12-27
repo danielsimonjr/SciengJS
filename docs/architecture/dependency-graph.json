@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1085,
+    "totalFiles": 1122,
     "totalModules": 3,
-    "totalExports": 3250
+    "totalExports": 3309
   },
   "modules": {
     "tools": {
@@ -24028,6 +24028,1677 @@
         ],
         "exports": []
       },
+      "test/model/fit2/audit.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "Checked",
+              "Element"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "manifest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "object"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "account",
+          "scan"
+        ]
+      },
+      "test/model/fit2/breaks.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "Entry"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/model/history.ts",
+            "imports": [
+              "Snapshot"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/model/fit2/breaks.ts",
+            "imports": [
+              "cumulative",
+              "enforce",
+              "validateTags"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/breaks.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/history.ts",
+            "imports": [
+              "changes",
+              "contractDigest",
+              "git",
+              "interimP1",
+              "lines",
+              "read",
+              "rowStarts",
+              "snapshot",
+              "taggedCommit",
+              "Change",
+              "Snapshot"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "cumulative",
+          "enforce",
+          "validateTags"
+        ]
+      },
+      "test/model/fit2/check.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:child_process",
+          "node:fs",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "inventory"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/report.ts",
+            "imports": [
+              "validate",
+              "summarize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/controls.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/audit.ts",
+            "imports": [
+              "account",
+              "scan"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/documents.ts",
+            "imports": [
+              "documents"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/mapping.ts",
+            "imports": [
+              "decode",
+              "encode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/measure.ts",
+            "imports": [
+              "measure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/documents-size.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/documents.ts",
+            "imports": [
+              "documents"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/documents-size.ts",
+            "imports": [
+              "documentsCaps",
+              "documentsNotes",
+              "documentsSize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/documents-size.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "MAX_NOTEBOOK_CELLS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "readMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "documentsSize",
+          "documentsCaps",
+          "documentsNotes"
+        ]
+      },
+      "test/model/fit2/documents.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/documents.ts",
+            "imports": [
+              "documents",
+              "documentPositions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/documents.ts": {
+        "externalDependencies": [
+          "@mathjax/src/js/input/tex/TexParser.js",
+          "parse5"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/html/convert.ts",
+            "imports": [
+              "checkHtmlDepth",
+              "prescanHtmlDepth"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/ipynb/reader.ts",
+            "imports": [
+              "readNotebook"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/markdown/reader.ts",
+            "imports": [
+              "readMarkdown"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml-write.ts",
+            "imports": [
+              "mathToMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/mathml.ts",
+            "imports": [
+              "readMathml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/math/source.ts",
+            "imports": [
+              "checkMathChars"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/detect.ts",
+            "imports": [
+              "detectBundles",
+              "sanitize"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/tex/preamble.ts",
+            "imports": [
+              "splitPreamble"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/xml/strict.ts",
+            "imports": [
+              "readXml"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "documents",
+          "documentPositions"
+        ]
+      },
+      "test/model/fit2/fit.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/types.ts",
+            "imports": [
+              "INPUT_TYPES"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture",
+              "inventory"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/fixtures.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "inventory",
+          "fixture"
+        ]
+      },
+      "test/model/fit2/geometry/cad.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry/scale.ts",
+            "imports": [
+              "fit"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "step",
+          "iges",
+          "brep"
+        ]
+      },
+      "test/model/fit2/geometry/crate.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:buffer"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/usdc-tables.ts",
+            "imports": [
+              "CrateCursor",
+              "crateTables"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usdz-read.ts",
+            "imports": [
+              "readUsdzLayer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/zip.ts",
+            "imports": [
+              "writeStoredZip"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry/scale.ts",
+            "imports": [
+              "fit"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "usdc",
+          "usdz"
+        ]
+      },
+      "test/model/fit2/geometry/scale.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "fit"
+        ]
+      },
+      "test/model/fit2/geometry-size.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/usdz-read.ts",
+            "imports": [
+              "readUsdzLayer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usdc-tables.ts",
+            "imports": [
+              "crateTables"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "MeshFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "PlyFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/model/fit2/geometry.ts",
+            "imports": [
+              "geometry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry-size.ts",
+            "imports": [
+              "geometrySize",
+              "geometryNotes",
+              "geometryCaps"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/geometry-size.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:buffer"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-glb.ts",
+            "imports": [
+              "readGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/glb.ts",
+            "imports": [
+              "writeGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-3mf.ts",
+            "imports": [
+              "read3mf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/threemf.ts",
+            "imports": [
+              "write3mf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry/scale.ts",
+            "imports": [
+              "fit"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry/cad.ts",
+            "imports": [
+              "step",
+              "iges",
+              "brep"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry/crate.ts",
+            "imports": [
+              "usdc",
+              "usdz"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "geometrySize",
+          "geometryCaps",
+          "geometryNotes"
+        ]
+      },
+      "test/model/fit2/geometry.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/mesh/read-obj.ts",
+            "imports": [
+              "OBJ_FAN_WARNING",
+              "OBJ_MATERIAL_WARNING"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "CadMesh",
+              "CadProduct",
+              "MeshFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "PlyFile"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/mesh/usda-parse.ts",
+            "imports": [
+              "UsdaLayer"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/model/fit2/geometry.ts",
+            "imports": [
+              "geometry",
+              "positions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/geometry.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read.ts",
+            "imports": [
+              "readCad",
+              "CadFormat",
+              "CadProduct"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-3mf.ts",
+            "imports": [
+              "read3mf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-glb.ts",
+            "imports": [
+              "readGlb"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-obj.ts",
+            "imports": [
+              "readObj"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-ply.ts",
+            "imports": [
+              "readPly"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/read-stl.ts",
+            "imports": [
+              "readStl"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-mesh.ts",
+            "imports": [
+              "buildUsdMeshes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usda-parse.ts",
+            "imports": [
+              "parseUsda"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usdc.ts",
+            "imports": [
+              "readUsdc"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/usdz-read.ts",
+            "imports": [
+              "readUsdz",
+              "readUsdzLayer"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "positions",
+          "geometry"
+        ]
+      },
+      "test/model/fit2/inventory.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/geometry.ts",
+            "imports": [
+              "geometry",
+              "positions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/science.ts",
+            "imports": [
+              "science",
+              "positions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures.ts",
+            "imports": [
+              "structures",
+              "positions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/documents.ts",
+            "imports": [
+              "documents",
+              "documentPositions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry-size.ts",
+            "imports": [
+              "geometrySize",
+              "geometryCaps",
+              "geometryNotes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/science-size.ts",
+            "imports": [
+              "scienceSize",
+              "scienceCaps",
+              "scienceNotes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures-size.ts",
+            "imports": [
+              "structuresSize",
+              "structuresCaps",
+              "structuresNotes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/documents-size.ts",
+            "imports": [
+              "documentsSize",
+              "documentsCaps",
+              "documentsNotes"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "readers",
+          "positions",
+          "caps",
+          "generate",
+          "method",
+          "minimum",
+          "targets"
+        ]
+      },
+      "test/model/fit2/mapping.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/documents.ts",
+            "imports": [
+              "documents"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/mapping.ts",
+            "imports": [
+              "encode",
+              "decode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/audit.ts",
+            "imports": [
+              "account",
+              "scan"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures.ts",
+            "imports": [
+              "structures"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/geometry.ts",
+            "imports": [
+              "geometry"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/science.ts",
+            "imports": [
+              "science"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/mapping.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "object",
+              "Fields"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "readNumber",
+              "NumericType"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "Element",
+              "Model"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "Vocabulary"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/model/fit2/slots.ts",
+            "imports": [
+              "slots"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "encode",
+          "decode"
+        ]
+      },
+      "test/model/fit2/measure.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:buffer",
+          "node:crypto"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/measure.ts",
+            "imports": [
+              "measure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/measure.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:buffer"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/errors.ts",
+            "imports": [
+              "limitError"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "collectChunkUses",
+              "writeContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/fields.ts",
+            "imports": [
+              "invalid",
+              "object",
+              "Fields"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "streamModelJson",
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/numbers.ts",
+            "imports": [
+              "readNumber",
+              "NumericType"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel",
+              "readModelContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/vocabulary.ts",
+            "imports": [
+              "Vocabulary"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "measure"
+        ]
+      },
+      "test/model/fit2/report.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/report.ts",
+            "imports": [
+              "validate",
+              "report",
+              "summarize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/report.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict",
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/manifest.ts",
+            "imports": [
+              "manifest"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture",
+              "inventory"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/inventory.ts",
+            "imports": [
+              "readers",
+              "positions",
+              "caps",
+              "generate",
+              "method",
+              "targets",
+              "minimum"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/mapping.ts",
+            "imports": [
+              "encode",
+              "decode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/audit.ts",
+            "imports": [
+              "account",
+              "scan"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "validate",
+          "summarize",
+          "report"
+        ]
+      },
+      "test/model/fit2/sample.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/inventory.ts",
+            "imports": [
+              "readers",
+              "generate",
+              "targets"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/mapping.ts",
+            "imports": [
+              "encode"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/measure.ts",
+            "imports": [
+              "measure"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "sample"
+        ]
+      },
+      "test/model/fit2/science-size.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/science.ts",
+            "imports": [
+              "science"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/science-size.ts",
+            "imports": [
+              "scienceCaps",
+              "scienceNotes",
+              "scienceSize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/science-size.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/fits/reader.ts",
+            "imports": [
+              "readFits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "lasHeader"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "MAX_ROWS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/fits-files.ts",
+            "imports": [
+              "ascii",
+              "card",
+              "join",
+              "padBlock",
+              "BLOCK"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "scienceSize",
+          "scienceCaps",
+          "scienceNotes"
+        ]
+      },
+      "test/model/fit2/science.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/science.ts",
+            "imports": [
+              "science",
+              "positions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/science.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/cdf/records.ts",
+            "imports": [
+              "readCdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cdf/values.ts",
+            "imports": [
+              "readValues"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dataset/render.ts",
+            "imports": [
+              "DatasetVariable"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "src/dicom/reader.ts",
+            "imports": [
+              "readDicom"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/fits/image.ts",
+            "imports": [
+              "chooseImage",
+              "readPlane"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/fits/reader.ts",
+            "imports": [
+              "readFits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/fits/table.ts",
+            "imports": [
+              "describeTable",
+              "isTableUnit",
+              "readColumn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/hdf5/reader.ts",
+            "imports": [
+              "readHdf5"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/las.ts",
+            "imports": [
+              "lasHeader",
+              "lasPoints"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/netcdf/reader.ts",
+            "imports": [
+              "readNetcdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/jcamp.ts",
+            "imports": [
+              "readJcamp"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/reader.ts",
+            "imports": [
+              "readPlotFigure"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/table.ts",
+            "imports": [
+              "scanTable"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/plot/touchstone.ts",
+            "imports": [
+              "readTouchstone"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/vcd/reader.ts",
+            "imports": [
+              "readVcd"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/wavedrom/reader.ts",
+            "imports": [
+              "readWaveJson"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "science",
+          "positions"
+        ]
+      },
+      "test/model/fit2/slots.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "slots"
+        ]
+      },
+      "test/model/fit2/structures/graphs.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "graphs"
+        ]
+      },
+      "test/model/fit2/structures/molecules.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "molecules"
+        ]
+      },
+      "test/model/fit2/structures-size.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/modelica/structure.ts",
+            "imports": [
+              "modelicaToGraph",
+              "readModelicaOptions"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "ModelicaModel"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "test/model/fit2/structures.ts",
+            "imports": [
+              "structures"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures-size.ts",
+            "imports": [
+              "buildCopies",
+              "copyLimits",
+              "structuresCaps",
+              "structuresNotes",
+              "structuresSize"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/structures-size.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures/graphs.ts",
+            "imports": [
+              "graphs"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures/molecules.ts",
+            "imports": [
+              "molecules"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "buildCopies",
+          "copyLimits",
+          "structuresCaps",
+          "structuresSize",
+          "structuresNotes"
+        ]
+      },
+      "test/model/fit2/structures.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/model/fit2/fixtures.ts",
+            "imports": [
+              "fixture"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/fit2/structures.ts",
+            "imports": [
+              "structures",
+              "positions"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/fit2/structures.ts": {
+        "externalDependencies": [
+          "openchemlib"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/bpmn/model.ts",
+            "imports": [
+              "readBpmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/sdf.ts",
+            "imports": [
+              "checkSdfRecord",
+              "readSdf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/chem/source.ts",
+            "imports": [
+              "checkMolfile",
+              "checkSmiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/cmmn/model.ts",
+            "imports": [
+              "readCmmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dmn/model.ts",
+            "imports": [
+              "readDmn"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/dxf/reader.ts",
+            "imports": [
+              "readDxf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/geojson/source.ts",
+            "imports": [
+              "readMapSource"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/graph/dot.ts",
+            "imports": [
+              "dotToGraph"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/class.ts",
+            "imports": [
+              "parseClassDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/common.ts",
+            "imports": [
+              "prepare"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/sequence.ts",
+            "imports": [
+              "parseSequenceDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mermaid/state.ts",
+            "imports": [
+              "parseStateDiagram"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/cad-document.ts",
+            "imports": [
+              "parseCadDocument"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/modelica/parse.ts",
+            "imports": [
+              "parseModelica"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/molecule/read.ts",
+            "imports": [
+              "readMolecule"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/network/gexf.ts",
+            "imports": [
+              "readGexf"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/network/graphml.ts",
+            "imports": [
+              "readGraphml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/newick/reader.ts",
+            "imports": [
+              "readNewick"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/scxml/model.ts",
+            "imports": [
+              "readScxml"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/sysml/parse.ts",
+            "imports": [
+              "parseSysml"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "structures",
+          "positions"
+        ]
+      },
       "test/model/history.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -24090,10 +25761,17 @@
         ],
         "exports": [
           "Snapshot",
+          "Change",
           "changes",
           "cover",
+          "git",
+          "lines",
+          "read",
+          "snapshot",
           "interimP1",
-          "rowStarts"
+          "contractDigest",
+          "rowStarts",
+          "taggedCommit"
         ]
       },
       "test/model/json-vectors.ts": {
@@ -44226,11 +45904,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1085,
-    "totalSourceFiles": 1085,
+    "totalTypeScriptFiles": 1122,
+    "totalSourceFiles": 1122,
     "totalModules": 3,
-    "totalLinesOfCode": 157615,
-    "totalExports": 3250,
+    "totalLinesOfCode": 160417,
+    "totalExports": 3309,
     "entryRoots": 405,
     "reachableFiles": 406,
     "dormantFiles": 19,
@@ -44238,7 +45916,7 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 11,
-    "totalTypeOnlyImports": 411,
+    "totalTypeOnlyImports": 424,
     "noImporterFileCount": 15,
     "unusedExportsCount": 157,
     "circularDepsTruncated": false,
@@ -44247,11 +45925,11 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 20,
-    "totalInterfaces": 540,
-    "totalFunctions": 1192,
+    "totalInterfaces": 541,
+    "totalFunctions": 1216,
     "totalTypeGuards": 27,
     "totalEnums": 0,
-    "totalConstants": 504,
+    "totalConstants": 538,
     "totalReExports": 859
   },
   "reachability": {

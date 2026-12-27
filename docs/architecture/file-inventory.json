@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1085,
+  "totalFiles": 1122,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 406,
     "test-only": 0,
     "orphan": 19,
-    "test": 611,
+    "test": 648,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 425,
-    "tests": 611
+    "tests": 648
   },
   "byPackage": {
-    "(root)": 679,
+    "(root)": 716,
     "@danielsimonjr/sciengjs": 406
   },
   "files": [
@@ -3571,18 +3571,277 @@
       "loc": 152
     },
     {
+      "file": "test/model/fit2/audit.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 75
+    },
+    {
+      "file": "test/model/fit2/breaks.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 126
+    },
+    {
+      "file": "test/model/fit2/breaks.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 141
+    },
+    {
+      "file": "test/model/fit2/check.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 18
+    },
+    {
+      "file": "test/model/fit2/controls.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 92
+    },
+    {
+      "file": "test/model/fit2/documents-size.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 18
+    },
+    {
+      "file": "test/model/fit2/documents-size.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 83
+    },
+    {
+      "file": "test/model/fit2/documents.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
+    },
+    {
+      "file": "test/model/fit2/documents.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 83
+    },
+    {
+      "file": "test/model/fit2/fit.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 9
+    },
+    {
+      "file": "test/model/fit2/fixtures.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 21
+    },
+    {
+      "file": "test/model/fit2/geometry-size.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 62
+    },
+    {
+      "file": "test/model/fit2/geometry-size.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 116
+    },
+    {
+      "file": "test/model/fit2/geometry.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 78
+    },
+    {
+      "file": "test/model/fit2/geometry.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 50
+    },
+    {
+      "file": "test/model/fit2/geometry/cad.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 139
+    },
+    {
+      "file": "test/model/fit2/geometry/crate.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
+    },
+    {
+      "file": "test/model/fit2/geometry/scale.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 18
+    },
+    {
+      "file": "test/model/fit2/inventory.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 19
+    },
+    {
+      "file": "test/model/fit2/mapping.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 43
+    },
+    {
+      "file": "test/model/fit2/mapping.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 181
+    },
+    {
+      "file": "test/model/fit2/measure.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 82
+    },
+    {
+      "file": "test/model/fit2/measure.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 131
+    },
+    {
+      "file": "test/model/fit2/report.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 23
+    },
+    {
+      "file": "test/model/fit2/report.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 92
+    },
+    {
+      "file": "test/model/fit2/sample.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 19
+    },
+    {
+      "file": "test/model/fit2/science-size.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
+    },
+    {
+      "file": "test/model/fit2/science-size.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 213
+    },
+    {
+      "file": "test/model/fit2/science.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 81
+    },
+    {
+      "file": "test/model/fit2/science.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 92
+    },
+    {
+      "file": "test/model/fit2/slots.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 57
+    },
+    {
+      "file": "test/model/fit2/structures-size.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 32
+    },
+    {
+      "file": "test/model/fit2/structures-size.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 100
+    },
+    {
+      "file": "test/model/fit2/structures.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 49
+    },
+    {
+      "file": "test/model/fit2/structures.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 82
+    },
+    {
+      "file": "test/model/fit2/structures/graphs.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 54
+    },
+    {
+      "file": "test/model/fit2/structures/molecules.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 71
+    },
+    {
       "file": "test/model/history.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 88
+      "loc": 102
     },
     {
       "file": "test/model/history.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 213
+      "loc": 216
     },
     {
       "file": "test/model/json-vectors.ts",

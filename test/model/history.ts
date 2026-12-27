@@ -18,7 +18,7 @@ export interface Snapshot {
 type Result = {id:string;old:Values;next:Values|null};
 interface Diff { units:string[]; adds:string[]; results:Result[] }
 type Fix = {anchor:string;hash:string;rule:string;test:string};
-interface Change {
+export interface Change {
   units:string[]; adds:string[]; results:(Result & {link:string|Fix})[];
   note:string; repairs?:string;
 }
@@ -30,6 +30,8 @@ const empty = (): Snapshot => ({ entries:[],results:Object.create(null),vectors:
 export function changes(before:Snapshot,after:Snapshot,start:Snapshot): Diff {
   const a = keyed(before), b = keyed(after), initial = keyed(start);
   const units = new Set<string>(), adds = new Set<string>();
+  // A required prop of a new kind cannot constrain a document of the start tree.
+  const newKinds = new Set(after.entries.filter(e=>e.type==="kind" && !initial.has(e.key)).map(e=>e.name));
   for (const key of new Set([...a.keys(),...b.keys()])) {
     const old = a.get(key), next = b.get(key), first = initial.get(key);
     if (next?.type === "vector") {
@@ -41,7 +43,8 @@ export function changes(before:Snapshot,after:Snapshot,start:Snapshot): Diff {
     }
     if (same(old && {...old,checks:undefined},next && {...next,checks:undefined})) continue;
     if (!first) {
-      const constraint = initial.size && next && (next.required || next.applies?.some(k=>initial.has(k)));
+      const newProp = next && next.name.includes(".") && newKinds.has(next.name.split(".")[0]);
+      const constraint = initial.size && next && ((next.required && !newProp) || next.applies?.some(k=>initial.has(k)));
       (constraint ? units : adds).add(key);
     } else if (old && next && old.type === "limit" &&
        same({...old,default:next.default,facts:next.facts},next)) adds.add(key);
@@ -72,13 +75,13 @@ export function cover(diff:Diff,records:Change[]) {
   for (const row of diff.results) assert(records.some(r=>r.results.some(x=>x.id===row.id)),"missing result "+row.id);
 }
 
-const git = (...args:string[])=>execFileSync("git",args,{encoding:"utf8",maxBuffer:64*1024*1024});
-const lines = (s:string)=>s.trim().split("\n").filter(Boolean);
+export const git = (...args:string[])=>execFileSync("git",args,{encoding:"utf8",maxBuffer:64*1024*1024});
+export const lines = (s:string)=>s.trim().split("\n").filter(Boolean);
 const files = (commit:string,path:string)=>lines(git("ls-tree","-r","--name-only",commit,"--",path));
-const read = (commit:string,path:string)=>git("show",commit+":"+path);
+export const read = (commit:string,path:string)=>git("show",commit+":"+path);
 const root = "test/model/";
 const cache = new Map<string,Snapshot>();
-function snapshot(commit:string): Snapshot {
+export function snapshot(commit:string): Snapshot {
   if (cache.has(commit)) return cache.get(commit)!;
   const data = empty();
   const parts = new Map<string,Part>();
@@ -160,7 +163,7 @@ export const interimP1 = {
   digest: "c7d7978365ac07f8698f38c476d9e5502fe3955c57219549f17b575a6ddc1699",
 } as const;
 
-function contractDigest(commit: string): string {
+export function contractDigest(commit: string): string {
   const {parts,indexes,results,vectors,slice} = snapshot(commit);
   const bytes = canonical({parts,indexes,results,vectors,slice});
   return createHash("sha256").update(bytes).digest("hex");
@@ -187,7 +190,7 @@ export function rowStarts(history: string[], digest: string, tags: {p1?: string;
   };
 }
 
-function taggedCommit(name: string) {
+export function taggedCommit(name: string) {
   const tag = "model-snapshot-" + name;
   if (!git("tag","--list",tag).trim()) return undefined;
   return git("rev-parse","refs/tags/" + tag + "^{commit}").trim();

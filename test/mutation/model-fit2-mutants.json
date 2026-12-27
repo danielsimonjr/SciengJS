@@ -1,0 +1,284 @@
+{
+  "mutants": [
+    {
+      "id": "fit2-documents-comments",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "const clean = sanitize(source);",
+      "replacement": "const clean = source;",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-documents-offset",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "const offset = cursor.i;",
+      "replacement": "const offset = cursor.i + 1;",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-documents-command",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "command: TexParser.prototype.GetCS.call(cursor)",
+      "replacement": "command: TexParser.prototype.GetCS.call(cursor).slice(1)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-documents-nested",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "group.push({ offset, group: children });",
+      "replacement": "tokens.push({ offset, group: children });",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-documents-extra-close",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (stack.length === 1) throw new Error(\"unexpected TeX group end\");",
+      "replacement": "if (stack.length === 1) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-documents-open",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (stack.length !== 1)",
+      "replacement": "if (stack.length > 2)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-documents-text",
+      "file": "test/model/fit2/documents.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "clean.slice(offset, cursor.i)",
+      "replacement": "clean.slice(offset, cursor.i - 1)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-inline-int64",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (inline <= 128) return array;",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-bool",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (typeof value !== \"boolean\") invalid(\"expected boolean\");",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-utf8",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "end += Buffer.byteLength(s);",
+      "replacement": "end += s.length;",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-offset",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "offsets.writeUInt32LE(end, (i + 1) * 4);",
+      "replacement": "offsets.writeUInt32LE(end, i * 4);",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-mask",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "Math.ceil(values.length / 8)",
+      "replacement": "Math.floor(values.length / 8)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-reader",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "readModel(text, {}, registry);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-nested",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/measure.test.ts",
+      "original": "if (node.children) out =",
+      "replacement": "if (false) out =",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-ledger",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/measure.test.ts",
+      "original": "arrays += data.byteLength;",
+      "replacement": "arrays = data.byteLength;",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-descriptor",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/measure.test.ts",
+      "original": "json: jsonBytes(result.model)",
+      "replacement": "json: jsonBytes(doc)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-text-length",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/measure.test.ts",
+      "original": "json: Buffer.byteLength(text)",
+      "replacement": "json: text.length",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-measure-width",
+      "file": "test/model/fit2/measure.ts",
+      "test": "test/model/fit2/measure.test.ts",
+      "original": "Number(readNumber(dtype as NumericType, value))",
+      "replacement": "Number(value)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-sign",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "value < 0n ? \"int64\" : \"uint64\"",
+      "replacement": "\"uint64\"",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-null",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "value === null ? \"null\" : \"absent\"",
+      "replacement": "\"null\"",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-zero",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "values[i] = \"-0\"",
+      "replacement": "values[i] = 0",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-shape",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "flat, [items.length, first.length]",
+      "replacement": "flat, [first.length, items.length]",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-column-gate",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "rows.length < 8",
+      "replacement": "rows.length <= 8",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-column-index",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "[k, v[i]]",
+      "replacement": "[k, v[0]]",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-mapping-stride",
+      "file": "test/model/fit2/mapping.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "data.slice(i * shape[1], (i+1) * shape[1])",
+      "replacement": "data.slice(i * shape[0], (i+1) * shape[0])",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-map-key",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "walk(k, visit); walk(v, visit);",
+      "replacement": "walk(v, visit);",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-zero",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "Object.is(v, -0) ? negativeZero : v",
+      "replacement": "v",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-missing",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (bag.size || !leaves)",
+      "replacement": "if (!leaves)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-empty",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (bag.size || !leaves)",
+      "replacement": "if (bag.size)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-extra",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (!n) throw Error(\"extra or changed model leaf\");",
+      "replacement": "if (!n) return;",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-loss",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (model.losses)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-opaque",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "node.type === \"core:opaque\" || ",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-array",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "record(\"array\", value);",
+      "replacement": "record(\"array\", {});",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-id",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (node.id) ids.add(node.id);",
+      "replacement": "",
+      "equivalent": null
+    },
+    {
+      "id": "fit2-audit-field",
+      "file": "test/model/fit2/audit.ts",
+      "test": "test/model/fit2/controls.test.ts",
+      "original": "if (!key) throw Error(\"outside manifest \" + section + \".\" + name);",
+      "replacement": "if (!key) continue;",
+      "equivalent": null
+    }
+  ]
+}
