@@ -13767,7 +13767,7 @@
         ]
       },
       "src/mesh/backend-usda.ts": {
-        "description": "Renders a mesh source to one of the USD output formats. The reader checks the options: a STEP or IGES render takes",
+        "description": "Renders a mesh source to one of the USD output formats. A package can select its up axis.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -13805,6 +13805,7 @@
               "USD_METERS_PER_UNIT",
               "usdaByteLength",
               "usdzByteLength",
+              "usdUpAxis",
               "writeUsda",
               "writeUsdz"
             ]
@@ -15714,6 +15715,7 @@
         "workspaceDependencies": [],
         "exports": [
           "USD_METERS_PER_UNIT",
+          "usdUpAxis",
           "floatText",
           "usdIdentifier",
           "uniqueIdentifier",
@@ -15727,6 +15729,7 @@
           "UsdOptions"
         ],
         "functions": [
+          "usdUpAxis",
           "floatText",
           "usdIdentifier",
           "uniqueIdentifier",

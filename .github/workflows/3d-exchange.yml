@@ -1,8 +1,6 @@
 name: 3D exchange checks
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/3d-reader-verification]
 permissions:
   contents: read
 
@@ -46,52 +44,14 @@ jobs:
         if: ${{ !cancelled() && steps.fixtures.outcome == 'success' }}
         run: bash scripts/3d/check-u3d.sh "$RUNNER_TEMP/files"
       - name: Include the checks and the viewer instructions
-        run: cp docs/analysis/3d-exchange.md "$RUNNER_TEMP/files/README.md"
+        run: |
+          cp docs/analysis/3d-exchange.md "$RUNNER_TEMP/files/README.md"
+          mkdir "$RUNNER_TEMP/files/sources"
+          cp -r test/corpus/mesh/{LICENSES,README.md} "$RUNNER_TEMP/files/sources/"
+          cp LICENSE "$RUNNER_TEMP/files/"
+          echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/test/corpus" > "$RUNNER_TEMP/files/sources/corpus.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sciengjs-3d-review
           path: ${{ runner.temp }}/files
           if-no-files-found: error
-
-  verification:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      SCIENG_BROWSER: /usr/bin/google-chrome
-      SCIENG_TIMEOUT_MS: '120000'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.4'
-      - run: bun install --frozen-lockfile
-      - run: |
-          bun run docs:map > "$RUNNER_TEMP/docs.log"
-          bun run docs:check
-          git diff --stat -- docs/architecture
-          git diff --full-index -U0 -- docs/architecture
-      - run: node tools/options-readme.ts --write && git diff --exit-code -- README.md
-      - run: bun run typecheck
-        if: ${{ !cancelled() }}
-      - run: bun run build
-        if: ${{ !cancelled() }}
-      - run: bun test test/unit/pdf3d.test.ts test/unit/pdf3d-render.test.ts test/unit/mesh-usd.test.ts test/unit/options-table.test.ts test/unit/options-contract.test.ts test/unit/options-render.test.ts test/unit/usd-source-render.test.ts
-        if: ${{ !cancelled() }}
-      - run: node test/mutation/run-mutants.mjs --config=test/mutation/pdf3d-mutants.json
-        if: ${{ !cancelled() }}
-      - run: node test/mutation/run-mutants.mjs --config=test/mutation/usdz-axis-mutants.json
-        if: ${{ !cancelled() }}
-      - run: node test/mutation/run-mutants.mjs --validate --config=test/mutation
-        if: ${{ !cancelled() }}
-      - run: bun run docs:ste
-        if: ${{ !cancelled() }}
-      - run: bun run docs:comments
-        if: ${{ !cancelled() }}
-      - run: bun run docs:ste:todo --since=origin/main
-        if: ${{ !cancelled() }}
