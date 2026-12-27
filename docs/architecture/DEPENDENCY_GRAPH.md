@@ -4945,6 +4945,7 @@ The codebase is organized into the following modules:
 | `../limits.ts` | `modelLimits, ModelLimits` | Import |
 | `./arrays.ts` | `axisScope, checkArray, checkAxis, checkTable, checkTick, Axes` | Import |
 | `./container.ts` | `collectChunkUses, readContainer` | Import |
+| `./digest.ts` | `modelDigest` | Import |
 | `./expand.ts` | `checkExpansion` | Import |
 | `./fields.ts` | `count, fields, invalid, list, object, own, text, unsupported, Fields` | Import |
 | `./json.ts` | `parseModelJson` | Import |
@@ -4953,7 +4954,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `Element`, `Model`, `Checked`
-- Functions: `readModel`, `readModelContainer`
+- Functions: `readModel`, `readModelAndDigest`, `readModelContainer`
 
 ---
 
@@ -7515,7 +7516,7 @@ The codebase is organized into the following modules:
 **7 cyclic components detected** (strongly connected components of the import graph):
 
 - **Runtime components**: 0 (0 files; require attention)
-- **Type-only components**: 7 (18 files; a type-only import closes each cycle)
+- **Type-only components**: 7 (19 files; a type-only import closes each cycle)
 
 ### Type-Only Cyclic Components
 
@@ -7533,8 +7534,8 @@ Each component needs a type-only import to close its cycle. Type imports are era
   - Members (2): `src/fits/image.ts`, `src/fits/tiles.ts`
 - src/geojson/project.ts -> src/options.ts -> src/geojson/project.ts
   - Members (5): `src/geojson/project.ts`, `src/mesh/las.ts`, `src/mesh/read.ts`, `src/options.ts`, `src/types.ts`
-- src/model/expand.ts -> src/model/reader.ts -> src/model/expand.ts
-  - Members (2): `src/model/expand.ts`, `src/model/reader.ts`
+- src/model/digest.ts -> src/model/reader.ts -> src/model/digest.ts
+  - Members (3): `src/model/digest.ts`, `src/model/expand.ts`, `src/model/reader.ts`
 
 ---
 
@@ -8085,21 +8086,21 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1083 |
+| Total Source Files | 1084 |
 | Subsystems | 44 |
-| Total Lines of Code | 157060 |
-| Total Exports | 3247 |
+| Total Lines of Code | 157148 |
+| Total Exports | 3248 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
 | Total Interfaces | 540 |
-| Total Functions | 1190 |
+| Total Functions | 1191 |
 | Total Type Guards | 27 |
 | Total Enums | 0 |
 | Type-only Imports | 411 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 7 |
 | Files in Runtime Cycles | 0 |
-| Files in Type-only Cycles | 18 |
+| Files in Type-only Cycles | 19 |
 
 ---
 

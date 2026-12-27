@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 424,
-    "totalTestFiles": 445,
+    "totalTestFiles": 446,
     "testedCount": 323,
     "untestedCount": 101,
     "coveragePercent": "76.2",
@@ -1953,6 +1953,7 @@
     ],
     "src/model/digest.ts": [
       "test/model/digest.test.ts",
+      "test/model/large-keys.test.ts",
       "test/model/vectors.test.ts"
     ],
     "src/model/expand.ts": [
@@ -1962,6 +1963,7 @@
     "src/model/fields.ts": [],
     "src/model/json.ts": [
       "test/model/digest.test.ts",
+      "test/model/large-keys.test.ts",
       "test/unit/model-container.test.ts",
       "test/unit/model-json-fuzz.test.ts",
       "test/unit/model-json.test.ts"
@@ -1981,6 +1983,7 @@
       "test/fit/additional.test.ts",
       "test/model/conformance.test.ts",
       "test/model/digest.test.ts",
+      "test/model/large-keys.test.ts",
       "test/model/reader.test.ts",
       "test/model/vectors.test.ts",
       "test/unit/model-container.test.ts",
@@ -3586,6 +3589,11 @@
     ],
     "test/model/history.test.ts": [
       "src/model/manifest.ts"
+    ],
+    "test/model/large-keys.test.ts": [
+      "src/model/json.ts",
+      "src/model/digest.ts",
+      "src/model/reader.ts"
     ],
     "test/model/manifest.test.ts": [
       "src/model/manifest.ts"

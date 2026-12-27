@@ -2,6 +2,7 @@ import { limitError } from "../errors.ts";
 import { modelLimits, type ModelLimits } from "../limits.ts";
 import { axisScope, checkArray, checkAxis, checkTable, checkTick, type Axes } from "./arrays.ts";
 import { collectChunkUses, readContainer } from "./container.ts";
+import { modelDigest } from "./digest.ts";
 import { checkExpansion } from "./expand.ts";
 import { count, fields, invalid, list, object, own, text, unsupported, type Fields } from "./fields.ts";
 import { parseModelJson } from "./json.ts";
@@ -379,6 +380,18 @@ function validate(raw: unknown, limits: ModelLimits, registry: Record<string,Voc
 export function readModel(input: string | Uint8Array, overrides?: Partial<ModelLimits>, registry: Record<string,Vocabulary> = {}): Checked {
   const limits = modelLimits(overrides);
   return validate(parseModelJson(input,limits),limits,registry,false).checked;
+}
+
+/** Read and hash in one pass. The sorted key index is local to this call.
+ * Subsequent edits of the returned model always get a fresh traversal.
+ */
+export function readModelAndDigest(input: string | Uint8Array, overrides?: Partial<ModelLimits>,
+  registry: Record<string,Vocabulary> = {}, onValidated?: () => void) {
+  const limits = modelLimits(overrides);
+  const index = new WeakMap<object,string[]>();
+  const checked = validate(parseModelJson(input,limits,index),limits,registry,false).checked;
+  onValidated?.();
+  return {checked,digest:modelDigest(checked,undefined,index)};
 }
 
 /** Checks versions and array uses before the container decodes a known chunk. */

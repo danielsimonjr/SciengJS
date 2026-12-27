@@ -159,6 +159,22 @@
       "original": "[...name].length <= 256",
       "replacement": "name.length <= 256",
       "equivalent": null
+    },
+    {
+      "id": "model-order-1",
+      "file": "src/model/json.ts",
+      "test": "test/model/large-keys.test.ts",
+      "original": "String(n) === key",
+      "replacement": "true",
+      "equivalent": null
+    },
+    {
+      "id": "model-order-2",
+      "file": "src/model/json.ts",
+      "test": "test/model/large-keys.test.ts",
+      "original": "index.set(item,keys);",
+      "replacement": "index.set(item,keys.reverse());",
+      "equivalent": null
     }
   ]
 }

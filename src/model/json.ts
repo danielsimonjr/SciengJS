@@ -22,8 +22,12 @@ const ESCAPES = '"\\/bfnrt';
 const DECODED = '"\\/\b\f\n\r\t';
 const LONE = /[\uD800-\uDFFF]/u;
 
+type Path = (string | number)[];
+type Order = { path:Path; keys:string[] };
+
 /** Check each token and each transition before the native parse. */
-function scan(text: string, limits: ModelLimits): void {
+function scan(text: string, limits: ModelLimits, orders?: Order[]): void {
+  const indices: number[] = [];
   const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
   const stack: (Key[] | null)[] = [];
   let i = 0;
@@ -126,6 +130,7 @@ function scan(text: string, limits: ModelLimits): void {
       if (text[i] === (open === "{" ? "}" : "]")) i++;
       else {
         const keys: Key[] | null = open === "{" ? [] : null;
+        if (orders && !keys) indices[stack.length] = 0;
         stack.push(keys);
         if (keys) key(keys);
         continue;
@@ -144,17 +149,28 @@ function scan(text: string, limits: ModelLimits): void {
       if (next === ",") {
         space();
         if (keys) key(keys);
+        else if (orders) indices[stack.length-1]++;
         break;
       }
       if (next !== (keys ? "}" : "]")) bad();
-      if (keys) checkKeys(keys);
+      if (keys) {
+        checkKeys(keys);
+        // The duplicate check already sorted these names. Save just the wide
+        // maps for a digest made before the caller can mutate the parsed tree.
+        if (orders && keys.length >= 65536) {
+          const path = stack.slice(0,-1).map((parent,i)=>parent ? parent[parent.length-1].name : indices[i]);
+          orders.push({path,keys:keys.map(k=>k.name)});
+        }
+      }
       stack.pop();
     }
   }
 }
 
-/** Read a JSON value from model text or a UTF-8 region. The document check follows this step. */
-export function parseModelJson(source: string | Uint8Array, overrides?: Partial<ModelLimits>): unknown {
+/** Read model text or a UTF-8 region before document checks.
+ * The optional index is valid only until the caller can edit the tree.
+ */
+export function parseModelJson(source: string | Uint8Array, overrides?: Partial<ModelLimits>, index?: WeakMap<object,string[]>): unknown {
   const limits = modelLimits(overrides);
   const bytes = typeof source === "string" ? Buffer.byteLength(source) : source.byteLength;
   if (bytes > limits.maxModelBytes) throw limitError("maxModelBytes", "model JSON too large");
@@ -164,9 +180,16 @@ export function parseModelJson(source: string | Uint8Array, overrides?: Partial<
   } catch {
     throw new RenderError("E_INPUT", "invalid model UTF-8");
   }
-  scan(text, limits);
+  const orders: Order[] | undefined = index ? [] : undefined;
+  scan(text, limits, orders);
   try {
-    return JSON.parse(text);
+    const parsed = JSON.parse(text);
+    if (orders && index) for (const {path,keys} of orders) {
+      let item = parsed;
+      for (const name of path) item = item[name];
+      index.set(item,keys);
+    }
+    return parsed;
   } catch {
     throw new RenderError("E_INPUT", "invalid model JSON");
   }
@@ -194,7 +217,7 @@ export function writeModelJson(value: unknown, pretty = false): string {
 
 /** Emit canonical text one token at a time, with an optional digest projection. */
 export function streamModelJson(value: unknown, emit: (chunk: string) => void, pretty = false,
-  project?: (value: object) => unknown): void {
+  project?: (value: object) => unknown, index?: WeakMap<object,string[]>): void {
   const stack: Frame[] = [];
   const active = new Set<object>();
   for (;;) {
@@ -204,7 +227,7 @@ export function streamModelJson(value: unknown, emit: (chunk: string) => void, p
     else if (typeof value === "number" && Number.isFinite(value) && !Object.is(value, -0)) emit(String(value));
     else if (value && typeof value === "object" && !active.has(value)) {
       active.add(value);
-      const keys = Array.isArray(value) ? null : Object.keys(value).sort();
+      const keys = Array.isArray(value) ? null : index?.get(value) ?? Object.keys(value).sort();
       const length = keys ? keys.length : (value as unknown[]).length;
       stack.push({ value, keys, length, next: 0 });
       emit(keys ? "{" : "[");
@@ -216,8 +239,16 @@ export function streamModelJson(value: unknown, emit: (chunk: string) => void, p
         if (frame.next > 0) emit(pretty ? ", " : ",");
         if (frame.keys) {
           const key = frame.keys[frame.next++];
-          emit(quote(key) + (pretty ? ": " : ":"));
-          value = (frame.value as Record<string, unknown>)[key];
+          // Numeric names are common in large maps. Read an array index
+          // directly only if the text survives a round trip without a change.
+          const n = key.length <= 10 && key >= "0" && key < ":" ? Number(key) : -1;
+          if (n >= 0 && n < 0xffffffff && Number.isInteger(n) && String(n) === key) {
+            emit('"' + key + (pretty ? '": ' : '":'));
+            value = (frame.value as Record<number,unknown>)[n];
+          } else {
+            emit(quote(key) + (pretty ? ": " : ":"));
+            value = (frame.value as Record<string, unknown>)[key];
+          }
         } else {
           value = (frame.value as unknown[])[frame.next++];
           if (pretty && typeof value === "object") emit("\n");

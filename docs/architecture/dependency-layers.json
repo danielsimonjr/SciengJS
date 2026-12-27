@@ -15618,6 +15618,12 @@
             ]
           },
           {
+            "file": "./digest.ts",
+            "imports": [
+              "modelDigest"
+            ]
+          },
+          {
             "file": "./expand.ts",
             "imports": [
               "checkExpansion"
@@ -15667,6 +15673,7 @@
         "workspaceDependencies": [],
         "exports": [
           "readModel",
+          "readModelAndDigest",
           "readModelContainer"
         ],
         "interfaces": [
@@ -15676,6 +15683,7 @@
         ],
         "functions": [
           "readModel",
+          "readModelAndDigest",
           "readModelContainer"
         ]
       },
@@ -23549,13 +23557,14 @@
       },
       {
         "members": [
+          "src/model/digest.ts",
           "src/model/expand.ts",
           "src/model/reader.ts"
         ],
         "cycle": [
-          "src/model/expand.ts",
+          "src/model/digest.ts",
           "src/model/reader.ts",
-          "src/model/expand.ts"
+          "src/model/digest.ts"
         ]
       }
     ]

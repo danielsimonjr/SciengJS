@@ -263,8 +263,9 @@ function element(node: Element, scope: Scope, input: Input): Fields {
 
 /** Hash a checked meaning tree or the prior lowering that supplies a level.
  * An unknown array encoding in opaque data leaves the cached level unchecked.
+ * Only readModelAndDigest supplies an index. Discard it before any edit of the model.
  */
-export function modelDigest(input: Input, inputLevel?: Fields): string | undefined {
+export function modelDigest(input: Input, inputLevel?: Fields, index?: WeakMap<object,string[]>): string | undefined {
   input = { ...input, records: new WeakMap() }; // Each invocation has its own budget for deferred data.
   const root = inputLevel ? inputLevel.node as Element : input.model.root;
   const known = scopes(input,root);
@@ -282,7 +283,7 @@ export function modelDigest(input: Input, inputLevel?: Fields): string | undefin
       if (scope) return element(value as Element,scope,input);
       if (object(value) && Object.hasOwn(value,"dtype") && Object.hasOwn(value,"shape")) return arrayInput(value,input);
       return value;
-    });
+    }, index);
   } catch (error) {
     if (error === unavailable || isRenderError(error)) return undefined;
     throw error;

@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { LIMITS, modelLimits } from "../../src/limits.ts";
 import { modelDigest } from "../../src/model/digest.ts";
-import { readModel } from "../../src/model/reader.ts";
+import { readModelAndDigest } from "../../src/model/reader.ts";
 import { nested, options, registry } from "./deep.ts";
 
 const shapes = [
@@ -97,9 +97,8 @@ function measure(shape: Shape, smoke: boolean): void {
   const bytes = Buffer.byteLength(source);
   assert(bytes <= limits.maxModelBytes);
   const start = performance.now();
-  const checked = readModel(source, options, registry);
-  const validated = performance.now();
-  const digest = modelDigest(checked);
+  let validated = start;
+  const {checked,digest} = readModelAndDigest(source,options,registry,()=>{validated = performance.now();});
   // All dependent entries name the same input. Hash that entry once.
   const input = checked.model.root.levels?.[0];
   const shared = input && modelDigest(checked,input);

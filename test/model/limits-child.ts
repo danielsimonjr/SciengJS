@@ -7,7 +7,7 @@ import { ownSource } from "../../src/core.ts";
 import { modelLimits } from "../../src/limits.ts";
 import { isRenderError } from "../../src/errors.ts";
 import { writeContainer } from "../../src/model/container.ts";
-import { readModel, readModelContainer } from "../../src/model/reader.ts";
+import { readModel, readModelAndDigest, readModelContainer } from "../../src/model/reader.ts";
 import { modelDigest } from "../../src/model/digest.ts";
 import { runInWorker } from "../../src/worker/run.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
@@ -21,7 +21,7 @@ export function render(request: WorkerJob["request"]) {
   assert.equal(limits.maxArrayBytes, Math.floor(request.settings.maxMemoryMb / 4) * 2 ** 20);
   const { source } = request;
   if (typeof source === "string") {
-    const digest = modelDigest(readModel(source, limits, registry));
+    const {digest} = readModelAndDigest(source,limits,registry);
     assert(digest);
     return { bytes: new TextEncoder().encode(digest) };
   }

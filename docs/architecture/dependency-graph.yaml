@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1083
+  totalFiles: 1084
   totalModules: 3
-  totalExports: 3247
+  totalExports: 3248
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -9341,6 +9341,10 @@ modules:
             - collectChunkUses
             - readContainer
           typeOnly: false
+        - file: src/model/digest.ts
+          imports:
+            - modelDigest
+          typeOnly: false
         - file: src/model/expand.ts
           imports:
             - checkExpansion
@@ -9382,6 +9386,7 @@ modules:
         - Model
         - Checked
         - readModel
+        - readModelAndDigest
         - readModelContainer
     src/model/schema.ts:
       externalDependencies: []
@@ -16065,7 +16070,7 @@ modules:
           typeOnly: false
         - file: src/model/reader.ts
           imports:
-            - readModel
+            - readModelAndDigest
           typeOnly: false
         - file: test/model/deep.ts
           imports:
@@ -16318,6 +16323,25 @@ modules:
           typeOnly: false
       exports:
         - runVectors
+    test/model/large-keys.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/model/json.ts
+          imports:
+            - writeModelJson
+          typeOnly: false
+        - file: src/model/digest.ts
+          imports:
+            - modelDigest
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - readModelAndDigest
+          typeOnly: false
+      exports: []
     test/model/limits-child.ts:
       externalDependencies: []
       nodeDependencies:
@@ -16345,6 +16369,7 @@ modules:
         - file: src/model/reader.ts
           imports:
             - readModel
+            - readModelAndDigest
             - readModelContainer
           typeOnly: false
         - file: src/model/digest.ts
@@ -29160,18 +29185,18 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1083
-  totalSourceFiles: 1083
+  totalTypeScriptFiles: 1084
+  totalSourceFiles: 1084
   totalModules: 3
-  totalLinesOfCode: 157060
-  totalExports: 3247
+  totalLinesOfCode: 157148
+  totalExports: 3248
   entryRoots: 405
   reachableFiles: 406
   dormantFiles: 19
   orphanedFiles: 19
   testOnlyFiles: 0
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 10
+  typeOnlyCircularDeps: 11
   totalTypeOnlyImports: 411
   noImporterFileCount: 15
   unusedExportsCount: 157
@@ -29179,10 +29204,10 @@ statistics:
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 7
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 18
+  typeOnlyFilesInCycles: 19
   totalClasses: 20
   totalInterfaces: 540
-  totalFunctions: 1190
+  totalFunctions: 1191
   totalTypeGuards: 27
   totalEnums: 0
   totalConstants: 503

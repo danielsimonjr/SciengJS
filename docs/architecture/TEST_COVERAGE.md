@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 424 |
-| Total Test Files | 445 |
+| Total Test Files | 446 |
 | Source Files with Tests | 323 |
 | Source Files without Tests | 101 |
 | Coverage (raw, direct-import) | **76.2%** |
@@ -436,13 +436,13 @@ The following 101 source files are not directly imported by any test file:
 | `mesh/wall-clearance.ts` | `cad-names.test.ts`, `mesh-dfm.test.ts` |
 | `mesh/zip.ts` | `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
 | `model/container.ts` | `digest.test.ts`, `model-container.test.ts` |
-| `model/digest.ts` | `digest.test.ts`, `vectors.test.ts` |
+| `model/digest.ts` | `digest.test.ts`, `large-keys.test.ts`, `vectors.test.ts` |
 | `model/expand.ts` | `reader.test.ts`, `vectors.test.ts` |
-| `model/json.ts` | `digest.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts`, `model-json.test.ts` |
+| `model/json.ts` | `digest.test.ts`, `large-keys.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts`, `model-json.test.ts` |
 | `model/manifest.ts` | `history.test.ts`, `manifest.test.ts` |
 | `model/names.ts` | `model-json.test.ts` |
 | `model/numbers.ts` | `model-json.test.ts` |
-| `model/reader.ts` | `additional.test.ts`, `conformance.test.ts`, `digest.test.ts`, `reader.test.ts`, `vectors.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts` |
+| `model/reader.ts` | `additional.test.ts`, `conformance.test.ts`, `digest.test.ts`, `large-keys.test.ts`, `reader.test.ts`, `vectors.test.ts`, `model-container.test.ts`, `model-json-fuzz.test.ts` |
 | `model/schema.ts` | `conformance.test.ts` |
 | `model/vocabulary.ts` | `conformance.test.ts`, `vectors.test.ts` |
 | `modelica/annotation.ts` | `modelica-backends.test.ts` |
@@ -607,6 +607,7 @@ The following 101 source files are not directly imported by any test file:
 | `model/digest-depth.test.ts` | 0 files |
 | `model/digest.test.ts` | 5 files |
 | `model/history.test.ts` | 1 files |
+| `model/large-keys.test.ts` | 3 files |
 | `model/manifest.test.ts` | 1 files |
 | `model/reader.test.ts` | 2 files |
 | `model/vectors.test.ts` | 4 files |

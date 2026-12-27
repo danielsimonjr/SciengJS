@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1083,
+  "totalFiles": 1084,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 406,
     "test-only": 0,
     "orphan": 19,
-    "test": 609,
+    "test": 610,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 425,
-    "tests": 609
+    "tests": 610
   },
   "byPackage": {
-    "(root)": 677,
+    "(root)": 678,
     "@danielsimonjr/sciengjs": 406
   },
   "files": [
@@ -1881,7 +1881,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 291
+      "loc": 292
     },
     {
       "file": "src/model/expand.ts",
@@ -1902,7 +1902,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 233
+      "loc": 264
     },
     {
       "file": "src/model/keys.ts",
@@ -1937,7 +1937,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 394
+      "loc": 407
     },
     {
       "file": "src/model/schema.ts",
@@ -3526,7 +3526,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 129
+      "loc": 128
     },
     {
       "file": "test/model/conformance-paths.ts",
@@ -3590,6 +3590,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 54
+    },
+    {
+      "file": "test/model/large-keys.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 44
     },
     {
       "file": "test/model/limits-child.ts",
