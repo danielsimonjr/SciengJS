@@ -11,10 +11,10 @@ export type YamlValue = null | boolean | string | number | YamlValue[] | Mapping
 /** Read one bounded data document. A collection uses a level, and each value, including null, uses one node. */
 export function parseYaml(source: string): YamlValue {
   if (Buffer.byteLength(source) > LIMITS.maxSourceBytes.default) throw limitError("maxSourceBytes", "YAML source too large");
-  const text = source.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n");
+  const text = source.replace(/^\ufeff/, "");
   const maxLines = LIMITS.maxYamlLines.default;
-  const lines = text.split("\n", maxLines + 2);
-  const finalBreak = text.endsWith("\n");
+  const lines = text.split(/\r\n?|\n/, maxLines + 2);
+  const finalBreak = /[\r\n]$/.test(text);
   if (finalBreak) lines.pop();
   if (lines.length > maxLines) throw limitError("maxYamlLines", "too many YAML lines", { line: maxLines + 1, column: 1 });
   for (let i = 0; i < lines.length; i++) {
@@ -46,8 +46,9 @@ export function parseYaml(source: string): YamlValue {
         items.push(inline(line, depth + 1, true));
       } else {
         const at = line.at;
-        const key = line.key(map, line.scalar(true), at);
+        const token = line.scalar(true);
         line.skip();
+        const key = line.key(map, token, at);
         if (line.text[line.at++] !== ":") throw line.bad("expected a colon after the key", line.at - 1);
         line.skip();
         if (line.text[line.at] === "," || line.text[line.at] === end) {
@@ -103,6 +104,8 @@ export function parseYaml(source: string): YamlValue {
       if (spaces !== raw.length) {
         if (spaces <= parent) break;
         if (width === undefined) width = spaces;
+        // A less indented comment starts the trailing comments (§8.1.1.2).
+        if (spaces < width && raw[spaces] === "#") break;
         if (spaces < width || leading > width) throw inputError(next + 1, "invalid block scalar indentation", spaces + 1);
       } else if (width === undefined) {
         leading = Math.max(leading, spaces);

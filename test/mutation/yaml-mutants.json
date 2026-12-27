@@ -231,6 +231,38 @@
       "original": "0o[0-7]+",
       "replacement": "0o[1-6]+",
       "equivalent": null
+    },
+    {
+      "id": "yaml-30",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (spaces < width && raw[spaces] === \"#\") break;",
+      "replacement": "if (spaces <= width && raw[spaces] === \"#\") break;",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-31",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "Array.from(source).length <= 1024",
+      "replacement": "Array.from(source).length < 1024",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-32",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "(flow && FLOW.includes(this.text[this.at + 1]))",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-33",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "text.split(/\\r\\n?|\\n/, maxLines + 2)",
+      "replacement": "text.split(/\\r?\\n/, maxLines + 2)",
+      "equivalent": null
     }
   ]
 }

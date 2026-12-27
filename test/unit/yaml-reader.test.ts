@@ -64,6 +64,28 @@ describe("YAML data documents", () => {
     expect(read("- |-\n  one\n- >\n  two\n  three")).toEqual(["one", "two three"]);
     expect(read("x: |\ny: |\n\n  content\n")).toEqual({ x: "", y: "\ncontent\n" });
   });
+
+  test("a trailing comment less indented than scalar content ends the block", () => {
+    expect(read("a: |\n  data\n # trailing comment\nb: yes")).toEqual({ a: "data\n", b: "yes" });
+    expect(read("a: >-\n  first\n  # same\n   # deeper\n # end\n")).toEqual({ a: "first # same\n # deeper" });
+    expect(rejection(() => parseYaml("a: |\n  data\n less\nb: yes"))).toMatchObject({ code: "E_INPUT", line: 3 });
+  });
+
+  test("implicit keys allow at most 1024 source characters, including quotes and escapes", () => {
+    const key = "🎵".repeat(1022);
+    expect(read(key + "ab: ok")).toEqual({ [key + "ab"]: "ok" });
+    expect(read('{"' + key + '": 1}')).toEqual({ [key]: 1 });
+    for (const source of [key + "abc: fail", '"' + key + 'x": 1', '{"' + key + '\\n": 1}']) {
+      expect(rejection(() => parseYaml(source))).toMatchObject({ code: "E_INPUT", line: 1 });
+    }
+  });
+
+  test("a flow indicator separates explicit key markers from adjacent punctuation", () => {
+    for (const source of ["[?]", "[?,value]", "{?}"]) {
+      expect(rejection(() => parseYaml(source)).code).toBe("E_UNSUPPORTED");
+    }
+    expect(read("[?query, '?', -1]")).toEqual(["?query", "?", -1]);
+  });
 });
 
 describe("YAML errors", () => {
@@ -96,7 +118,7 @@ describe("YAML errors", () => {
       "", "  # only", "a:\n\tb: 2", "a:\n   x: y\n  z: 2", "a: b\n  x: y", "a: b: c", "a: - x", ": x", "- a\nk: b",
       "[1,,2]", "[a, b", "{key: 1", "[}", "{a}", "[,]", "{a: 2 b: 1}", "'x' oops", "\"bad\\q\"", "\"unfinished", "'x'#no",
       "a: \"\\xG0\"", "a: \"\\U00110000\"", "a: \"\\ud800\"", "bad\0x", "x: \u0002", "a: 'unterminated", "a: 'ok' junk",
-      "a: |oops\n  x", "a: x\n... trailing", "[x]#bad", "a: @x",
+      "a: |oops\n  x", "a: x\n... trailing", "[x]#bad", "a: @x", "[-]", "{:}",
     ]) {
       const err = rejection(() => parseYaml(source));
       expect(err.code, source).toBe("E_INPUT");
@@ -129,6 +151,8 @@ describe("YAML limits", () => {
     const rows = "\n".repeat(LIMITS.maxYamlLines.default - 1) + "42\n";
     expect(read(rows)).toBe(42);
     expect(rejection(() => parseYaml(rows + "\n"))).toMatchObject({ code: "E_LIMIT", limit: "maxYamlLines" });
+    expect(read("a: |\r  b\r\n  c\r")).toEqual({ a: "b\nc\n" });
+    expect(rejection(() => parseYaml("\r".repeat(LIMITS.maxYamlLines.default + 1)))).toMatchObject({ code: "E_LIMIT", limit: "maxYamlLines" });
     const text = "λ".repeat(LIMITS.maxSourceBytes.default / 2);
     expect(rejection(() => parseYaml(text + "x"))).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
   });

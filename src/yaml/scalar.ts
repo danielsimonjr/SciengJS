@@ -16,6 +16,11 @@ const FLOAT = /^[+-]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][+-]?[0-9]+)?$/;
 const NONFINITE = /^(?:[+-]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$/;
 const FLOW = ",[]{}";
 
+/** The implicit key grammar in YAML 1.2.2 §7.4.2 counts source characters, including quotes and escapes. */
+export function fitsImplicitKey(source: string): boolean {
+  return source.length <= 1024 || (source.length <= 2048 && Array.from(source).length <= 1024);
+}
+
 /** The position in one line. Flow values use the same scalar rules as block values. */
 export class YamlLine {
   readonly text: string;
@@ -95,8 +100,9 @@ export class YamlLine {
   scalar(flow: boolean): Scalar {
     if (this.ch === '"' || this.ch === "'") return this.quoted();
     if ("*!&%".includes(this.ch)) throw this.unsupported("YAML aliases, tags, anchors and directives are not supported");
-    if (this.separated("?")) throw this.unsupported("explicit YAML keys are not supported");
-    if (this.at >= this.text.length || FLOW.includes(this.ch) || "#|>@`".includes(this.ch) || this.separated("-") || this.separated(":")) {
+    const marker = blank(this.text[this.at + 1]) || this.at + 1 === this.text.length || (flow && FLOW.includes(this.text[this.at + 1]));
+    if (marker && this.ch === "?") throw this.unsupported("explicit YAML keys are not supported");
+    if (this.at >= this.text.length || FLOW.includes(this.ch) || "#|>@`".includes(this.ch) || (marker && "-:".includes(this.ch))) {
       throw this.bad("expected a YAML scalar");
     }
     const start = this.at;
@@ -126,6 +132,7 @@ export class YamlLine {
 
   /** Reject duplicate keys before reading a value, including keys that differ only in how they were quoted. */
   key(map: object, key: Scalar, at: number): string {
+    if (!fitsImplicitKey(this.text.slice(at, this.at))) throw this.bad("implicit YAML key exceeds 1024 characters", at);
     if (typeof key !== "string") throw this.unsupported("YAML keys must be strings", at);
     if (["__proto__", "prototype", "constructor", "<<"].includes(key)) throw this.unsupported("unsafe YAML key or merge", at);
     if (Object.hasOwn(map, key)) throw this.bad("duplicate YAML key", at);

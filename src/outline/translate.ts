@@ -1,8 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
-import { inputError, isRenderError, limitError } from "../errors.ts";
+import { inputError, isRenderError, limitError, RenderError } from "../errors.ts";
 import { parseLean, type LeanOutline } from "../lean/index.ts";
 import { LIMITS } from "../limits.ts";
 import { parseYaml, type YamlValue } from "../yaml/index.ts";
+import { fitsImplicitKey } from "../yaml/scalar.ts";
 
 const HEADER = "-- SciengJS YAML data v1\nimport Lean.Data.Json\n\ndef sciengData : Except String Lean.Json :=\n  Lean.Json.parse ";
 
@@ -33,8 +34,11 @@ function scalar(value: string | number | boolean | null): string {
   return Number.isInteger(value) && !Number.isSafeInteger(value) ? value.toExponential() : String(value);
 }
 
-function keyText(key: string): string {
-  return /^[a-zA-Z_][a-zA-Z0-9_.-]*$/.test(key) && !/^(?:null|true|false)$/i.test(key) ? key : quoted(key);
+function keyText(key: string, block: boolean): string {
+  const plain = block && /^[a-zA-Z_][a-zA-Z0-9_.-]*$/.test(key) && !/^(?:null|true|false)$/i.test(key);
+  const text = plain ? key : quoted(key);
+  if (!fitsImplicitKey(text)) throw new RenderError("E_UNSUPPORTED", "output YAML key exceeds 1024 characters");
+  return text;
 }
 
 // Emit the same scalars as block YAML for a document or compact JSON inside the Lean string.
@@ -58,11 +62,11 @@ function encode(value: YamlValue, block: boolean): string {
       if (block) {
         if (index) put("\n");
         put(indent);
-        put(list ? "-" : keyText(key) + ":");
+        put(list ? "-" : keyText(key, true) + ":");
         put(item && typeof item === "object" && Object.keys(item).length ? "\n" : " ");
       } else {
         if (index) put(",");
-        if (!list) put(quoted(key) + ":");
+        if (!list) put(keyText(key, false) + ":");
       }
       write(item, block ? indent + "  " : "");
     }

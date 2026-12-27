@@ -98,4 +98,17 @@ describe("Lean and YAML translation", () => {
     }
     expect(rejection(() => yamlToLean(data.slice(32)))).toMatchObject({ code: "E_LIMIT", limit: "maxSourceBytes" });
   });
+
+  test("a quoted output key must still fit the implicit key grammar", () => {
+    const key = "🎵".repeat(1022);
+    const value = { [key]: true };
+    expect(parseYaml(translate(moduleFor(value)))).toEqual(value);
+    expect(parseYaml(writeYaml(value))).toEqual(value);
+    for (const write of [writeYaml, yamlToLean]) {
+      expect(rejection(() => write({ [key + "x"]: 1 })).code).toBe("E_UNSUPPORTED");
+    }
+    const plainKey = { ["a".repeat(1024)]: 2 };
+    expect(parseYaml(writeYaml(plainKey))).toEqual(plainKey);
+    expect(rejection(() => yamlToLean(plainKey)).code).toBe("E_UNSUPPORTED");
+  });
 });
