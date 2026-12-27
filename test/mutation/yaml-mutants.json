@@ -1,0 +1,236 @@
+{
+  "mutants": [
+    {
+      "id": "yaml-1",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "Buffer.byteLength(source) > LIMITS.maxSourceBytes.default",
+      "replacement": "source.length > LIMITS.maxSourceBytes.default",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-2",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (lines.length > maxLines)",
+      "replacement": "if (lines.length >= maxLines)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-3",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (bad >= 0)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-4",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (depth !== undefined && depth >= MAX_NESTING)",
+      "replacement": "if (depth !== undefined && depth > MAX_NESTING)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-5",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (++nodes > LIMITS.maxYamlNodes.default)",
+      "replacement": "if (++nodes >= LIMITS.maxYamlNodes.default)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-6",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "items.push(inline(line, depth + 1, true));",
+      "replacement": "items.push(inline(line, depth + 2, true));",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-7",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (line.text[line.at] !== \",\")",
+      "replacement": "if (line.text[line.at] !== \":\")",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-8",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "map[key] = null;",
+      "replacement": "map[key] = false;",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-9",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (folded && value !== \"\" && !extra && !indented)",
+      "replacement": "if (folded && value !== \"\")",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-10",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "breaks === 1 ? \" \" : \"\\n\".repeat(breaks - 1)",
+      "replacement": "breaks === 1 ? \" \" : \"\\n\".repeat(breaks)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-11",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (chomp === \"+\")",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-12",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (!line.end()) throw line.bad",
+      "replacement": "if (false) throw line.bad",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-13",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (first.separated(\"-\"))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-14",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (start.at === 0 && start.separated(\"---\")) throw start.unsupported",
+      "replacement": "if (false) throw start.unsupported",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-15",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (rest) throw rest.bad",
+      "replacement": "if (false) throw rest.bad",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-16",
+      "file": "src/yaml/reader.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (rest?.at === 0 && rest.separated(\"---\"))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-17",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (text[this.at] === \"\\t\")",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-18",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (point > 0x10ffff)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-19",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "return String.fromCodePoint(point);",
+      "replacement": "return String.fromCharCode(point);",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-20",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (/[\\ud800-\\udfff]/u.test(value))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-21",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (this.ch === \"#\" && blank(this.text[this.at - 1]))",
+      "replacement": "if (this.ch === \"#\")",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-22",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (underflow || !Number.isFinite(value)",
+      "replacement": "if (!Number.isFinite(value)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-23",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "(integer && !Number.isSafeInteger(value))",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-24",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "\"__proto__\", \"prototype\", \"constructor\", \"<<\"",
+      "replacement": "\"__proto__\", \"constructor\", \"<<\"",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-25",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (Object.hasOwn(map, key))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-26",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (typeof key !== \"string\")",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-27",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (/^(?:false|False|FALSE)$/.test(text)) return false;",
+      "replacement": "if (/^(?:false|False)$/.test(text)) return false;",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-28",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "if (/^(?:~|null|Null|NULL)$/.test(text)) return null;",
+      "replacement": "if (/^(?:null|Null|NULL)$/.test(text)) return null;",
+      "equivalent": null
+    },
+    {
+      "id": "yaml-29",
+      "file": "src/yaml/scalar.ts",
+      "test": "test/unit/yaml-reader.test.ts",
+      "original": "0o[0-7]+",
+      "replacement": "0o[1-6]+",
+      "equivalent": null
+    }
+  ]
+}
