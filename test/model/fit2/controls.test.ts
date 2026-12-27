@@ -55,6 +55,24 @@ test("the walk counts map keys and repeated leaves including a set", () => {
   expect(() => account([-0], [0])).toThrow("changed");
 });
 
+test("the audit rejects misplaced warnings even when the same leaves survive", () => {
+  const native = { warnings: ["first", "second"], label: "third" };
+  expect(account(native, { label: "third", warnings: ["first", "second"] }).leaves).toBe(3);
+  expect(() => account(native, { warnings: ["second", "first"], label: "third" })).toThrow("changed");
+  expect(() => account(native, { warnings: ["first", "third"], label: "second" })).toThrow("changed");
+  expect(() => account(native, { warnings: ["first", "second"], message: "third" })).toThrow("missing");
+  expect(() => account({ warnings: [], a: 1 }, { a: 1 })).toThrow("missing");
+});
+
+test("the audit preserves ordered map entries, set order and typed array widths", () => {
+  const native = new Map([["first", 1], ["second", 2]]);
+  expect(() => account(native, new Map([["first", 2], ["second", 1]]))).toThrow("changed");
+  expect(() => account(native, new Map([...native].reverse()))).toThrow("changed");
+  expect(() => account(new Set([1, 2]), new Set([2, 1]))).toThrow("changed");
+  expect(() => account(new Uint8Array([1]), new Uint32Array([1]))).toThrow("changed");
+  expect(() => account([1], { 0: 1 })).toThrow("changed");
+});
+
 test("the audit rejects hidden references, skipped data and unregistered fields", () => {
   function checked(value: unknown) {
     const { doc, registry } = encode("csv", 80, value);

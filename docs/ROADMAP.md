@@ -81,21 +81,29 @@ The fourth table holds three outputs that put a 3D model into a document. A PDF 
 
 Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank starts with a record of the demand. Adobe Acrobat and Acrobat Reader show the 3D model of a 3D PDF. Most other viewers, the browsers too, show only the poster image. No viewer in the CI shows a 3D annotation, so a person must check the files of each rank in a second tool.
 
-### Universal model
+## Universal model
 
-The fifth table holds one research item, one core phase and five build phases. The research item has two phases: R0 and the adversarial review R1. The row of P1 also holds the current-code items (N0) and the second fit check (P1b) of the plan. The owner asked for one universal model of the input types. The model becomes the hub of the engine: each reader writes the model, and later each writer reads it. The [research specification](superpowers/specs/2026-12-17-universal-model-research.md) and the [plan](superpowers/plans/2026-12-17-universal-model-plan.md) give the details. The umbrella issue is [#276](https://github.com/danielsimonjr/sciengjs/issues/276). The ranks continue from the fourth table, and the order is the order of the phases.
+The [research](analysis/universal-model/decision.md) examined a common model for the data from different readers.
+The internal reader checks version 0.1. It checks the structure of a document, the references between its elements,
+the sizes of arrays and the checksums of binary data. The public API has no `model` or `scng` input or output.
+The 33 pairs with JSON output keep their 17 schemas.
 
-| Rank | Phase | Scope | Gate | Issue |
-|---|---|---|---|---|
-| 42 | R0 Research and R1 adversarial review | The concept matrix, the survey of the prior art, the decision record, and rounds of adversaries until a round has zero critical and zero high findings | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#269](https://github.com/danielsimonjr/sciengjs/issues/269), [#278](https://github.com/danielsimonjr/sciengjs/issues/278) |
-| 43 | P1 Design and core | The current-code items and a record of the stop criteria first. Then the core with arrays, units, axes and tables, a second fit check, the security gates, a risky slice, a pilot with model hosts, a go or no-go and a core freeze | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#270](https://github.com/danielsimonjr/sciengjs/issues/270) |
-| 44 | P2 Structure schemas | Graphs, trees, records, molecules, solids, maps and drawings; the types of nine current schemas, and `smiles`, `mol` and `bpmn` | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#271](https://github.com/danielsimonjr/sciengjs/issues/271) |
-| 45 | P3 Arrays and time | FITS and CDF values in the container, complex data types, time axes and the unit table; the types of seven current schemas, and `wavedrom` | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#272](https://github.com/danielsimonjr/sciengjs/issues/272) |
-| 46 | P4 Documents | Markdown, notebooks, an outline of HTML, `math` and `mathml`, and embedded documents | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#273](https://github.com/danielsimonjr/sciengjs/issues/273) |
-| 47 | P5 The model as an input | Two new input types, `model` (the JSON text) and `scng` (the container), that read the model and render it | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#274](https://github.com/danielsimonjr/sciengjs/issues/274) |
-| 48 | P6 Geometry and lowering | Meshes as arrays, the ragged layout, the drawing level, definition and use, and `tikz`; the 17 current schemas stay as views of the model | The gate of the [plan](superpowers/plans/2026-12-17-universal-model-plan.md#phases). | [#275](https://github.com/danielsimonjr/sciengjs/issues/275) |
+[Issue #276](https://github.com/danielsimonjr/sciengjs/issues/276) lists the results by topic.
+The [first fit check](../trials/t7-universal-fit/README.md) used 177 JSON outputs from 13 schemas.
+The [second fit check](analysis/universal-model/fit2-results.md) used one sample for each of 53 native input types.
+In these samples, each value from the reader came back from the model. A reader can omit data before this check.
+The [six drawing and document tests](analysis/universal-model/slice-probes.md) cover selected files only.
 
-The owner accepted the research and the review. The owner approved P1 in chat. Each pilot run, the go or no-go and the freeze need separate decisions. The plan holds the gate of each phase, so this table does not repeat it. The 17 current schemas stay valid. Later, the engine makes them as views of the model.
+| Topic | Test coverage | Issue |
+|---|---|---|
+| Internal core | [Reader](../test/model/reader.test.ts), [version and error checks](../test/model/conformance.test.ts) and [GPX loss records](../test/model/slice/gpx/gpx.test.ts) | [#270](https://github.com/danielsimonjr/sciengjs/issues/270) |
+| Structures | [Graphs, records and molecules](../test/model/fit2/structures.test.ts) and [DOT drawings](../test/model/slice/dot/route.test.ts) | [#271](https://github.com/danielsimonjr/sciengjs/issues/271) |
+| Arrays and time | [Samples and tables](../test/model/fit2/science.test.ts) and image data from three FITS files | [#272](https://github.com/danielsimonjr/sciengjs/issues/272) |
+| Documents and math | [Cells, blocks and formulas](../test/model/fit2/documents.test.ts) and a [diagram in Markdown](../test/model/slice/markdown/route.test.ts) | [#273](https://github.com/danielsimonjr/sciengjs/issues/273) |
+| Internal input | [Checks in workers](../test/model/safety/routes.test.ts) for network requests and scripts | [#274](https://github.com/danielsimonjr/sciengjs/issues/274) |
+| Geometry | [Mesh data](../test/model/fit2/geometry.test.ts), [drawing coordinates](../test/model/slice/drawing/drawing.test.ts) and [DXF blocks](../test/model/slice/dxf/blocks.test.ts) | [#275](https://github.com/danielsimonjr/sciengjs/issues/275) |
+
+Run `bun test test/model` to repeat the tests of the internal reader and the sample conversions.
 
 ## Implemented
 

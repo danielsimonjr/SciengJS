@@ -40,13 +40,19 @@ test("the plan assigns each accepted fit change to a phase", () => {
   expect(assigned.sort((a, b) => a - b)).toEqual(changes);
 });
 
-test("the roadmap links every universal model gate to the plan", () => {
-  const rows = table(read("docs/ROADMAP.md"), "| Rank | Phase | Scope | Gate | Issue |");
-  expect(rows.map(([, phase]) => phase.split(" ")[0])).toEqual(["R0", "P1", "P2", "P3", "P4", "P5", "P6"]);
-  expect(plan).toMatch(/^## Phases$/m);
-  for (const [, , , gate] of rows) {
-    expect(gate).toContain("](" + planPath + "#phases)");
+test("the roadmap links each model issue to the tests that cover it", () => {
+  const rows = table(read("docs/ROADMAP.md"), "| Topic | Test coverage | Issue |");
+  const suites = ["reader", "fit2/structures", "fit2/science", "fit2/documents", "safety/routes", "fit2/geometry"];
+  expect(rows).toHaveLength(suites.length);
+  for (const [i, suite] of suites.entries()) {
+    const [, evidence, issue] = rows[i];
+    const file = "test/model/" + suite + ".test.ts";
+    expect(issue).toContain("/issues/" + (270 + i) + ")");
+    expect(evidence).toContain("](../" + file + ")");
+    expect(read(file)).toContain("bun:test");
   }
+  expect(read("README.md")).toContain("](docs/ROADMAP.md#universal-model)");
+  expect(read("docs/ROADMAP.md")).toContain("/issues/276)");
 });
 
 test("each open current-code item has an issue or placeholder in the plan", () => {

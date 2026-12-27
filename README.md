@@ -442,7 +442,14 @@ Each warning for a skipped construct gives its number and the total, including s
 
 The output format `json` gives the parsed source as data. Use it to read the nodes and the edges of a diagram, or to compare two versions of a source in a test. A tool can also write a text for a screen reader from it. The output has no layout position. The call starts no browser and makes no network request.
 
-**Experimental.** The `json` output and the schema files are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog. The project designs a universal model for all input types (see `docs/ROADMAP.md`), and that work can change this output.
+**Experimental.** The `json` output and the schema files are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog.
+
+**Internal model.** The internal reader checks version 0.1 of a common model for the input types.
+It checks names, references, array sizes and binary data. A loss record can identify content that a conversion omits.
+The tests map one sample of each of the 53 input types into the model and back to the data from its reader.
+The comparison starts after the reader parses the file. The model can lose details of the original file.
+The public API has no `model` or `scng` input or output. Use the `json` output below for the supported pairs.
+See the [coverage and limits](docs/ROADMAP.md#universal-model).
 
 ```js
 import { render } from "@danielsimonjr/sciengjs";
@@ -2415,7 +2422,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
 | 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | experimental, with PDF/E-1 pending. See ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
-| Universal model: one model of the input types, as the hub of the engine | each stage | research first, then six build phases: ranks 42 to 48 of the [roadmap file](docs/ROADMAP.md), umbrella issue [#276](https://github.com/danielsimonjr/sciengjs/issues/276) |
+| Universal model | internal reader | Tests only. See the [results and limits](docs/ROADMAP.md#universal-model) and [#276](https://github.com/danielsimonjr/sciengjs/issues/276). |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 

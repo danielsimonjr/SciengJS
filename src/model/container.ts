@@ -200,7 +200,10 @@ function header(input: Uint8Array, limits: ModelLimits) {
   if (input.length > limits.maxArrayBytes) memory();
   check(input.length >= 64 && magic.every((b, i) => input[i] === b), "bad signature or short header");
   const h = view(input);
-  if (h.getUint16(8, true) !== 0 || h.getUint16(10, true) !== 1) throw new RenderError("E_UNSUPPORTED", "SCNG version");
+  if (h.getUint16(8, true) !== 0 || h.getUint16(10, true) !== 1) {
+    const version = h.getUint16(8, true) + "." + h.getUint16(10, true);
+    throw Object.assign(new RenderError("E_UNSUPPORTED", "SCNG container version " + version + ", expected 0.1"), { rule: "version" });
+  }
   check(h.getUint32(12, true) === 0, "unexpected flag");
   const u64 = (i: number) => h.getBigUint64(i, true);
   const start = u64(32);

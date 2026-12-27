@@ -3,14 +3,14 @@ import { RenderError } from "../errors.ts";
 /** An object decoded from JSON. Read only own keys from open slots. */
 export type Fields = Record<string, unknown>;
 
-/** Reports a structural error without reflecting arbitrary document text. */
-export function invalid(message: string): never {
-  throw new RenderError("E_INPUT", "model: " + message);
+/** Report a structural error with its internal rule id when the corpus names one. */
+export function invalid(message: string, rule?: string): never {
+  throw Object.assign(new RenderError("E_INPUT", "model: " + message), { rule });
 }
 
 /** Refuses a feature that this version cannot interpret. */
-export function unsupported(message: string): never {
-  throw new RenderError("E_UNSUPPORTED", "model: " + message);
+export function unsupported(message: string, rule?: string): never {
+  throw Object.assign(new RenderError("E_UNSUPPORTED", "model: " + message), { rule });
 }
 
 /** Recognizes a JSON object, excluding lists and null. */
@@ -21,7 +21,7 @@ export function object(value: unknown): value is Fields {
 /** Reads an object and, for a closed form, checks the allowed keys. */
 export function fields(value: unknown, allowed?: readonly string[]): Fields {
   if (!object(value)) invalid("expected an object");
-  if (allowed) for (const key of Object.keys(value)) if (!allowed.includes(key)) invalid("unknown field");
+  if (allowed) for (const key of Object.keys(value)) if (!allowed.includes(key)) invalid("unknown field", "closed-object");
   return value;
 }
 

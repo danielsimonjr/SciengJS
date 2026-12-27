@@ -236,8 +236,8 @@
       "id": "model-reader-30",
       "file": "src/model/reader.ts",
       "test": "test/model/reader.test.ts",
-      "original": "!target || target.level.node !== target.node",
-      "replacement": "!target",
+      "original": "target.level.node !== target.node",
+      "replacement": "false",
       "equivalent": null
     },
     {
@@ -286,6 +286,46 @@
       "test": "test/model/reader.test.ts",
       "original": "props.rowAxis = id",
       "replacement": "props.rowAxis = str",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-37",
+      "file": "src/model/reader.ts",
+      "test": "test/model/conformance.test.ts",
+      "original": "v.version !== current",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-38",
+      "file": "src/model/reader.ts",
+      "test": "test/model/conformance.test.ts",
+      "original": "if (def) version(v, def.name, def.version);",
+      "replacement": "if (def && v.required) version(v, def.name, def.version);",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-39",
+      "file": "src/model/reader.ts",
+      "test": "test/model/conformance.test.ts",
+      "original": "a === 0 && v.minVersion !== v.version",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-40",
+      "file": "src/model/reader.ts",
+      "test": "test/model/conformance.test.ts",
+      "original": "version(scieng,\"core\");",
+      "replacement": "fields(doc,header); version(scieng,\"core\");",
+      "equivalent": null
+    },
+    {
+      "id": "model-reader-41",
+      "file": "src/model/reader.ts",
+      "test": "test/model/conformance.test.ts",
+      "original": "invalid(\"undeclared property\", \"closed-property\")",
+      "replacement": "invalid(\"undeclared property\", \"property-type\")",
       "equivalent": null
     }
   ]

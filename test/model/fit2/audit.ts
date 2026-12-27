@@ -3,32 +3,44 @@ import { manifest } from "../../../src/model/manifest.ts";
 import { object } from "../../../src/model/fields.ts";
 
 function walk(value: unknown, visit: (leaf: unknown) => void) {
-  if (value instanceof Map) {
-    for (const [k,v] of value) { walk(k, visit); walk(v, visit); }
-  } else if (value instanceof Set || Array.isArray(value)) {
+  if (Array.isArray(value)) {
     for (const item of value) walk(item, visit);
   } else if (object(value)) {
     for (const item of Object.values(value)) walk(item, visit);
   } else visit(value);
 }
 
-/** Require equal multiplicities, including null, absent, special numeric and map key values. */
+/** Match each leaf at its native place. A warning moved to a label is still a loss. */
 export function account(native: unknown, decoded: unknown) {
-  const bag = new Map<unknown, number>();
-  const negativeZero = Symbol();
   let leaves = 0;
-  const key = (v: unknown) => Object.is(v, -0) ? negativeZero : v;
-  walk(native, v => {
-    leaves++;
-    bag.set(key(v), (bag.get(key(v)) ?? 0) + 1);
-  });
-  walk(decoded, v => {
-    const n = bag.get(key(v));
-    if (!n) throw Error("extra or changed model leaf");
-    if (n === 1) bag.delete(key(v));
-    else bag.set(key(v), n-1);
-  });
-  if (bag.size || !leaves) throw Error("missing native leaves");
+  function compare(before: unknown, after: unknown): void {
+    if (before instanceof Map || after instanceof Map) {
+      if (!(before instanceof Map && after instanceof Map)) throw Error("changed map");
+      compare([...before.entries()], [...after.entries()]);
+    } else if (before instanceof Set || after instanceof Set) {
+      if (!(before instanceof Set && after instanceof Set)) throw Error("changed set");
+      compare([...before], [...after]);
+    } else if (Array.isArray(before) || Array.isArray(after)) {
+      if (!Array.isArray(before) || !Array.isArray(after)) throw Error("changed list");
+      if (before.length !== after.length) throw Error(before.length > after.length ? "missing items" : "extra items");
+      for (let i = 0; i < before.length; i++) compare(before[i], after[i]);
+    } else if (object(before) && object(after)) {
+      if ((ArrayBuffer.isView(before) || ArrayBuffer.isView(after)) && before.constructor !== after.constructor) {
+        throw Error("changed array type");
+      }
+      const names = Object.keys(before);
+      for (const name of names) {
+        if (!Object.hasOwn(after, name)) throw Error("missing native field " + name);
+        compare(before[name], after[name]);
+      }
+      if (Object.keys(after).length !== names.length) throw Error("extra model fields");
+    } else {
+      if (!Object.is(before, after)) throw Error("changed model leaf");
+      leaves++;
+    }
+  }
+  compare(native, decoded);
+  if (!leaves) throw Error("missing native leaves");
   return { leaves };
 }
 

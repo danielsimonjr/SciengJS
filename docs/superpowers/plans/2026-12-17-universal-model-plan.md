@@ -1,6 +1,9 @@
 # Plan: the universal model
 
-**Status:** Round 10 of [#296](https://github.com/danielsimonjr/sciengjs/issues/296) meets the stop rule of Q13. The five reviews found 0 critical, 0 high, 9 medium and 7 low findings. Each review confirmed the change for I9-01. The owner accepted the defaults of Q15, Q16 and Q22. The owner approved P1 in chat and then selected the [interim P1 baseline](#interim-p1-baseline).
+The [roadmap](../../ROADMAP.md#universal-model) gives the current scope of issues #270 to #276.
+The steps and gates below record the original plan. They add no requirements to those issues.
+
+**Research record.** Round 10 of [#296](https://github.com/danielsimonjr/sciengjs/issues/296) meets the stop rule of Q13. The five reviews found 0 critical, 0 high, 9 medium and 7 low findings. Each review confirmed the change for I9-01. The owner accepted the defaults of Q15, Q16 and Q22. The owner approved P1 in chat and then selected the [interim P1 baseline](#interim-p1-baseline).
 
 **Research specification:** [`../specs/2026-12-17-universal-model-research.md`](../specs/2026-12-17-universal-model-research.md). **Tracking:** umbrella issue [#276](https://github.com/danielsimonjr/sciengjs/issues/276).
 
