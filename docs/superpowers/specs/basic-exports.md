@@ -42,3 +42,44 @@ For a source with no structure writer, give a warning and a record with these fi
 | `data` | Complete text or standard base64 with padding |
 
 This record can include private data from the original file. The record is distinct from an editable model.
+
+## Stage requirements and limits
+
+A route describes the normal method. The source can select another method as shown below.
+A failed native render does not cause a second attempt with less strict limits.
+
+| `via` | Method and limits |
+| --- | --- |
+| `native` | Use the native pair. A Mermaid header for the browser selects a source record for JSON. A PLY point cloud uses the browser viewer for a raster view in SVG or PDF. |
+| `markdown` | Use the Markdown HTML or PDF writer for a saved `md` file. |
+| `source` | Write the record above. This operation does not check the source language. |
+| `svg` | Put the native SVG in a static HTML page. The native stage still applies, including TeX bundles for TikZ. |
+| `png` | Use the native PNG in a static view. The browser prints the PDF. |
+| `document` | Use a browser to capture HTML, Markdown or a notebook. The capture can omit hidden content in scroll areas. SVG and HTML contain a static PNG. |
+| `json` | Use at most 200 rows for a view. Preserve number literals. Report any text or row limit. The JSON output keeps the complete text. |
+| `media` | Check SVG and remove links. Check raster headers and dimensions. Keep a same-format raster file as supplied. This check does not decode every pixel. Use a browser to decode still WebP for other outputs. |
+| `binary` | Use the static views of SciengJS files below. |
+
+For a new SVG view use the raster stage for PNG and a browser for WebP, JPEG and PDF.
+A raster file or embedded PNG can have at most 4 MiB, 8192 pixels per side
+and 16777216 pixels in total. These limits also apply to the decoded PNG of a WebP file.
+A source that exceeds a limit can still permit recovery.
+
+### Static binary views
+
+The following readers cover the output profiles of SciengJS. Other file profiles can fail.
+
+- For a PDF use one classic cross-reference table, direct stream lengths and the first page.
+  Draw paths and simple text. Fonts and positions can differ. Omit effects, clipping and actions.
+  If there is no supported drawing, show the first supported RGB image or a file inspection.
+- For a 3D PDF use the RGB poster. For either PDF type, a PDF output keeps the original file and gives a warning.
+- For fixed-resolution U3D or PRC 8137 triangles, give an isometric view with approximate depth order.
+  Omit materials and assembly transforms. Apply the part, facet and drawing limits.
+
+## Verify a build
+
+Set `SCIENG_BROWSER` and configure the TeX bundles as for a TikZ render.
+Run `node test/smoke/basic-exports.mjs` from the project root after a build.
+The script verifies the source files in the size inventory and creates the ten other samples with the YAML writers.
+It checks recovery and the seven output formats for each model. The report is CSV.
+To check selected types only, append their names to the command.
