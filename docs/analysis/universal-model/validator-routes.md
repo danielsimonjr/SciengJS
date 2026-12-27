@@ -1,7 +1,7 @@
 # Tests of the internal validator routes
 
 The [route table](../../../test/model/routes.ts) covers the text reader, the text reader with a digest and the container reader.
-These are the only entry points into the model in the current phase.
+The model has only these three entry points in the current phase.
 A scan checks the list of exports and imports. A new entry needs a test.
 The [worker tests](../../../test/model/safety/routes.test.ts) check that the URL, script marker and media stay data.
 Each worker denies network access and dynamic evaluation.
