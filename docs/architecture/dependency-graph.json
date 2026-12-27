@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1122,
+    "totalFiles": 1127,
     "totalModules": 3,
-    "totalExports": 3309
+    "totalExports": 3317
   },
   "modules": {
     "tools": {
@@ -26016,6 +26016,167 @@
         ],
         "exports": []
       },
+      "test/model/routes.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "routes",
+          "Route",
+          "helpers"
+        ]
+      },
+      "test/model/safety/backend.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:assert/strict"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/model/reader.ts",
+            "imports": [
+              "readModel",
+              "readModelAndDigest",
+              "readModelContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/protocol.ts",
+            "imports": [
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "render"
+        ]
+      },
+      "test/model/safety/limits.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "LIMITS",
+              "LimitId"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/routes.ts",
+            "imports": [
+              "routes"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/safety/validator.ts",
+            "imports": [
+              "hostile",
+              "pack",
+              "run",
+              "version"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/safety/routes.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs"
+        ],
+        "internalDependencies": [
+          {
+            "file": "test/model/routes.ts",
+            "imports": [
+              "routes",
+              "helpers"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/safety/validator.ts",
+            "imports": [
+              "hostile",
+              "run"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/model/safety/validator.ts": {
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/limits.ts",
+            "imports": [
+              "modelLimits",
+              "ModelLimits"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/container.ts",
+            "imports": [
+              "collectChunkUses",
+              "writeContainer"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/model/json.ts",
+            "imports": [
+              "writeModelJson"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/worker/run.ts",
+            "imports": [
+              "runInWorker"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/model/routes.ts",
+            "imports": [
+              "Route"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "version",
+          "hostile",
+          "pack",
+          "run"
+        ]
+      },
       "test/model/snapshot-app.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -45904,11 +46065,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1122,
-    "totalSourceFiles": 1122,
+    "totalTypeScriptFiles": 1127,
+    "totalSourceFiles": 1127,
     "totalModules": 3,
-    "totalLinesOfCode": 160417,
-    "totalExports": 3309,
+    "totalLinesOfCode": 160667,
+    "totalExports": 3317,
     "entryRoots": 405,
     "reachableFiles": 406,
     "dormantFiles": 19,
@@ -45916,7 +46077,7 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 11,
-    "totalTypeOnlyImports": 424,
+    "totalTypeOnlyImports": 426,
     "noImporterFileCount": 15,
     "unusedExportsCount": 157,
     "circularDepsTruncated": false,
@@ -45926,10 +46087,10 @@
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 20,
     "totalInterfaces": 541,
-    "totalFunctions": 1216,
+    "totalFunctions": 1219,
     "totalTypeGuards": 27,
     "totalEnums": 0,
-    "totalConstants": 538,
+    "totalConstants": 542,
     "totalReExports": 859
   },
   "reachability": {

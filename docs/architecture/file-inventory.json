@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1122,
+  "totalFiles": 1127,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 406,
     "test-only": 0,
     "orphan": 19,
-    "test": 648,
+    "test": 653,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "tools": 49,
     "src": 425,
-    "tests": 648
+    "tests": 653
   },
   "byPackage": {
-    "(root)": 716,
+    "(root)": 721,
     "@danielsimonjr/sciengjs": 406
   },
   "files": [
@@ -3884,6 +3884,41 @@
       "area": "tests",
       "disposition": "test",
       "loc": 204
+    },
+    {
+      "file": "test/model/routes.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 24
+    },
+    {
+      "file": "test/model/safety/backend.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 50
+    },
+    {
+      "file": "test/model/safety/limits.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 76
+    },
+    {
+      "file": "test/model/safety/routes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 46
+    },
+    {
+      "file": "test/model/safety/validator.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 54
     },
     {
       "file": "test/model/snapshot-app.test.ts",

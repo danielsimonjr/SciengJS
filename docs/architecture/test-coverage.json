@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 424,
-    "totalTestFiles": 461,
+    "totalTestFiles": 463,
     "testedCount": 323,
     "untestedCount": 101,
     "coveragePercent": "76.2",
@@ -1415,6 +1415,7 @@
     ],
     "src/limits.ts": [
       "test/model/digest.test.ts",
+      "test/model/safety/limits.test.ts",
       "test/unit/model-container.test.ts",
       "test/unit/model-limits.test.ts"
     ],
@@ -3660,6 +3661,10 @@
       "src/model/expand.ts",
       "src/model/schema.ts"
     ],
+    "test/model/safety/limits.test.ts": [
+      "src/limits.ts"
+    ],
+    "test/model/safety/routes.test.ts": [],
     "test/model/snapshot-app.test.ts": [],
     "test/model/vectors.test.ts": [
       "src/model/digest.ts",

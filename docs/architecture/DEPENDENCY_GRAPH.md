@@ -8087,17 +8087,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1122 |
+| Total Source Files | 1127 |
 | Subsystems | 44 |
-| Total Lines of Code | 160417 |
-| Total Exports | 3309 |
+| Total Lines of Code | 160667 |
+| Total Exports | 3317 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
 | Total Interfaces | 541 |
-| Total Functions | 1216 |
+| Total Functions | 1219 |
 | Total Type Guards | 27 |
 | Total Enums | 0 |
-| Type-only Imports | 424 |
+| Type-only Imports | 426 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 7 |
 | Files in Runtime Cycles | 0 |
