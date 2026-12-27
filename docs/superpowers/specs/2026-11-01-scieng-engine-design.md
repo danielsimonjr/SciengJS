@@ -4753,6 +4753,12 @@ The file has one file structure and a model. The writer compresses each section 
 The size check uses `maxMemoryMb` and the 32-bit offset limit of PRC. The mesh limits still apply.
 A non-finite coordinate rejects. The writer uses no external file or network request.
 
+## Scieng Universal Model files
+
+The [file specification](scng-files.md) defines the names `.scng` and `.scng.json`.
+The separate package entry `./model` reads and converts these files in memory.
+The public render pairs stay the same. The file functions use the model core below.
+
 <!-- rule: the-model-core -->
 ## The model core
 
