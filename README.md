@@ -444,11 +444,11 @@ The output format `json` gives the parsed source as data. Use it to read the nod
 
 **Experimental.** The `json` output and the schema files are experimental. A field can change in a minor release of the package. Each such change has an entry in the changelog.
 
-**Internal model.** The internal reader checks version 0.1 of a common model for the input types.
+**Scieng Universal Model.** The experimental [model file API](#danielsimonjrsciengjsmodel) checks version 0.1 of a common model for the input types.
 It checks names, references, array sizes and binary data. A loss record can identify content that a conversion omits.
 The tests map one sample of each of the 53 input types into the model and back to the data from its reader.
 The comparison starts after the reader parses the file. The model can lose details of the original file.
-The public API has no `model` or `scng` input or output. Use the `json` output below for the supported pairs.
+The `render` function has no `model` or `scng` input or output. Use the `json` output below for the supported pairs.
 See the [coverage and limits](docs/ROADMAP.md#universal-model).
 
 ```js
@@ -543,7 +543,7 @@ The heap limit holds under Node. Bun runs the engine, but Bun does not enforce t
 
 ## Package entry points
 
-The root entry holds `render`. Each other module entry of `package.json` holds the functions of one stage. The entry `./package.json` exports the file `package.json` and holds no module.
+The root entry holds `render`. The other module entries give access to one stage or the model file API. The entry `./package.json` exports the file `package.json` and holds no module.
 
 A caller that needs only one stage can import the entry of that stage:
 
@@ -566,6 +566,29 @@ import { render, renderAll, capabilities } from "@danielsimonjr/sciengjs";
 Main exports: `render`, `renderAll`, `check`, `toSarif`, `capabilities`, `loadConfig`, `RenderError`, `OPTION_TABLE`, `DIAGNOSTIC_CODES`, `INPUT_TYPES` and `OUTPUT_FORMATS`.
 
 Use it when you render any supported pair. `render` picks the stage from the input type and the output format. It runs the stage in a worker with a time limit and a memory limit. `renderAll` renders a list of requests and gives one result or one error for each request. `capabilities` reports which pairs this machine can render. `OPTION_TABLE` lists the options of each pair.
+
+### `@danielsimonjr/sciengjs/model`
+
+```js
+import { readFile, writeFile } from "node:fs/promises";
+import { convertModelFile, modelFileName, readModelFile } from "@danielsimonjr/sciengjs/model";
+
+const path = "pump.v2.scng.json";
+const result = convertModelFile(path, await readFile(path));
+const output = modelFileName(path); // pump.v2.scng
+await writeFile(output, result.bytes, { flag: "wx" });
+const file = readModelFile(output, result.bytes);
+console.log(file.model.root.type, file.warnings);
+```
+
+Main exports: `MODEL_FILE_FORMATS`, `modelFormatFromPath`, `modelFileName`, `readModelFile` and `convertModelFile`.
+
+Use it when you read or convert a [Scieng Universal Model](docs/superpowers/specs/scng-files.md).
+Use `.scng` for the binary container and `.scng.json` for UTF-8 text.
+The API accepts a file name and data in memory. The caller reads and writes the file.
+To get JSON, call `convertModelFile(output, result.bytes, "model")`.
+A file with binary data must stay in the container. A conversion to text gives `E_UNSUPPORTED` for that file.
+For untrusted input, run the file operations in a worker with time and memory limits.
 
 ### `@danielsimonjr/sciengjs/graph`
 
@@ -2422,7 +2445,7 @@ The [build plan](docs/superpowers/plans/2026-11-01-scieng-engine-build.md) gives
 | Markdown documents | markdown, browser | html and pdf: not released yet; pdf needs the browser stage |
 | Jupyter notebooks | markdown, browser | html, pdf and md: not released yet; pdf needs the browser stage |
 | 3D documents: U3D, PRC, and 3D PDF with the PDF/E-1 profile | mesh | experimental, with PDF/E-1 pending. See ranks 39 to 41 of the [roadmap file](docs/ROADMAP.md), issues [#266](https://github.com/danielsimonjr/sciengjs/issues/266), [#267](https://github.com/danielsimonjr/sciengjs/issues/267) and [#268](https://github.com/danielsimonjr/sciengjs/issues/268) |
-| Universal model | internal reader | Tests only. See the [results and limits](docs/ROADMAP.md#universal-model) and [#276](https://github.com/danielsimonjr/sciengjs/issues/276). |
+| Universal model | file API | Experimental. The model reader accepts `.scng` and `.scng.json`. See the [results and limits](docs/ROADMAP.md#universal-model) and [#276](https://github.com/danielsimonjr/sciengjs/issues/276). |
 
 The [roadmap file](docs/ROADMAP.md) lists the implemented work that the table does not show. The [change log](CHANGELOG.md) lists each release.
 

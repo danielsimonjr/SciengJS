@@ -15431,6 +15431,55 @@
           "own"
         ]
       },
+      "src/model/index.ts": {
+        "description": "Entry point exporting 5 symbols",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./json.ts",
+            "imports": [
+              "writeModelJson"
+            ]
+          },
+          {
+            "file": "./reader.ts",
+            "imports": [
+              "packInlineModel",
+              "readModel",
+              "readModelContainer",
+              "Model"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MODEL_FILE_FORMATS",
+          "modelFormatFromPath",
+          "modelFileName",
+          "readModelFile",
+          "convertModelFile"
+        ],
+        "interfaces": [
+          "ModelFile",
+          "ModelFileOutput"
+        ],
+        "functions": [
+          "modelFormatFromPath",
+          "modelFileName",
+          "readModelFile",
+          "convertModelFile"
+        ],
+        "constants": [
+          "MODEL_FILE_FORMATS"
+        ]
+      },
       "src/model/json.ts": {
         "description": "json module",
         "externalDependencies": [],
@@ -15622,7 +15671,8 @@
             "file": "./container.ts",
             "imports": [
               "collectChunkUses",
-              "readContainer"
+              "readContainer",
+              "writeContainer"
             ]
           },
           {
@@ -15682,6 +15732,7 @@
         "exports": [
           "readModel",
           "readModelAndDigest",
+          "packInlineModel",
           "readModelContainer"
         ],
         "interfaces": [
@@ -15692,6 +15743,7 @@
         "functions": [
           "readModel",
           "readModelAndDigest",
+          "packInlineModel",
           "readModelContainer"
         ]
       },
@@ -23958,6 +24010,7 @@
         "src/model/digest.ts",
         "src/model/expand.ts",
         "src/model/fields.ts",
+        "src/model/index.ts",
         "src/model/json.ts",
         "src/model/keys.ts",
         "src/model/manifest.ts",

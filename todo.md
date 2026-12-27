@@ -497,3 +497,6 @@
 
 - [x] Check the six internal paths (issues #270 and #276) and add DOT attribute warnings (issue #281, N19). DOT to JSON reports each assignment of an attribute with a name that starts with `_`.
 - five-axis (DOT attribute warnings). Speed: use the tokens of the resource scan. Stability: the graph stays the same. Reliability: tests cover comments, labels and repeated assignments. Security: the warning limits apply. Maintainability: one scanner for the two checks.
+
+- [x] Scieng Universal Model files (issue #339). Read and convert `.scng` and `.scng.json` files with the model module.
+- five-axis (model files). Speed: a copy keeps the original bytes. Stability: the render pairs stay the same. Reliability: both forms use the core reader. Security: the file API opens no file or URL. Maintainability: one table gives the extensions and media types.

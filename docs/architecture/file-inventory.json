@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1151,
+  "totalFiles": 1153,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 406,
+    "build-entry": 407,
     "test-only": 0,
     "orphan": 19,
-    "test": 677,
+    "test": 678,
     "tool": 49,
     "config": 0,
     "bench": 0,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 49,
-    "src": 425,
-    "tests": 677
+    "src": 426,
+    "tests": 678
   },
   "byPackage": {
-    "(root)": 745,
-    "@danielsimonjr/sciengjs": 406
+    "(root)": 746,
+    "@danielsimonjr/sciengjs": 407
   },
   "files": [
     {
@@ -1898,6 +1898,13 @@
       "loc": 50
     },
     {
+      "file": "src/model/index.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 90
+    },
+    {
       "file": "src/model/json.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
@@ -1937,7 +1944,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 453
+      "loc": 466
     },
     {
       "file": "src/model/schema.ts",
@@ -3571,6 +3578,13 @@
       "loc": 152
     },
     {
+      "file": "test/model/files.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 143
+    },
+    {
       "file": "test/model/fit2/audit.ts",
       "package": "(root)",
       "area": "tests",
@@ -3890,7 +3904,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 34
+      "loc": 40
     },
     {
       "file": "test/model/safety/backend.ts",
@@ -4499,7 +4513,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 783
+      "loc": 790
     },
     {
       "file": "test/support/assets-fixture.ts",

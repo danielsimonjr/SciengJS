@@ -1,4 +1,4 @@
-// P1 exposes only validation to the test worker. No public format or renderer exists here.
+// The test worker exercises validation independently of the file API.
 export const routes = [
   { entry: "model/reader.ts#readModel", input: "model", format: "validate" },
   { entry: "model/reader.ts#readModelAndDigest", input: "model", format: "validate" },
@@ -7,6 +7,11 @@ export const routes = [
 
 export type Route = (typeof routes)[number];
 
+// Public file operations accept local data only. They expose no rendering route.
+export const fileExports = [
+  "MODEL_FILE_FORMATS", "modelFormatFromPath", "modelFileName", "readModelFile", "convertModelFile",
+].map(name => "model/index.ts#" + name);
+
 // Inventory each helper separately. A new export needs review before it can join this list.
 export const helpers = Object.entries({
   arrays: ["axisScope", "checkArray", "checkAxis", "checkTable", "checkTick"],
@@ -14,6 +19,7 @@ export const helpers = Object.entries({
   digest: ["modelDigest"],
   expand: ["checkExpansion", "expandUses"],
   fields: ["count", "fields", "invalid", "list", "object", "own", "text", "unsupported"],
+  reader: ["packInlineModel"],
   json: ["parseModelJson", "streamModelJson", "writeModelJson"],
   keys: ["entryKeys"],
   vocabulary: ["BASE", "CORE", "UNITS"],

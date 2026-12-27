@@ -103,6 +103,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { capabilities, check, render, renderAll, RenderError, STRUCTURE_SCHEMAS, toSarif } from "@danielsimonjr/sciengjs";
 import graphSchema from "@danielsimonjr/sciengjs/schemas/graph.schema.json" with { type: "json" };
 import plySchema from "@danielsimonjr/sciengjs/schemas/ply.schema.json" with { type: "json" };
+import { convertModelFile, modelFileName, readModelFile } from "@danielsimonjr/sciengjs/model";
+const modelSource = JSON.stringify({ scieng: { version: "0.1", minVersion: "0.1" }, root: { type: "core:comment", props: { text: "sample" } } });
+const modelName = modelFileName("smoke.scng.json");
+const modelFile = convertModelFile("smoke.scng.json", modelSource);
+if (modelName !== "smoke.scng" || readModelFile(modelName, modelFile.bytes).model.root.props.text !== "sample") {
+  throw new Error("model file conversion failed");
+}
 import * as graph from "@danielsimonjr/sciengjs/graph";
 import * as raster from "@danielsimonjr/sciengjs/raster";
 import * as mermaid from "@danielsimonjr/sciengjs/mermaid";

@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
-import { routes, helpers } from "../routes.ts";
+import { routes, helpers, fileExports } from "../routes.ts";
 import { hostile, run } from "./validator.ts";
 
 const src = new URL("../../../src/", import.meta.url);
 
-test("every model export has a validator route or a classified internal role", () => {
+test("every model export belongs to the file API, a validator route or an internal helper", () => {
   const found: string[] = [];
   const scanner = new Bun.Transpiler({ loader: "ts" });
   for (const path of readdirSync(src, { recursive: true, encoding: "utf8" })) {
@@ -29,7 +29,7 @@ test("every model export has a validator route or a classified internal role", (
     expect(text, file).not.toMatch(/\b(?:eval|Function|fetch|WebSocket|require|import)\s*\(/);
     for (const name of exports) found.push(file + "#" + name);
   }
-  expect(found.sort()).toEqual([...helpers, ...routes.map(route => route.entry)].sort());
+  expect(found.sort()).toEqual([...fileExports, ...helpers, ...routes.map(route => route.entry)].sort());
 });
 
 for (const route of routes) {

@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 19
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 155
+- **Potentially unused exports**: 157
   - **Unreferenced anywhere**: 10
-  - **Referenced in their own module**: 145
+  - **Referenced in their own module**: 147
   - **Not classified**: 0
 
 ## Caveats
@@ -160,6 +160,7 @@ No other file imports these names, but their own module uses them.
 - `src/mesh/wall-clearance.ts`: `CurvedNotchProfiles`
 - `src/mesh/zip.ts`: `ZipEntry`
 - `src/model/container.ts`: `ChunkUse`
+- `src/model/index.ts`: `ModelFile`, `ModelFileOutput`
 - `src/modelica/backend-pdf.ts`: `render`
 - `src/modelica/backend-png.ts`: `render`
 - `src/molecule/bonds.ts`: `MIN_CELL`
