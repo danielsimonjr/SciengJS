@@ -154,19 +154,60 @@ function check(base:string,head:string,starts:string[]) {
   console.log(head, diff.units.length,"units,",diff.adds.length,"adds,",diff.results.length,"changed results");
 }
 
+// The owner record pins both values. A branch tip must never replace the start tree.
+export const interimP1 = {
+  commit: "52d1edef7fdc97f888ab4a7ff0aecc69c529868c",
+  digest: "c7d7978365ac07f8698f38c476d9e5502fe3955c57219549f17b575a6ddc1699",
+} as const;
+
+function contractDigest(commit: string): string {
+  const {parts,indexes,results,vectors,slice} = snapshot(commit);
+  const bytes = canonical({parts,indexes,results,vectors,slice});
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+// The history is in forward first-parent order. Ranges can start before P1.
+export function rowStarts(history: string[], digest: string, tags: {p1?: string; p1b?: string}) {
+  const positions = new Map(history.map((sha,i) => [sha,i]));
+  function index(sha: string) {
+    const i = positions.get(sha);
+    assert(i !== undefined, "commit outside first-parent history: " + sha);
+    return i;
+  }
+  const first = index(interimP1.commit);
+  assert.equal(digest, interimP1.digest, "P1 contract digest mismatch");
+  if (tags.p1) assert.equal(tags.p1, interimP1.commit, "P1 tag conflicts with the interim baseline");
+  const second = tags.p1b ? index(tags.p1b) : Infinity;
+  assert(second > first, "P1b must follow P1");
+  return (base: string): string[] => {
+    const i = index(base);
+    if (i < first) return [];
+    if (tags.p1b && i >= second) return [interimP1.commit, tags.p1b];
+    return [interimP1.commit];
+  };
+}
+
+function taggedCommit(name: string) {
+  const tag = "model-snapshot-" + name;
+  if (!git("tag","--list",tag).trim()) return undefined;
+  return git("rev-parse","refs/tags/" + tag + "^{commit}").trim();
+}
+
 if (import.meta.main) {
   const [mode,from,to] = process.argv.slice(2);
   assert(mode === "--range" || mode === "--check");
   for (const sha of [from,to]) assert(/^[0-9a-f]{40}$/.test(sha),"expected commit id");
   const commits = mode === "--range" ? lines(git("rev-list","--reverse","--first-parent",from+".."+to)) : [to];
+  const history = lines(git("rev-list","--reverse","--first-parent",to));
+  const starts = rowStarts(history,contractDigest(interimP1.commit),{
+    p1:taggedCommit("p1"), p1b:taggedCommit("p1b"),
+  });
+  console.log("Verified interim P1",interimP1.commit,"sha256:" + interimP1.digest);
   let previous = from;
   for (const head of commits) {
-    const starts = lines(git("tag","--merged",previous,"--list","model-snapshot-p1","model-snapshot-p1b"));
-    check(previous,head,starts);
+    check(previous,head,starts(previous));
     previous = head;
   }
   assert.equal(previous,to,"incomplete first-parent history");
-  const {parts,indexes,results,vectors,slice} = snapshot(to);
-  const bytes = canonical({parts,indexes,results,vectors,slice});
-  console.log("Contract at",to,"sha256:"+createHash("sha256").update(bytes).digest("hex"));
+  console.log("Contract at",to,"sha256:" + contractDigest(to));
 }

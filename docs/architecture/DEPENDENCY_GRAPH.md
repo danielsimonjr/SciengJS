@@ -8089,12 +8089,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 1085 |
 | Subsystems | 44 |
-| Total Lines of Code | 157547 |
-| Total Exports | 3248 |
+| Total Lines of Code | 157615 |
+| Total Exports | 3250 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
 | Total Interfaces | 540 |
-| Total Functions | 1191 |
+| Total Functions | 1192 |
 | Total Type Guards | 27 |
 | Total Enums | 0 |
 | Type-only Imports | 411 |
