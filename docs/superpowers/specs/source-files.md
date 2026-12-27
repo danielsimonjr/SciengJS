@@ -40,8 +40,8 @@ The normal source rules apply to `render`. The existing Lean and YAML pairs reta
 Other pairs use the source document. This avoids a conversion through a drawing that can omit data.
 
 For the reverse direction, the request type `scng` takes binary data. The type `model` takes text or UTF-8 bytes.
-A model input has no fixed set of drawing formats. The stored source selects the native pairs in `capabilities()`.
-The engine opens the file in a worker, then checks the native request, options and stage requirements.
+Each stored format has seven [basic outputs](basic-exports.md). The source also selects its native pairs in `capabilities()`.
+The engine opens the file in a worker, then checks the output request, options and stage requirements.
 Both steps share the time limit. The caller controls the configuration. A model cannot change the network policy.
 A request for another model format uses the file codec directly. It never nests one model in another.
 
