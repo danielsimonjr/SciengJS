@@ -8193,7 +8193,9 @@
           {
             "file": "../diagnostics.ts",
             "imports": [
-              "addWarning"
+              "addWarning",
+              "MAX_WARNING_CODE_POINTS",
+              "returnedText"
             ]
           },
           {

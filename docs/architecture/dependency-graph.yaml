@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1127
+  totalFiles: 1151
   totalModules: 3
-  totalExports: 3317
+  totalExports: 3361
 modules:
   tools:
     scripts/browser-soak.mjs:
@@ -5149,6 +5149,8 @@ modules:
         - file: src/diagnostics.ts
           imports:
             - addWarning
+            - MAX_WARNING_CODE_POINTS
+            - returnedText
           typeOnly: false
         - file: src/errors.ts
           imports:
@@ -17522,6 +17524,7 @@ modules:
         - routes
         - Route
         - helpers
+        - sliceRoutes
     test/model/safety/backend.ts:
       externalDependencies: []
       nodeDependencies:
@@ -17617,6 +17620,884 @@ modules:
         - hostile
         - pack
         - run
+    test/model/slice/coverage.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+          typeOnly: false
+        - file: test/model/slice/markdown/route.ts
+          imports:
+            - markdownToModel
+          typeOnly: false
+        - file: test/model/slice/coverage.ts
+          imports:
+            - dotRanges
+            - pageRanges
+            - Range
+          typeOnly: false
+      exports: []
+    test/model/slice/coverage.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - tokenize
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - Model
+            - Element
+          typeOnly: true
+      exports:
+        - Range
+        - dotRanges
+        - pageRanges
+    test/model/slice/dot/controls.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+            - tokenize
+            - writeDot
+          typeOnly: false
+      exports: []
+    test/model/slice/dot/route.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToGraph
+            - dotToSvg
+            - modelDotToSvg
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+            - registry
+            - writeDot
+            - tokenize
+          typeOnly: false
+      exports: []
+    test/model/slice/dot/route.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToGraph
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - Model
+            - Element
+          typeOnly: false
+        - file: src/model/vocabulary.ts
+          imports:
+            - Vocabulary
+          typeOnly: true
+      exports:
+        - version
+        - registry
+        - tokenize
+        - dotToModel
+        - writeDot
+    test/model/slice/dot/size.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+      internalDependencies:
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: test/model/fit2/structures-size.ts
+          imports:
+            - structuresSize
+          typeOnly: false
+        - file: test/model/fit2/inventory.ts
+          imports:
+            - targets
+          typeOnly: false
+        - file: test/model/fit2/measure.ts
+          imports:
+            - measure
+          typeOnly: false
+        - file: test/model/fit2/audit.ts
+          imports:
+            - scan
+          typeOnly: false
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+            - registry
+          typeOnly: false
+      exports:
+        - positionedDot
+    test/model/slice/drawing/drawing.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - dotToSvg
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - Model
+          typeOnly: true
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: test/support/svg-compare.ts
+          imports:
+            - compareSvg
+          typeOnly: false
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+          typeOnly: false
+        - file: test/model/slice/drawing/route.ts
+          imports:
+            - lowerDrawing
+            - drawingSvg
+          typeOnly: false
+      exports: []
+    test/model/slice/drawing/route.ts:
+      externalDependencies:
+        - '@viz-js/viz'
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/dot-nesting.ts
+          imports:
+            - scanModelDotNesting
+          typeOnly: false
+        - file: src/graph/image.ts
+          imports:
+            - stripImageAttributes
+          typeOnly: false
+        - file: src/model/digest.ts
+          imports:
+            - modelDigest
+          typeOnly: false
+        - file: src/model/json.ts
+          imports:
+            - writeModelJson
+          typeOnly: false
+        - file: src/model/names.ts
+          imports:
+            - makeId
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - Element
+            - Model
+          typeOnly: false
+        - file: src/model/vocabulary.ts
+          imports:
+            - Vocabulary
+          typeOnly: true
+        - file: src/svg/safe.ts
+          imports:
+            - escapeXml
+            - sanitizeSvg
+            - xmlSafe
+          typeOnly: false
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - registry
+            - writeDot
+          typeOnly: false
+      exports:
+        - ink
+        - lowerDrawing
+        - drawingSvg
+        - checkedDrawing
+        - paintDrawing
+    test/model/slice/dxf/blocks.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/dxf/expand.ts
+          imports:
+            - expandDrawing
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - readDxf
+          typeOnly: false
+        - file: src/dxf/render.ts
+          imports:
+            - renderDxfSvg
+          typeOnly: false
+        - file: src/model/json.ts
+          imports:
+            - writeModelJson
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: test/model/slice/dxf/blocks.ts
+          imports:
+            - blocksModel
+            - drawBlocks
+            - drawPlaced
+            - registry
+          typeOnly: false
+      exports: []
+    test/model/slice/dxf/blocks.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/model/slice/dxf/source.ts
+          imports:
+            - coverDxf
+          typeOnly: false
+        - file: src/dxf/draw.ts
+          imports:
+            - drawDxf
+          typeOnly: false
+        - file: src/dxf/expand.ts
+          imports:
+            - colourOf
+            - PathShape
+          typeOnly: false
+        - file: src/dxf/geometry.ts
+          imports:
+            - ellipseCubics
+          typeOnly: false
+        - file: src/dxf/reader.ts
+          imports:
+            - BY_LAYER
+            - readDxf
+            - DxfEntity
+          typeOnly: false
+        - file: src/errors.ts
+          imports:
+            - limitError
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - modelLimits
+          typeOnly: false
+        - file: src/model/expand.ts
+          imports:
+            - expandUses
+            - Placement
+          typeOnly: false
+        - file: src/model/fields.ts
+          imports:
+            - fields
+            - invalid
+            - unsupported
+          typeOnly: false
+        - file: src/model/names.ts
+          imports:
+            - IdScope
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - Checked
+            - Element
+            - Model
+          typeOnly: true
+        - file: src/model/vocabulary.ts
+          imports:
+            - Vocabulary
+          typeOnly: true
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+      exports:
+        - registry
+        - inspectDxf
+        - blocksModel
+        - drawBlocks
+        - drawPlaced
+    test/model/slice/dxf/source.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: src/model/json.ts
+          imports:
+            - writeModelJson
+          typeOnly: false
+        - file: test/model/slice/dxf/blocks.ts
+          imports:
+            - drawBlocks
+            - inspectDxf
+            - registry
+          typeOnly: false
+      exports: []
+    test/model/slice/dxf/source.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/dxf/reader.ts
+          imports:
+            - recordReader
+            - DxfRecord
+          typeOnly: false
+        - file: src/model/fields.ts
+          imports:
+            - fields
+            - invalid
+            - unsupported
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - Element
+            - Model
+          typeOnly: true
+      exports:
+        - Span
+        - coverDxf
+    test/model/slice/fits/fits.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/fits/render.ts
+          imports:
+            - renderFitsPng
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - readFits
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModelContainer
+          typeOnly: false
+        - file: test/model/slice/fits/route.ts
+          imports:
+            - fitsToScng
+            - readPhysical
+            - scngToPng
+            - imageRanges
+          typeOnly: false
+      exports: []
+    test/model/slice/fits/route.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+        - file: src/fits/image.ts
+          imports:
+            - checkImageMemory
+            - chooseImage
+          typeOnly: false
+        - file: src/fits/png.ts
+          imports:
+            - writeGreyPng
+          typeOnly: false
+        - file: src/fits/reader.ts
+          imports:
+            - findCard
+            - readFits
+          typeOnly: false
+        - file: src/fits/render.ts
+          imports:
+            - readImageOptions
+          typeOnly: false
+        - file: src/fits/stretch.ts
+          imports:
+            - greyOf
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - modelLimits
+          typeOnly: false
+        - file: src/model/container.ts
+          imports:
+            - collectChunkUses
+            - writeContainer
+          typeOnly: false
+        - file: src/model/json.ts
+          imports:
+            - parseModelJson
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModelContainer
+          typeOnly: false
+      exports:
+        - fitsToScng
+        - readPhysical
+        - scngToPng
+        - imageRanges
+    test/model/slice/gpx/gpx.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:buffer
+        - node:fs
+      internalDependencies:
+        - file: src/model/digest.ts
+          imports:
+            - modelDigest
+          typeOnly: false
+        - file: src/geojson/gpx.ts
+          imports:
+            - GPX_NAMESPACE
+            - readGpx
+          typeOnly: false
+        - file: src/geojson/render.ts
+          imports:
+            - readMapOptions
+            - renderGeoJsonSvg
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: test/support/svg-compare.ts
+          imports:
+            - normalizeSvg
+          typeOnly: false
+        - file: test/model/slice/gpx/route.ts
+          imports:
+            - elevationProfile
+            - gpxToModel
+            - inspectGpx
+            - modelToMap
+            - modelToSvg
+            - registry
+          typeOnly: false
+      exports: []
+    test/model/slice/gpx/route.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:buffer
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - limitError
+            - stageError
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - LIMITS
+          typeOnly: false
+        - file: src/geojson/collect.ts
+          imports:
+            - addPosition
+            - addSpan
+            - finishMap
+            - newCounts
+            - rangeMessage
+          typeOnly: false
+        - file: src/geojson/draw.ts
+          imports:
+            - drawMap
+          typeOnly: false
+        - file: src/geojson/gpx.ts
+          imports:
+            - readGpx
+          typeOnly: false
+        - file: src/geojson/reader.ts
+          imports:
+            - GEOMETRY_TYPES
+            - MAX_FEATURES
+            - MAX_LINE_POSITIONS
+            - MAX_POSITIONS
+            - GeoData
+            - GeoFeature
+            - GeoShape
+          typeOnly: false
+        - file: src/geojson/render.ts
+          imports:
+            - readMapOptions
+            - GeoJsonSvg
+          typeOnly: false
+        - file: src/model/digest.ts
+          imports:
+            - modelDigest
+          typeOnly: false
+        - file: src/model/fields.ts
+          imports:
+            - fields
+            - invalid
+            - list
+            - text
+          typeOnly: false
+        - file: src/model/json.ts
+          imports:
+            - writeModelJson
+          typeOnly: false
+        - file: src/model/numbers.ts
+          imports:
+            - numberValue
+            - readNumber
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - Checked
+            - Element
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - FORBIDDEN_CHAR_WARNING
+            - holdsForbiddenChar
+            - sanitizeSvg
+          typeOnly: false
+        - file: test/model/slice/gpx/source.ts
+          imports:
+            - registry
+            - sourceTree
+          typeOnly: false
+      exports:
+        - registry
+        - elevationProfile
+        - lower
+        - inspectGpx
+        - gpxToModel
+        - mapFromChecked
+        - modelToMap
+        - modelToSvg
+    test/model/slice/gpx/source.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:buffer
+      internalDependencies:
+        - file: src/geojson/gpx.ts
+          imports:
+            - GPX_NAMESPACE
+            - MAX_GPX_ELEMENTS
+          typeOnly: false
+        - file: src/model/fields.ts
+          imports:
+            - invalid
+            - unsupported
+            - Fields
+          typeOnly: false
+        - file: src/model/numbers.ts
+          imports:
+            - numberValue
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - Element
+          typeOnly: true
+        - file: src/model/vocabulary.ts
+          imports:
+            - Vocabulary
+          typeOnly: true
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+            - xmlLines
+            - XmlElement
+          typeOnly: false
+      exports:
+        - registry
+        - Span
+        - sourceTree
+    test/model/slice/markdown/route.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/markdown/document.ts
+          imports:
+            - buildDocument
+          typeOnly: false
+        - file: src/graph/dot.ts
+          imports:
+            - dotToSvg
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/model/slice/markdown/route.ts
+          imports:
+            - markdownToModel
+            - renderPage
+          typeOnly: false
+      exports: []
+    test/model/slice/markdown/route.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/markdown/document.ts
+          imports:
+            - bodyHtml
+            - pageHtml
+            - sourceAttributes
+          typeOnly: false
+        - file: src/markdown/inline-svg.ts
+          imports:
+            - inlineSvg
+          typeOnly: false
+        - file: src/markdown/reader.ts
+          imports:
+            - readMarkdown
+            - Block
+            - CodeBlock
+          typeOnly: false
+        - file: src/markdown/inline.ts
+          imports:
+            - linkAllowed
+            - Inline
+          typeOnly: false
+        - file: src/graph/dot.ts
+          imports:
+            - modelDotToSvg
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - Element
+            - Model
+          typeOnly: false
+        - file: src/model/vocabulary.ts
+          imports:
+            - Vocabulary
+          typeOnly: true
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+            - registry
+            - version
+            - writeDot
+          typeOnly: false
+      exports:
+        - registry
+        - markdownToModel
+        - renderChecked
+        - renderPage
+    test/model/slice/recorder.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+          typeOnly: false
+        - file: test/model/slice/recorder.ts
+          imports:
+            - observe
+            - recordSlice
+          typeOnly: false
+      exports: []
+    test/model/slice/recorder.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - modelDotToSvg
+          typeOnly: false
+        - file: src/model/expand.ts
+          imports:
+            - expandUses
+          typeOnly: false
+        - file: src/model/manifest.ts
+          imports:
+            - manifest
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - readModelContainer
+            - Element
+            - Model
+          typeOnly: false
+        - file: src/model/vocabulary.ts
+          imports:
+            - Kind
+          typeOnly: true
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+            - writeDot
+          typeOnly: false
+        - file: test/model/slice/drawing/route.ts
+          imports:
+            - checkedDrawing
+            - lowerDrawing
+            - paintDrawing
+          typeOnly: false
+        - file: test/model/slice/dxf/blocks.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: test/model/slice/fits/route.ts
+          imports:
+            - fitsToScng
+            - readPhysical
+          typeOnly: false
+        - file: test/model/slice/gpx/route.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: test/model/slice/markdown/route.ts
+          imports:
+            - markdownToModel
+            - renderChecked
+          typeOnly: false
+      exports:
+        - observe
+        - recordSlice
+    test/model/slice/writer-worker.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+      internalDependencies:
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+          typeOnly: false
+        - file: src/graph/dot.ts
+          imports:
+            - modelDotToSvg
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerJob
+          typeOnly: true
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - registry
+            - writeDot
+          typeOnly: false
+        - file: test/model/slice/drawing/route.ts
+          imports:
+            - drawingSvg
+            - ink
+          typeOnly: false
+        - file: test/model/slice/fits/route.ts
+          imports:
+            - scngToPng
+          typeOnly: false
+        - file: test/model/slice/gpx/route.ts
+          imports:
+            - modelToSvg
+          typeOnly: false
+        - file: test/model/slice/markdown/route.ts
+          imports:
+            - renderChecked
+            - registry
+          typeOnly: false
+        - file: test/model/slice/dxf/blocks.ts
+          imports:
+            - drawBlocks
+            - registry
+          typeOnly: false
+      exports:
+        - render
+    test/model/slice/writers.test.ts:
+      externalDependencies:
+        - bun:test
+        - parse5
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - modelDotToSvg
+          typeOnly: false
+        - file: src/model/reader.ts
+          imports:
+            - readModel
+            - readModelContainer
+          typeOnly: false
+        - file: src/model/container.ts
+          imports:
+            - writeContainer
+            - collectChunkUses
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - modelLimits
+          typeOnly: false
+        - file: src/svg/safe.ts
+          imports:
+            - sanitizeSvg
+          typeOnly: false
+        - file: src/xml/strict.ts
+          imports:
+            - readXml
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - runInWorker
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - testSettings
+          typeOnly: false
+        - file: test/model/routes.ts
+          imports:
+            - sliceRoutes
+          typeOnly: false
+        - file: test/model/slice/dot/route.ts
+          imports:
+            - dotToModel
+            - writeDot
+            - registry
+          typeOnly: false
+        - file: test/model/slice/drawing/route.ts
+          imports:
+            - lowerDrawing
+          typeOnly: false
+        - file: test/model/slice/fits/route.ts
+          imports:
+            - fitsToScng
+          typeOnly: false
+        - file: test/model/slice/gpx/route.ts
+          imports:
+            - gpxToModel
+          typeOnly: false
+        - file: test/model/slice/dxf/blocks.ts
+          imports:
+            - blocksModel
+          typeOnly: false
+        - file: test/model/slice/markdown/route.ts
+          imports:
+            - markdownToModel
+          typeOnly: false
+      exports: []
     test/model/snapshot-app.test.ts:
       externalDependencies:
         - bun:test
@@ -21826,6 +22707,18 @@ modules:
         - file: src/svg/safe.ts
           imports:
             - sanitizeSvg
+          typeOnly: false
+      exports: []
+    test/unit/dot-omissions.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/graph/dot.ts
+          imports:
+            - checkDot
+            - dotToGraph
+            - dotToSvg
           typeOnly: false
       exports: []
     test/unit/dxf-backends.test.ts:
@@ -30367,11 +31260,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1127
-  totalSourceFiles: 1127
+  totalTypeScriptFiles: 1151
+  totalSourceFiles: 1151
   totalModules: 3
-  totalLinesOfCode: 160667
-  totalExports: 3317
+  totalLinesOfCode: 163320
+  totalExports: 3361
   entryRoots: 405
   reachableFiles: 406
   dormantFiles: 19
@@ -30379,9 +31272,9 @@ statistics:
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 11
-  totalTypeOnlyImports: 426
+  totalTypeOnlyImports: 438
   noImporterFileCount: 15
-  unusedExportsCount: 157
+  unusedExportsCount: 155
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 7
@@ -30389,10 +31282,10 @@ statistics:
   typeOnlyFilesInCycles: 19
   totalClasses: 20
   totalInterfaces: 541
-  totalFunctions: 1219
+  totalFunctions: 1252
   totalTypeGuards: 27
   totalEnums: 0
-  totalConstants: 542
+  totalConstants: 549
   totalReExports: 859
 reachability:
   roots:

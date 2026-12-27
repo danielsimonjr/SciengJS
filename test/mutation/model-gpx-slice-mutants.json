@@ -1,0 +1,132 @@
+{
+  "mutants": [
+    {
+      "id": "gpx-slice-utf8",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "Buffer.byteLength(source.slice(at, end))",
+      "replacement": "end - at",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-attribute-start",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "span(pos - 1 - match[3].length);",
+      "replacement": "span(pos - match[3].length);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-attribute-end",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "span(pos - 1, target);",
+      "replacement": "span(pos, target);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-attribute-unknown",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "if (!target) unsupported(\"attribute outside the GPX slice\");",
+      "replacement": "if (!target) continue;",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-leaf-end",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "span(source.indexOf(\"<\", start), pointer);",
+      "replacement": "span(source.indexOf(\"<\", start) - 1, pointer);",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-leaf-nesting",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "if (e.children.length) unsupported(\"nested GPX text\");",
+      "replacement": "if (false) unsupported(\"nested GPX text\");",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-mixed-content",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "if (e.text.trim()) unsupported(\"mixed GPX content\");",
+      "replacement": "if (false) unsupported(\"mixed GPX content\");",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-duplicate",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "if (Object.hasOwn(p, key)) unsupported(\"duplicate GPX property\");",
+      "replacement": "if (false) unsupported(\"duplicate GPX property\");",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-heart-namespace",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "namespace === \"urn:example:heart\" && local === \"hr\"",
+      "replacement": "local === \"hr\"",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-coordinate-index",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "prefix + key + \"/values/\" + i",
+      "replacement": "prefix + key + \"/values/\" + (1 - i)",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-coordinate-order",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "[\"lon\", \"lat\"];",
+      "replacement": "[\"lat\", \"lon\"];",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-bounds",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "[\"minlon\", \"minlat\", \"maxlon\", \"maxlat\"]",
+      "replacement": "[\"minlat\", \"minlon\", \"maxlat\", \"maxlon\"]",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-cdata",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "source.includes(\"<![CDATA[\")",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-number-tail",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "if (!/^[+-]?",
+      "replacement": "if (!/^[+]?",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-line",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "line: lines[i], offset:",
+      "replacement": "line: lines[i] + 1, offset:",
+      "equivalent": null
+    },
+    {
+      "id": "gpx-slice-complete",
+      "file": "test/model/slice/gpx/source.ts",
+      "test": "test/model/slice/gpx/gpx.test.ts",
+      "original": "span(source.length);",
+      "replacement": "span(at);",
+      "equivalent": null
+    }
+  ]
+}

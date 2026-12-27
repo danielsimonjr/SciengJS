@@ -19,9 +19,14 @@ function entriesOf(file) {
   return out;
 }
 
+// Cold Node starts on Windows can outlast the default five-second test timeout.
+// Leave time to check the output after the existing subprocess deadline.
+const scriptTimeout = 60000;
+const bundleTestTimeout = scriptTimeout + 5000;
+
 /** Runs the script with its arguments. The output goes to a file of the temporary folder. */
 function runScript(args) {
-  return spawnSync("node", [SCRIPT, ...args], { cwd: ROOT, encoding: "utf8", timeout: 60000 });
+  return spawnSync("node", [SCRIPT, ...args], { cwd: ROOT, encoding: "utf8", timeout: scriptTimeout });
 }
 
 let folder;
@@ -42,7 +47,7 @@ describe("scripts/mermaid-licenses.mjs", () => {
     for (const [name, version] of embeddedVersions(FLOORS.components, BUNDLE)) {
       expect(headings.filter((h) => h.startsWith(`${name}@`)).map((h) => h.split(" ")[0])).toEqual([`${name}@${version}`]);
     }
-  });
+  }, bundleTestTimeout);
 
   test("writes the same entries as the committed licence file, entry by entry", () => {
     const out = join(folder, "same-entries.txt");
@@ -51,7 +56,7 @@ describe("scripts/mermaid-licenses.mjs", () => {
     const committed = entriesOf(COMMITTED);
     expect([...written.keys()].sort()).toEqual([...committed.keys()].sort());
     for (const [heading, text] of written) expect([heading, text]).toEqual([heading, committed.get(heading)]);
-  });
+  }, bundleTestTimeout);
 
   test("stops with exit 1, names the component and writes no file when the bundle holds no version string of it", () => {
     const bundle = join(folder, "bare-bundle.js");

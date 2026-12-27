@@ -7,9 +7,9 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 157,
+    "unusedExportCount": 155,
     "unreferencedAnywhereCount": 10,
-    "referencedInModuleCount": 147,
+    "referencedInModuleCount": 145,
     "unclassifiedExportCount": 0,
     "noImporterFileCount": 15
   },
@@ -212,8 +212,7 @@
     ],
     "src/markdown/inline.ts": [
       "IMAGE_WARNING",
-      "LINK_WARNING",
-      "linkAllowed"
+      "LINK_WARNING"
     ],
     "src/markdown/reader.ts": [
       "Alignment",
@@ -278,9 +277,6 @@
     ],
     "src/model/container.ts": [
       "ChunkUse"
-    ],
-    "src/model/expand.ts": [
-      "Placement"
     ],
     "src/modelica/backend-pdf.ts": [
       "render"

@@ -2601,7 +2601,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../diagnostics.ts` | `addWarning` | Import |
+| `../diagnostics.ts` | `addWarning, MAX_WARNING_CODE_POINTS, returnedText` | Import |
 | `../errors.ts` | `RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, sanitizeSvg, xmlSafe` | Import |
 | `../structure/types.ts` | `GraphStructure` | Import (type-only) |
@@ -8087,17 +8087,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1127 |
+| Total Source Files | 1151 |
 | Subsystems | 44 |
-| Total Lines of Code | 160667 |
-| Total Exports | 3317 |
+| Total Lines of Code | 163320 |
+| Total Exports | 3361 |
 | Total Re-exports | 859 |
 | Total Classes | 20 |
 | Total Interfaces | 541 |
-| Total Functions | 1219 |
+| Total Functions | 1252 |
 | Total Type Guards | 27 |
 | Total Enums | 0 |
-| Type-only Imports | 426 |
+| Type-only Imports | 438 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 7 |
 | Files in Runtime Cycles | 0 |
