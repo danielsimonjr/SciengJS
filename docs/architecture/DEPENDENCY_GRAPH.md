@@ -162,6 +162,7 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `os` | `homedir` |
+| `fs` | `readFileSync, statSync` |
 | `fs/promises` | `readFile` |
 | `path` | `default` |
 
@@ -8919,7 +8920,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 1221 |
 | Subsystems | 49 |
-| Total Lines of Code | 171160 |
+| Total Lines of Code | 171209 |
 | Total Exports | 3503 |
 | Total Re-exports | 887 |
 | Total Classes | 22 |

@@ -123,7 +123,7 @@ export async function renderAllWithRegistry(
     }
     return await runBounded(list, cfg.batchConcurrency, async (request): Promise<RenderSettled> => {
       try {
-        return { ok: true, result: await renderWithRegistry(request as RenderRequest, options, registry, configDeps) };
+        return { ok: true, result: await renderCheckedWithConfig(readRequest(request), cfg, registry) };
       } catch (err) {
         return { ok: false, error: apiError(err, "the render failed") };
       }
@@ -349,6 +349,14 @@ async function renderChecked(
   configDeps?: Partial<ConfigDeps>,
 ): Promise<RenderResult> {
   const cfg = await loadConfig(options, configDeps);
+  return renderCheckedWithConfig(req, cfg, registry);
+}
+
+async function renderCheckedWithConfig(
+  req: RenderRequest,
+  cfg: SciengConfig,
+  registry: Registry,
+): Promise<RenderResult> {
   const started = performance.now();
   const prior: string[] = [];
   if (!OUTPUT_FORMAT_SET.has(req.format)) {

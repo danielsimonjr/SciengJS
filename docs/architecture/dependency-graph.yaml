@@ -2787,6 +2787,7 @@ modules:
     src/config.ts:
       externalDependencies: []
       nodeDependencies:
+        - node:fs
         - node:fs/promises
         - node:os
         - node:path
@@ -33601,7 +33602,7 @@ statistics:
   totalTypeScriptFiles: 1221
   totalSourceFiles: 1221
   totalModules: 3
-  totalLinesOfCode: 171160
+  totalLinesOfCode: 171209
   totalExports: 3503
   entryRoots: 446
   reachableFiles: 447

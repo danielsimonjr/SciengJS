@@ -1,4 +1,5 @@
 import { homedir as osHomedir } from "node:os";
+import { readFileSync, statSync } from "node:fs";
 import { readFile as fsReadFile } from "node:fs/promises";
 import path from "node:path";
 import { RenderError } from "./errors.ts";
@@ -272,20 +273,21 @@ const ENV_KEYS: Record<Exclude<ConfigKey, never>, string> = {
   batchConcurrency: ENV.batchConcurrency,
 };
 
-/** Reads the config file. A missing file is fine only at the default path. */
-async function readConfigFile(
-  filePath: string,
-  explicit: boolean,
-  d: ConfigDeps,
-): Promise<Partial<Record<ConfigKey, unknown>>> {
-  let text: string;
-  try {
-    text = await d.readFile(filePath);
-  } catch (err) {
-    const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" && !explicit) return {};
-    throw new RenderError("E_CONFIG", `cannot read config file ${filePath}: ${(err as Error).message}`);
-  }
+const ENV_KEY_LIST: readonly ConfigKey[] = Object.keys(ENV_KEYS) as ConfigKey[];
+const KNOWN_CONFIG_KEYS: ReadonlySet<string> = new Set(ENV_KEY_LIST);
+const EMPTY_FILE_CONFIG: Readonly<Partial<Record<ConfigKey, unknown>>> = Object.freeze({});
+const DEFAULT_READ_FILE: ConfigDeps["readFile"] = (p) => fsReadFile(p, "utf8");
+
+interface CachedConfigFile {
+  readonly path: string;
+  readonly mtimeMs: number;
+  readonly size: number;
+  readonly parsed: Partial<Record<ConfigKey, unknown>>;
+}
+
+let cachedConfigFile: CachedConfigFile | undefined;
+
+function parseConfigJson(text: string, filePath: string): Partial<Record<ConfigKey, unknown>> {
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
@@ -295,11 +297,48 @@ async function readConfigFile(
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
     throw new RenderError("E_CONFIG", `config file ${filePath} must hold a JSON object`);
   }
-  const known = new Set<string>(Object.keys(ENV_KEYS));
   for (const key of Object.keys(parsed)) {
-    if (!known.has(key)) throw new RenderError("E_CONFIG", `config file ${filePath} has an unknown key: ${key}`);
+    if (!KNOWN_CONFIG_KEYS.has(key)) throw new RenderError("E_CONFIG", `config file ${filePath} has an unknown key: ${key}`);
   }
   return parsed as Partial<Record<ConfigKey, unknown>>;
+}
+
+/** Reads the config file. A missing file is fine only at the default path. */
+async function readConfigFile(
+  filePath: string,
+  explicit: boolean,
+  d: ConfigDeps,
+): Promise<Partial<Record<ConfigKey, unknown>>> {
+  if (d.readFile === DEFAULT_READ_FILE) {
+    try {
+      const st = statSync(filePath);
+      if (
+        cachedConfigFile !== undefined &&
+        cachedConfigFile.path === filePath &&
+        cachedConfigFile.mtimeMs === st.mtimeMs &&
+        cachedConfigFile.size === st.size
+      ) {
+        return cachedConfigFile.parsed;
+      }
+      const parsed = parseConfigJson(readFileSync(filePath, "utf8"), filePath);
+      cachedConfigFile = { path: filePath, mtimeMs: st.mtimeMs, size: st.size, parsed };
+      return parsed;
+    } catch (err) {
+      if (err instanceof RenderError) throw err;
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code === "ENOENT" && !explicit) return EMPTY_FILE_CONFIG;
+      throw new RenderError("E_CONFIG", `cannot read config file ${filePath}: ${(err as Error).message}`);
+    }
+  }
+  let text: string;
+  try {
+    text = await d.readFile(filePath);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === "ENOENT" && !explicit) return EMPTY_FILE_CONFIG;
+    throw new RenderError("E_CONFIG", `cannot read config file ${filePath}: ${(err as Error).message}`);
+  }
+  return parseConfigJson(text, filePath);
 }
 
 /**
@@ -310,13 +349,13 @@ export async function loadConfig(
   options: Partial<SciengConfig> = {},
   deps: Partial<ConfigDeps> = {},
 ): Promise<SciengConfig> {
+  const platform = deps.platform ?? process.platform;
   const d: ConfigDeps = {
-    env: process.env,
-    platform: process.platform,
-    homedir: osHomedir(),
-    readFile: (p) => fsReadFile(p, "utf8"),
-    engineVersion: ENGINE_VERSION,
-    ...deps,
+    env: deps.env ?? process.env,
+    platform,
+    homedir: deps.homedir ?? (platform === "win32" ? "" : osHomedir()),
+    readFile: deps.readFile ?? DEFAULT_READ_FILE,
+    engineVersion: deps.engineVersion ?? ENGINE_VERSION,
   };
   if (typeof options !== "object" || options === null || Array.isArray(options)) {
     throw new RenderError("E_CONFIG", "the configuration must be an object");
@@ -330,11 +369,13 @@ export async function loadConfig(
   const base = defaults(d.engineVersion);
 
   const resolved: Partial<Record<ConfigKey, unknown>> = { ...base };
-  for (const key of Object.keys(ENV_KEYS) as ConfigKey[]) {
-    const fileValue = fromFile[key];
-    if (fileValue !== undefined) resolved[key] = checkValue(key, fileValue, filePath);
+  if (fromFile !== EMPTY_FILE_CONFIG) {
+    for (const key of ENV_KEY_LIST) {
+      const fileValue = fromFile[key];
+      if (fileValue !== undefined) resolved[key] = checkValue(key, fileValue, filePath);
+    }
   }
-  for (const key of Object.keys(ENV_KEYS) as ConfigKey[]) {
+  for (const key of ENV_KEY_LIST) {
     const envName = ENV_KEYS[key];
     const text = nonEmpty(d.env[envName]);
     if (text !== undefined) resolved[key] = fromEnvText(key, text, envName);

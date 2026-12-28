@@ -537,14 +537,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 352
+      "loc": 393
     },
     {
       "file": "src/core.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 525
+      "loc": 533
     },
     {
       "file": "src/dataset/render.ts",

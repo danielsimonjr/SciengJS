@@ -117,8 +117,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/cmmn/model.ts` | @danielsimonjr/sciengjs | src | build-entry | 428 |
 | `src/cmmn/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 21 |
 | `src/cmmn/structure.ts` | @danielsimonjr/sciengjs | src | build-entry | 57 |
-| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 352 |
-| `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 525 |
+| `src/config.ts` | @danielsimonjr/sciengjs | src | build-entry | 393 |
+| `src/core.ts` | @danielsimonjr/sciengjs | src | build-entry | 533 |
 | `src/dataset/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 132 |
 | `src/diagnostics.ts` | @danielsimonjr/sciengjs | src | build-entry | 288 |
 | `src/dicom/backend.ts` | @danielsimonjr/sciengjs | src | build-entry | 31 |
