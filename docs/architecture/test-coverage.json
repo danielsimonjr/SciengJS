@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 451,
-    "totalTestFiles": 495,
-    "testedCount": 340,
-    "untestedCount": 111,
-    "coveragePercent": "75.4",
+    "totalSourceFiles": 459,
+    "totalTestFiles": 499,
+    "testedCount": 344,
+    "untestedCount": 115,
+    "coveragePercent": "74.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 451,
-      "testedActive": 340,
-      "activeUntested": 111,
+      "activeFiles": 459,
+      "testedActive": 344,
+      "activeUntested": 115,
       "excludedTotal": 0,
-      "percent": "75.4",
+      "percent": "74.9",
       "breakdown": {
-        "active_untested": 111
+        "active_untested": 115
       }
     }
   },
@@ -59,6 +59,10 @@
     "src/markdown/backend-html.ts",
     "src/markdown/inline.ts",
     "src/math/source.ts",
+    "src/mdz/backend-write.ts",
+    "src/mdz/backend.ts",
+    "src/mdz/manifest.ts",
+    "src/mdz/page-images.ts",
     "src/mermaid/backend-pdf.ts",
     "src/mermaid/backend-png.ts",
     "src/mermaid/backend-svg.ts",
@@ -281,6 +285,10 @@
     "src/math/mathml.ts",
     "src/math/tag.ts",
     "src/math/tex.ts",
+    "src/mdz/archive.ts",
+    "src/mdz/index.ts",
+    "src/mdz/page.ts",
+    "src/mdz/write.ts",
     "src/mermaid/backend-json.ts",
     "src/mermaid/browser.ts",
     "src/mermaid/class.ts",
@@ -808,6 +816,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -959,6 +968,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -1140,6 +1150,7 @@
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
       "test/unit/mathml-check.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -1439,6 +1450,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -1521,6 +1533,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -1614,6 +1627,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -1665,7 +1679,8 @@
     ],
     "src/ipynb/image.ts": [
       "test/unit/ipynb-document.test.ts",
-      "test/unit/ipynb-image.test.ts"
+      "test/unit/ipynb-image.test.ts",
+      "test/unit/mdz-page.test.ts"
     ],
     "src/ipynb/markdown.ts": [
       "test/unit/ipynb-document.test.ts"
@@ -1693,6 +1708,7 @@
       "test/model/safety/limits.test.ts",
       "test/model/slice/writers.test.ts",
       "test/unit/interchange-files.test.ts",
+      "test/unit/mdz-page.test.ts",
       "test/unit/model-container.test.ts",
       "test/unit/model-limits.test.ts",
       "test/unit/outline-translate.test.ts",
@@ -1710,7 +1726,8 @@
       "test/model/slice/markdown/route.test.ts",
       "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
-      "test/unit/markdown-reader.test.ts"
+      "test/unit/markdown-reader.test.ts",
+      "test/unit/mdz-page.test.ts"
     ],
     "src/markdown/inline-svg.ts": [
       "test/unit/markdown-inline-svg.test.ts"
@@ -1719,7 +1736,8 @@
     "src/markdown/reader.ts": [
       "test/unit/ipynb-document.test.ts",
       "test/unit/markdown-document.test.ts",
-      "test/unit/markdown-reader.test.ts"
+      "test/unit/markdown-reader.test.ts",
+      "test/unit/mdz-page.test.ts"
     ],
     "src/math/backend-mathml-pdf.ts": [
       "test/unit/mathml-input.test.ts"
@@ -1784,6 +1802,30 @@
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
       "test/unit/nesting.test.ts"
+    ],
+    "src/mdz/archive.ts": [
+      "test/unit/format-pairs.test.ts",
+      "test/unit/mdz-archive.test.ts",
+      "test/unit/mdz-page.test.ts",
+      "test/unit/mdz-write.test.ts",
+      "test/unit/mdz.test.ts",
+      "test/unit/stage-network.test.ts"
+    ],
+    "src/mdz/backend-write.ts": [],
+    "src/mdz/backend.ts": [],
+    "src/mdz/index.ts": [
+      "test/unit/mdz-write.test.ts",
+      "test/unit/mdz.test.ts"
+    ],
+    "src/mdz/manifest.ts": [],
+    "src/mdz/page-images.ts": [],
+    "src/mdz/page.ts": [
+      "test/unit/mdz-page.test.ts"
+    ],
+    "src/mdz/write.ts": [
+      "test/unit/mdz-write.test.ts",
+      "test/unit/mdz.test.ts",
+      "test/unit/stage-network.test.ts"
     ],
     "src/mermaid/backend-json.ts": [
       "test/fit/options.test.ts",
@@ -2245,6 +2287,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/mesh/zip.ts": [
+      "test/unit/mdz.test.ts",
       "test/unit/mesh-unzip.test.ts",
       "test/unit/mesh-zip.test.ts",
       "test/unit/usdz-read.test.ts"
@@ -2627,6 +2670,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -2906,6 +2950,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -3039,6 +3084,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -3123,6 +3169,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-drawing-limit.test.ts",
@@ -3354,6 +3401,7 @@
       "test/unit/markdown-document.test.ts",
       "test/unit/math-char-limit.test.ts",
       "test/unit/math-chem-limit.test.ts",
+      "test/unit/mdz.test.ts",
       "test/unit/mermaid-linear-scan.test.ts",
       "test/unit/mermaid-route-lenient.test.ts",
       "test/unit/mesh-3mf.test.ts",
@@ -4821,6 +4869,7 @@
       "src/lean/index.ts",
       "src/lean/reader.ts",
       "src/math/mathml.ts",
+      "src/mdz/archive.ts",
       "src/mesh/read.ts",
       "src/mesh/read-3mf.ts",
       "src/mesh/read-stl.ts",
@@ -5269,6 +5318,39 @@
       "src/math/font-ranges.ts",
       "src/svg/safe.ts",
       "src/worker/protocol.ts"
+    ],
+    "test/unit/mdz-archive.test.ts": [
+      "src/mdz/archive.ts"
+    ],
+    "test/unit/mdz-page.test.ts": [
+      "src/ipynb/image.ts",
+      "src/limits.ts",
+      "src/markdown/document.ts",
+      "src/markdown/reader.ts",
+      "src/mdz/archive.ts",
+      "src/mdz/page.ts"
+    ],
+    "test/unit/mdz-write.test.ts": [
+      "src/mdz/index.ts",
+      "src/mdz/archive.ts",
+      "src/mdz/write.ts"
+    ],
+    "test/unit/mdz.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/interchange/basic-routes.ts",
+      "src/interchange/files.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/mdz/index.ts",
+      "src/mdz/archive.ts",
+      "src/mdz/write.ts",
+      "src/mesh/zip.ts"
     ],
     "test/unit/mermaid-browser-route.test.ts": [],
     "test/unit/mermaid-class.test.ts": [
@@ -6378,6 +6460,8 @@
       "src/graph/image.ts"
     ],
     "test/unit/stage-network.test.ts": [
+      "src/mdz/archive.ts",
+      "src/mdz/write.ts",
       "src/pairs.ts",
       "src/registry.ts",
       "src/worker/protocol.ts"
@@ -6953,6 +7037,22 @@
     },
     {
       "file": "src/math/source.ts",
+      "category": null
+    },
+    {
+      "file": "src/mdz/backend-write.ts",
+      "category": null
+    },
+    {
+      "file": "src/mdz/backend.ts",
+      "category": null
+    },
+    {
+      "file": "src/mdz/manifest.ts",
+      "category": null
+    },
+    {
+      "file": "src/mdz/page-images.ts",
       "category": null
     },
     {

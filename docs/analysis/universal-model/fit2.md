@@ -7,9 +7,9 @@ The [P1 stop criteria](signatures/kill.md) set the budgets.
 This protocol records the implementation choices of the lead after the native input probes.
 It gives no pilot or release approval.
 
-Use each of the 55 [pinned files](size-inventory.md).
+Use each of the 56 [pinned files](size-inventory.md).
 Use the default limits at both sizes.
-The minimum count is **40**. All 38 types without a cap and all three types with a key must count.
+The minimum count is **40**. All 39 types without a cap and all three types with a key must count.
 The other 14 caps have no key. Print their results too.
 The keyed limits are `maxMathChars` of 8000 for math and MathML and `maxCadNodes` of 10000 for CAD.
 The ring and atom limits stop the SMILES and MOL probes first.
@@ -23,7 +23,7 @@ Four counted ratios above 16 stop the work. No rounded number enters that test.
 No type can disappear from the report.
 
 These readers have no original source positions in the native result of the probe.
-- 3mf, bpmn, brep, cad, cif, dicom, dmn, dot, geojson, glb, gpx, hdf5, iges, ipynb, math.
+- 3mf, bpmn, brep, cad, cif, dicom, dmn, dot, geojson, glb, gpx, hdf5, iges, ipynb, math, mdz.
 - mol, netcdf, netcdf4, newick, obj, pdb, plot, ply, smiles, step, stl, usdc, usdz, wavedrom, wkt, xyz and yaml.
 Repeat the DOT test after the addition of positions.
 
@@ -31,6 +31,7 @@ Repeat the DOT test after the addition of positions.
 
 The test uses the native reader result before a view drops details.
 The lexical model of TikZ uses control sequences, groups and the preamble. The reader does not execute TeX.
+The MDZ reader keeps the manifest, entry point, primary text, member bytes and warnings.
 The Lean outline keeps the import names, the full names of declarations and their line numbers.
 One import and 4999 pairs of declarations fit under the fixed limit of 10000 entries.
 A YAML mapping keeps its keys on the child elements. A key cannot add a vocabulary field.

@@ -152,6 +152,7 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "dmn:pdf": ["decision", "view"],
   "dmn:json": ["decision"],
   "dmn:md": ["decision"],
+  "dmn:mdz": ["decision"],
   "mathml:svg": [],
   "mathml:png": ["scale"],
   "mathml:webp": ["scale", "quality"],
@@ -411,6 +412,7 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "cad:prc": [],
   "cad:dxf": ["z"],
   "cad:md": ["minGap", "minWall", "overhang"],
+  "cad:mdz": ["minGap", "minWall", "overhang"],
   "cad:svg": ["title"],
   "cad:pdf": ["title"],
   "cad:json": [],
@@ -419,11 +421,22 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "html:jpeg": [...SIZE, "selector", "quality"],
   "html:pdf": [],
   "html:md": ["browser", "downloadImages"],
+  "html:mdz": ["browser", "downloadImages"],
   "markdown:html": ["strict"],
   "markdown:pdf": ["strict"],
+  "markdown:mdz": ["title"],
+  "mdz:md": [],
+  "mdz:html": ["strict"],
+  "mdz:pdf": ["strict"],
+  "mdz:svg": ["strict"],
+  "mdz:png": ["strict"],
+  "mdz:webp": ["strict", "quality"],
+  "mdz:jpeg": ["strict", "quality"],
+  "mdz:json": [],
   "ipynb:html": ["strict", "outputs", "code"],
   "ipynb:pdf": ["strict", "outputs", "code"],
   "ipynb:md": ["outputs", "code"],
+  "ipynb:mdz": ["outputs", "code"],
   "lean:svg": [],
   "lean:png": ["scale"],
   "lean:webp": ["scale", "quality"],
@@ -431,6 +444,7 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "lean:pdf": [],
   "lean:html": [],
   "lean:md": [],
+  "lean:mdz": [],
   "lean:glb": [],
   "lean:stl": [],
   "lean:3mf": [],
@@ -451,6 +465,7 @@ const READ_IN_SRC: Record<string, readonly string[]> = {
   "yaml:pdf": [],
   "yaml:html": [],
   "yaml:md": [],
+  "yaml:mdz": [],
   "yaml:glb": [],
   "yaml:stl": [],
   "yaml:3mf": [],
@@ -509,6 +524,7 @@ describe("the options table", () => {
     expect(tableOf("step:glb").linearUnit).toMatchObject({ kind: "enum", values: ["millimeter", "centimeter", "meter", "inch", "foot"] });
     expect(tableOf("sysml:svg").view).toMatchObject({ kind: "enum", values: ["bdd", "ibd", "requirements"] });
     expect(tableOf("html:md").browser).toMatchObject({ kind: "boolean" });
+    expect(tableOf("markdown:mdz").title).toMatchObject({ kind: "string", minLength: 1, maxLength: 200 });
   });
 
   test("each option has a documentation line", () => {
@@ -528,6 +544,7 @@ describe("checkOptions", () => {
     expect(() => checkOptions("dot", "png", { scale: 1000 })).not.toThrow();
     expect(() => checkOptions("cad", "md", { overhang: 89.9, minWall: 0.001, minGap: 1e9 })).not.toThrow();
     expect(() => checkOptions("cad", "pdf", { title: "x".repeat(80) })).not.toThrow();
+    expect(() => checkOptions("markdown", "mdz", { title: "x".repeat(200) })).not.toThrow();
     expect(() => checkOptions("tikz", "svg", { margin: 0 })).not.toThrow();
     expect(() => checkOptions("cad", "dxf", { z: -5.5 })).not.toThrow();
     expect(() => checkOptions("step", "glb", { linearUnit: "foot" })).not.toThrow();

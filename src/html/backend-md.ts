@@ -43,6 +43,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
     warnings.push(...blockedWarnings(dom.blocked, dom.blockedCount));
   }
   const page = await convertPage(html, {
+    assetPrefix: request.format === "mdz" ? "assets/images/" : "",
     downloadImages: options.downloadImages,
     allowNetwork: request.settings.allowNetwork,
     fetchImage: options.downloadImages

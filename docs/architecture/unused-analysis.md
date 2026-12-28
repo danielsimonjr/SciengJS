@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 19
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 143
+- **Potentially unused exports**: 142
   - **Unreferenced anywhere**: 9
-  - **Referenced in their own module**: 134
+  - **Referenced in their own module**: 133
   - **Not classified**: 0
 
 ## Caveats
@@ -128,7 +128,6 @@ No other file imports these names, but their own module uses them.
 - `src/graph/dot-nesting.ts`: `DOT_MAX_NESTING`, `DOT_MAX_RECORD_NESTING`, `MODEL_DOT_MAX_NESTING`
 - `src/hdf5/storage.ts`: `Budget`
 - `src/html/address.ts`: `BlockedRange`
-- `src/html/backend-md.ts`: `render`
 - `src/html/convert.ts`: `Asset`, `ConvertOptions`, `ConvertResult`
 - `src/html/fetch-image.ts`: `ImageFetcherOptions`
 - `src/html/md.ts`: `PageOptions`, `PageResult`
@@ -138,8 +137,10 @@ No other file imports these names, but their own module uses them.
 - `src/ipynb/plan.ts`: `NOT_SHOWN`, `NotebookPlan`, `TextRole`, `WarningList`
 - `src/markdown/blocks.ts`: `DIAGRAM_LANGUAGES`, `DiagramSvg`
 - `src/markdown/document.ts`: `DocumentBody`
-- `src/markdown/inline.ts`: `IMAGE_WARNING`, `LINK_WARNING`
-- `src/markdown/reader.ts`: `Alignment`, `ListItem`, `MarkdownDocument`
+- `src/markdown/inline.ts`: `LINK_WARNING`
+- `src/markdown/reader.ts`: `Alignment`, `ListItem`
+- `src/mdz/backend-write.ts`: `render`
+- `src/mdz/backend.ts`: `render`
 - `src/mermaid/backend-pdf.ts`: `render`
 - `src/mermaid/backend-png.ts`: `render`
 - `src/mesh/drawing.ts`: `DrawingLayout`, `SCALES`

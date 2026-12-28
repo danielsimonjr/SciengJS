@@ -1,5 +1,5 @@
 import { MAX_NESTING, nestingError } from "../nesting.ts";
-import { readInline, type Inline } from "./inline.ts";
+import { readInline, referenceLabel, type Inline, type OfflineMedia } from "./inline.ts";
 
 /** The most warnings that one document gives. One more line then gives the number of the warnings that are not shown. */
 export const MAX_DOCUMENT_WARNINGS = 100;
@@ -10,6 +10,15 @@ export interface CodeBlock {
   language: string;
   text: string;
   line: number;
+  /** A literal fence holds source or cached data, even when its language names a diagram. */
+  literal?: boolean;
+}
+
+/** Optional support for the media and block directives of an offline document. */
+export interface OfflineDocument extends OfflineMedia {
+  /** Account for all cells, including empty cells, before expanding the rows. */
+  table(count: number, line: number): void;
+  directive(text: string, warn: (message: string) => void): { inline?: Inline; literalNext?: boolean };
 }
 
 /** One item of a list: its text and, at the first level, one nested list. */
@@ -128,6 +137,26 @@ function closesFence(text: string, fence: Fence): boolean {
   return length >= fence.length && rest.slice(length).trim() === "";
 }
 
+/** Collect top-level definitions of image references. Preserve line numbers and literal text in fenced code. */
+function imageReferences(lines: Line[]): Map<string, string> {
+  const references = new Map<string, string>();
+  let fence: Fence | undefined;
+  for (const line of lines) {
+    if (fence) {
+      if (closesFence(line.text, fence)) fence = undefined;
+      continue;
+    }
+    fence = fenceOf(line.text);
+    if (fence) continue;
+    const match = /^ {0,3}\[([^\[\]]{1,999})\]:\s*(?:<([^<>]+)>|(\S+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*$/.exec(line.text);
+    if (!match) continue;
+    const label = referenceLabel(match[1]);
+    if (!references.has(label)) references.set(label, match[2] ?? match[3]);
+    line.text = "";
+  }
+  return references;
+}
+
 /** True when the line is a thematic break: 3 or more of one of the characters `*`, `-` and `_`, with optional spaces. */
 function isRule(text: string): boolean {
   const rest = blockText(text);
@@ -209,23 +238,23 @@ function tableAt(lines: readonly Line[], at: number): Alignment[] | undefined {
   return align !== undefined && align.length === cellsOf(header.text).length ? align : undefined;
 }
 
-/** True when the line starts a block other than a paragraph, a list or a table. */
-function startsOtherBlock(text: string): boolean {
-  return headingOf(text) !== undefined || fenceOf(text) !== undefined || isRule(text) || isQuote(text);
-}
-
 /**
  * Reads a Markdown source. The reader takes the subset of the design section "Markdown documents". Each construct
  * outside the subset stays text. A block quote that nests deeper than `MAX_NESTING` rejects with E_LIMIT.
  */
-export function readMarkdown(source: string): MarkdownDocument {
+export function readMarkdown(source: string, offline?: OfflineDocument): MarkdownDocument {
+  const lines = source.replace(/\r\n?/g, "\n").split("\n").map((text, index) => ({ text, line: index + 1 }));
+  const media = offline && source.includes("![") && source.includes("]:") ? { ...offline, references: imageReferences(lines) } : offline;
   const warnings: string[] = [];
   let hidden = 0;
   const warn = (line: number, message: string): void => {
     if (warnings.length < MAX_DOCUMENT_WARNINGS) warnings.push(`line ${line}: ${message}`);
     else hidden++;
   };
-  const inline = (text: string, line: number): Inline[] => readInline(text, line, warn);
+  const inline = (text: string, line: number): Inline[] => readInline(text, line, warn, media);
+  const isDirective = (text: string): boolean => offline !== undefined && blockText(text)?.startsWith("::") === true;
+  const startsOtherBlock = (text: string): boolean =>
+    headingOf(text) !== undefined || fenceOf(text) !== undefined || isRule(text) || isQuote(text) || isDirective(text);
 
   const readList = (lines: readonly Line[], from: number, first: Marker): { block: ListBlock; next: number } => {
     const block: ListBlock = { kind: "list", ordered: first.ordered, start: first.start, items: [] };
@@ -272,10 +301,20 @@ export function readMarkdown(source: string): MarkdownDocument {
 
   const readBlocks = (lines: readonly Line[], depth: number): Block[] => {
     const blocks: Block[] = [];
+    let literalNext = false;
     let i = 0;
     while (i < lines.length) {
       const { text, line } = lines[i] as Line;
       if (isBlank(text)) {
+        i++;
+        continue;
+      }
+      const literal = literalNext;
+      literalNext = false;
+      if (offline && isDirective(text)) {
+        const directive = offline.directive(text.trim(), (message) => warn(line, message));
+        if (directive.inline) blocks.push({ kind: "paragraph", inlines: [directive.inline] });
+        literalNext = directive.literalNext === true;
         i++;
         continue;
       }
@@ -295,7 +334,9 @@ export function readMarkdown(source: string): MarkdownDocument {
           body += raw.slice(cut) + "\n";
         }
         i++;
-        blocks.push({ kind: "code", language: fence.language, text: body, line });
+        const block: CodeBlock = { kind: "code", language: fence.language, text: body, line };
+        if (literal) block.literal = true;
+        blocks.push(block);
         continue;
       }
       if (isRule(text)) {
@@ -315,6 +356,11 @@ export function readMarkdown(source: string): MarkdownDocument {
       }
       const align = tableAt(lines, i);
       if (align !== undefined) {
+        if (offline) {
+          let end = i + 2;
+          while (end < lines.length && !isBlank(lines[end].text)) end++;
+          offline.table(align.length * (end - i - 1), line);
+        }
         const row = (at: number): Inline[][] => {
           const cells = cellsOf((lines[at] as Line).text);
           return align.map((_, column) => inline(cells[column] ?? "", (lines[at] as Line).line));
@@ -345,6 +391,5 @@ export function readMarkdown(source: string): MarkdownDocument {
     return blocks;
   };
 
-  const lines = source.replace(/\r\n?/g, "\n").split("\n").map((text, index) => ({ text, line: index + 1 }));
   return { blocks: readBlocks(lines, 0), warnings, hidden };
 }

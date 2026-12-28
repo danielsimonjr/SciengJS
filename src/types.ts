@@ -56,6 +56,7 @@ export const INPUT_TYPES = [
   "cif",
   "html",
   "markdown",
+  "mdz",
   "ipynb",
   "lean",
   "yaml",
@@ -71,13 +72,13 @@ export const MODEL_INPUT_TYPES = ["scng", "model"] as const;
 export type RenderInputType = InputType | (typeof MODEL_INPUT_TYPES)[number];
 
 /** The output formats of the design. */
-export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md", "glb", "stl", "3mf", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "json", "mathml", "lean", "yaml", "scng", "model"] as const;
+export const OUTPUT_FORMATS = ["svg", "png", "webp", "jpeg", "pdf", "html", "md", "mdz", "glb", "stl", "3mf", "usda", "usdz", "u3d", "pdf3d", "prc", "dxf", "json", "mathml", "lean", "yaml", "scng", "model"] as const;
 
 /** One output format of the design. */
 export type OutputFormat = (typeof OUTPUT_FORMATS)[number];
 
 /** Input types whose source is bytes, not text. */
-export const BINARY_INPUT_TYPES: readonly InputType[] = ["step", "iges", "brep", "stl", "glb", "3mf", "ply", "usdc", "usdz", "fits", "cdf", "las", "dicom", "netcdf", "hdf5", "netcdf4"];
+export const BINARY_INPUT_TYPES: readonly InputType[] = ["step", "iges", "brep", "stl", "glb", "3mf", "ply", "usdc", "usdz", "mdz", "fits", "cdf", "las", "dicom", "netcdf", "hdf5", "netcdf4"];
 
 /** The open option bag of the internal request. The call `render` types the options of each pair, see `TypedRenderRequest`. */
 export type RenderOptions = Record<string, unknown>;
@@ -85,7 +86,7 @@ export type RenderOptions = Record<string, unknown>;
 /** One render request. The source is text, or bytes for the binary input types. */
 export interface RenderRequest {
   type: RenderInputType;
-  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
+  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, mdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
   source: string | Uint8Array;
   format: OutputFormat;
   options?: RenderOptions;
@@ -97,7 +98,7 @@ export interface RenderRequest {
  */
 export interface TypedRenderRequest<T extends RenderInputType = RenderInputType, F extends OutputFormat = OutputFormat> {
   type: T;
-  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
+  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, mdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
   source: string | Uint8Array;
   format: F;
   options?: OptionsFor<T, F>;
@@ -120,14 +121,14 @@ export interface RenderResult {
   warnings: string[];
   /** The warnings as diagnostics: one `W_STAGE` diagnostic for each text of `warnings`, in the same order. */
   diagnostics?: Diagnostic[];
-  /** Extracted images, for example from an HTML to Markdown render. */
+  /** Extracted files, for example from an HTML to Markdown render. */
   assets?: RenderAsset[];
 }
 
 /** One check request. The call `check` reads these two fields only, so a native render request is also a check request. */
 export interface CheckRequest {
   type: InputType;
-  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
+  /** Text or binary DXF bytes for dxf, text for text formats, bytes for step, iges, brep, stl, glb, 3mf, ply, usdc, usdz, mdz, fits, cdf, las, dicom, netcdf, hdf5 and netcdf4. */
   source: string | Uint8Array;
 }
 

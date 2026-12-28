@@ -1,6 +1,8 @@
 import { MAX_NOTEBOOK_CELLS } from "../../../src/ipynb/reader.ts";
 import { LIMITS } from "../../../src/limits.ts";
 import { readMathml } from "../../../src/math/mathml.ts";
+import { readMdz } from "../../../src/mdz/archive.ts";
+import { writeStoredZip } from "../../../src/mesh/zip.ts";
 import { fixture } from "./fixtures.ts";
 
 const source = (name: string) => new TextDecoder().decode(fixture(name));
@@ -42,6 +44,14 @@ function markdown(target: number) {
     .replace("(#results)", "(#results-" + i + ")") + "\n");
 }
 
+function mdz(target: number) {
+  const { files, entryPoint, markdown } = readMdz(fixture("mdz"));
+  const header = { name: "manifest.json", data: files.get("manifest.json")! };
+  const pack = (data: Uint8Array) => writeStoredZip([header, { name: entryPoint, data }]);
+  const overhead = pack(new Uint8Array()).length;
+  return pack(repeat(target - overhead, i => markdown.replace(/^#+ .+$/gm, heading => heading + " " + i) + "\n"));
+}
+
 function ipynb(target: number) {
   const { cells, ...metadata } = JSON.parse(source("ipynb"));
   return repeat(target, i => (i ? "," : "") + JSON.stringify({ ...cells[i % cells.length], id: "cell-" + i }),
@@ -79,7 +89,7 @@ function tikz(target: number) {
 }
 
 export const documentsSize: Record<string, (targetBytes: number) => Uint8Array> = {
-  math, mathml, markdown, ipynb, html, tikz, lean, yaml,
+  math, mathml, markdown, mdz, ipynb, html, tikz, lean, yaml,
 };
 export const documentsCaps: Record<string, { bytes: number; key?: string }> = {
   math: { bytes: math(Infinity).length, key: "maxMathChars" },
@@ -91,6 +101,7 @@ export const documentsNotes: Record<string, string> = {
   math: "Repeat matrices with distinct subscripts up to the 8000-character limit.",
   mathml: "Repeat the formula in one row up to 8000 elements or token characters.",
   markdown: "Repeat sections with distinct headings and links. Rendering has a separate limit of 64 diagram blocks.",
+  mdz: "Keep the manifest and entry point. Repeat the Markdown with distinct headings in one stored ZIP file.",
   ipynb: "Repeat cells with their outputs and new IDs up to 2000 cells. Rendering limits diagrams and formulas to 64.",
   lean: "Keep one import. Copy each pair of declarations in a new namespace up to the fixed entry limit.",
   yaml: "Repeat the sensor records in a sequence with distinct sensor names.",

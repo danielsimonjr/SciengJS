@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/danielsimonjr/sciengjs/main/schemas/mdz.schema.json",
+  "title": "MDZ document and file inventory",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "source",
+    "manifest",
+    "entryPoint",
+    "markdown",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "const": "mdz"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "enum": [
+        "mdz"
+      ]
+    },
+    "manifest": {
+      "type": "object"
+    },
+    "entryPoint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "markdown": {
+      "type": "string"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "bytes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

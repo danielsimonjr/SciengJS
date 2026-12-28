@@ -1,0 +1,29 @@
+{
+  "mutants": [
+    {"id":"mdz-page-1","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"path = decodeURIComponent(url.split(\"#\", 1)[0]);","replacement":"path = url.split(\"#\", 1)[0];","equivalent":null},
+    {"id":"mdz-page-2","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"if (!parts.length) return undefined;","replacement":"if (parts.length > 1) return undefined;","equivalent":null},
+    {"id":"mdz-page-3","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"if (doc.files.has(path)) return path;","replacement":"if (false) return path;","equivalent":null},
+    {"id":"mdz-page-4","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"const parts = doc.entryPoint.split(\"/\").slice(0, -1);","replacement":"const parts = doc.entryPoint.split(\"/\");","equivalent":null},
+    {"id":"mdz-page-5","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"info?.mime_type ?? mimeOf(path)","replacement":"mimeOf(path)","equivalent":null},
+    {"id":"mdz-page-6","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"bytes.length > MAX_IMAGE_BYTES","replacement":"bytes.length > MAX_IMAGE_BYTES * 2","equivalent":null},
+    {"id":"mdz-page-7","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"{ allowLinks: false }","replacement":"{ allowLinks: true }","equivalent":null},
+    {"id":"mdz-page-8","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"webpSize(bytes);","replacement":"void bytes;","equivalent":null},
+    {"id":"mdz-page-9","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"checkImage(mime, base64);","replacement":"void base64;","equivalent":null},
+    {"id":"mdz-page-10","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"total += data.bytes","replacement":"total = data.bytes","equivalent":null},
+    {"id":"mdz-page-11","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"++count > LIMITS.maxEmbeddedImages.default","replacement":"count++ > LIMITS.maxEmbeddedImages.default","equivalent":null},
+    {"id":"mdz-page-12","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"if (name === \"cell\") return { literalNext: true };","replacement":"if (name === \"cell\") return { literalNext: false };","equivalent":null},
+    {"id":"mdz-page-13","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"if (!src) return { literalNext: true };","replacement":"if (!src) return { literalNext: false };","equivalent":null},
+    {"id":"mdz-page-14","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"if (attr.get(\"type\") === \"image\")","replacement":"if (attr.get(\"type\") === \"html\")","equivalent":null},
+    {"id":"mdz-page-15","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"attr.get(\"path\") ?? attr.get(\"target\")","replacement":"attr.get(\"path\")","equivalent":null},
+    {"id":"mdz-page-16","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"[...doc.warnings, ...parsed.warnings]","replacement":"[...parsed.warnings]","equivalent":null},
+    {"id":"mdz-page-17","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"drawBlock(language, source, backend, false)","replacement":"drawBlock(language, source, backend, true)","equivalent":null},
+    {"id":"mdz-page-18","file":"src/markdown/inline.ts","test":"test/unit/mdz-page.test.ts","original":"media ? url.startsWith(\"#\") : linkAllowed(url)","replacement":"linkAllowed(url)","equivalent":null},
+    {"id":"mdz-page-19","file":"src/markdown/inline.ts","test":"test/unit/mdz-page.test.ts","original":"media.references.get(referenceLabel(unescaped(from, to)))","replacement":"media.references.get(unescaped(from, to))","equivalent":null},
+    {"id":"mdz-page-20","file":"src/markdown/reader.ts","test":"test/unit/mdz-page.test.ts","original":"if (fence) continue;","replacement":"if (fence) fence = undefined;","equivalent":null},
+    {"id":"mdz-page-21","file":"src/markdown/document.ts","test":"test/unit/mdz-page.test.ts","original":"block.kind === \"code\" && !block.literal","replacement":"block.kind === \"code\"","equivalent":null},
+    {"id":"mdz-page-22","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"++line > LIMITS.maxMdzLines.default","replacement":"line++ > LIMITS.maxMdzLines.default","equivalent":null},
+    {"id":"mdz-page-23","file":"src/mdz/page.ts","test":"test/unit/mdz-page.test.ts","original":"cells += count;","replacement":"cells = count;","equivalent":null},
+    {"id":"mdz-page-24","file":"src/mdz/page-images.ts","test":"test/unit/mdz-page.test.ts","original":"if (url.length > 4096) return undefined;","replacement":"if (url.length > 8192) return undefined;","equivalent":null},
+    {"id":"mdz-page-25","file":"src/markdown/reader.ts","test":"test/unit/mdz-page.test.ts","original":"offline.table(align.length * (end - i - 1), line);","replacement":"offline.table(align.length * (end - i - 2), line);","equivalent":null}
+  ]
+}

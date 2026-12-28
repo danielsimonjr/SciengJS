@@ -431,6 +431,7 @@
       "MODEL_BASIC_FORMATS",
       "MODEL_INPUT_TYPES",
       "MapStructure",
+      "MdzStructure",
       "ModelBasicFormat",
       "ModelBasicRoute",
       "MoleculeAtomEntry",
@@ -699,6 +700,7 @@
       "MODEL_BASIC_FORMATS",
       "SOURCE_PAIRS",
       "basicVia",
+      "captureDocument",
       "check",
       "checkSize",
       "fromSvg",
@@ -772,6 +774,7 @@
       "readInline",
       "readMarkdown",
       "readStrict",
+      "referenceLabel",
       "render",
       "sourceAttributes"
     ],
@@ -807,6 +810,20 @@
       "standaloneSvg",
       "stripRequires",
       "texReader"
+    ],
+    "mdz": [
+      "MDZ_MAX_BYTES",
+      "MDZ_MAX_ENTRIES",
+      "MdzDocument",
+      "MdzOptions",
+      "archiveImages",
+      "mdzPage",
+      "readManifest",
+      "readMdz",
+      "render",
+      "validateMdzPath",
+      "validateMdzPaths",
+      "writeMdz"
     ],
     "mermaid": [
       "ActivateEvent",

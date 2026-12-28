@@ -37,6 +37,7 @@ const routes = {
   las: ["P3", "las"],
   dicom: ["P3", "dicom"],
   dataset: ["P3", "netcdf", "hdf5", "netcdf4"],
+  mdz: ["P4", "mdz"],
   lean: ["P4", "lean"],
   yaml: ["P4", "yaml"],
   ply: ["P6", "ply"],

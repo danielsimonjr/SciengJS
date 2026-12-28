@@ -6,7 +6,7 @@ import type { BackendSettings } from "../worker/protocol.ts";
 import { diagramLanguage, drawBlock, type DiagramLanguage, type DrawBlock } from "./blocks.ts";
 import type { Inline } from "./inline.ts";
 import { inlineSvg } from "./inline-svg.ts";
-import { MAX_DOCUMENT_WARNINGS, readMarkdown, type Block, type CodeBlock, type ListBlock } from "./reader.ts";
+import { MAX_DOCUMENT_WARNINGS, readMarkdown, type Block, type CodeBlock, type ListBlock, type MarkdownDocument } from "./reader.ts";
 
 /** The most diagram blocks that one document holds. One more block rejects with E_LIMIT. */
 export const MAX_DIAGRAM_BLOCKS = 64;
@@ -48,7 +48,7 @@ export interface DocumentPage {
 function plainText(inlines: readonly Inline[]): string {
   let out = "";
   for (const node of inlines) {
-    if (node.kind === "text" || node.kind === "code") out += node.text;
+    if (node.kind === "text" || node.kind === "code" || node.kind === "image") out += node.text;
     else if (node.kind === "break") out += " ";
     else out += plainText(node.children);
   }
@@ -65,6 +65,9 @@ function inlineHtml(inlines: readonly Inline[]): string {
         break;
       case "code":
         out += `<code>${escapeXml(node.text)}</code>`;
+        break;
+      case "image":
+        out += `<img alt="${escapeXml(node.text)}" src="${escapeXml(node.src)}" style="max-width:100%;height:auto">`;
         break;
       case "break":
         out += "<br>\n";
@@ -149,7 +152,7 @@ export function diagramBlocks(blocks: readonly Block[], found: { block: CodeBloc
   for (const block of blocks) {
     if (block.kind === "quote") {
       diagramBlocks(block.blocks, found);
-    } else if (block.kind === "code") {
+    } else if (block.kind === "code" && !block.literal) {
       const language = diagramLanguage(block.language);
       if (language !== undefined) found.push({ block, language });
     }
@@ -174,8 +177,8 @@ function limitError(bytes: number): RenderError {
  * The limits: `MAX_DIAGRAM_BLOCKS` blocks, counted before the first block is drawn, `MAX_DOCUMENT_BYTES` for the page,
  * checked after each block and at the end, and `MAX_DOCUMENT_WARNINGS` warnings.
  */
-export async function buildDocument(source: string, strict: boolean, settings: BackendSettings, draw: DrawBlock = drawBlock): Promise<DocumentPage> {
-  const document = readMarkdown(source);
+export async function buildDocument(source: string | MarkdownDocument, strict: boolean, settings: BackendSettings, draw: DrawBlock = drawBlock): Promise<DocumentPage> {
+  const document = typeof source === "string" ? readMarkdown(source) : source;
   const warnings = document.warnings;
   let hidden = document.hidden;
   const warn = (text: string): void => {

@@ -238,6 +238,15 @@ const FITS_TABLE = {
   title: str(1, TABLE_TITLE_MAX, "For a table: the title of the figure."),
 } as const;
 const FITS_FIGURE = { hdu: num({ integer: true, min: 0, max: MAX_UNITS - 1 }, "The index of the table unit. The primary unit is 0. The default is the first table of the file."), ...FITS_TABLE } as const;
+const CAD_MD = {
+  overhang: num({ min: 0, minExclusive: true, max: 90, maxExclusive: true }, "The overhang angle in degrees. A face that leans more than this angle needs support."),
+  minWall: num({ min: 0, minExclusive: true }, "The thinnest wall that the check accepts, in millimeters."),
+  minGap: num({ min: 0, minExclusive: true }, "The narrowest gap that the check accepts, in millimeters."),
+} as const;
+const HTML_MD = {
+  browser: bool("Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run."),
+  downloadImages: bool("Saves each image as an asset. The download follows the network rules of the configuration."),
+} as const;
 const MARKDOWN = {
   strict: bool("Rejects the render when a diagram block fails. Without it, the block becomes an error box and a warning."),
 } as const;
@@ -389,6 +398,7 @@ export const OPTION_TABLE = freezeDeep({
   "dmn:pdf": DMN,
   "dmn:json": DMN_DATA,
   "dmn:md": DMN_DATA,
+  "dmn:mdz": DMN_DATA,
   "mathml:svg": NONE,
   "mathml:png": { scale: SCALE },
   "mathml:webp": IMAGE,
@@ -629,11 +639,8 @@ export const OPTION_TABLE = freezeDeep({
   "cad:pdf3d": { modelFormat: MODEL_FORMAT },
   "cad:prc": NONE,
   "cad:dxf": { z: Z },
-  "cad:md": {
-    overhang: num({ min: 0, minExclusive: true, max: 90, maxExclusive: true }, "The overhang angle in degrees. A face that leans more than this angle needs support."),
-    minWall: num({ min: 0, minExclusive: true }, "The thinnest wall that the check accepts, in millimeters."),
-    minGap: num({ min: 0, minExclusive: true }, "The narrowest gap that the check accepts, in millimeters."),
-  },
+  "cad:md": CAD_MD,
+  "cad:mdz": CAD_MD,
   "cad:json": NONE,
   "cad:svg": DRAWING,
   "cad:pdf": DRAWING,
@@ -659,15 +666,23 @@ export const OPTION_TABLE = freezeDeep({
   "html:webp": { ...HTML_PNG, quality: QUALITY },
   "html:jpeg": { ...HTML_PNG, quality: QUALITY },
   "html:pdf": NONE,
-  "html:md": {
-    browser: bool("Loads the page in the browser stage first, so that the converter reads the DOM after the page scripts run."),
-    downloadImages: bool("Saves each image as an asset. The download follows the network rules of the configuration."),
-  },
+  "html:md": HTML_MD,
+  "html:mdz": HTML_MD,
   "markdown:html": MARKDOWN,
   "markdown:pdf": MARKDOWN,
+  "markdown:mdz": { title: str(1, 200, "The document title. The default is the first level-one heading or Untitled.") },
+  "mdz:md": NONE,
+  "mdz:html": MARKDOWN,
+  "mdz:pdf": MARKDOWN,
+  "mdz:svg": MARKDOWN,
+  "mdz:png": MARKDOWN,
+  "mdz:webp": { ...MARKDOWN, quality: QUALITY },
+  "mdz:jpeg": { ...MARKDOWN, quality: QUALITY },
+  "mdz:json": NONE,
   "ipynb:html": NOTEBOOK,
   "ipynb:pdf": NOTEBOOK,
   "ipynb:md": NOTEBOOK_MD,
+  "ipynb:mdz": NOTEBOOK_MD,
   "lean:svg": NONE,
   "lean:png": { scale: SCALE_CAPPED },
   "lean:webp": IMAGE,
@@ -675,6 +690,7 @@ export const OPTION_TABLE = freezeDeep({
   "lean:pdf": NONE,
   "lean:html": NONE,
   "lean:md": NONE,
+  "lean:mdz": NONE,
   "lean:glb": NONE,
   "lean:stl": NONE,
   "lean:3mf": NONE,
@@ -697,6 +713,7 @@ export const OPTION_TABLE = freezeDeep({
   "yaml:pdf": NONE,
   "yaml:html": NONE,
   "yaml:md": NONE,
+  "yaml:mdz": NONE,
   "yaml:glb": NONE,
   "yaml:stl": NONE,
   "yaml:3mf": NONE,

@@ -1,6 +1,6 @@
 # Source files for the model size test
 
-This worksheet has no signature. It gives the input files for the [size test](../../superpowers/plans/2026-12-17-universal-model-plan.md#the-kill-criterion). The first 53 files come from `a4c43869830f08d279da7804af15c06d861947a4`. The Lean and YAML rows use the new document samples. The [results](fit2-results.md) give the sizes and ratios.
+This worksheet has no signature. It gives the input files for the [size test](../../superpowers/plans/2026-12-17-universal-model-plan.md#the-kill-criterion). The first 53 files come from `a4c43869830f08d279da7804af15c06d861947a4`. The Lean, YAML and MDZ rows use the new document samples. The [results](fit2-results.md) give the sizes and ratios.
 
 ## Selection
 
@@ -64,6 +64,7 @@ Use the type of the corpus test to separate files with the same format. The `.h5
 | `cif` | `molecule/diamond.cif` | 723 | `68d1702477adb2a2d1f7ef28dbdf31747750ef20c5ce636772c2db0ace9b51ff` | Extend the atom loop with new labels and positions. |
 | `html` | `html/render-html-six.html` | 4656 | `672b23b8d358235f8a849bb34dc7f9c90b8ed748083b0afd5e2807c397a1e74a` | Copy body sections with new IDs. Keep network access off. |
 | `markdown` | `markdown/report.md` | 710 | `5043ce9e84ebbd5b100388901e1abb1ab6c5b2892eeb9d4e57e77a54cb9acad9` | Repeat the sections. Update headings and local links. |
+| `mdz` | `mdz/sample.mdz` | 611 | `9fad332653dfb43255f1ded71bb4c4bfeca874c5e71eef8a0da34b86cb516331` | Repeat the sample with new headings. Pack the Markdown and manifest in one ZIP file. |
 | `ipynb` | `ipynb/analysis.ipynb` | 4196 | `286647240a5328051097c70278e9831bd3d21fba959e0949fda86a7ffa8621f3` | Copy the cells with their outputs. Give each cell a new ID. |
 | `lean` | `lean/sample.lean` | 167 | `f07986ab6301a7d7d9dbe348d5eddd60e2af0370b60cac3e541c96084b6eee86` | Keep one import. Repeat the declarations in new namespaces. |
 | `yaml` | `yaml/sample.yaml` | 153 | `193174d133b2fcc14bca7f7f40831290ce03ab2560f340e7a81668a8b1690c95` | Copy the sensor records in one sequence. Change each sensor name. |

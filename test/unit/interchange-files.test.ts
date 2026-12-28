@@ -42,7 +42,7 @@ describe("source interchange files", () => {
   test("both model representations keep all native and output-only formats", () => {
     const types = new Set<SourceFormat>(INPUT_TYPES);
     for (const format of OUTPUT_FORMATS) if (format !== "model" && format !== "scng") types.add(format);
-    expect(types.size).toBe(65);
+    expect(types.size).toBe(66);
     for (const type of types) {
       for (const format of formats) {
         if (binary.has(type) || type === "dxf") roundTrip(type, bytes, format);

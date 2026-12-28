@@ -1,4 +1,4 @@
-import { blockedWarnings, browserPathOf, DEFAULT_HEIGHT, DEFAULT_SCALE, DEFAULT_WIDTH, rasterFormatOf } from "../browser/input.ts";
+import { blockedWarnings, browserPathOf, DEFAULT_HEIGHT, DEFAULT_SCALE, DEFAULT_WIDTH, rasterFormatOf, readQuality } from "../browser/input.ts";
 import { SVG_PAGE_POLICY, svgPageHtml } from "../browser/page.ts";
 import { renderHtmlPage } from "../browser/render.ts";
 import { withAddedWarnings } from "../diagnostics.ts";
@@ -22,14 +22,21 @@ async function documentPage(type: DocumentType, source: string, settings: Backen
  * beyond the viewport. The browser stage checks its size before capture and rejects oversized pages.
  */
 export async function renderDocument(type: DocumentType, request: WorkerJob<WorkerInputType>["request"]): Promise<BackendOutput> {
+  const { settings } = request;
+  const page = await documentPage(type, sourceText(request.source), { ...settings, allowNetwork: "none" });
+  return captureDocument(page, request);
+}
+
+/** Capture a static page under a sandbox policy. Only the browser pixels enter the SVG wrapper. */
+export async function captureDocument(page: DocumentPage, request: WorkerJob<WorkerInputType>["request"]): Promise<BackendOutput> {
   const { settings, format } = request;
   const browser = browserPathOf(settings.browser);
-  const page = await documentPage(type, sourceText(request.source), { ...settings, allowNetwork: "none" });
   const wrap = format === "svg" || format === "html";
   const out = await renderHtmlPage({
     html: page.html,
     policy: SVG_PAGE_POLICY + "; sandbox",
     format: wrap ? "png" : rasterFormatOf(format),
+    ...(format === "jpeg" || format === "webp" ? { quality: readQuality(request.options) } : {}),
     width: DEFAULT_WIDTH,
     height: DEFAULT_HEIGHT,
     scale: DEFAULT_SCALE,

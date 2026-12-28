@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Read and write MDZ documents with embedded files (issue 352).
+- five-axis (MDZ). Speed: read the archive in memory. Stability: write the same bytes for the same input. Reliability: check the sample workbook and both model formats. Security: limit expansion and keep code inert. Maintainability: reuse the ZIP and Markdown stages.
+
 - [x] Release 1.4.0. [The release workflow](https://github.com/danielsimonjr/SciengJS/actions/runs/52187277580) verified the registry checksum and the `latest` tag. A clean install rendered DOT and TikZ to SVG.
 
 - [x] Check 3D exchange files with independent readers (issues 245, 266, 267 and 268). The device and viewer checks remain open.

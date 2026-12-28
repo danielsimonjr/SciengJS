@@ -110,6 +110,14 @@ const modelFile = convertModelFile("smoke.scng.json", modelSource);
 if (modelName !== "smoke.scng" || readModelFile(modelName, modelFile.bytes).model.root.props.text !== "sample") {
   throw new Error("model file conversion failed");
 }
+import { readMdz, writeMdz } from "@danielsimonjr/sciengjs/mdz";
+import mdzSchema from "@danielsimonjr/sciengjs/schemas/mdz.schema.json" with { type: "json" };
+if (mdzSchema.$id !== STRUCTURE_SCHEMAS.mdz.$id) throw new Error("MDZ schemas differ");
+const mdzText = "# Sensor report";
+const mdzOutput = await render({ type: "markdown", source: mdzText, format: "mdz", options: { title: "Report" } });
+if (readMdz(mdzOutput.bytes).markdown !== mdzText) throw new Error("MDZ writer changed the Markdown");
+const mdzPage = await render({ type: "mdz", source: writeMdz(mdzText), format: "html" });
+if (!new TextDecoder().decode(mdzPage.bytes).includes("Sensor report")) throw new Error("missing MDZ heading");
 import { parseLean } from "@danielsimonjr/sciengjs/lean";
 import { parseYaml } from "@danielsimonjr/sciengjs/yaml";
 import leanSchema from "@danielsimonjr/sciengjs/schemas/lean.schema.json" with { type: "json" };
@@ -133,7 +141,7 @@ const savedImage = await render({ type: "model", source: editableGraph.bytes, fo
 const archiveImage = packSourceFile("png", savedImage.bytes);
 const recoveredImage = unpackSourceFile("diagram.scng", archiveImage.bytes);
 if (savedImage.mime !== "image/png" || !Buffer.from(savedImage.bytes).equals(recoveredImage.source)) throw new Error("PNG recovery failed");
-if (modelBasicRoutes().length !== 65 * MODEL_BASIC_FORMATS.length) throw new Error("incomplete basic model outputs");
+if (modelBasicRoutes().length !== 66 * MODEL_BASIC_FORMATS.length) throw new Error("incomplete basic model outputs");
 const page = await render({ type: "model", source: editableGraph.bytes, format: "html" });
 if (!new TextDecoder().decode(page.bytes).includes("<svg")) throw new Error("missing graph on HTML page");
 const record = JSON.parse(new TextDecoder().decode((await render({ type: "scng", source: archiveImage.bytes, format: "json" })).bytes));

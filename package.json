@@ -93,6 +93,10 @@
       "types": "./dist/yaml/index.d.ts",
       "default": "./dist/yaml/index.js"
     },
+    "./mdz": {
+      "types": "./dist/mdz/index.d.ts",
+      "default": "./dist/mdz/index.js"
+    },
     "./lean": {
       "types": "./dist/lean/index.d.ts",
       "default": "./dist/lean/index.js"
@@ -123,6 +127,7 @@
     },
     "./schemas/graph.schema.json": "./dist/structure/schemas/graph.schema.json",
     "./schemas/yaml.schema.json": "./dist/structure/schemas/yaml.schema.json",
+    "./schemas/mdz.schema.json": "./dist/structure/schemas/mdz.schema.json",
     "./schemas/lean.schema.json": "./dist/structure/schemas/lean.schema.json",
     "./schemas/sequence.schema.json": "./dist/structure/schemas/sequence.schema.json",
     "./schemas/plot.schema.json": "./dist/structure/schemas/plot.schema.json",
