@@ -95,9 +95,29 @@ function str(value: unknown, fallback: string): string {
   return typeof value === "string" ? value : fallback;
 }
 
+/** Fast 2-decimal formatter that is bit-identical to `fmt(value, 2)` for all finite numbers. */
+function fmt2(value: number): string {
+  const scaled = value * 100;
+  const rounded = Math.round(scaled);
+  const diff = scaled - rounded;
+  if (diff > -0.499999 && diff < 0.499999 && rounded > -2_000_000_000 && rounded < 2_000_000_000) {
+    if (rounded === 0) return "0.00";
+    const neg = rounded < 0;
+    const abs = neg ? -rounded : rounded;
+    const whole = (abs / 100) | 0;
+    const frac = abs - whole * 100;
+    return (neg ? "-" : "") + whole + (frac < 10 ? ".0" : ".") + frac;
+  }
+  const text = value.toFixed(2);
+  if (text.charCodeAt(0) !== 45) return text;
+  return /^-0(\.0*)?$/.test(text) ? text.slice(1) : text;
+}
+
 /** Formats a number with fixed decimals and drops the sign of a zero. */
 function fmt(value: number, decimals: number): string {
+  if (decimals === 2) return fmt2(value);
   const text = value.toFixed(decimals);
+  if (text.charCodeAt(0) !== 45) return text;
   return /^-0(\.0*)?$/.test(text) ? text.slice(1) : text;
 }
 
@@ -144,10 +164,13 @@ function line(x1: number, y1: number, x2: number, y2: number, stroke: string, wi
 function numbers(value: unknown, path: string): number[] | undefined {
   if (value === undefined) return undefined;
   if (!Array.isArray(value)) fail(`${path} must be an array of numbers`);
-  return (value as unknown[]).map((item, index) => {
+  const arr = value as unknown[];
+  const len = arr.length;
+  for (let index = 0; index < len; index++) {
+    const item = arr[index];
     if (typeof item !== "number" || !Number.isFinite(item)) fail(`${path}[${index}] must be a finite number`);
-    return item;
-  });
+  }
+  return arr as number[];
 }
 
 /** Parses a tickformat. Only ".Nf" is supported; any other value rejects. */
@@ -255,27 +278,29 @@ function labelSvg(x: number, y: number, label: string, position: string, radius:
   return text(x + dx, y + dy, label, style, horizontal);
 }
 
+/** Returns the SVG of one marker at a point with pre-escaped fill color and pre-formatted circle radius. */
+function markerSvgPrepared(symbol: string, x: number, y: number, r: number, fill: string, circleR: number): string {
+  switch (symbol) {
+    case "circle":
+      return `<circle cx="${fmt2(x)}" cy="${fmt2(y)}" r="${circleR}" fill="${fill}"/>`;
+    case "square":
+      return `<rect data-marker="square" x="${fmt2(x - r)}" y="${fmt2(y - r)}" width="${fmt2(2 * r)}" height="${fmt2(2 * r)}" fill="${fill}"/>`;
+    case "diamond":
+      return `<path d="M${fmt2(x)} ${fmt2(y - r)} L${fmt2(x + r)} ${fmt2(y)} L${fmt2(x)} ${fmt2(y + r)} L${fmt2(x - r)} ${fmt2(y)} Z" data-marker="diamond" fill="${fill}"/>`;
+    case "triangle-up":
+      return `<path d="M${fmt2(x)} ${fmt2(y - r)} L${fmt2(x + r)} ${fmt2(y + r)} L${fmt2(x - r)} ${fmt2(y + r)} Z" data-marker="triangle-up" fill="${fill}"/>`;
+    case "cross":
+      return `<path d="M${fmt2(x - r)} ${fmt2(y)} L${fmt2(x + r)} ${fmt2(y)} M${fmt2(x)} ${fmt2(y - r)} L${fmt2(x)} ${fmt2(y + r)}" data-marker="cross" fill="none" stroke="${fill}" stroke-width="2"/>`;
+    case "x":
+      return `<path d="M${fmt2(x - r)} ${fmt2(y - r)} L${fmt2(x + r)} ${fmt2(y + r)} M${fmt2(x - r)} ${fmt2(y + r)} L${fmt2(x + r)} ${fmt2(y - r)}" data-marker="x" fill="none" stroke="${fill}" stroke-width="2"/>`;
+    default:
+      return `<circle cx="${fmt2(x)}" cy="${fmt2(y)}" r="${circleR}" fill="${fill}"/>`;
+  }
+}
+
 /** Returns the SVG of one marker at a point. Unknown symbols draw a circle. */
 function markerSvg(symbol: string, x: number, y: number, r: number, color: string): string {
-  const fill = escapeXml(color);
-  const d = (points: string) => `<path d="${points}" data-marker="${escapeXml(symbol)}" fill="${fill}"/>`;
-  const stroked = (points: string) =>
-    `<path d="${points}" data-marker="${escapeXml(symbol)}" fill="none" stroke="${fill}" stroke-width="2"/>`;
-  const p = (dx: number, dy: number) => `${fmt(x + dx, 2)} ${fmt(y + dy, 2)}`;
-  switch (symbol) {
-    case "square":
-      return `<rect data-marker="square" x="${fmt(x - r, 2)}" y="${fmt(y - r, 2)}" width="${fmt(2 * r, 2)}" height="${fmt(2 * r, 2)}" fill="${fill}"/>`;
-    case "diamond":
-      return d(`M${p(0, -r)} L${p(r, 0)} L${p(0, r)} L${p(-r, 0)} Z`);
-    case "triangle-up":
-      return d(`M${p(0, -r)} L${p(r, r)} L${p(-r, r)} Z`);
-    case "cross":
-      return stroked(`M${p(-r, 0)} L${p(r, 0)} M${p(0, -r)} L${p(0, r)}`);
-    case "x":
-      return stroked(`M${p(-r, -r)} L${p(r, r)} M${p(-r, r)} L${p(r, -r)}`);
-    default:
-      return `<circle cx="${fmt(x, 2)}" cy="${fmt(y, 2)}" r="${Number(r.toFixed(2))}" fill="${fill}"/>`;
-  }
+  return markerSvgPrepared(symbol, x, y, r, escapeXml(color), Number(r.toFixed(2)));
 }
 
 /** Returns the SVG of one scatter trace inside its subplot. */
@@ -284,17 +309,42 @@ function traceSvg(trace: Trace, ctx: Context): string {
   const panel = trace.panel;
   const xScale = ctx.scales.get(panel.xId)!;
   const yScale = ctx.scales.get(panel.yId)!;
-  const px = (v: number) => panel.x0 + frac(xScale, v) * (panel.x1 - panel.x0);
-  const py = (v: number) => panel.y1 - frac(yScale, v) * (panel.y1 - panel.y0);
-  const points = trace.xs.map((v, j) => [px(v), py(trace.ys[j]!)] as const);
+  const n = trace.xs.length;
+  const pxArr = new Float64Array(n);
+  const pyArr = new Float64Array(n);
+  const xSpan = panel.x1 - panel.x0;
+  const ySpan = panel.y1 - panel.y0;
+  const xInv = 1 / (xScale.hi - xScale.lo);
+  const yInv = 1 / (yScale.hi - yScale.lo);
+  const xLog = xScale.log;
+  const yLog = yScale.log;
+  const xRev = xScale.reversed;
+  const yRev = yScale.reversed;
+  const xLo = xScale.lo;
+  const yLo = yScale.lo;
+  const xs = trace.xs;
+  const ys = trace.ys;
+  for (let j = 0; j < n; j++) {
+    let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+    if (xRev) tx = 1 - tx;
+    pxArr[j] = panel.x0 + tx * xSpan;
+    let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+    if (yRev) ty = 1 - ty;
+    pyArr[j] = panel.y1 - ty * ySpan;
+  }
   const modes = str(raw.mode, "lines").split("+");
   const lineCfg = rec(raw.line);
   const markerCfg = rec(raw.marker);
   const parts: string[] = [];
   const labelParts: string[] = [];
 
-  if (modes.includes("lines") && points.length > 0) {
-    const d = points.map((p, j) => `${j === 0 ? "M" : "L"}${fmt(p[0], 2)} ${fmt(p[1], 2)}`).join(" ");
+  if (modes.includes("lines") && n > 0) {
+    const segs = new Array<string>(n);
+    segs[0] = `M${fmt2(pxArr[0]!)} ${fmt2(pyArr[0]!)}`;
+    for (let j = 1; j < n; j++) {
+      segs[j] = `L${fmt2(pxArr[j]!)} ${fmt2(pyArr[j]!)}`;
+    }
+    const d = segs.join(" ");
     const dashName = str(lineCfg.dash, "solid");
     const dash = Object.hasOwn(DASH, dashName) ? DASH[dashName]! : "";
     const dashAttr = dash === "" ? "" : ` stroke-dasharray="${dash}"`;
@@ -302,20 +352,37 @@ function traceSvg(trace: Trace, ctx: Context): string {
       `<path d="${d}" fill="none" stroke="${escapeXml(str(lineCfg.color, defaultColor(trace.index)))}" stroke-width="${num(lineCfg.width, 2)}"${dashAttr}/>`,
     );
   }
-  if (modes.includes("markers")) {
+  if (modes.includes("markers") && n > 0) {
     const radius = num(markerCfg.size, 6) / 2;
-    const color = str(markerCfg.color, defaultColor(trace.index));
+    const fill = escapeXml(str(markerCfg.color, defaultColor(trace.index)));
     const symbol = str(markerCfg.symbol, "circle");
-    for (const p of points) parts.push(markerSvg(symbol, p[0], p[1], radius, color));
+    const circleR = Number(radius.toFixed(2));
+    if (symbol === "circle" || (symbol !== "square" && symbol !== "diamond" && symbol !== "triangle-up" && symbol !== "cross" && symbol !== "x")) {
+      const tail = `" r="${circleR}" fill="${fill}"/>`;
+      for (let j = 0; j < n; j++) {
+        parts.push(`<circle cx="${fmt2(pxArr[j]!)}" cy="${fmt2(pyArr[j]!)}${tail}`);
+      }
+    } else {
+      for (let j = 0; j < n; j++) {
+        parts.push(markerSvgPrepared(symbol, pxArr[j]!, pyArr[j]!, radius, fill, circleR));
+      }
+    }
   }
-  if (modes.includes("text")) {
-    const labels = typeof raw.text === "string" ? points.map(() => raw.text as string) : Array.isArray(raw.text) ? (raw.text as unknown[]).map(String) : [];
+  if (modes.includes("text") && n > 0) {
+    const singleLabel = typeof raw.text === "string" ? raw.text : undefined;
+    const labelList = singleLabel === undefined && Array.isArray(raw.text) ? (raw.text as unknown[]) : undefined;
     const position = str(raw.textposition, "middle center");
     const radius = num(markerCfg.size, 6) / 2;
-    points.forEach((p, j) => {
-      const label = labels[j];
-      if (label !== undefined) labelParts.push(labelSvg(p[0], p[1], label, position, radius, ctx.style));
-    });
+    if (singleLabel !== undefined) {
+      for (let j = 0; j < n; j++) {
+        labelParts.push(labelSvg(pxArr[j]!, pyArr[j]!, singleLabel, position, radius, ctx.style));
+      }
+    } else if (labelList !== undefined) {
+      for (let j = 0; j < n; j++) {
+        const rawLabel = labelList[j];
+        if (rawLabel !== undefined) labelParts.push(labelSvg(pxArr[j]!, pyArr[j]!, String(rawLabel), position, radius, ctx.style));
+      }
+    }
   }
   // Text labels sit outside the clip group: a label next to a point at the edge stays whole.
   return `<g clip-path="url(#clip${panel.index})">${parts.join("")}</g>${labelParts.join("")}`;
@@ -509,12 +576,24 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
   const addValues = (id: string, values: number[], path: string) => {
     const log = str(axisCfg(id).type, "linear") === "log";
     const date = axisCfg(id).type === "date";
-    values.forEach((value, j) => {
+    const len = values.length;
+    if (len === 0) return;
+    const current = extent.get(id);
+    let lo = current === undefined ? Infinity : current[0];
+    let hi = current === undefined ? -Infinity : current[1];
+    for (let j = 0; j < len; j++) {
+      const value = values[j]!;
       if (log && value <= 0) fail(`${path}[${j}] must be above zero on a log axis`);
       if (date && !isDate(value)) fail(`${path}[${j}] must be a date of the years 1 to 9999 on a date axis`);
-      const current = extent.get(id);
-      extent.set(id, current === undefined ? [value, value] : [Math.min(current[0], value), Math.max(current[1], value)]);
-    });
+      if (value < lo) lo = value;
+      if (value > hi) hi = value;
+    }
+    if (current === undefined) {
+      extent.set(id, [lo, hi]);
+    } else {
+      current[0] = lo;
+      current[1] = hi;
+    }
   };
   for (const trace of traces) {
     addValues(trace.panel.xId, trace.xs, `data[${trace.index}].x`);

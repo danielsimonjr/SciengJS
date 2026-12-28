@@ -2651,7 +2651,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 582
+      "loc": 661
     },
     {
       "file": "src/plot/reader.ts",
@@ -2819,7 +2819,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 749
+      "loc": 766
     },
     {
       "file": "src/sysml/backend-json.ts",

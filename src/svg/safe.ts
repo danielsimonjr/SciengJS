@@ -21,12 +21,29 @@ export function xmlSafe(text: string): string {
   return text.replace(/[^\u{9}\u{A}\u{D}\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu, "\u{FFFD}");
 }
 
+/** Matches any UTF-16 code unit that could be XML-forbidden or part of a surrogate pair. */
+const MAYBE_FORBIDDEN_XML = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/;
+
 /** True when a string, or a string anywhere in an array or object, holds a code point that XML 1.0 forbids. */
 export function holdsForbiddenChar(value: unknown): boolean {
-  if (typeof value === "string") return xmlSafe(value) !== value;
-  if (Array.isArray(value)) return value.some(holdsForbiddenChar);
+  if (typeof value === "string") return MAYBE_FORBIDDEN_XML.test(value) && xmlSafe(value) !== value;
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) {
+      const item: unknown = value[i];
+      if (typeof item === "number" || typeof item === "boolean" || item === null || item === undefined) continue;
+      if (holdsForbiddenChar(item)) return true;
+    }
+    return false;
+  }
   if (value !== null && typeof value === "object") {
-    return Object.entries(value).some(([key, item]) => holdsForbiddenChar(key) || holdsForbiddenChar(item));
+    const rec = value as Record<string, unknown>;
+    for (const key in rec) {
+      if (!Object.hasOwn(rec, key)) continue;
+      if (MAYBE_FORBIDDEN_XML.test(key) && xmlSafe(key) !== key) return true;
+      const item = rec[key];
+      if (typeof item === "number" || typeof item === "boolean" || item === null || item === undefined) continue;
+      if (holdsForbiddenChar(item)) return true;
+    }
   }
   return false;
 }
