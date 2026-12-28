@@ -812,9 +812,12 @@
       "requestToSvg",
       "resetSharedSvgOutput",
       "sharedAdaptor",
+      "sharedMathmlDocument",
       "sharedSvgOutput",
+      "sharedTexOnlyDocument",
       "standaloneSvg",
       "stripRequires",
+      "svgOutputGeneration",
       "texReader"
     ],
     "mdz": [

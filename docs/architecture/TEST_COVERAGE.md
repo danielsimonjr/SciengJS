@@ -403,15 +403,15 @@ The following 117 source files are not directly imported by any test file:
 | `math/backend-png.ts` | `math-backends.test.ts`, `math-char-limit.test.ts` |
 | `math/backend-svg.ts` | `math-backends.test.ts`, `math-char-limit.test.ts` |
 | `math/font-lazy.ts` | `math-font-ranges.test.ts`, `mathml-output.test.ts` |
-| `math/font-ranges.ts` | `math-backends.test.ts`, `math-font-ranges.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/index.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-draw-async.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-draw.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-write.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/mathml.ts` | `format-pairs.test.ts`, `math-backends.test.ts`, `math-tag.test.ts`, `mathml-check.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/svg-post.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts` |
+| `math/font-ranges.ts` | `math-backends.test.ts`, `math-font-ranges.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `worker-pool.test.ts` |
+| `math/index.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `worker-pool.test.ts` |
+| `math/mathml-draw-async.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `worker-pool.test.ts` |
+| `math/mathml-draw.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `worker-pool.test.ts` |
+| `math/mathml-write.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `worker-pool.test.ts` |
+| `math/mathml.ts` | `format-pairs.test.ts`, `math-backends.test.ts`, `math-tag.test.ts`, `mathml-check.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `worker-pool.test.ts` |
+| `math/svg-post.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts`, `worker-pool.test.ts` |
 | `math/tag.ts` | `math-tag.test.ts` |
-| `math/tex.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts` |
+| `math/tex.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts`, `worker-pool.test.ts` |
 | `mdz/archive.ts` | `format-pairs.test.ts`, `mdz-archive.test.ts`, `mdz-page.test.ts`, `mdz-write.test.ts`, `mdz.test.ts`, `stage-network.test.ts` |
 | `mdz/index.ts` | `mdz-write.test.ts`, `mdz.test.ts` |
 | `mdz/page.ts` | `mdz-page.test.ts` |
@@ -1108,7 +1108,7 @@ The following 117 source files are not directly imported by any test file:
 | `unit/wavedrom-reader.test.ts` | 2 files |
 | `unit/worker-exec-argv.test.ts` | 3 files |
 | `unit/worker-heap-flags.test.ts` | 1 files |
-| `unit/worker-pool.test.ts` | 12 files |
+| `unit/worker-pool.test.ts` | 20 files |
 | `unit/worker-reap.test.ts` | 4 files |
 | `unit/worker-run.test.ts` | 4 files |
 | `unit/worker-wasm-limit.test.ts` | 4 files |

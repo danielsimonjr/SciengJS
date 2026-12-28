@@ -3721,12 +3721,12 @@ The codebase is organized into the following modules:
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
 | `./mathml.ts` | `MATHML_ATTRIBUTES` | Import |
 | `./adaptor.ts` | `sharedAdaptor` | Import |
-| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput` | Import |
+| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput, svgOutputGeneration` | Import |
 | `./svg-post.ts` | `rejectFontFallback, standaloneSvg` | Import |
 
 **Exports:**
 - Interfaces: `MathmlSvg`
-- Functions: `finishMathmlSvg`, `drawMathmlAsync`
+- Functions: `finishMathmlSvg`, `sharedMathmlDocument`, `drawMathmlAsync`
 
 ---
 
@@ -3735,8 +3735,6 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@mathjax/src/js/input/mathml.js` | `MathML` |
-| `@mathjax/src/js/mathjax.js` | `mathjax` |
 | `@mathjax/src/js/util/Entities.js` | `options` |
 
 **Internal Dependencies:**
@@ -3745,9 +3743,9 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `isRenderError, RenderError` | Import |
 | `./font-ranges.ts` | `` | Import |
 | `./mathml.ts` | `readMathml` | Import |
-| `./mathml-draw-async.ts` | `finishMathmlSvg, MathmlSvg` | Import |
+| `./mathml-draw-async.ts` | `finishMathmlSvg, sharedMathmlDocument, MathmlSvg` | Import |
 | `./adaptor.ts` | `sharedAdaptor` | Import |
-| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput` | Import |
+| `./runtime.ts` | `resetSharedSvgOutput` | Import |
 | `./mathml-draw-async.ts` | `MathmlSvg` | Re-export (type-only) |
 
 **Exports:**
@@ -3764,7 +3762,6 @@ The codebase is organized into the following modules:
 | `@mathjax/src/js/core/MathItem.js` | `STATE` |
 | `@mathjax/src/js/core/MmlTree/MmlNode.js` | `MmlNode, TextNode` |
 | `@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js` | `SerializedMmlVisitor` |
-| `@mathjax/src/js/mathjax.js` | `mathjax` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3774,7 +3771,7 @@ The codebase is organized into the following modules:
 | `./font-lazy.ts` | `MHCHEM_ALIASES` | Import |
 | `./mathml.ts` | `MATHML_NAMESPACE, mathmlValueAllowed` | Import |
 | `./adaptor.ts` | `sharedAdaptor` | Import |
-| `./tex.ts` | `checkTexNesting, stripRequires, texReader, MathOptions` | Import |
+| `./tex.ts` | `checkTexNesting, sharedTexOnlyDocument, stripRequires, MathOptions` | Import |
 
 **Exports:**
 - Functions: `mathToMathml`
@@ -3810,7 +3807,7 @@ The codebase is organized into the following modules:
 | `./font-lazy.ts` | `defineMhchemVariant, enableDynamicFontLoading, loadFontRanges` | Import |
 
 **Exports:**
-- Functions: `sharedSvgOutput`, `resetSharedSvgOutput`
+- Functions: `svgOutputGeneration`, `sharedSvgOutput`, `resetSharedSvgOutput`
 
 ---
 
@@ -3876,14 +3873,14 @@ The codebase is organized into the following modules:
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `count` | Import |
 | `./adaptor.ts` | `sharedAdaptor` | Import |
-| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput` | Import |
+| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput, svgOutputGeneration` | Import |
 | `./svg-post.ts` | `rejectFontFallback, standaloneSvg` | Import |
 | `./tag.ts` | `fixedWidthSvg, isFullWidth` | Import |
 | `./svg-post.ts` | `exToPx, rejectFontFallback, standaloneSvg` | Re-export |
 
 **Exports:**
-- Interfaces: `MathOptions`
-- Functions: `stripRequires`, `chemArgumentChars`, `checkTexNesting`, `texReader`, `checkMath`, `mathToSvg`
+- Interfaces: `MathOptions`, `TexReader`
+- Functions: `stripRequires`, `chemArgumentChars`, `checkTexNesting`, `texReader`, `sharedTexOnlyDocument`, `checkMath`, `mathToSvg`
 - Constants: `MATH_PACKAGES`
 - Re-exports: `exToPx`, `rejectFontFallback`, `standaloneSvg`
 
@@ -8922,12 +8919,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 1221 |
 | Subsystems | 49 |
-| Total Lines of Code | 171008 |
-| Total Exports | 3499 |
+| Total Lines of Code | 171103 |
+| Total Exports | 3503 |
 | Total Re-exports | 887 |
 | Total Classes | 22 |
-| Total Interfaces | 555 |
-| Total Functions | 1327 |
+| Total Interfaces | 556 |
+| Total Functions | 1330 |
 | Total Type Guards | 33 |
 | Total Enums | 0 |
 | Type-only Imports | 483 |

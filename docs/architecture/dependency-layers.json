@@ -11733,7 +11733,8 @@
             "file": "./runtime.ts",
             "imports": [
               "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "sharedSvgOutput",
+              "svgOutputGeneration"
             ]
           },
           {
@@ -11747,6 +11748,7 @@
         "workspaceDependencies": [],
         "exports": [
           "finishMathmlSvg",
+          "sharedMathmlDocument",
           "drawMathmlAsync"
         ],
         "interfaces": [
@@ -11754,24 +11756,13 @@
         ],
         "functions": [
           "finishMathmlSvg",
+          "sharedMathmlDocument",
           "drawMathmlAsync"
         ]
       },
       "src/math/mathml-draw.ts": {
         "description": "Draws checked MathML text to a standalone SVG with the glyphs as paths. The text must come from `readMathml`: this",
         "externalDependencies": [
-          {
-            "package": "@mathjax/src/js/input/mathml.js",
-            "imports": [
-              "MathML"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/mathjax.js",
-            "imports": [
-              "mathjax"
-            ]
-          },
           {
             "package": "@mathjax/src/js/util/Entities.js",
             "imports": [
@@ -11802,6 +11793,7 @@
             "file": "./mathml-draw-async.ts",
             "imports": [
               "finishMathmlSvg",
+              "sharedMathmlDocument",
               "MathmlSvg"
             ]
           },
@@ -11814,8 +11806,7 @@
           {
             "file": "./runtime.ts",
             "imports": [
-              "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "resetSharedSvgOutput"
             ]
           },
           {
@@ -11862,12 +11853,6 @@
             "imports": [
               "SerializedMmlVisitor"
             ]
-          },
-          {
-            "package": "@mathjax/src/js/mathjax.js",
-            "imports": [
-              "mathjax"
-            ]
           }
         ],
         "nodeDependencies": [],
@@ -11908,8 +11893,8 @@
             "file": "./tex.ts",
             "imports": [
               "checkTexNesting",
+              "sharedTexOnlyDocument",
               "stripRequires",
-              "texReader",
               "MathOptions"
             ]
           }
@@ -11989,10 +11974,12 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "svgOutputGeneration",
           "sharedSvgOutput",
           "resetSharedSvgOutput"
         ],
         "functions": [
+          "svgOutputGeneration",
           "sharedSvgOutput",
           "resetSharedSvgOutput"
         ]
@@ -12171,7 +12158,8 @@
             "file": "./runtime.ts",
             "imports": [
               "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "sharedSvgOutput",
+              "svgOutputGeneration"
             ]
           },
           {
@@ -12208,6 +12196,7 @@
           "chemArgumentChars",
           "checkTexNesting",
           "texReader",
+          "sharedTexOnlyDocument",
           "checkMath",
           "mathToSvg"
         ],
@@ -12217,13 +12206,15 @@
           "standaloneSvg"
         ],
         "interfaces": [
-          "MathOptions"
+          "MathOptions",
+          "TexReader"
         ],
         "functions": [
           "stripRequires",
           "chemArgumentChars",
           "checkTexNesting",
           "texReader",
+          "sharedTexOnlyDocument",
           "checkMath",
           "mathToSvg"
         ],

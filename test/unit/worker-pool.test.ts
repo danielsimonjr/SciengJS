@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { render, renderAll } from "../../src/index.ts";
+import { mathToMathml, mathToSvg } from "../../src/math/index.ts";
 import { canPoolBackend } from "../../src/worker/pool.ts";
 import { rejectionOf } from "../support/rejections.ts";
 
@@ -25,11 +26,33 @@ describe("warm worker pool safety and isolation", () => {
     expect(canPoolBackend("math/mathjax", "file:///tmp/external-stub.js")).toBe(false);
   });
 
-  test("TeX labels and tags never leak across pooled renders", async () => {
+  test("TeX labels, tags, user colors, and declared operators never leak across reused documents", async () => {
     const first = await render({ type: "math", format: "svg", source: "\\begin{equation}\\label{eq:pool}\\tag{1} x = 1\\end{equation}" }, NONE);
     expect(new TextDecoder().decode(first.bytes)).toContain("<svg");
     const second = await render({ type: "math", format: "svg", source: "\\begin{equation}\\label{eq:pool}\\tag{1} x = 1\\end{equation}" }, NONE);
     expect(second.bytes).toEqual(first.bytes);
+
+    // User-defined colors must not leak into subsequent mathToSvg calls.
+    const withColor = await mathToSvg("\\definecolor{leakred}{rgb}{1,0,0}\\color{leakred}{x}", { display: true });
+    expect(withColor).toContain("#ff0000");
+    const afterColor = await mathToSvg("\\color{leakred}{x}", { display: true });
+    expect(afterColor).not.toContain("#ff0000");
+
+    // User-defined operators via \DeclareMathOperator must not leak into subsequent calls.
+    const withOp = await mathToSvg("\\DeclareMathOperator{\\myop}{MyOp}\\myop(x)", { display: true });
+    expect(withOp).toContain("<svg");
+    const afterOp = await rejectionOf(mathToSvg("\\myop(x)", { display: true }));
+    expect(afterOp.code).toBe("E_INPUT");
+
+    // Errors in reused TeX documents must not poison subsequent mathToSvg or mathToMathml calls.
+    const bad = await rejectionOf(mathToSvg("\\unknowncommandxyz", { display: true }));
+    expect(bad.code).toBe("E_INPUT");
+    const okSvg = await mathToSvg("x + 1", { display: true });
+    expect(okSvg).toContain("<svg");
+    const badMml = await rejectionOf(mathToMathml("\\unknowncommandxyz", { display: true }));
+    expect(badMml.code).toBe("E_INPUT");
+    const okMml = await mathToMathml("x + 1", { display: true });
+    expect(okMml.mathml).toContain("<math");
   });
 
   test("on-demand dynamic font loading works across repeated math and mathml renders", async () => {

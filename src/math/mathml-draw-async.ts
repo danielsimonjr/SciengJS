@@ -10,7 +10,7 @@ import { isRenderError, RenderError } from "../errors.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import { MATHML_ATTRIBUTES } from "./mathml.ts";
 import { sharedAdaptor } from "./adaptor.ts";
-import { resetSharedSvgOutput, sharedSvgOutput } from "./runtime.ts";
+import { resetSharedSvgOutput, sharedSvgOutput, svgOutputGeneration } from "./runtime.ts";
 import { rejectFontFallback, standaloneSvg } from "./svg-post.ts";
 
 /** The SVG text and the warnings of one MathML render. */
@@ -56,6 +56,19 @@ export function finishMathmlSvg(container: string): MathmlSvg {
   return { svg: clean.svg, warnings: clean.warnings.filter((warning) => !isCopyWarning(warning)) };
 }
 
+type MathmlDoc = ReturnType<typeof mathjax.document>;
+let cachedMathmlDoc: { gen: number; doc: MathmlDoc } | undefined;
+
+/** Returns a shared MathML MathJax document backed by `sharedSvgOutput(eagerAllRanges)`. */
+export function sharedMathmlDocument(eagerAllRanges: boolean): MathmlDoc {
+  const output = sharedSvgOutput(eagerAllRanges);
+  const gen = svgOutputGeneration();
+  if (cachedMathmlDoc === undefined || cachedMathmlDoc.gen !== gen) {
+    cachedMathmlDoc = { gen, doc: mathjax.document("", { InputJax: new MathML(), OutputJax: output }) };
+  }
+  return cachedMathmlDoc.doc;
+}
+
 /**
  * Draws checked MathML text to a standalone SVG asynchronously, loading only the dynamic font ranges
  * referenced by the formula. Used by the worker backend (`mathmlRequestToSvg`).
@@ -63,14 +76,12 @@ export function finishMathmlSvg(container: string): MathmlSvg {
 export async function drawMathmlAsync(checked: string): Promise<MathmlSvg> {
   entityOptions.loadMissingEntities = false;
   const adaptor = sharedAdaptor();
-  const output = sharedSvgOutput(false);
+  const doc = sharedMathmlDocument(false);
   let container: string;
   try {
-    container = await mathjax.handleRetriesFor(() => {
-      const doc = mathjax.document("", { InputJax: new MathML(), OutputJax: output });
-      return adaptor.serializeXML(doc.convert(checked, {}));
-    });
+    container = await mathjax.handleRetriesFor(() => adaptor.serializeXML(doc.convert(checked, {})));
   } catch (err) {
+    cachedMathmlDoc = undefined;
     resetSharedSvgOutput();
     if (isRenderError(err) || err instanceof RangeError) throw err;
     throw new RenderError("E_INPUT", `MathJax cannot read the MathML source: ${err instanceof Error ? err.message : String(err)}`);

@@ -1,13 +1,12 @@
 import { STATE } from "@mathjax/src/js/core/MathItem.js";
 import type { MmlNode, TextNode } from "@mathjax/src/js/core/MmlTree/MmlNode.js";
 import { SerializedMmlVisitor } from "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js";
-import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, xmlSafe } from "../svg/safe.ts";
 import { MHCHEM_ALIASES } from "./font-lazy.ts";
 import { MATHML_NAMESPACE, mathmlValueAllowed } from "./mathml.ts";
 import { sharedAdaptor } from "./adaptor.ts";
-import { checkTexNesting, stripRequires, texReader, type MathOptions } from "./tex.ts";
+import { checkTexNesting, sharedTexOnlyDocument, stripRequires, type MathOptions } from "./tex.ts";
 
 /** The standard arrow of each private-use arrow of mhchem, as characters. */
 const MHCHEM_ARROWS: ReadonlyMap<string, string> = new Map(MHCHEM_ALIASES.map(([pua, real]) => [String.fromCharCode(pua), String.fromCharCode(real)]));
@@ -88,8 +87,7 @@ export async function mathToMathml(source: string, options: MathOptions): Promis
   checkTexNesting(source, options.maxChemChars);
   const tex = stripRequires(source);
   sharedAdaptor();
-  const reader = texReader();
-  const doc = mathjax.document("", { InputJax: reader.input });
+  const { reader, doc } = sharedTexOnlyDocument();
   const root = doc.convert(tex, { display: options.display, end: STATE.CONVERT }) as MmlNode;
   reader.rejectInputError();
   const writer = new MathmlWriter();

@@ -10,6 +10,12 @@ import { defineMhchemVariant, enableDynamicFontLoading, loadFontRanges } from ".
 
 let cachedSvgOutput: InstanceType<typeof SVG> | undefined;
 let allRangesApplied = false;
+let outputGeneration = 0;
+
+/** Returns the generation counter of the shared SVG output jax, incremented on each reset. */
+export function svgOutputGeneration(): number {
+  return outputGeneration;
+}
 
 /**
  * Returns the shared SVG output jax (`fontCache: "none"`) with the mhchem variant defined.
@@ -39,4 +45,5 @@ export function sharedSvgOutput(eagerAllRanges: boolean): InstanceType<typeof SV
 export function resetSharedSvgOutput(): void {
   cachedSvgOutput = undefined;
   allRangesApplied = false;
+  outputGeneration += 1;
 }

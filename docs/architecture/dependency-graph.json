@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 1221,
     "totalModules": 3,
-    "totalExports": 3499
+    "totalExports": 3503
   },
   "modules": {
     "tools": {
@@ -10463,7 +10463,8 @@
             "file": "src/math/runtime.ts",
             "imports": [
               "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "sharedSvgOutput",
+              "svgOutputGeneration"
             ],
             "typeOnly": false
           },
@@ -10479,13 +10480,12 @@
         "exports": [
           "MathmlSvg",
           "finishMathmlSvg",
+          "sharedMathmlDocument",
           "drawMathmlAsync"
         ]
       },
       "src/math/mathml-draw.ts": {
         "externalDependencies": [
-          "@mathjax/src/js/input/mathml.js",
-          "@mathjax/src/js/mathjax.js",
           "@mathjax/src/js/util/Entities.js"
         ],
         "nodeDependencies": [],
@@ -10514,6 +10514,7 @@
             "file": "src/math/mathml-draw-async.ts",
             "imports": [
               "finishMathmlSvg",
+              "sharedMathmlDocument",
               "MathmlSvg"
             ],
             "typeOnly": false
@@ -10528,8 +10529,7 @@
           {
             "file": "src/math/runtime.ts",
             "imports": [
-              "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "resetSharedSvgOutput"
             ],
             "typeOnly": false
           },
@@ -10551,8 +10551,7 @@
         "externalDependencies": [
           "@mathjax/src/js/core/MathItem.js",
           "@mathjax/src/js/core/MmlTree/MmlNode.js",
-          "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js",
-          "@mathjax/src/js/mathjax.js"
+          "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js"
         ],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -10597,8 +10596,8 @@
             "file": "src/math/tex.ts",
             "imports": [
               "checkTexNesting",
+              "sharedTexOnlyDocument",
               "stripRequires",
-              "texReader",
               "MathOptions"
             ],
             "typeOnly": false
@@ -10659,6 +10658,7 @@
           }
         ],
         "exports": [
+          "svgOutputGeneration",
           "sharedSvgOutput",
           "resetSharedSvgOutput"
         ]
@@ -10797,7 +10797,8 @@
             "file": "src/math/runtime.ts",
             "imports": [
               "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "sharedSvgOutput",
+              "svgOutputGeneration"
             ],
             "typeOnly": false
           },
@@ -10836,7 +10837,9 @@
           "stripRequires",
           "chemArgumentChars",
           "checkTexNesting",
+          "TexReader",
           "texReader",
+          "sharedTexOnlyDocument",
           "checkMath",
           "mathToSvg"
         ]
@@ -50964,6 +50967,14 @@
             "typeOnly": false
           },
           {
+            "file": "src/math/index.ts",
+            "imports": [
+              "mathToMathml",
+              "mathToSvg"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/worker/pool.ts",
             "imports": [
               "canPoolBackend"
@@ -51193,8 +51204,8 @@
     "totalTypeScriptFiles": 1221,
     "totalSourceFiles": 1221,
     "totalModules": 3,
-    "totalLinesOfCode": 171008,
-    "totalExports": 3499,
+    "totalLinesOfCode": 171103,
+    "totalExports": 3503,
     "entryRoots": 446,
     "reachableFiles": 447,
     "dormantFiles": 19,
@@ -51211,8 +51222,8 @@
     "runtimeFilesInCycles": 0,
     "typeOnlyFilesInCycles": 22,
     "totalClasses": 22,
-    "totalInterfaces": 555,
-    "totalFunctions": 1327,
+    "totalInterfaces": 556,
+    "totalFunctions": 1330,
     "totalTypeGuards": 33,
     "totalEnums": 0,
     "totalConstants": 560,

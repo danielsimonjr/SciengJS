@@ -1433,21 +1433,21 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 79
+      "loc": 90
     },
     {
       "file": "src/math/mathml-draw.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 45
+      "loc": 42
     },
     {
       "file": "src/math/mathml-write.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 98
+      "loc": 96
     },
     {
       "file": "src/math/mathml.ts",
@@ -1461,7 +1461,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 42
+      "loc": 49
     },
     {
       "file": "src/math/source.ts",
@@ -1489,7 +1489,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 183
+      "loc": 242
     },
     {
       "file": "src/mdz/archive.ts",
@@ -8132,7 +8132,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 88
+      "loc": 111
     },
     {
       "file": "test/unit/worker-reap.test.ts",

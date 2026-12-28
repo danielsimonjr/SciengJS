@@ -1785,28 +1785,33 @@
       "test/unit/math-font-ranges.test.ts",
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
-      "test/unit/mathml-output.test.ts"
+      "test/unit/mathml-output.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/index.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-tag.test.ts",
-      "test/unit/mathml-input.test.ts"
+      "test/unit/mathml-input.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/mathml-draw-async.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-tag.test.ts",
-      "test/unit/mathml-input.test.ts"
+      "test/unit/mathml-input.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/mathml-draw.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-tag.test.ts",
-      "test/unit/mathml-input.test.ts"
+      "test/unit/mathml-input.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/mathml-write.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
-      "test/unit/mathml-output.test.ts"
+      "test/unit/mathml-output.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/mathml.ts": [
       "test/unit/format-pairs.test.ts",
@@ -1814,7 +1819,8 @@
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-check.test.ts",
       "test/unit/mathml-input.test.ts",
-      "test/unit/mathml-output.test.ts"
+      "test/unit/mathml-output.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/runtime.ts": [],
     "src/math/source.ts": [],
@@ -1824,7 +1830,8 @@
       "test/unit/math-svg.test.ts",
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
-      "test/unit/nesting.test.ts"
+      "test/unit/nesting.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/math/tag.ts": [
       "test/unit/math-tag.test.ts"
@@ -1835,7 +1842,8 @@
       "test/unit/math-svg.test.ts",
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts",
-      "test/unit/nesting.test.ts"
+      "test/unit/nesting.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/mdz/archive.ts": [
       "test/unit/format-pairs.test.ts",
@@ -6918,6 +6926,14 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts",
+      "src/math/index.ts",
+      "src/math/tex.ts",
+      "src/math/mathml-write.ts",
+      "src/math/mathml.ts",
+      "src/math/mathml-draw.ts",
+      "src/math/font-ranges.ts",
+      "src/math/svg-post.ts",
+      "src/math/mathml-draw-async.ts",
       "src/worker/pool.ts"
     ],
     "test/unit/worker-reap.test.ts": [
