@@ -1,7 +1,7 @@
 # Lean and YAML files
 
 The render and check APIs take text. Use `lean` for a `.lean` file and `yaml` for `.yaml` and `.yml`.
-Each type can go to all 22 output formats. Each reader also has a package entry point.
+Each type can go to all 23 output formats. Each reader also has a package entry point.
 
 ## Read the file
 
@@ -50,7 +50,7 @@ store the [source alone](source-files.md) and give a warning. The JSON writer ca
 - SVG shows an outline with at most 200 rows. Each import and declaration has one row.
   YAML has a root row and one row per child. Indentation shows depth. A warning identifies shortened text.
   The raster stage makes PNG. The browser stage makes WebP, JPEG and PDF from the same SVG.
-- HTML and Markdown include the source as inert text. MathML gives a presentation table of the outline.
+- HTML and Markdown include the source as inert text. [MDZ](mdz.md) stores this Markdown. MathML gives a presentation table of the outline.
 - GLB, STL, 3MF, USDA, USDZ, U3D, PDF3D, PRC and DXF use a relief of the outline.
   Each row has one bar. Position shows order and depth. Width and height show the lengths of the label and value.
   Color indicates kind where the writer supports color. A warning identifies the loss of text and data.

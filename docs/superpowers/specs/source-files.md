@@ -35,7 +35,7 @@ The calling code must treat the returned content as untrusted.
 
 ## Render a model file
 
-Each of the 55 native input types has the output formats `scng` and `model`.
+Each of the 56 native input types has the output formats `scng` and `model`.
 The normal source rules apply to `render`. The existing Lean and YAML pairs retain their parsed structure.
 Other pairs use the source document. This avoids a conversion through a drawing that can omit data.
 
