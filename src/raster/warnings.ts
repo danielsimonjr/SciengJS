@@ -32,43 +32,59 @@ function format4(view: DataView, start: number): CoverageTest {
     if (cp > 0xffff) {
       return false;
     }
-    for (let s = 0; s < segments; s++) {
-      if (cp > view.getUint16(ends + s * 2)) {
-        continue;
+    let lo = 0;
+    let hi = segments - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (cp > view.getUint16(ends + mid * 2)) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
       }
-      const first = view.getUint16(starts + s * 2);
-      if (cp < first) {
+    }
+    const s = lo;
+    if (s >= segments || cp > view.getUint16(ends + s * 2)) {
+      return false;
+    }
+    const first = view.getUint16(starts + s * 2);
+    if (cp < first) {
+      return false;
+    }
+    const offset = view.getUint16(ranges + s * 2);
+    let glyph: number;
+    if (offset === 0) {
+      glyph = (cp + view.getUint16(deltas + s * 2)) & 0xffff;
+    } else {
+      const at = ranges + s * 2 + offset + (cp - first) * 2;
+      if (at + 2 > view.byteLength) {
         return false;
       }
-      const offset = view.getUint16(ranges + s * 2);
-      let glyph: number;
-      if (offset === 0) {
-        glyph = (cp + view.getUint16(deltas + s * 2)) & 0xffff;
-      } else {
-        const at = ranges + s * 2 + offset + (cp - first) * 2;
-        if (at + 2 > view.byteLength) {
-          return false;
-        }
-        glyph = view.getUint16(at);
-        if (glyph !== 0) {
-          glyph = (glyph + view.getUint16(deltas + s * 2)) & 0xffff;
-        }
+      glyph = view.getUint16(at);
+      if (glyph !== 0) {
+        glyph = (glyph + view.getUint16(deltas + s * 2)) & 0xffff;
       }
-      return glyph !== 0;
     }
-    return false;
+    return glyph !== 0;
   };
 }
 
 function format12(view: DataView, start: number): CoverageTest {
   const groups = view.getUint32(start + 12);
   return (cp) => {
-    for (let g = 0; g < groups; g++) {
-      const at = start + 16 + g * 12;
+    let lo = 0;
+    let hi = groups - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >>> 1;
+      const at = start + 16 + mid * 12;
       if (at + 12 > view.byteLength) {
         return false;
       }
-      if (cp >= view.getUint32(at) && cp <= view.getUint32(at + 4)) {
+      const startCode = view.getUint32(at);
+      if (cp < startCode) {
+        hi = mid - 1;
+      } else if (cp > view.getUint32(at + 4)) {
+        lo = mid + 1;
+      } else {
         return true;
       }
     }
@@ -117,7 +133,10 @@ export function fontCovers(font: Uint8Array): CoverageTest | undefined {
       coverageCache.set(font, NO_COVERAGE);
       return undefined;
     }
-    const result: CoverageTest = tests.length === 1 ? tests[0]! : (cp) => tests.some((test) => test(cp));
+    const rawTest: CoverageTest = tests.length === 1 ? tests[0]! : (cp) => tests.some((test) => test(cp));
+    const ascii = new Uint8Array(128);
+    for (let cp = 0; cp < 128; cp++) ascii[cp] = rawTest(cp) ? 1 : 0;
+    const result: CoverageTest = (cp) => (cp < 128 ? ascii[cp] === 1 : rawTest(cp));
     coverageCache.set(font, result);
     return result;
   } catch {
@@ -128,6 +147,7 @@ export function fontCovers(font: Uint8Array): CoverageTest | undefined {
 
 // A named entity of SVG (amp, lt, gt, quot, apos) stands for an ASCII character, which the check skips. Only a numeric reference can name a character that the font lacks.
 function decodeEntities(text: string): string {
+  if (!text.includes("&#")) return text;
   return text.replace(/&#(x[0-9a-fA-F]+|[0-9]+);/g, (whole, body: string) => {
     const value = body.startsWith("x") ? parseInt(body.slice(1), 16) : parseInt(body, 10);
     return value <= 0x10ffff ? String.fromCodePoint(value) : whole;
@@ -141,7 +161,7 @@ function isBold(weight: string): boolean {
 
 /** The code point text of an SVG fragment: the markup removed and the entities read. */
 function textOf(markup: string): string {
-  return decodeEntities(markup.replace(/<[^>]*>/g, ""));
+  return decodeEntities(markup.includes("<") ? markup.replace(/<[^>]*>/g, "") : markup);
 }
 
 /**
@@ -169,8 +189,10 @@ export function rasterWarnings(svg: string, font: Uint8Array): string[] {
   }
   if (covers !== undefined) {
     for (const match of svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)) {
-      for (const ch of textOf(match[1])) {
-        const cp = ch.codePointAt(0) as number;
+      const txt = textOf(match[1]!);
+      for (let i = 0; i < txt.length; ) {
+        const cp = txt.codePointAt(i)!;
+        i += cp > 0xffff ? 2 : 1;
         if (cp > 0x20 && cp !== 0xa0 && !(cp >= 0x7f && cp < 0xa0) && !covers(cp)) {
           missing.add(cp);
         }

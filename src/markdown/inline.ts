@@ -36,6 +36,14 @@ const CODE = 3;
 const PUNCTUATION = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 const WHITESPACE = /\s/;
 const WORD = /[\p{L}\p{N}]/u;
+/** Characters that can start or affect an inline Markdown construct. */
+const INLINE_SPECIAL = /[*_`[!\\\n]/;
+
+function isSpaceAt(text: string, index: number): boolean {
+  const c = text.charCodeAt(index);
+  if (c < 128) return c === 32 || c === 9 || c === 10 || c === 13 || c === 11 || c === 12;
+  return WHITESPACE.test(text[index]!);
+}
 
 /** True when the URL of a link may become a hyperlink: http, https, mailto or a fragment. */
 export function linkAllowed(url: string): boolean {
@@ -50,16 +58,30 @@ class Positions {
   private list: number[] | undefined;
   private readonly length: number;
   private readonly test: (index: number) => boolean;
+  private scanText: string | undefined;
+  private scanChar: string | undefined;
 
   constructor(length: number, test: (index: number) => boolean) {
     this.length = length;
     this.test = test;
   }
 
+  /** Restricts the scan to positions where `text` holds `ch`, using native `indexOf`. */
+  only(text: string, ch: string): void {
+    this.scanText = text;
+    this.scanChar = ch;
+  }
+
   private all(): number[] {
     if (this.list === undefined) {
       this.list = [];
-      for (let i = 0; i < this.length; i++) if (this.test(i)) this.list.push(i);
+      if (this.scanText !== undefined && this.scanChar !== undefined) {
+        for (let i = this.scanText.indexOf(this.scanChar); i !== -1; i = this.scanText.indexOf(this.scanChar, i + 1)) {
+          if (this.test(i)) this.list.push(i);
+        }
+      } else {
+        for (let i = 0; i < this.length; i++) if (this.test(i)) this.list.push(i);
+      }
     }
     return this.list;
   }
@@ -96,12 +118,16 @@ class Positions {
  */
 export function readInline(text: string, firstLine: number, warn: (line: number, message: string) => void, media?: OfflineMedia): Inline[] {
   const n = text.length;
+  if (n === 0) return [];
+  if (!INLINE_SPECIAL.test(text)) return [{ kind: "text", text }];
   const mask = new Uint8Array(n);
   const codeAt = new Map<number, { end: number; text: string }>();
-  markEscapesAndCode(text, mask, codeAt);
+  if (text.includes("\\") || text.includes("`")) {
+    markEscapesAndCode(text, mask, codeAt);
+  }
 
-  const plain = (i: number, ch: string): boolean => i >= 0 && i < n && mask[i] === PLAIN && text[i] === ch;
-  const afterText = (i: number): boolean => i > 0 && !WHITESPACE.test(text[i - 1] as string);
+  const plain = (i: number, ch: string): boolean => i >= 0 && i < n && text.charCodeAt(i) === ch.charCodeAt(0) && mask[i] === PLAIN;
+  const afterText = (i: number): boolean => i > 0 && !isSpaceAt(text, i - 1);
   const beforeWord = (i: number): boolean => i < n && WORD.test(text[i] as string);
   const closers = {
     star1: new Positions(n, (i) => plain(i, "*") && !plain(i - 1, "*") && !plain(i + 1, "*") && afterText(i)),
@@ -110,9 +136,13 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
     under1: new Positions(n, (i) => plain(i, "_") && !plain(i - 1, "_") && !plain(i + 1, "_") && afterText(i) && !beforeWord(i + 1)),
     under2: new Positions(n, (i) => plain(i, "_") && plain(i + 1, "_") && afterText(i) && !beforeWord(i + 2)),
   };
-  /** A URL ends at whitespace or at a parenthesis. Only a closing parenthesis makes a link. */
-  const urlStops = new Positions(n, (i) => WHITESPACE.test(text[i] as string) || plain(i, "(") || plain(i, ")"));
-  const lineFeeds = new Positions(n, (i) => text[i] === "\n");
+  closers.star1.only(text, "*");
+  closers.star2.only(text, "*");
+  closers.star3.only(text, "*");
+  closers.under1.only(text, "_");
+  closers.under2.only(text, "_");
+  const lineFeeds = new Positions(n, (i) => text.charCodeAt(i) === 10);
+  lineFeeds.only(text, "\n");
   let brackets: Map<number, number> | undefined;
 
   /** The closing bracket of the opening bracket at `open`, from one pass with a stack over the plain brackets. */
@@ -121,6 +151,8 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
       brackets = new Map();
       const stack: number[] = [];
       for (let i = 0; i < n; i++) {
+        const c = text.charCodeAt(i);
+        if (c !== 91 && c !== 93) continue;
         if (plain(i, "[")) stack.push(i);
         else if (plain(i, "]") && stack.length > 0) brackets.set(stack.pop() as number, i);
       }
@@ -130,6 +162,14 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
 
   /** The text between two positions with each escape resolved. */
   const unescaped = (from: number, to: number): string => {
+    let hasSkip = false;
+    for (let i = from; i < to; i++) {
+      if (mask[i] === SKIP) {
+        hasSkip = true;
+        break;
+      }
+    }
+    if (!hasSkip) return text.slice(from, to);
     let out = "";
     for (let i = from; i < to; i++) if (mask[i] !== SKIP) out += text[i];
     return out;
@@ -142,7 +182,12 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
   const target = (open: number, end: number): { close: number; paren: number } | undefined => {
     const close = closingBracket(open);
     if (close === undefined || !plain(close + 1, "(")) return undefined;
-    const paren = urlStops.next(close + 2);
+    let paren = close + 2;
+    while (paren < end) {
+      const c = text.charCodeAt(paren);
+      if (isSpaceAt(text, paren) || ((c === 40 || c === 41) && mask[paren] === PLAIN)) break;
+      paren++;
+    }
     if (paren >= end || text[paren] !== ")") return undefined;
     return { close, paren };
   };
@@ -253,8 +298,14 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
         }
         i = found.paren + 1;
       } else {
-        buffer += ch;
+        const segStart = i;
         i++;
+        while (i < end && mask[i] === PLAIN) {
+          const c = text.charCodeAt(i);
+          if (c === 10 || c === 42 || c === 95 || c === 91 || c === 33) break;
+          i++;
+        }
+        buffer += text.slice(segStart, i);
       }
     }
     flush();

@@ -216,6 +216,9 @@ const NO_LEVEL = new Set([
 /** Elements whose content the parser reads as text up to their end tag. */
 const RAW_TEXT = new Set(["script", "style", "textarea", "title", "xmp", "iframe", "noembed", "noframes", "noscript"]);
 
+/** Sticky tag-name matcher used by `prescanHtmlDepth` to avoid slicing on every `<`. */
+const TAG_Y = /<(\/?)([A-Za-z][A-Za-z0-9-]*)/y;
+
 /**
  * Rejects with E_LIMIT, before the HTML parser runs, a page whose open tags can nest deeper than MAX_NESTING levels.
  * The parser itself takes a time that grows with the square of the depth, so this scan reads each character once.
@@ -225,7 +228,7 @@ const RAW_TEXT = new Set(["script", "style", "textarea", "title", "xmp", "iframe
  */
 export function prescanHtmlDepth(html: string): void {
   const open = new Map<string, number>();
-  const lower = html.toLowerCase();
+  let lower: string | undefined;
   let depth = 0;
   let at = 0;
   for (;;) {
@@ -237,7 +240,8 @@ export function prescanHtmlDepth(html: string): void {
       at = end + 3;
       continue;
     }
-    const tag = TAG.exec(html.slice(lt, lt + MAX_TAG_PROBE));
+    TAG_Y.lastIndex = lt;
+    const tag = TAG_Y.exec(html);
     if (tag === null) {
       at = lt + 1;
       continue;
@@ -256,6 +260,7 @@ export function prescanHtmlDepth(html: string): void {
       continue;
     }
     if (RAW_TEXT.has(name)) {
+      lower ??= html.toLowerCase();
       const end = indexFrom(lower, `</${name}`, at);
       if (end < 0) return;
       at = end;
@@ -267,11 +272,6 @@ export function prescanHtmlDepth(html: string): void {
     if (depth > MAX_NESTING) throw nestingError("page");
   }
 }
-
-/** A start tag or an end tag at the start of a text: the slash and the name. */
-const TAG = /^<(\/?)([A-Za-z][A-Za-z0-9-]*)/;
-/** The longest text that the tag pattern reads. A longer name is cut, which does not change the count. */
-const MAX_TAG_PROBE = 64;
 
 /** The elements that the HTML parser adds to each document. They do not count as a level of the page. */
 const IMPLIED = new Set(["html", "head", "body"]);
@@ -450,11 +450,15 @@ function svgAsset(el: Element, ctx: Context): string {
   return `![](${ctx.assetPrefix}${name})`;
 }
 
+/** Pre-check for characters that could match SPECIAL, ENTITY_START, URL_COLON, WWW_DOT, or XMPP_COLON. */
+const ESCAPE_TEXT_HINT = /[\\*_`[\]<>|~$&:.]/;
+
 /**
  * Escapes a text for Markdown: each special character, each `&` that starts a reference, the colon of an http, https or
  * ftp URL and the dot after "www". A zero width space goes before the colon of "xmpp:".
  */
 function escapeText(value: string): string {
+  if (!ESCAPE_TEXT_HINT.test(value)) return value;
   const escaped = value.replace(SPECIAL, "\\$&").replace(ENTITY_START, "\\&").replace(URL_COLON, "$1\\:").replace(WWW_DOT, "$1\\.");
   return escaped.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);
 }
@@ -605,7 +609,18 @@ function endsWithMark(text: string, mark: string): boolean {
  * width space goes in "xmpp:". A sequence that is in one run is not changed. An "&" that a backslash escapes starts no
  * reference.
  */
+function isJoinLeftCode(c: number): boolean {
+  return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === 38 || c === 35 || c === 58 || c === 47;
+}
+
+function isJoinRightCode(c: number): boolean {
+  return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === 35 || c === 59 || c === 58 || c === 47 || c === 46;
+}
+
 function escapedAcross(out: string, part: string): [string, string] {
+  if (!isJoinLeftCode(out.charCodeAt(out.length - 1)) || !isJoinRightCode(part.charCodeAt(0))) {
+    return [out, part];
+  }
   const text = out + part;
   // A reference can be long, so the search starts at the last "&" of the first run when a reference can follow it.
   const amp = out.lastIndexOf("&");
@@ -636,6 +651,8 @@ function escapedAcross(out: string, part: string): [string, string] {
  * width space goes between them.
  */
 function joined(first: string, second: string): string {
+  if (first === "") return second;
+  if (second === "") return first;
   const [out, part] = escapedAcross(first, second);
   if (out.endsWith("]") && (part.startsWith("(") || part.startsWith(":"))) return `${out}\\${part}`;
   if (part.startsWith("[") && endsWithMark(out, "]")) return `${out} ${part}`;

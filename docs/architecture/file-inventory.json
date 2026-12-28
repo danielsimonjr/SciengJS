@@ -1083,7 +1083,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 1077
+      "loc": 1094
     },
     {
       "file": "src/html/fetch-image.ts",
@@ -1342,7 +1342,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 320
+      "loc": 371
     },
     {
       "file": "src/markdown/reader.ts",
@@ -2714,7 +2714,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 196
+      "loc": 218
     },
     {
       "file": "src/registry.ts",

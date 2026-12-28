@@ -195,7 +195,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/hdf5/storage.ts` | @danielsimonjr/sciengjs | src | build-entry | 161 |
 | `src/html/address.ts` | @danielsimonjr/sciengjs | src | build-entry | 107 |
 | `src/html/backend-md.ts` | @danielsimonjr/sciengjs | src | build-entry | 62 |
-| `src/html/convert.ts` | @danielsimonjr/sciengjs | src | build-entry | 1077 |
+| `src/html/convert.ts` | @danielsimonjr/sciengjs | src | build-entry | 1094 |
 | `src/html/fetch-image.ts` | @danielsimonjr/sciengjs | src | build-entry | 165 |
 | `src/html/images.ts` | @danielsimonjr/sciengjs | src | build-entry | 67 |
 | `src/html/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 2 |
@@ -232,7 +232,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/markdown/blocks.ts` | @danielsimonjr/sciengjs | src | build-entry | 61 |
 | `src/markdown/document.ts` | @danielsimonjr/sciengjs | src | build-entry | 235 |
 | `src/markdown/inline-svg.ts` | @danielsimonjr/sciengjs | src | build-entry | 91 |
-| `src/markdown/inline.ts` | @danielsimonjr/sciengjs | src | build-entry | 320 |
+| `src/markdown/inline.ts` | @danielsimonjr/sciengjs | src | build-entry | 371 |
 | `src/markdown/reader.ts` | @danielsimonjr/sciengjs | src | build-entry | 395 |
 | `src/math/adaptor.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
 | `src/math/backend-mathml-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 15 |
@@ -428,7 +428,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/plot/touchstone.ts` | @danielsimonjr/sciengjs | src | build-entry | 409 |
 | `src/range.ts` | @danielsimonjr/sciengjs | src | build-entry | 36 |
 | `src/raster/index.ts` | @danielsimonjr/sciengjs | src | build-entry | 109 |
-| `src/raster/warnings.ts` | @danielsimonjr/sciengjs | src | build-entry | 196 |
+| `src/raster/warnings.ts` | @danielsimonjr/sciengjs | src | build-entry | 218 |
 | `src/registry.ts` | @danielsimonjr/sciengjs | src | build-entry | 526 |
 | `src/sarif.ts` | @danielsimonjr/sciengjs | src | build-entry | 91 |
 | `src/scan-work.ts` | @danielsimonjr/sciengjs | src | build-entry | 51 |
