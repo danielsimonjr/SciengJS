@@ -21991,6 +21991,13 @@
             "typeOnly": false
           },
           {
+            "file": "src/types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "src/worker/protocol.ts",
             "imports": [
               "BackendOutput",
@@ -51186,7 +51193,7 @@
     "totalTypeScriptFiles": 1221,
     "totalSourceFiles": 1221,
     "totalModules": 3,
-    "totalLinesOfCode": 170961,
+    "totalLinesOfCode": 171008,
     "totalExports": 3499,
     "entryRoots": 446,
     "reachableFiles": 447,
@@ -51195,7 +51202,7 @@
     "testOnlyFiles": 0,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 13,
-    "totalTypeOnlyImports": 482,
+    "totalTypeOnlyImports": 483,
     "noImporterFileCount": 15,
     "unusedExportsCount": 142,
     "circularDepsTruncated": false,

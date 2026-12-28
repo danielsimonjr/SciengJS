@@ -24774,6 +24774,13 @@
             ]
           },
           {
+            "file": "../types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "./protocol.ts",
             "imports": [
               "BackendOutput",

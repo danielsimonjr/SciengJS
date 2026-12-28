@@ -3183,7 +3183,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 254
+      "loc": 295
     },
     {
       "file": "src/worker/protocol.ts",
@@ -8132,7 +8132,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 82
+      "loc": 88
     },
     {
       "file": "test/unit/worker-reap.test.ts",

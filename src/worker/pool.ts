@@ -10,6 +10,7 @@
 import type { Worker } from "node:worker_threads";
 import { RenderError, copyError } from "../errors.ts";
 import { checkDelay, startTimer } from "../timer.ts";
+import type { RenderOptions } from "../types.ts";
 import type { BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl } from "./run.ts";
 import { describeThrown } from "./thrown.ts";
@@ -24,17 +25,56 @@ const POOLED_BACKEND_GROUP: ReadonlyMap<string, string> = new Map([
   ["graph/viz", "graph"],
   ["graph/viz+raster/resvg", "graph"],
   ["graph/viz+structure", "graph"],
+  ["sysml/graph", "graph"],
+  ["sysml/graph+raster/resvg", "graph"],
+  ["sysml/structure", "graph"],
+  ["bpmn/graph", "graph"],
+  ["bpmn/graph+raster/resvg", "graph"],
+  ["scxml/graph", "graph"],
+  ["scxml/graph+raster/resvg", "graph"],
+  ["scxml/structure", "graph"],
+  ["cmmn/graph", "graph"],
+  ["cmmn/graph+raster/resvg", "graph"],
+  ["cmmn/structure", "graph"],
+  ["modelica/graph", "graph"],
+  ["modelica/graph+raster/resvg", "graph"],
+  ["modelica/structure", "graph"],
+  ["dmn/graph", "graph"],
+  ["dmn/graph+raster/resvg", "graph"],
+  ["dmn/structure", "graph"],
+  ["dmn/md", "graph"],
+  ["dmn/md+mdz", "graph"],
+  ["network/graph", "graph"],
+  ["network/graph+raster/resvg", "graph"],
+  ["network/structure", "graph"],
   ["chem/openchemlib", "chem"],
   ["chem/openchemlib+raster/resvg", "chem"],
   ["chem/structure", "chem"],
   ["plot/svg", "plot"],
   ["plot/svg+raster/resvg", "plot"],
   ["plot/structure", "plot"],
+  ["plot/plotly", "plot"],
   ["wavedrom/svg", "wavedrom"],
   ["wavedrom/svg+raster/resvg", "wavedrom"],
+  ["wavedrom/vcd", "wavedrom"],
+  ["wavedrom/vcd+raster/resvg", "wavedrom"],
+  ["wavedrom/vcd+structure", "wavedrom"],
   ["newick/svg", "newick"],
   ["newick/svg+raster/resvg", "newick"],
   ["newick/structure", "newick"],
+  ["markdown/document", "document"],
+  ["markdown/mdz", "document"],
+  ["markdown/notebook", "document"],
+  ["markdown/notebook+mdz", "document"],
+  ["html/md", "html"],
+  ["html/md+mdz", "html"],
+  ["mermaid/native+structure", "mermaid"],
+  ["geojson/svg", "geojson"],
+  ["geojson/svg+raster/resvg", "geojson"],
+  ["geojson/structure", "geojson"],
+  ["dxf/svg", "dxf"],
+  ["dxf/svg+raster/resvg", "dxf"],
+  ["dxf/structure", "dxf"],
 ]);
 
 /** Maximum idle workers kept across all keys. */
@@ -64,8 +104,9 @@ interface IdleSlot {
 const idleByKey = new Map<string, IdleSlot[]>();
 const idleLru: IdleSlot[] = [];
 
-/** Tells whether a built-in backend is eligible for the warm worker pool. */
-export function canPoolBackend(backend: string, moduleUrl: string): boolean {
+/** Tells whether a built-in backend is eligible for the warm worker pool. Backends that request Chromium are never pooled. */
+export function canPoolBackend(backend: string, moduleUrl: string, options?: RenderOptions): boolean {
+  if (options?.browser === true) return false;
   return POOLED_BACKEND_GROUP.has(backend) && moduleUrl.startsWith(PACKAGE_ROOT_URL);
 }
 

@@ -457,7 +457,7 @@ async function dispatch(
       !fromModel &&
       req.format !== "scng" &&
       req.format !== "model" &&
-      canPoolBackend(entry.backend, entry.moduleUrl)
+      canPoolBackend(entry.backend, entry.moduleUrl, req.options)
     ) {
       out = await runInPooledWorker(job, limits);
     } else {

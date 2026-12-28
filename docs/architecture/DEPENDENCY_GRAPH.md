@@ -7834,6 +7834,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError, copyError` | Import |
 | `../timer.ts` | `checkDelay, startTimer` | Import |
+| `../types.ts` | `RenderOptions` | Import (type-only) |
 | `./protocol.ts` | `BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
 | `./run.ts` | `DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl` | Import |
 | `./thrown.ts` | `describeThrown` | Import |
@@ -8271,8 +8272,8 @@ The codebase is organized into the following modules:
 | `src/limits` | 1 file | 23 files |
 | `src/graph/dot` | 7 files | 16 files |
 | `src/mesh/index` | 23 files | 0 files |
+| `src/types` | 3 files | 18 files |
 | `src/xml/strict` | 3 files | 18 files |
-| `src/types` | 3 files | 17 files |
 | `src/mermaid/common` | 4 files | 13 files |
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/dataset/render` | 13 files | 3 files |
@@ -8921,7 +8922,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 1221 |
 | Subsystems | 49 |
-| Total Lines of Code | 170961 |
+| Total Lines of Code | 171008 |
 | Total Exports | 3499 |
 | Total Re-exports | 887 |
 | Total Classes | 22 |
@@ -8929,7 +8930,7 @@ graph TD
 | Total Functions | 1327 |
 | Total Type Guards | 33 |
 | Total Enums | 0 |
-| Type-only Imports | 482 |
+| Type-only Imports | 483 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 8 |
 | Files in Runtime Cycles | 0 |
