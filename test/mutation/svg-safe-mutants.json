@@ -17,7 +17,7 @@
     {"id":"sv-15","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (!m[2]!.trim().startsWith(\"#\")) return false;","replacement":"","equivalent":null},
     {"id":"sv-16","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (i === before) fail(\"an attribute that follows the name or a value with no space\", i);","replacement":"","equivalent":null},
     {"id":"sv-17","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (raw.includes(\"<\")) fail(","replacement":"if (false) fail(","equivalent":null},
-    {"id":"sv-18","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (seen.has(name[0])) fail(","replacement":"if (false) fail(","equivalent":null},
+    {"id":"sv-18","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (duplicate) fail(","replacement":"if (false) fail(","equivalent":null},
     {"id":"sv-19","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"return value === (html ? XHTML_NS : SVG_NS) ? \"keep\" : \"element\";","replacement":"return \"keep\";","equivalent":null},
     {"id":"sv-20","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"return !html && value === XLINK_NS ? \"keep\" : \"element\";","replacement":"return value === XLINK_NS ? \"keep\" : \"element\";","equivalent":null},
     {"id":"sv-21","file":"src/svg/safe.ts","test":"test/unit/svg-sanitize.test.ts","original":"if (name.toLowerCase().startsWith(\"on\")) return \"drop\";","replacement":"if (name.startsWith(\"on\")) return \"drop\";","equivalent":"an on* name in any case is not on the attribute allow-list, so the allow-list removes it with the same warning"},

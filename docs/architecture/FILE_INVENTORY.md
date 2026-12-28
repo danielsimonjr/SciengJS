@@ -444,7 +444,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/structure/schemas.ts` | @danielsimonjr/sciengjs | src | build-entry | 76 |
 | `src/structure/types.ts` | @danielsimonjr/sciengjs | src | build-entry | 641 |
 | `src/structure/write.ts` | @danielsimonjr/sciengjs | src | build-entry | 71 |
-| `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 766 |
+| `src/svg/safe.ts` | @danielsimonjr/sciengjs | src | build-entry | 816 |
 | `src/sysml/backend-json.ts` | @danielsimonjr/sciengjs | src | build-entry | 20 |
 | `src/sysml/backend-pdf.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |
 | `src/sysml/backend-png.ts` | @danielsimonjr/sciengjs | src | build-entry | 12 |

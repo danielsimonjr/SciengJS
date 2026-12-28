@@ -13,16 +13,17 @@ import { RenderError } from "../errors.ts";
 /** The warning of a source that holds a character that XML 1.0 forbids. Each such character becomes U+FFFD. */
 export const FORBIDDEN_CHAR_WARNING = "each character outside the XML 1.0 range is shown as U+FFFD";
 
+/** Matches any UTF-16 code unit that could be XML-forbidden or part of a surrogate pair. */
+const MAYBE_FORBIDDEN_XML = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/;
+
 /**
  * Replaces each code point that XML 1.0 forbids with U+FFFD.
  * Valid text, including surrogate pairs, stays unchanged. A lone surrogate is replaced.
  */
 export function xmlSafe(text: string): string {
+  if (!MAYBE_FORBIDDEN_XML.test(text)) return text;
   return text.replace(/[^\u{9}\u{A}\u{D}\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu, "\u{FFFD}");
 }
-
-/** Matches any UTF-16 code unit that could be XML-forbidden or part of a surrogate pair. */
-const MAYBE_FORBIDDEN_XML = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/;
 
 /** True when a string, or a string anywhere in an array or object, holds a code point that XML 1.0 forbids. */
 export function holdsForbiddenChar(value: unknown): boolean {
@@ -227,7 +228,38 @@ interface Open {
   raw?: string;
 }
 
-const NAME = /[A-Za-z_][A-Za-z0-9._:-]*/y;
+const NAME_START = new Uint8Array(128);
+const NAME_CONT = new Uint8Array(128);
+for (let c = 65; c <= 90; c++) {
+  NAME_START[c] = 1;
+  NAME_CONT[c] = 1;
+}
+for (let c = 97; c <= 122; c++) {
+  NAME_START[c] = 1;
+  NAME_CONT[c] = 1;
+}
+NAME_START[95] = 1; // _
+NAME_CONT[95] = 1;
+for (let c = 48; c <= 57; c++) NAME_CONT[c] = 1; // 0-9
+NAME_CONT[46] = 1; // .
+NAME_CONT[58] = 1; // :
+NAME_CONT[45] = 1; // -
+
+/** Scans an XML name matching `[A-Za-z_][A-Za-z0-9._:-]*` at `start`, storing it in `out[0]`. Returns end offset or -1. */
+function scanName(svg: string, start: number, len: number, out: [string]): number {
+  if (start >= len) return -1;
+  const c0 = svg.charCodeAt(start);
+  if (c0 >= 128 || NAME_START[c0] === 0) return -1;
+  let end = start + 1;
+  while (end < len) {
+    const c = svg.charCodeAt(end);
+    if (c >= 128 || NAME_CONT[c] === 0) break;
+    end++;
+  }
+  out[0] = svg.slice(start, end);
+  return end;
+}
+
 const REFERENCE = /&(?:(amp|lt|gt|quot|apos)|#([0-9]+)|#x([0-9A-Fa-f]+));/y;
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
@@ -375,11 +407,12 @@ const CSS_ATTR_HINT = /[\\(@]/;
 
 /**
  * Reads the attributes of a start tag from `i` up to `>` or `/>` into the caller-supplied `attrs` array, reusing
- * `seen` for duplicate detection and `pool` for Attr slot reuse. Returns the end offset, negated when self-closing.
+ * `seen` for duplicate detection on large attribute lists and `pool` for Attr slot reuse. Returns the end offset,
+ * negated when self-closing.
  */
-function readAttributes(svg: string, i: number, attrs: Attr[], seen: Set<string>, pool: Attr[]): number {
+function readAttributes(svg: string, i: number, len: number, attrs: Attr[], seen: Set<string>, pool: Attr[], name: [string]): number {
   attrs.length = 0;
-  seen.clear();
+  let useSet = false;
   for (;;) {
     const before = i;
     while (isSpaceCode(svg.charCodeAt(i))) i++;
@@ -387,10 +420,10 @@ function readAttributes(svg: string, i: number, attrs: Attr[], seen: Set<string>
     if (ch === 62) return i + 1;
     if (ch === 47 && svg.charCodeAt(i + 1) === 62) return -(i + 2);
     if (i === before) fail("an attribute that follows the name or a value with no space", i);
-    NAME.lastIndex = i;
-    const name = NAME.exec(svg);
-    if (name === null) fail("a character that starts no attribute name", i);
-    let j = i + name[0].length;
+    const nameEnd = scanName(svg, i, len, name);
+    if (nameEnd === -1) fail("a character that starts no attribute name", i);
+    const attrName = name[0];
+    let j = nameEnd;
     while (isSpaceCode(svg.charCodeAt(j))) j++;
     if (svg.charCodeAt(j) !== 61) fail(`the attribute ${shown(name[0])} has no value`, j);
     j++;
@@ -401,16 +434,33 @@ function readAttributes(svg: string, i: number, attrs: Attr[], seen: Set<string>
     if (close === -1) fail(`the value of ${shown(name[0])} has no end quote`, j);
     const raw = svg.slice(j + 1, close);
     if (raw.includes("<")) fail(`the value of ${shown(name[0])} holds a <`, j);
-    if (seen.has(name[0])) fail(`the attribute ${shown(name[0])} is given twice`, i);
-    seen.add(name[0]);
-    const value = raw.indexOf("&") === -1 ? raw : decode(raw, j + 1);
     const slotIndex = attrs.length;
+    let duplicate = false;
+    if (useSet) {
+      duplicate = seen.has(attrName);
+      if (!duplicate) seen.add(attrName);
+    } else {
+      for (let k = 0; k < slotIndex; k++) {
+        if (attrs[k]!.name === attrName) {
+          duplicate = true;
+          break;
+        }
+      }
+      if (!duplicate && slotIndex === 7) {
+        seen.clear();
+        for (let k = 0; k < slotIndex; k++) seen.add(attrs[k]!.name);
+        seen.add(attrName);
+        useSet = true;
+      }
+    }
+    if (duplicate) fail(`the attribute ${shown(name[0])} is given twice`, i);
+    const value = raw.indexOf("&") === -1 ? raw : decode(raw, j + 1);
     let slot = pool[slotIndex];
     if (slot === undefined) {
-      slot = { name: name[0], value, start: before, end: close + 1 };
+      slot = { name: attrName, value, start: before, end: close + 1 };
       pool.push(slot);
     } else {
-      slot.name = name[0];
+      slot.name = attrName;
       slot.value = value;
       slot.start = before;
       slot.end = close + 1;
@@ -489,6 +539,8 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
   const attrs: Attr[] = [];
   const attrPool: Attr[] = [];
   const attrSeen = new Set<string>();
+  const name: [string] = [""];
+  const attrNameBox: [string] = [""];
   const drops: Attr[] = [];
   const hasXlinkPrefix = svg.includes("xlink:");
   const hasUseElement = svg.includes("<use");
@@ -622,10 +674,9 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
       }
     }
     if (c1 === 47) {
-      NAME.lastIndex = lt + 2;
-      const name = NAME.exec(svg);
-      if (name === null) fail("an end tag with no name", lt);
-      let j = lt + 2 + name[0].length;
+      const endName = scanName(svg, lt + 2, len, name);
+      if (endName === -1) fail("an end tag with no name", lt);
+      let j = endName;
       while (isSpaceCode(svg.charCodeAt(j))) j++;
       if (svg.charCodeAt(j) !== 62) fail(`the end tag of ${shown(name[0])} has no >`, j);
       const open = stack.pop();
@@ -640,16 +691,15 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
       i = j + 1;
       continue;
     }
-    NAME.lastIndex = lt + 1;
-    const name = NAME.exec(svg);
-    if (name === null) fail("a < that starts no tag", lt);
+    const startNameEnd = scanName(svg, lt + 1, len, name);
+    if (startNameEnd === -1) fail("a < that starts no tag", lt);
     if (stack.length === 0 && rootSeen) fail("a second root element", lt);
     if (++elements > 1_000_000 || stack.length >= 65_536) {
       throw new RenderError("E_LIMIT", "SVG exceeds 1000000 elements or 65536 levels", { limit: "unregistered" });
     }
     const parent = stack[stack.length - 1];
     const html = parent !== undefined && (parent.html || parent.name === "foreignObject");
-    const packedEnd = readAttributes(svg, lt + 1 + name[0].length, attrs, attrSeen, attrPool);
+    const packedEnd = readAttributes(svg, startNameEnd, len, attrs, attrSeen, attrPool, attrNameBox);
     const selfClose = packedEnd < 0;
     const end = selfClose ? -packedEnd : packedEnd;
     if (stack.length === 0) {
