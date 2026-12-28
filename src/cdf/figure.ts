@@ -1,21 +1,18 @@
 import { RenderError } from "../errors.ts";
+import { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "../option-limits.ts";
 import type { TableFigure } from "../plot/table.ts";
 import { readCdf, type CdfFile, type CdfVariable } from "./records.ts";
 import { epoch16ToUnixMs, epochToUnixMs, tt2000ToUnixMs } from "./time.ts";
 import { readValues, valuesInRecord, type CdfValues } from "./values.ts";
 
+export { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "../option-limits.ts";
+
 /** The largest number of records of one variable in a figure. */
 export const MAX_CDF_PLOT_RECORDS = 100000;
 /** The largest number of traces in a figure. */
 export const MAX_CDF_TRACES = 16;
-/** The largest length of the option y. */
-export const CDF_Y_MAX = 1000;
-/** The largest length of the option x: the length of a name field. */
-export const CDF_X_MAX = 256;
 /** The largest length of the option title. */
 const TITLE_MAX = 200;
-/** The forms of a time variable on the horizontal axis. */
-export const CDF_TIMES = ["seconds", "date"] as const;
 /** The most variable names in the message of a render with no y. */
 const NAMES_SHOWN = 10;
 

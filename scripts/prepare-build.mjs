@@ -4,7 +4,7 @@
 //   2. Copies the resvg WASM binary into assets/.
 
 import { createRequire } from "node:module";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -97,6 +97,15 @@ async function main() {
   const packageDir = path.join(root, "node_modules", "three");
   for (const [packagePath, target] of THREE_FILES) {
     await writeFile(path.join(root, ASSETS_DIR, target), await readFile(path.join(packageDir, packagePath)));
+  }
+
+  // Copy the structure JSON Schema files into dist/structure/schemas/ so lazy STRUCTURE_SCHEMAS reads and subpath exports find them.
+  const schemaSrcDir = path.join(root, "src", "structure", "schemas");
+  const schemaOutDir = path.join(root, "dist", "structure", "schemas");
+  await mkdir(schemaOutDir, { recursive: true });
+  for (const name of await readdir(schemaSrcDir)) {
+    if (!name.endsWith(".schema.json")) continue;
+    await writeFile(path.join(schemaOutDir, name), await readFile(path.join(schemaSrcDir, name)));
   }
 }
 

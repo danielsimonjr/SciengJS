@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 465,
+    "totalSourceFiles": 466,
     "totalTestFiles": 500,
-    "testedCount": 348,
+    "testedCount": 349,
     "untestedCount": 117,
-    "coveragePercent": "74.8",
+    "coveragePercent": "74.9",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 465,
-      "testedActive": 348,
+      "activeFiles": 466,
+      "testedActive": 349,
       "activeUntested": 117,
       "excludedTotal": 0,
-      "percent": "74.8",
+      "percent": "74.9",
       "breakdown": {
         "active_untested": 117
       }
@@ -408,6 +408,7 @@
     "src/newick/draw.ts",
     "src/newick/reader.ts",
     "src/newick/render.ts",
+    "src/option-limits.ts",
     "src/options.ts",
     "src/outline/mesh.ts",
     "src/outline/model.ts",
@@ -2651,6 +2652,39 @@
       "test/unit/newick-corpus.test.ts",
       "test/unit/newick-draw.test.ts"
     ],
+    "src/option-limits.ts": [
+      "test/model/slice/fits/fits.test.ts",
+      "test/unit/array-budgets.test.ts",
+      "test/unit/cdf-figure.test.ts",
+      "test/unit/cdf-nasa.test.ts",
+      "test/unit/dicom.test.ts",
+      "test/unit/fits-image.test.ts",
+      "test/unit/fits-reader.test.ts",
+      "test/unit/fits-stretch.test.ts",
+      "test/unit/fits-table-backends.test.ts",
+      "test/unit/fits-table-corpus.test.ts",
+      "test/unit/fits-table-figure.test.ts",
+      "test/unit/fits-table.test.ts",
+      "test/unit/fits-tiles.test.ts",
+      "test/unit/geojson-backends.test.ts",
+      "test/unit/geojson-corpus.test.ts",
+      "test/unit/geojson-draw.test.ts",
+      "test/unit/geojson-gpx.test.ts",
+      "test/unit/geojson-map-types.test.ts",
+      "test/unit/geojson-project.test.ts",
+      "test/unit/geojson-reader.test.ts",
+      "test/unit/geojson-wkt.test.ts",
+      "test/unit/interchange-cdf.test.ts",
+      "test/unit/las.test.ts",
+      "test/unit/plot-table-corpus.test.ts",
+      "test/unit/plot-table.test.ts",
+      "test/unit/plot-touchstone-corpus.test.ts",
+      "test/unit/plot-touchstone.test.ts",
+      "test/unit/stage-bounds.test.ts",
+      "test/unit/vcd-corpus.test.ts",
+      "test/unit/vcd-reader.test.ts",
+      "test/unit/vcd-sample.test.ts"
+    ],
     "src/options.ts": [
       "test/fit/additional.test.ts",
       "test/fit/model.test.ts",
@@ -4294,6 +4328,7 @@
     "test/model/slice/fits/fits.test.ts": [
       "src/fits/render.ts",
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/model/reader.ts"
     ],
     "test/model/slice/gpx/gpx.test.ts": [
@@ -4368,6 +4403,7 @@
     "test/unit/array-budgets.test.ts": [
       "src/fits/image.ts",
       "src/mesh/las.ts",
+      "src/option-limits.ts",
       "src/mesh/read-ply.ts",
       "src/mesh/read-stl.ts",
       "src/mesh/read-glb.ts",
@@ -4563,6 +4599,7 @@
     ],
     "test/unit/cdf-figure.test.ts": [
       "src/cdf/figure.ts",
+      "src/option-limits.ts",
       "src/plot/reader.ts"
     ],
     "test/unit/cdf-nasa.test.ts": [
@@ -4572,6 +4609,7 @@
       "src/cdf/time.ts",
       "src/cdf/figure.ts",
       "src/cdf/structure.ts",
+      "src/option-limits.ts",
       "src/cdf/compression.ts",
       "src/cdf/legacy.ts"
     ],
@@ -4719,6 +4757,7 @@
     "test/unit/dicom.test.ts": [
       "src/check/stages.ts",
       "src/dicom/reader.ts",
+      "src/option-limits.ts",
       "src/structure/schemas.ts"
     ],
     "test/unit/dmn-backends.test.ts": [
@@ -4862,21 +4901,25 @@
     "test/unit/fits-image.test.ts": [
       "src/fits/image.ts",
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/fits/render.ts"
     ],
     "test/unit/fits-png.test.ts": [
       "src/fits/png.ts"
     ],
     "test/unit/fits-reader.test.ts": [
-      "src/fits/reader.ts"
+      "src/fits/reader.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/fits-stretch.test.ts": [
-      "src/fits/stretch.ts"
+      "src/fits/stretch.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/fits-table-backends.test.ts": [
       "src/core.ts",
       "src/fits/content.ts",
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/options.ts",
       "src/pairs.ts",
       "src/registry.ts",
@@ -4887,22 +4930,26 @@
       "src/core.ts",
       "src/fits/content.ts",
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/fits/table-figure.ts",
       "src/registry.ts"
     ],
     "test/unit/fits-table-figure.test.ts": [
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/fits/table-figure.ts",
       "src/plot/table.ts"
     ],
     "test/unit/fits-table.test.ts": [
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/fits/table.ts"
     ],
     "test/unit/fits-tiles.test.ts": [
       "src/check/stages.ts",
       "src/fits/image.ts",
       "src/fits/reader.ts",
+      "src/option-limits.ts",
       "src/fits/render.ts",
       "src/fits/rice.ts"
     ],
@@ -4953,6 +5000,7 @@
       "src/geojson/backend-pdf.ts",
       "src/geojson/backend-svg.ts",
       "src/geojson/reader.ts",
+      "src/option-limits.ts",
       "src/geojson/render.ts",
       "src/registry.ts",
       "src/structure/schemas.ts",
@@ -4961,17 +5009,20 @@
     "test/unit/geojson-corpus.test.ts": [
       "src/geojson/backend-json.ts",
       "src/geojson/reader.ts",
+      "src/option-limits.ts",
       "src/geojson/render.ts"
     ],
     "test/unit/geojson-draw.test.ts": [
       "src/geojson/draw.ts",
       "src/geojson/reader.ts",
+      "src/option-limits.ts",
       "src/geojson/render.ts",
       "src/svg/safe.ts"
     ],
     "test/unit/geojson-gpx.test.ts": [
       "src/geojson/gpx.ts",
       "src/geojson/reader.ts",
+      "src/option-limits.ts",
       "src/xml/strict.ts"
     ],
     "test/unit/geojson-map-types.test.ts": [
@@ -4981,6 +5032,7 @@
       "src/geojson/backend-pdf.ts",
       "src/geojson/backend-svg.ts",
       "src/geojson/reader.ts",
+      "src/option-limits.ts",
       "src/geojson/render.ts",
       "src/geojson/source.ts",
       "src/options.ts",
@@ -4990,13 +5042,16 @@
       "src/worker/protocol.ts"
     ],
     "test/unit/geojson-project.test.ts": [
-      "src/geojson/project.ts"
+      "src/geojson/project.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/geojson-reader.test.ts": [
-      "src/geojson/reader.ts"
+      "src/geojson/reader.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/geojson-wkt.test.ts": [
       "src/geojson/reader.ts",
+      "src/option-limits.ts",
       "src/geojson/wkt.ts",
       "src/scan-work.ts"
     ],
@@ -5158,6 +5213,7 @@
     "test/unit/interchange-cdf.test.ts": [
       "src/cdf/plot-input.ts",
       "src/plot/table.ts",
+      "src/option-limits.ts",
       "src/worker/protocol.ts"
     ],
     "test/unit/interchange-documents.test.ts": [
@@ -5251,6 +5307,7 @@
       "src/check/stages.ts",
       "src/core.ts",
       "src/mesh/las.ts",
+      "src/option-limits.ts",
       "src/registry.ts",
       "src/structure/schemas.ts"
     ],
@@ -6329,7 +6386,8 @@
     ],
     "test/unit/plot-table-corpus.test.ts": [
       "src/plot/plotter.ts",
-      "src/plot/table.ts"
+      "src/plot/table.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/plot-table-render.test.ts": [
       "src/core.ts",
@@ -6339,6 +6397,7 @@
     ],
     "test/unit/plot-table.test.ts": [
       "src/plot/table.ts",
+      "src/option-limits.ts",
       "src/plot/plotter.ts",
       "src/plot/reader.ts"
     ],
@@ -6348,7 +6407,8 @@
     ],
     "test/unit/plot-touchstone-corpus.test.ts": [
       "src/plot/plotter.ts",
-      "src/plot/touchstone.ts"
+      "src/plot/touchstone.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/plot-touchstone-render.test.ts": [
       "src/check/stages.ts",
@@ -6358,7 +6418,8 @@
       "src/registry.ts"
     ],
     "test/unit/plot-touchstone.test.ts": [
-      "src/plot/touchstone.ts"
+      "src/plot/touchstone.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/ply-schema.test.ts": [
       "src/core.ts",
@@ -6523,6 +6584,7 @@
     "test/unit/stage-bounds.test.ts": [
       "src/check/stages.ts",
       "src/vcd/reader.ts",
+      "src/option-limits.ts",
       "src/wavedrom/reader.ts",
       "src/graph/image.ts"
     ],
@@ -6838,15 +6900,18 @@
     ],
     "test/unit/vcd-corpus.test.ts": [
       "src/vcd/reader.ts",
+      "src/option-limits.ts",
       "src/vcd/render.ts",
       "src/vcd/sample.ts"
     ],
     "test/unit/vcd-reader.test.ts": [
       "src/scan-work.ts",
-      "src/vcd/reader.ts"
+      "src/vcd/reader.ts",
+      "src/option-limits.ts"
     ],
     "test/unit/vcd-sample.test.ts": [
       "src/vcd/reader.ts",
+      "src/option-limits.ts",
       "src/vcd/sample.ts",
       "src/wavedrom/reader.ts"
     ],

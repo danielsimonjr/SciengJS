@@ -440,7 +440,7 @@ async function dispatch(
 
   settings.timeoutMs = remainingMs;
   // The service of the parent gives the worker the extra bundles of its source. It ends with the render, whatever the result.
-  const service = entry.serve?.(settings);
+  const service = await entry.serve?.(settings);
   if (service !== undefined) settings.texBundles = service.port;
   const job = {
     moduleUrl: entry.moduleUrl,

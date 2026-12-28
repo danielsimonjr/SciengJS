@@ -5,6 +5,9 @@
  */
 import { RenderError, stageError, type ErrorLimit } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
+import { MAX_PROPERTY_NAME_CHARS } from "../option-limits.ts";
+
+export { MAX_PROPERTY_NAME_CHARS } from "../option-limits.ts";
 
 /** The most features of a source. */
 export const MAX_FEATURES = 5000;
@@ -14,8 +17,6 @@ export const MAX_POSITIONS = 100000;
 export const MAX_LINE_POSITIONS = 20000;
 /** The deepest nesting of GeometryCollection objects, in levels. */
 export const MAX_COLLECTION_NESTING = 8;
-/** The most characters of one property name of a feature, in UTF-16 code units. */
-export const MAX_PROPERTY_NAME_CHARS = 256;
 
 /** The seven geometry types of RFC 7946. */
 export const GEOMETRY_TYPES = ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"] as const;

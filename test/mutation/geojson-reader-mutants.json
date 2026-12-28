@@ -34,7 +34,7 @@
     },
     {
       "id": "gr-5",
-      "file": "src/geojson/reader.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-reader.test.ts",
       "original": "export const MAX_PROPERTY_NAME_CHARS = 256;",
       "replacement": "export const MAX_PROPERTY_NAME_CHARS = 257;",

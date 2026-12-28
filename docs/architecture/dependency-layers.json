@@ -469,6 +469,55 @@
           "MAX_NESTING"
         ]
       },
+      "src/option-limits.ts": {
+        "description": "Shared scalar and enum limits referenced by `src/options.ts` and re-exported by their owning stages.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "TABLE_TYPES",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS",
+          "MIN_MAP_SIDE",
+          "MAX_MAP_SIDE",
+          "MAX_PROPERTY_NAME_CHARS",
+          "MAX_VCD_SIGNALS",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_UNITS",
+          "STRETCHES",
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "MAX_FRAMES",
+          "CDF_Y_MAX",
+          "CDF_X_MAX",
+          "CDF_TIMES"
+        ],
+        "constants": [
+          "TABLE_TYPES",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS",
+          "MIN_MAP_SIDE",
+          "MAX_MAP_SIDE",
+          "MAX_PROPERTY_NAME_CHARS",
+          "MAX_VCD_SIGNALS",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_UNITS",
+          "STRETCHES",
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "MAX_FRAMES",
+          "CDF_Y_MAX",
+          "CDF_X_MAX",
+          "CDF_TIMES"
+        ]
+      },
       "src/options.ts": {
         "description": "The options of the image outputs of an SD file. The backend has the rules that span two of them. The three bounds",
         "externalDependencies": [],
@@ -511,72 +560,27 @@
             ]
           },
           {
-            "file": "./plot/table.ts",
-            "imports": [
-              "TABLE_TYPES"
-            ]
-          },
-          {
-            "file": "./plot/touchstone.ts",
-            "imports": [
-              "MAX_TOUCHSTONE_PORTS",
-              "TOUCHSTONE_PARAMS_MAX",
-              "TOUCHSTONE_VIEWS"
-            ]
-          },
-          {
-            "file": "./geojson/project.ts",
-            "imports": [
-              "MAX_MAP_SIDE",
-              "MIN_MAP_SIDE"
-            ]
-          },
-          {
-            "file": "./geojson/reader.ts",
-            "imports": [
-              "MAX_PROPERTY_NAME_CHARS"
-            ]
-          },
-          {
-            "file": "./vcd/reader.ts",
-            "imports": [
-              "DEFAULT_VCD_CELLS",
-              "DEFAULT_VCD_SIGNALS",
-              "MAX_VCD_SIGNALS",
-              "MAX_VCD_SIGNALS_CHARS"
-            ]
-          },
-          {
-            "file": "./fits/reader.ts",
-            "imports": [
-              "MAX_UNITS"
-            ]
-          },
-          {
-            "file": "./fits/stretch.ts",
-            "imports": [
-              "STRETCHES"
-            ]
-          },
-          {
-            "file": "./mesh/las.ts",
-            "imports": [
-              "LAS_COLORS",
-              "LAS_LIMIT"
-            ]
-          },
-          {
-            "file": "./dicom/reader.ts",
-            "imports": [
-              "MAX_FRAMES"
-            ]
-          },
-          {
-            "file": "./cdf/figure.ts",
+            "file": "./option-limits.ts",
             "imports": [
               "CDF_TIMES",
               "CDF_X_MAX",
-              "CDF_Y_MAX"
+              "CDF_Y_MAX",
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "LAS_COLORS",
+              "LAS_LIMIT",
+              "MAX_FRAMES",
+              "MAX_MAP_SIDE",
+              "MAX_PROPERTY_NAME_CHARS",
+              "MAX_TOUCHSTONE_PORTS",
+              "MAX_UNITS",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS",
+              "MIN_MAP_SIDE",
+              "STRETCHES",
+              "TABLE_TYPES",
+              "TOUCHSTONE_PARAMS_MAX",
+              "TOUCHSTONE_VIEWS"
             ]
           },
           {
@@ -721,10 +725,15 @@
           {
             "file": "./tex/bundles.ts",
             "imports": [
-              "serveBundles",
-              "texCoreFiles",
               "BundleService",
               "BundleSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./tex/bundles.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -2564,6 +2573,14 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "CDF_TIMES",
+              "CDF_X_MAX",
+              "CDF_Y_MAX"
+            ]
+          },
+          {
             "file": "../plot/table.ts",
             "imports": [
               "TableFigure"
@@ -2593,17 +2610,31 @@
               "valuesInRecord",
               "CdfValues"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "CDF_TIMES",
+              "CDF_X_MAX",
+              "CDF_Y_MAX"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "CDF_TIMES",
+          "CDF_X_MAX",
+          "CDF_Y_MAX",
           "MAX_CDF_PLOT_RECORDS",
           "MAX_CDF_TRACES",
-          "CDF_Y_MAX",
-          "CDF_X_MAX",
-          "CDF_TIMES",
           "cdfToFigure",
           "cdfPlotFigure"
+        ],
+        "reExported": [
+          "CDF_TIMES",
+          "CDF_X_MAX",
+          "CDF_Y_MAX"
         ],
         "interfaces": [
           "CdfPlotOptions"
@@ -2614,10 +2645,7 @@
         ],
         "constants": [
           "MAX_CDF_PLOT_RECORDS",
-          "MAX_CDF_TRACES",
-          "CDF_Y_MAX",
-          "CDF_X_MAX",
-          "CDF_TIMES"
+          "MAX_CDF_TRACES"
         ]
       },
       "src/cdf/index.ts": {
@@ -4652,11 +4680,24 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_FRAMES"
+            ]
+          },
+          {
             "file": "../structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
               "DicomStructure"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_FRAMES"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -4665,15 +4706,15 @@
           "readDicom",
           "imagePixels"
         ],
+        "reExported": [
+          "MAX_FRAMES"
+        ],
         "interfaces": [
           "DicomImage"
         ],
         "functions": [
           "readDicom",
           "imagePixels"
-        ],
-        "constants": [
-          "MAX_FRAMES"
         ]
       }
     },
@@ -6777,6 +6818,12 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_UNITS"
+            ]
+          },
+          {
             "file": "./cards.ts",
             "imports": [
               "CARD_CHARS",
@@ -6785,16 +6832,26 @@
               "FitsCard",
               "ReadCard"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_UNITS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "BLOCK_BYTES",
           "MAX_UNITS",
+          "BLOCK_BYTES",
           "MAX_AXES",
           "BITPIX_VALUES",
           "findCard",
           "readFits"
+        ],
+        "reExported": [
+          "MAX_UNITS"
         ],
         "interfaces": [
           "FitsUnit",
@@ -6806,7 +6863,6 @@
         ],
         "constants": [
           "BLOCK_BYTES",
-          "MAX_UNITS",
           "MAX_AXES",
           "BITPIX_VALUES"
         ]
@@ -6923,7 +6979,21 @@
         "description": "The percentile of sorted values, from 0 to 100. The rank is the percentile times the count less 1, divided by 100.",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "STRETCHES"
+            ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "STRETCHES"
+            ],
+            "reExport": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "STRETCHES",
@@ -6935,6 +7005,9 @@
           "stretchOf",
           "greyOf",
           "greyPixels"
+        ],
+        "reExported": [
+          "STRETCHES"
         ],
         "interfaces": [
           "Limits",
@@ -6948,7 +7021,6 @@
           "greyPixels"
         ],
         "constants": [
-          "STRETCHES",
           "LOG_FACTOR",
           "ASINH_FACTOR",
           "DEFAULT_PERCENTILE"
@@ -7770,13 +7842,21 @@
               "GeoBounds"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_MAP_SIDE",
+              "MIN_MAP_SIDE"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "MERCATOR_MAX_LAT",
-          "MIN_MAP_SIDE",
           "MAX_MAP_SIDE",
+          "MIN_MAP_SIDE",
+          "MERCATOR_MAX_LAT",
           "EARTH_RADIUS_KM",
           "KM_PER_UNIT",
           "mercatorY",
@@ -7791,6 +7871,10 @@
           "scaleBar",
           "ringCentroid",
           "lineMiddle"
+        ],
+        "reExported": [
+          "MAX_MAP_SIDE",
+          "MIN_MAP_SIDE"
         ],
         "interfaces": [
           "PageBox",
@@ -7812,8 +7896,6 @@
         ],
         "constants": [
           "MERCATOR_MAX_LAT",
-          "MIN_MAP_SIDE",
-          "MAX_MAP_SIDE",
           "EARTH_RADIUS_KM",
           "KM_PER_UNIT"
         ]
@@ -7837,17 +7919,33 @@
               "MAX_NESTING",
               "nestingError"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_PROPERTY_NAME_CHARS"
+            ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_PROPERTY_NAME_CHARS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "MAX_PROPERTY_NAME_CHARS",
           "MAX_FEATURES",
           "MAX_POSITIONS",
           "MAX_LINE_POSITIONS",
           "MAX_COLLECTION_NESTING",
-          "MAX_PROPERTY_NAME_CHARS",
           "GEOMETRY_TYPES",
           "readGeoJson"
+        ],
+        "reExported": [
+          "MAX_PROPERTY_NAME_CHARS"
         ],
         "interfaces": [
           "GeoShape",
@@ -7863,7 +7961,6 @@
           "MAX_POSITIONS",
           "MAX_LINE_POSITIONS",
           "MAX_COLLECTION_NESTING",
-          "MAX_PROPERTY_NAME_CHARS",
           "GEOMETRY_TYPES"
         ]
       },
@@ -15529,6 +15626,13 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ]
+          },
+          {
             "file": "../structure/types.ts",
             "imports": [
               "LasHeader"
@@ -15541,22 +15645,30 @@
               "CadMesh"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "LAS_LIMIT",
           "LAS_COLORS",
+          "LAS_LIMIT",
           "lasHeader",
           "lasPoints"
+        ],
+        "reExported": [
+          "LAS_COLORS",
+          "LAS_LIMIT"
         ],
         "functions": [
           "lasHeader",
           "lasPoints"
-        ],
-        "constants": [
-          "LAS_LIMIT",
-          "LAS_COLORS"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -21329,25 +21441,41 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "TABLE_TYPES"
+            ]
+          },
+          {
             "file": "./plotter.ts",
             "imports": [
               "defaultColor"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "TABLE_TYPES"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "TABLE_TYPES",
           "MAX_TABLE_ROWS",
           "MAX_TABLE_COLUMNS",
           "MAX_FIELD_CHARS",
           "MAX_BARS",
-          "TABLE_TYPES",
           "scanTable",
           "parseCell",
           "columnOf",
           "ySelectors",
           "barFigure",
           "tableToFigure"
+        ],
+        "reExported": [
+          "TABLE_TYPES"
         ],
         "interfaces": [
           "TableOptions",
@@ -21365,8 +21493,7 @@
           "MAX_TABLE_ROWS",
           "MAX_TABLE_COLUMNS",
           "MAX_FIELD_CHARS",
-          "MAX_BARS",
-          "TABLE_TYPES"
+          "MAX_BARS"
         ]
       },
       "src/plot/ticks.ts": {
@@ -21427,26 +21554,47 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_PORTS",
+              "TOUCHSTONE_VIEWS"
+            ]
+          },
+          {
             "file": "./table.ts",
             "imports": [
               "parseCell",
               "TableFigure"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_PORTS",
+              "TOUCHSTONE_PARAMS_MAX",
+              "TOUCHSTONE_VIEWS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "MAX_TOUCHSTONE_RECORDS",
-          "MAX_TOUCHSTONE_LINE_CHARS",
           "MAX_TOUCHSTONE_PORTS",
           "TOUCHSTONE_PARAMS_MAX",
           "TOUCHSTONE_VIEWS",
+          "MAX_TOUCHSTONE_RECORDS",
+          "MAX_TOUCHSTONE_LINE_CHARS",
           "magnitudeOf",
           "toDb",
           "toPhase",
           "toVswr",
           "readTouchstone",
           "touchstoneToFigure"
+        ],
+        "reExported": [
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS"
         ],
         "interfaces": [
           "TouchstoneOptions",
@@ -21462,10 +21610,7 @@
         ],
         "constants": [
           "MAX_TOUCHSTONE_RECORDS",
-          "MAX_TOUCHSTONE_LINE_CHARS",
-          "MAX_TOUCHSTONE_PORTS",
-          "TOUCHSTONE_PARAMS_MAX",
-          "TOUCHSTONE_VIEWS"
+          "MAX_TOUCHSTONE_LINE_CHARS"
         ]
       }
     },
@@ -21967,7 +22112,14 @@
       "src/structure/schemas.ts": {
         "description": "The JSON Schema (draft 2020-12) for each JSON output. PLY uses the input type as its key. Other outputs give a field `sc",
         "externalDependencies": [],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -23966,25 +24118,49 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS"
+            ]
+          },
+          {
             "file": "../scan-work.ts",
             "imports": [
               "countRead"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS",
           "MAX_VCD_SCOPE_DEPTH",
           "MAX_VCD_DECLARATIONS",
           "MAX_VCD_WORD_CHARS",
-          "MAX_VCD_SIGNALS",
           "MAX_VCD_VECTOR_BITS",
           "MAX_VCD_CELLS",
           "MAX_VCD_CHANGES",
-          "DEFAULT_VCD_SIGNALS",
-          "DEFAULT_VCD_CELLS",
-          "MAX_VCD_SIGNALS_CHARS",
           "readVcd"
+        ],
+        "reExported": [
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS"
         ],
         "interfaces": [
           "VcdOptions",
@@ -24002,13 +24178,9 @@
           "MAX_VCD_SCOPE_DEPTH",
           "MAX_VCD_DECLARATIONS",
           "MAX_VCD_WORD_CHARS",
-          "MAX_VCD_SIGNALS",
           "MAX_VCD_VECTOR_BITS",
           "MAX_VCD_CELLS",
-          "MAX_VCD_CHANGES",
-          "DEFAULT_VCD_SIGNALS",
-          "DEFAULT_VCD_CELLS",
-          "MAX_VCD_SIGNALS_CHARS"
+          "MAX_VCD_CHANGES"
         ]
       },
       "src/vcd/render.ts": {
@@ -24692,19 +24864,6 @@
             ]
           },
           {
-            "file": "../browser/profile.ts",
-            "imports": [
-              "setProfileRoot"
-            ]
-          },
-          {
-            "file": "../browser/launcher.ts",
-            "imports": [
-              "parentLauncher",
-              "setBrowserLauncher"
-            ]
-          },
-          {
             "file": "../nesting.ts",
             "imports": [
               "stackOverflowError"
@@ -24721,6 +24880,18 @@
             "imports": [
               "installWasmLimit",
               "WasmLimit"
+            ]
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../browser/launcher.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -25925,17 +26096,15 @@
       },
       {
         "members": [
-          "src/geojson/project.ts",
           "src/interchange/pairs.ts",
-          "src/mesh/las.ts",
-          "src/mesh/read.ts",
           "src/options.ts",
           "src/types.ts"
         ],
         "cycle": [
-          "src/geojson/project.ts",
+          "src/interchange/pairs.ts",
+          "src/types.ts",
           "src/options.ts",
-          "src/geojson/project.ts"
+          "src/interchange/pairs.ts"
         ]
       },
       {
@@ -25975,6 +26144,7 @@
         "src/errors.ts",
         "src/limits.ts",
         "src/nesting.ts",
+        "src/option-limits.ts",
         "src/options.ts",
         "src/pairs.ts",
         "src/range.ts",

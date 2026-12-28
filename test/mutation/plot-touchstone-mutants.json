@@ -266,7 +266,7 @@
     },
     {
       "id": "ts-34",
-      "file": "src/plot/touchstone.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/plot-touchstone.test.ts",
       "original": "export const MAX_TOUCHSTONE_PORTS = 4;",
       "replacement": "export const MAX_TOUCHSTONE_PORTS = 5;",

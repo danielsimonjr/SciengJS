@@ -10,9 +10,9 @@
 - **Dormant files**: 19
   - **Orphaned (reachable from nothing)**: 19
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 142
+- **Potentially unused exports**: 136
   - **Unreferenced anywhere**: 9
-  - **Referenced in their own module**: 133
+  - **Referenced in their own module**: 127
   - **Not classified**: 0
 
 ## Caveats
@@ -108,10 +108,8 @@ No other file imports these names, but their own module uses them.
 - `src/bpmn/di.ts`: `DC_NAMESPACE`, `DI_NAMESPACE`, `DiagramInput`
 - `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `ImageOptions`, `PngOptions`
-- `src/browser/launcher.ts`: `BrowserLauncher`, `LaunchRequest`, `RecordCheck`, `spawnHere`
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/processes.ts`: `ProcStat`
-- `src/browser/profile.ts`: `UnreadableRecord`
 - `src/cdf/compression.ts`: `MAX_EXPANDED_BYTES`
 - `src/check/stages.ts`: `CheckLimits`
 - `src/chem/draw.ts`: `ChemCanvas`
@@ -180,7 +178,6 @@ No other file imports these names, but their own module uses them.
 - `src/structure/types.ts`: `PlotRecord`
 - `src/structure/write.ts`: `StructureOutput`
 - `src/sysml/backend-pdf.ts`: `render`
-- `src/tex/bundles.ts`: `BundleFiles`
 - `src/tex/fontmap.ts`: `MapEntry`
 - `src/tex/stage.ts`: `LoadedCore`
 - `src/vcd/backend-png.ts`: `render`

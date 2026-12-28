@@ -1,17 +1,14 @@
 import { addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
+import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_VIEWS } from "../option-limits.ts";
 import { parseCell, type TableFigure } from "./table.ts";
+
+export { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "../option-limits.ts";
 
 /** The largest count of data records of a Touchstone file. */
 export const MAX_TOUCHSTONE_RECORDS = 100000;
 /** The largest length of one line of a Touchstone file, in UTF-16 code units. */
 export const MAX_TOUCHSTONE_LINE_CHARS = 4096;
-/** The largest port count of a Touchstone file. */
-export const MAX_TOUCHSTONE_PORTS = 4;
-/** The longest value of the option `params`, in characters. */
-export const TOUCHSTONE_PARAMS_MAX = 200;
-/** The views of a Touchstone figure. */
-export const TOUCHSTONE_VIEWS = ["db", "phase", "vswr"] as const;
 
 /** The number format of a Touchstone file: magnitude and angle, dB and angle, or real part and imaginary part. */
 export type TouchstoneFormat = "MA" | "DB" | "RI";

@@ -1,5 +1,8 @@
 import { RenderError } from "../errors.ts";
+import { TABLE_TYPES } from "../option-limits.ts";
 import { defaultColor } from "./plotter.ts";
+
+export { TABLE_TYPES } from "../option-limits.ts";
 
 /** The largest count of data records of a table. */
 export const MAX_TABLE_ROWS = 100000;
@@ -9,8 +12,6 @@ export const MAX_TABLE_COLUMNS = 256;
 export const MAX_FIELD_CHARS = 1024;
 /** The largest count of bars of a bar figure. */
 export const MAX_BARS = 5000;
-/** The trace types of a table figure. */
-export const TABLE_TYPES = ["line", "scatter", "bar"] as const;
 
 /** The options of a table figure. `x` and `y` select columns by name, or by number from 1. */
 export interface TableOptions {

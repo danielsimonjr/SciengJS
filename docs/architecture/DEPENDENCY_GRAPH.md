@@ -74,7 +74,7 @@ This document provides a comprehensive dependency graph of all files, components
 
 The codebase is organized into the following modules:
 
-- **root**: 17 files
+- **root**: 18 files
 - **bpmn**: 9 files
 - **browser**: 16 files
 - **cdf**: 11 files
@@ -273,6 +273,21 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/option-limits.ts` - Shared scalar and enum limits referenced by `src/options.ts` and re-exported by their owning stages.
+
+**Exports:**
+- Constants:
+
+  ```text
+  TABLE_TYPES, MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS, MIN_MAP_SIDE,
+  MAX_MAP_SIDE, MAX_PROPERTY_NAME_CHARS, MAX_VCD_SIGNALS, DEFAULT_VCD_SIGNALS, DEFAULT_VCD_CELLS,
+  MAX_VCD_SIGNALS_CHARS, MAX_UNITS, STRETCHES, LAS_LIMIT, LAS_COLORS, MAX_FRAMES, CDF_Y_MAX,
+  CDF_X_MAX, CDF_TIMES
+  ```
+
+
+---
+
 ### `src/options.ts` - The options of the image outputs of an SD file. The backend has the rules that span two of them. The three bounds
 
 **Internal Dependencies:**
@@ -283,16 +298,7 @@ The codebase is organized into the following modules:
 | `./errors.ts` | `RenderError` | Import |
 | `./range.ts` | `describeNumber, inRange, NumberRange` | Import |
 | `./network/options.ts` | `LABEL_OPTION_MAX, NETWORK_LAYOUTS, RANK_DIRECTIONS` | Import |
-| `./plot/table.ts` | `TABLE_TYPES` | Import |
-| `./plot/touchstone.ts` | `MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS` | Import |
-| `./geojson/project.ts` | `MAX_MAP_SIDE, MIN_MAP_SIDE` | Import |
-| `./geojson/reader.ts` | `MAX_PROPERTY_NAME_CHARS` | Import |
-| `./vcd/reader.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS` | Import |
-| `./fits/reader.ts` | `MAX_UNITS` | Import |
-| `./fits/stretch.ts` | `STRETCHES` | Import |
-| `./mesh/las.ts` | `LAS_COLORS, LAS_LIMIT` | Import |
-| `./dicom/reader.ts` | `MAX_FRAMES` | Import |
-| `./cdf/figure.ts` | `CDF_TIMES, CDF_X_MAX, CDF_Y_MAX` | Import |
+| `./option-limits.ts` | `CDF_TIMES, CDF_X_MAX, CDF_Y_MAX, DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, LAS_COLORS, LAS_LIMIT, MAX_FRAMES, MAX_MAP_SIDE, MAX_PROPERTY_NAME_CHARS, MAX_TOUCHSTONE_PORTS, MAX_UNITS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS, MIN_MAP_SIDE, STRETCHES, TABLE_TYPES, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS` | Import |
 | `./types.ts` | `RenderOptions` | Import (type-only) |
 
 **Exports:**
@@ -346,7 +352,8 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./interchange/pairs.ts` | `sourceEntries` | Import |
-| `./tex/bundles.ts` | `serveBundles, texCoreFiles, BundleService, BundleSettings` | Import |
+| `./tex/bundles.ts` | `BundleService, BundleSettings` | Import (type-only) |
+| `./tex/bundles.ts` | `*` | Import |
 
 **Exports:**
 - Interfaces: `BackendEntry`
@@ -955,15 +962,18 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../option-limits.ts` | `CDF_TIMES, CDF_X_MAX, CDF_Y_MAX` | Import |
 | `../plot/table.ts` | `TableFigure` | Import (type-only) |
 | `./records.ts` | `readCdf, CdfFile, CdfVariable` | Import |
 | `./time.ts` | `epoch16ToUnixMs, epochToUnixMs, tt2000ToUnixMs` | Import |
 | `./values.ts` | `readValues, valuesInRecord, CdfValues` | Import |
+| `../option-limits.ts` | `CDF_TIMES, CDF_X_MAX, CDF_Y_MAX` | Re-export |
 
 **Exports:**
 - Interfaces: `CdfPlotOptions`
 - Functions: `cdfToFigure`, `cdfPlotFigure`
-- Constants: `MAX_CDF_PLOT_RECORDS`, `MAX_CDF_TRACES`, `CDF_Y_MAX`, `CDF_X_MAX`, `CDF_TIMES`
+- Constants: `MAX_CDF_PLOT_RECORDS`, `MAX_CDF_TRACES`
+- Re-exports: `CDF_TIMES`, `CDF_X_MAX`, `CDF_Y_MAX`
 
 ---
 
@@ -1559,12 +1569,14 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../option-limits.ts` | `MAX_FRAMES` | Import |
 | `../structure/types.ts` | `STRUCTURE_VERSION, DicomStructure` | Import |
+| `../option-limits.ts` | `MAX_FRAMES` | Re-export |
 
 **Exports:**
 - Interfaces: `DicomImage`
 - Functions: `readDicom`, `imagePixels`
-- Constants: `MAX_FRAMES`
+- Re-exports: `MAX_FRAMES`
 
 ---
 
@@ -2163,13 +2175,16 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../option-limits.ts` | `MAX_UNITS` | Import |
 | `./cards.ts` | `CARD_CHARS, continueString, readCard, FitsCard, ReadCard` | Import |
+| `../option-limits.ts` | `MAX_UNITS` | Re-export |
 
 **Exports:**
 - Interfaces: `FitsUnit`, `FitsFile`
 - Types: `FitsKind`
 - Functions: `findCard`, `readFits`
-- Constants: `BLOCK_BYTES`, `MAX_UNITS`, `MAX_AXES`, `BITPIX_VALUES`
+- Constants: `BLOCK_BYTES`, `MAX_AXES`, `BITPIX_VALUES`
+- Re-exports: `MAX_UNITS`
 
 ---
 
@@ -2218,11 +2233,18 @@ The codebase is organized into the following modules:
 
 ### `src/fits/stretch.ts` - The percentile of sorted values, from 0 to 100. The rank is the percentile times the count less 1, divided by 100.
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../option-limits.ts` | `STRETCHES` | Import |
+| `../option-limits.ts` | `STRETCHES` | Re-export |
+
 **Exports:**
 - Interfaces: `Limits`, `LimitOptions`
 - Types: `Stretch`
 - Functions: `percentileOf`, `limitsOf`, `stretchOf`, `greyOf`, `greyPixels`
-- Constants: `STRETCHES`, `LOG_FACTOR`, `ASINH_FACTOR`, `DEFAULT_PERCENTILE`
+- Constants: `LOG_FACTOR`, `ASINH_FACTOR`, `DEFAULT_PERCENTILE`
+- Re-exports: `STRETCHES`
 
 ---
 
@@ -2453,6 +2475,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../options.ts` | `GEOJSON_PROJECTIONS` | Import (type-only) |
 | `./reader.ts` | `GeoBounds` | Import (type-only) |
+| `../option-limits.ts` | `MAX_MAP_SIDE, MIN_MAP_SIDE` | Re-export |
 
 **Exports:**
 - Interfaces: `PageBox`, `MapFit`
@@ -2464,7 +2487,8 @@ The codebase is organized into the following modules:
   roundLength, scaleBar, ringCentroid, lineMiddle
   ```
 
-- Constants: `MERCATOR_MAX_LAT`, `MIN_MAP_SIDE`, `MAX_MAP_SIDE`, `EARTH_RADIUS_KM`, `KM_PER_UNIT`
+- Constants: `MERCATOR_MAX_LAT`, `EARTH_RADIUS_KM`, `KM_PER_UNIT`
+- Re-exports: `MAX_MAP_SIDE`, `MIN_MAP_SIDE`
 
 ---
 
@@ -2475,12 +2499,15 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError, stageError, ErrorLimit` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
+| `../option-limits.ts` | `MAX_PROPERTY_NAME_CHARS` | Import |
+| `../option-limits.ts` | `MAX_PROPERTY_NAME_CHARS` | Re-export |
 
 **Exports:**
 - Interfaces: `GeoShape`, `GeoFeature`, `GeoBounds`, `GeoData`
 - Types: `GeometryType`
 - Functions: `readGeoJson`
-- Constants: `MAX_FEATURES`, `MAX_POSITIONS`, `MAX_LINE_POSITIONS`, `MAX_COLLECTION_NESTING`, `MAX_PROPERTY_NAME_CHARS`, `GEOMETRY_TYPES`
+- Constants: `MAX_FEATURES`, `MAX_POSITIONS`, `MAX_LINE_POSITIONS`, `MAX_COLLECTION_NESTING`, `GEOMETRY_TYPES`
+- Re-exports: `MAX_PROPERTY_NAME_CHARS`
 
 ---
 
@@ -4847,12 +4874,14 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../option-limits.ts` | `LAS_COLORS, LAS_LIMIT` | Import |
 | `../structure/types.ts` | `LasHeader` | Import (type-only) |
 | `./read.ts` | `CadMesh` | Import (type-only) |
+| `../option-limits.ts` | `LAS_COLORS, LAS_LIMIT` | Re-export |
 
 **Exports:**
 - Functions: `lasHeader`, `lasPoints`
-- Constants: `LAS_LIMIT`, `LAS_COLORS`
+- Re-exports: `LAS_COLORS`, `LAS_LIMIT`
 
 ---
 
@@ -6711,12 +6740,15 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
+| `../option-limits.ts` | `TABLE_TYPES` | Import |
 | `./plotter.ts` | `defaultColor` | Import |
+| `../option-limits.ts` | `TABLE_TYPES` | Re-export |
 
 **Exports:**
 - Interfaces: `TableOptions`, `TableFigure`
 - Functions: `scanTable`, `parseCell`, `columnOf`, `ySelectors`, `barFigure`, `tableToFigure`
-- Constants: `MAX_TABLE_ROWS`, `MAX_TABLE_COLUMNS`, `MAX_FIELD_CHARS`, `MAX_BARS`, `TABLE_TYPES`
+- Constants: `MAX_TABLE_ROWS`, `MAX_TABLE_COLUMNS`, `MAX_FIELD_CHARS`, `MAX_BARS`
+- Re-exports: `TABLE_TYPES`
 
 ---
 
@@ -6741,13 +6773,16 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../diagnostics.ts` | `addWarning` | Import |
 | `../errors.ts` | `RenderError` | Import |
+| `../option-limits.ts` | `MAX_TOUCHSTONE_PORTS, TOUCHSTONE_VIEWS` | Import |
 | `./table.ts` | `parseCell, TableFigure` | Import |
+| `../option-limits.ts` | `MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS` | Re-export |
 
 **Exports:**
 - Interfaces: `TouchstoneOptions`, `TouchstoneData`
 - Types: `TouchstoneFormat`, `TouchstoneUnit`, `TouchstoneParameter`, `TouchstoneView`
 - Functions: `magnitudeOf`, `toDb`, `toPhase`, `toVswr`, `readTouchstone`, `touchstoneToFigure`
-- Constants: `MAX_TOUCHSTONE_RECORDS`, `MAX_TOUCHSTONE_LINE_CHARS`, `MAX_TOUCHSTONE_PORTS`, `TOUCHSTONE_PARAMS_MAX`, `TOUCHSTONE_VIEWS`
+- Constants: `MAX_TOUCHSTONE_RECORDS`, `MAX_TOUCHSTONE_LINE_CHARS`
+- Re-exports: `MAX_TOUCHSTONE_PORTS`, `TOUCHSTONE_PARAMS_MAX`, `TOUCHSTONE_VIEWS`
 
 ---
 
@@ -6937,6 +6972,11 @@ The codebase is organized into the following modules:
 ## Structure Dependencies
 
 ### `src/structure/schemas.ts` - The JSON Schema (draft 2020-12) for each JSON output. PLY uses the input type as its key. Other outputs give a field `sc
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `fs` | `readFileSync` |
 
 **Exports:**
 - Constants: `STRUCTURE_SCHEMAS`
@@ -7575,18 +7615,15 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../diagnostics.ts` | `WarningKinds` | Import |
 | `../errors.ts` | `inputError, RenderError, stageError` | Import |
+| `../option-limits.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS` | Import |
 | `../scan-work.ts` | `countRead` | Import |
+| `../option-limits.ts` | `DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS` | Re-export |
 
 **Exports:**
 - Interfaces: `VcdOptions`, `VcdTimescale`, `VcdScope`, `VcdVariable`, `VcdSignal`, `VcdWindow`, `VcdDump`
 - Functions: `readVcd`
-- Constants:
-
-  ```text
-  MAX_VCD_SCOPE_DEPTH, MAX_VCD_DECLARATIONS, MAX_VCD_WORD_CHARS, MAX_VCD_SIGNALS, MAX_VCD_VECTOR_BITS,
-  MAX_VCD_CELLS, MAX_VCD_CHANGES, DEFAULT_VCD_SIGNALS, DEFAULT_VCD_CELLS, MAX_VCD_SIGNALS_CHARS
-  ```
-
+- Constants: `MAX_VCD_SCOPE_DEPTH`, `MAX_VCD_DECLARATIONS`, `MAX_VCD_WORD_CHARS`, `MAX_VCD_VECTOR_BITS`, `MAX_VCD_CELLS`, `MAX_VCD_CHANGES`
+- Re-exports: `DEFAULT_VCD_CELLS`, `DEFAULT_VCD_SIGNALS`, `MAX_VCD_SIGNALS`, `MAX_VCD_SIGNALS_CHARS`
 
 ---
 
@@ -7804,11 +7841,11 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
 | `./protocol.ts` | `BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
 | `../diagnostics.ts` | `cappedDiagnostics, cappedWarnings` | Import |
-| `../browser/profile.ts` | `setProfileRoot` | Import |
-| `../browser/launcher.ts` | `parentLauncher, setBrowserLauncher` | Import |
 | `../nesting.ts` | `stackOverflowError` | Import |
 | `./thrown.ts` | `describeThrown` | Import |
 | `./wasm-limit.ts` | `installWasmLimit, WasmLimit` | Import |
+| `../browser/profile.ts` | `*` | Import |
+| `../browser/launcher.ts` | `*` | Import |
 
 ---
 
@@ -8257,7 +8294,6 @@ The codebase is organized into the following modules:
 | `src/check/stages` | 51 files | 2 files |
 | `src/diagnostics` | 1 file | 32 files |
 | `src/mermaid/browser` | 6 files | 27 files |
-| `src/options` | 16 files | 16 files |
 | `src/browser/backend-svg-image` | 28 files | 2 files |
 | `src/mesh/backend-glb` | 14 files | 16 files |
 | `src/structure/types` | 2 files | 28 files |
@@ -8270,6 +8306,7 @@ The codebase is organized into the following modules:
 | `src/limits` | 1 file | 23 files |
 | `src/graph/dot` | 7 files | 16 files |
 | `src/mesh/index` | 23 files | 0 files |
+| `src/options` | 7 files | 16 files |
 | `src/types` | 3 files | 18 files |
 | `src/xml/strict` | 3 files | 18 files |
 | `src/mermaid/common` | 4 files | 13 files |
@@ -8288,8 +8325,8 @@ The codebase is organized into the following modules:
 | `src/mesh/backend-pdf3d` | 13 files | 1 file |
 | `src/scan-work` | 0 files | 14 files |
 | `src/dmn/model` | 4 files | 9 files |
-| `src/fits/reader` | 2 files | 11 files |
-| `src/geojson/reader` | 2 files | 11 files |
+| `src/fits/reader` | 3 files | 10 files |
+| `src/geojson/reader` | 3 files | 10 files |
 
 ---
 
@@ -8299,7 +8336,7 @@ The codebase is organized into the following modules:
 **8 cyclic components detected** (strongly connected components of the import graph):
 
 - **Runtime components**: 0 (0 files; require attention)
-- **Type-only components**: 8 (22 files; a type-only import closes each cycle)
+- **Type-only components**: 8 (19 files; a type-only import closes each cycle)
 
 ### Type-Only Cyclic Components
 
@@ -8315,8 +8352,8 @@ Each component needs a type-only import to close its cycle. Type imports are era
   - Members (2): `src/errors.ts`, `src/limits.ts`
 - src/fits/image.ts -> src/fits/tiles.ts -> src/fits/image.ts
   - Members (2): `src/fits/image.ts`, `src/fits/tiles.ts`
-- src/geojson/project.ts -> src/options.ts -> src/geojson/project.ts
-  - Members (6): `src/geojson/project.ts`, `src/interchange/pairs.ts`, `src/mesh/las.ts`, `src/mesh/read.ts`, `src/options.ts`, `src/types.ts`
+- src/interchange/pairs.ts -> src/types.ts -> src/options.ts -> src/interchange/pairs.ts
+  - Members (3): `src/interchange/pairs.ts`, `src/options.ts`, `src/types.ts`
 - src/mdz/archive.ts -> src/mdz/manifest.ts -> src/mdz/archive.ts
   - Members (2): `src/mdz/archive.ts`, `src/mdz/manifest.ts`
 - src/model/digest.ts -> src/model/reader.ts -> src/model/digest.ts
@@ -8338,9 +8375,9 @@ graph TD
         N5[errors]
         N6[limits]
         N7[nesting]
-        N8[options]
-        N9[pairs]
-        N10[...7 more]
+        N8[option-limits]
+        N9[options]
+        N10[...8 more]
     end
 
     subgraph Bpmn
@@ -8918,21 +8955,21 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1221 |
+| Total Source Files | 1222 |
 | Subsystems | 49 |
-| Total Lines of Code | 171305 |
-| Total Exports | 3503 |
-| Total Re-exports | 887 |
+| Total Lines of Code | 171415 |
+| Total Exports | 3522 |
+| Total Re-exports | 906 |
 | Total Classes | 22 |
 | Total Interfaces | 556 |
 | Total Functions | 1330 |
 | Total Type Guards | 33 |
 | Total Enums | 0 |
-| Type-only Imports | 483 |
+| Type-only Imports | 484 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 8 |
 | Files in Runtime Cycles | 0 |
-| Files in Type-only Cycles | 22 |
+| Files in Type-only Cycles | 19 |
 
 ---
 

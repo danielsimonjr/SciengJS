@@ -1082,7 +1082,7 @@
     },
     {
       "id": "gd-136",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MIN_MAP_SIDE = 200;",
       "replacement": "export const MIN_MAP_SIDE = 199;",
@@ -1090,7 +1090,7 @@
     },
     {
       "id": "gd-137",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MIN_MAP_SIDE = 200;",
       "replacement": "export const MIN_MAP_SIDE = 201;",
@@ -1098,7 +1098,7 @@
     },
     {
       "id": "gd-138",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MAX_MAP_SIDE = 4096;",
       "replacement": "export const MAX_MAP_SIDE = 4097;",
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "gd-139",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MAX_MAP_SIDE = 4096;",
       "replacement": "export const MAX_MAP_SIDE = 4095;",

@@ -1,10 +1,11 @@
 import { RenderError } from "../errors.ts";
+import { MAX_UNITS } from "../option-limits.ts";
 import { CARD_CHARS, continueString, readCard, type FitsCard, type ReadCard } from "./cards.ts";
+
+export { MAX_UNITS } from "../option-limits.ts";
 
 /** The bytes of one block of a FITS file. */
 export const BLOCK_BYTES = 2880;
-/** The largest number of units of one file. */
-export const MAX_UNITS = 1000;
 /** The largest value of NAXIS. */
 export const MAX_AXES = 999;
 /** The values of BITPIX. */

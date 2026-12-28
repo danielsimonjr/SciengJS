@@ -4,7 +4,10 @@
  */
 import { WarningKinds } from "../diagnostics.ts";
 import { inputError, RenderError, stageError } from "../errors.ts";
+import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS } from "../option-limits.ts";
 import { countRead } from "../scan-work.ts";
+
+export { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "../option-limits.ts";
 
 /** The deepest nesting of the scopes, in levels. */
 export const MAX_VCD_SCOPE_DEPTH = 32;
@@ -12,20 +15,12 @@ export const MAX_VCD_SCOPE_DEPTH = 32;
 export const MAX_VCD_DECLARATIONS = 65536;
 /** The most characters of one word of a scope or of a variable (a kind, a type, a size, a name or a code), and of a range. */
 export const MAX_VCD_WORD_CHARS = 256;
-/** The most signals of one diagram. */
-export const MAX_VCD_SIGNALS = 64;
 /** The most bits of a signal that the diagram shows. */
 export const MAX_VCD_VECTOR_BITS = 1024;
 /** The most cells of one row. */
 export const MAX_VCD_CELLS = 512;
 /** The most changes that the reader keeps for the window. */
 export const MAX_VCD_CHANGES = 65536;
-/** The number of the signals of the default selection. */
-export const DEFAULT_VCD_SIGNALS = 8;
-/** The number of the steps of the default window. */
-export const DEFAULT_VCD_CELLS = 32;
-/** The most characters of the option `signals`. */
-export const MAX_VCD_SIGNALS_CHARS = 16384;
 
 /** The largest time, and the largest end of a window. */
 const MAX_TIME = Number.MAX_SAFE_INTEGER;

@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1221
+  totalFiles: 1222
   totalModules: 3
-  totalExports: 3503
+  totalExports: 3522
 modules:
   tools:
     scripts/3d/cases.mjs:
@@ -1668,6 +1668,12 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - CDF_TIMES
+            - CDF_X_MAX
+            - CDF_Y_MAX
+          typeOnly: false
         - file: src/plot/table.ts
           imports:
             - TableFigure
@@ -1690,12 +1696,18 @@ modules:
             - valuesInRecord
             - CdfValues
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - CDF_TIMES
+            - CDF_X_MAX
+            - CDF_Y_MAX
+          typeOnly: false
       exports:
+        - CDF_TIMES
+        - CDF_X_MAX
+        - CDF_Y_MAX
         - MAX_CDF_PLOT_RECORDS
         - MAX_CDF_TRACES
-        - CDF_Y_MAX
-        - CDF_X_MAX
-        - CDF_TIMES
         - CdfPlotOptions
         - cdfToFigure
         - cdfPlotFigure
@@ -3078,10 +3090,18 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_FRAMES
+          typeOnly: false
         - file: src/structure/types.ts
           imports:
             - STRUCTURE_VERSION
             - DicomStructure
+          typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_FRAMES
           typeOnly: false
       exports:
         - MAX_FRAMES
@@ -4350,6 +4370,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_UNITS
+          typeOnly: false
         - file: src/fits/cards.ts
           imports:
             - CARD_CHARS
@@ -4358,9 +4382,13 @@ modules:
             - FitsCard
             - ReadCard
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_UNITS
+          typeOnly: false
       exports:
-        - BLOCK_BYTES
         - MAX_UNITS
+        - BLOCK_BYTES
         - MAX_AXES
         - BITPIX_VALUES
         - FitsKind
@@ -4434,7 +4462,15 @@ modules:
     src/fits/stretch.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/option-limits.ts
+          imports:
+            - STRETCHES
+          typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - STRETCHES
+          typeOnly: false
       exports:
         - STRETCHES
         - Stretch
@@ -4932,11 +4968,16 @@ modules:
           imports:
             - GeoBounds
           typeOnly: true
+        - file: src/option-limits.ts
+          imports:
+            - MAX_MAP_SIDE
+            - MIN_MAP_SIDE
+          typeOnly: false
       exports:
+        - MAX_MAP_SIDE
+        - MIN_MAP_SIDE
         - Projection
         - MERCATOR_MAX_LAT
-        - MIN_MAP_SIDE
-        - MAX_MAP_SIDE
         - EARTH_RADIUS_KM
         - KM_PER_UNIT
         - mercatorY
@@ -4968,12 +5009,20 @@ modules:
             - MAX_NESTING
             - nestingError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_PROPERTY_NAME_CHARS
+          typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_PROPERTY_NAME_CHARS
+          typeOnly: false
       exports:
+        - MAX_PROPERTY_NAME_CHARS
         - MAX_FEATURES
         - MAX_POSITIONS
         - MAX_LINE_POSITIONS
         - MAX_COLLECTION_NESTING
-        - MAX_PROPERTY_NAME_CHARS
         - GEOMETRY_TYPES
         - GeometryType
         - GeoShape
@@ -9374,6 +9423,11 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - LAS_COLORS
+            - LAS_LIMIT
+          typeOnly: false
         - file: src/structure/types.ts
           imports:
             - LasHeader
@@ -9382,9 +9436,14 @@ modules:
           imports:
             - CadMesh
           typeOnly: true
+        - file: src/option-limits.ts
+          imports:
+            - LAS_COLORS
+            - LAS_LIMIT
+          typeOnly: false
       exports:
-        - LAS_LIMIT
         - LAS_COLORS
+        - LAS_LIMIT
         - lasHeader
         - lasPoints
     src/mesh/occt-import-js.d.ts:
@@ -12047,6 +12106,30 @@ modules:
         - NewickSvg
         - readNewickLayout
         - renderNewickSvg
+    src/option-limits.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - TABLE_TYPES
+        - MAX_TOUCHSTONE_PORTS
+        - TOUCHSTONE_PARAMS_MAX
+        - TOUCHSTONE_VIEWS
+        - MIN_MAP_SIDE
+        - MAX_MAP_SIDE
+        - MAX_PROPERTY_NAME_CHARS
+        - MAX_VCD_SIGNALS
+        - DEFAULT_VCD_SIGNALS
+        - DEFAULT_VCD_CELLS
+        - MAX_VCD_SIGNALS_CHARS
+        - MAX_UNITS
+        - STRETCHES
+        - LAS_LIMIT
+        - LAS_COLORS
+        - MAX_FRAMES
+        - CDF_Y_MAX
+        - CDF_X_MAX
+        - CDF_TIMES
     src/options.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -12077,54 +12160,27 @@ modules:
             - NETWORK_LAYOUTS
             - RANK_DIRECTIONS
           typeOnly: false
-        - file: src/plot/table.ts
-          imports:
-            - TABLE_TYPES
-          typeOnly: false
-        - file: src/plot/touchstone.ts
-          imports:
-            - MAX_TOUCHSTONE_PORTS
-            - TOUCHSTONE_PARAMS_MAX
-            - TOUCHSTONE_VIEWS
-          typeOnly: false
-        - file: src/geojson/project.ts
-          imports:
-            - MAX_MAP_SIDE
-            - MIN_MAP_SIDE
-          typeOnly: false
-        - file: src/geojson/reader.ts
-          imports:
-            - MAX_PROPERTY_NAME_CHARS
-          typeOnly: false
-        - file: src/vcd/reader.ts
-          imports:
-            - DEFAULT_VCD_CELLS
-            - DEFAULT_VCD_SIGNALS
-            - MAX_VCD_SIGNALS
-            - MAX_VCD_SIGNALS_CHARS
-          typeOnly: false
-        - file: src/fits/reader.ts
-          imports:
-            - MAX_UNITS
-          typeOnly: false
-        - file: src/fits/stretch.ts
-          imports:
-            - STRETCHES
-          typeOnly: false
-        - file: src/mesh/las.ts
-          imports:
-            - LAS_COLORS
-            - LAS_LIMIT
-          typeOnly: false
-        - file: src/dicom/reader.ts
-          imports:
-            - MAX_FRAMES
-          typeOnly: false
-        - file: src/cdf/figure.ts
+        - file: src/option-limits.ts
           imports:
             - CDF_TIMES
             - CDF_X_MAX
             - CDF_Y_MAX
+            - DEFAULT_VCD_CELLS
+            - DEFAULT_VCD_SIGNALS
+            - LAS_COLORS
+            - LAS_LIMIT
+            - MAX_FRAMES
+            - MAX_MAP_SIDE
+            - MAX_PROPERTY_NAME_CHARS
+            - MAX_TOUCHSTONE_PORTS
+            - MAX_UNITS
+            - MAX_VCD_SIGNALS
+            - MAX_VCD_SIGNALS_CHARS
+            - MIN_MAP_SIDE
+            - STRETCHES
+            - TABLE_TYPES
+            - TOUCHSTONE_PARAMS_MAX
+            - TOUCHSTONE_VIEWS
           typeOnly: false
         - file: src/types.ts
           imports:
@@ -12850,16 +12906,24 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - TABLE_TYPES
+          typeOnly: false
         - file: src/plot/plotter.ts
           imports:
             - defaultColor
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - TABLE_TYPES
+          typeOnly: false
       exports:
+        - TABLE_TYPES
         - MAX_TABLE_ROWS
         - MAX_TABLE_COLUMNS
         - MAX_FIELD_CHARS
         - MAX_BARS
-        - TABLE_TYPES
         - TableOptions
         - TableFigure
         - scanTable
@@ -12899,17 +12963,28 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_TOUCHSTONE_PORTS
+            - TOUCHSTONE_VIEWS
+          typeOnly: false
         - file: src/plot/table.ts
           imports:
             - parseCell
             - TableFigure
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_TOUCHSTONE_PORTS
+            - TOUCHSTONE_PARAMS_MAX
+            - TOUCHSTONE_VIEWS
+          typeOnly: false
       exports:
-        - MAX_TOUCHSTONE_RECORDS
-        - MAX_TOUCHSTONE_LINE_CHARS
         - MAX_TOUCHSTONE_PORTS
         - TOUCHSTONE_PARAMS_MAX
         - TOUCHSTONE_VIEWS
+        - MAX_TOUCHSTONE_RECORDS
+        - MAX_TOUCHSTONE_LINE_CHARS
         - TouchstoneFormat
         - TouchstoneUnit
         - TouchstoneParameter
@@ -12973,10 +13048,12 @@ modules:
           typeOnly: false
         - file: src/tex/bundles.ts
           imports:
-            - serveBundles
-            - texCoreFiles
             - BundleService
             - BundleSettings
+          typeOnly: true
+        - file: src/tex/bundles.ts
+          imports:
+            - '*'
           typeOnly: false
       exports:
         - BackendEntry
@@ -13267,7 +13344,8 @@ modules:
         - scxmlToGraph
     src/structure/schemas.ts:
       externalDependencies: []
-      nodeDependencies: []
+      nodeDependencies:
+        - node:fs
       internalDependencies: []
       exports:
         - STRUCTURE_SCHEMAS
@@ -14479,21 +14557,34 @@ modules:
             - RenderError
             - stageError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - DEFAULT_VCD_CELLS
+            - DEFAULT_VCD_SIGNALS
+            - MAX_VCD_SIGNALS
+          typeOnly: false
         - file: src/scan-work.ts
           imports:
             - countRead
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - DEFAULT_VCD_CELLS
+            - DEFAULT_VCD_SIGNALS
+            - MAX_VCD_SIGNALS
+            - MAX_VCD_SIGNALS_CHARS
+          typeOnly: false
       exports:
+        - DEFAULT_VCD_CELLS
+        - DEFAULT_VCD_SIGNALS
+        - MAX_VCD_SIGNALS
+        - MAX_VCD_SIGNALS_CHARS
         - MAX_VCD_SCOPE_DEPTH
         - MAX_VCD_DECLARATIONS
         - MAX_VCD_WORD_CHARS
-        - MAX_VCD_SIGNALS
         - MAX_VCD_VECTOR_BITS
         - MAX_VCD_CELLS
         - MAX_VCD_CHANGES
-        - DEFAULT_VCD_SIGNALS
-        - DEFAULT_VCD_CELLS
-        - MAX_VCD_SIGNALS_CHARS
         - VcdOptions
         - VcdTimescale
         - VcdScope
@@ -14908,15 +14999,6 @@ modules:
             - cappedDiagnostics
             - cappedWarnings
           typeOnly: false
-        - file: src/browser/profile.ts
-          imports:
-            - setProfileRoot
-          typeOnly: false
-        - file: src/browser/launcher.ts
-          imports:
-            - parentLauncher
-            - setBrowserLauncher
-          typeOnly: false
         - file: src/nesting.ts
           imports:
             - stackOverflowError
@@ -14929,6 +15011,14 @@ modules:
           imports:
             - installWasmLimit
             - WasmLimit
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/browser/launcher.ts
+          imports:
+            - '*'
           typeOnly: false
       exports: []
     src/worker/heap-flags.ts:
@@ -33599,33 +33689,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1221
-  totalSourceFiles: 1221
+  totalTypeScriptFiles: 1222
+  totalSourceFiles: 1222
   totalModules: 3
-  totalLinesOfCode: 171305
-  totalExports: 3503
-  entryRoots: 446
-  reachableFiles: 447
+  totalLinesOfCode: 171415
+  totalExports: 3522
+  entryRoots: 447
+  reachableFiles: 448
   dormantFiles: 19
   orphanedFiles: 19
   testOnlyFiles: 0
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 13
-  totalTypeOnlyImports: 483
+  typeOnlyCircularDeps: 11
+  totalTypeOnlyImports: 484
   noImporterFileCount: 15
-  unusedExportsCount: 142
+  unusedExportsCount: 136
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 8
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 22
+  typeOnlyFilesInCycles: 19
   totalClasses: 22
   totalInterfaces: 556
   totalFunctions: 1330
   totalTypeGuards: 33
   totalEnums: 0
   totalConstants: 560
-  totalReExports: 887
+  totalReExports: 906
 reachability:
   roots:
     - src/index.ts
@@ -33980,6 +34070,7 @@ reachability:
     - src/newick/draw.ts
     - src/newick/reader.ts
     - src/newick/render.ts
+    - src/option-limits.ts
     - src/options.ts
     - src/outline/backend.ts
     - src/outline/mesh.ts
@@ -34074,7 +34165,7 @@ reachability:
     - src/xml/strict.ts
     - src/yaml/reader.ts
     - src/yaml/scalar.ts
-  reachableCount: 447
+  reachableCount: 448
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

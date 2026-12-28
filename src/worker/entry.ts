@@ -2,8 +2,6 @@ import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { cappedDiagnostics, cappedWarnings } from "../diagnostics.ts";
-import { setProfileRoot } from "../browser/profile.ts";
-import { parentLauncher, setBrowserLauncher } from "../browser/launcher.ts";
 import { stackOverflowError } from "../nesting.ts";
 import { describeThrown } from "./thrown.ts";
 import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
@@ -83,9 +81,15 @@ if ("pooled" in init && init.pooled === true) {
   });
 } else {
   const job = init as WorkerJob<WorkerInputType>;
-  setProfileRoot(job.jobDir);
+  if (job.jobDir !== undefined) {
+    const { setProfileRoot } = await import("../browser/profile.ts");
+    setProfileRoot(job.jobDir);
+  }
   // The parent starts each browser, so that the parent reads its exit after this worker ends at any point.
-  if (parentPort !== null) setBrowserLauncher(parentLauncher(parentPort));
+  if (parentPort !== null) {
+    const { parentLauncher, setBrowserLauncher } = await import("../browser/launcher.ts");
+    setBrowserLauncher(parentLauncher(parentPort));
+  }
   const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);
   const message = await run(job, wasm, false);
   postReply(message);

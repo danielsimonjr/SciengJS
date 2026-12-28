@@ -1,5 +1,6 @@
-/** The stretches of an image. */
-export const STRETCHES = ["linear", "log", "sqrt", "asinh"] as const;
+import { STRETCHES } from "../option-limits.ts";
+
+export { STRETCHES } from "../option-limits.ts";
 
 /** One stretch of an image. */
 export type Stretch = (typeof STRETCHES)[number];

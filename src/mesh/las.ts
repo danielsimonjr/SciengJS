@@ -1,15 +1,14 @@
 import { RenderError } from "../errors.ts";
+import { LAS_COLORS, LAS_LIMIT } from "../option-limits.ts";
 import type { LasHeader } from "../structure/types.ts";
 import type { CadMesh } from "./read.ts";
+
+export { LAS_COLORS, LAS_LIMIT } from "../option-limits.ts";
 
 /** The minimum byte count of each supported point format. Zero marks a waveform format. */
 const SIZES = [20, 28, 26, 34, 0, 0, 30, 36, 38];
 /** The offset of the first RGB channel in a record. Zero means no colour. */
 const RGB = [0, 0, 20, 28, 0, 0, 0, 30, 30];
-/** The largest selection, before the memory check. */
-export const LAS_LIMIT = 1000000;
-/** The available colour methods. */
-export const LAS_COLORS = ["class", "elevation", "rgb"] as const;
 
 /** Rejects an invalid LAS field before the reader uses it. */
 function reject(field: string): never {

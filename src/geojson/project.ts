@@ -5,15 +5,13 @@
 import type { GEOJSON_PROJECTIONS } from "../options.ts";
 import type { GeoBounds } from "./reader.ts";
 
+export { MAX_MAP_SIDE, MIN_MAP_SIDE } from "../option-limits.ts";
+
 /** One projection of a map. */
 export type Projection = (typeof GEOJSON_PROJECTIONS)[number];
 
 /** The latitude at which the Mercator projection of the world is a square. A latitude beyond it is cut to it. */
 export const MERCATOR_MAX_LAT = 85.05113;
-/** The smallest side of a map page, in CSS pixels. The margins, the graticule and the scale bar fit in it. */
-export const MIN_MAP_SIDE = 200;
-/** The largest side of a map page, in CSS pixels. */
-export const MAX_MAP_SIDE = 4096;
 /** The mean radius of the Earth, in km. */
 export const EARTH_RADIUS_KM = 6371.0088;
 /** The length on the ground of one unit of the equirectangular projection: one degree of a great circle, in km. */

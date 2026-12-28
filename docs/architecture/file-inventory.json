@@ -1,8 +1,8 @@
 {
-  "totalFiles": 1221,
+  "totalFiles": 1222,
   "byDisposition": {
     "reachable": 0,
-    "build-entry": 447,
+    "build-entry": 448,
     "test-only": 0,
     "orphan": 19,
     "test": 703,
@@ -13,12 +13,12 @@
   },
   "byArea": {
     "tools": 52,
-    "src": 466,
+    "src": 467,
     "tests": 703
   },
   "byPackage": {
     "(root)": 774,
-    "@danielsimonjr/sciengjs": 447
+    "@danielsimonjr/sciengjs": 448
   },
   "files": [
     {
@@ -103,7 +103,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 110
+      "loc": 119
     },
     {
       "file": "scripts/release-guard.mjs",
@@ -327,7 +327,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 277
+      "loc": 274
     },
     {
       "file": "src/cdf/index.ts",
@@ -572,7 +572,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 323
+      "loc": 324
     },
     {
       "file": "src/dmn/backend-json.ts",
@@ -817,7 +817,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 259
+      "loc": 260
     },
     {
       "file": "src/fits/render.ts",
@@ -845,7 +845,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 97
+      "loc": 98
     },
     {
       "file": "src/fits/structure.ts",
@@ -936,14 +936,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 221
+      "loc": 219
     },
     {
       "file": "src/geojson/reader.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 306
+      "loc": 307
     },
     {
       "file": "src/geojson/render.ts",
@@ -1867,7 +1867,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 113
+      "loc": 112
     },
     {
       "file": "src/mesh/occt-import-js.d.ts",
@@ -2535,11 +2535,18 @@
       "loc": 34
     },
     {
+      "file": "src/option-limits.ts",
+      "package": "@danielsimonjr/sciengjs",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 62
+    },
+    {
       "file": "src/options.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 808
+      "loc": 819
     },
     {
       "file": "src/outline/backend.ts",
@@ -2672,7 +2679,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 290
+      "loc": 291
     },
     {
       "file": "src/plot/ticks.ts",
@@ -2686,7 +2693,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 412
+      "loc": 409
     },
     {
       "file": "src/range.ts",
@@ -2714,7 +2721,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 522
+      "loc": 526
     },
     {
       "file": "src/sarif.ts",
@@ -2798,7 +2805,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 47
+      "loc": 76
     },
     {
       "file": "src/structure/types.ts",
@@ -3071,7 +3078,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 607
+      "loc": 602
     },
     {
       "file": "src/vcd/render.ts",
@@ -3169,7 +3176,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 92
+      "loc": 96
     },
     {
       "file": "src/worker/heap-flags.ts",
