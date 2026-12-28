@@ -19,6 +19,7 @@ import {
   type Diagnostic,
 } from "./diagnostics.ts";
 import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
+import { canPoolBackend, runInPooledWorker } from "./worker/pool.ts";
 import { runInWorker } from "./worker/run.ts";
 import type { BackendSettings, BackendOutput, WorkerInputType } from "./worker/protocol.ts";
 import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult, type RenderSettled } from "./types.ts";
@@ -50,7 +51,9 @@ const MIME: Record<OutputFormat, string> = {
   model: "application/vnd.scieng.model+json",
 };
 
-const encoder = new TextEncoder();
+const INPUT_TYPE_SET: ReadonlySet<string> = new Set(INPUT_TYPES);
+const OUTPUT_FORMAT_SET: ReadonlySet<string> = new Set(OUTPUT_FORMATS);
+const BINARY_INPUT_TYPE_SET: ReadonlySet<string> = new Set(BINARY_INPUT_TYPES);
 
 /** The byte order mark of a UTF-8 text. A text editor on Windows can write it at the start of a file. */
 const BYTE_ORDER_MARK = "\uFEFF";
@@ -185,7 +188,7 @@ function sourceKind(source: unknown): string {
 
 /** Rejects with E_INPUT a type that is not an input type of the design. */
 function checkInputType(type: unknown): asserts type is InputType {
-  if (!(INPUT_TYPES as readonly string[]).includes(type as string)) {
+  if (!INPUT_TYPE_SET.has(type as string)) {
     throw new RenderError("E_INPUT", `unknown input type: ${String(type)}`);
   }
 }
@@ -207,7 +210,7 @@ export function ownSource(source: string | Uint8Array): string | Uint8Array {
  * the source. A source of the wrong kind rejects with E_INPUT. The caller compares the size with `maxSourceBytes`.
  */
 function readSource(type: InputType, raw: unknown): { source: string | Uint8Array; sourceBytes: number } {
-  const isBinary = (BINARY_INPUT_TYPES as readonly string[]).includes(type);
+  const isBinary = BINARY_INPUT_TYPE_SET.has(type);
   const kind = sourceKind(raw);
   if (isBinary && kind !== "bytes") {
     throw new RenderError("E_INPUT", `${type} takes bytes, not ${kind}`);
@@ -216,7 +219,7 @@ function readSource(type: InputType, raw: unknown): { source: string | Uint8Arra
     throw new RenderError("E_INPUT", `${type} takes text, not ${kind}`);
   }
   const source = typeof raw === "string" ? stripByteOrderMark(raw) : (raw as Uint8Array);
-  const sourceBytes = typeof source === "string" ? encoder.encode(source).byteLength : source.byteLength;
+  const sourceBytes = typeof source === "string" ? Buffer.byteLength(source, "utf8") : source.byteLength;
   return { source, sourceBytes };
 }
 
@@ -348,7 +351,7 @@ async function renderChecked(
   const cfg = await loadConfig(options, configDeps);
   const started = performance.now();
   const prior: string[] = [];
-  if (!(OUTPUT_FORMATS as readonly string[]).includes(req.format)) {
+  if (!OUTPUT_FORMAT_SET.has(req.format)) {
     throw new RenderError("E_INPUT", `unknown output format: ${String(req.format)}`);
   }
   const fromModel = req.type === "scng" || req.type === "model";
@@ -431,25 +434,38 @@ async function dispatch(
   // The service of the parent gives the worker the extra bundles of its source. It ends with the render, whatever the result.
   const service = entry.serve?.(settings);
   if (service !== undefined) settings.texBundles = service.port;
+  const job = {
+    moduleUrl: entry.moduleUrl,
+    backend: entry.backend,
+    ...(service === undefined ? {} : { ports: [service.port] }),
+    request: {
+      type: req.type,
+      ...(fromModel && { fromModel }),
+      ...(req.drawing && { drawing: req.drawing }),
+      format: req.format,
+      source,
+      options: (req.options ?? {}) as RenderOptions,
+      settings,
+    },
+  };
+  const limits = { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb };
   let out: Awaited<ReturnType<typeof runInWorker>>;
   try {
-    out = await runInWorker(
-      {
-        moduleUrl: entry.moduleUrl,
-        backend: entry.backend,
-        ...(service === undefined ? {} : { ports: [service.port] }),
-        request: {
-          type: req.type,
-          ...(fromModel && { fromModel }),
-          ...(req.drawing && { drawing: req.drawing }),
-          format: req.format,
-          source,
-          options: (req.options ?? {}) as RenderOptions,
-          settings,
-        },
-      },
-      { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb, ...(req.format === "scng" && { model: {} }) },
-    );
+    if (
+      service === undefined &&
+      entry.preload === undefined &&
+      !fromModel &&
+      req.format !== "scng" &&
+      req.format !== "model" &&
+      canPoolBackend(entry.backend, entry.moduleUrl)
+    ) {
+      out = await runInPooledWorker(job, limits);
+    } else {
+      out = await runInWorker(
+        job,
+        { ...limits, ...(req.format === "scng" && { model: {} }) },
+      );
+    }
   } finally {
     service?.close();
   }

@@ -136,6 +136,26 @@ export function constructWorker(
  */
 const HOST_HEAP_FLAGS: readonly string[] = process.versions.bun === undefined ? hostHeapFlags(process.execArgv, process.env.NODE_OPTIONS) : [];
 
+/**
+ * The entry file sits next to this module. Its extension follows this module:
+ * `.ts` under Bun tests, `.js` in the built package.
+ */
+export function workerEntryUrl(): URL {
+  const here = fileURLToPath(import.meta.url);
+  return new URL(`./entry${extname(here)}`, import.meta.url);
+}
+
+/** Creates a worker with the host heap flag workaround and filtered execArgv. */
+export function spawnConfiguredWorker(entry: URL, data: unknown, maxMemoryMb: number): Worker {
+  return startUnderOwnLimit(HOST_HEAP_FLAGS, setFlagsFromString, () =>
+    constructWorker(
+      (options) => new Worker(entry, options),
+      { workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb } },
+      process.execArgv,
+    ),
+  );
+}
+
 function createDefaultWorker(entry: URL, data: WorkerJob<WorkerInputType>, maxMemoryMb: number): Worker {
   return startUnderOwnLimit(HOST_HEAP_FLAGS, setFlagsFromString, () =>
     constructWorker(
@@ -147,7 +167,7 @@ function createDefaultWorker(entry: URL, data: WorkerJob<WorkerInputType>, maxMe
 }
 
 /** Terminates the worker. It rejects when terminate throws, rejects or does not resolve within the wait. */
-function stopWorker(worker: Worker, waitMs: number): Promise<number> {
+export function stopWorker(worker: Worker, waitMs: number): Promise<number> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const bound = new Promise<never>((_, reject) => {
     timer = startTimer(() => reject(new Error(`the worker did not stop within ${waitMs} ms`)), waitMs);
@@ -158,15 +178,6 @@ function stopWorker(worker: Worker, waitMs: number): Promise<number> {
 
 function messageOf(err: unknown): string {
   return describeThrown(err);
-}
-
-/**
- * The entry file sits next to this module. Its extension follows this module:
- * `.ts` under Bun tests, `.js` in the built package.
- */
-function entryUrl(): URL {
-  const here = fileURLToPath(import.meta.url);
-  return new URL(`./entry${extname(here)}`, import.meta.url);
 }
 
 /**
@@ -197,7 +208,7 @@ export function runInWorker(job: WorkerJob<WorkerInputType>, limits: WorkerLimit
     const jobDir = mkdtempSync(join(tmpdir(), JOB_PREFIX));
     let worker: Worker;
     try {
-      worker = create(entryUrl(), { ...job, request, jobDir, maxMemoryMb: limits.maxMemoryMb }, heapMb);
+      worker = create(workerEntryUrl(), { ...job, request, jobDir, maxMemoryMb: limits.maxMemoryMb }, heapMb);
     } catch (err) {
       // No worker exists, so the folder is empty and goes now.
       rmdirSync(jobDir);

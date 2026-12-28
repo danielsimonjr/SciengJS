@@ -54,12 +54,13 @@ function ensureWasm(readWasm: () => Uint8Array): Promise<void> {
 export async function svgToPng(svg: string, options: SvgToPngOptions): Promise<Uint8Array> {
   const assetsUrl = options.assetsUrl ?? DEFAULT_ASSETS_URL;
   await ensureWasm(options.readWasm ?? (() => readAsset(assetsUrl, RESVG_WASM_FILE)));
+  const fontBuffers = options.font !== undefined && svg.includes("<text") ? [options.font] : [];
   let resvg: InstanceType<typeof Resvg>;
   try {
     resvg = new Resvg(svg, {
       fitTo: { mode: "zoom", value: options.scale },
       dpi: 72,
-      font: { loadSystemFonts: false, fontBuffers: options.font ? [options.font] : [] },
+      font: { loadSystemFonts: false, fontBuffers },
     });
   } catch (err) {
     throw new RenderError("E_INPUT", "resvg cannot read the SVG: " + (err instanceof Error ? err.message : String(err)));

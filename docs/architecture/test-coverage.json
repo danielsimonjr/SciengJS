@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 459,
-    "totalTestFiles": 499,
-    "testedCount": 344,
-    "untestedCount": 115,
-    "coveragePercent": "74.9",
+    "totalSourceFiles": 465,
+    "totalTestFiles": 500,
+    "testedCount": 348,
+    "untestedCount": 117,
+    "coveragePercent": "74.8",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 459,
-      "testedActive": 344,
-      "activeUntested": 115,
+      "activeFiles": 465,
+      "testedActive": 348,
+      "activeUntested": 117,
       "excludedTotal": 0,
-      "percent": "74.9",
+      "percent": "74.8",
       "breakdown": {
-        "active_untested": 115
+        "active_untested": 117
       }
     }
   },
@@ -58,6 +58,8 @@
     "src/lean/headers.ts",
     "src/markdown/backend-html.ts",
     "src/markdown/inline.ts",
+    "src/math/adaptor.ts",
+    "src/math/runtime.ts",
     "src/math/source.ts",
     "src/mdz/backend-write.ts",
     "src/mdz/backend.ts",
@@ -278,11 +280,14 @@
     "src/math/backend-pdf.ts",
     "src/math/backend-png.ts",
     "src/math/backend-svg.ts",
+    "src/math/font-lazy.ts",
     "src/math/font-ranges.ts",
     "src/math/index.ts",
+    "src/math/mathml-draw-async.ts",
     "src/math/mathml-draw.ts",
     "src/math/mathml-write.ts",
     "src/math/mathml.ts",
+    "src/math/svg-post.ts",
     "src/math/tag.ts",
     "src/math/tex.ts",
     "src/mdz/archive.ts",
@@ -473,6 +478,7 @@
     "src/wavedrom/reader.ts",
     "src/wavedrom/render.ts",
     "src/worker/heap-flags.ts",
+    "src/worker/pool.ts",
     "src/worker/protocol.ts",
     "src/worker/run.ts",
     "src/worker/thrown.ts",
@@ -848,7 +854,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/core.ts": [
       "test/unit/browser-pdf-pairs.test.ts",
@@ -999,7 +1006,8 @@
       "test/unit/vcd-backends.test.ts",
       "test/unit/warning-cap.test.ts",
       "test/unit/warning-text.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/dicom/backend.ts": [],
     "src/dicom/reader.ts": [
@@ -1197,6 +1205,7 @@
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
       "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts",
       "test/unit/worker-reap.test.ts",
       "test/unit/worker-run.test.ts"
     ],
@@ -1478,7 +1487,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/interchange/backend.ts": [],
     "src/interchange/basic-routes.ts": [
@@ -1561,7 +1571,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/interchange/basic.ts": [],
     "src/interchange/binary-check.ts": [],
@@ -1655,7 +1666,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/interchange/media-webp.ts": [
       "test/unit/interchange-media.test.ts"
@@ -1739,6 +1751,7 @@
       "test/unit/markdown-reader.test.ts",
       "test/unit/mdz-page.test.ts"
     ],
+    "src/math/adaptor.ts": [],
     "src/math/backend-mathml-pdf.ts": [
       "test/unit/mathml-input.test.ts"
     ],
@@ -1763,11 +1776,23 @@
       "test/unit/math-backends.test.ts",
       "test/unit/math-char-limit.test.ts"
     ],
-    "src/math/font-ranges.ts": [
+    "src/math/font-lazy.ts": [
       "test/unit/math-font-ranges.test.ts",
       "test/unit/mathml-output.test.ts"
     ],
+    "src/math/font-ranges.ts": [
+      "test/unit/math-backends.test.ts",
+      "test/unit/math-font-ranges.test.ts",
+      "test/unit/math-tag.test.ts",
+      "test/unit/mathml-input.test.ts",
+      "test/unit/mathml-output.test.ts"
+    ],
     "src/math/index.ts": [
+      "test/unit/math-backends.test.ts",
+      "test/unit/math-tag.test.ts",
+      "test/unit/mathml-input.test.ts"
+    ],
+    "src/math/mathml-draw-async.ts": [
       "test/unit/math-backends.test.ts",
       "test/unit/math-tag.test.ts",
       "test/unit/mathml-input.test.ts"
@@ -1791,7 +1816,16 @@
       "test/unit/mathml-input.test.ts",
       "test/unit/mathml-output.test.ts"
     ],
+    "src/math/runtime.ts": [],
     "src/math/source.ts": [],
+    "src/math/svg-post.ts": [
+      "test/unit/math-backends.test.ts",
+      "test/unit/math-chem-limit.test.ts",
+      "test/unit/math-svg.test.ts",
+      "test/unit/math-tag.test.ts",
+      "test/unit/mathml-input.test.ts",
+      "test/unit/nesting.test.ts"
+    ],
     "src/math/tag.ts": [
       "test/unit/math-tag.test.ts"
     ],
@@ -2704,7 +2738,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/outline/backend.ts": [],
     "src/outline/mesh.ts": [
@@ -2979,7 +3014,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/scan-work.ts": [
       "test/unit/bpmn-linear-scan.test.ts",
@@ -3115,7 +3151,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/structure/types.ts": [
       "test/fit/additional.test.ts",
@@ -3199,7 +3236,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/structure/write.ts": [
       "test/fit/additional.test.ts",
@@ -3441,7 +3479,8 @@
       "test/unit/usd-source-render.test.ts",
       "test/unit/usdc-render.test.ts",
       "test/unit/vcd-backends.test.ts",
-      "test/unit/wavedrom-backends.test.ts"
+      "test/unit/wavedrom-backends.test.ts",
+      "test/unit/worker-pool.test.ts"
     ],
     "src/vcd/backend-json.ts": [
       "test/unit/vcd-backends.test.ts"
@@ -3505,6 +3544,9 @@
     "src/worker/entry.ts": [],
     "src/worker/heap-flags.ts": [
       "test/unit/worker-heap-flags.test.ts"
+    ],
+    "src/worker/pool.ts": [
+      "test/unit/worker-pool.test.ts"
     ],
     "src/worker/protocol.ts": [
       "test/unit/browser-element.test.ts",
@@ -5244,6 +5286,9 @@
       "src/math/mathml-write.ts",
       "src/math/mathml.ts",
       "src/math/mathml-draw.ts",
+      "src/math/font-ranges.ts",
+      "src/math/svg-post.ts",
+      "src/math/mathml-draw-async.ts",
       "src/worker/protocol.ts"
     ],
     "test/unit/math-char-limit.test.ts": [
@@ -5275,18 +5320,21 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts",
-      "src/math/tex.ts"
+      "src/math/tex.ts",
+      "src/math/svg-post.ts"
     ],
     "test/unit/math-corpus.test.ts": [],
     "test/unit/math-font-ranges.test.ts": [
-      "src/math/font-ranges.ts"
+      "src/math/font-ranges.ts",
+      "src/math/font-lazy.ts"
     ],
     "test/unit/math-registry.test.ts": [
       "src/core.ts",
       "src/registry.ts"
     ],
     "test/unit/math-svg.test.ts": [
-      "src/math/tex.ts"
+      "src/math/tex.ts",
+      "src/math/svg-post.ts"
     ],
     "test/unit/math-tag.test.ts": [
       "src/math/tag.ts",
@@ -5294,7 +5342,10 @@
       "src/math/tex.ts",
       "src/math/mathml-write.ts",
       "src/math/mathml.ts",
-      "src/math/mathml-draw.ts"
+      "src/math/mathml-draw.ts",
+      "src/math/font-ranges.ts",
+      "src/math/svg-post.ts",
+      "src/math/mathml-draw-async.ts"
     ],
     "test/unit/mathml-check.test.ts": [
       "src/errors.ts",
@@ -5310,6 +5361,9 @@
       "src/math/mathml-write.ts",
       "src/math/mathml.ts",
       "src/math/mathml-draw.ts",
+      "src/math/font-ranges.ts",
+      "src/math/svg-post.ts",
+      "src/math/mathml-draw-async.ts",
       "src/svg/safe.ts",
       "src/worker/protocol.ts"
     ],
@@ -5319,6 +5373,7 @@
       "src/math/mathml-write.ts",
       "src/math/backend-mathml.ts",
       "src/math/font-ranges.ts",
+      "src/math/font-lazy.ts",
       "src/svg/safe.ts",
       "src/worker/protocol.ts"
     ],
@@ -5990,6 +6045,7 @@
       "src/sysml/parse.ts",
       "src/mermaid/sequence.ts",
       "src/math/tex.ts",
+      "src/math/svg-post.ts",
       "src/scan-work.ts",
       "src/worker/run.ts",
       "src/browser/profile.ts",
@@ -6850,6 +6906,20 @@
     "test/unit/worker-heap-flags.test.ts": [
       "src/worker/heap-flags.ts"
     ],
+    "test/unit/worker-pool.test.ts": [
+      "src/index.ts",
+      "src/errors.ts",
+      "src/diagnostics.ts",
+      "src/sarif.ts",
+      "src/options.ts",
+      "src/structure/types.ts",
+      "src/interchange/basic-routes.ts",
+      "src/interchange/files.ts",
+      "src/structure/schemas.ts",
+      "src/config.ts",
+      "src/types.ts",
+      "src/worker/pool.ts"
+    ],
     "test/unit/worker-reap.test.ts": [
       "src/errors.ts",
       "src/worker/run.ts",
@@ -7036,6 +7106,14 @@
     },
     {
       "file": "src/markdown/inline.ts",
+      "category": null
+    },
+    {
+      "file": "src/math/adaptor.ts",
+      "category": null
+    },
+    {
+      "file": "src/math/runtime.ts",
       "category": null
     },
     {

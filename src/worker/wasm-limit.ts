@@ -10,6 +10,8 @@ export interface WasmLimit {
   readonly limitMb: number;
   /** True when the bound refused a growth. */
   tripped(): boolean;
+  /** Current total byte length of all tracked WebAssembly memories in this worker. */
+  bytes(): number;
 }
 
 /** The part of a WebAssembly memory that the bound reads. The build has no WebAssembly types, as in src/tex/wasm.ts. */
@@ -39,5 +41,13 @@ export function installWasmLimit(limitMb: number): WasmLimit {
     }
     return grow.call(this, delta);
   };
-  return { limitMb, tripped: () => refused };
+  return {
+    limitMb,
+    tripped: () => refused,
+    bytes: () => {
+      let total = 0;
+      for (const memory of memories) total += memory.buffer.byteLength;
+      return total;
+    },
+  };
 }

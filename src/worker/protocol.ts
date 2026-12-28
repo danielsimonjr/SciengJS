@@ -99,7 +99,15 @@ export interface BackendOutput {
   diagnostics?: Diagnostic[];
 }
 
+/** Initial data for a reusable pooled worker. */
+export interface PooledWorkerInit {
+  /** Distinguishes a pooled worker from a one-shot WorkerJob. */
+  readonly pooled: true;
+  /** The memory limit of the worker, in megabytes. */
+  readonly maxMemoryMb: number;
+}
+
 /** The one message that a worker sends back. */
 export type WorkerMessage =
-  | { ok: true; restored?: BackendOutput["restored"]; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[]; diagnostics?: Diagnostic[] }
+  | { ok: true; restored?: BackendOutput["restored"]; bytes: Uint8Array; warnings: string[]; backend?: string; assets?: RenderAsset[]; diagnostics?: Diagnostic[]; wasmBytes?: number }
   | { ok: false; code: string; limit?: ErrorLimit; message: string; line?: number; column?: number };
