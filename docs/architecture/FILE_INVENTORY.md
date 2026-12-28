@@ -899,7 +899,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/dxf-text.test.ts` | (root) | tests | test | 83 |
 | `test/unit/error-column.test.ts` | (root) | tests | test | 219 |
 | `test/unit/errors.test.ts` | (root) | tests | test | 69 |
-| `test/unit/experimental-label.test.ts` | (root) | tests | test | 41 |
+| `test/unit/experimental-label.test.ts` | (root) | tests | test | 43 |
 | `test/unit/fits-backends.test.ts` | (root) | tests | test | 178 |
 | `test/unit/fits-cards.test.ts` | (root) | tests | test | 128 |
 | `test/unit/fits-corpus.test.ts` | (root) | tests | test | 70 |

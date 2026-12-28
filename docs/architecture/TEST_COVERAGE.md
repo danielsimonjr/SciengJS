@@ -530,7 +530,7 @@ The following 115 source files are not directly imported by any test file:
 | `outline/model.ts` | `interchange-files.test.ts` |
 | `outline/rows.ts` | `interchange-files.test.ts`, `outline-mesh.test.ts` |
 | `outline/translate.ts` | `outline-translate.test.ts` |
-| `src/pairs.ts` | `docs-truth.test.mjs`, `browser-pdf-pairs.test.ts`, `cdf-backends.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `corpus-coverage.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `fits-table-backends.test.ts`, `geojson-map-types.test.ts`, `image-formats.test.ts`, `interchange-pairs.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `model-basic.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `obj-3mf-render.test.ts`, `options-export.test.ts`, `options-render.test.ts`, `options-table.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `stage-network.test.ts`, `tex-wiring.test.ts`, `usd-source-render.test.ts` |
+| `src/pairs.ts` | `docs-truth.test.mjs`, `browser-pdf-pairs.test.ts`, `cdf-backends.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `corpus-coverage.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-backends.test.ts`, `experimental-label.test.ts`, `fits-table-backends.test.ts`, `geojson-map-types.test.ts`, `image-formats.test.ts`, `interchange-pairs.test.ts`, `mesh-3mf.test.ts`, `mesh-dfm.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-drawing.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `model-basic.test.ts`, `model-inventory.test.ts`, `model-release.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `obj-3mf-render.test.ts`, `options-export.test.ts`, `options-render.test.ts`, `options-table.test.ts`, `plot-jcamp-render.test.ts`, `plot-pdf.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `stage-network.test.ts`, `tex-wiring.test.ts`, `usd-source-render.test.ts` |
 | `plot/backend-json.ts` | `options.test.ts`, `structure-json.test.ts` |
 | `plot/backend-pdf.ts` | `plot-pdf.test.ts` |
 | `plot/backend-svg.ts` | `cdf-backends.test.ts` |
@@ -805,7 +805,7 @@ The following 115 source files are not directly imported by any test file:
 | `unit/dxf-text.test.ts` | 1 files |
 | `unit/error-column.test.ts` | 3 files |
 | `unit/errors.test.ts` | 1 files |
-| `unit/experimental-label.test.ts` | 0 files |
+| `unit/experimental-label.test.ts` | 1 files |
 | `unit/fits-backends.test.ts` | 9 files |
 | `unit/fits-cards.test.ts` | 1 files |
 | `unit/fits-corpus.test.ts` | 2 files |

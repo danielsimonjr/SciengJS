@@ -2731,6 +2731,7 @@
       "test/unit/dmn-md.test.ts",
       "test/unit/dmn-structure.test.ts",
       "test/unit/dxf-backends.test.ts",
+      "test/unit/experimental-label.test.ts",
       "test/unit/fits-table-backends.test.ts",
       "test/unit/geojson-map-types.test.ts",
       "test/unit/image-formats.test.ts",
@@ -4787,7 +4788,9 @@
     "test/unit/errors.test.ts": [
       "src/errors.ts"
     ],
-    "test/unit/experimental-label.test.ts": [],
+    "test/unit/experimental-label.test.ts": [
+      "src/pairs.ts"
+    ],
     "test/unit/fits-backends.test.ts": [
       "src/check/stages.ts",
       "src/core.ts",

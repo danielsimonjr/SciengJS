@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { PAIRS } from "../../src/pairs.ts";
 
 // The owner decided that the json output and the ./schemas/* exports ship as experimental (R1, finding P-03).
 // These tests keep the label in the README and in the design file. To remove the label, the owner also removes
@@ -30,7 +31,8 @@ describe("the experimental label of the json output and the schema exports", () 
   });
 
   test("the README table of input types labels the json row", () => {
-    expect(README).toContain("| Each input type with a `json` pair (33 types) | JSON (experimental) |");
+    const count = PAIRS.filter((pair) => pair.format === "json").length;
+    expect(README).toContain(`| Each input type with a \`json\` pair (${count} types) | JSON (experimental) |`);
   });
 
   test("the design section Structure output holds the label and its meaning", () => {

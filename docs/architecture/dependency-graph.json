@@ -36630,7 +36630,15 @@
           "node:fs",
           "node:url"
         ],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "src/pairs.ts",
+            "imports": [
+              "PAIRS"
+            ],
+            "typeOnly": false
+          }
+        ],
         "exports": []
       },
       "test/unit/fits-backends.test.ts": {
@@ -50911,7 +50919,7 @@
     "totalTypeScriptFiles": 1214,
     "totalSourceFiles": 1214,
     "totalModules": 3,
-    "totalLinesOfCode": 170297,
+    "totalLinesOfCode": 170299,
     "totalExports": 3480,
     "entryRoots": 440,
     "reachableFiles": 441,
