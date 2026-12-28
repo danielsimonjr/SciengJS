@@ -13,6 +13,8 @@ The file extension is `.mdz`. The proposed media type is `application/vnd.mdz-co
 - Limit the archive to 1024 entries and the expanded data to 32 MiB. The configured source, worker and output limits still apply.
 - Limit the manifest to 100000 JSON values. Limit page input to 100000 lines and the tables to 100000 cells after padding.
   A local image reference can have up to 4096 characters. The existing limits on the size and count of images apply.
+- The manifest reader can use the bounded JSON parser and canonical JSON writer of `model/json.ts`.
+  Use only these two helpers to reject duplicate keys and to check a manifest checksum. Keep model validation separate.
 - Check SHA-256 and SHA-512. Warn on BLAKE3 and signatures. The reader and renderer report a digest mismatch as `E_INTEGRITY`.
   The check API reports this fault of the input as an `E_INPUT` diagnostic.
 - The `./mdz` module gives `readMdz` for the manifest, primary Markdown, file map and warnings.
