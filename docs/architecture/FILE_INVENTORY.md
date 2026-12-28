@@ -641,7 +641,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/model/routes.ts` | (root) | tests | test | 40 |
 | `test/model/safety/backend.ts` | (root) | tests | test | 50 |
 | `test/model/safety/limits.test.ts` | (root) | tests | test | 76 |
-| `test/model/safety/routes.test.ts` | (root) | tests | test | 50 |
+| `test/model/safety/routes.test.ts` | (root) | tests | test | 57 |
 | `test/model/safety/validator.ts` | (root) | tests | test | 54 |
 | `test/model/slice/coverage.test.ts` | (root) | tests | test | 44 |
 | `test/model/slice/coverage.ts` | (root) | tests | test | 145 |

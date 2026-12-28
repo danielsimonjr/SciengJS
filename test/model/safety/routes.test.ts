@@ -15,6 +15,13 @@ test("every model export belongs to the file API, a validator route or an intern
     const { imports, exports } = scanner.scan(text);
     if (!file.startsWith("model/")) {
       for (const dependency of imports) {
+        // MDZ needs duplicate-key rejection and JCS for manifest digests. Allow just the two pure helpers.
+        if (file === "mdz/manifest.ts" && dependency.path === "../model/json.ts") {
+          expect(dependency.kind).toBe("import-statement");
+          expect(imports.filter(item => item.path === dependency.path)).toHaveLength(1);
+          expect(text).toContain('import { parseModelJson, writeModelJson } from "../model/json.ts";');
+          continue;
+        }
         if (["outline/model.ts", "interchange/files.ts", "interchange/backend.ts"].includes(file) && dependency.path === "../model/index.ts") {
           expect(dependency.kind).toBe("import-statement");
           continue;

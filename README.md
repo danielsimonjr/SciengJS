@@ -706,6 +706,9 @@ const doc = readMdz(file);
 console.log(doc.entryPoint, doc.markdown, doc.files.get(name));
 ```
 
+Main exports: `readMdz`, `writeMdz`, `MdzDocument` and `MdzOptions`.
+
+Use it when you need the files in an archive or want to pack Markdown with local resources.
 Use `MdzOptions` for the title and optional files under `assets/`. The writer reserves `assets/by-hash/`.
 The `MdzDocument` result includes the manifest, file map and warnings. A stored file can share its input buffer.
 
