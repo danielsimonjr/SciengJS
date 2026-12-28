@@ -20,6 +20,11 @@ describe("warm worker pool safety and isolation", () => {
     expect(canPoolBackend("html/md", builtIn, { browser: false })).toBe(true);
     expect(canPoolBackend("html/md", builtIn, { browser: true })).toBe(false);
     expect(canPoolBackend("markdown/mdz+browser/chromium", builtIn)).toBe(false);
+    expect(canPoolBackend("mesh/obj+glb", builtIn)).toBe(true);
+    expect(canPoolBackend("outline/yaml", builtIn)).toBe(true);
+    expect(canPoolBackend("fits/png", builtIn)).toBe(true);
+    expect(canPoolBackend("outline/yaml+browser/chromium", builtIn)).toBe(false);
+    expect(canPoolBackend("netcdf/pdf", builtIn)).toBe(false);
     expect(canPoolBackend("browser/chromium", builtIn)).toBe(false);
     expect(canPoolBackend("tex/etex", builtIn)).toBe(false);
     expect(canPoolBackend("model/source", builtIn)).toBe(false);

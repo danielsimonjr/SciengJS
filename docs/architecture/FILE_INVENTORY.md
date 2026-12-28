@@ -496,7 +496,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/wavedrom/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 32 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 96 |
 | `src/worker/heap-flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 89 |
-| `src/worker/pool.ts` | @danielsimonjr/sciengjs | src | build-entry | 295 |
+| `src/worker/pool.ts` | @danielsimonjr/sciengjs | src | build-entry | 364 |
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 113 |
 | `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 318 |
 | `src/worker/thrown.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
@@ -1203,7 +1203,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/wavedrom-reader.test.ts` | (root) | tests | test | 372 |
 | `test/unit/worker-exec-argv.test.ts` | (root) | tests | test | 115 |
 | `test/unit/worker-heap-flags.test.ts` | (root) | tests | test | 120 |
-| `test/unit/worker-pool.test.ts` | (root) | tests | test | 111 |
+| `test/unit/worker-pool.test.ts` | (root) | tests | test | 116 |
 | `test/unit/worker-reap.test.ts` | (root) | tests | test | 309 |
 | `test/unit/worker-run.test.ts` | (root) | tests | test | 106 |
 | `test/unit/worker-wasm-limit.test.ts` | (root) | tests | test | 153 |
