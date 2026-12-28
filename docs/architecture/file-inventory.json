@@ -2819,7 +2819,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 692
+      "loc": 749
     },
     {
       "file": "src/sysml/backend-json.ts",

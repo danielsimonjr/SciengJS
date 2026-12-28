@@ -31,8 +31,12 @@ export function holdsForbiddenChar(value: unknown): boolean {
   return false;
 }
 
+/** Matches any character that requires escaping or replacement in XML text or attribute values. */
+const XML_ESCAPE_NEEDED = /[&<>"'\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff\ufffe\uffff]/;
+
 /** Makes text safe for an XML text node or a quoted attribute value: XML-safe, with the five markup characters escaped. */
 export function escapeXml(text: string): string {
+  if (!XML_ESCAPE_NEEDED.test(text)) return text;
   return xmlSafe(text)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -225,9 +229,11 @@ function isXmlChar(cp: number): boolean {
 
 /** Decodes the references of an XML text or attribute value. A reference that XML does not define is an error. */
 function decode(text: string, offset: number): string {
+  let amp = text.indexOf("&");
+  if (amp === -1) return text;
   let out = "";
   let i = 0;
-  for (let amp = text.indexOf("&"); amp !== -1; amp = text.indexOf("&", i)) {
+  for (; amp !== -1; amp = text.indexOf("&", i)) {
     out += text.slice(i, amp);
     REFERENCE.lastIndex = amp;
     const m = REFERENCE.exec(text);
@@ -343,37 +349,56 @@ function escapeText(text: string): string {
   return text.replace(/[&<>]/g, (ch) => (ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : "&gt;"));
 }
 
-function isSpace(c: string | undefined): boolean {
-  return c === " " || c === "\t" || c === "\n" || c === "\r";
+function isSpaceCode(c: number): boolean {
+  return c === 32 || c === 9 || c === 10 || c === 13;
 }
 
-/** Reads the attributes of a start tag from `i` up to `>` or `/>`. */
-function readAttributes(svg: string, i: number): { attrs: Attr[]; end: number; selfClose: boolean } {
-  const attrs: Attr[] = [];
-  const seen = new Set<string>();
+/** Pre-check for attribute values that could trigger CSS URL/import/expression parsing (`\`, `(`, or `@`). */
+const CSS_ATTR_HINT = /[\\(@]/;
+
+/**
+ * Reads the attributes of a start tag from `i` up to `>` or `/>` into the caller-supplied `attrs` array, reusing
+ * `seen` for duplicate detection and `pool` for Attr slot reuse. Returns the end offset, negated when self-closing.
+ */
+function readAttributes(svg: string, i: number, attrs: Attr[], seen: Set<string>, pool: Attr[]): number {
+  attrs.length = 0;
+  seen.clear();
   for (;;) {
     const before = i;
-    while (isSpace(svg[i])) i++;
-    if (svg[i] === ">") return { attrs, end: i + 1, selfClose: false };
-    if (svg[i] === "/" && svg[i + 1] === ">") return { attrs, end: i + 2, selfClose: true };
+    while (isSpaceCode(svg.charCodeAt(i))) i++;
+    const ch = svg.charCodeAt(i);
+    if (ch === 62) return i + 1;
+    if (ch === 47 && svg.charCodeAt(i + 1) === 62) return -(i + 2);
     if (i === before) fail("an attribute that follows the name or a value with no space", i);
     NAME.lastIndex = i;
     const name = NAME.exec(svg);
     if (name === null) fail("a character that starts no attribute name", i);
     let j = i + name[0].length;
-    while (isSpace(svg[j])) j++;
-    if (svg[j] !== "=") fail(`the attribute ${shown(name[0])} has no value`, j);
+    while (isSpaceCode(svg.charCodeAt(j))) j++;
+    if (svg.charCodeAt(j) !== 61) fail(`the attribute ${shown(name[0])} has no value`, j);
     j++;
-    while (isSpace(svg[j])) j++;
-    const quote = svg[j];
-    if (quote !== '"' && quote !== "'") fail(`the value of ${shown(name[0])} has no quote`, j);
-    const close = svg.indexOf(quote, j + 1);
+    while (isSpaceCode(svg.charCodeAt(j))) j++;
+    const quoteCode = svg.charCodeAt(j);
+    if (quoteCode !== 34 && quoteCode !== 39) fail(`the value of ${shown(name[0])} has no quote`, j);
+    const close = svg.indexOf(quoteCode === 34 ? '"' : "'", j + 1);
     if (close === -1) fail(`the value of ${shown(name[0])} has no end quote`, j);
     const raw = svg.slice(j + 1, close);
     if (raw.includes("<")) fail(`the value of ${shown(name[0])} holds a <`, j);
     if (seen.has(name[0])) fail(`the attribute ${shown(name[0])} is given twice`, i);
     seen.add(name[0]);
-    attrs.push({ name: name[0], value: decode(raw, j + 1), start: before, end: close + 1 });
+    const value = raw.indexOf("&") === -1 ? raw : decode(raw, j + 1);
+    const slotIndex = attrs.length;
+    let slot = pool[slotIndex];
+    if (slot === undefined) {
+      slot = { name: name[0], value, start: before, end: close + 1 };
+      pool.push(slot);
+    } else {
+      slot.name = name[0];
+      slot.value = value;
+      slot.start = before;
+      slot.end = close + 1;
+    }
+    attrs.push(slot);
     i = close + 1;
   }
 }
@@ -381,10 +406,15 @@ function readAttributes(svg: string, i: number): { attrs: Attr[]; end: number; s
 /** The reason to remove an attribute, or undefined to keep it. A namespace that is not the expected one removes the element. */
 function attributeVerdict(element: string, html: boolean, attr: Attr, allowLinks: boolean): "keep" | "drop" | "element" {
   const { name, value } = attr;
-  if (name === "xmlns") return value === (html ? XHTML_NS : SVG_NS) ? "keep" : "element";
-  if (name === "xmlns:xlink") return !html && value === XLINK_NS ? "keep" : "element";
-  if (name.toLowerCase().startsWith("on")) return "drop";
-  const allowed = (html ? XHTML_ATTRIBUTES : SVG_ATTRIBUTES).has(name) || /^(?:data|aria)-[a-z0-9._-]+$/.test(name);
+  const c0 = name.charCodeAt(0);
+  if (c0 === 120) {
+    if (name === "xmlns") return value === (html ? XHTML_NS : SVG_NS) ? "keep" : "element";
+    if (name === "xmlns:xlink") return !html && value === XLINK_NS ? "keep" : "element";
+  }
+  if (c0 === 111 || c0 === 79) {
+    if (name.toLowerCase().startsWith("on")) return "drop";
+  }
+  const allowed = (html ? XHTML_ATTRIBUTES : SVG_ATTRIBUTES).has(name) || ((c0 === 100 || c0 === 97) && /^(?:data|aria)-[a-z0-9._-]+$/.test(name));
   if (!allowed) return "drop";
   if (name === "href" || name === "xlink:href") {
     if (element === "a" && !allowLinks && !value.trim().startsWith("#")) return "drop";
@@ -393,6 +423,7 @@ function attributeVerdict(element: string, html: boolean, attr: Attr, allowLinks
   }
   if (name === "style") return cssSafe(value) ? "keep" : "drop";
   if (name === "attributeName") return ANIMATED_ATTRIBUTES.has(value) ? "keep" : "element";
+  if (!CSS_ATTR_HINT.test(value)) return "keep";
   // The browser reads a presentation value with its CSS parser, where an escape such as "u\72l(" spells "url(".
   if (value.includes("\\") || /url\s*\(/i.test(value) || /@import|image-set\(|expression\(/i.test(value)) return cssSafe(value) ? "keep" : "drop";
   return "keep";
@@ -438,6 +469,12 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
   if (svg !== input) warn(FORBIDDEN_CHAR_WARNING);
   const edits: Edit[] = [];
   const stack: Open[] = [];
+  const attrs: Attr[] = [];
+  const attrPool: Attr[] = [];
+  const attrSeen = new Set<string>();
+  const drops: Attr[] = [];
+  const hasXlinkPrefix = svg.includes("xlink:");
+  const hasUseElement = svg.includes("<use");
   const targets = new Set<string>();
   const containsUse = new Set<string>();
   let elements = 0;
@@ -471,10 +508,20 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
   let i = 0;
   const len = svg.length;
   const text = (from: number, to: number): void => {
+    if (from === to) return;
+    const top = stack[stack.length - 1];
+    if (
+      top !== undefined &&
+      top.css === undefined &&
+      to - from <= 2 &&
+      svg.charCodeAt(from) !== 38 &&
+      (to - from === 1 || svg.charCodeAt(from + 1) !== 38)
+    ) {
+      return;
+    }
     const chunk = svg.slice(from, to);
     if (chunk.includes("]]>")) fail("the text holds ]]>", from);
     const value = decode(chunk, from);
-    const top = stack[stack.length - 1];
     if (top === undefined) {
       if (value.trim() !== "") fail("text outside the root element", from);
     } else if (top.css !== undefined) {
@@ -489,7 +536,8 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
       break;
     }
     text(i, lt);
-    if (svg.startsWith("<?", lt)) {
+    const c1 = svg.charCodeAt(lt + 1);
+    if (c1 === 63) {
       const end = svg.indexOf("?>", lt + 2);
       if (end === -1) fail("a processing instruction with no end", lt);
       let stop = end + 2;
@@ -514,53 +562,55 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
       i = stop;
       continue;
     }
-    if (svg.startsWith("<!--", lt)) {
-      const end = svg.indexOf("-->", lt + 4);
-      if (end === -1) fail("a comment with no end", lt);
-      const content = svg.slice(lt + 4, end);
-      // XML 1.0 forbids "--" in a comment, and a comment that ends with "-", as in "<!--a--->".
-      if (content.includes("--") || content.endsWith("-")) fail("a comment that holds --", lt);
-      // An HTML parser ends a comment that starts with ">" or "->" at once, and reads a comment in an HTML style element
-      // as CSS. A comment with no < and no > outside a style element ends at the same place for both readers.
-      if ((/[<>]/.test(content) || stack[stack.length - 1]?.css !== undefined) && removedOpen === 0) {
-        edits.push({ start: lt, end: end + 3 });
-        warn(MARKUP_COMMENT_WARNING);
+    if (c1 === 33) {
+      if (svg.startsWith("<!--", lt)) {
+        const end = svg.indexOf("-->", lt + 4);
+        if (end === -1) fail("a comment with no end", lt);
+        const content = svg.slice(lt + 4, end);
+        // XML 1.0 forbids "--" in a comment, and a comment that ends with "-", as in "<!--a--->".
+        if (content.includes("--") || content.endsWith("-")) fail("a comment that holds --", lt);
+        // An HTML parser ends a comment that starts with ">" or "->" at once, and reads a comment in an HTML style element
+        // as CSS. A comment with no < and no > outside a style element ends at the same place for both readers.
+        if ((/[<>]/.test(content) || stack[stack.length - 1]?.css !== undefined) && removedOpen === 0) {
+          edits.push({ start: lt, end: end + 3 });
+          warn(MARKUP_COMMENT_WARNING);
+        }
+        i = end + 3;
+        continue;
       }
-      i = end + 3;
-      continue;
-    }
-    if (svg.startsWith("<![CDATA[", lt)) {
-      const end = svg.indexOf("]]>", lt + 9);
-      if (end === -1) fail("a CDATA section with no end", lt);
-      const top = stack[stack.length - 1];
-      if (top === undefined) fail("a CDATA section outside the root element", lt);
-      // An HTML parser reads a CDATA section in an HTML element as a comment that ends at the first ">". Escaped text
-      // means the same to both readers.
-      const content = svg.slice(lt + 9, end);
-      if (top.css !== undefined) {
-        top.css += content;
-        top.raw += escapeText(content);
+      if (svg.startsWith("<![CDATA[", lt)) {
+        const end = svg.indexOf("]]>", lt + 9);
+        if (end === -1) fail("a CDATA section with no end", lt);
+        const top = stack[stack.length - 1];
+        if (top === undefined) fail("a CDATA section outside the root element", lt);
+        // An HTML parser reads a CDATA section in an HTML element as a comment that ends at the first ">". Escaped text
+        // means the same to both readers.
+        const content = svg.slice(lt + 9, end);
+        if (top.css !== undefined) {
+          top.css += content;
+          top.raw += escapeText(content);
+        }
+        if (removedOpen === 0) edits.push({ start: lt, end: end + 3, text: escapeText(content) });
+        i = end + 3;
+        continue;
       }
-      if (removedOpen === 0) edits.push({ start: lt, end: end + 3, text: escapeText(content) });
-      i = end + 3;
-      continue;
+      if (svg.startsWith("<!DOCTYPE", lt)) {
+        if (rootSeen || stack.length > 0) fail("a DOCTYPE after the root element", lt);
+        const end = svg.indexOf(">", lt);
+        if (end === -1) fail("a DOCTYPE with no end", lt);
+        if (svg.slice(lt, end).includes("[")) fail("a DOCTYPE with an internal subset", lt);
+        edits.push({ start: lt, end: end + 1 });
+        i = end + 1;
+        continue;
+      }
     }
-    if (svg.startsWith("<!DOCTYPE", lt)) {
-      if (rootSeen || stack.length > 0) fail("a DOCTYPE after the root element", lt);
-      const end = svg.indexOf(">", lt);
-      if (end === -1) fail("a DOCTYPE with no end", lt);
-      if (svg.slice(lt, end).includes("[")) fail("a DOCTYPE with an internal subset", lt);
-      edits.push({ start: lt, end: end + 1 });
-      i = end + 1;
-      continue;
-    }
-    if (svg[lt + 1] === "/") {
+    if (c1 === 47) {
       NAME.lastIndex = lt + 2;
       const name = NAME.exec(svg);
       if (name === null) fail("an end tag with no name", lt);
       let j = lt + 2 + name[0].length;
-      while (isSpace(svg[j])) j++;
-      if (svg[j] !== ">") fail(`the end tag of ${shown(name[0])} has no >`, j);
+      while (isSpaceCode(svg.charCodeAt(j))) j++;
+      if (svg.charCodeAt(j) !== 62) fail(`the end tag of ${shown(name[0])} has no >`, j);
       const open = stack.pop();
       if (open === undefined || open.name !== name[0]) fail(`the end tag of ${shown(name[0])} closes no open element`, lt);
       if (open.id && uses > open.usesBefore) containsUse.add(open.id);
@@ -582,14 +632,16 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
     }
     const parent = stack[stack.length - 1];
     const html = parent !== undefined && (parent.html || parent.name === "foreignObject");
-    const { attrs, end, selfClose } = readAttributes(svg, lt + 1 + name[0].length);
+    const packedEnd = readAttributes(svg, lt + 1 + name[0].length, attrs, attrSeen, attrPool);
+    const selfClose = packedEnd < 0;
+    const end = selfClose ? -packedEnd : packedEnd;
     if (stack.length === 0) {
       rootSeen = true;
       if (name[0] !== "svg") fail(`the root element is ${shown(name[0])}, not svg`, lt);
       rootNameEnd = lt + 1 + name[0].length;
       if (!attrs.some((attr) => attr.name === "xmlns")) rootAdds += ` xmlns="${SVG_NS}"`;
     }
-    const xlink = (parent?.xlink ?? false) || attrs.some((attr) => attr.name === "xmlns:xlink");
+    const xlink = (parent?.xlink ?? false) || (hasXlinkPrefix && attrs.some((attr) => attr.name === "xmlns:xlink"));
     const inRemoved = removedOpen > 0;
     let removed = false;
     if (!inRemoved) {
@@ -606,33 +658,38 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
           warn(warning);
         }
       }
-      const drops: Attr[] = [];
-      for (const attr of removed ? [] : attrs) {
-        const verdict = attributeVerdict(name[0], html, attr, allowLinks);
-        const href = attr.name === "href" || attr.name === "xlink:href";
-        if (verdict === "keep" && href && name[0] === "image" && !allowImage(attr.value)) {
-          removed = true;
-          warn("an image with invalid data or over the image limits was removed");
-          break;
-        }
-        if (verdict === "element") {
-          removed = true;
-          warn(name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} that referenced a resource was removed`);
-          break;
-        }
-        if (verdict === "drop") {
-          drops.push(attr);
-          warn(`an attribute ${shown(attr.name)} of ${name[0]} was removed`);
+      drops.length = 0;
+      if (!removed) {
+        for (let a = 0; a < attrs.length; a++) {
+          const attr = attrs[a]!;
+          const verdict = attributeVerdict(name[0], html, attr, allowLinks);
+          const href = attr.name === "href" || attr.name === "xlink:href";
+          if (verdict === "keep" && href && name[0] === "image" && !allowImage(attr.value)) {
+            removed = true;
+            warn("an image with invalid data or over the image limits was removed");
+            break;
+          }
+          if (verdict === "element") {
+            removed = true;
+            warn(name[0] === "image" ? "an image element that referenced a file was removed" : `an element ${name[0]} that referenced a resource was removed`);
+            break;
+          }
+          if (verdict === "drop") {
+            drops.push(attr);
+            warn(`an attribute ${shown(attr.name)} of ${name[0]} was removed`);
+          }
         }
       }
       if (removed && stack.length === 0) fail("the root element is not allowed", lt);
       if (!removed) for (const attr of drops) edits.push({ start: attr.start, end: attr.end });
-      if (!removed && !xlink && attrs.some((attr) => attr.name.startsWith("xlink:") && !drops.includes(attr))) xlinkMissing = true;
+      if (hasXlinkPrefix) {
+        if (!removed && !xlink && attrs.some((attr) => attr.name.startsWith("xlink:") && !drops.includes(attr))) xlinkMissing = true;
+      }
     }
     // Compare counters at close instead of walking the ancestors at each use.
-    const id = !removed && !inRemoved ? attrs.find(attr => attr.name === "id")?.value : undefined;
+    const id = hasUseElement && !removed && !inRemoved ? attrs.find((attr) => attr.name === "id")?.value : undefined;
     const usesBefore = uses;
-    if (name[0] === "use" && !removed && !inRemoved) {
+    if (hasUseElement && name[0] === "use" && !removed && !inRemoved) {
       uses++;
       if (id) containsUse.add(id);
       for (const attr of attrs) {
@@ -646,24 +703,24 @@ export function sanitizeSvg(input: string, { allowLinks = true } = {}): Sanitize
         }
       }
     }
-    const open: Open = {
-      id,
-      usesBefore,
-      name: name[0],
-      html,
-      removed,
-      phrasing: html && (name[0] === "p" || parent!.phrasing),
-      xlink,
-      start: lt,
-    };
-    if (name[0] === "style" && !html) {
-      open.css = "";
-      open.raw = "";
-    }
     if (selfClose) {
       if (removed) edits.push({ start: lt, end });
       if (stack.length === 0) rootSeen = true;
     } else {
+      const open: Open = {
+        id,
+        usesBefore,
+        name: name[0],
+        html,
+        removed,
+        phrasing: html && (name[0] === "p" || parent!.phrasing),
+        xlink,
+        start: lt,
+      };
+      if (name[0] === "style" && !html) {
+        open.css = "";
+        open.raw = "";
+      }
       stack.push(open);
       if (removed) removedOpen += 1;
     }
