@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] Release 1.5.0. This minor release adds MDZ documents. Close this row after the registry and install checks pass.
+- [x] Release 1.5.0. The [npm package](https://www.npmjs.com/package/@danielsimonjr/sciengjs/v/1.5.0) had the `latest` tag and the same checksum as the [release tarball](https://github.com/danielsimonjr/SciengJS/actions/runs/52246861839). A clean install rendered DOT and TikZ to SVG. Both model formats kept the MDZ workbook byte for byte.
 
 - [x] Read and write MDZ documents with embedded files (issue 352).
 - five-axis (MDZ). Speed: read the archive in memory. Stability: write the same bytes for the same input. Reliability: check the sample workbook and both model formats. Security: limit expansion and keep code inert. Maintainability: reuse the ZIP and Markdown stages.
