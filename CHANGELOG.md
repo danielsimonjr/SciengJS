@@ -4,6 +4,12 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-28
+
+### Added
+
+- Read and write MDZ documents with embedded files. Check the archive, extract Markdown and assets, render offline pages and images, and keep the original bytes in both model formats (issue 352).
+
 ## [1.4.0] - 2026-12-27
 
 ### Added
