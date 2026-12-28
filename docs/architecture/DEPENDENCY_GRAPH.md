@@ -95,7 +95,7 @@ The codebase is organized into the following modules:
 - **ipynb**: 9 files
 - **lean**: 3 files
 - **markdown**: 7 files
-- **math**: 15 files
+- **math**: 20 files
 - **mdz**: 8 files
 - **mermaid**: 15 files
 - **mesh**: 63 files
@@ -115,7 +115,7 @@ The codebase is organized into the following modules:
 - **tex**: 18 files
 - **vcd**: 9 files
 - **wavedrom**: 9 files
-- **worker**: 6 files
+- **worker**: 7 files
 - **xml**: 2 files
 - **yaml**: 3 files
 - **trials/t1-graph**: 3 files
@@ -197,6 +197,7 @@ The codebase is organized into the following modules:
 | `./registry.ts` | `BASIC_MODULE_URL, BackendEntry, CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, Registry` | Import |
 | `./diagnostics.ts` | `MAX_WARNING_CODE_POINTS, cappedDiagnostics, cappedWarnings, errorDiagnostic, isSourceFault, returnedDiagnostic, returnedError, returnedText, warningDiagnostic, Diagnostic` | Import |
 | `./check/stages.ts` | `CHECKED_TYPES, noCheck` | Import |
+| `./worker/pool.ts` | `canPoolBackend, runInPooledWorker` | Import |
 | `./worker/run.ts` | `runInWorker` | Import |
 | `./worker/protocol.ts` | `BackendSettings, BackendOutput, WorkerInputType` | Import (type-only) |
 | `./types.ts` | `BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, Capability, CheckRequest, CheckResult, InputType, OutputFormat, RenderOptions, RenderRequest, RenderResult, RenderSettled` | Import |
@@ -2575,7 +2576,7 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `fs` | `readFileSync` |
+| `fs` | `readFileSync, statSync` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3497,6 +3498,19 @@ The codebase is organized into the following modules:
 
 ## Math Dependencies
 
+### `src/math/adaptor.ts` - Shared MathJax liteAdaptor for this isolate.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@mathjax/src/js/adaptors/liteAdaptor.js` | `liteAdaptor` |
+| `@mathjax/src/js/handlers/html.js` | `RegisterHTMLHandler` |
+
+**Exports:**
+- Functions: `sharedAdaptor`
+
+---
+
 ### `src/math/backend-mathml-pdf.ts` - backend-mathml-pdf module
 
 **Internal Dependencies:**
@@ -3600,6 +3614,19 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/math/font-lazy.ts` - Lazy dynamic font loading and mhchem arrow aliases for MathJax-Newcm.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@mathjax/src/js/mathjax.js` | `mathjax` |
+
+**Exports:**
+- Functions: `loadFontRanges`, `defineMhchemVariant`, `enableDynamicFontLoading`
+- Constants: `MHCHEM_ALIASES`
+
+---
+
 ### `src/math/font-ranges.ts` - Static imports of every dynamic font range of MathJax-Newcm, the default math font. Each import
 
 **External Dependencies:**
@@ -3646,9 +3673,13 @@ The codebase is organized into the following modules:
 | `@mathjax/mathjax-newcm-font/js/svg/dynamic/symbols.js` | `` |
 | `@mathjax/mathjax-newcm-font/js/svg/dynamic/variants.js` | `` |
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./font-lazy.ts` | `MHCHEM_ALIASES, defineMhchemVariant, loadFontRanges` | Re-export |
+
 **Exports:**
-- Functions: `loadFontRanges`, `defineMhchemVariant`
-- Constants: `MHCHEM_ALIASES`
+- Re-exports: `MHCHEM_ALIASES`, `defineMhchemVariant`, `loadFontRanges`
 
 ---
 
@@ -3674,16 +3705,13 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/math/mathml-draw.ts` - MathJax copies an attribute to the SVG group of its element when the element defines no such attribute, for example
+### `src/math/mathml-draw-async.ts` - Async MathML-to-SVG drawing with on-demand dynamic font loading and shared SVG output reuse.
 
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@mathjax/src/js/adaptors/liteAdaptor.js` | `liteAdaptor` |
-| `@mathjax/src/js/handlers/html.js` | `RegisterHTMLHandler` |
 | `@mathjax/src/js/input/mathml.js` | `MathML` |
 | `@mathjax/src/js/mathjax.js` | `mathjax` |
-| `@mathjax/src/js/output/svg.js` | `SVG` |
 | `@mathjax/src/js/util/Entities.js` | `options` |
 
 **Internal Dependencies:**
@@ -3691,13 +3719,40 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `isRenderError, RenderError` | Import |
 | `../svg/safe.ts` | `sanitizeSvg` | Import |
-| `./font-ranges.ts` | `defineMhchemVariant, loadFontRanges` | Import |
-| `./mathml.ts` | `MATHML_ATTRIBUTES, readMathml` | Import |
-| `./tex.ts` | `rejectFontFallback, standaloneSvg` | Import |
+| `./mathml.ts` | `MATHML_ATTRIBUTES` | Import |
+| `./adaptor.ts` | `sharedAdaptor` | Import |
+| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput` | Import |
+| `./svg-post.ts` | `rejectFontFallback, standaloneSvg` | Import |
 
 **Exports:**
 - Interfaces: `MathmlSvg`
+- Functions: `finishMathmlSvg`, `drawMathmlAsync`
+
+---
+
+### `src/math/mathml-draw.ts` - Draws checked MathML text to a standalone SVG with the glyphs as paths. The text must come from `readMathml`: this
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@mathjax/src/js/input/mathml.js` | `MathML` |
+| `@mathjax/src/js/mathjax.js` | `mathjax` |
+| `@mathjax/src/js/util/Entities.js` | `options` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `isRenderError, RenderError` | Import |
+| `./font-ranges.ts` | `` | Import |
+| `./mathml.ts` | `readMathml` | Import |
+| `./mathml-draw-async.ts` | `finishMathmlSvg, MathmlSvg` | Import |
+| `./adaptor.ts` | `sharedAdaptor` | Import |
+| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput` | Import |
+| `./mathml-draw-async.ts` | `MathmlSvg` | Re-export (type-only) |
+
+**Exports:**
 - Functions: `drawMathml`, `mathmlToSvg`
+- Re-exports: `MathmlSvg`
 
 ---
 
@@ -3706,11 +3761,9 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@mathjax/src/js/adaptors/liteAdaptor.js` | `liteAdaptor` |
 | `@mathjax/src/js/core/MathItem.js` | `STATE` |
 | `@mathjax/src/js/core/MmlTree/MmlNode.js` | `MmlNode, TextNode` |
 | `@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js` | `SerializedMmlVisitor` |
-| `@mathjax/src/js/handlers/html.js` | `RegisterHTMLHandler` |
 | `@mathjax/src/js/mathjax.js` | `mathjax` |
 
 **Internal Dependencies:**
@@ -3718,8 +3771,9 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../errors.ts` | `RenderError` | Import |
 | `../svg/safe.ts` | `FORBIDDEN_CHAR_WARNING, xmlSafe` | Import |
-| `./font-ranges.ts` | `MHCHEM_ALIASES` | Import |
+| `./font-lazy.ts` | `MHCHEM_ALIASES` | Import |
 | `./mathml.ts` | `MATHML_NAMESPACE, mathmlValueAllowed` | Import |
+| `./adaptor.ts` | `sharedAdaptor` | Import |
 | `./tex.ts` | `checkTexNesting, stripRequires, texReader, MathOptions` | Import |
 
 **Exports:**
@@ -3743,6 +3797,23 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/math/runtime.ts` - Shared MathJax adaptor and SVG output jax for the math stage.
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@mathjax/src/js/output/svg.js` | `SVG` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./font-lazy.ts` | `defineMhchemVariant, enableDynamicFontLoading, loadFontRanges` | Import |
+
+**Exports:**
+- Functions: `sharedSvgOutput`, `resetSharedSvgOutput`
+
+---
+
 ### `src/math/source.ts` - Rejects with E_LIMIT a math source that holds more than `maxMathChars` characters (UTF-16 code units). MathJax pays a
 
 **Internal Dependencies:**
@@ -3753,10 +3824,22 @@ The codebase is organized into the following modules:
 | `../worker/protocol.ts` | `WorkerJob` | Import (type-only) |
 | `./tex.ts` | `*` | Import |
 | `./mathml.ts` | `*` | Import |
-| `./mathml-draw.ts` | `*` | Import |
+| `./mathml-draw-async.ts` | `*` | Import |
 
 **Exports:**
 - Functions: `checkMathChars`, `requestToSvg`, `mathmlRequestToSvg`
+
+---
+
+### `src/math/svg-post.ts` - Pure SVG post-processing helpers shared by the TeX and MathML math renderers.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError` | Import |
+
+**Exports:**
+- Functions: `rejectFontFallback`, `exToPx`, `standaloneSvg`
 
 ---
 
@@ -3777,11 +3860,8 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@mathjax/src/js/adaptors/liteAdaptor.js` | `liteAdaptor` |
-| `@mathjax/src/js/handlers/html.js` | `RegisterHTMLHandler` |
 | `@mathjax/src/js/mathjax.js` | `mathjax` |
 | `@mathjax/src/js/input/tex.js` | `TeX` |
-| `@mathjax/src/js/output/svg.js` | `SVG` |
 | `@mathjax/src/js/core/MathItem.js` | `STATE` |
 | `@mathjax/src/js/input/tex/base/BaseConfiguration.js` | `` |
 | `@mathjax/src/js/input/tex/ams/AmsConfiguration.js` | `` |
@@ -3795,19 +3875,17 @@ The codebase is organized into the following modules:
 | `../errors.ts` | `RenderError` | Import |
 | `../nesting.ts` | `MAX_NESTING, nestingError` | Import |
 | `../scan-work.ts` | `count` | Import |
-| `./font-ranges.ts` | `defineMhchemVariant, loadFontRanges` | Import |
+| `./adaptor.ts` | `sharedAdaptor` | Import |
+| `./runtime.ts` | `resetSharedSvgOutput, sharedSvgOutput` | Import |
+| `./svg-post.ts` | `rejectFontFallback, standaloneSvg` | Import |
 | `./tag.ts` | `fixedWidthSvg, isFullWidth` | Import |
+| `./svg-post.ts` | `exToPx, rejectFontFallback, standaloneSvg` | Re-export |
 
 **Exports:**
 - Interfaces: `MathOptions`
-- Functions:
-
-  ```text
-  stripRequires, rejectFontFallback, exToPx, standaloneSvg, chemArgumentChars, checkTexNesting,
-  texReader, checkMath, mathToSvg
-  ```
-
+- Functions: `stripRequires`, `chemArgumentChars`, `checkTexNesting`, `texReader`, `checkMath`, `mathToSvg`
 - Constants: `MATH_PACKAGES`
+- Re-exports: `exToPx`, `rejectFontFallback`, `standaloneSvg`
 
 ---
 
@@ -7726,7 +7804,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../errors.ts` | `RenderError, RENDER_ERROR_CODES, isRenderError, RenderErrorCode` | Import |
-| `./protocol.ts` | `BackendOutput, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
+| `./protocol.ts` | `BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
 | `../diagnostics.ts` | `cappedDiagnostics, cappedWarnings` | Import |
 | `../browser/profile.ts` | `setProfileRoot` | Import |
 | `../browser/launcher.ts` | `parentLauncher, setBrowserLauncher` | Import |
@@ -7744,6 +7822,27 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/worker/pool.ts` - Bounded warm worker pool for pure, stateless, non-browser render backends.
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `worker_threads` | `Worker` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../errors.ts` | `RenderError, copyError` | Import |
+| `../timer.ts` | `checkDelay, startTimer` | Import |
+| `./protocol.ts` | `BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage` | Import (type-only) |
+| `./run.ts` | `DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl` | Import |
+| `./thrown.ts` | `describeThrown` | Import |
+
+**Exports:**
+- Functions: `canPoolBackend`, `runInPooledWorker`
+
+---
+
 ### `src/worker/protocol.ts` - The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the
 
 **Internal Dependencies:**
@@ -7758,7 +7857,7 @@ The codebase is organized into the following modules:
 | `../types.ts` | `InputType, RenderInputType, OutputFormat, RenderAsset, RenderOptions` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `BackendSettings`, `WorkerJob`, `BackendOutput`
+- Interfaces: `BackendSettings`, `WorkerJob`, `BackendOutput`, `PooledWorkerInit`
 - Types: `WorkerInputType`, `WorkerMessage`
 
 ---
@@ -7795,7 +7894,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `WorkerExit`, `WorkerLimits`
-- Functions: `workerExecArgv`, `constructWorker`, `runInWorker`
+- Functions: `workerExecArgv`, `constructWorker`, `workerEntryUrl`, `spawnConfiguredWorker`, `stopWorker`, `runInWorker`
 - Constants: `DEFAULT_REAP_WAIT_MS`, `DEFAULT_TERMINATE_WAIT_MS`
 - Re-exports: `JOB_PREFIX`, `reapJob`, `ReapDeps`
 
@@ -8152,8 +8251,8 @@ The codebase is organized into the following modules:
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/errors` | 1 file | 227 files |
-| `src/worker/protocol` | 7 files | 137 files |
+| `src/errors` | 1 file | 230 files |
+| `src/worker/protocol` | 7 files | 138 files |
 | `src/graph/text` | 1 file | 76 files |
 | `src/svg/safe` | 2 files | 53 files |
 | `src/check/stages` | 51 files | 2 files |
@@ -8178,10 +8277,10 @@ The codebase is organized into the following modules:
 | `src/mesh/cad-build` | 9 files | 8 files |
 | `src/dataset/render` | 13 files | 3 files |
 | `src/fits/content` | 13 files | 3 files |
+| `src/core` | 14 files | 1 file |
 | `src/index` | 12 files | 3 files |
 | `src/outline/mesh` | 14 files | 1 file |
 | `src/plot/backend-svg` | 7 files | 8 files |
-| `src/core` | 13 files | 1 file |
 | `src/dmn/render` | 8 files | 6 files |
 | `src/interchange/media` | 10 files | 4 files |
 | `src/markdown/blocks` | 11 files | 3 files |
@@ -8457,17 +8556,17 @@ graph TD
     end
 
     subgraph Math
-        N162[backend-mathml-pdf]
-        N163[backend-mathml-png]
-        N164[backend-mathml-svg]
-        N165[backend-mathml]
-        N166[backend-pdf]
-        N167[backend-png]
-        N168[backend-svg]
-        N169[font-ranges]
-        N170[index]
-        N171[mathml-draw]
-        N172[...5 more]
+        N162[adaptor]
+        N163[backend-mathml-pdf]
+        N164[backend-mathml-png]
+        N165[backend-mathml-svg]
+        N166[backend-mathml]
+        N167[backend-pdf]
+        N168[backend-png]
+        N169[backend-svg]
+        N170[font-lazy]
+        N171[font-ranges]
+        N172[...10 more]
     end
 
     subgraph Mdz
@@ -8685,83 +8784,84 @@ graph TD
     subgraph Worker
         N328[entry]
         N329[heap-flags]
-        N330[protocol]
-        N331[run]
-        N332[thrown]
-        N333[wasm-limit]
+        N330[pool]
+        N331[protocol]
+        N332[run]
+        N333[thrown]
+        N334[wasm-limit]
     end
 
     subgraph Xml
-        N334[omissions]
-        N335[strict]
+        N335[omissions]
+        N336[strict]
     end
 
     subgraph Yaml
-        N336[index]
-        N337[reader]
-        N338[scalar]
+        N337[index]
+        N338[reader]
+        N339[scalar]
     end
 
     subgraph Trials/t1-graph
-        N339[compare-layout.mjs]
-        N340[make-sources.mjs]
-        N341[measure.mjs]
-    end
-
-    subgraph Trials/t2-mesh
+        N340[compare-layout.mjs]
+        N341[make-sources.mjs]
         N342[measure.mjs]
     end
 
+    subgraph Trials/t2-mesh
+        N343[measure.mjs]
+    end
+
     subgraph Trials/t3-tex
-        N343[index.cjs]
+        N344[index.cjs]
     end
 
     subgraph Trials/t4-browser
-        N344[pinned.js]
-        N345[measure.mjs]
+        N345[pinned.js]
+        N346[measure.mjs]
     end
 
     subgraph Trials/t7-universal-fit
-        N346[check]
-        N347[controls]
-        N348[core]
-        N349[gen-cad]
-        N350[gen-opts]
-        N351[gen]
-        N352[keys]
-        N353[mappings]
-        N354[sanity]
-        N355[stats]
-        N356[...2 more]
+        N347[check]
+        N348[controls]
+        N349[core]
+        N350[gen-cad]
+        N351[gen-opts]
+        N352[gen]
+        N353[keys]
+        N354[mappings]
+        N355[sanity]
+        N356[stats]
+        N357[...2 more]
     end
 
     N0 --> N5
     N11 --> N185
     N11 --> N119
-    N11 --> N330
+    N11 --> N331
     N11 --> N18
     N12 --> N112
     N12 --> N119
-    N12 --> N330
+    N12 --> N331
     N12 --> N18
-    N13 --> N330
+    N13 --> N331
     N13 --> N119
     N13 --> N18
-    N14 --> N335
+    N14 --> N336
     N14 --> N17
     N15 --> N119
     N15 --> N17
-    N16 --> N335
+    N16 --> N336
     N16 --> N17
     N16 --> N14
     N16 --> N19
     N16 --> N15
     N16 --> N18
-    N17 --> N334
+    N17 --> N335
     N17 --> N4
     N17 --> N5
     N17 --> N14
-    N17 --> N335
+    N17 --> N336
     N18 --> N115
     N18 --> N288
     N18 --> N15
@@ -8770,20 +8870,20 @@ graph TD
     N19 --> N288
     N19 --> N14
     N19 --> N17
-    N20 --> N330
+    N20 --> N331
     N20 --> N27
-    N21 --> N330
+    N21 --> N331
     N21 --> N27
     N22 --> N112
     N22 --> N119
     N22 --> N5
     N22 --> N185
     N22 --> N187
-    N22 --> N330
+    N22 --> N331
     N22 --> N27
     N22 --> N113
     N22 --> N184
-    N22 --> N168
+    N22 --> N169
     N22 --> N301
     N22 --> N267
     N22 --> N47
@@ -8796,7 +8896,7 @@ graph TD
     N22 --> N218
     N22 --> N252
     N22 --> N70
-    N22 --> N164
+    N22 --> N165
     N22 --> N257
     N22 --> N241
     N22 --> N102
@@ -8819,17 +8919,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1214 |
+| Total Source Files | 1221 |
 | Subsystems | 49 |
-| Total Lines of Code | 170306 |
-| Total Exports | 3480 |
-| Total Re-exports | 880 |
+| Total Lines of Code | 170961 |
+| Total Exports | 3499 |
+| Total Re-exports | 887 |
 | Total Classes | 22 |
-| Total Interfaces | 554 |
-| Total Functions | 1316 |
+| Total Interfaces | 555 |
+| Total Functions | 1327 |
 | Total Type Guards | 33 |
 | Total Enums | 0 |
-| Type-only Imports | 480 |
+| Type-only Imports | 482 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 8 |
 | Files in Runtime Cycles | 0 |

@@ -526,7 +526,9 @@ export const PAIRS: readonly PairSpec[] = [
   ...SOURCE_PAIRS,
 ];
 
+const PAIR_MAP: ReadonlyMap<string, PairSpec> = new Map(PAIRS.map((p) => [`${p.type}:${p.format}`, p]));
+
 /** Returns the pair of the table, or undefined when the design does not list it. */
 export function findPair(type: InputType, format: OutputFormat): PairSpec | undefined {
-  return PAIRS.find((p) => p.type === type && p.format === format);
+  return PAIR_MAP.get(`${type}:${format}`);
 }

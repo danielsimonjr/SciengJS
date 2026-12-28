@@ -31,7 +31,7 @@ export async function requestToSvg(request: WorkerJob["request"]): Promise<strin
 export async function mathmlRequestToSvg(request: WorkerJob["request"]): Promise<{ svg: string; warnings: string[] }> {
   const { readMathml } = await import("./mathml.ts");
   const checked = readMathml(sourceText(request.source), request.settings.maxMathChars);
-  const { drawMathml } = await import("./mathml-draw.ts");
-  const drawn = drawMathml(checked.text);
+  const { drawMathmlAsync } = await import("./mathml-draw-async.ts");
+  const drawn = await drawMathmlAsync(checked.text);
   return { svg: drawn.svg, warnings: [...checked.warnings, ...drawn.warnings] };
 }

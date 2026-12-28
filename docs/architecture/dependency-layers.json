@@ -243,6 +243,13 @@
             ]
           },
           {
+            "file": "./worker/pool.ts",
+            "imports": [
+              "canPoolBackend",
+              "runInPooledWorker"
+            ]
+          },
+          {
             "file": "./worker/run.ts",
             "imports": [
               "runInWorker"
@@ -8122,7 +8129,8 @@
           {
             "module": "fs",
             "imports": [
-              "readFileSync"
+              "readFileSync",
+              "statSync"
             ]
           }
         ],
@@ -11081,6 +11089,32 @@
       }
     },
     "math": {
+      "src/math/adaptor.ts": {
+        "description": "Shared MathJax liteAdaptor for this isolate.",
+        "externalDependencies": [
+          {
+            "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
+            "imports": [
+              "liteAdaptor"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/handlers/html.js",
+            "imports": [
+              "RegisterHTMLHandler"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "sharedAdaptor"
+        ],
+        "functions": [
+          "sharedAdaptor"
+        ]
+      },
       "src/math/backend-mathml-pdf.ts": {
         "description": "backend-mathml-pdf module",
         "externalDependencies": [],
@@ -11351,6 +11385,34 @@
           "render"
         ]
       },
+      "src/math/font-lazy.ts": {
+        "description": "Lazy dynamic font loading and mhchem arrow aliases for MathJax-Newcm.",
+        "externalDependencies": [
+          {
+            "package": "@mathjax/src/js/mathjax.js",
+            "imports": [
+              "mathjax"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "loadFontRanges",
+          "MHCHEM_ALIASES",
+          "defineMhchemVariant",
+          "enableDynamicFontLoading"
+        ],
+        "functions": [
+          "loadFontRanges",
+          "defineMhchemVariant",
+          "enableDynamicFontLoading"
+        ],
+        "constants": [
+          "MHCHEM_ALIASES"
+        ]
+      },
       "src/math/font-ranges.ts": {
         "description": "Static imports of every dynamic font range of MathJax-Newcm, the default math font. Each import",
         "externalDependencies": [
@@ -11516,19 +11578,27 @@
           }
         ],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./font-lazy.ts",
+            "imports": [
+              "MHCHEM_ALIASES",
+              "defineMhchemVariant",
+              "loadFontRanges"
+            ],
+            "reExport": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
-          "loadFontRanges",
           "MHCHEM_ALIASES",
-          "defineMhchemVariant"
+          "defineMhchemVariant",
+          "loadFontRanges"
         ],
-        "functions": [
-          "loadFontRanges",
-          "defineMhchemVariant"
-        ],
-        "constants": [
-          "MHCHEM_ALIASES"
+        "reExported": [
+          "MHCHEM_ALIASES",
+          "defineMhchemVariant",
+          "loadFontRanges"
         ]
       },
       "src/math/index.ts": {
@@ -11610,21 +11680,9 @@
           "MathmlSvg"
         ]
       },
-      "src/math/mathml-draw.ts": {
-        "description": "MathJax copies an attribute to the SVG group of its element when the element defines no such attribute, for example",
+      "src/math/mathml-draw-async.ts": {
+        "description": "Async MathML-to-SVG drawing with on-demand dynamic font loading and shared SVG output reuse.",
         "externalDependencies": [
-          {
-            "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
-            "imports": [
-              "liteAdaptor"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/handlers/html.js",
-            "imports": [
-              "RegisterHTMLHandler"
-            ]
-          },
           {
             "package": "@mathjax/src/js/input/mathml.js",
             "imports": [
@@ -11635,12 +11693,6 @@
             "package": "@mathjax/src/js/mathjax.js",
             "imports": [
               "mathjax"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/output/svg.js",
-            "imports": [
-              "SVG"
             ]
           },
           {
@@ -11666,21 +11718,26 @@
             ]
           },
           {
-            "file": "./font-ranges.ts",
-            "imports": [
-              "defineMhchemVariant",
-              "loadFontRanges"
-            ]
-          },
-          {
             "file": "./mathml.ts",
             "imports": [
-              "MATHML_ATTRIBUTES",
-              "readMathml"
+              "MATHML_ATTRIBUTES"
             ]
           },
           {
-            "file": "./tex.ts",
+            "file": "./adaptor.ts",
+            "imports": [
+              "sharedAdaptor"
+            ]
+          },
+          {
+            "file": "./runtime.ts",
+            "imports": [
+              "resetSharedSvgOutput",
+              "sharedSvgOutput"
+            ]
+          },
+          {
+            "file": "./svg-post.ts",
             "imports": [
               "rejectFontFallback",
               "standaloneSvg"
@@ -11689,10 +11746,94 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "finishMathmlSvg",
+          "drawMathmlAsync"
+        ],
+        "interfaces": [
+          "MathmlSvg"
+        ],
+        "functions": [
+          "finishMathmlSvg",
+          "drawMathmlAsync"
+        ]
+      },
+      "src/math/mathml-draw.ts": {
+        "description": "Draws checked MathML text to a standalone SVG with the glyphs as paths. The text must come from `readMathml`: this",
+        "externalDependencies": [
+          {
+            "package": "@mathjax/src/js/input/mathml.js",
+            "imports": [
+              "MathML"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/mathjax.js",
+            "imports": [
+              "mathjax"
+            ]
+          },
+          {
+            "package": "@mathjax/src/js/util/Entities.js",
+            "imports": [
+              "options"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "./font-ranges.ts",
+            "imports": []
+          },
+          {
+            "file": "./mathml.ts",
+            "imports": [
+              "readMathml"
+            ]
+          },
+          {
+            "file": "./mathml-draw-async.ts",
+            "imports": [
+              "finishMathmlSvg",
+              "MathmlSvg"
+            ]
+          },
+          {
+            "file": "./adaptor.ts",
+            "imports": [
+              "sharedAdaptor"
+            ]
+          },
+          {
+            "file": "./runtime.ts",
+            "imports": [
+              "resetSharedSvgOutput",
+              "sharedSvgOutput"
+            ]
+          },
+          {
+            "file": "./mathml-draw-async.ts",
+            "imports": [
+              "MathmlSvg"
+            ],
+            "reExport": true,
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MathmlSvg",
           "drawMathml",
           "mathmlToSvg"
         ],
-        "interfaces": [
+        "reExported": [
           "MathmlSvg"
         ],
         "functions": [
@@ -11703,12 +11844,6 @@
       "src/math/mathml-write.ts": {
         "description": "The writer of the MathML output. It writes the internal tree of MathJax as presentation MathML. It keeps an attribute",
         "externalDependencies": [
-          {
-            "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
-            "imports": [
-              "liteAdaptor"
-            ]
-          },
           {
             "package": "@mathjax/src/js/core/MathItem.js",
             "imports": [
@@ -11726,12 +11861,6 @@
             "package": "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js",
             "imports": [
               "SerializedMmlVisitor"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/handlers/html.js",
-            "imports": [
-              "RegisterHTMLHandler"
             ]
           },
           {
@@ -11757,7 +11886,7 @@
             ]
           },
           {
-            "file": "./font-ranges.ts",
+            "file": "./font-lazy.ts",
             "imports": [
               "MHCHEM_ALIASES"
             ]
@@ -11767,6 +11896,12 @@
             "imports": [
               "MATHML_NAMESPACE",
               "mathmlValueAllowed"
+            ]
+          },
+          {
+            "file": "./adaptor.ts",
+            "imports": [
+              "sharedAdaptor"
             ]
           },
           {
@@ -11831,6 +11966,37 @@
           "MATHML_ATTRIBUTES"
         ]
       },
+      "src/math/runtime.ts": {
+        "description": "Shared MathJax adaptor and SVG output jax for the math stage.",
+        "externalDependencies": [
+          {
+            "package": "@mathjax/src/js/output/svg.js",
+            "imports": [
+              "SVG"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./font-lazy.ts",
+            "imports": [
+              "defineMhchemVariant",
+              "enableDynamicFontLoading",
+              "loadFontRanges"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "sharedSvgOutput",
+          "resetSharedSvgOutput"
+        ],
+        "functions": [
+          "sharedSvgOutput",
+          "resetSharedSvgOutput"
+        ]
+      },
       "src/math/source.ts": {
         "description": "Rejects with E_LIMIT a math source that holds more than `maxMathChars` characters (UTF-16 code units). MathJax pays a",
         "externalDependencies": [],
@@ -11868,7 +12034,7 @@
             ]
           },
           {
-            "file": "./mathml-draw.ts",
+            "file": "./mathml-draw-async.ts",
             "imports": [
               "*"
             ]
@@ -11884,6 +12050,30 @@
           "checkMathChars",
           "requestToSvg",
           "mathmlRequestToSvg"
+        ]
+      },
+      "src/math/svg-post.ts": {
+        "description": "Pure SVG post-processing helpers shared by the TeX and MathML math renderers.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "rejectFontFallback",
+          "exToPx",
+          "standaloneSvg"
+        ],
+        "functions": [
+          "rejectFontFallback",
+          "exToPx",
+          "standaloneSvg"
         ]
       },
       "src/math/tag.ts": {
@@ -11912,18 +12102,6 @@
         "description": "Removes each `\\require{...}` command from the source and returns the rest. The build loads every",
         "externalDependencies": [
           {
-            "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
-            "imports": [
-              "liteAdaptor"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/handlers/html.js",
-            "imports": [
-              "RegisterHTMLHandler"
-            ]
-          },
-          {
             "package": "@mathjax/src/js/mathjax.js",
             "imports": [
               "mathjax"
@@ -11933,12 +12111,6 @@
             "package": "@mathjax/src/js/input/tex.js",
             "imports": [
               "TeX"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/output/svg.js",
-            "imports": [
-              "SVG"
             ]
           },
           {
@@ -11990,10 +12162,23 @@
             ]
           },
           {
-            "file": "./font-ranges.ts",
+            "file": "./adaptor.ts",
             "imports": [
-              "defineMhchemVariant",
-              "loadFontRanges"
+              "sharedAdaptor"
+            ]
+          },
+          {
+            "file": "./runtime.ts",
+            "imports": [
+              "resetSharedSvgOutput",
+              "sharedSvgOutput"
+            ]
+          },
+          {
+            "file": "./svg-post.ts",
+            "imports": [
+              "rejectFontFallback",
+              "standaloneSvg"
             ]
           },
           {
@@ -12002,29 +12187,40 @@
               "fixedWidthSvg",
               "isFullWidth"
             ]
+          },
+          {
+            "file": "./svg-post.ts",
+            "imports": [
+              "exToPx",
+              "rejectFontFallback",
+              "standaloneSvg"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "exToPx",
+          "rejectFontFallback",
+          "standaloneSvg",
           "MATH_PACKAGES",
           "stripRequires",
-          "rejectFontFallback",
-          "exToPx",
-          "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
           "texReader",
           "checkMath",
           "mathToSvg"
         ],
+        "reExported": [
+          "exToPx",
+          "rejectFontFallback",
+          "standaloneSvg"
+        ],
         "interfaces": [
           "MathOptions"
         ],
         "functions": [
           "stripRequires",
-          "rejectFontFallback",
-          "exToPx",
-          "standaloneSvg",
           "chemArgumentChars",
           "checkTexNesting",
           "texReader",
@@ -24483,6 +24679,7 @@
             "file": "./protocol.ts",
             "imports": [
               "BackendOutput",
+              "PooledWorkerInit",
               "WorkerInputType",
               "WorkerJob",
               "WorkerMessage"
@@ -24550,6 +24747,69 @@
           "startUnderOwnLimit"
         ]
       },
+      "src/worker/pool.ts": {
+        "description": "Bounded warm worker pool for pure, stateless, non-browser render backends.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "worker_threads",
+            "imports": [
+              "Worker"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError",
+              "copyError"
+            ]
+          },
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "checkDelay",
+              "startTimer"
+            ]
+          },
+          {
+            "file": "./protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "PooledWorkerInit",
+              "WorkerInputType",
+              "WorkerJob",
+              "WorkerMessage"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./run.ts",
+            "imports": [
+              "DEFAULT_TERMINATE_WAIT_MS",
+              "spawnConfiguredWorker",
+              "stopWorker",
+              "workerEntryUrl"
+            ]
+          },
+          {
+            "file": "./thrown.ts",
+            "imports": [
+              "describeThrown"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "canPoolBackend",
+          "runInPooledWorker"
+        ],
+        "functions": [
+          "canPoolBackend",
+          "runInPooledWorker"
+        ]
+      },
       "src/worker/protocol.ts": {
         "description": "The error of a preload of the core TeX bundle that failed in the parent process. The worker reports this error at the",
         "externalDependencies": [],
@@ -24615,7 +24875,8 @@
         "interfaces": [
           "BackendSettings",
           "WorkerJob",
-          "BackendOutput"
+          "BackendOutput",
+          "PooledWorkerInit"
         ]
       },
       "src/worker/run.ts": {
@@ -24775,6 +25036,9 @@
           "ReapDeps",
           "workerExecArgv",
           "constructWorker",
+          "workerEntryUrl",
+          "spawnConfiguredWorker",
+          "stopWorker",
           "runInWorker"
         ],
         "reExported": [
@@ -24789,6 +25053,9 @@
         "functions": [
           "workerExecArgv",
           "constructWorker",
+          "workerEntryUrl",
+          "spawnConfiguredWorker",
+          "stopWorker",
           "runInWorker"
         ],
         "constants": [
@@ -25986,6 +26253,7 @@
     {
       "name": "Math",
       "files": [
+        "src/math/adaptor.ts",
         "src/math/backend-mathml-pdf.ts",
         "src/math/backend-mathml-png.ts",
         "src/math/backend-mathml-svg.ts",
@@ -25993,12 +26261,16 @@
         "src/math/backend-pdf.ts",
         "src/math/backend-png.ts",
         "src/math/backend-svg.ts",
+        "src/math/font-lazy.ts",
         "src/math/font-ranges.ts",
         "src/math/index.ts",
+        "src/math/mathml-draw-async.ts",
         "src/math/mathml-draw.ts",
         "src/math/mathml-write.ts",
         "src/math/mathml.ts",
+        "src/math/runtime.ts",
         "src/math/source.ts",
+        "src/math/svg-post.ts",
         "src/math/tag.ts",
         "src/math/tex.ts"
       ]
@@ -26332,6 +26604,7 @@
       "files": [
         "src/worker/entry.ts",
         "src/worker/heap-flags.ts",
+        "src/worker/pool.ts",
         "src/worker/protocol.ts",
         "src/worker/run.ts",
         "src/worker/thrown.ts",

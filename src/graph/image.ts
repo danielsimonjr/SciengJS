@@ -255,9 +255,10 @@ export function stripImageAttributes(
   omitted?: (name: string, line: number) => void,
 ): StripResult {
   const tokens = tokenize(source, omitted !== undefined);
-  const chars = source.split("");
+  let chars: string[] | undefined;
   const removed: ImageRemoval[] = [];
   const remove = ({ start, end, key, line, file }: Range): void => {
+    chars ??= source.split("");
     for (let k = start; k < end; k++) chars[k] = source[k] === "\n" ? "\n" : " ";
     if (report === undefined) removed.push({ key, line, file });
     else report({ key, line, file });
@@ -305,5 +306,5 @@ export function stripImageAttributes(
     remove({ start: key.start, end, key: key.text, line: lines.at(key.start), file: value.text });
     i += 2;
   }
-  return { source: chars.join(""), removed };
+  return { source: chars === undefined ? source : chars.join(""), removed };
 }

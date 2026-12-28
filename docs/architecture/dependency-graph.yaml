@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1214
+  totalFiles: 1221
   totalModules: 3
-  totalExports: 3480
+  totalExports: 3499
 modules:
   tools:
     scripts/3d/cases.mjs:
@@ -2888,6 +2888,11 @@ modules:
           imports:
             - CHECKED_TYPES
             - noCheck
+          typeOnly: false
+        - file: src/worker/pool.ts
+          imports:
+            - canPoolBackend
+            - runInPooledWorker
           typeOnly: false
         - file: src/worker/run.ts
           imports:
@@ -6872,6 +6877,14 @@ modules:
         - Block
         - MarkdownDocument
         - readMarkdown
+    src/math/adaptor.ts:
+      externalDependencies:
+        - '@mathjax/src/js/adaptors/liteAdaptor.js'
+        - '@mathjax/src/js/handlers/html.js'
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - sharedAdaptor
     src/math/backend-mathml-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7027,6 +7040,16 @@ modules:
           typeOnly: false
       exports:
         - render
+    src/math/font-lazy.ts:
+      externalDependencies:
+        - '@mathjax/src/js/mathjax.js'
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - loadFontRanges
+        - MHCHEM_ALIASES
+        - defineMhchemVariant
+        - enableDynamicFontLoading
     src/math/font-ranges.ts:
       externalDependencies:
         - '@mathjax/mathjax-newcm-font/js/svg/dynamic/PUA.js'
@@ -7070,11 +7093,17 @@ modules:
         - '@mathjax/mathjax-newcm-font/js/svg/dynamic/symbols.js'
         - '@mathjax/mathjax-newcm-font/js/svg/dynamic/variants.js'
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/math/font-lazy.ts
+          imports:
+            - MHCHEM_ALIASES
+            - defineMhchemVariant
+            - loadFontRanges
+          typeOnly: false
       exports:
-        - loadFontRanges
         - MHCHEM_ALIASES
         - defineMhchemVariant
+        - loadFontRanges
     src/math/index.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7119,13 +7148,10 @@ modules:
         - MathmlAttributeKind
         - mathmlToSvg
         - MathmlSvg
-    src/math/mathml-draw.ts:
+    src/math/mathml-draw-async.ts:
       externalDependencies:
-        - '@mathjax/src/js/adaptors/liteAdaptor.js'
-        - '@mathjax/src/js/handlers/html.js'
         - '@mathjax/src/js/input/mathml.js'
         - '@mathjax/src/js/mathjax.js'
-        - '@mathjax/src/js/output/svg.js'
         - '@mathjax/src/js/util/Entities.js'
       nodeDependencies: []
       internalDependencies:
@@ -7138,32 +7164,74 @@ modules:
           imports:
             - sanitizeSvg
           typeOnly: false
-        - file: src/math/font-ranges.ts
-          imports:
-            - defineMhchemVariant
-            - loadFontRanges
-          typeOnly: false
         - file: src/math/mathml.ts
           imports:
             - MATHML_ATTRIBUTES
-            - readMathml
           typeOnly: false
-        - file: src/math/tex.ts
+        - file: src/math/adaptor.ts
+          imports:
+            - sharedAdaptor
+          typeOnly: false
+        - file: src/math/runtime.ts
+          imports:
+            - resetSharedSvgOutput
+            - sharedSvgOutput
+          typeOnly: false
+        - file: src/math/svg-post.ts
           imports:
             - rejectFontFallback
             - standaloneSvg
           typeOnly: false
       exports:
         - MathmlSvg
+        - finishMathmlSvg
+        - drawMathmlAsync
+    src/math/mathml-draw.ts:
+      externalDependencies:
+        - '@mathjax/src/js/input/mathml.js'
+        - '@mathjax/src/js/mathjax.js'
+        - '@mathjax/src/js/util/Entities.js'
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - isRenderError
+            - RenderError
+          typeOnly: false
+        - file: src/math/font-ranges.ts
+          imports: []
+          typeOnly: false
+        - file: src/math/mathml.ts
+          imports:
+            - readMathml
+          typeOnly: false
+        - file: src/math/mathml-draw-async.ts
+          imports:
+            - finishMathmlSvg
+            - MathmlSvg
+          typeOnly: false
+        - file: src/math/adaptor.ts
+          imports:
+            - sharedAdaptor
+          typeOnly: false
+        - file: src/math/runtime.ts
+          imports:
+            - resetSharedSvgOutput
+            - sharedSvgOutput
+          typeOnly: false
+        - file: src/math/mathml-draw-async.ts
+          imports:
+            - MathmlSvg
+          typeOnly: true
+      exports:
+        - MathmlSvg
         - drawMathml
         - mathmlToSvg
     src/math/mathml-write.ts:
       externalDependencies:
-        - '@mathjax/src/js/adaptors/liteAdaptor.js'
         - '@mathjax/src/js/core/MathItem.js'
         - '@mathjax/src/js/core/MmlTree/MmlNode.js'
         - '@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js'
-        - '@mathjax/src/js/handlers/html.js'
         - '@mathjax/src/js/mathjax.js'
       nodeDependencies: []
       internalDependencies:
@@ -7176,7 +7244,7 @@ modules:
             - FORBIDDEN_CHAR_WARNING
             - xmlSafe
           typeOnly: false
-        - file: src/math/font-ranges.ts
+        - file: src/math/font-lazy.ts
           imports:
             - MHCHEM_ALIASES
           typeOnly: false
@@ -7184,6 +7252,10 @@ modules:
           imports:
             - MATHML_NAMESPACE
             - mathmlValueAllowed
+          typeOnly: false
+        - file: src/math/adaptor.ts
+          imports:
+            - sharedAdaptor
           typeOnly: false
         - file: src/math/tex.ts
           imports:
@@ -7219,6 +7291,20 @@ modules:
         - mathmlValueAllowed
         - CheckedMathml
         - readMathml
+    src/math/runtime.ts:
+      externalDependencies:
+        - '@mathjax/src/js/output/svg.js'
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/math/font-lazy.ts
+          imports:
+            - defineMhchemVariant
+            - enableDynamicFontLoading
+            - loadFontRanges
+          typeOnly: false
+      exports:
+        - sharedSvgOutput
+        - resetSharedSvgOutput
     src/math/source.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7243,7 +7329,7 @@ modules:
           imports:
             - '*'
           typeOnly: false
-        - file: src/math/mathml-draw.ts
+        - file: src/math/mathml-draw-async.ts
           imports:
             - '*'
           typeOnly: false
@@ -7251,6 +7337,18 @@ modules:
         - checkMathChars
         - requestToSvg
         - mathmlRequestToSvg
+    src/math/svg-post.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+          typeOnly: false
+      exports:
+        - rejectFontFallback
+        - exToPx
+        - standaloneSvg
     src/math/tag.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7264,9 +7362,7 @@ modules:
         - fixedWidthSvg
     src/math/tex.ts:
       externalDependencies:
-        - '@mathjax/src/js/adaptors/liteAdaptor.js'
         - '@mathjax/src/js/core/MathItem.js'
-        - '@mathjax/src/js/handlers/html.js'
         - '@mathjax/src/js/input/tex.js'
         - '@mathjax/src/js/input/tex/ams/AmsConfiguration.js'
         - '@mathjax/src/js/input/tex/base/BaseConfiguration.js'
@@ -7274,7 +7370,6 @@ modules:
         - '@mathjax/src/js/input/tex/color/ColorConfiguration.js'
         - '@mathjax/src/js/input/tex/mhchem/MhchemConfiguration.js'
         - '@mathjax/src/js/mathjax.js'
-        - '@mathjax/src/js/output/svg.js'
       nodeDependencies: []
       internalDependencies:
         - file: src/errors.ts
@@ -7290,23 +7385,38 @@ modules:
           imports:
             - count
           typeOnly: false
-        - file: src/math/font-ranges.ts
+        - file: src/math/adaptor.ts
           imports:
-            - defineMhchemVariant
-            - loadFontRanges
+            - sharedAdaptor
+          typeOnly: false
+        - file: src/math/runtime.ts
+          imports:
+            - resetSharedSvgOutput
+            - sharedSvgOutput
+          typeOnly: false
+        - file: src/math/svg-post.ts
+          imports:
+            - rejectFontFallback
+            - standaloneSvg
           typeOnly: false
         - file: src/math/tag.ts
           imports:
             - fixedWidthSvg
             - isFullWidth
           typeOnly: false
+        - file: src/math/svg-post.ts
+          imports:
+            - exToPx
+            - rejectFontFallback
+            - standaloneSvg
+          typeOnly: false
       exports:
+        - exToPx
+        - rejectFontFallback
+        - standaloneSvg
         - MATH_PACKAGES
         - MathOptions
         - stripRequires
-        - rejectFontFallback
-        - exToPx
-        - standaloneSvg
         - chemArgumentChars
         - checkTexNesting
         - texReader
@@ -14784,6 +14894,7 @@ modules:
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
+            - PooledWorkerInit
             - WorkerInputType
             - WorkerJob
             - WorkerMessage
@@ -14824,6 +14935,43 @@ modules:
         - hostHeapFlags
         - StartedWorker
         - startUnderOwnLimit
+    src/worker/pool.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:worker_threads
+      internalDependencies:
+        - file: src/errors.ts
+          imports:
+            - RenderError
+            - copyError
+          typeOnly: false
+        - file: src/timer.ts
+          imports:
+            - checkDelay
+            - startTimer
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - BackendOutput
+            - PooledWorkerInit
+            - WorkerInputType
+            - WorkerJob
+            - WorkerMessage
+          typeOnly: true
+        - file: src/worker/run.ts
+          imports:
+            - DEFAULT_TERMINATE_WAIT_MS
+            - spawnConfiguredWorker
+            - stopWorker
+            - workerEntryUrl
+          typeOnly: false
+        - file: src/worker/thrown.ts
+          imports:
+            - describeThrown
+          typeOnly: false
+      exports:
+        - canPoolBackend
+        - runInPooledWorker
     src/worker/protocol.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -14866,6 +15014,7 @@ modules:
         - WorkerInputType
         - WorkerJob
         - BackendOutput
+        - PooledWorkerInit
         - WorkerMessage
     src/worker/run.ts:
       externalDependencies: []
@@ -14955,6 +15104,9 @@ modules:
         - ReapDeps
         - workerExecArgv
         - constructWorker
+        - workerEntryUrl
+        - spawnConfiguredWorker
+        - stopWorker
         - runInWorker
     src/worker/thrown.ts:
       externalDependencies: []
@@ -33283,6 +33435,25 @@ modules:
             - startUnderOwnLimit
           typeOnly: false
       exports: []
+    test/unit/worker-pool.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+            - renderAll
+          typeOnly: false
+        - file: src/worker/pool.ts
+          imports:
+            - canPoolBackend
+          typeOnly: false
+        - file: test/support/rejections.ts
+          imports:
+            - rejectionOf
+          typeOnly: false
+      exports: []
     test/unit/worker-reap.test.ts:
       externalDependencies:
         - bun:test
@@ -33415,19 +33586,19 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1214
-  totalSourceFiles: 1214
+  totalTypeScriptFiles: 1221
+  totalSourceFiles: 1221
   totalModules: 3
-  totalLinesOfCode: 170306
-  totalExports: 3480
-  entryRoots: 440
-  reachableFiles: 441
+  totalLinesOfCode: 170961
+  totalExports: 3499
+  entryRoots: 446
+  reachableFiles: 447
   dormantFiles: 19
   orphanedFiles: 19
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 13
-  totalTypeOnlyImports: 480
+  totalTypeOnlyImports: 482
   noImporterFileCount: 15
   unusedExportsCount: 142
   circularDepsTruncated: false
@@ -33436,12 +33607,12 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 22
   totalClasses: 22
-  totalInterfaces: 554
-  totalFunctions: 1316
+  totalInterfaces: 555
+  totalFunctions: 1327
   totalTypeGuards: 33
   totalEnums: 0
   totalConstants: 560
-  totalReExports: 880
+  totalReExports: 887
 reachability:
   roots:
     - src/index.ts
@@ -33636,6 +33807,7 @@ reachability:
     - src/markdown/inline-svg.ts
     - src/markdown/inline.ts
     - src/markdown/reader.ts
+    - src/math/adaptor.ts
     - src/math/backend-mathml-pdf.ts
     - src/math/backend-mathml-png.ts
     - src/math/backend-mathml-svg.ts
@@ -33643,11 +33815,15 @@ reachability:
     - src/math/backend-pdf.ts
     - src/math/backend-png.ts
     - src/math/backend-svg.ts
+    - src/math/font-lazy.ts
     - src/math/font-ranges.ts
+    - src/math/mathml-draw-async.ts
     - src/math/mathml-draw.ts
     - src/math/mathml-write.ts
     - src/math/mathml.ts
+    - src/math/runtime.ts
     - src/math/source.ts
+    - src/math/svg-post.ts
     - src/math/tag.ts
     - src/math/tex.ts
     - src/mdz/archive.ts
@@ -33876,6 +34052,7 @@ reachability:
     - src/wavedrom/render.ts
     - src/worker/entry.ts
     - src/worker/heap-flags.ts
+    - src/worker/pool.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
     - src/worker/thrown.ts
@@ -33884,7 +34061,7 @@ reachability:
     - src/xml/strict.ts
     - src/yaml/reader.ts
     - src/yaml/scalar.ts
-  reachableCount: 441
+  reachableCount: 447
   dormantCount: 19
   orphaned:
     - trials/t1-graph/compare-layout.mjs

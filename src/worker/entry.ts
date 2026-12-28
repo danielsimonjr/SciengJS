@@ -1,6 +1,6 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
-import type { BackendOutput, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
+import type { BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { cappedDiagnostics, cappedWarnings } from "../diagnostics.ts";
 import { setProfileRoot } from "../browser/profile.ts";
 import { parentLauncher, setBrowserLauncher } from "../browser/launcher.ts";
@@ -8,21 +8,34 @@ import { stackOverflowError } from "../nesting.ts";
 import { describeThrown } from "./thrown.ts";
 import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
 
+type BackendModule = Partial<Record<string, (req: WorkerJob<WorkerInputType>["request"]) => BackendOutput | Promise<BackendOutput>>>;
+
+const moduleCache = new Map<string, BackendModule>();
+
+async function loadBackend(moduleUrl: string): Promise<BackendModule> {
+  let mod = moduleCache.get(moduleUrl);
+  if (mod === undefined) {
+    mod = (await import(moduleUrl)) as BackendModule;
+    moduleCache.set(moduleUrl, mod);
+  }
+  return mod;
+}
+
 /**
  * The worker side of a render. The worker loads the backend module, runs one request and posts one message. The message
  * holds the warnings and the diagnostics with the cap of the API, so that the structured clone of a long list stays small.
  * A backend error that is a RenderError keeps its code. A refused WebAssembly growth and a full call stack map to
  * E_LIMIT. Any other thrown value maps to E_INTERNAL, with a message that names its kind and its content.
  */
-async function run(job: WorkerJob<WorkerInputType>, wasm: WasmLimit | undefined): Promise<WorkerMessage> {
+async function run(job: WorkerJob<WorkerInputType>, wasm: WasmLimit | undefined, reportWasmBytes: boolean): Promise<WorkerMessage> {
   try {
     const call = job.call === "check" ? "check" : "render";
-    const mod = (await import(job.moduleUrl)) as Partial<Record<string, (req: WorkerJob<WorkerInputType>["request"]) => BackendOutput | Promise<BackendOutput>>>;
-    const run = mod[call];
-    if (typeof run !== "function") {
+    const mod = await loadBackend(job.moduleUrl);
+    const fn = mod[call];
+    if (typeof fn !== "function") {
       throw new RenderError("E_INTERNAL", `backend module ${job.moduleUrl} exports no ${call} function`);
     }
-    const out = await run(job.request);
+    const out = await fn(job.request);
     return {
       ok: true,
       bytes: out.bytes,
@@ -31,6 +44,7 @@ async function run(job: WorkerJob<WorkerInputType>, wasm: WasmLimit | undefined)
       backend: out.backend,
       assets: out.assets,
       ...(out.diagnostics === undefined ? {} : { diagnostics: cappedDiagnostics(out.diagnostics) }),
+      ...(reportWasmBytes && wasm !== undefined ? { wasmBytes: wasm.bytes() } : {}),
     };
   } catch (err) {
     if (wasm?.tripped()) {
@@ -45,13 +59,34 @@ async function run(job: WorkerJob<WorkerInputType>, wasm: WasmLimit | undefined)
   }
 }
 
-const job = workerData as WorkerJob<WorkerInputType>;
-setProfileRoot(job.jobDir);
-// The parent starts each browser, so that the parent reads its exit after this worker ends at any point.
-if (parentPort !== null) setBrowserLauncher(parentLauncher(parentPort));
-const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);
-const message = await run(job, wasm);
-if (!message.ok && !(RENDER_ERROR_CODES as readonly string[]).includes(message.code)) {
-  message.code = "E_INTERNAL" satisfies RenderErrorCode;
+function postReply(message: WorkerMessage): void {
+  if (!message.ok && !(RENDER_ERROR_CODES as readonly string[]).includes(message.code)) {
+    message.code = "E_INTERNAL" satisfies RenderErrorCode;
+  }
+  if (
+    message.ok &&
+    message.bytes.buffer instanceof ArrayBuffer &&
+    message.bytes.byteOffset === 0 &&
+    message.bytes.byteLength === message.bytes.buffer.byteLength
+  ) {
+    parentPort?.postMessage(message, [message.bytes.buffer]);
+    return;
+  }
+  parentPort?.postMessage(message);
 }
-parentPort?.postMessage(message);
+
+const init = workerData as WorkerJob<WorkerInputType> | PooledWorkerInit;
+if ("pooled" in init && init.pooled === true) {
+  const wasm = installWasmLimit(init.maxMemoryMb);
+  parentPort?.on("message", (job: WorkerJob<WorkerInputType>) => {
+    void run(job, wasm, true).then(postReply);
+  });
+} else {
+  const job = init as WorkerJob<WorkerInputType>;
+  setProfileRoot(job.jobDir);
+  // The parent starts each browser, so that the parent reads its exit after this worker ends at any point.
+  if (parentPort !== null) setBrowserLauncher(parentLauncher(parentPort));
+  const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);
+  const message = await run(job, wasm, false);
+  postReply(message);
+}

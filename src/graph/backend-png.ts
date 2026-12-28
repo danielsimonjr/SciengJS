@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { MAX_SCALE } from "../browser/input.ts";
 import { RenderError } from "../errors.ts";
 import { bundledFontPathIn } from "../assets.ts";
@@ -8,20 +8,52 @@ import { sourceText } from "./text.ts";
 import { isFontFile, svgToPng } from "../raster/index.ts";
 import { rasterWarnings } from "../raster/warnings.ts";
 
+interface CachedFont {
+  mtimeMs: number;
+  size: number;
+  bytes: Buffer;
+}
+
+const FONT_CACHE = new Map<string, CachedFont>();
+const MAX_CACHED_FONTS = 16;
+
 function readFont(path: string, bundled: boolean): Buffer {
+  let mtimeMs = -1;
+  let size = -1;
+  try {
+    const st = statSync(path);
+    mtimeMs = st.mtimeMs;
+    size = st.size;
+    const cached = FONT_CACHE.get(path);
+    if (cached !== undefined && cached.mtimeMs === mtimeMs && cached.size === size) {
+      return cached.bytes;
+    }
+  } catch {
+    FONT_CACHE.delete(path);
+    throw bundled
+      ? new RenderError("E_STAGE_MISSING", "the bundled raster font is missing: " + path)
+      : new RenderError("E_CONFIG", "rasterFont cannot be read: " + path);
+  }
   let bytes: Buffer;
   try {
     bytes = readFileSync(path);
   } catch {
+    FONT_CACHE.delete(path);
     throw bundled
       ? new RenderError("E_STAGE_MISSING", "the bundled raster font is missing: " + path)
       : new RenderError("E_CONFIG", "rasterFont cannot be read: " + path);
   }
   if (!isFontFile(bytes)) {
+    FONT_CACHE.delete(path);
     throw bundled
       ? new RenderError("E_STAGE_MISSING", "the bundled raster font is not a font: " + path)
       : new RenderError("E_CONFIG", "rasterFont is not a TrueType or OpenType font: " + path);
   }
+  if (FONT_CACHE.size >= MAX_CACHED_FONTS) {
+    const oldest = FONT_CACHE.keys().next().value;
+    if (oldest !== undefined) FONT_CACHE.delete(oldest);
+  }
+  FONT_CACHE.set(path, { mtimeMs, size, bytes });
   return bytes;
 }
 

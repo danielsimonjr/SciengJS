@@ -1,13 +1,12 @@
-import { liteAdaptor } from "@mathjax/src/js/adaptors/liteAdaptor.js";
 import { STATE } from "@mathjax/src/js/core/MathItem.js";
 import type { MmlNode, TextNode } from "@mathjax/src/js/core/MmlTree/MmlNode.js";
 import { SerializedMmlVisitor } from "@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js";
-import { RegisterHTMLHandler } from "@mathjax/src/js/handlers/html.js";
 import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { RenderError } from "../errors.ts";
 import { FORBIDDEN_CHAR_WARNING, xmlSafe } from "../svg/safe.ts";
-import { MHCHEM_ALIASES } from "./font-ranges.ts";
+import { MHCHEM_ALIASES } from "./font-lazy.ts";
 import { MATHML_NAMESPACE, mathmlValueAllowed } from "./mathml.ts";
+import { sharedAdaptor } from "./adaptor.ts";
 import { checkTexNesting, stripRequires, texReader, type MathOptions } from "./tex.ts";
 
 /** The standard arrow of each private-use arrow of mhchem, as characters. */
@@ -88,7 +87,7 @@ class MathmlWriter extends SerializedMmlVisitor {
 export async function mathToMathml(source: string, options: MathOptions): Promise<{ mathml: string; warnings: string[] }> {
   checkTexNesting(source, options.maxChemChars);
   const tex = stripRequires(source);
-  RegisterHTMLHandler(liteAdaptor());
+  sharedAdaptor();
   const reader = texReader();
   const doc = mathjax.document("", { InputJax: reader.input });
   const root = doc.convert(tex, { display: options.display, end: STATE.CONVERT }) as MmlNode;

@@ -76,15 +76,23 @@ function format12(view: DataView, start: number): CoverageTest {
   };
 }
 
+const NO_COVERAGE = Symbol("no-coverage");
+const coverageCache = new WeakMap<Uint8Array, CoverageTest | typeof NO_COVERAGE>();
+
 /**
  * Reads the Unicode character map of a TrueType or OpenType font (formats 4 and 12).
  * Returns undefined when the font has no readable map, so the caller skips the check.
  */
 export function fontCovers(font: Uint8Array): CoverageTest | undefined {
+  const cached = coverageCache.get(font);
+  if (cached !== undefined) {
+    return cached === NO_COVERAGE ? undefined : cached;
+  }
   const view = new DataView(font.buffer, font.byteOffset, font.byteLength);
   try {
     const cmap = tableOf(view, "cmap");
     if (cmap === undefined) {
+      coverageCache.set(font, NO_COVERAGE);
       return undefined;
     }
     const tests: CoverageTest[] = [];
@@ -106,10 +114,14 @@ export function fontCovers(font: Uint8Array): CoverageTest | undefined {
       }
     }
     if (tests.length === 0) {
+      coverageCache.set(font, NO_COVERAGE);
       return undefined;
     }
-    return (cp) => tests.some((test) => test(cp));
+    const result: CoverageTest = tests.length === 1 ? tests[0]! : (cp) => tests.some((test) => test(cp));
+    coverageCache.set(font, result);
+    return result;
   } catch {
+    coverageCache.set(font, NO_COVERAGE);
     return undefined;
   }
 }
@@ -137,6 +149,9 @@ function textOf(markup: string): string {
  * italic text draw in that face. A character without a glyph draws no pixel. Each kind gives one warning.
  */
 export function rasterWarnings(svg: string, font: Uint8Array): string[] {
+  if (!svg.includes("<text") && !svg.includes("<tspan")) {
+    return [];
+  }
   const covers = fontCovers(font);
   let bold = 0;
   let italic = 0;
