@@ -3183,7 +3183,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 254
+      "loc": 256
     },
     {
       "file": "src/worker/protocol.ts",
