@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] Release 1.4.0. This minor release adds model files, Lean, YAML and new readers and writers. Close this row after the registry and install checks pass.
+- [x] Release 1.4.0. [The release workflow](https://github.com/danielsimonjr/SciengJS/actions/runs/52187277580) verified the registry checksum and the `latest` tag. A clean install rendered DOT and TikZ to SVG.
 
 - [x] Check 3D exchange files with independent readers (issues 245, 266, 267 and 268). The device and viewer checks remain open.
 - five-axis (3D exchange). Speed: turn the root once. Stability: keep the default USDZ bytes. Reliability: check each camera and both USDZ axes. Security: load only known samples. Maintainability: keep external readers in one manual workflow.
