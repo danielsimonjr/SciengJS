@@ -31,4 +31,4 @@ The file extension is `.mdz`. The proposed media type is `application/vnd.mdz-co
 - The `./mdz` module gives `writeMdz` for Markdown with an optional title and embedded files. Write UTF-8 names and text.
 - Write a deterministic MDZ 2.0 ZIP. Put `manifest.json` first and `document.md` second. Order the assets by section 10.2.
   Derive the document UUID from the content. Use a fixed UTC date for generated documents. Include SHA-256 digests for the content and assets.
-- The scope is a static reader and writer. It makes no claim of full viewer, profile, signature or interactive notebook conformance.
+- The static reader and writer do not implement a full viewer, profiles, signature checks or interactive notebooks.
