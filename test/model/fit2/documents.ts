@@ -8,6 +8,7 @@ import { readMarkdown } from "../../../src/markdown/reader.ts";
 import { mathToMathml } from "../../../src/math/mathml-write.ts";
 import { readMathml } from "../../../src/math/mathml.ts";
 import { checkMathChars } from "../../../src/math/source.ts";
+import { readMdz } from "../../../src/mdz/archive.ts";
 import { detectBundles, sanitize } from "../../../src/tex/detect.ts";
 import { splitPreamble } from "../../../src/tex/preamble.ts";
 import { readXml } from "../../../src/xml/strict.ts";
@@ -77,6 +78,8 @@ export const documents: Record<string, (bytes: Uint8Array) => unknown | Promise<
     return { root: readXml(source).root, elements, textChars, warnings };
   },
   markdown: bytes => readMarkdown(text(bytes)),
+  // Stored entries alias the input. Use the published byte type for each member, including file-backed fixtures.
+  mdz: bytes => readMdz(new Uint8Array(bytes)),
   ipynb: bytes => readNotebook(text(bytes)),
   lean: bytes => parseLean(text(bytes)),
   yaml: bytes => parseYaml(text(bytes)),

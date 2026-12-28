@@ -1,0 +1,124 @@
+{
+  "mutants": [
+    {
+      "id": "mdz-write-1",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "^#[ \\t]+",
+      "replacement": "^##[ \\t]+",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-2",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "typeof markdown !== \"string\" || /[\\ud800-\\udfff]/u.test(markdown)",
+      "replacement": "typeof markdown !== \"string\"",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-3",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "assets.length + 2 >",
+      "replacement": "assets.length + 1 >",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-4",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "checkSize(size + manifest.length);",
+      "replacement": "checkSize(size);",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-5",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "assetRank(a) - assetRank(b)",
+      "replacement": "assetRank(b) - assetRank(a)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-6",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "? -1 : asset.bytes.length",
+      "replacement": "? 99 : asset.bytes.length",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-7",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "Buffer.compare(Buffer.from(a.name), Buffer.from(b.name))",
+      "replacement": "Buffer.compare(Buffer.from(b.name), Buffer.from(a.name))",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-8",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "allow_scripts: false",
+      "replacement": "allow_scripts: true",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-9",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "allow_kernels: false",
+      "replacement": "allow_kernels: true",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-10",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "[title, contentId, assets]",
+      "replacement": "[title, contentId]",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-11",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "asset.name.startsWith(\"assets/by-hash/\")",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-12",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "asset.name.endsWith(\"/\")",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-13",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "validateMdzPaths(assets.map((asset) => asset.name));",
+      "replacement": "void 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-14",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "!title.trim()",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-write-15",
+      "file": "src/mdz/write.ts",
+      "test": "test/unit/mdz-write.test.ts",
+      "original": "(bytes[6]! & 15) | 128",
+      "replacement": "(bytes[6]! & 15) | 64",
+      "equivalent": null
+    }
+  ]
+}

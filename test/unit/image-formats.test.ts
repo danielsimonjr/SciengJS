@@ -40,8 +40,8 @@ describe("the webp and jpeg formats", () => {
     expect(isImageFormat("png")).toBe(false);
   });
 
-  test("53 input types have png, and each one has webp and jpeg on the browser stage", () => {
-    expect(pngTypes).toHaveLength(53);
+  test("54 input types have png, and each one has webp and jpeg on the browser stage", () => {
+    expect(pngTypes).toHaveLength(54);
     for (const format of NEW_FORMATS) {
       expect(PAIRS.filter((p) => p.format === format).map((p) => p.type)).toEqual(pngTypes);
       for (const type of pngTypes) {
@@ -49,7 +49,7 @@ describe("the webp and jpeg formats", () => {
         expect(DEFAULT_REGISTRY[`${type}:${format}`]).toBeDefined();
       }
     }
-    expect(PAIRS).toHaveLength(549);
+    expect(PAIRS).toHaveLength(566);
   });
 
   test("the mermaid pairs name both routes, and both need the browser", () => {
@@ -75,8 +75,8 @@ describe("the webp and jpeg formats", () => {
         const names = Object.keys(specsOf(`${type}:${format}`)).sort();
         expect(names).toEqual([...Object.keys(specsOf(`${type}:png`)), "quality"].sort());
         expect(specsOf(`${type}:${format}`).quality).toMatchObject({ kind: "number", integer: true, min: 1, max: 100 });
-        // One pixel of a FITS file is one pixel of the image in each format, so the fits pairs have no scale.
-        if (type === "dicom" || type === "fits" || type === "netcdf" || type === "hdf5" || type === "netcdf4") expect(names).not.toContain("scale");
+        // Data images keep the pixel grid. MDZ uses the document viewport.
+        if (type === "dicom" || type === "fits" || type === "netcdf" || type === "hdf5" || type === "netcdf4" || type === "mdz") expect(names).not.toContain("scale");
         else expect(specsOf(`${type}:${format}`).scale).toMatchObject({ kind: "number", min: 0, minExclusive: true, max: 8 });
       }
     }

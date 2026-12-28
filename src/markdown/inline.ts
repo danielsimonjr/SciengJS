@@ -2,11 +2,23 @@
 export type Inline =
   | { kind: "text"; text: string }
   | { kind: "code"; text: string }
+  | { kind: "image"; text: string; src: string }
   | { kind: "break" }
   | { kind: "em" | "strong"; children: Inline[] }
   | { kind: "link"; url: string; children: Inline[] };
 
-/** The warning of an image: the engine loads no image. */
+/** An offline document can supply a checked image from its own files. Only fragment links stay active. */
+export interface OfflineMedia {
+  image(url: string, alt: string, warn: (message: string) => void): Extract<Inline, { kind: "image" }> | undefined;
+  references?: ReadonlyMap<string, string>;
+}
+
+/** Reduce whitespace and case differences in the label of a reference-style image. */
+export function referenceLabel(text: string): string {
+  return text.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/** The warning for an image without a local resource. */
 export const IMAGE_WARNING = "an image is not loaded; the page shows its alt text";
 
 /** The warning of a link whose URL is not on the allow-list. */
@@ -82,7 +94,7 @@ class Positions {
  * positions answers each search. A span of one marker holds no closing position of that marker, so the same marker
  * cannot open in it: the depth of the walk is at most the number of marker kinds.
  */
-export function readInline(text: string, firstLine: number, warn: (line: number, message: string) => void): Inline[] {
+export function readInline(text: string, firstLine: number, warn: (line: number, message: string) => void, media?: OfflineMedia): Inline[] {
   const n = text.length;
   const mask = new Uint8Array(n);
   const codeAt = new Map<number, { end: number; text: string }>();
@@ -133,6 +145,21 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
     const paren = urlStops.next(close + 2);
     if (paren >= end || text[paren] !== ")") return undefined;
     return { close, paren };
+  };
+
+  /** An offline image may use a full, collapsed or shortcut reference. Bound the label before copying its text. */
+  const imageTarget = (open: number, end: number): { close: number; paren: number; url: string } | undefined => {
+    const direct = target(open, end);
+    if (direct) return { ...direct, url: text.slice(direct.close + 2, direct.paren) };
+    if (!media?.references?.size) return undefined;
+    const close = closingBracket(open);
+    if (close === undefined || close >= end || plain(close + 1, "(")) return undefined;
+    const paren = plain(close + 1, "[") ? closingBracket(close + 1) : close;
+    if (paren === undefined || paren >= end) return undefined;
+    const [from, to] = paren > close + 2 ? [close + 2, paren] : [open + 1, close];
+    if (to - from > 999) return undefined;
+    const url = media.references.get(referenceLabel(unescaped(from, to)));
+    return url ? { close, paren, url } : undefined;
   };
 
   const walk = (start: number, end: number, links: boolean): Inline[] => {
@@ -200,22 +227,30 @@ export function readInline(text: string, firstLine: number, warn: (line: number,
         const url = unescaped(found.close + 2, found.paren);
         const children = walk(i + 1, found.close, false);
         flush();
-        if (linkAllowed(url)) {
+        if (media ? url.startsWith("#") : linkAllowed(url)) {
           out.push({ kind: "link", url, children });
         } else {
           for (const child of children) out.push(child);
-          warn(firstLine + lineFeeds.before(i), LINK_WARNING);
+          if (media) warn(firstLine + lineFeeds.before(i), "an offline document shows a non-fragment link as text");
+          else warn(firstLine + lineFeeds.before(i), LINK_WARNING);
         }
         i = found.paren + 1;
       } else if (ch === "!" && plain(i + 1, "[")) {
-        const found = target(i + 1, end);
+        const found = imageTarget(i + 1, end);
         if (found === undefined) {
           buffer += ch;
           i++;
           continue;
         }
-        buffer += unescaped(i + 2, found.close);
-        warn(firstLine + lineFeeds.before(i), IMAGE_WARNING);
+        const alt = unescaped(i + 2, found.close);
+        const image = media?.image(found.url, alt, (message) => warn(firstLine + lineFeeds.before(i), message));
+        if (image) {
+          flush();
+          out.push(image);
+        } else {
+          buffer += alt;
+          warn(firstLine + lineFeeds.before(i), IMAGE_WARNING);
+        }
         i = found.paren + 1;
       } else {
         buffer += ch;

@@ -7,6 +7,7 @@
  */
 import { inflateRawSync } from "node:zlib";
 import { RenderError } from "../errors.ts";
+import type { LimitId } from "../limits.ts";
 import { crc32 } from "./zip.ts";
 
 /** The limits of one archive. */
@@ -17,6 +18,12 @@ export interface ZipLimits {
   maxNameBytes: number;
   /** The largest sum of the declared sizes of all entries, in bytes. */
   maxTotalBytes: number;
+  /** Registered limit ids of the calling stage, if available. */
+  ids?: { entries: LimitId; nameBytes: LimitId; totalBytes: LimitId };
+  /** Read entries in local-header order even if the central directory uses another order. */
+  localOrder?: boolean;
+  /** Preserve every scalar of a UTF-8 path and reject Unix links and special files. */
+  regularFilesOnly?: boolean;
 }
 
 /** The limits of an archive, when the caller gives none. */
@@ -39,7 +46,7 @@ export interface ZipDirectoryEntry {
   dataOffset: number;
 }
 
-/** The central directory of an archive: the entries by name in the sequence of the directory, and the offset where the data of the archive ends. */
+/** Entries in central directory order (or local order on request), and the offset where the data ends. */
 export interface ZipDirectory {
   entries: Map<string, ZipDirectoryEntry>;
   directoryOffset: number;
@@ -179,15 +186,18 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
   if (disk === MARK16 || directoryDisk === MARK16 || here === MARK16 || count === MARK16 || directorySize === MARK32 || directoryOffset === MARK32) throw zip64();
   const disks = (): RenderError => new RenderError("E_UNSUPPORTED", "the ZIP archive has more than one disk; the reader reads one file only");
   if (disk !== 0 || directoryDisk !== 0 || here !== count) throw disks();
-  if (count > limits.maxEntries) throw new RenderError("E_LIMIT", `the ZIP archive has ${count} entries; the limit is ${limits.maxEntries}`, { limit: "unregistered" });
+  if (count > limits.maxEntries) throw new RenderError("E_LIMIT", `the ZIP archive has ${count} entries; the limit is ${limits.maxEntries}`, { limit: limits.ids?.entries ?? "unregistered" });
   if (count === 0) throw input("the ZIP archive has no entry");
   const directoryEnd = directoryOffset + directorySize;
   if (directoryEnd !== end) {
     throw input(`the central directory of the ZIP archive (${directorySize} bytes at the offset ${directoryOffset}) does not end at the end record at the offset ${end}`);
   }
 
-  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const decoder = limits.regularFilesOnly
+    ? new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
+    : new TextDecoder("utf-8", { fatal: true });
   const entries = new Map<string, ZipDirectoryEntry>();
+  const spans: { entry: ZipDirectoryEntry; end: number }[] | undefined = limits.localOrder ? [] : undefined;
   let total = 0;
   let freeFrom = 0;
   let at = directoryOffset;
@@ -203,10 +213,14 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
     const extraLength = view.getUint16(at + 30, true);
     const commentLength = view.getUint16(at + 32, true);
     const entryDisk = view.getUint16(at + 34, true);
+    const fileType = view.getUint16(at + 40, true) & 0xf000;
+    if (limits.regularFilesOnly && fileType !== 0 && fileType !== 0x8000 && fileType !== 0x4000) {
+      throw input(`the entry ${n} of the ZIP archive is a link or a special file`);
+    }
     const offset = view.getUint32(at + 42, true);
     if (nameLength === 0) throw input(`the entry ${n} of the ZIP archive has no name`);
     if (nameLength > limits.maxNameBytes) {
-      throw new RenderError("E_LIMIT", `the name of the entry ${n} of the ZIP archive has ${nameLength} bytes; the limit is ${limits.maxNameBytes}`, { limit: "unregistered" });
+      throw new RenderError("E_LIMIT", `the name of the entry ${n} of the ZIP archive has ${nameLength} bytes; the limit is ${limits.maxNameBytes}`, { limit: limits.ids?.nameBytes ?? "unregistered" });
     }
     const nameStart = at + CENTRAL_BYTES;
     const next = nameStart + nameLength + extraLength + commentLength;
@@ -234,14 +248,27 @@ export function readZipDirectory(bytes: Uint8Array, limits: ZipLimits = ZIP_LIMI
     if (offset < freeFrom) throw input(`the entry ${shown(name)} of the ZIP archive starts at the offset ${offset}, before the end of the entry before it at the offset ${freeFrom}`);
     total += size;
     if (total > limits.maxTotalBytes) {
-      throw new RenderError("E_LIMIT", `the entries of the ZIP archive expand to more than ${limits.maxTotalBytes} bytes; the limit is ${limits.maxTotalBytes}`, { limit: "unregistered" });
+      throw new RenderError("E_LIMIT", `the entries of the ZIP archive expand to more than ${limits.maxTotalBytes} bytes; the limit is ${limits.maxTotalBytes}`, { limit: limits.ids?.totalBytes ?? "unregistered" });
     }
     const entry: ZipDirectoryEntry = { name, method, flags, crc, compressedSize, size, offset, dataOffset: 0 };
     freeFrom = checkLocal(bytes, view, entry, nameBytes, directoryOffset);
+    // When the directory may be shuffled, postpone the overlap check until local offsets are sorted.
+    if (spans) {
+      spans.push({ entry, end: freeFrom });
+      freeFrom = 0;
+    }
     entries.set(name, entry);
     at = next;
   }
   if (at !== directoryEnd) throw input(`the central directory of the ZIP archive has ${directoryEnd - at} bytes after its last entry`);
+  if (spans) {
+    entries.clear();
+    for (const span of spans.sort((a, b) => a.entry.offset - b.entry.offset)) {
+      if (span.entry.offset < freeFrom) throw input(`overlapping ZIP entry ${shown(span.entry.name)}`);
+      entries.set(span.entry.name, span.entry);
+      freeFrom = span.end;
+    }
+  }
   return { entries, directoryOffset };
 }
 

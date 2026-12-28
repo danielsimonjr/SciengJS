@@ -4164,6 +4164,8 @@ The Markdown converter counts the HTML elements `title`, `style` and `script` th
 
 ### Markdown documents
 
+The [MDZ design](mdz.md) gives the archive input and output, the static page rules and the limits for local assets.
+
 The `markdown` input is one Markdown document with diagram blocks. One call renders the text and each diagram. The outputs are `html` and `pdf`.
 
 Decisions of this increment (issue 201). The owner can change each one:

@@ -1,8 +1,8 @@
 # Second fit results
 
-The [protocol](fit2.md) sets the minimum at 40 types. The test counted 41.
+The [protocol](fit2.md) sets the minimum at 40 types. The test counted 42.
 Of these, 2 have a ratio above 16. The size row does not stop the work.
-All 55 fixture mappings have zero loss leaves and zero opaque bytes.
+All 56 fixture mappings have zero loss leaves and zero opaque bytes.
 The sizes are bytes. The leaf count and source positions refer to the [original files](size-inventory.md).
 The two model sizes include canonical JSON and array payloads. The ratio uses their difference.
 The [raw measurements](../../../test/model/fit2/sizes.json) separate the two parts.
@@ -37,6 +37,7 @@ The [raw measurements](../../../test/model/fit2/sizes.json) separate the two par
 | markdown | 95 | yes | measured | yes | 102067 | 1048200 | 737667 | 7544603 | 7.194 |
 | math | 293 | no | capped at 7874 bytes (maxMathChars 8000) | yes | 738 | 7874 | 90385 | 921862 | 116.519 |
 | mathml | 302 | yes | capped at 210936 bytes (maxMathChars 8000) | yes | 20680 | 210936 | 236903 | 2426853 | 11.511 |
+| mdz | 391 | no | measured | yes | 102400 | 1048565 | 212865 | 2172278 | 2.071 |
 | mermaid | 76 | yes | measured | yes | 102350 | 1048542 | 1094303 | 11226845 | 10.709 |
 | modelica | 91 | yes | capped at 21346 bytes | no | 2110 | 21346 | 12276 | 175935 | 8.508 |
 | mol | 66 | no | capped at 46490 bytes | no | 4266 | 46490 | 3107 | 22726 | 0.465 |
@@ -147,6 +148,7 @@ The larger probes also use these storage fields and container rules.
 - `markdown` Repeat sections with distinct headings and links. Rendering has a separate limit of 64 diagram blocks.
 - `math` Repeat matrices with distinct subscripts up to the 8000-character limit.
 - `mathml` Repeat the formula in one row up to 8000 elements or token characters.
+- `mdz` Keep the manifest and entry point. Repeat the Markdown with distinct headings in one stored ZIP file.
 - `mermaid` Repeat the message blocks with indexed polls and the same participants.
 - `modelica` Repeat the tank, valve and connection. Pair 249 exceeds the fixed 500 nodes in the default graph view.
 - `mol` Translate glycine fragments and renumber bonds and charges. Copy 101 exceeds the fixed 500 atoms.

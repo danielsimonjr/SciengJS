@@ -1,7 +1,7 @@
 /**
  * The ZIP writer of the mesh stage (design sections "CAD" and "USD output"). The archive holds stored entries only:
  * no compression and no encryption. Each entry has a fixed date and its CRC-32, so the same entries always give the
- * same bytes. The 3MF writer and the usdz writer use this module.
+ * same bytes. The 3MF, MDZ and usdz writers use this module.
  */
 
 /** The DOS date 1980-01-01 of every ZIP entry. The DOS time is 0. */
@@ -74,6 +74,7 @@ export function writeStoredZip(entries: readonly ZipEntry[], align = 1): Uint8Ar
     crcs.push(crc);
     view.setUint32(at, 0x04034b50, true);
     view.setUint16(at + 4, ZIP_VERSION, true);
+    if (name.some((byte) => byte >= 128)) view.setUint16(at + 6, 0x0800, true); // UTF-8 name
     view.setUint16(at + 12, DOS_DATE, true);
     view.setUint32(at + 14, crc, true);
     view.setUint32(at + 18, data.length, true);
@@ -92,6 +93,7 @@ export function writeStoredZip(entries: readonly ZipEntry[], align = 1): Uint8Ar
     view.setUint32(at, 0x02014b50, true);
     view.setUint16(at + 4, ZIP_VERSION, true);
     view.setUint16(at + 6, ZIP_VERSION, true);
+    if (name.some((byte) => byte >= 128)) view.setUint16(at + 8, 0x0800, true);
     view.setUint16(at + 14, DOS_DATE, true);
     view.setUint32(at + 16, crcs[n]!, true);
     view.setUint32(at + 20, data.length, true);

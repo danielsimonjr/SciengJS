@@ -65,6 +65,7 @@ const FORMAT: Record<InputType, OutputFormat> = {
   cif: "glb",
   html: "md",
   markdown: "html",
+  mdz: "html",
   ipynb: "html",
   lean: "json",
   yaml: "json",

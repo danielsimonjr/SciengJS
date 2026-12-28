@@ -1,6 +1,8 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { readMdz } from "../../src/mdz/archive.ts";
+import { writeMdz } from "../../src/mdz/write.ts";
 import { PAIRS, type PairSpec } from "../../src/pairs.ts";
 import { DEFAULT_REGISTRY, registryKey } from "../../src/registry.ts";
 import type { BackendOutput, WorkerJob } from "../../src/worker/protocol.ts";
@@ -120,6 +122,7 @@ const SAMPLES: Record<string, () => string | Uint8Array> = {
   cif: () => text("molecule/nacl.cif"),
   html: () => REMOTE_PAGE,
   markdown: () => REMOTE_DOCUMENT,
+  mdz: () => writeMdz(REMOTE_DOCUMENT),
   ipynb: () => REMOTE_NOTEBOOK,
   lean: () => 'import Std\ndef url := "http://127.0.0.1:9/lean"',
   yaml: () => 'url: "http://127.0.0.1:9/yaml"',
@@ -208,14 +211,16 @@ describe("a stage with allowNetwork none opens no connection", () => {
     }, 120000);
   }
 
-  test("html to md with downloadImages true and allowNetwork none keeps the remote URL and fetches nothing", async () => {
-    const pair = PAIRS.find((p) => p.type === "html" && p.format === "md");
-    if (pair === undefined) throw new Error("the pair html to md is missing");
-    const backend = await backendOf(pair);
-    const { attempts, output } = await renderGuarded(() => backend.render(jobOf(pair, { downloadImages: true })));
-    expect(attempts).toEqual([]);
-    const markdown = new TextDecoder().decode(output.bytes);
-    expect(markdown).toContain("http\\://127.0.0.1:9/image.png");
-    expect((output.warnings ?? []).some((w) => w.includes("the network rule does not allow images"))).toBe(true);
-  });
+  for (const format of ["md", "mdz"] as const) {
+    test(`html to ${format} with downloadImages true and allowNetwork none keeps the remote URL and fetches nothing`, async () => {
+      const pair = PAIRS.find((p) => p.type === "html" && p.format === format);
+      if (pair === undefined) throw new Error(`the pair html to ${format} is missing`);
+      const backend = await backendOf(pair);
+      const { attempts, output } = await renderGuarded(() => backend.render(jobOf(pair, { downloadImages: true })));
+      expect(attempts).toEqual([]);
+      const markdown = format === "mdz" ? readMdz(output.bytes).markdown : new TextDecoder().decode(output.bytes);
+      expect(markdown).toContain("http\\://127.0.0.1:9/image.png");
+      expect((output.warnings ?? []).some((w) => w.includes("the network rule does not allow images"))).toBe(true);
+    });
+  }
 });

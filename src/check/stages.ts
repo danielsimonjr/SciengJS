@@ -17,10 +17,10 @@ export interface CheckLimits {
 }
 
 /** The input types whose stage has a check. Each other type gives one I_NO_CHECK diagnostic. */
-export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "ipynb", "lean", "yaml", "fits", "cdf", "usda", "usdc", "usdz", "ply", "las", "dicom", "netcdf", "hdf5", "netcdf4"] as const satisfies readonly InputType[];
+export const CHECKED_TYPES = ["dot", "mermaid", "math", "mathml", "plot", "jcamp", "sdf", "sysml", "bpmn", "scxml", "cmmn", "modelica", "dmn", "graphml", "gexf", "touchstone", "newick", "wavedrom", "vcd", "geojson", "wkt", "gpx", "dxf", "cad", "xyz", "pdb", "cif", "mdz", "ipynb", "lean", "yaml", "fits", "cdf", "usda", "usdc", "usdz", "ply", "las", "dicom", "netcdf", "hdf5", "netcdf4"] as const satisfies readonly InputType[];
 
 /** The checked input types whose source is bytes. */
-type ByteCheckedType = "fits" | "cdf" | "usdc" | "usdz" | "ply" | "las" | "dicom" | "netcdf" | "hdf5" | "netcdf4";
+type ByteCheckedType = "mdz" | "fits" | "cdf" | "usdc" | "usdz" | "ply" | "las" | "dicom" | "netcdf" | "hdf5" | "netcdf4";
 
 /** The result of the reader of one stage: the faults that it collected and the warning texts. A reader can also throw a fault. */
 interface Findings {
@@ -295,7 +295,19 @@ const checkUsdcSource: ByteCheck = async (source, limits, findings) => {
   findings.warnings.push(...readUsdc(source, limits.maxCadFacets).warnings);
 };
 
-const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { fits: checkFitsSource, cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdc: checkUsdcSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };
+/** Checks the container and its declared files without drawing or executing the document. */
+const checkMdzSource: ByteCheck = async (source, limits, findings) => {
+  const { MDZ_MAX_BYTES, readMdz } = await import("../mdz/archive.ts");
+  try {
+    findings.warnings.push(...readMdz(source, limits.maxMemoryMb === undefined ? undefined : Math.min(MDZ_MAX_BYTES, limits.maxMemoryMb * 1048576)).warnings);
+  } catch (error) {
+    // A bad digest in the input is a source diagnostic. Keep E_INTEGRITY for render and readMdz.
+    if (isRenderError(error) && error.code === "E_INTEGRITY") throw new RenderError("E_INPUT", error.message);
+    throw error;
+  }
+};
+
+const BYTE_CHECKS: Record<ByteCheckedType, ByteCheck> = { mdz: checkMdzSource, fits: checkFitsSource, cdf: checkCdfSource, netcdf: checkNetcdfSource, hdf5: checkHdf, netcdf4: checkHdf, usdc: checkUsdcSource, usdz: checkUsdzSource, ply: checkPlySource, las: checkLasSource, dicom: checkDicomSource };
 
 /** The nesting scan, JSON.parse and the reader of the notebook structure read the source. The reader stops at the first fault. The check reads no image and draws nothing. */
 const checkNotebookSource: StageCheck = async (source, _limits, findings) => {

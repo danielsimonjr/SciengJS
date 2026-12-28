@@ -1,0 +1,132 @@
+{
+  "mutants": [
+    {
+      "id": "mdz-archive-1",
+      "file": "src/mdz/archive.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "[...path].length > 255",
+      "replacement": "[...path].length > 256",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-2",
+      "file": "src/mdz/archive.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "part.endsWith(\" \")",
+      "replacement": "false",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-3",
+      "file": "src/mdz/archive.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (seen.has(name.slice(0, i)))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-4",
+      "file": "src/mdz/archive.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "localOrder: true, regularFilesOnly: true",
+      "replacement": "localOrder: false, regularFilesOnly: true",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-5",
+      "file": "src/mdz/archive.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (!name.endsWith(\"/\")) files.set(name, data);",
+      "replacement": "if (true) files.set(name, data);",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-6",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (level > LIMITS.maxNesting.default)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-7",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (known.get(algorithm) !== hex)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-8",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "verify(primary, document.content_id, \"document.content_id\");",
+      "replacement": "void 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-9",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (item.size_bytes !== bytes.length)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-10",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (item.content_hash !== undefined && item.content_hash !== item.checksum)",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-11",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "for (const variant of entries(item.variants, \"asset variants\")) asset(variant);",
+      "replacement": "void 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-12",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "verify(bytes, match[1] + \":\" + match[2], \"content-addressed file\");",
+      "replacement": "void 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-13",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "verify(Buffer.from(canonical), hash, \"manifest_checksum\");",
+      "replacement": "void 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-14",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (!tags.has(tag(locales.default)))",
+      "replacement": "if (false)",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-15",
+      "file": "src/mdz/manifest.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (bytes.length < size) return false;",
+      "replacement": "void 0;",
+      "equivalent": null
+    },
+    {
+      "id": "mdz-archive-16",
+      "file": "src/mesh/unzip.ts",
+      "test": "test/unit/mdz-archive.test.ts",
+      "original": "if (span.entry.offset < freeFrom)",
+      "replacement": "if (false)",
+      "equivalent": null
+    }
+  ]
+}

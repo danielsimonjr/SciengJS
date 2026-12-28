@@ -14,8 +14,8 @@ const text = (data: Uint8Array) => new TextDecoder("utf-8", { fatal: true, ignor
 
 test("the interchange routes cover exactly the native inputs", () => {
   expect([...inventory.keys()].sort()).toEqual([...INPUT_TYPES].sort());
-  expect(INPUT_TYPES).toHaveLength(55);
-  expect(OUTPUT_FORMATS).toHaveLength(22);
+  expect(INPUT_TYPES).toHaveLength(56);
+  expect(OUTPUT_FORMATS).toHaveLength(23);
   const writers = INPUT_TYPES.filter(type => type !== "lean" && type !== "yaml")
     .flatMap(type => formats.map(format => ({ type, format, stage: "model" })));
   expect(PAIRS.slice(-writers.length)).toEqual(writers);
@@ -28,6 +28,25 @@ test("the interchange routes cover exactly the native inputs", () => {
     }
   }
 });
+
+test("an MDZ document keeps its nested entry point and primary text through both model formats", async () => {
+  const source = fixture("mdz");
+  const expected = readFileSync(new URL("../corpus/mdz/sample.expected.md", import.meta.url), "utf8");
+  const output = await render({ type: "mdz", source, format: "md" });
+  expect(text(output.bytes)).toBe(expected);
+  const direct = await render({ type: "mdz", source, format: "json" });
+  const data = JSON.parse(text(direct.bytes));
+  expect(data).toMatchObject({
+    schema: "mdz", version: 1, source: "mdz", entryPoint: "notes/report.md", markdown: expected,
+    manifest: { mdz_version: "2.0.0", document: { title: "Sensor report" } },
+    files: expect.arrayContaining([{ name: "notes/report.md", bytes: Buffer.byteLength(expected) }]),
+  });
+  for (const type of formats) {
+    const stored = await render({ type: "mdz", source, format: type });
+    const view = await render({ type, source: stored.bytes, format: "json" });
+    expect(JSON.parse(text(view.bytes))).toEqual(data);
+  }
+}, 30000);
 
 function checkFile(type: SourceFormat, source: string | Uint8Array, format: ModelFileFormat, bytes: Uint8Array) {
   const file = "input" + MODEL_FILE_FORMATS[format].extension;

@@ -28,6 +28,11 @@ export interface PairSpec {
   routes?: readonly RouteSpec[];
 }
 
+const HTML_MD_ROUTES: readonly RouteSpec[] = [
+  { route: "native", stage: "html" },
+  { route: "browser", stage: "browser", option: { name: "browser", value: true } },
+];
+
 /** The note of the Mermaid svg and png pairs, whose stage depends on the diagram type. */
 const MERMAID_NOTE = "types other than class, state and sequence need the browser stage";
 
@@ -177,6 +182,7 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "dmn", format: "pdf", stage: "browser" },
   { type: "dmn", format: "json", stage: "dmn" },
   { type: "dmn", format: "md", stage: "dmn" },
+  { type: "dmn", format: "mdz", stage: "dmn" },
   { type: "mathml", format: "svg", stage: "math" },
   { type: "mathml", format: "png", stage: "math" },
   { type: "mathml", format: "webp", stage: "browser" },
@@ -418,6 +424,7 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "cad", format: "prc", stage: "mesh" },
   { type: "cad", format: "dxf", stage: "mesh" },
   { type: "cad", format: "md", stage: "mesh" },
+  { type: "cad", format: "mdz", stage: "mesh" },
   { type: "cad", format: "svg", stage: "mesh" },
   { type: "cad", format: "pdf", stage: "browser" },
   { type: "cad", format: "json", stage: "mesh" },
@@ -447,16 +454,29 @@ export const PAIRS: readonly PairSpec[] = [
     type: "html",
     format: "md",
     stage: "html",
-    routes: [
-      { route: "native", stage: "html" },
-      { route: "browser", stage: "browser", option: { name: "browser", value: true } },
-    ],
+    routes: HTML_MD_ROUTES,
+  },
+  {
+    type: "html",
+    format: "mdz",
+    stage: "html",
+    routes: HTML_MD_ROUTES,
   },
   { type: "markdown", format: "html", stage: "markdown" },
   { type: "markdown", format: "pdf", stage: "browser" },
+  { type: "markdown", format: "mdz", stage: "markdown" },
+  { type: "mdz", format: "md", stage: "markdown" },
+  { type: "mdz", format: "html", stage: "markdown" },
+  { type: "mdz", format: "pdf", stage: "browser" },
+  { type: "mdz", format: "svg", stage: "browser" },
+  { type: "mdz", format: "png", stage: "browser" },
+  { type: "mdz", format: "webp", stage: "browser" },
+  { type: "mdz", format: "jpeg", stage: "browser" },
+  { type: "mdz", format: "json", stage: "markdown" },
   { type: "ipynb", format: "html", stage: "markdown" },
   { type: "ipynb", format: "pdf", stage: "browser" },
   { type: "ipynb", format: "md", stage: "markdown" },
+  { type: "ipynb", format: "mdz", stage: "markdown" },
   { type: "lean", format: "svg", stage: "outline" },
   { type: "lean", format: "png", stage: "outline" },
   { type: "lean", format: "webp", stage: "browser" },
@@ -464,6 +484,7 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "lean", format: "pdf", stage: "browser" },
   { type: "lean", format: "html", stage: "outline" },
   { type: "lean", format: "md", stage: "outline" },
+  { type: "lean", format: "mdz", stage: "outline" },
   { type: "lean", format: "glb", stage: "mesh" },
   { type: "lean", format: "stl", stage: "mesh" },
   { type: "lean", format: "3mf", stage: "mesh" },
@@ -486,6 +507,7 @@ export const PAIRS: readonly PairSpec[] = [
   { type: "yaml", format: "pdf", stage: "browser" },
   { type: "yaml", format: "html", stage: "outline" },
   { type: "yaml", format: "md", stage: "outline" },
+  { type: "yaml", format: "mdz", stage: "outline" },
   { type: "yaml", format: "glb", stage: "mesh" },
   { type: "yaml", format: "stl", stage: "mesh" },
   { type: "yaml", format: "3mf", stage: "mesh" },

@@ -193,6 +193,16 @@ export function optionTypeChecks(wideType: InputType, wideFormat: OutputFormat):
   // @ts-expect-error a rank direction that does not exist
   void render({ type: "gexf", source: "", format: "pdf", options: { rankdir: "UP" } });
 
+  // mdz
+  void render({ type: "markdown", source: "", format: "mdz", options: { title: "Sensor report" } });
+  void render({ type: "mdz", source: bytes, format: "jpeg", options: { strict: true, quality: 90 } });
+  // @ts-expect-error the archive title must be text
+  void render({ type: "markdown", source: "", format: "mdz", options: { title: 12 } });
+  // @ts-expect-error quality applies to JPEG and WebP
+  void render({ type: "mdz", source: bytes, format: "png", options: { quality: 90 } });
+  // @ts-expect-error strict must be a boolean
+  void render({ type: "mdz", source: bytes, format: "html", options: { strict: "yes" } });
+
   // ipynb
   void render({ type: "ipynb", source: "", format: "html", options: { strict: true, outputs: false, code: false } });
   void render({ type: "ipynb", source: "", format: "md", options: { outputs: false, code: true } });

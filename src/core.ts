@@ -32,6 +32,7 @@ const MIME: Record<OutputFormat, string> = {
   pdf: "application/pdf",
   html: "text/html; charset=utf-8",
   md: "text/markdown; charset=utf-8",
+  mdz: "application/vnd.mdz-container+zip",
   glb: "model/gltf-binary",
   stl: "model/stl",
   "3mf": "model/3mf",

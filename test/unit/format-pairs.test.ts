@@ -4,6 +4,7 @@ import { capabilitiesWithRegistry } from "../../src/core.ts";
 import { check, INPUT_TYPES, OUTPUT_FORMATS, render, STRUCTURE_SCHEMAS } from "../../src/index.ts";
 import { parseLean } from "../../src/lean/index.ts";
 import { readMathml } from "../../src/math/mathml.ts";
+import { readMdz } from "../../src/mdz/archive.ts";
 import type { CadMesh } from "../../src/mesh/read.ts";
 import { read3mf } from "../../src/mesh/read-3mf.ts";
 import { readStl } from "../../src/mesh/read-stl.ts";
@@ -33,8 +34,8 @@ const meshMime = {
 const browser = ["webp", "jpeg", "pdf", "pdf3d"];
 
 test("both document inputs expose every format and require a browser only for the four browser outputs", async () => {
-  expect(INPUT_TYPES).toHaveLength(55);
-  expect(OUTPUT_FORMATS).toHaveLength(22);
+  expect(INPUT_TYPES).toHaveLength(56);
+  expect(OUTPUT_FORMATS).toHaveLength(23);
   const caps = await capabilitiesWithRegistry({}, DEFAULT_REGISTRY, ISOLATED_CONFIG_DEPS);
   for (const type of inputs) {
     const pairs = caps.filter(cap => cap.type === type);
@@ -129,12 +130,15 @@ for (const type of inputs) {
       expect(countOpaquePixels(image)).toBeGreaterThan(0);
     });
 
-    test("the source is available in HTML and Markdown and the MathML table has one row per outline item", async () => {
+    test("the source is available in HTML, Markdown and MDZ and the MathML table has one row per outline item", async () => {
       const html = await render({ type, source, format: "html" });
       expect(html.mime).toBe("text/html; charset=utf-8");
       expect(decode(html.bytes)).toContain("<pre><code>" + source + "</code></pre>");
       const md = await render({ type, source, format: "md" });
       expect(md.mime).toBe("text/markdown; charset=utf-8");
+      const archive = await render({ type, source, format: "mdz" });
+      expect(archive.mime).toBe("application/vnd.mdz-container+zip");
+      expect(readMdz(archive.bytes).markdown).toBe(decode(md.bytes));
       expect(decode(md.bytes)).toContain(source.trimEnd().split("\n").map(s => "    " + s).join("\n"));
       const table = await render({ type, source, format: "mathml" });
       expect(table.mime).toBe("application/mathml+xml");

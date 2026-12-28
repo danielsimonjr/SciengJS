@@ -7,7 +7,7 @@ test("document generators and notes cover each reader", () => {
   expect(Object.keys(documentsNotes).sort()).toEqual(Object.keys(documents).sort());
 });
 
-for (const type of ["math", "mathml", "html", "markdown", "ipynb", "tikz", "lean", "yaml"]) {
+for (const type of ["math", "mathml", "html", "markdown", "mdz", "ipynb", "tikz", "lean", "yaml"]) {
   test(type + " repeats full structures up to the target or reader cap", async () => {
     const target = Math.min(16384, documentsCaps[type]?.bytes ?? Infinity);
     const source = await documentsSize[type](target);

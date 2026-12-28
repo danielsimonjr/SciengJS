@@ -16,7 +16,7 @@ export interface DiagramSvg {
 }
 
 /** Draws one diagram block. The document builder takes this function as an argument, so a test can give another one. */
-export type DrawBlock = (language: DiagramLanguage, source: string, settings: BackendSettings) => Promise<DiagramSvg>;
+export type DrawBlock = (language: DiagramLanguage, source: string, settings: BackendSettings, allowLinks?: boolean) => Promise<DiagramSvg>;
 
 /** The diagram language of a fence language, or undefined for a normal code block. The case of the letters does not count. */
 export function diagramLanguage(language: string): DiagramLanguage | undefined {
@@ -45,9 +45,9 @@ const BACKENDS: Record<DiagramLanguage, () => Promise<Backend>> = {
 /**
  * Draws one diagram block with the svg backend of its stage. The call runs in the worker of the document: it starts no
  * worker and no browser. A Mermaid type that needs the browser stage rejects with E_UNSUPPORTED. The SVG goes through
- * the sanitiser again.
+ * the sanitiser again. Offline documents can limit links to fragments.
  */
-export const drawBlock: DrawBlock = async (language, source, settings) => {
+export const drawBlock: DrawBlock = async (language, source, settings, allowLinks = true) => {
   if (language === "mermaid") {
     const { routesToBrowser } = await import("../mermaid/common.ts");
     if (routesToBrowser(source)) {
@@ -56,6 +56,6 @@ export const drawBlock: DrawBlock = async (language, source, settings) => {
   }
   const backend = await BACKENDS[language]();
   const out = await backend.render({ type: language satisfies InputType, format: "svg", source, options: {}, settings });
-  const clean = sanitizeSvg(new TextDecoder().decode(out.bytes));
+  const clean = sanitizeSvg(new TextDecoder().decode(out.bytes), { allowLinks });
   return { svg: clean.svg, warnings: [...(out.warnings ?? []), ...clean.warnings.filter((warning) => !MATH_SOURCE_REMOVED.test(warning))] };
 };

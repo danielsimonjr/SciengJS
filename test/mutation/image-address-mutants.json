@@ -164,8 +164,8 @@
       "id": "ia-22",
       "file": "src/html/md.ts",
       "test": "test/unit/html-address.test.ts",
-      "original": "    counter.count += 1;\n    const name = `image-",
-      "replacement": "    const name = `image-",
+      "original": "    counter.count += 1;\n    const name = `${assetPrefix}image-",
+      "replacement": "    const name = `${assetPrefix}image-",
       "equivalent": null
     }
   ]

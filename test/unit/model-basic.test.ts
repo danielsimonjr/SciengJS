@@ -13,8 +13,8 @@ test("both model representations share one complete table of basic outputs", () 
   kinds.delete("scng");
   kinds.delete("model");
   const rows = modelBasicRoutes();
-  expect(rows.length).toBe(455);
-  expect(rows.filter(row => row.via === "native")).toHaveLength(321);
+  expect(rows.length).toBe(462);
+  expect(rows.filter(row => row.via === "native")).toHaveLength(328);
   for (const type of kinds) {
     const routes = rows.filter(row => row.type === type);
     expect(routes.map(row => row.format)).toEqual([...MODEL_BASIC_FORMATS]);

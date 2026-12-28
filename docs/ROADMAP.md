@@ -81,21 +81,25 @@ The fourth table holds three outputs that put a 3D model into a document. A PDF 
 
 Rank 41 needs the U3D data of rank 39, or the PRC data of rank 40. Each rank starts with a record of the demand. Adobe Acrobat and Acrobat Reader show the 3D model of a 3D PDF. Most other viewers, the browsers too, show only the poster image. No viewer in the CI shows a 3D annotation, so a person must check the files of each rank in a second tool.
 
+## MDZ documents
+
+The [MDZ reader and writer](superpowers/specs/mdz.md) handle static documents and files in memory ([issue 352](https://github.com/danielsimonjr/SciengJS/issues/352)).
+
 ## Universal model
 
 The [research](analysis/universal-model/decision.md) examined a common model for the data from different readers.
 The internal reader checks version 0.1. It checks the structure of a document, the references between its elements,
 the sizes of arrays and the checksums of binary data. The render API writes both model file formats for every input and can draw the saved source again.
-All 65 stored formats have [seven basic outputs](superpowers/specs/basic-exports.md).
+All 66 stored formats have [seven basic outputs](superpowers/specs/basic-exports.md).
 [Issue 344](https://github.com/danielsimonjr/SciengJS/issues/344) covers [file recovery and rendering](superpowers/specs/source-files.md).
-The 35 pairs with JSON output use 19 schemas.
+The 36 pairs with JSON output use 20 schemas.
 
 The [file API](superpowers/specs/scng-files.md) reads and converts `.scng` and `.scng.json` files.
 [Issue #339](https://github.com/danielsimonjr/SciengJS/issues/339) covers the file API and the local tool in scieng-mcp.
 
 [Issue #276](https://github.com/danielsimonjr/sciengjs/issues/276) lists the results by topic.
 The [first fit check](../trials/t7-universal-fit/README.md) used 177 JSON outputs from 13 schemas.
-The [second fit check](analysis/universal-model/fit2-results.md) used one sample for each of 55 native input types.
+The [second fit check](analysis/universal-model/fit2-results.md) used one sample for each of 56 native input types.
 In these samples, each value from the reader came back from the model. A reader can omit data before this check.
 The [six drawing and document tests](analysis/universal-model/slice-probes.md) cover selected files only.
 

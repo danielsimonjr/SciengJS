@@ -52,6 +52,7 @@ export {
   type GraphStructure,
   type LeanStructure,
   type YamlStructure,
+  type MdzStructure,
   type PlotAxis,
   type PlotStructure,
   type PlotTrace,

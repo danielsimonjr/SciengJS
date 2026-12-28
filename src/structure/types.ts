@@ -8,6 +8,17 @@ export interface LeanStructure extends LeanOutline {
   source: "lean";
 }
 
+/** The primary Markdown, manifest and file sizes of an MDZ archive. */
+export interface MdzStructure {
+  schema: "mdz";
+  version: 1;
+  source: "mdz";
+  manifest: Record<string, unknown>;
+  entryPoint: string;
+  markdown: string;
+  files: { name: string; bytes: number }[];
+}
+
 /** The data tree of one YAML document. */
 export interface YamlStructure {
   schema: "yaml";
@@ -415,7 +426,7 @@ export interface MapStructure {
 }
 
 /** One structure output. */
-export type Structure = LeanStructure | YamlStructure | GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | DatasetStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
+export type Structure = LeanStructure | YamlStructure | MdzStructure | GraphStructure | SequenceStructure | PlotStructure | SolidStructure | TreeStructure | RecordsStructure | WaveformStructure | FitsStructure | CdfStructure | LasStructure | DicomStructure | DatasetStructure | MapStructure | DecisionStructure | MoleculeStructure | DrawingStructure;
 
 /** One node of the requirements graph of a DMN file. */
 export interface DecisionNode {

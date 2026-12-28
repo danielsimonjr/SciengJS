@@ -51,6 +51,7 @@ export const slots: Record<string, [string, string, string]> = {
   "math": ["name namespace local value text", "offset", ""],
   "mathml": ["name namespace local value text", "offset elements textChars", ""],
   "markdown": ["kind text url language", "level line start hidden", "ordered"],
+  "mdz": ["mdz_version id title created modified entry_point entryPoint markdown", "", ""],
   "ipynb": ["language kind source name text text/plain image/png ename evalue text/latex image/svg+xml", "minor count", ""],
   "lean": ["kind name", "line", ""],
   "yaml": ["", "", ""],

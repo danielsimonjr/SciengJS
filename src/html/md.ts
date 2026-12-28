@@ -12,6 +12,8 @@ type Node = DefaultTreeAdapterMap["node"];
 
 /** The options of one page conversion. */
 export interface PageOptions {
+  /** The archive path for images in a packaged page. */
+  assetPrefix?: string;
   /** True saves each image as an asset. False keeps every image URL. */
   downloadImages: boolean;
   /** The network rule of the configuration. Remote images need "tex-bundles,images". */
@@ -139,6 +141,7 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
       job.done({ failure: err instanceof Error ? err.message : String(err) });
     }
   });
+  const assetPrefix = options.assetPrefix ?? "";
   for (const slot of slots) {
     const { image: fetched, failure } = await slot.outcome;
     if (failure !== undefined) addWarning(warnings, `the image ${slot.el.attrs[slot.index]!.value} is not downloaded: ${failure}`);
@@ -156,13 +159,13 @@ export async function convertPage(html: string, options: PageOptions): Promise<P
       svgWarnings = clean.warnings;
     }
     counter.count += 1;
-    const name = `image-${counter.count}.${extension}`;
+    const name = `${assetPrefix}image-${counter.count}.${extension}`;
     for (const warning of svgWarnings) addWarning(warnings, `${name}: ${warning}`);
     assets.push({ name, bytes, mime: fetched.mime });
     slot.el.attrs[slot.index] = { name: "src", value: name };
   }
-  const converted = convertHtml(serialize(document), { counter });
-  const svgAssets: RenderAsset[] = converted.assets.map((a) => ({ name: a.name, bytes: a.data, mime: a.mediaType }));
+  const converted = convertHtml(serialize(document), { counter, assetPrefix });
+  const svgAssets: RenderAsset[] = converted.assets.map((a) => ({ name: assetPrefix + a.name, bytes: a.data, mime: a.mediaType }));
   return { markdown: converted.markdown, assets: [...assets, ...svgAssets], warnings: cappedWarnings([...warnings, ...converted.warnings]) };
 }
 

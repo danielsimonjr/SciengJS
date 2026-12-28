@@ -45,14 +45,15 @@ function safeCopy(value: unknown, path: string, walk: SafeWalk): unknown {
 
 /**
  * Writes one structure as JSON text: an indent of two spaces and a line feed at the end. Each string and each key
- * goes through the forbidden-character rule except YAML data, whose keys must remain distinct. A number that is not
+ * goes through the forbidden-character rule except YAML and MDZ data, whose keys must remain distinct. A number that is not
  * finite rejects with E_INPUT. A text over maxMemoryMb, in UTF-8 bytes, rejects with E_LIMIT.
  */
 export function writeStructure(structure: Structure, maxMemoryMb: number): StructureOutput {
   const walk: SafeWalk = { changed: false };
-  // The YAML reader already checks every scalar. Keep null and escaped controls in this JSON tree.
-  const data = structure.schema === "yaml" ? structure : safeCopy(structure, "$", walk);
-  const text = JSON.stringify(data, null, 2) + "\n";
+  // The YAML and MDZ readers already check every scalar. Keep null and escaped controls in this JSON tree.
+  const data = structure.schema === "yaml" || structure.schema === "mdz" ? structure : safeCopy(structure, "$", walk);
+  // A compact manifest prevents indentation from expanding a deeply nested archive.
+  const text = JSON.stringify(data, null, structure.schema === "mdz" ? 0 : 2) + "\n";
   const limitBytes = Math.floor(maxMemoryMb * 1048576);
   const size = Buffer.byteLength(text, "utf8");
   if (size > limitBytes) {

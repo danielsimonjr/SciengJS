@@ -3358,6 +3358,12 @@
             ]
           },
           {
+            "file": "../mdz/archive.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
             "file": "../ipynb/reader.ts",
             "imports": [
               "*"
@@ -9096,6 +9102,7 @@
               "GraphStructure",
               "LeanStructure",
               "YamlStructure",
+              "MdzStructure",
               "PlotAxis",
               "PlotStructure",
               "PlotTrace",
@@ -9236,6 +9243,7 @@
           "GraphStructure",
           "LeanStructure",
           "YamlStructure",
+          "MdzStructure",
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
@@ -9346,6 +9354,7 @@
           "GraphStructure",
           "LeanStructure",
           "YamlStructure",
+          "MdzStructure",
           "PlotAxis",
           "PlotStructure",
           "PlotTrace",
@@ -9847,7 +9856,8 @@
               "DEFAULT_HEIGHT",
               "DEFAULT_SCALE",
               "DEFAULT_WIDTH",
-              "rasterFormatOf"
+              "rasterFormatOf",
+              "readQuality"
             ]
           },
           {
@@ -9913,10 +9923,12 @@
         ],
         "workspaceDependencies": [],
         "exports": [
-          "renderDocument"
+          "renderDocument",
+          "captureDocument"
         ],
         "functions": [
-          "renderDocument"
+          "renderDocument",
+          "captureDocument"
         ]
       },
       "src/interchange/files.ts": {
@@ -10945,7 +10957,8 @@
               "readMarkdown",
               "Block",
               "CodeBlock",
-              "ListBlock"
+              "ListBlock",
+              "MarkdownDocument"
             ]
           }
         ],
@@ -11006,12 +11019,17 @@
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
+          "referenceLabel",
           "IMAGE_WARNING",
           "LINK_WARNING",
           "linkAllowed",
           "readInline"
         ],
+        "interfaces": [
+          "OfflineMedia"
+        ],
         "functions": [
+          "referenceLabel",
           "linkAllowed",
           "readInline"
         ],
@@ -11036,7 +11054,9 @@
             "file": "./inline.ts",
             "imports": [
               "readInline",
-              "Inline"
+              "referenceLabel",
+              "Inline",
+              "OfflineMedia"
             ]
           }
         ],
@@ -11047,6 +11067,7 @@
         ],
         "interfaces": [
           "CodeBlock",
+          "OfflineDocument",
           "ListItem",
           "ListBlock",
           "MarkdownDocument"
@@ -12012,6 +12033,504 @@
         ],
         "constants": [
           "MATH_PACKAGES"
+        ]
+      }
+    },
+    "mdz": {
+      "src/mdz/archive.ts": {
+        "description": "archive module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../mesh/unzip.ts",
+            "imports": [
+              "readZipDirectory",
+              "readZipEntry",
+              "shown"
+            ]
+          },
+          {
+            "file": "./manifest.ts",
+            "imports": [
+              "readManifest"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "MDZ_MAX_ENTRIES",
+          "MDZ_MAX_BYTES",
+          "validateMdzPath",
+          "validateMdzPaths",
+          "readMdz"
+        ],
+        "interfaces": [
+          "MdzDocument"
+        ],
+        "functions": [
+          "validateMdzPath",
+          "validateMdzPaths",
+          "readMdz"
+        ],
+        "constants": [
+          "MDZ_MAX_ENTRIES",
+          "MDZ_MAX_BYTES"
+        ]
+      },
+      "src/mdz/backend-write.ts": {
+        "description": "backend-write module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../graph/text.ts",
+            "imports": [
+              "sourceText"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./write.ts",
+            "imports": [
+              "writeMdz"
+            ]
+          },
+          {
+            "file": "../html/backend-md.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../ipynb/backend-md.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../mesh/backend-dfm.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../dmn/backend-md.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../outline/backend.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/mdz/backend.ts": {
+        "description": "backend module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../browser/input.ts",
+            "imports": [
+              "blockedWarnings",
+              "browserPathOf"
+            ]
+          },
+          {
+            "file": "../browser/page.ts",
+            "imports": [
+              "SVG_PAGE_POLICY"
+            ]
+          },
+          {
+            "file": "../browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ]
+          },
+          {
+            "file": "../diagnostics.ts",
+            "imports": [
+              "withAddedWarnings"
+            ]
+          },
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../structure/write.ts",
+            "imports": [
+              "writeStructure"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "RenderAsset"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendOutput",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./archive.ts",
+            "imports": [
+              "MDZ_MAX_BYTES",
+              "readMdz",
+              "MdzDocument"
+            ]
+          },
+          {
+            "file": "./page.ts",
+            "imports": [
+              "mdzPage"
+            ]
+          },
+          {
+            "file": "../interchange/documents.ts",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "render"
+        ],
+        "functions": [
+          "render"
+        ]
+      },
+      "src/mdz/index.ts": {
+        "description": "Package entry point for mdz (re-exports 4 symbols)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./archive.ts",
+            "imports": [
+              "readMdz",
+              "MdzDocument"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./write.ts",
+            "imports": [
+              "writeMdz",
+              "MdzOptions"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readMdz",
+          "MdzDocument",
+          "writeMdz",
+          "MdzOptions"
+        ],
+        "reExported": [
+          "readMdz",
+          "MdzDocument",
+          "writeMdz",
+          "MdzOptions"
+        ]
+      },
+      "src/mdz/manifest.ts": {
+        "description": "manifest module",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "crypto",
+            "imports": [
+              "createHash"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../mesh/unzip.ts",
+            "imports": [
+              "shown"
+            ]
+          },
+          {
+            "file": "../model/json.ts",
+            "imports": [
+              "parseModelJson",
+              "writeModelJson"
+            ]
+          },
+          {
+            "file": "./archive.ts",
+            "imports": [
+              "MdzDocument"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "readManifest"
+        ],
+        "functions": [
+          "readManifest"
+        ]
+      },
+      "src/mdz/page-images.ts": {
+        "description": "page-images module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "isRenderError",
+              "limitError"
+            ]
+          },
+          {
+            "file": "../interchange/media-webp.ts",
+            "imports": [
+              "webpSize"
+            ]
+          },
+          {
+            "file": "../ipynb/image.ts",
+            "imports": [
+              "checkImage",
+              "MAX_IMAGE_BYTES"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../markdown/inline.ts",
+            "imports": [
+              "OfflineMedia"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../svg/safe.ts",
+            "imports": [
+              "sanitizeSvg"
+            ]
+          },
+          {
+            "file": "./archive.ts",
+            "imports": [
+              "MdzDocument"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "archiveImages"
+        ],
+        "functions": [
+          "archiveImages"
+        ]
+      },
+      "src/mdz/page.ts": {
+        "description": "page module",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../markdown/blocks.ts",
+            "imports": [
+              "drawBlock"
+            ]
+          },
+          {
+            "file": "../markdown/document.ts",
+            "imports": [
+              "buildDocument",
+              "DocumentPage"
+            ]
+          },
+          {
+            "file": "../markdown/inline.ts",
+            "imports": [
+              "IMAGE_WARNING"
+            ]
+          },
+          {
+            "file": "../markdown/reader.ts",
+            "imports": [
+              "MAX_DOCUMENT_WARNINGS",
+              "readMarkdown",
+              "OfflineDocument"
+            ]
+          },
+          {
+            "file": "../worker/protocol.ts",
+            "imports": [
+              "BackendSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./archive.ts",
+            "imports": [
+              "MdzDocument"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./page-images.ts",
+            "imports": [
+              "archiveImages"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "mdzPage"
+        ],
+        "functions": [
+          "mdzPage"
+        ]
+      },
+      "src/mdz/write.ts": {
+        "description": "UUIDv8 with the first 122 available bits of the SHA-256 of the ordered document description.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "buffer",
+            "imports": [
+              "Buffer"
+            ]
+          },
+          {
+            "module": "crypto",
+            "imports": [
+              "createHash"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../errors.ts",
+            "imports": [
+              "limitError",
+              "RenderError"
+            ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LIMITS"
+            ]
+          },
+          {
+            "file": "../mesh/zip.ts",
+            "imports": [
+              "writeStoredZip"
+            ]
+          },
+          {
+            "file": "../types.ts",
+            "imports": [
+              "RenderAsset"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./archive.ts",
+            "imports": [
+              "MDZ_MAX_BYTES",
+              "MDZ_MAX_ENTRIES",
+              "validateMdzPaths"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "writeMdz"
+        ],
+        "interfaces": [
+          "MdzOptions"
+        ],
+        "functions": [
+          "writeMdz"
         ]
       }
     },
@@ -15641,6 +16160,13 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "../limits.ts",
+            "imports": [
+              "LimitId"
+            ],
+            "typeOnly": true
           },
           {
             "file": "./zip.ts",
@@ -21283,6 +21809,7 @@
         ],
         "interfaces": [
           "LeanStructure",
+          "MdzStructure",
           "YamlStructure",
           "GraphNode",
           "GraphEdge",
@@ -25141,6 +25668,17 @@
       },
       {
         "members": [
+          "src/mdz/archive.ts",
+          "src/mdz/manifest.ts"
+        ],
+        "cycle": [
+          "src/mdz/archive.ts",
+          "src/mdz/manifest.ts",
+          "src/mdz/archive.ts"
+        ]
+      },
+      {
+        "members": [
           "src/model/digest.ts",
           "src/model/expand.ts",
           "src/model/reader.ts"
@@ -25463,6 +26001,19 @@
         "src/math/source.ts",
         "src/math/tag.ts",
         "src/math/tex.ts"
+      ]
+    },
+    {
+      "name": "Mdz",
+      "files": [
+        "src/mdz/archive.ts",
+        "src/mdz/backend-write.ts",
+        "src/mdz/backend.ts",
+        "src/mdz/index.ts",
+        "src/mdz/manifest.ts",
+        "src/mdz/page-images.ts",
+        "src/mdz/page.ts",
+        "src/mdz/write.ts"
       ]
     },
     {

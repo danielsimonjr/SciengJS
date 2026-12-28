@@ -44,15 +44,15 @@
       "id": "sw-6",
       "file": "src/structure/write.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "JSON.stringify(data, null, 2) + \"\\n\"",
-      "replacement": "JSON.stringify(data, null, 2)",
+      "original": "JSON.stringify(data, null, structure.schema === \"mdz\" ? 0 : 2) + \"\\n\"",
+      "replacement": "JSON.stringify(data, null, structure.schema === \"mdz\" ? 0 : 2)",
       "equivalent": null
     },
     {
       "id": "sw-7",
       "file": "src/structure/write.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "JSON.stringify(data, null, 2)",
+      "original": "JSON.stringify(data, null, structure.schema === \"mdz\" ? 0 : 2)",
       "replacement": "JSON.stringify(data)",
       "equivalent": null
     },
