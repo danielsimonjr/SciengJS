@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { greyPixels } from "../../src/fits/stretch.ts";
+import { writeGlb } from "../../src/mesh/glb.ts";
 import { writeStl } from "../../src/mesh/stl.ts";
 import {
   encodeStlFacets,
@@ -318,6 +319,115 @@ describe("plotTransformLinear", () => {
         ys[badIdx] = badVal;
         expect(plotTransformLinear(xs, ys, 0, 1, 0, 0, 1, 0)).toEqual({ finite: false, badIndex: badIdx });
       }
+    }
+  });
+});
+
+describe("Phase 2A: writeStl and writeGlb WASM/JS parity", () => {
+  function makeTestMesh(name: string, verts: number, facets: number, withColors = false) {
+    const positions = new Float32Array(verts * 3);
+    const normals = new Float32Array(verts * 3);
+    const colors = withColors ? new Float32Array(verts * 3) : undefined;
+    for (let i = 0; i < verts; i++) {
+      positions[i * 3] = Math.sin(i * 0.17) * 50;
+      positions[i * 3 + 1] = Math.cos(i * 0.13) * 50;
+      positions[i * 3 + 2] = Math.sin(i * 0.09 + 0.5) * 25;
+      normals[i * 3] = 0;
+      normals[i * 3 + 1] = 0;
+      normals[i * 3 + 2] = 1;
+      if (colors !== undefined) {
+        colors[i * 3] = 0.2;
+        colors[i * 3 + 1] = 0.5;
+        colors[i * 3 + 2] = 0.8;
+      }
+    }
+    const indices = new Uint32Array(facets * 3);
+    for (let t = 0; t < facets; t++) {
+      indices[t * 3] = (t * 3) % verts;
+      indices[t * 3 + 1] = (t * 3 + 1) % verts;
+      indices[t * 3 + 2] = (t * 3 + 2) % verts;
+    }
+    return { name, positions, normals, colors, indices, faces: [] };
+  }
+
+  test("writeStl produces bit-identical bytes with WASM enabled vs disabled (small, large, multi-mesh)", () => {
+    const small = makeTestMesh("small", 40, 50);
+    const large = makeTestMesh("large", 1200, 2000);
+    const second = makeTestMesh("second", 600, 800);
+
+    for (const input of [[small], [large], [small, large], [large, second]]) {
+      setWasmKernelsEnabled(true);
+      const wasmBytes = writeStl(input);
+      setWasmKernelsEnabled(false);
+      const jsBytes = writeStl(input);
+      expect(Buffer.compare(wasmBytes, jsBytes)).toBe(0);
+    }
+  });
+
+  test("writeGlb produces bit-identical bytes with WASM enabled vs disabled (small, large, normals, colors)", () => {
+    const small = makeTestMesh("small", 40, 50, false);
+    const large = makeTestMesh("large", 1500, 2000, false);
+    const colored = makeTestMesh("colored", 1000, 1200, true);
+
+    for (const input of [[small], [large], [colored], [small, large]]) {
+      setWasmKernelsEnabled(true);
+      const wasmBytes = writeGlb(input);
+      setWasmKernelsEnabled(false);
+      const jsBytes = writeGlb(input);
+      expect(Buffer.compare(wasmBytes, jsBytes)).toBe(0);
+    }
+  });
+
+  test("writeStl and writeGlb throw identical E_INPUT messages with WASM enabled vs disabled", () => {
+    const catchMsg = (fn: () => void): string => {
+      try {
+        fn();
+        return "NO_ERROR";
+      } catch (err) {
+        return err instanceof Error ? err.message : String(err);
+      }
+    };
+
+    // 1. writeStl non-finite position
+    const badPos = makeTestMesh("badPos", 700, 600);
+    badPos.positions[1505] = Infinity;
+    setWasmKernelsEnabled(true);
+    const stlPosWasm = catchMsg(() => writeStl([badPos]));
+    setWasmKernelsEnabled(false);
+    const stlPosJs = catchMsg(() => writeStl([badPos]));
+    expect(stlPosWasm).toBe(stlPosJs);
+    expect(stlPosWasm).toContain("positions[1505] = Infinity");
+
+    // 2. writeStl OOB vertex index (single mesh)
+    const badIdx = makeTestMesh("badIdx", 700, 600);
+    badIdx.indices[1499] = 700;
+    setWasmKernelsEnabled(true);
+    const stlIdxWasm = catchMsg(() => writeStl([badIdx]));
+    setWasmKernelsEnabled(false);
+    const stlIdxJs = catchMsg(() => writeStl([badIdx]));
+    expect(stlIdxWasm).toBe(stlIdxJs);
+    expect(stlIdxWasm).toContain("indices[1499] = 700");
+
+    // 3. writeStl cross-mesh error precedence (mesh 0 OOB index before mesh 1 NaN position)
+    const badPos2 = makeTestMesh("badPos2", 700, 600);
+    badPos2.positions[10] = NaN;
+    setWasmKernelsEnabled(true);
+    const crossWasm = catchMsg(() => writeStl([badIdx, badPos2]));
+    setWasmKernelsEnabled(false);
+    const crossJs = catchMsg(() => writeStl([badIdx, badPos2]));
+    expect(crossWasm).toBe(crossJs);
+    expect(crossWasm).toContain('mesh "badIdx" indices[1499]');
+
+    // 4. writeGlb NaN in positions, normals, colors
+    for (const field of ["positions", "normals", "colors"] as const) {
+      const m = makeTestMesh("glbBad", 700, 600, field === "colors");
+      m[field]![1600] = NaN;
+      setWasmKernelsEnabled(true);
+      const glbWasm = catchMsg(() => writeGlb([m]));
+      setWasmKernelsEnabled(false);
+      const glbJs = catchMsg(() => writeGlb([m]));
+      expect(glbWasm).toBe(glbJs);
+      expect(glbWasm).toContain("[1600] = NaN");
     }
   });
 });

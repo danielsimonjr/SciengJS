@@ -1,4 +1,5 @@
 import { RenderError } from "../errors.ts";
+import { encodeStlFacets, MESH_BOUNDS_WASM_MIN_VERTS, meshBoundsAndFinite, STL_WASM_MIN_FACETS } from "../wasm/index.ts";
 import { assertFinite } from "./finite.ts";
 import type { CadMesh } from "./read.ts";
 
@@ -24,15 +25,46 @@ export function stlByteLength(meshes: CadMesh[]): number {
   return HEADER_BYTES + 4 + FACET_BYTES * stlFacetCount(meshes);
 }
 
+function validateStlPositions(mesh: CadMesh): void {
+  const positions = mesh.positions;
+  if (positions instanceof Float32Array && positions.length >= MESH_BOUNDS_WASM_MIN_VERTS * 3) {
+    if (!meshBoundsAndFinite(positions).finite) {
+      assertFinite("stl", `mesh "${mesh.name}" positions`, positions, true);
+    }
+    return;
+  }
+  assertFinite("stl", `mesh "${mesh.name}" positions`, positions, true);
+}
+
 /**
  * Writes the meshes as one binary STL file, little-endian. Each facet normal comes from the vertices of the facet
  * (right-hand rule). STL holds no colour and no name, so the writer drops them. A position that a single-precision
  * float cannot hold, or a vertex index outside the mesh, rejects with E_INPUT before the first byte.
  */
 export function writeStl(meshes: CadMesh[]): Uint8Array {
+  if (meshes.length === 1) {
+    const mesh = meshes[0]!;
+    validateStlPositions(mesh);
+    const positions = mesh.positions;
+    const indices = mesh.indices;
+    if (positions instanceof Float32Array && indices instanceof Uint32Array && indices.length % 3 === 0) {
+      const facetCount = indices.length / 3;
+      const bytes = new Uint8Array(HEADER_BYTES + 4 + FACET_BYTES * facetCount);
+      const view = new DataView(bytes.buffer);
+      bytes.set(HEADER_ENCODED);
+      view.setUint32(HEADER_BYTES, facetCount, true);
+      const encoded = encodeStlFacets(positions, indices, bytes, HEADER_BYTES + 4);
+      if (!encoded.ok) {
+        const vertices = positions.length / 3;
+        const bad = encoded.badIndex;
+        throw new RenderError("E_INPUT", `the stl output cannot hold mesh "${mesh.name}" indices[${bad}] = ${indices[bad]}: the mesh has ${vertices} vertices`);
+      }
+      return bytes;
+    }
+  }
   let facetCount = 0;
   for (const mesh of meshes) {
-    assertFinite("stl", `mesh "${mesh.name}" positions`, mesh.positions, true);
+    validateStlPositions(mesh);
     const vertices = mesh.positions.length / 3;
     const indices = mesh.indices;
     const len = indices.length;
@@ -52,6 +84,11 @@ export function writeStl(meshes: CadMesh[]): Uint8Array {
     const p = mesh.positions;
     const indices = mesh.indices;
     const len = indices.length;
+    if (p instanceof Float32Array && indices instanceof Uint32Array && len % 3 === 0 && len / 3 >= STL_WASM_MIN_FACETS) {
+      encodeStlFacets(p, indices, bytes, at);
+      at += (len / 3) * FACET_BYTES;
+      continue;
+    }
     for (let t = 0; t < len; t += 3) {
       const a = indices[t]! * 3;
       const b = indices[t + 1]! * 3;

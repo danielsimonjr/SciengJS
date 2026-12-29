@@ -1,4 +1,5 @@
 import { RenderError } from "../errors.ts";
+import { MESH_BOUNDS_WASM_MIN_VERTS, meshBoundsAndFinite } from "../wasm/index.ts";
 import { assertFinite } from "./finite.ts";
 import type { CadFace, CadMesh } from "./read.ts";
 
@@ -222,43 +223,42 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
     const groups = glbPrimitiveGroups(mesh);
     if (groups.length === 0 && !(mesh.points && mesh.positions.length)) continue;
     const positions = mesh.positions instanceof Float32Array ? mesh.positions : Float32Array.from(mesh.positions);
-    assertFinite(format, `mesh "${mesh.name}" positions`, positions);
-    const vertexCount = positions.length / 3;
-    let min0 = Infinity;
-    let min1 = Infinity;
-    let min2 = Infinity;
-    let max0 = -Infinity;
-    let max1 = -Infinity;
-    let max2 = -Infinity;
-    for (let i = 0, len = positions.length; i < len; i += 3) {
-      const x = positions[i]!;
-      const y = positions[i + 1]!;
-      const z = positions[i + 2]!;
-      if (x < min0) min0 = x;
-      if (x > max0) max0 = x;
-      if (y < min1) min1 = y;
-      if (y > max1) max1 = y;
-      if (z < min2) min2 = z;
-      if (z > max2) max2 = z;
+    const bounds = meshBoundsAndFinite(positions);
+    if (!bounds.finite) {
+      assertFinite(format, `mesh "${mesh.name}" positions`, positions);
+      throw new RenderError("E_INPUT", `the ${format} output cannot hold mesh "${mesh.name}" positions[${bounds.badIndex}] = ${positions[bounds.badIndex]}: each value must be a finite number`);
     }
+    const vertexCount = positions.length / 3;
     const attributes: Record<string, number> = {
       POSITION: addAccessor({
         bytes: bytesOf(positions),
         componentType: COMPONENT_FLOAT32,
         type: "VEC3",
         count: vertexCount,
-        min: [min0, min1, min2],
-        max: [max0, max1, max2],
+        min: bounds.min,
+        max: bounds.max,
       }),
     };
     if (mesh.normals !== undefined) {
       const normals = mesh.normals instanceof Float32Array ? mesh.normals : Float32Array.from(mesh.normals);
-      assertFinite(format, `mesh "${mesh.name}" normals`, normals);
+      if (normals.length >= MESH_BOUNDS_WASM_MIN_VERTS * 3) {
+        if (!meshBoundsAndFinite(normals).finite) {
+          assertFinite(format, `mesh "${mesh.name}" normals`, normals);
+        }
+      } else {
+        assertFinite(format, `mesh "${mesh.name}" normals`, normals);
+      }
       attributes.NORMAL = addAccessor({ bytes: bytesOf(normals), componentType: COMPONENT_FLOAT32, type: "VEC3", count: normals.length / 3 });
     }
 
     if (mesh.colors !== undefined) {
-      assertFinite(format, `mesh "${mesh.name}" colours`, mesh.colors);
+      if (mesh.colors instanceof Float32Array && mesh.colors.length >= MESH_BOUNDS_WASM_MIN_VERTS * 3) {
+        if (!meshBoundsAndFinite(mesh.colors).finite) {
+          assertFinite(format, `mesh "${mesh.name}" colours`, mesh.colors);
+        }
+      } else {
+        assertFinite(format, `mesh "${mesh.name}" colours`, mesh.colors);
+      }
       attributes.COLOR_0 = addAccessor({ bytes: bytesOf(mesh.colors), componentType: COMPONENT_FLOAT32, type: "VEC3", count: vertexCount });
     }
 

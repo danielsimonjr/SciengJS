@@ -48,6 +48,8 @@ All kept kernels are **100% bit-identical (0 byte diffs / 0 ULP)** vs already-op
 | 2026-12-28 | `scanXmlSpecialBytes` (256 KB / 1 MB) | 0.625 / 2.417 ms (Node) | 0.072 / 0.284 ms (Node) | 8.74x / 8.50x (10.5–12.1x Bun) | 512 B | Exact first special/control/non-ASCII byte index via 32B/iter `i8x16` SIMD |
 | 2026-12-28 | `scanXmlSpecialString` (256 KB / 1 MB) | 0.453 / 1.663 ms (Node) | 0.072 / 0.291 ms (Node) | 6.26x / 5.72x (7.2–7.5x Bun) | 2048 chars | `TextEncoder.encodeInto` + `i8x16` SIMD vs native JS RegExp |
 | 2026-12-28 | `plotTransformLinear` (200k / 1M pts `Float64Array`) | 3.384 / 17.057 ms (Node) | 1.164 / 5.909 ms (Node) | 2.91x / 2.89x (1.42–2.22x Bun) | 2048 pts | 0 maxAbsDiff; SIMD `f64x2` scale + extent + finiteness check |
+| 2026-12-28 | `writeStl` end-to-end (50k / 200k tris, Node `dist/`) | 1.626 / 6.489 ms (post-JS-opt) | 1.183 / 4.584 ms (cold 50k: 17.95 -> 4.55 ms) | 1.37x / 1.42x (3.94x cold) | 256 facets | Wired `encodeStlFacets` + `meshBoundsAndFinite` into `src/mesh/stl.ts`; 0 byte diffs; Bun 1.43x/1.17x |
+| 2026-12-28 | `writeGlb` end-to-end (50k / 200k tris, Node `dist/`) | 0.499 / 2.303 ms (post-JS-opt) | 0.279 / 1.220 ms (cold 50k: 4.53 -> 1.44 ms) | 1.79x / 1.89x (3.15x cold) | 512 verts | Wired `meshBoundsAndFinite` into `src/mesh/glb.ts`; 0 byte diffs; Bun 2.67x/1.26x |
 
 ### WASM Kernels Benchmarked and Rejected
 - `crc32Slicing8`: Native C++ `node:zlib` `crc32` beats WASM slicing-by-8 by 2.3–2.7x on Node (`1.47 ms` vs `3.42 ms` at 4 MB) and 24–31x on Bun (`0.118 ms` vs `3.02 ms`).
