@@ -17,6 +17,7 @@ export const DFM_DEFAULTS: DfmOptions = { overhang: 45, minWall: 0.8, minGap: 0.
 
 /** The largest number of thin or narrow sections that the report lists on each axis. */
 const LISTED_SECTIONS = 10;
+const TEXT_ENCODER = new TextEncoder();
 
 /**
  * The area of the faces that need support when the model is printed upwards along +Z. A face needs support when
@@ -26,45 +27,51 @@ const LISTED_SECTIONS = 10;
 export function supportArea(positions: Float32Array, triangles: Uint32Array, minZ: number, overhang: number): number {
   const limit = -Math.sin((overhang * Math.PI) / 180);
   const bed = minZ + 1e-6 * Math.max(1, Math.abs(minZ));
+  const len = triangles.length;
   let total = 0;
-  for (let t = 0; t < triangles.length; t += 3) {
+  for (let t = 0; t < len; t += 3) {
     const a = triangles[t]! * 3;
     const b = triangles[t + 1]! * 3;
     const c = triangles[t + 2]! * 3;
-    if (positions[a + 2]! <= bed && positions[b + 2]! <= bed && positions[c + 2]! <= bed) continue;
-    const ux = positions[b]! - positions[a]!;
-    const uy = positions[b + 1]! - positions[a + 1]!;
-    const uz = positions[b + 2]! - positions[a + 2]!;
-    const vx = positions[c]! - positions[a]!;
-    const vy = positions[c + 1]! - positions[a + 1]!;
-    const vz = positions[c + 2]! - positions[a + 2]!;
+    const az = positions[a + 2]!;
+    const bz = positions[b + 2]!;
+    const cz = positions[c + 2]!;
+    if (az <= bed && bz <= bed && cz <= bed) continue;
+    const ax = positions[a]!;
+    const ay = positions[a + 1]!;
+    const bx = positions[b]!;
+    const by = positions[b + 1]!;
+    const cx = positions[c]!;
+    const cy = positions[c + 1]!;
+    const ux = bx - ax;
+    const uy = by - ay;
+    const uz = bz - az;
+    const vx = cx - ax;
+    const vy = cy - ay;
+    const vz = cz - az;
+    const nz = ux * vy - uy * vx;
+    if (limit <= 0 && nz >= 0) continue;
     const nx = uy * vz - uz * vy;
     const ny = uz * vx - ux * vz;
-    const nz = ux * vy - uy * vx;
-    const length = Math.hypot(nx, ny, nz);
-    if (length > 0 && nz / length < limit - normalTolerance(positions, a, b, c, ux, uy, uz, vx, vy, vz, length)) total += length / 2;
+    const length = Math.sqrt(nx * nx + ny * ny + nz * nz);
+    if (length > 0) {
+      const nzUnit = nz / length;
+      if (nzUnit < limit) {
+        const largest = Math.max(
+          Math.abs(ax), Math.abs(ay), Math.abs(az),
+          Math.abs(bx), Math.abs(by), Math.abs(bz),
+          Math.abs(cx), Math.abs(cy), Math.abs(cz),
+        );
+        const tol = (8 * FLOAT32_ROUNDING * largest * (Math.sqrt(ux * ux + uy * uy + uz * uz) + Math.sqrt(vx * vx + vy * vy + vz * vz))) / length;
+        if (nzUnit < limit - tol) total += length * 0.5;
+      }
+    }
   }
   return total;
 }
 
 /** The relative rounding error of a single-precision coordinate: half of one unit in the last place. */
 const FLOAT32_ROUNDING = 2 ** -24;
-
-/**
- * The largest error of the vertical component of a unit triangle normal that the float32 rounding of the vertices
- * can cause. Each coordinate moves by at most d = FLOAT32_ROUNDING x the largest coordinate of the triangle, so each
- * edge vector moves by at most 2√3 d. The cross product u x v then moves by at most 2√3 d (|u| + |v|), and the unit
- * normal by twice that over |u x v|. 8 is larger than 4√3. For a 10 mm face 10 mm from the origin, the tolerance is
- * about 1e-6, or 1e-4 degrees at a 45 degree face.
- */
-function normalTolerance(
-  p: Float32Array, a: number, b: number, c: number,
-  ux: number, uy: number, uz: number, vx: number, vy: number, vz: number, length: number,
-): number {
-  let largest = 0;
-  for (const i of [a, b, c]) largest = Math.max(largest, Math.abs(p[i]!), Math.abs(p[i + 1]!), Math.abs(p[i + 2]!));
-  return (8 * FLOAT32_ROUNDING * largest * (Math.hypot(ux, uy, uz) + Math.hypot(vx, vy, vz))) / length;
-}
 
 /** A number with at most three decimals, and no negative zero. */
 function fixed(value: number): string {
@@ -105,5 +112,5 @@ export function writeDfmReport(measures: CadMeasures, options: DfmOptions): Uint
   ];
   if (measures.thin.length > 0) listSections(lines, "Thin walls", measures.thin, "thin");
   if (measures.narrow.length > 0) listSections(lines, "Narrow gaps", measures.narrow, "narrow");
-  return new TextEncoder().encode(lines.join("\n") + "\n");
+  return TEXT_ENCODER.encode(lines.join("\n") + "\n");
 }

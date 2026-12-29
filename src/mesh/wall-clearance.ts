@@ -1,27 +1,25 @@
 import type { SolidNode, Vec3 } from "./cad-document.ts";
-import { triangleNormal } from "./edges.ts";
 import type { EdgeMesh } from "./edges.ts";
 
 /** The direction of an axis and the planes from lower and upper faces along that axis. */
 interface WallAxis {
   direction: Vec3;
+  dx: number;
+  dy: number;
+  dz: number;
   lower: Set<number>;
   upper: Set<number>;
 }
 
 /** The maximum difference between two parallel unit normals and the maximum dot product of perpendicular normals. */
 const NORMAL_TOLERANCE = 1e-6;
+const NORMAL_TOLERANCE_SQ = NORMAL_TOLERANCE * NORMAL_TOLERANCE;
+const AREA_EPSILON_SQ = 1e-12;
 
 /** The maximum number of plane positions to store and sort for one axis. */
 const MAX_PLANES_PER_AXIS = 8192;
 
 const dot = ([ax, ay, az]: Vec3, [bx, by, bz]: Vec3): number => ax * bx + ay * by + az * bz;
-
-/** True when the two unit vectors are parallel to within the tolerance. */
-function parallel(a: Vec3, b: Vec3): boolean {
-  const sign = dot(a, b) < 0 ? -1 : 1;
-  return Math.hypot(a[0] - sign * b[0], a[1] - sign * b[1], a[2] - sign * b[2]) <= NORMAL_TOLERANCE;
-}
 
 /** An interval on a frame axis where there can be a thin wall. */
 interface WallInterval {
@@ -47,19 +45,55 @@ export function possibleWallIntervals(mesh: EdgeMesh, min: number[], max: number
   const margin = 8 * scale * NORMAL_TOLERANCE;
   if (!(margin < minWall / 8)) return null;
 
+  const p = mesh.positions;
+  const tris = mesh.triangles;
+  const tCount = tris.length / 3;
   const axes: WallAxis[] = [];
-  for (let t = 0; t < mesh.triangles.length / 3; t++) {
-    const normal = triangleNormal(mesh, t);
-    if (!normal || !normal.every(Number.isFinite)) return null;
-    let axis = axes.find(({ direction }) => parallel(direction, normal));
-    if (!axis) {
-      if (axes.length === 3 || axes.some(({ direction }) => Math.abs(dot(direction, normal)) > NORMAL_TOLERANCE)) return null;
-      axis = { direction: normal, lower: new Set(), upper: new Set() };
-      axes.push(axis);
+  for (let t = 0; t < tCount; t++) {
+    const t3 = 3 * t;
+    const i = tris[t3]! * 3;
+    const j = tris[t3 + 1]! * 3;
+    const k = tris[t3 + 2]! * 3;
+    const ax = p[i]!, ay = p[i + 1]!, az = p[i + 2]!;
+    const ux = p[j]! - ax, uy = p[j + 1]! - ay, uz = p[j + 2]! - az;
+    const vx = p[k]! - ax, vy = p[k + 1]! - ay, vz = p[k + 2]! - az;
+    const cnx = uy * vz - uz * vy;
+    const cny = uz * vx - ux * vz;
+    const cnz = ux * vy - uy * vx;
+    const len = Math.sqrt(cnx * cnx + cny * cny + cnz * cnz);
+    if (!(len >= AREA_EPSILON_SQ)) return null;
+    const nx = cnx / len;
+    const ny = cny / len;
+    const nz = cnz / len;
+    if (!Number.isFinite(nx) || !Number.isFinite(ny) || !Number.isFinite(nz)) return null;
+
+    let axis: WallAxis | undefined;
+    let axisDot = 1;
+    for (let a = 0; a < axes.length; a++) {
+      const candidate = axes[a]!;
+      const d = candidate.dx * nx + candidate.dy * ny + candidate.dz * nz;
+      const sign = d < 0 ? -1 : 1;
+      const ex = candidate.dx - sign * nx;
+      const ey = candidate.dy - sign * ny;
+      const ez = candidate.dz - sign * nz;
+      if (ex * ex + ey * ey + ez * ez <= NORMAL_TOLERANCE_SQ) {
+        axis = candidate;
+        axisDot = d;
+        break;
+      }
     }
-    const i = mesh.triangles[3 * t]! * 3;
-    const plane = dot(axis.direction, [mesh.positions[i]!, mesh.positions[i + 1]!, mesh.positions[i + 2]!]);
-    const faces = dot(axis.direction, normal) < 0 ? axis.lower : axis.upper;
+    if (axis === undefined) {
+      if (axes.length === 3) return null;
+      for (let a = 0; a < axes.length; a++) {
+        const candidate = axes[a]!;
+        if (Math.abs(candidate.dx * nx + candidate.dy * ny + candidate.dz * nz) > NORMAL_TOLERANCE) return null;
+      }
+      axis = { direction: [nx, ny, nz], dx: nx, dy: ny, dz: nz, lower: new Set(), upper: new Set() };
+      axes.push(axis);
+      axisDot = 1;
+    }
+    const plane = axis.dx * ax + axis.dy * ay + axis.dz * az;
+    const faces = axisDot < 0 ? axis.lower : axis.upper;
     faces.add(plane);
     if (axis.lower.size + axis.upper.size > MAX_PLANES_PER_AXIS) return null;
   }
