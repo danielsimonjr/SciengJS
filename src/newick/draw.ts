@@ -76,45 +76,57 @@ export function layoutTree(tree: NewickTree, layout: NewickLayout): TreeLayout {
 
   let leaf = 0;
   for (let index = 0; index < count; index += 1) {
-    if ((nodes[index] as NewickNode).children.length === 0) {
+    if (nodes[index]!.children.length === 0) {
       row[index] = leaf;
       leaf += 1;
     }
   }
   for (let index = count - 1; index >= 0; index -= 1) {
-    const children = (nodes[index] as NewickNode).children;
-    if (children.length > 0) row[index] = ((row[children[0] as number] as number) + (row[children[children.length - 1] as number] as number)) / 2;
+    const children = nodes[index]!.children;
+    if (children.length > 0) {
+      row[index] = (row[children[0]!]! + row[children[children.length - 1]!]!) * 0.5;
+    }
   }
 
   if (layout === "cladogram") {
     // The height of a node is the number of steps to its farthest leaf. A child is after its parent in the list.
-    const height = new Array<number>(count).fill(0);
+    const height = new Int32Array(count);
     for (let index = count - 1; index >= 1; index -= 1) {
-      const parent = (nodes[index] as NewickNode).parent;
-      height[parent] = Math.max(height[parent] as number, (height[index] as number) + 1);
+      const parent = nodes[index]!.parent;
+      const h = height[index]! + 1;
+      if (h > height[parent]!) height[parent] = h;
     }
-    for (let index = 0; index < count; index += 1) x[index] = (height[0] as number) - (height[index] as number);
+    const rootHeight = height[0]!;
+    for (let index = 0; index < count; index += 1) x[index] = rootHeight - height[index]!;
   } else {
     // The length of the root is not a branch of the drawing: the root has no parent.
-    scaled = nodes.some((node, index) => index > 0 && node.length !== undefined);
+    for (let index = 1; index < count; index += 1) {
+      if (nodes[index]!.length !== undefined) {
+        scaled = true;
+        break;
+      }
+    }
     let absent = 0;
     let negative = 0;
     for (let index = 1; index < count; index += 1) {
-      const node = nodes[index] as NewickNode;
+      const node = nodes[index]!;
       let length = node.length ?? (scaled ? 0 : 1);
       if (node.length === undefined && scaled) absent += 1;
       if (length < 0) {
         negative += 1;
         length = 0;
       }
-      x[index] = (x[node.parent] as number) + length;
+      x[index] = x[node.parent]! + length;
     }
     if (absent > 0) warnings.push(`branches with no length: ${absent}; each of them counts as 0`);
     if (negative > 0) warnings.push(`branches with a negative length: ${negative}; each of them draws as 0`);
   }
 
   let span = 0;
-  for (const value of x) span = Math.max(span, value);
+  for (let i = 0; i < count; i++) {
+    const value = x[i]!;
+    if (value > span || Number.isNaN(value)) span = value;
+  }
   if (!Number.isFinite(span)) throw new RenderError("E_INPUT", "the sum of the branch lengths is not a finite number");
   return { x, row, span, scaled: scaled && span > 0, warnings };
 }
@@ -138,8 +150,16 @@ function fmt(value: number): string {
   return String(Math.round(value * 100) / 100);
 }
 
+function escapeXmlFast(value: string): string {
+  for (let i = 0; i < value.length; i++) {
+    const c = value.charCodeAt(i);
+    if (c === 38 || c === 60 || c === 62 || c === 34 || c === 39) return escapeXml(value);
+  }
+  return value;
+}
+
 const text = (x: number, y: number, anchor: string, size: number, value: string): string =>
-  `<text x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}" font-family="sans-serif" font-size="${size}" fill="${INK}">${escapeXml(value)}</text>`;
+  `<text x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}" font-family="sans-serif" font-size="${size}" fill="${INK}">${escapeXmlFast(value)}</text>`;
 
 /** The text of a group at its node: the name, or the support value. A group with none has an empty text. */
 function groupText(node: NewickNode): string {
@@ -149,47 +169,63 @@ function groupText(node: NewickNode): string {
 /** Draws one tree that the reader accepted. The same tree and layout give the same SVG text. */
 export function drawNewickTree(tree: NewickTree, layout: NewickLayout): NewickDrawing {
   const nodes = tree.nodes;
+  const count = nodes.length;
   const placed = layoutTree(tree, layout);
+  const placedX = placed.x;
+  const placedRow = placed.row;
   const unit = placed.span > 0 ? TREE_WIDTH / placed.span : 0;
-  const px = (index: number): number => MARGIN + (placed.x[index] as number) * unit;
-  const py = (index: number): number => MARGIN + ((placed.row[index] as number) + 0.5) * ROW;
   const bar = placed.scaled ? scaleBarLength(placed.span) : 0;
 
   let lines = "";
   let joins = "";
   const texts: string[] = [];
   let right = 0;
-  nodes.forEach((node, index) => {
-    const x = px(index);
-    const y = py(index);
-    if (index > 0) lines += `M${fmt(px(node.parent))} ${fmt(y)}H${fmt(x)}`;
+  for (let index = 0; index < count; index += 1) {
+    const node = nodes[index]!;
+    const x = MARGIN + placedX[index]! * unit;
+    const y = MARGIN + (placedRow[index]! + 0.5) * ROW;
+    if (index > 0) {
+      const parentX = MARGIN + placedX[node.parent]! * unit;
+      lines += `M${Math.round(parentX * 100) / 100} ${Math.round(y * 100) / 100}H${Math.round(x * 100) / 100}`;
+    }
     let end = x;
-    if (node.children.length === 0) {
-      if (node.name !== undefined) {
-        texts.push(text(x + NAME_GAP, y + BASELINE, "start", NAME_SIZE, node.name));
-        end = x + NAME_GAP + node.name.length * CHAR_WIDTH;
+    const children = node.children;
+    if (children.length === 0) {
+      const name = node.name;
+      if (name !== undefined) {
+        texts.push(text(x + NAME_GAP, y + BASELINE, "start", NAME_SIZE, name));
+        end = x + NAME_GAP + name.length * CHAR_WIDTH;
       }
     } else {
-      const first = node.children[0] as number;
-      const last = node.children[node.children.length - 1] as number;
-      if (first !== last) joins += `M${fmt(x)} ${fmt(py(first))}V${fmt(py(last))}`;
+      const first = children[0]!;
+      const last = children[children.length - 1]!;
+      if (first !== last) {
+        const yFirst = MARGIN + (placedRow[first]! + 0.5) * ROW;
+        const yLast = MARGIN + (placedRow[last]! + 0.5) * ROW;
+        joins += `M${Math.round(x * 100) / 100} ${Math.round(yFirst * 100) / 100}V${Math.round(yLast * 100) / 100}`;
+      }
       const label = groupText(node);
       if (label !== "") {
         texts.push(text(x + LABEL_SHIFT_X, y + LABEL_BASELINE, "start", LABEL_SIZE, label));
         end = x + LABEL_SHIFT_X + label.length * LABEL_CHAR;
       }
     }
-    right = Math.max(right, end);
-  });
+    if (end > right) right = end;
+  }
 
   const rows = MARGIN + tree.leaves * ROW;
   const width = right + MARGIN;
   const height = rows + (bar > 0 ? BAR_SPACE : 0) + MARGIN;
-  const out: string[] = [];
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(width)}" height="${fmt(height)}" viewBox="0 0 ${fmt(width)} ${fmt(height)}">`);
-  out.push(`<rect width="${fmt(width)}" height="${fmt(height)}" fill="#fff"/>`);
-  if (lines !== "") out.push(`<path d="${lines}${joins}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="square"/>`);
-  out.push(...texts);
+  const wStr = fmt(width);
+  const hStr = fmt(height);
+  const out: string[] = [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${wStr}" height="${hStr}" viewBox="0 0 ${wStr} ${hStr}">`,
+    `<rect width="${wStr}" height="${hStr}" fill="#fff"/>`,
+  ];
+  if (lines !== "") {
+    out.push(`<path d="${lines}${joins}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="square"/>`);
+  }
+  for (let i = 0; i < texts.length; i++) out.push(texts[i]!);
   if (bar > 0) {
     const y = rows + BAR_DROP;
     const x1 = MARGIN + bar * unit;
