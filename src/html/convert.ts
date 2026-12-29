@@ -3,7 +3,7 @@ import { addWarning } from "../diagnostics.ts";
 import { parse, type DefaultTreeAdapterMap } from "parse5";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
-import { indexFrom } from "../scan-work.ts";
+import { countRead, indexFrom } from "../scan-work.ts";
 import { escapeXml, imageUrlAllowed, linkUrlAllowed, sanitizeSvg } from "../svg/safe.ts";
 
 type Element = DefaultTreeAdapterMap["element"];
@@ -157,9 +157,6 @@ const INLINE = new Set([
   "mark", "q", "s", "small", "span", "strong", "sub", "sup", "time", "u", "math", "svg",
 ]);
 
-/** Markdown characters that a text node escapes. */
-const SPECIAL = /[\\*_`[\]<>|~$]/g;
-
 /** An ampersand that starts an entity form: a named, decimal or hexadecimal character reference. */
 const ENTITY_START = /&(?=#[0-9]+;|#[xX][0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]*;)/g;
 
@@ -176,7 +173,7 @@ const BLOCK_TYPE = /^[A-Za-z0-9_+-]+$/;
 const CODE_LANGUAGE = /^[A-Za-z0-9_+.#-]+$/;
 
 function isElement(node: Node): node is Element {
-  return "tagName" in node;
+  return (node as Element).tagName !== undefined;
 }
 
 function isText(node: Node): node is Text {
@@ -184,11 +181,19 @@ function isText(node: Node): node is Text {
 }
 
 function attr(el: Element, name: string): string | undefined {
-  return el.attrs.find((a) => a.name === name)?.value;
+  const attrs = el.attrs;
+  for (let i = 0; i < attrs.length; i++) {
+    if (attrs[i]!.name === name) return attrs[i]!.value;
+  }
+  return undefined;
 }
 
 function hasClass(el: Element, name: string): boolean {
-  return (attr(el, "class") ?? "").split(/\s+/).includes(name);
+  const cls = attr(el, "class");
+  if (cls === undefined || cls === "") return false;
+  if (cls === name) return true;
+  if (!cls.includes(name)) return false;
+  return cls.split(/\s+/).includes(name);
 }
 
 /**
@@ -216,8 +221,12 @@ const NO_LEVEL = new Set([
 /** Elements whose content the parser reads as text up to their end tag. */
 const RAW_TEXT = new Set(["script", "style", "textarea", "title", "xmp", "iframe", "noembed", "noframes", "noscript"]);
 
-/** Sticky tag-name matcher used by `prescanHtmlDepth` to avoid slicing on every `<`. */
-const TAG_Y = /<(\/?)([A-Za-z][A-Za-z0-9-]*)/y;
+/** ASCII lookup table for HTML tag continuation characters `[A-Za-z0-9-]`. */
+const TAG_CHAR_CONT = new Uint8Array(128);
+for (let c = 65; c <= 90; c++) TAG_CHAR_CONT[c] = 1;
+for (let c = 97; c <= 122; c++) TAG_CHAR_CONT[c] = 1;
+for (let c = 48; c <= 57; c++) TAG_CHAR_CONT[c] = 1;
+TAG_CHAR_CONT[45] = 1;
 
 /**
  * Rejects with E_LIMIT, before the HTML parser runs, a page whose open tags can nest deeper than MAX_NESTING levels.
@@ -227,35 +236,80 @@ const TAG_Y = /<(\/?)([A-Za-z][A-Za-z0-9-]*)/y;
  * closes by itself. checkHtmlDepth then checks the exact depth of the tree.
  */
 export function prescanHtmlDepth(html: string): void {
+  const len = html.length;
   const open = new Map<string, number>();
+  const tagCache: (string | undefined)[] = new Array<string | undefined>(64);
   let lower: string | undefined;
   let depth = 0;
   let at = 0;
   for (;;) {
-    const lt = indexFrom(html, "<", at);
-    if (lt < 0) return;
-    if (html.startsWith("!--", lt + 1)) {
-      const end = indexFrom(html, "-->", lt + 4);
-      if (end < 0) return;
+    const lt = html.indexOf("<", at);
+    if (lt < 0) {
+      countRead(at, len);
+      return;
+    }
+    const c1 = lt + 1 < len ? html.charCodeAt(lt + 1) : -1;
+    if (c1 === 33 && lt + 3 < len && html.charCodeAt(lt + 2) === 45 && html.charCodeAt(lt + 3) === 45) {
+      const end = html.indexOf("-->", lt + 4);
+      if (end < 0) {
+        countRead(at, len);
+        return;
+      }
+      countRead(at, end + 3);
       at = end + 3;
       continue;
     }
-    TAG_Y.lastIndex = lt;
-    const tag = TAG_Y.exec(html);
-    if (tag === null) {
+    const closing = c1 === 47;
+    const nameStart = closing ? lt + 2 : lt + 1;
+    if (nameStart >= len) {
+      countRead(at, len);
+      return;
+    }
+    const first = html.charCodeAt(nameStart);
+    if (!((first >= 97 && first <= 122) || (first >= 65 && first <= 90))) {
+      countRead(at, lt + 1);
       at = lt + 1;
       continue;
     }
-    const closing = tag[1] === "/";
-    const name = tag[2]!.toLowerCase();
-    const gt = indexFrom(html, ">", lt + 1);
-    if (gt < 0) return;
+    let hasUpper = first <= 90;
+    let hash = first;
+    let nameEnd = nameStart + 1;
+    while (nameEnd < len) {
+      const c = html.charCodeAt(nameEnd);
+      if (c >= 128 || TAG_CHAR_CONT[c] === 0) break;
+      if (c <= 90 && c >= 65) hasUpper = true;
+      hash = ((hash << 5) - hash + c) | 0;
+      nameEnd += 1;
+    }
+    const gt = html.indexOf(">", nameEnd);
+    if (gt < 0) {
+      countRead(at, len);
+      return;
+    }
+    countRead(at, gt + 1);
     at = gt + 1;
+    let name: string;
+    const nameLen = nameEnd - nameStart;
+    if (!hasUpper && nameLen <= 16) {
+      const slot = hash & 63;
+      const cached = tagCache[slot];
+      if (cached !== undefined && cached.length === nameLen && cached.charCodeAt(0) === first && html.startsWith(cached, nameStart)) {
+        name = cached;
+      } else {
+        name = html.slice(nameStart, nameEnd);
+        tagCache[slot] = name;
+      }
+    } else {
+      const raw = html.slice(nameStart, nameEnd);
+      name = hasUpper ? raw.toLowerCase() : raw;
+    }
     if (closing) {
-      const n = open.get(name) ?? 0;
-      if (n > 0) {
-        open.set(name, n - 1);
-        depth -= 1;
+      if (depth > 0) {
+        const n = open.get(name) ?? 0;
+        if (n > 0) {
+          open.set(name, n - 1);
+          depth -= 1;
+        }
       }
       continue;
     }
@@ -266,7 +320,7 @@ export function prescanHtmlDepth(html: string): void {
       at = end;
       continue;
     }
-    if (NO_LEVEL.has(name) || html[gt - 1] === "/") continue;
+    if (NO_LEVEL.has(name) || html.charCodeAt(gt - 1) === 47) continue;
     open.set(name, (open.get(name) ?? 0) + 1);
     depth += 1;
     if (depth > MAX_NESTING) throw nestingError("page");
@@ -450,17 +504,79 @@ function svgAsset(el: Element, ctx: Context): string {
   return `![](${ctx.assetPrefix}${name})`;
 }
 
-/** Pre-check for characters that could match SPECIAL, ENTITY_START, URL_COLON, WWW_DOT, or XMPP_COLON. */
-const ESCAPE_TEXT_HINT = /[\\*_`[\]<>|~$&:.]/;
+/**
+ * Per-character bitmask for `escapeText`:
+ * 1 = Markdown special (`\*_`[]<>|~$`), 2 = `&`, 4 = `:`, 8 = `.`.
+ */
+const ESCAPE_FLAG = new Uint8Array(128);
+for (const ch of "\\*_`[]<>|~$") ESCAPE_FLAG[ch.charCodeAt(0)] = 1;
+ESCAPE_FLAG[38] = 2;
+ESCAPE_FLAG[58] = 4;
+ESCAPE_FLAG[46] = 8;
+
+const MULTI_SPACE = /\s+/g;
+
+/** Collapses whitespace runs to a single space, returning `s` directly when it already has no collapsible runs. */
+function collapseSpace(s: string): string {
+  let prevSpace = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c === 32) {
+      if (prevSpace) return s.replace(MULTI_SPACE, " ");
+      prevSpace = true;
+    } else if ((c <= 13 && c >= 9) || c >= 128) {
+      return s.replace(MULTI_SPACE, " ");
+    } else {
+      prevSpace = false;
+    }
+  }
+  return s;
+}
 
 /**
  * Escapes a text for Markdown: each special character, each `&` that starts a reference, the colon of an http, https or
  * ftp URL and the dot after "www". A zero width space goes before the colon of "xmpp:".
  */
 function escapeText(value: string): string {
-  if (!ESCAPE_TEXT_HINT.test(value)) return value;
-  const escaped = value.replace(SPECIAL, "\\$&").replace(ENTITY_START, "\\&").replace(URL_COLON, "$1\\:").replace(WWW_DOT, "$1\\.");
-  return escaped.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);
+  const len = value.length;
+  let flags = 0;
+  let firstSpecial = -1;
+  for (let i = 0; i < len; i++) {
+    const c = value.charCodeAt(i);
+    if (c >= 128) continue;
+    const f = ESCAPE_FLAG[c]!;
+    if (f === 0) continue;
+    if (f === 1) {
+      if (firstSpecial === -1) firstSpecial = i;
+      flags |= 1;
+    } else if (f === 2) {
+      flags |= 2;
+    } else if (f === 4) {
+      if (i + 2 < len && value.charCodeAt(i + 1) === 47 && value.charCodeAt(i + 2) === 47) flags |= 4;
+      if (i >= 4 && (value.charCodeAt(i - 1) | 32) === 112) flags |= 16;
+    } else if (i >= 3 && (value.charCodeAt(i - 1) | 32) === 119) {
+      flags |= 8;
+    }
+  }
+  if (flags === 0) return value;
+  let out = value;
+  if ((flags & 1) !== 0) {
+    let res = "";
+    let run = 0;
+    for (let i = firstSpecial; i < len; i++) {
+      const c = out.charCodeAt(i);
+      if (c < 128 && ESCAPE_FLAG[c] === 1) {
+        res += out.slice(run, i) + "\\" + out[i]!;
+        run = i + 1;
+      }
+    }
+    out = res + out.slice(run);
+  }
+  if ((flags & 2) !== 0) out = out.replace(ENTITY_START, "\\&");
+  if ((flags & 4) !== 0) out = out.replace(URL_COLON, "$1\\:");
+  if ((flags & 8) !== 0) out = out.replace(WWW_DOT, "$1\\.");
+  if ((flags & 16) !== 0) out = out.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);
+  return out;
 }
 
 /**
@@ -469,6 +585,7 @@ function escapeText(value: string): string {
  * link there. In the output of `escapeText`, a backslash before a bracket is always the escape of that bracket.
  */
 function bracketReferences(text: string): string {
+  if (!text.includes("\\[") && !text.includes("\\]")) return text;
   return text.replace(BRACKET_ESCAPE, (_all, bracket: string) => (bracket === "[" ? "&#91;" : "&#93;"));
 }
 
@@ -478,18 +595,36 @@ function escapePageText(value: string, ctx: Context): string {
   return ctx.inLink ? bracketReferences(text) : text;
 }
 
+function escapeOneLineStart(line: string): string {
+  let i = 0;
+  const len = line.length;
+  while (i < len && line.charCodeAt(i) === 32) i += 1;
+  if (i >= len) return line;
+  const c = line.charCodeAt(i);
+  if (!((c >= 48 && c <= 57) || c === 45 || c === 43 || c === 61 || c === 35 || c === 62)) return line;
+  return line.replace(BLOCK_START, (_m, sp: string, mark: string) =>
+    mark.charCodeAt(0) >= 48 && mark.charCodeAt(0) <= 57 ? `${sp}${mark}\\` : `${sp}\\${mark}`,
+  );
+}
+
 /**
  * Escapes the block marker at the start of each line of a run of inline Markdown.
  * A line starts at the start of the run and after each hard break. The spaces at a line start are removed.
  * A line that starts with a code span starts with a backtick, so the escape never changes code.
  */
 function escapeLineStarts(text: string): string {
-  return text
-    .split("\\\n")
-    .map((line, i) =>
-      (i === 0 ? line : line.replace(/^ +/, "")).replace(BLOCK_START, (_m, sp: string, mark: string) =>
-        /^[0-9]/.test(mark) ? `${sp}${mark}\\` : `${sp}\\${mark}`))
-    .join("\\\n");
+  if (!text.includes("\\\n")) return escapeOneLineStart(text);
+  const lines = text.split("\\\n");
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i]!;
+    if (i > 0 && line.charCodeAt(0) === 32) {
+      let s = 1;
+      while (s < line.length && line.charCodeAt(s) === 32) s += 1;
+      line = line.slice(s);
+    }
+    lines[i] = escapeOneLineStart(line);
+  }
+  return lines.join("\\\n");
 }
 
 /** Inline Markdown of a run that forms one block: a paragraph, a list item or a footnote. */
@@ -507,14 +642,25 @@ function blockText(nodes: readonly Node[], ctx: Context): string {
  */
 function destination(url: string, inCell: boolean): string {
   if (url === "") return "<>";
-  const flat = url
-    .replace(ENCODED, (c) => encodeURIComponent(c))
-    .replace(DECODED, (c) => (c === "&" ? "&amp;" : "\\\\"))
-    .replace(DESTINATION_MARK, "\\$&")
-    .replace(XMPP_COLON, "$1\\:")
-    .replace(URL_COLON, "$1\\:")
-    .replace(WWW_DOT, "$1\\.");
-  return inCell ? flat.replace(/\|/g, "\\|") : flat;
+  let flat = url;
+  if (ENCODED.test(flat)) {
+    ENCODED.lastIndex = 0;
+    flat = flat.replace(ENCODED, (c) => encodeURIComponent(c));
+  }
+  if (flat.includes("\\") || flat.includes("&")) {
+    flat = flat.replace(DECODED, (c) => (c === "&" ? "&amp;" : "\\\\"));
+  }
+  if (DESTINATION_MARK.test(flat)) {
+    DESTINATION_MARK.lastIndex = 0;
+    flat = flat.replace(DESTINATION_MARK, "\\$&");
+  }
+  if (flat.includes(":")) {
+    flat = flat.replace(XMPP_COLON, "$1\\:").replace(URL_COLON, "$1\\:");
+  }
+  if (flat.includes(".")) {
+    flat = flat.replace(WWW_DOT, "$1\\.");
+  }
+  return inCell && flat.includes("|") ? flat.replace(/\|/g, "\\|") : flat;
 }
 
 /** Emphasis around a text. The spaces at the edges of the text move outside the markers. */
@@ -523,8 +669,10 @@ function emphasis(text: string, marker: string): string {
   if (inner === "") {
     return "";
   }
-  const lead = /^\s/.test(text) ? " " : "";
-  const trail = /\s$/.test(text) ? " " : "";
+  const c0 = text.charCodeAt(0);
+  const cLast = text.charCodeAt(text.length - 1);
+  const lead = c0 === 32 || (c0 >= 9 && c0 <= 13) || (c0 >= 128 && /^\s/.test(text)) ? " " : "";
+  const trail = cLast === 32 || (cLast >= 9 && cLast <= 13) || (cLast >= 128 && /\s$/.test(text)) ? " " : "";
   return `${lead}${marker}${inner}${marker}${trail}`;
 }
 
@@ -535,9 +683,12 @@ function emphasis(text: string, marker: string): string {
  * backslashes gets a backslash, so a GFM reader does not cut the row there.
  */
 function codeSpan(raw: string, ctx: Context): string {
-  let text = raw.replace(/\r\n?|\n/g, " ");
-  if (ctx.inCell) {
+  let text = raw.includes("\n") || raw.includes("\r") ? raw.replace(/\r\n?|\n/g, " ") : raw;
+  if (ctx.inCell && text.includes("|")) {
     text = cellPipes(text);
+  }
+  if (!text.includes("`") && !text.includes("[^")) {
+    return codePiece(text);
   }
   const backtick = escapePageText("`", ctx);
   const bracket = escapePageText("[", ctx);
@@ -556,8 +707,12 @@ function codePiece(text: string): string {
   if (text === "") {
     return "";
   }
+  const last = text.charCodeAt(text.length - 1);
+  if (last !== 92 && last !== 32) {
+    return `\`${text}\``;
+  }
   const allSpace = /^ +$/.test(text);
-  const pad = !allSpace && (text.endsWith("\\") || (text.startsWith(" ") && text.endsWith(" ")));
+  const pad = !allSpace && (last === 92 || (text.charCodeAt(0) === 32 && last === 32));
   return pad ? `\` ${text} \`` : `\`${text}\``;
 }
 
@@ -575,7 +730,12 @@ function rawText(node: Node): string {
     return node.value;
   }
   if ("childNodes" in node) {
-    return node.childNodes.map(rawText).join("");
+    const children = node.childNodes;
+    if (children.length === 0) return "";
+    if (children.length === 1) return rawText(children[0]!);
+    let out = "";
+    for (let i = 0; i < children.length; i++) out += rawText(children[i]!);
+    return out;
   }
   return "";
 }
@@ -653,19 +813,44 @@ function escapedAcross(out: string, part: string): [string, string] {
 function joined(first: string, second: string): string {
   if (first === "") return second;
   if (second === "") return first;
-  const [out, part] = escapedAcross(first, second);
-  if (out.endsWith("]") && (part.startsWith("(") || part.startsWith(":"))) return `${out}\\${part}`;
-  if (part.startsWith("[") && endsWithMark(out, "]")) return `${out} ${part}`;
-  if (part.startsWith("[") && out.endsWith("!")) return `${out.slice(0, -1)}\\!${part}`;
-  if (part.startsWith("`") && endsWithMark(out, "`")) return `${out}&#8203;${part}`;
+  let out = first;
+  let part = second;
+  let left = out.charCodeAt(out.length - 1);
+  let right = part.charCodeAt(0);
+  if (isJoinLeftCode(left) && isJoinRightCode(right)) {
+    [out, part] = escapedAcross(out, part);
+    left = out.charCodeAt(out.length - 1);
+    right = part.charCodeAt(0);
+  }
+  if (left === 93) {
+    if (right === 40 || right === 58) return `${out}\\${part}`;
+    if (right === 91 && endsWithMark(out, "]")) return `${out} ${part}`;
+  } else if (left === 33) {
+    if (right === 91) return `${out.slice(0, -1)}\\!${part}`;
+  } else if (left === 96) {
+    if (right === 96 && endsWithMark(out, "`")) return `${out}&#8203;${part}`;
+  }
   return out + part;
 }
 
 /** Inline Markdown for a run of nodes. The runs are joined by `joined`. */
 function inline(nodes: readonly Node[], ctx: Context): string {
+  const n = nodes.length;
+  if (n === 0) return "";
+  if (n === 1) {
+    const node = nodes[0]!;
+    if (isText(node)) return escapePageText(collapseSpace(node.value), ctx);
+    if (isElement(node)) return inlineElement(node, ctx);
+    return "";
+  }
   let out = "";
-  for (const node of nodes) {
-    const part = isText(node) ? escapePageText(node.value.replace(/\s+/g, " "), ctx) : isElement(node) ? inlineElement(node, ctx) : "";
+  for (let i = 0; i < n; i++) {
+    const node = nodes[i]!;
+    const part = isText(node)
+      ? escapePageText(collapseSpace(node.value), ctx)
+      : isElement(node)
+        ? inlineElement(node, ctx)
+        : "";
     out = joined(out, part);
   }
   return out;
@@ -786,17 +971,17 @@ function formula(tex: string, marker: string, ctx: Context): string {
 }
 
 function inlineElement(el: Element, ctx: Context): string {
-  if (SKIP.has(el.tagName)) {
+  const tag = el.tagName;
+  if (SKIP.has(tag)) {
     return "";
   }
-  const children = () => inline(el.childNodes, ctx);
-  switch (el.tagName) {
+  switch (tag) {
     case "strong":
     case "b":
-      return emphasis(children(), "**");
+      return emphasis(inline(el.childNodes, ctx), "**");
     case "em":
     case "i":
-      return emphasis(children(), "*");
+      return emphasis(inline(el.childNodes, ctx), "*");
     case "code":
       return codeSpan(rawText(el), ctx);
     case "a": {
@@ -808,26 +993,26 @@ function inlineElement(el: Element, ctx: Context): string {
         return `[^${footnoteLabel(href.slice(3))}]`;
       }
       if (href === "") {
-        return children();
+        return inline(el.childNodes, ctx);
       }
       if (!linkUrlAllowed(href)) {
         warnOnce(ctx, LINK_WARNING);
-        return children();
+        return inline(el.childNodes, ctx);
       }
       // The HTML parser can nest a link in a table cell of a link. A Markdown link holds no link, so the inner link is text.
       if (ctx.inLink) {
-        return children();
+        return inline(el.childNodes, ctx);
       }
       ctx.inLink = true;
       try {
-        return `[${children()}](${destination(href, ctx.inCell)})`;
+        return `[${inline(el.childNodes, ctx)}](${destination(href, ctx.inCell)})`;
       } finally {
         ctx.inLink = false;
       }
     }
     case "img": {
       // A reader can write the alt text into the HTML attribute with no escape, so a double quote is a reference.
-      const alt = bracketReferences(escapeText((attr(el, "alt") ?? "").replace(/\s+/g, " "))).replace(/"/g, "&quot;");
+      const alt = bracketReferences(escapeText(collapseSpace(attr(el, "alt") ?? ""))).replace(/"/g, "&quot;");
       const src = attr(el, "src") ?? "";
       if (!imageUrlAllowed(src)) {
         warnOnce(ctx, IMAGE_WARNING);
@@ -837,7 +1022,7 @@ function inlineElement(el: Element, ctx: Context): string {
     }
     case "math": {
       const tex = texOf(el);
-      return tex === undefined ? escapePageText(rawText(el).trim().replace(/\s+/g, " "), ctx) : formula(tex, "$", ctx);
+      return tex === undefined ? escapePageText(collapseSpace(rawText(el).trim()), ctx) : formula(tex, "$", ctx);
     }
     case "svg":
       return svgAsset(el, ctx);
@@ -846,49 +1031,64 @@ function inlineElement(el: Element, ctx: Context): string {
     case "input":
       return "";
     default:
-      return children();
+      return inline(el.childNodes, ctx);
   }
 }
 
 /** Block Markdown for a run of nodes. Each entry is one block. */
 function blocks(nodes: readonly Node[], ctx: Context): string[] {
   const out: string[] = [];
-  let run: Node[] = [];
-  const flush = (): void => {
-    const text = blockText(run, ctx);
-    if (text !== "") {
-      out.push(text);
-    }
-    run = [];
-  };
-  for (const node of nodes) {
+  const run: Node[] = [];
+  for (let i = 0; i < nodes.length; i++) {
+    const node = nodes[i]!;
     if (isDisplayMath(node)) {
-      flush();
+      if (run.length > 0) {
+        const text = blockText(run, ctx);
+        if (text !== "") out.push(text);
+        run.length = 0;
+      }
       const tex = texOf(node);
-      out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\s+/g, " "))) : formula(tex, "$$", ctx));
+      out.push(tex === undefined ? escapeLineStarts(escapeText(collapseSpace(rawText(node).trim()))) : formula(tex, "$$", ctx));
     } else if (isText(node) || (isElement(node) && INLINE.has(node.tagName))) {
       run.push(node);
     } else if (isElement(node)) {
-      flush();
-      out.push(...blockElement(node, ctx));
+      if (run.length > 0) {
+        const text = blockText(run, ctx);
+        if (text !== "") out.push(text);
+        run.length = 0;
+      }
+      const sub = blockElement(node, ctx);
+      for (let j = 0; j < sub.length; j++) out.push(sub[j]!);
     }
   }
-  flush();
+  if (run.length > 0) {
+    const text = blockText(run, ctx);
+    if (text !== "") out.push(text);
+  }
   return out;
 }
 
+const HEADING_PREFIX = ["", "# ", "## ", "### ", "#### ", "##### ", "###### "];
+
 function blockElement(el: Element, ctx: Context): string[] {
-  if (SKIP.has(el.tagName)) {
+  const tag = el.tagName;
+  if (SKIP.has(tag)) {
     return [];
   }
   if (isSciengBlock(el)) {
     return [sciengFence(el)];
   }
-  if (/^h[1-6]$/.test(el.tagName)) {
-    const text = inline(el.childNodes, ctx).trim().replace(/\\\n/g, " ");
-    return text === "" ? [] : [`${"#".repeat(Number(el.tagName[1]))} ${text}`];
-  }
-  switch (el.tagName) {
+  switch (tag) {
+    case "h1":
+    case "h2":
+    case "h3":
+    case "h4":
+    case "h5":
+    case "h6": {
+      const raw = inline(el.childNodes, ctx).trim();
+      const text = raw.includes("\\\n") ? raw.replace(/\\\n/g, " ") : raw;
+      return text === "" ? [] : [`${HEADING_PREFIX[tag.charCodeAt(1) - 48]!}${text}`];
+    }
     case "p": {
       const text = blockText(el.childNodes, ctx);
       return text === "" ? [] : [text];
@@ -957,62 +1157,87 @@ function list(el: Element, ctx: Context): string {
   return items.join(loose ? "\n\n" : "\n");
 }
 
-function rowsOf(el: Element): Element[] {
-  const rows: Element[] = [];
-  for (const child of el.childNodes) {
-    if (!isElement(child)) {
-      continue;
-    }
-    if (child.tagName === "tr") {
+function collectRows(el: Element, rows: Element[]): void {
+  const children = el.childNodes;
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i]!;
+    if (!isElement(child)) continue;
+    const tag = child.tagName;
+    if (tag === "tr") {
       rows.push(child);
-    } else if (["thead", "tbody", "tfoot"].includes(child.tagName)) {
-      rows.push(...rowsOf(child));
+    } else if (tag === "thead" || tag === "tbody" || tag === "tfoot") {
+      collectRows(child, rows);
     }
   }
-  return rows;
 }
 
 function alignOf(cell: Element): string {
-  const style = attr(cell, "style") ?? "";
-  const match = /text-align:\s*(left|right|center)/.exec(style);
-  const value = attr(cell, "align") ?? match?.[1] ?? "";
-  if (value === "left") {
-    return ":---";
+  let value = attr(cell, "align");
+  if (value === undefined) {
+    const style = attr(cell, "style");
+    if (style !== undefined && style.includes("text-align")) {
+      value = /text-align:\s*(left|right|center)/.exec(style)?.[1];
+    }
   }
-  if (value === "right") {
-    return "---:";
-  }
-  if (value === "center") {
-    return ":---:";
-  }
+  if (value === "left") return ":---";
+  if (value === "right") return "---:";
+  if (value === "center") return ":---:";
   return "---";
+}
+
+function tableCellText(cell: Element, ctx: Context): string {
+  ctx.inCell = true;
+  try {
+    const raw = inline(cell.childNodes, ctx).trim();
+    return raw.includes("\n") ? raw.replace(/\s*\n\s*/g, " ") : raw;
+  } finally {
+    ctx.inCell = false;
+  }
+}
+
+function formatTableRow(row: Element, width: number, ctx: Context): string {
+  const children = row.childNodes;
+  let line = "|";
+  let col = 0;
+  for (let i = 0; i < children.length && col < width; i++) {
+    const c = children[i]!;
+    if (isElement(c) && (c.tagName === "th" || c.tagName === "td")) {
+      line += ` ${tableCellText(c, ctx)} |`;
+      col += 1;
+    }
+  }
+  while (col < width) {
+    line += "  |";
+    col += 1;
+  }
+  return line;
 }
 
 /** A GFM table. The first row is the header. */
 function table(el: Element, ctx: Context): string {
-  const rows = rowsOf(el);
-  const cellsOf = (row: Element): Element[] =>
-    row.childNodes.filter((c): c is Element => isElement(c) && (c.tagName === "th" || c.tagName === "td"));
-  const header = rows[0] ? cellsOf(rows[0]) : [];
-  if (header.length === 0) {
-    return "";
+  const rows: Element[] = [];
+  collectRows(el, rows);
+  if (rows.length === 0) return "";
+  const firstChildren = rows[0]!.childNodes;
+  const header: Element[] = [];
+  for (let i = 0; i < firstChildren.length; i++) {
+    const c = firstChildren[i]!;
+    if (isElement(c) && (c.tagName === "th" || c.tagName === "td")) header.push(c);
   }
   const width = header.length;
-  const cellText = (cell: Element): string => {
-    ctx.inCell = true;
-    try {
-      return inline(cell.childNodes, ctx).trim().replace(/\s*\n\s*/g, " ");
-    } finally {
-      ctx.inCell = false;
-    }
-  };
-  const line = (cells: string[]): string => {
-    const padded = Array.from({ length: width }, (_, i) => cells[i] ?? "");
-    return `| ${padded.join(" | ")} |`;
-  };
-  const out = [line(header.map(cellText)), line(header.map(alignOf))];
-  for (const row of rows.slice(1)) {
-    out.push(line(cellsOf(row).map(cellText)));
+  if (width === 0) {
+    return "";
+  }
+  let headLine = "|";
+  let alignLine = "|";
+  for (let i = 0; i < width; i++) {
+    const cell = header[i]!;
+    headLine += ` ${tableCellText(cell, ctx)} |`;
+    alignLine += ` ${alignOf(cell)} |`;
+  }
+  const out: string[] = [headLine, alignLine];
+  for (let r = 1; r < rows.length; r++) {
+    out.push(formatTableRow(rows[r]!, width, ctx));
   }
   return out.join("\n");
 }
