@@ -12,7 +12,7 @@ import { RenderError, copyError } from "../errors.ts";
 import { checkDelay, startTimer } from "../timer.ts";
 import type { RenderOptions } from "../types.ts";
 import type { BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
-import { DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl } from "./run.ts";
+import { DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl } from "./spawn.ts";
 import { describeThrown } from "./thrown.ts";
 
 /** Root URL of this package's modules (`src/` or `dist/`). External test stubs are never pooled. */
@@ -313,7 +313,8 @@ export function runInPooledWorker(
           returnToPool(key, worker, nextJobs);
           // Let the worker message callback unwind before the caller can immediately
           // reuse this worker. Bun 1.4.4 can otherwise stall delivery of the next reply.
-          setImmediate(() => resolve(result));
+          if (process.versions.bun !== undefined) setImmediate(() => resolve(result));
+          else resolve(result);
         } else {
           stopWorker(worker, DEFAULT_TERMINATE_WAIT_MS).then(
             () => resolve(result),

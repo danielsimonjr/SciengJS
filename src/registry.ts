@@ -24,10 +24,12 @@ export interface BackendEntry {
 /** Maps "type:format" to a backend. A key is missing when no backend is built in. */
 export type Registry = Record<string, BackendEntry>;
 
+const MODULE_EXTENSION = extname(fileURLToPath(import.meta.url));
+const MODULE_BASE_URL = new URL("./", import.meta.url).href;
+
 /** The URL of a backend module of this package. The extension follows the build: .ts from src, .js from dist. */
 function backendUrl(name: string): string {
-  const extension = extname(fileURLToPath(import.meta.url));
-  return new URL(`./${name}${extension}`, import.meta.url).href;
+  return `${MODULE_BASE_URL}${name}${MODULE_EXTENSION}`;
 }
 
 /**
