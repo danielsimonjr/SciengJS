@@ -26,6 +26,7 @@ const RADIANS = Math.PI / 180;
 const BLACK = "#000000";
 /** The colours of the index 1 to 9. Index 7 is black, because the page is white. */
 const COLOURS: readonly (string | undefined)[] = [undefined, "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff", BLACK, "#808080", "#c0c0c0"];
+const TEXT_ENCODER = new TextEncoder();
 
 /** The colour of an index from 1 to 9. Each other index has no colour. */
 export function colourOf(index: number): string | undefined {
@@ -162,7 +163,6 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
   let work = 0;
   let textBytes = 0;
   let otherColours = 0;
-  const encoder = new TextEncoder();
   /** The UTF-8 bytes of the text of each text entity, counted one time for each entity. */
   const bytesOf = new Map<DxfEntity, number>();
 
@@ -173,18 +173,13 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
   const placeText = (entity: DxfEntity & { text: string }): void => {
     let bytes = bytesOf.get(entity);
     if (bytes === undefined) {
-      bytes = encoder.encode(entity.text).length;
+      bytes = TEXT_ENCODER.encode(entity.text).length;
       bytesOf.set(entity, bytes);
     }
     textBytes += bytes;
     if (textBytes > MAX_DXF_TEXT_BYTES) {
       throw new RenderError("E_LIMIT", `the text of the drawing is over the limit of ${MAX_DXF_TEXT_BYTES} bytes`, { limit: "unregistered", line: entity.line });
     }
-  };
-  const visible = (name: string): boolean => {
-    if (layers !== undefined) return layers.has(name);
-    const layer = drawing.layers.get(name);
-    return layer === undefined || (layer.on && !layer.frozen);
   };
   const colourText = (index: number): string => {
     const colour = colourOf(index);
@@ -194,12 +189,18 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
 
   /** Adds the shapes of a list of entities. `insertLayer` and `insertColour` are of the insert that holds the list. */
   const walk = (entities: DxfEntity[], matrix: Matrix, depth: number, insertLayer: string | undefined, insertColour: number): void => {
-    const [a, b, c, d, e, f] = matrix;
-    const px = (x: number, y: number): number => a * x + c * y + e;
-    const py = (x: number, y: number): number => b * x + d * y + f;
-    for (const entity of entities) {
-      const layer = entity.layer === "0" && insertLayer !== undefined ? insertLayer : entity.layer;
-      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (drawing.layers.get(layer)?.colour ?? 7) : entity.colour;
+    const isIdentity = matrix === IDENTITY;
+    const a = matrix[0];
+    const b = matrix[1];
+    const c = matrix[2];
+    const d = matrix[3];
+    const e = matrix[4];
+    const f = matrix[5];
+    for (let idx = 0; idx < entities.length; idx += 1) {
+      const entity = entities[idx]!;
+      const layerName = entity.layer === "0" && insertLayer !== undefined ? insertLayer : entity.layer;
+      const layerRec = drawing.layers.get(layerName);
+      const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (layerRec?.colour ?? 7) : entity.colour;
       if (entity.kind === "INSERT") {
         const block = drawing.blocks.get(entity.block);
         if (block === undefined) continue;
@@ -208,13 +209,14 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
           for (let column = 0; column < entity.columns; column += 1) {
             spend(1, entity.line);
             const copy = insertMatrix(entity.x, entity.y, entity.sx, entity.sy, entity.rotation, block.x, block.y, column * entity.columnSpacing, row * entity.rowSpacing);
-            walk(block.entities, multiply(matrix, copy), depth + 1, layer, colour);
+            walk(block.entities, isIdentity ? copy : multiply(matrix, copy), depth + 1, layerName, colour);
           }
         }
       } else if (entity.kind === "TEXT" || entity.kind === "MTEXT") {
         const lines = entity.text.split("\n");
         spend(1 + lines.length, entity.line);
-        if (!visible(layer)) continue;
+        const isVisible = layers !== undefined ? layers.has(layerName) : layerRec === undefined || (layerRec.on && !layerRec.frozen);
+        if (!isVisible) continue;
         placeText(entity);
         const angle = entity.rotation * RADIANS;
         const cos = Math.cos(angle);
@@ -223,23 +225,81 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
         const height = entity.height * Math.hypot(-a * sin + c * cos, -b * sin + d * cos);
         const turned = Math.atan2(b * cos + d * sin, a * cos + c * sin);
         const drop = entity.kind === "MTEXT" ? 1 : 0;
-        lines.forEach((text, index) => {
-          if (text === "") return;
-          const down = (drop + index * LINE_STEP) * entity.height;
+        for (let lineIdx = 0; lineIdx < lines.length; lineIdx += 1) {
+          const text = lines[lineIdx]!;
+          if (text === "") continue;
+          const down = (drop + lineIdx * LINE_STEP) * entity.height;
           const x = entity.x + sin * down;
           const y = entity.y - cos * down;
-          shapes.push({ kind: "text", colour: colourText(colour), x: px(x, y), y: py(x, y), height, angle: turned, text });
-        });
+          shapes.push({
+            kind: "text",
+            colour: colourText(colour),
+            x: a * x + c * y + e,
+            y: b * x + d * y + f,
+            height,
+            angle: turned,
+            text,
+          });
+        }
       } else {
-        const path = pathOf(entity) as { start: [number, number]; curves: number[][]; closed: boolean };
         spend(1 + ("vertices" in entity ? entity.vertices.length : 0), entity.line);
-        if (!visible(layer)) continue;
-        const curves = path.curves.map((curve) => {
-          const out: number[] = [];
-          for (let at = 0; at < curve.length; at += 2) out.push(px(curve[at] as number, curve[at + 1] as number), py(curve[at] as number, curve[at + 1] as number));
-          return out;
-        });
-        shapes.push({ kind: "path", colour: colourText(colour), start: [px(...path.start), py(...path.start)], curves, closed: path.closed });
+        const isVisible = layers !== undefined ? layers.has(layerName) : layerRec === undefined || (layerRec.on && !layerRec.frozen);
+        if (!isVisible) continue;
+        if (entity.kind === "LINE") {
+          const stroke = colourText(colour);
+          if (isIdentity) {
+            shapes.push({ kind: "path", colour: stroke, start: [entity.x1, entity.y1], curves: [[entity.x2, entity.y2]], closed: false });
+          } else {
+            shapes.push({
+              kind: "path",
+              colour: stroke,
+              start: [a * entity.x1 + c * entity.y1 + e, b * entity.x1 + d * entity.y1 + f],
+              curves: [[a * entity.x2 + c * entity.y2 + e, b * entity.x2 + d * entity.y2 + f]],
+              closed: false,
+            });
+          }
+          continue;
+        }
+        const path = pathOf(entity) as { start: [number, number]; curves: number[][]; closed: boolean };
+        const stroke = colourText(colour);
+        if (isIdentity) {
+          shapes.push({ kind: "path", colour: stroke, start: path.start, curves: path.curves, closed: path.closed });
+        } else {
+          const srcCurves = path.curves;
+          const curves = new Array<number[]>(srcCurves.length);
+          for (let ci = 0; ci < srcCurves.length; ci += 1) {
+            const curve = srcCurves[ci]!;
+            if (curve.length === 2) {
+              const x0 = curve[0]!;
+              const y0 = curve[1]!;
+              curves[ci] = [a * x0 + c * y0 + e, b * x0 + d * y0 + f];
+            } else {
+              const x0 = curve[0]!;
+              const y0 = curve[1]!;
+              const x1 = curve[2]!;
+              const y1 = curve[3]!;
+              const x2 = curve[4]!;
+              const y2 = curve[5]!;
+              curves[ci] = [
+                a * x0 + c * y0 + e,
+                b * x0 + d * y0 + f,
+                a * x1 + c * y1 + e,
+                b * x1 + d * y1 + f,
+                a * x2 + c * y2 + e,
+                b * x2 + d * y2 + f,
+              ];
+            }
+          }
+          const sx = path.start[0];
+          const sy = path.start[1];
+          shapes.push({
+            kind: "path",
+            colour: stroke,
+            start: [a * sx + c * sy + e, b * sx + d * sy + f],
+            curves,
+            closed: path.closed,
+          });
+        }
       }
     }
   };

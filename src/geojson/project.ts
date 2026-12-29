@@ -91,10 +91,12 @@ export interface MapFit {
  * extent at all have the scale 1.
  */
 export function fitMap(bounds: GeoBounds, projection: Projection, midLat: number, box: PageBox): MapFit {
-  const x0 = projectX(projection, bounds.west, midLat);
-  const y0 = projectY(projection, bounds.north);
-  const spanX = projectX(projection, bounds.east, midLat) - x0;
-  const spanY = y0 - projectY(projection, bounds.south);
+  const isMercator = projection === "mercator";
+  const cosLat = isMercator ? 1 : Math.cos(midLat * RAD);
+  const x0 = isMercator ? bounds.west : bounds.west * cosLat;
+  const y0 = isMercator ? mercatorY(bounds.north) : bounds.north;
+  const spanX = (isMercator ? bounds.east : bounds.east * cosLat) - x0;
+  const spanY = y0 - (isMercator ? mercatorY(bounds.south) : bounds.south);
   // A span of 0 gives an infinite quotient, so that direction does not limit the scale.
   const least = Math.min(box.width / spanX, box.height / spanY);
   const scale = Number.isFinite(least) ? least : 1;
@@ -106,8 +108,12 @@ export function fitMap(bounds: GeoBounds, projection: Projection, midLat: number
     top,
     right: left + spanX * scale,
     bottom: top + spanY * scale,
-    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,
-    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,
+    x: isMercator
+      ? (lon) => left + (lon - x0) * scale
+      : (lon) => left + (lon * cosLat - x0) * scale,
+    y: isMercator
+      ? (lat) => top + (y0 - mercatorY(lat)) * scale
+      : (lat) => top + (y0 - lat) * scale,
   };
 }
 
