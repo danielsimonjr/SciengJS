@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1230,
+    "totalFiles": 1233,
     "totalModules": 3,
-    "totalExports": 3589
+    "totalExports": 3590
   },
   "modules": {
     "src": {
@@ -22234,6 +22234,26 @@
           "embeddedVersions"
         ]
       },
+      "scripts/generate-site.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path",
+          "node:url"
+        ],
+        "internalDependencies": [
+          {
+            "file": "scripts/site.mjs",
+            "imports": [
+              "writeSite"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "scripts/mermaid-licenses.mjs": {
         "externalDependencies": [],
         "nodeDependencies": [
@@ -22303,6 +22323,17 @@
           "checkTarball",
           "runGuard",
           "readBundleUrl"
+        ]
+      },
+      "scripts/site.mjs": {
+        "externalDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "writeSite"
         ]
       },
       "scripts/sync-pins.mjs": {
@@ -31468,6 +31499,19 @@
             "typeOnly": false
           }
         ],
+        "exports": []
+      },
+      "test/scripts/site.test.mjs": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:child_process",
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
+        "internalDependencies": [],
         "exports": []
       },
       "test/scripts/sync-pins.test.mjs": {
@@ -51696,11 +51740,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1230,
-    "totalSourceFiles": 1230,
+    "totalTypeScriptFiles": 1233,
+    "totalSourceFiles": 1233,
     "totalModules": 3,
-    "totalLinesOfCode": 181123,
-    "totalExports": 3589,
+    "totalLinesOfCode": 181375,
+    "totalExports": 3590,
     "entryRoots": 452,
     "reachableFiles": 453,
     "dormantFiles": 20,
@@ -51718,7 +51762,7 @@
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 22,
     "totalInterfaces": 559,
-    "totalFunctions": 1354,
+    "totalFunctions": 1355,
     "totalTypeGuards": 34,
     "totalEnums": 0,
     "totalConstants": 565,
