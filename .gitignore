@@ -6,6 +6,7 @@ coverage/
 *.mutation-backup
 *.mutation-hash
 assets/index_bg.wasm
+assets/scieng-kernels.wasm
 assets/mermaid.min.js
 assets/three.module.js
 assets/three.core.js

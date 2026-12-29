@@ -30,3 +30,23 @@ Benchmark environment: Node.js v26.15.1 on Windows, warm medians across repeated
 | 2026-12-28 | Cold `import("@danielsimonjr/sciengjs")` (`dist/`, Node 7-run med) | 83.44 ms (53 files) | 56.35 ms (38 files) | 1.48x | Lazy dynamic imports in `src/index.ts` & `src/core.ts`, extract `src/worker/spawn.ts` so pooled renders skip browser lifecycle modules, hoist `backendUrl` base/ext in `src/registry.ts`, guard Bun `setImmediate` unwind on `process.versions.bun`; `loadConfig` 87.77 -> 63.00 ms (1.39x), `capabilities` 97.91 -> 74.07 ms (1.32x), cold `render(dot:svg)` 202.50 -> 179.59 ms (1.13x) |
 | 2026-12-28 | `readXml` (BPMN 14k elems 651 KB / 3MF 16k elems 752 KB / Prefixed DI 6k elems 430 KB) | 26.75 / 34.42 / 20.48 ms | 8.90 / 10.72 / 6.56 ms | 3.01–3.21x | Optimize `src/xml/strict.ts`: closure-free module-scope helpers, pooled `OpenElement` frames & scratch attr buffers, `<8`-attr inline duplicate scan, `Uint8Array(128)` ASCII name tables + 128-slot name intern cache, zero-slice end-tag matching, BMP `MAYBE_FORBIDDEN_XML` pre-filter, single-pass plain attribute/text/entity fast paths |
 | 2026-12-28 | `stripImageAttributes` (400-node DOT clean / +omitted), `scanDotNesting`, `graphOfDotJson` | 2.13 / 3.73 / 1.08 / 1.33 ms | 0.57 / 0.78 / 0.21 / 0.70 ms | 1.90–5.05x | Optimize `src/graph/{image,dot-nesting,structure}.ts`: single-pass `charCodeAt` streaming DOT scanner with zero `Token[]`/`split("")` allocations, lazy `positionAt` error locator & merged record-brace scan, allocation-free `for...in` DOT JSON projection |
+
+## AssemblyScript / WebAssembly Kernels
+
+Binary: `assets/scieng-kernels.wasm` (**10,211 bytes**, compiled with `assemblyscript@0.28.21` `asc -O3 --converge --noAssert --runtime stub --enable simd bulk-memory sign-extension nontrapping-f2i`).
+Cold load + compile + instantiate: **1.561 ms** on Node v26.15.1 (`read 0.743 ms`, `compile 0.428 ms`, `instantiate 0.389 ms`); **11.307 ms** on Bun 1.5.0.
+All kept kernels are **100% bit-identical (0 byte diffs / 0 ULP)** vs already-optimized pure-JS fallbacks, use reused 16-byte-aligned linear-memory scratch buffers (zero per-element crossings), and fall back cleanly below their measured crossover threshold or when WebAssembly is unavailable.
+
+| Date | Kernel / Operation | Optimized JS (Node / Bun) | WASM SIMD (Node / Bun) | Speedup (Node / Bun) | Crossover | Parity / Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-28 | `encodeStlFacets` (50k tris) | 2.992 / 2.719 ms | 1.200 / 0.840 ms | 2.49x / 3.24x | 256 facets | 0 byte diffs vs `writeStl`; 2.24–2.49x Node (1k–200k tris) vs optimized `Uint16Array`-alias JS (3.0–4.7x vs `DataView` JS) |
+| 2026-12-28 | `meshBoundsAndFinite` (200k verts) | 1.458 / 1.188 ms | 0.287 / 0.421 ms | 5.07x / 2.82x | 512 verts | Bit-identical AABB + exact first non-finite index; 4.10–6.90x Node across 1k–1M verts (`7.152 -> 1.597 ms` at 1M) |
+| 2026-12-28 | `stretchGreyPixels` (1024x1024: linear / sqrt / asinh / log) | 6.71 / 8.89 / 27.90 / 17.99 ms (Node) | 3.77 / 4.55 / 17.81 / 14.17 ms (Node) | 1.78x / 1.95x / 1.57x / 1.27x (Node) | 4096 px | 0 byte diffs vs `src/fits/stretch.ts`; Bun: 2.12x linear, 2.03x sqrt, 1.65x asinh, 0.91x log |
+| 2026-12-28 | `scanXmlSpecialBytes` (256 KB / 1 MB) | 0.625 / 2.417 ms (Node) | 0.072 / 0.284 ms (Node) | 8.74x / 8.50x (10.5–12.1x Bun) | 512 B | Exact first special/control/non-ASCII byte index via 32B/iter `i8x16` SIMD |
+| 2026-12-28 | `scanXmlSpecialString` (256 KB / 1 MB) | 0.453 / 1.663 ms (Node) | 0.072 / 0.291 ms (Node) | 6.26x / 5.72x (7.2–7.5x Bun) | 2048 chars | `TextEncoder.encodeInto` + `i8x16` SIMD vs native JS RegExp |
+| 2026-12-28 | `plotTransformLinear` (200k / 1M pts `Float64Array`) | 3.384 / 17.057 ms (Node) | 1.164 / 5.909 ms (Node) | 2.91x / 2.89x (1.42–2.22x Bun) | 2048 pts | 0 maxAbsDiff; SIMD `f64x2` scale + extent + finiteness check |
+
+### WASM Kernels Benchmarked and Rejected
+- `crc32Slicing8`: Native C++ `node:zlib` `crc32` beats WASM slicing-by-8 by 2.3–2.7x on Node (`1.47 ms` vs `3.42 ms` at 4 MB) and 24–31x on Bun (`0.118 ms` vs `3.02 ms`).
+- `cmapFormat4Batch`: Pre-parsed host-endian JS `Uint16Array` binary search beats WASM (`0.83–0.89x` on Node/Bun at 50k–200k codepoints) due to zero copy and zero byte-swap overhead.
+- `plotTransformCoords` (log-axis): Tied on Bun (`0.98–1.08x`) with `5.68e-14` ULP divergence vs `Math.log10`; dropped to keep plot kernel strictly linear and bit-identical.
