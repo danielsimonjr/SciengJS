@@ -9,7 +9,7 @@ import "@mathjax/src/js/input/tex/mhchem/MhchemConfiguration.js";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { count } from "../scan-work.ts";
-import { sharedAdaptor } from "./adaptor.ts";
+import { serializeLiteXml, sharedAdaptor } from "./adaptor.ts";
 import { resetSharedSvgOutput, sharedSvgOutput, svgOutputGeneration } from "./runtime.ts";
 import { rejectFontFallback, standaloneSvg } from "./svg-post.ts";
 import { fixedWidthSvg, isFullWidth } from "./tag.ts";
@@ -49,49 +49,67 @@ export function stripRequires(source: string): string {
   return source.replace(REQUIRE, "");
 }
 
-/** The commands that open and close a level of the TeX parser of MathJax, as \left and \right do. */
-const OPENERS = ["\\left", "\\begin"];
-const CLOSERS = ["\\right", "\\end"];
-
-/** The commands whose argument goes to the mhchem parser. */
-const CHEM_COMMANDS = ["\\ce", "\\pu"];
-
 /**
  * Reads the source once and returns the sum of the argument lengths of every \ce and \pu command. A braced argument
  * counts with its braces, up to the brace that closes it (or up to the end of the source). An argument without braces
  * counts one character. Throws E_LIMIT when the depth passes `maxNesting` or the sum passes `maxChemChars`.
  */
 function scanTex(source: string, maxNesting: number, maxChemChars: number): number {
+  const len = source.length;
   let depth = 0;
   let i = 0;
   let chem = 0;
   // The depth at which the open \ce or \pu argument started, or -1 outside an argument.
   let chemDepth = -1;
   let chemPending = false;
-  while (i < source.length) {
-    const ch = source[i]!;
+  while (i < len) {
+    const code = source.charCodeAt(i);
     let step = 1;
-    let word: string | undefined;
-    if (ch === "\\") {
-      word = /^\\[A-Za-z]+/.exec(source.slice(i, i + 8))?.[0];
-      if (word !== undefined && OPENERS.includes(word)) depth += 1;
-      else if (word !== undefined && CLOSERS.includes(word)) depth -= 1;
-      step = word === undefined ? 2 : word.length;
-      // The name of an environment, as in \begin{matrix}, is part of the command and adds no level.
-      if ((word === "\\begin" || word === "\\end") && source[i + step] === "{") {
-        const close = source.indexOf("}", i + step);
-        step = close < 0 ? source.length - i : close + 1 - i;
+    let isChemCmd = false;
+    if (code === 92 /* \ */) {
+      let end = i + 1;
+      const maxEnd = Math.min(i + 8, len);
+      while (end < maxEnd) {
+        const c = source.charCodeAt(end);
+        if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) end++;
+        else break;
       }
-    } else if (ch === "{") {
+      const wordLen = end - i;
+      if (wordLen === 1) {
+        step = 2;
+      } else {
+        step = wordLen;
+        if (wordLen === 5 && source.startsWith("\\left", i)) {
+          depth += 1;
+        } else if (wordLen === 6 && source.startsWith("\\begin", i)) {
+          depth += 1;
+          // The name of an environment, as in \begin{matrix}, is part of the command and adds no level.
+          if (source.charCodeAt(i + step) === 123 /* { */) {
+            const close = source.indexOf("}", i + step);
+            step = close < 0 ? len - i : close + 1 - i;
+          }
+        } else if (wordLen === 6 && source.startsWith("\\right", i)) {
+          depth -= 1;
+        } else if (wordLen === 4 && source.startsWith("\\end", i)) {
+          depth -= 1;
+          if (source.charCodeAt(i + step) === 123 /* { */) {
+            const close = source.indexOf("}", i + step);
+            step = close < 0 ? len - i : close + 1 - i;
+          }
+        } else if (wordLen === 3 && (source.startsWith("\\ce", i) || source.startsWith("\\pu", i))) {
+          isChemCmd = true;
+        }
+      }
+    } else if (code === 123 /* { */) {
       depth += 1;
-    } else if (ch === "}") {
+    } else if (code === 125 /* } */) {
       depth -= 1;
     }
     if (depth > maxNesting) throw nestingError("math source");
-    step = Math.min(step, source.length - i);
-    if (chemPending && ch !== " " && ch !== "\t" && ch !== "\n" && ch !== "\r") {
+    if (step > len - i) step = len - i;
+    if (chemPending && code !== 32 && code !== 9 && code !== 10 && code !== 13) {
       chemPending = false;
-      if (ch === "{") chemDepth = depth;
+      if (code === 123 /* { */) chemDepth = depth;
       else chem += 1;
     }
     if (chemDepth >= 0) {
@@ -101,7 +119,7 @@ function scanTex(source: string, maxNesting: number, maxChemChars: number): numb
     if (chem > maxChemChars) {
       throw new RenderError("E_LIMIT", `the \\ce and \\pu arguments of the math source hold more than ${maxChemChars} characters (maxChemChars)`, { limit: "maxChemChars" });
     }
-    if (chemDepth < 0 && word !== undefined && CHEM_COMMANDS.includes(word)) chemPending = true;
+    if (chemDepth < 0 && isChemCmd) chemPending = true;
     count(step);
     i += step;
   }
@@ -217,7 +235,7 @@ export async function checkMath(source: string, options: MathOptions): Promise<v
 export async function mathToSvg(source: string, options: MathOptions): Promise<string> {
   checkTexNesting(source, options.maxChemChars);
   const tex = stripRequires(source);
-  const adaptor = sharedAdaptor();
+  sharedAdaptor();
   const { reader, doc } = sharedTexSvgDocument();
   let container: string;
   try {
@@ -225,7 +243,7 @@ export async function mathToSvg(source: string, options: MathOptions): Promise<s
       reader.reset();
       const node = doc.convert(tex, { display: options.display });
       reader.rejectInputError();
-      return adaptor.serializeXML(node);
+      return serializeLiteXml(node);
     });
   } catch (err) {
     if (!(err instanceof RenderError)) {

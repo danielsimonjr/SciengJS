@@ -9,7 +9,7 @@ import { options as entityOptions } from "@mathjax/src/js/util/Entities.js";
 import { isRenderError, RenderError } from "../errors.ts";
 import { sanitizeSvg } from "../svg/safe.ts";
 import { MATHML_ATTRIBUTES } from "./mathml.ts";
-import { sharedAdaptor } from "./adaptor.ts";
+import { serializeLiteXml, sharedAdaptor } from "./adaptor.ts";
 import { resetSharedSvgOutput, sharedSvgOutput, svgOutputGeneration } from "./runtime.ts";
 import { rejectFontFallback, standaloneSvg } from "./svg-post.ts";
 
@@ -75,11 +75,11 @@ export function sharedMathmlDocument(eagerAllRanges: boolean): MathmlDoc {
  */
 export async function drawMathmlAsync(checked: string): Promise<MathmlSvg> {
   entityOptions.loadMissingEntities = false;
-  const adaptor = sharedAdaptor();
+  sharedAdaptor();
   const doc = sharedMathmlDocument(false);
   let container: string;
   try {
-    container = await mathjax.handleRetriesFor(() => adaptor.serializeXML(doc.convert(checked, {})));
+    container = await mathjax.handleRetriesFor(() => serializeLiteXml(doc.convert(checked, {})));
   } catch (err) {
     cachedMathmlDoc = undefined;
     resetSharedSvgOutput();

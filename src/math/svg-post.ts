@@ -57,15 +57,14 @@ export function exToPx(value: string): string {
 export function standaloneSvg(container: string): string {
   const start = container.indexOf("<svg");
   const end = container.lastIndexOf("</svg>");
-  if (start === -1 || end === -1) {
+  if (start === -1 || end === -1 || end < start) {
     throw new RenderError("E_INTERNAL", "MathJax produced no svg element");
   }
-  const element = container.slice(start, end + "</svg>".length);
-  const open = /^<svg([^>]*)>/.exec(element);
-  if (open === null) {
+  const gt = container.indexOf(">", start + 4);
+  if (gt === -1 || gt > end) {
     throw new RenderError("E_INTERNAL", "MathJax produced a malformed svg element");
   }
-  const attrs = open[1]!;
+  const attrs = container.slice(start + 4, gt);
   const width = /\swidth="([^"]+)"/.exec(attrs)?.[1];
   const height = /\sheight="([^"]+)"/.exec(attrs)?.[1];
   const viewBox = /\sviewBox="([^"]+)"/.exec(attrs)?.[1];
@@ -73,5 +72,5 @@ export function standaloneSvg(container: string): string {
     throw new RenderError("E_INTERNAL", "MathJax svg has no width, height or viewBox");
   }
   const head = `<svg xmlns="http://www.w3.org/2000/svg" width="${exToPx(width)}px" height="${exToPx(height)}px" viewBox="${viewBox}"`;
-  return head + element.slice(open[0].length - 1);
+  return head + container.slice(gt, end + "</svg>".length);
 }

@@ -81,7 +81,12 @@ export async function svgToPng(svg: string, options: SvgToPngOptions): Promise<U
         { limit: "maxMemoryMb" },
       );
     }
-    return resvg.render().asPng();
+    const rendered = resvg.render();
+    try {
+      return rendered.asPng();
+    } finally {
+      rendered.free();
+    }
   } finally {
     resvg.free();
   }
