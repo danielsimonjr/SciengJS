@@ -143,15 +143,16 @@ const limitAt = (word: Word, message: string): RenderError => new RenderError("E
 
 /** Whether the character code is a blank between two words: a space, a tab, a line feed or a carriage return. */
 function isBlank(code: number): boolean {
-  return code === 32 || code === 9 || code === 10 || code === 13;
+  return code <= 32 && (code === 32 || code === 10 || code === 13 || code === 9);
 }
 
 /** Reads the next word, or undefined at the end of the source. The reader counts each character that it passes. */
 function nextWord(words: Words): Word | undefined {
   const { source } = words;
+  const len = source.length;
   const first = words.index;
   let index = first;
-  while (index < source.length) {
+  while (index < len) {
     const code = source.charCodeAt(index);
     if (!isBlank(code)) break;
     index += 1;
@@ -161,7 +162,7 @@ function nextWord(words: Words): Word | undefined {
     }
   }
   const start = index;
-  while (index < source.length && !isBlank(source.charCodeAt(index))) index += 1;
+  while (index < len && !isBlank(source.charCodeAt(index))) index += 1;
   words.index = index;
   countRead(first, index);
   if (index === start) return undefined;
@@ -387,31 +388,17 @@ function selectSignals(option: string | undefined, header: Header): VcdSignal[] 
   });
 }
 
-/** The value character of a character code: `0`, `1`, `x` or `z`. The capital letters give the small letters. */
-function bitOf(code: number): string | undefined {
-  if (code === 48) return "0";
-  if (code === 49) return "1";
-  if (code === 120 || code === 88) return "x";
-  if (code === 122 || code === 90) return "z";
-  return undefined;
-}
-
-/** The bits of a value word after its first character, in small letters. A character outside the list rejects. */
-function bitsOf(word: Word): string {
-  let bits = "";
-  for (let index = 1; index < word.text.length; index += 1) {
-    const bit = bitOf(word.text.charCodeAt(index));
-    if (bit === undefined) throw faultAt(word, `the value ${JSON.stringify(word.text)} holds the character ${JSON.stringify(word.text.charAt(index))}; a value holds 0, 1, x and z only`);
-    bits += bit;
-  }
-  if (bits === "") throw faultAt(word, `the value ${JSON.stringify(word.text)} holds no bit`);
-  return bits;
-}
+const PAD_ZERO = ["", "0", "00", "000", "0000", "00000", "000000", "0000000", "00000000"];
 
 /** Extends a value to `size` bits on the left: with `x` or `z` when that is its first bit, and with `0` in each other case. */
 function extend(bits: string, size: number): string {
-  const first = bits.charAt(0);
-  return (first === "x" || first === "z" ? first : "0").repeat(size - bits.length) + bits;
+  const diff = size - bits.length;
+  if (diff === 0) return bits;
+  const c0 = bits.charCodeAt(0);
+  if (c0 !== 120 && c0 !== 122) {
+    return (diff <= 8 ? PAD_ZERO[diff]! : "0".repeat(diff)) + bits;
+  }
+  return (c0 === 120 ? "x" : "z").repeat(diff) + bits;
 }
 
 /** The smallest gap between two times of a list that rises, or undefined for a list with fewer than two times. */
@@ -443,8 +430,8 @@ interface Body {
   valueWarning: boolean;
 }
 
-/** Records one value change of a selected code at the time of the body. `at` is the word of the change, for an error. */
-function recordChange(body: Body, state: CodeState, value: string, at: Word): void {
+/** Records one value change of a selected code at the time of the body. */
+function recordChangeAt(body: Body, state: CodeState, value: string, line: number, column: number): void {
   if (value === state.last) return;
   state.last = value;
   if (body.from === undefined || body.time < body.from) {
@@ -466,42 +453,15 @@ function recordChange(body: Body, state: CodeState, value: string, at: Word): vo
     if (value === (count > 1 ? state.values[count - 2] : state.initial)) return;
   }
   body.kept += 1;
-  if (body.kept > MAX_VCD_CHANGES) throw limitAt(at, `the window holds more than ${MAX_VCD_CHANGES} changes of the selected signals; give a smaller window`);
+  if (body.kept > MAX_VCD_CHANGES) {
+    throw new RenderError(
+      "E_LIMIT",
+      `line ${line}: the window holds more than ${MAX_VCD_CHANGES} changes of the selected signals; give a smaller window`,
+      { limit: "unregistered", line, column },
+    );
+  }
   state.times.push(body.time);
   state.values.push(value);
-}
-
-/** Reads the identifier code after a vector, real or string value. */
-function codeAfter(words: Words, value: Word): Word {
-  const code = nextWord(words);
-  if (code === undefined) throw faultAt(value, `the value change ${JSON.stringify(value.text)} has no identifier code`);
-  return code;
-}
-
-/** Checks one value change against its variable and records it. `code` is the word that holds the code. */
-function applyChange(body: Body, codes: Map<string, CodeState>, bits: string, codeText: string, code: Word, value: Word): void {
-  const state = codes.get(codeText);
-  if (state === undefined) throw faultAt(code, `no variable has the identifier code ${JSON.stringify(codeText)}`);
-  if (bits.length > state.size) throw faultAt(value, `the value ${JSON.stringify(value.text)} has ${bits.length} bits, but the variable has ${state.size}`);
-  if (state.selected) recordChange(body, state, extend(bits, state.size), value);
-}
-
-/** Reads one time mark and moves the time of the body. */
-function readTime(body: Body, word: Word, options: VcdOptions): void {
-  const digits = word.text.slice(1);
-  if (!WHOLE_NUMBER.test(digits)) throw faultAt(word, `the time ${JSON.stringify(word.text)} must be # and a whole number`);
-  const time = Number(digits);
-  if (time > MAX_TIME) throw limitAt(word, `the time ${JSON.stringify(word.text)} is more than ${MAX_TIME}`);
-  if (time < body.time) throw faultAt(word, `the time ${time} is less than the time ${body.time} before it`);
-  body.time = time;
-  body.end = time;
-  if (body.marked) return;
-  body.marked = true;
-  body.start = time;
-  if (body.from === undefined) {
-    body.from = time;
-    if (options.to === undefined && options.step !== undefined) body.until = time + DEFAULT_VCD_CELLS * options.step;
-  }
 }
 
 /** Reads the body: the time marks and the value changes up to the end of the source. */
@@ -521,26 +481,236 @@ function readBody(words: Words, header: Header, options: VcdOptions): Body {
   if (options.to !== undefined) body.until = options.to;
   else if (options.step === undefined) body.maxTimes = DEFAULT_VCD_CELLS + 1;
   else if (options.from !== undefined) body.until = options.from + DEFAULT_VCD_CELLS * options.step;
+
+  const { source } = words;
+  const len = source.length;
+  const codes = header.codes;
+  // Direct lookup table for 1-character ASCII identifier codes (the common case in VCD dumps).
+  const codeByAscii: (CodeState | undefined)[] = new Array<CodeState | undefined>(128);
+  for (const [k, v] of codes) {
+    if (k.length === 1) {
+      const c = k.charCodeAt(0);
+      if (c < 128) codeByAscii[c] = v;
+    }
+  }
+
+  let index = words.index;
+  let line = words.line;
+  let lineStart = words.lineStart;
+  let counted = index;
+  let pastWindow = false;
+
+  const wordObj = (start: number, end: number, wLine: number, wLineStart: number): Word => ({
+    text: source.slice(start, end),
+    line: wLine,
+    column: start - wLineStart + 1,
+  });
+
   for (;;) {
-    const word = nextWord(words);
-    if (word === undefined) return body;
-    const first = word.text.charAt(0);
-    if (first === "#") {
-      readTime(body, word, options);
-    } else if (first === "b" || first === "B") {
-      const bits = bitsOf(word);
-      const code = codeAfter(words, word);
-      applyChange(body, header.codes, bits, code.text, code, word);
-    } else if (bitOf(word.text.charCodeAt(0)) !== undefined) {
-      if (word.text.length === 1) throw faultAt(word, `the value change ${JSON.stringify(word.text)} has no identifier code`);
-      applyChange(body, header.codes, bitOf(word.text.charCodeAt(0))!, word.text.slice(1), word, word);
-    } else if (first === "r" || first === "R" || first === "s" || first === "S") {
-      codeAfter(words, word);
+    while (index < len) {
+      const c = source.charCodeAt(index);
+      if (c > 32 || (c !== 32 && c !== 10 && c !== 13 && c !== 9)) break;
+      index += 1;
+      if (c === 10) {
+        line += 1;
+        lineStart = index;
+      }
+    }
+    const start = index;
+    while (index < len) {
+      const c = source.charCodeAt(index);
+      if (c <= 32 && (c === 32 || c === 10 || c === 13 || c === 9)) break;
+      index += 1;
+    }
+    if (index === start) {
+      countRead(counted, index);
+      words.index = index;
+      words.line = line;
+      words.lineStart = lineStart;
+      return body;
+    }
+    const wordEnd = index;
+    const wLine = line;
+    const wLineStart = lineStart;
+    const c0 = source.charCodeAt(start);
+
+    if (c0 === 35) {
+      // Time mark `#<digits>`.
+      countRead(counted, wordEnd);
+      counted = wordEnd;
+      if (wordEnd === start + 1) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the time ${JSON.stringify(w.text)} must be # and a whole number`);
+      }
+      let time = 0;
+      for (let k = start + 1; k < wordEnd; k++) {
+        const d = source.charCodeAt(k) - 48;
+        if (d < 0 || d > 9) {
+          const w = wordObj(start, wordEnd, wLine, wLineStart);
+          throw faultAt(w, `the time ${JSON.stringify(w.text)} must be # and a whole number`);
+        }
+        time = time * 10 + d;
+      }
+      if (time > MAX_TIME) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw limitAt(w, `the time ${JSON.stringify(w.text)} is more than ${MAX_TIME}`);
+      }
+      if (time < body.time) {
+        throw faultAt(wordObj(start, wordEnd, wLine, wLineStart), `the time ${time} is less than the time ${body.time} before it`);
+      }
+      body.time = time;
+      body.end = time;
+      if (!body.marked) {
+        body.marked = true;
+        body.start = time;
+        if (body.from === undefined) {
+          body.from = time;
+          if (options.to === undefined && options.step !== undefined) body.until = time + DEFAULT_VCD_CELLS * options.step;
+        }
+      }
+      if (
+        !pastWindow &&
+        body.from !== undefined &&
+        time >= body.from &&
+        (time >= body.until || (body.changeTimes.length >= body.maxTimes && body.changeTimes[body.changeTimes.length - 1] !== time))
+      ) {
+        pastWindow = true;
+      }
+      continue;
+    }
+
+    if (c0 === 48 || c0 === 49 || c0 === 120 || c0 === 88 || c0 === 122 || c0 === 90) {
+      // Scalar value change `<bit><code>`.
+      if (wordEnd === start + 1) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value change ${JSON.stringify(w.text)} has no identifier code`);
+      }
+      let state: CodeState | undefined;
+      if (wordEnd === start + 2) {
+        const cc = source.charCodeAt(start + 1);
+        state = cc < 128 ? codeByAscii[cc] : codes.get(source.slice(start + 1, wordEnd));
+      } else {
+        state = codes.get(source.slice(start + 1, wordEnd));
+      }
+      if (state === undefined) {
+        const codeText = source.slice(start + 1, wordEnd);
+        throw faultAt(wordObj(start, wordEnd, wLine, wLineStart), `no variable has the identifier code ${JSON.stringify(codeText)}`);
+      }
+      if (1 > state.size) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value ${JSON.stringify(w.text)} has 1 bits, but the variable has ${state.size}`);
+      }
+      if (state.selected && !pastWindow) {
+        const bit = c0 === 48 ? "0" : c0 === 49 ? "1" : c0 === 120 || c0 === 88 ? "x" : "z";
+        const val = state.size === 1 ? bit : extend(bit, state.size);
+        recordChangeAt(body, state, val, wLine, start - wLineStart + 1);
+      }
+      continue;
+    }
+
+    if (c0 === 98 || c0 === 66) {
+      // Vector value change `b<bits> <code>`.
+      const bitLen = wordEnd - start - 1;
+      if (bitLen === 0) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value ${JSON.stringify(w.text)} holds no bit`);
+      }
+      let hasUpper = false;
+      for (let k = start + 1; k < wordEnd; k++) {
+        const c = source.charCodeAt(k);
+        if (c === 48 || c === 49 || c === 120 || c === 122) continue;
+        if (c === 88 || c === 90) {
+          hasUpper = true;
+          continue;
+        }
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value ${JSON.stringify(w.text)} holds the character ${JSON.stringify(source.charAt(k))}; a value holds 0, 1, x and z only`);
+      }
+      // Scan the identifier code word that follows.
+      while (index < len) {
+        const c = source.charCodeAt(index);
+        if (c > 32 || (c !== 32 && c !== 10 && c !== 13 && c !== 9)) break;
+        index += 1;
+        if (c === 10) {
+          line += 1;
+          lineStart = index;
+        }
+      }
+      const codeStart = index;
+      const cLine = line;
+      const cLineStart = lineStart;
+      while (index < len) {
+        const c = source.charCodeAt(index);
+        if (c <= 32 && (c === 32 || c === 10 || c === 13 || c === 9)) break;
+        index += 1;
+      }
+      const codeEnd = index;
+      if (codeEnd === codeStart) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value change ${JSON.stringify(w.text)} has no identifier code`);
+      }
+      let state: CodeState | undefined;
+      if (codeEnd === codeStart + 1) {
+        const cc = source.charCodeAt(codeStart);
+        state = cc < 128 ? codeByAscii[cc] : codes.get(source.slice(codeStart, codeEnd));
+      } else {
+        state = codes.get(source.slice(codeStart, codeEnd));
+      }
+      if (state === undefined) {
+        const codeText = source.slice(codeStart, codeEnd);
+        throw faultAt(wordObj(codeStart, codeEnd, cLine, cLineStart), `no variable has the identifier code ${JSON.stringify(codeText)}`);
+      }
+      if (bitLen > state.size) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value ${JSON.stringify(w.text)} has ${bitLen} bits, but the variable has ${state.size}`);
+      }
+      if (state.selected && !pastWindow) {
+        const rawBits = source.slice(start + 1, wordEnd);
+        const bits = hasUpper ? rawBits.toLowerCase() : rawBits;
+        const val = bitLen === state.size ? bits : extend(bits, state.size);
+        recordChangeAt(body, state, val, wLine, start - wLineStart + 1);
+      }
+      continue;
+    }
+
+    if (c0 === 114 || c0 === 82 || c0 === 115 || c0 === 83) {
+      // Real or string value change `r<num> <code>` or `s<str> <code>`.
+      while (index < len) {
+        const c = source.charCodeAt(index);
+        if (c > 32 || (c !== 32 && c !== 10 && c !== 13 && c !== 9)) break;
+        index += 1;
+        if (c === 10) {
+          line += 1;
+          lineStart = index;
+        }
+      }
+      const codeStart = index;
+      while (index < len) {
+        const c = source.charCodeAt(index);
+        if (c <= 32 && (c === 32 || c === 10 || c === 13 || c === 9)) break;
+        index += 1;
+      }
+      if (index === codeStart) {
+        const w = wordObj(start, wordEnd, wLine, wLineStart);
+        throw faultAt(w, `the value change ${JSON.stringify(w.text)} has no identifier code`);
+      }
       body.valueWarning = true;
-    } else if (word.text === "$comment") {
-      skipSection(words, word);
-    } else if (word.text !== "$end" && word.text !== "$dumpvars" && word.text !== "$dumpall" && word.text !== "$dumpon" && word.text !== "$dumpoff") {
-      throw faultAt(word, `the word ${JSON.stringify(word.text)} is not a time, a value change or a dump command`);
+      continue;
+    }
+
+    const text = source.slice(start, wordEnd);
+    if (text === "$comment") {
+      countRead(counted, wordEnd);
+      words.index = wordEnd;
+      words.line = line;
+      words.lineStart = lineStart;
+      skipSection(words, { text, line: wLine, column: start - wLineStart + 1 });
+      index = words.index;
+      line = words.line;
+      lineStart = words.lineStart;
+      counted = index;
+    } else if (text !== "$end" && text !== "$dumpvars" && text !== "$dumpall" && text !== "$dumpon" && text !== "$dumpoff") {
+      throw faultAt({ text, line: wLine, column: start - wLineStart + 1 }, `the word ${JSON.stringify(text)} is not a time, a value change or a dump command`);
     }
   }
 }

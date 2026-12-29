@@ -8,18 +8,24 @@ type Mapping = { [key: string]: YamlValue };
 /** A YAML 1.2 data value with string keys and no tags or references. */
 export type YamlValue = null | boolean | string | number | YamlValue[] | Mapping;
 
+/** Characters forbidden in YAML 1.2 documents (control chars, C1 controls, lone surrogates, BOM non-chars). */
+const BAD_YAML_CHAR = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]/u;
+
 /** Read one bounded data document. A collection uses a level, and each value, including null, uses one node. */
 export function parseYaml(source: string): YamlValue {
   if (Buffer.byteLength(source) > LIMITS.maxSourceBytes.default) throw limitError("maxSourceBytes", "YAML source too large");
-  const text = source.replace(/^\ufeff/, "");
+  const text = source.charCodeAt(0) === 0xfeff ? source.slice(1) : source;
   const maxLines = LIMITS.maxYamlLines.default;
-  const lines = text.split(/\r\n?|\n/, maxLines + 2);
-  const finalBreak = /[\r\n]$/.test(text);
+  const lines = text.indexOf("\r") === -1 ? text.split("\n", maxLines + 2) : text.split(/\r\n?|\n/, maxLines + 2);
+  const lastCode = text.length > 0 ? text.charCodeAt(text.length - 1) : -1;
+  const finalBreak = lastCode === 10 || lastCode === 13;
   if (finalBreak) lines.pop();
   if (lines.length > maxLines) throw limitError("maxYamlLines", "too many YAML lines", { line: maxLines + 1, column: 1 });
-  for (let i = 0; i < lines.length; i++) {
-    const bad = lines[i].search(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]/u);
-    if (bad >= 0) throw inputError(i + 1, "invalid YAML character", bad + 1);
+  if (BAD_YAML_CHAR.test(text)) {
+    for (let i = 0; i < lines.length; i++) {
+      const bad = lines[i]!.search(BAD_YAML_CHAR);
+      if (bad >= 0) throw inputError(i + 1, "invalid YAML character", bad + 1);
+    }
   }
 
   let nodes = 0;
@@ -30,18 +36,19 @@ export function parseYaml(source: string): YamlValue {
 
   // Flow collections occupy one line. Plain values stop at the punctuation of the current collection.
   function inline(line: YamlLine, depth: number, flow = false): YamlValue {
-    if (line.ch !== "[" && line.ch !== "{") {
+    const ch0 = line.at < line.text.length ? line.text.charCodeAt(line.at) : -1;
+    if (ch0 !== 91 && ch0 !== 123) {
       count(line);
       return line.scalar(flow);
     }
     count(line, depth);
-    const list = line.ch === "[";
-    const end = list ? "]" : "}";
+    const list = ch0 === 91;
+    const endCode = list ? 93 : 125;
     const items: YamlValue[] = [];
     const map: Mapping = {};
     line.at++;
     line.skip();
-    while (line.text[line.at] !== end) {
+    while (line.at < line.text.length ? line.text.charCodeAt(line.at) !== endCode : true) {
       if (list) {
         items.push(inline(line, depth + 1, true));
       } else {
@@ -49,9 +56,10 @@ export function parseYaml(source: string): YamlValue {
         const token = line.scalar(true);
         line.skip();
         const key = line.key(map, token, at);
-        if (line.text[line.at++] !== ":") throw line.bad("expected a colon after the key", line.at - 1);
+        if (line.text.charCodeAt(line.at++) !== 58) throw line.bad("expected a colon after the key", line.at - 1);
         line.skip();
-        if (line.text[line.at] === "," || line.text[line.at] === end) {
+        const c = line.at < line.text.length ? line.text.charCodeAt(line.at) : -1;
+        if (c === 44 || c === endCode) {
           count(line);
           map[key] = null;
         } else {
@@ -59,8 +67,9 @@ export function parseYaml(source: string): YamlValue {
         }
       }
       line.skip();
-      if (line.text[line.at] === end) break;
-      if (line.text[line.at] !== ",") throw line.bad("expected a comma or " + end);
+      const sep = line.at < line.text.length ? line.text.charCodeAt(line.at) : -1;
+      if (sep === endCode) break;
+      if (sep !== 44) throw line.bad("expected a comma or " + (list ? "]" : "}"));
       line.at++;
       line.skip();
     }
@@ -130,7 +139,8 @@ export function parseYaml(source: string): YamlValue {
   }
 
   function value(line: YamlLine, depth: number, parent: number): YamlValue {
-    if (line.ch === "|" || line.ch === ">") return multiline(line, parent);
+    const c = line.at < line.text.length ? line.text.charCodeAt(line.at) : -1;
+    if (c === 124 || c === 62) return multiline(line, parent);
     const result = inline(line, depth);
     finish(line);
     return result;
@@ -165,7 +175,8 @@ export function parseYaml(source: string): YamlValue {
         item = following;
       }
     }
-    if ("[{|>".includes(first.ch)) return value(first, depth, parent);
+    const c0 = first.at < first.text.length ? first.text.charCodeAt(first.at) : -1;
+    if (c0 === 91 || c0 === 123 || c0 === 124 || c0 === 62) return value(first, depth, parent);
     const map: Mapping = {};
     let entry = first;
     for (;;) {
