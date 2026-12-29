@@ -1,7 +1,7 @@
 import { addWarning } from "../diagnostics.ts";
 import { RenderError } from "../errors.ts";
 import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_VIEWS } from "../option-limits.ts";
-import { parseCell, type TableFigure } from "./table.ts";
+import { parseCell, parseCellSpan, type TableFigure } from "./table.ts";
 
 export { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "../option-limits.ts";
 
@@ -236,7 +236,7 @@ export function readTouchstone(text: string, ports?: number): TouchstoneData {
     if (numbers.length === 3) setPorts(1);
     else if (numbers.length === 7) setPorts(3);
     else if (numbers.length === 9) {
-      held = { numbers, line };
+      held = { numbers: numbers.slice(), line };
       return;
     } else {
       throw countError(line, `has ${numbers.length} number(s); the first data line has 3, 7 or 9 numbers, or the option ports gives the count`);
@@ -247,45 +247,68 @@ export function readTouchstone(text: string, ports?: number): TouchstoneData {
   const size = text.length;
   let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
   let line = 0;
+  const lineNumbers: number[] = [];
   while (i < size) {
     line += 1;
     const start = i;
     let comment = -1;
-    while (i < size && text[i] !== "\n" && text[i] !== "\r") {
-      if (comment < 0 && text[i] === "!") comment = i;
+    while (i < size) {
+      const c = text.charCodeAt(i);
+      if (c === 10 || c === 13) break;
+      if (comment < 0 && c === 33) comment = i;
       i += 1;
       if (i - start > MAX_TOUCHSTONE_LINE_CHARS) {
         throw new RenderError("E_LIMIT", `line ${line} has more than ${MAX_TOUCHSTONE_LINE_CHARS} characters`, { limit: "unregistered", line });
       }
     }
-    const body = text.slice(start, comment < 0 ? i : comment);
-    if (i < size) i += text[i] === "\r" && text[i + 1] === "\n" ? 2 : 1;
-    const tokens = body.split(/[ \t]+/).filter((token) => token !== "");
-    if (tokens.length === 0) continue;
-    const head = tokens[0]!;
-    if (head.startsWith("[")) {
+    const bodyEnd = comment < 0 ? i : comment;
+    if (i < size) i += text.charCodeAt(i) === 13 && i + 1 < size && text.charCodeAt(i + 1) === 10 ? 2 : 1;
+
+    // Skip leading spaces/tabs to find first token.
+    let p = start;
+    while (p < bodyEnd) {
+      const c = text.charCodeAt(p);
+      if (c === 32 || c === 9) p += 1;
+      else break;
+    }
+    if (p >= bodyEnd) continue;
+    const headCh = text.charCodeAt(p);
+    if (headCh === 91) {
       throw unsupported(line, "a keyword in brackets is a part of Touchstone version 2; the reader reads version 1 only");
     }
-    if (head.startsWith("#")) {
+    if (headCh === 35) {
       if (option !== undefined) {
         addWarning(warnings, `line ${line}: the reader ignores a second option line`);
         continue;
       }
-      const rest = head.slice(1);
+      const tokens = text.slice(p, bodyEnd).split(/[ \t]+/).filter((token) => token !== "");
+      const rest = tokens[0]!.slice(1);
       option = readOptionLine(rest === "" ? tokens.slice(1) : [rest, ...tokens.slice(1)], line);
       continue;
     }
     if (option === undefined) throw lineError(line, "a data line comes before the option line; the option line starts with #");
-    const numbers: number[] = [];
-    for (const token of tokens) {
-      const value = parseCell(token);
+    lineNumbers.length = 0;
+    while (p < bodyEnd) {
+      const tStart = p;
+      while (p < bodyEnd) {
+        const c = text.charCodeAt(p);
+        if (c === 32 || c === 9) break;
+        p += 1;
+      }
+      const value = parseCellSpan(text, tStart, p);
       if (value === undefined) {
+        const token = text.slice(tStart, p);
         const shown = token.length > TOKEN_START_CHARS ? `${token.slice(0, TOKEN_START_CHARS)}...` : token;
         throw lineError(line, `"${shown}" is not a number`);
       }
-      numbers.push(value);
+      lineNumbers.push(value);
+      while (p < bodyEnd) {
+        const c = text.charCodeAt(p);
+        if (c === 32 || c === 9) p += 1;
+        else break;
+      }
     }
-    dataLine(numbers, line);
+    dataLine(lineNumbers, line);
   }
   if (held !== undefined) {
     setPorts(2);

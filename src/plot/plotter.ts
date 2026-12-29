@@ -95,6 +95,87 @@ function str(value: unknown, fallback: string): string {
   return typeof value === "string" ? value : fallback;
 }
 
+/** Writes `fmt2(value)` as ASCII bytes into `buf` at `pos`, returning the new offset. Bit-identical to `fmt2`. */
+function writeFmt2(buf: Uint8Array, pos: number, value: number): number {
+  const scaled = value * 100;
+  const rounded = Math.round(scaled);
+  const diff = scaled - rounded;
+  if (diff > -0.499999 && diff < 0.499999 && rounded > -2_000_000_000 && rounded < 2_000_000_000) {
+    if (rounded === 0) {
+      buf[pos] = 48;
+      buf[pos + 1] = 46;
+      buf[pos + 2] = 48;
+      buf[pos + 3] = 48;
+      return pos + 4;
+    }
+    let abs = rounded;
+    if (abs < 0) {
+      buf[pos++] = 45;
+      abs = -abs;
+    }
+    const frac = abs % 100;
+    let whole = (abs - frac) / 100;
+    if (whole < 10) {
+      buf[pos++] = 48 + whole;
+    } else if (whole < 100) {
+      const t = (whole / 10) | 0;
+      buf[pos++] = 48 + t;
+      buf[pos++] = 48 + (whole - t * 10);
+    } else if (whole < 1000) {
+      const h = (whole / 100) | 0;
+      const r = whole - h * 100;
+      const t = (r / 10) | 0;
+      buf[pos++] = 48 + h;
+      buf[pos++] = 48 + t;
+      buf[pos++] = 48 + (r - t * 10);
+    } else if (whole < 10000) {
+      const th = (whole / 1000) | 0;
+      let r = whole - th * 1000;
+      const h = (r / 100) | 0;
+      r -= h * 100;
+      const t = (r / 10) | 0;
+      buf[pos++] = 48 + th;
+      buf[pos++] = 48 + h;
+      buf[pos++] = 48 + t;
+      buf[pos++] = 48 + (r - t * 10);
+    } else {
+      const start = pos;
+      while (whole > 0) {
+        const next = (whole / 10) | 0;
+        buf[pos++] = 48 + (whole - next * 10);
+        whole = next;
+      }
+      for (let l = start, r = pos - 1; l < r; l++, r--) {
+        const tmp = buf[l]!;
+        buf[l] = buf[r]!;
+        buf[r] = tmp;
+      }
+    }
+    buf[pos++] = 46;
+    const d1 = (frac / 10) | 0;
+    buf[pos++] = 48 + d1;
+    buf[pos++] = 48 + (frac - d1 * 10);
+    return pos;
+  }
+  const s = fmt2(value);
+  for (let i = 0; i < s.length; i++) buf[pos++] = s.charCodeAt(i);
+  return pos;
+}
+
+/** True when all code units in `s` are 7-bit ASCII (so latin1 and utf8 byte representations match). */
+function isAscii(s: string): boolean {
+  for (let i = 0; i < s.length; i++) {
+    if (s.charCodeAt(i) > 127) return false;
+  }
+  return true;
+}
+
+const CIRCLE_PRE = Buffer.from('<circle cx="', "latin1");
+const CIRCLE_MID = Buffer.from('" cy="', "latin1");
+const SQUARE_PRE = Buffer.from('<rect data-marker="square" x="', "latin1");
+const SQUARE_MID = Buffer.from('" y="', "latin1");
+const PATH_M_PRE = Buffer.from('<path d="M', "latin1");
+
 /** Fast 2-decimal formatter that is bit-identical to `fmt(value, 2)` for all finite numbers. */
 function fmt2(value: number): string {
   const scaled = value * 100;
@@ -158,19 +239,6 @@ function text(x: number, y: number, content: string, style: Style, anchor: strin
 
 function line(x1: number, y1: number, x2: number, y2: number, stroke: string, width: number, extra = ""): string {
   return `<line x1="${fmt(x1, 2)}" y1="${fmt(y1, 2)}" x2="${fmt(x2, 2)}" y2="${fmt(y2, 2)}" stroke="${escapeXml(stroke)}" stroke-width="${width}"${extra}/>`;
-}
-
-/** Reads an array of finite numbers, or returns undefined when the key is absent. */
-function numbers(value: unknown, path: string): number[] | undefined {
-  if (value === undefined) return undefined;
-  if (!Array.isArray(value)) fail(`${path} must be an array of numbers`);
-  const arr = value as unknown[];
-  const len = arr.length;
-  for (let index = 0; index < len; index++) {
-    const item = arr[index];
-    if (typeof item !== "number" || !Number.isFinite(item)) fail(`${path}[${index}] must be a finite number`);
-  }
-  return arr as number[];
 }
 
 /** Parses a tickformat. Only ".Nf" is supported; any other value rejects. */
@@ -310,8 +378,6 @@ function traceSvg(trace: Trace, ctx: Context): string {
   const xScale = ctx.scales.get(panel.xId)!;
   const yScale = ctx.scales.get(panel.yId)!;
   const n = trace.xs.length;
-  const pxArr = new Float64Array(n);
-  const pyArr = new Float64Array(n);
   const xSpan = panel.x1 - panel.x0;
   const ySpan = panel.y1 - panel.y0;
   const xInv = 1 / (xScale.hi - xScale.lo);
@@ -322,29 +388,94 @@ function traceSvg(trace: Trace, ctx: Context): string {
   const yRev = yScale.reversed;
   const xLo = xScale.lo;
   const yLo = yScale.lo;
+  const panelX0 = panel.x0;
+  const panelY1 = panel.y1;
   const xs = trace.xs;
   const ys = trace.ys;
-  for (let j = 0; j < n; j++) {
-    let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
-    if (xRev) tx = 1 - tx;
-    pxArr[j] = panel.x0 + tx * xSpan;
-    let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
-    if (yRev) ty = 1 - ty;
-    pyArr[j] = panel.y1 - ty * ySpan;
+  const modeStr = str(raw.mode, "lines");
+  const hasLines = modeStr === "lines" || modeStr.includes("lines");
+  const hasMarkers = modeStr === "markers" || modeStr.includes("markers");
+  const hasText = modeStr === "text" || modeStr.includes("text");
+  const modeCount = (hasLines ? 1 : 0) + (hasMarkers ? 1 : 0) + (hasText ? 1 : 0);
+
+  let pxArr: Float64Array | undefined;
+  let pyArr: Float64Array | undefined;
+  if (modeCount > 1 && n > 0) {
+    pxArr = new Float64Array(n);
+    pyArr = new Float64Array(n);
+    for (let j = 0; j < n; j++) {
+      let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+      if (xRev) tx = 1 - tx;
+      pxArr[j] = panelX0 + tx * xSpan;
+      let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+      if (yRev) ty = 1 - ty;
+      pyArr[j] = panelY1 - ty * ySpan;
+    }
   }
-  const modes = str(raw.mode, "lines").split("+");
+
   const lineCfg = rec(raw.line);
   const markerCfg = rec(raw.marker);
   const parts: string[] = [];
   const labelParts: string[] = [];
 
-  if (modes.includes("lines") && n > 0) {
-    const segs = new Array<string>(n);
-    segs[0] = `M${fmt2(pxArr[0]!)} ${fmt2(pyArr[0]!)}`;
-    for (let j = 1; j < n; j++) {
-      segs[j] = `L${fmt2(pxArr[j]!)} ${fmt2(pyArr[j]!)}`;
+  if (hasLines && n > 0) {
+    let buf = Buffer.allocUnsafe(Math.max(256, n * 18 + 64));
+    let pos = 0;
+    const ensure = (extra: number): void => {
+      if (pos + extra <= buf.length) return;
+      let nextLen = buf.length * 2;
+      while (nextLen < pos + extra) nextLen *= 2;
+      const grown = Buffer.allocUnsafe(nextLen);
+      buf.copy(grown, 0, 0, pos);
+      buf = grown;
+    };
+    if (pxArr !== undefined && pyArr !== undefined) {
+      ensure(64);
+      buf[pos++] = 77; // 'M'
+      pos = writeFmt2(buf, pos, pxArr[0]!);
+      buf[pos++] = 32; // ' '
+      pos = writeFmt2(buf, pos, pyArr[0]!);
+      for (let j = 1; j < n; j++) {
+        ensure(64);
+        buf[pos++] = 32; // ' '
+        buf[pos++] = 76; // 'L'
+        pos = writeFmt2(buf, pos, pxArr[j]!);
+        buf[pos++] = 32;
+        pos = writeFmt2(buf, pos, pyArr[j]!);
+      }
+    } else if (!xLog && !yLog && !xRev && !yRev) {
+      ensure(64);
+      buf[pos++] = 77;
+      pos = writeFmt2(buf, pos, panelX0 + ((xs[0]! - xLo) * xInv) * xSpan);
+      buf[pos++] = 32;
+      pos = writeFmt2(buf, pos, panelY1 - ((ys[0]! - yLo) * yInv) * ySpan);
+      for (let j = 1; j < n; j++) {
+        ensure(64);
+        buf[pos++] = 32;
+        buf[pos++] = 76;
+        pos = writeFmt2(buf, pos, panelX0 + ((xs[j]! - xLo) * xInv) * xSpan);
+        buf[pos++] = 32;
+        pos = writeFmt2(buf, pos, panelY1 - ((ys[j]! - yLo) * yInv) * ySpan);
+      }
+    } else {
+      for (let j = 0; j < n; j++) {
+        let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+        if (xRev) tx = 1 - tx;
+        let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+        if (yRev) ty = 1 - ty;
+        ensure(64);
+        if (j === 0) {
+          buf[pos++] = 77;
+        } else {
+          buf[pos++] = 32;
+          buf[pos++] = 76;
+        }
+        pos = writeFmt2(buf, pos, panelX0 + tx * xSpan);
+        buf[pos++] = 32;
+        pos = writeFmt2(buf, pos, panelY1 - ty * ySpan);
+      }
     }
-    const d = segs.join(" ");
+    const d = buf.toString("latin1", 0, pos);
     const dashName = str(lineCfg.dash, "solid");
     const dash = Object.hasOwn(DASH, dashName) ? DASH[dashName]! : "";
     const dashAttr = dash === "" ? "" : ` stroke-dasharray="${dash}"`;
@@ -352,35 +483,243 @@ function traceSvg(trace: Trace, ctx: Context): string {
       `<path d="${d}" fill="none" stroke="${escapeXml(str(lineCfg.color, defaultColor(trace.index)))}" stroke-width="${num(lineCfg.width, 2)}"${dashAttr}/>`,
     );
   }
-  if (modes.includes("markers") && n > 0) {
+  if (hasMarkers && n > 0) {
     const radius = num(markerCfg.size, 6) / 2;
     const fill = escapeXml(str(markerCfg.color, defaultColor(trace.index)));
     const symbol = str(markerCfg.symbol, "circle");
     const circleR = Number(radius.toFixed(2));
-    if (symbol === "circle" || (symbol !== "square" && symbol !== "diamond" && symbol !== "triangle-up" && symbol !== "cross" && symbol !== "x")) {
-      const tail = `" r="${circleR}" fill="${fill}"/>`;
+    const fillAscii = isAscii(fill);
+    const isCircle =
+      symbol === "circle" ||
+      (symbol !== "square" && symbol !== "diamond" && symbol !== "triangle-up" && symbol !== "cross" && symbol !== "x");
+
+    if (isCircle) {
+      const tailBuf = Buffer.from(`" r="${circleR}" fill="${fill}"/>`, "utf8");
+      const tailLen = tailBuf.length;
+      const perItem = CIRCLE_PRE.length + CIRCLE_MID.length + tailLen + 48;
+      let buf = Buffer.allocUnsafe(Math.max(256, n * (CIRCLE_PRE.length + CIRCLE_MID.length + tailLen + 16)));
+      let pos = 0;
+      const ensure = (extra: number): void => {
+        if (pos + extra <= buf.length) return;
+        let nextLen = buf.length * 2;
+        while (nextLen < pos + extra) nextLen *= 2;
+        const grown = Buffer.allocUnsafe(nextLen);
+        buf.copy(grown, 0, 0, pos);
+        buf = grown;
+      };
       for (let j = 0; j < n; j++) {
-        parts.push(`<circle cx="${fmt2(pxArr[j]!)}" cy="${fmt2(pyArr[j]!)}${tail}`);
+        let px: number;
+        let py: number;
+        if (pxArr !== undefined && pyArr !== undefined) {
+          px = pxArr[j]!;
+          py = pyArr[j]!;
+        } else {
+          let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+          if (xRev) tx = 1 - tx;
+          px = panelX0 + tx * xSpan;
+          let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+          if (yRev) ty = 1 - ty;
+          py = panelY1 - ty * ySpan;
+        }
+        ensure(perItem);
+        CIRCLE_PRE.copy(buf, pos);
+        pos += CIRCLE_PRE.length;
+        pos = writeFmt2(buf, pos, px);
+        CIRCLE_MID.copy(buf, pos);
+        pos += CIRCLE_MID.length;
+        pos = writeFmt2(buf, pos, py);
+        tailBuf.copy(buf, pos);
+        pos += tailLen;
       }
+      parts.push(buf.toString(fillAscii ? "latin1" : "utf8", 0, pos));
+    } else if (symbol === "square") {
+      const side = fmt2(2 * radius);
+      const tailBuf = Buffer.from(`" width="${side}" height="${side}" fill="${fill}"/>`, "utf8");
+      const tailLen = tailBuf.length;
+      const perItem = SQUARE_PRE.length + SQUARE_MID.length + tailLen + 48;
+      let buf = Buffer.allocUnsafe(Math.max(256, n * (SQUARE_PRE.length + SQUARE_MID.length + tailLen + 16)));
+      let pos = 0;
+      const ensure = (extra: number): void => {
+        if (pos + extra <= buf.length) return;
+        let nextLen = buf.length * 2;
+        while (nextLen < pos + extra) nextLen *= 2;
+        const grown = Buffer.allocUnsafe(nextLen);
+        buf.copy(grown, 0, 0, pos);
+        buf = grown;
+      };
+      for (let j = 0; j < n; j++) {
+        let px: number;
+        let py: number;
+        if (pxArr !== undefined && pyArr !== undefined) {
+          px = pxArr[j]!;
+          py = pyArr[j]!;
+        } else {
+          let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+          if (xRev) tx = 1 - tx;
+          px = panelX0 + tx * xSpan;
+          let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+          if (yRev) ty = 1 - ty;
+          py = panelY1 - ty * ySpan;
+        }
+        ensure(perItem);
+        SQUARE_PRE.copy(buf, pos);
+        pos += SQUARE_PRE.length;
+        pos = writeFmt2(buf, pos, px - radius);
+        SQUARE_MID.copy(buf, pos);
+        pos += SQUARE_MID.length;
+        pos = writeFmt2(buf, pos, py - radius);
+        tailBuf.copy(buf, pos);
+        pos += tailLen;
+      }
+      parts.push(buf.toString(fillAscii ? "latin1" : "utf8", 0, pos));
     } else {
+      const tailBuf = Buffer.from(
+        symbol === "diamond"
+          ? ` Z" data-marker="diamond" fill="${fill}"/>`
+          : symbol === "triangle-up"
+            ? ` Z" data-marker="triangle-up" fill="${fill}"/>`
+            : symbol === "cross"
+              ? `" data-marker="cross" fill="none" stroke="${fill}" stroke-width="2"/>`
+              : `" data-marker="x" fill="none" stroke="${fill}" stroke-width="2"/>`,
+        "utf8",
+      );
+      const tailLen = tailBuf.length;
+      const perItem = PATH_M_PRE.length + tailLen + 200;
+      let buf = Buffer.allocUnsafe(Math.max(256, n * (PATH_M_PRE.length + tailLen + 64)));
+      let pos = 0;
+      const ensure = (extra: number): void => {
+        if (pos + extra <= buf.length) return;
+        let nextLen = buf.length * 2;
+        while (nextLen < pos + extra) nextLen *= 2;
+        const grown = Buffer.allocUnsafe(nextLen);
+        buf.copy(grown, 0, 0, pos);
+        buf = grown;
+      };
       for (let j = 0; j < n; j++) {
-        parts.push(markerSvgPrepared(symbol, pxArr[j]!, pyArr[j]!, radius, fill, circleR));
+        let x: number;
+        let y: number;
+        if (pxArr !== undefined && pyArr !== undefined) {
+          x = pxArr[j]!;
+          y = pyArr[j]!;
+        } else {
+          let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+          if (xRev) tx = 1 - tx;
+          x = panelX0 + tx * xSpan;
+          let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+          if (yRev) ty = 1 - ty;
+          y = panelY1 - ty * ySpan;
+        }
+        ensure(perItem);
+        PATH_M_PRE.copy(buf, pos);
+        pos += PATH_M_PRE.length;
+        if (symbol === "diamond") {
+          pos = writeFmt2(buf, pos, x);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y - radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x + radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y + radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x - radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y);
+        } else if (symbol === "triangle-up") {
+          pos = writeFmt2(buf, pos, x);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y - radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x + radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y + radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x - radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y + radius);
+        } else if (symbol === "cross") {
+          pos = writeFmt2(buf, pos, x - radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x + radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y);
+          buf[pos++] = 32; buf[pos++] = 77;
+          pos = writeFmt2(buf, pos, x);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y - radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y + radius);
+        } else {
+          pos = writeFmt2(buf, pos, x - radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y - radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x + radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y + radius);
+          buf[pos++] = 32; buf[pos++] = 77;
+          pos = writeFmt2(buf, pos, x - radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y + radius);
+          buf[pos++] = 32; buf[pos++] = 76;
+          pos = writeFmt2(buf, pos, x + radius);
+          buf[pos++] = 32;
+          pos = writeFmt2(buf, pos, y - radius);
+        }
+        tailBuf.copy(buf, pos);
+        pos += tailLen;
       }
+      parts.push(buf.toString(fillAscii ? "latin1" : "utf8", 0, pos));
     }
   }
-  if (modes.includes("text") && n > 0) {
+  if (hasText && n > 0) {
     const singleLabel = typeof raw.text === "string" ? raw.text : undefined;
     const labelList = singleLabel === undefined && Array.isArray(raw.text) ? (raw.text as unknown[]) : undefined;
     const position = str(raw.textposition, "middle center");
     const radius = num(markerCfg.size, 6) / 2;
     if (singleLabel !== undefined) {
       for (let j = 0; j < n; j++) {
-        labelParts.push(labelSvg(pxArr[j]!, pyArr[j]!, singleLabel, position, radius, ctx.style));
+        let px: number;
+        let py: number;
+        if (pxArr !== undefined && pyArr !== undefined) {
+          px = pxArr[j]!;
+          py = pyArr[j]!;
+        } else {
+          let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+          if (xRev) tx = 1 - tx;
+          px = panelX0 + tx * xSpan;
+          let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+          if (yRev) ty = 1 - ty;
+          py = panelY1 - ty * ySpan;
+        }
+        labelParts.push(labelSvg(px, py, singleLabel, position, radius, ctx.style));
       }
     } else if (labelList !== undefined) {
       for (let j = 0; j < n; j++) {
         const rawLabel = labelList[j];
-        if (rawLabel !== undefined) labelParts.push(labelSvg(pxArr[j]!, pyArr[j]!, String(rawLabel), position, radius, ctx.style));
+        if (rawLabel !== undefined) {
+          let px: number;
+          let py: number;
+          if (pxArr !== undefined && pyArr !== undefined) {
+            px = pxArr[j]!;
+            py = pyArr[j]!;
+          } else {
+            let tx = ((xLog ? Math.log10(xs[j]!) : xs[j]!) - xLo) * xInv;
+            if (xRev) tx = 1 - tx;
+            px = panelX0 + tx * xSpan;
+            let ty = ((yLog ? Math.log10(ys[j]!) : ys[j]!) - yLo) * yInv;
+            if (yRev) ty = 1 - ty;
+            py = panelY1 - ty * ySpan;
+          }
+          labelParts.push(labelSvg(px, py, String(rawLabel), position, radius, ctx.style));
+        }
       }
     }
   }
@@ -520,10 +859,25 @@ export interface PlotSvg {
   height: number;
 }
 
+/** Checks whether a validated plot figure holds any XML-forbidden character without walking validated numeric x/y arrays. */
+function figureHoldsForbiddenChar(figure: { data: Rec[]; layout: Rec }): boolean {
+  if (holdsForbiddenChar(figure.layout)) return true;
+  const data = figure.data;
+  for (let i = 0; i < data.length; i++) {
+    const trace = data[i]!;
+    for (const key in trace) {
+      if (!Object.hasOwn(trace, key)) continue;
+      if (key === "x" || key === "y") continue;
+      if (holdsForbiddenChar(key) || holdsForbiddenChar(trace[key])) return true;
+    }
+  }
+  return false;
+}
+
 /** Reads a Plotly figure subset and returns standalone SVG text with the warnings of the reader and the figure size. */
 export function plotToSvg(source: string | object, options?: { lenient?: boolean }): PlotSvg {
   const { figure, warnings } = readPlotFigure(source, options);
-  if (holdsForbiddenChar(figure)) warnings.push(FORBIDDEN_CHAR_WARNING);
+  if (figureHoldsForbiddenChar(figure)) warnings.push(FORBIDDEN_CHAR_WARNING);
   const layout = figure.layout;
   const data = figure.data;
   const width = num(layout.width, 700);
@@ -557,11 +911,24 @@ export function plotToSvg(source: string | object, options?: { lenient?: boolean
     const yAxis = str(raw.yaxis, "y");
     const panel = panels.find((p) => p.xId === xAxis && p.yId === yAxis);
     if (panel === undefined) fail(`data[${index}].xaxis and data[${index}].yaxis name axes ${xAxis} and ${yAxis} that no subplot holds`);
-    const ys = numbers(raw.y, `data[${index}].y`);
-    const xs = numbers(raw.x, `data[${index}].x`);
+    // readPlotFigure already validated x and y as arrays of finite numbers when present.
+    const ys = raw.y as number[] | undefined;
+    const xs = raw.x as number[] | undefined;
     const n = ys?.length ?? xs?.length ?? 0;
-    const xv = xs ?? Array.from({ length: n }, (_unused, j) => j + 1);
-    const yv = ys ?? Array.from({ length: n }, (_unused, j) => j + 1);
+    let xv: number[];
+    if (xs !== undefined) {
+      xv = xs;
+    } else {
+      xv = new Array<number>(n);
+      for (let j = 0; j < n; j++) xv[j] = j + 1;
+    }
+    let yv: number[];
+    if (ys !== undefined) {
+      yv = ys;
+    } else {
+      yv = new Array<number>(n);
+      for (let j = 0; j < n; j++) yv[j] = j + 1;
+    }
     if (xv.length !== yv.length) fail(`data[${index}].x and data[${index}].y must have the same length`);
     return { raw, index, panel: panel!, xs: xv, ys: yv };
   });
