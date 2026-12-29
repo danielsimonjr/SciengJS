@@ -44,8 +44,8 @@
       "id": "model-digest-6",
       "file": "src/model/digest.ts",
       "test": "test/model/digest.test.ts",
-      "original": "reference(scope,end.ref)",
-      "replacement": "void end.ref",
+      "original": "reference(scope, end.ref);",
+      "replacement": "void end.ref;",
       "equivalent": null
     },
     {
@@ -60,8 +60,8 @@
       "id": "model-digest-8",
       "file": "src/model/digest.ts",
       "test": "test/model/digest.test.ts",
-      "original": "if (!skip.has(name))",
-      "replacement": "if (true)",
+      "original": "if (!Object.hasOwn(value, name) || (skip !== undefined && skip.has(name))) continue;",
+      "replacement": "if (!Object.hasOwn(value, name)) continue;",
       "equivalent": null
     },
     {

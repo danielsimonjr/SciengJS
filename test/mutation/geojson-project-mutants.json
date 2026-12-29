@@ -388,32 +388,32 @@
       "id": "gp-49",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "  const x0 = projectX(projection, bounds.west, midLat);",
-      "replacement": "  const x0 = projectX(projection, bounds.east, midLat);",
+      "original": "  const x0 = isMercator ? bounds.west : bounds.west * cosLat;",
+      "replacement": "  const x0 = isMercator ? bounds.east : bounds.east * cosLat;",
       "equivalent": null
     },
     {
       "id": "gp-50",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "  const y0 = projectY(projection, bounds.north);",
-      "replacement": "  const y0 = projectY(projection, bounds.south);",
+      "original": "  const y0 = isMercator ? mercatorY(bounds.north) : bounds.north;",
+      "replacement": "  const y0 = isMercator ? mercatorY(bounds.south) : bounds.south;",
       "equivalent": null
     },
     {
       "id": "gp-51",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "  const spanX = projectX(projection, bounds.east, midLat) - x0;",
-      "replacement": "  const spanX = projectX(projection, bounds.east, midLat) + x0;",
+      "original": "  const spanX = (isMercator ? bounds.east : bounds.east * cosLat) - x0;",
+      "replacement": "  const spanX = (isMercator ? bounds.east : bounds.east * cosLat) + x0;",
       "equivalent": null
     },
     {
       "id": "gp-52",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "  const spanY = y0 - projectY(projection, bounds.south);",
-      "replacement": "  const spanY = y0 + projectY(projection, bounds.south);",
+      "original": "  const spanY = y0 - (isMercator ? mercatorY(bounds.south) : bounds.south);",
+      "replacement": "  const spanY = y0 + (isMercator ? mercatorY(bounds.south) : bounds.south);",
       "equivalent": null
     },
     {
@@ -548,48 +548,48 @@
       "id": "gp-69",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,",
-      "replacement": "    x: (lon) => left + (projectX(projection, lon, midLat) + x0) * scale,",
+      "original": "      ? (lon) => left + (lon - x0) * scale\n      : (lon) => left + (lon * cosLat - x0) * scale,",
+      "replacement": "      ? (lon) => left + (lon + x0) * scale\n      : (lon) => left + (lon * cosLat + x0) * scale,",
       "equivalent": null
     },
     {
       "id": "gp-70",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,",
-      "replacement": "    x: (lon) => left - (projectX(projection, lon, midLat) - x0) * scale,",
+      "original": "      ? (lon) => left + (lon - x0) * scale\n      : (lon) => left + (lon * cosLat - x0) * scale,",
+      "replacement": "      ? (lon) => left - (lon - x0) * scale\n      : (lon) => left - (lon * cosLat - x0) * scale,",
       "equivalent": null
     },
     {
       "id": "gp-71",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,",
-      "replacement": "    x: (lon) => left + (projectX(projection, lon, midLat) - x0),",
+      "original": "      ? (lon) => left + (lon - x0) * scale\n      : (lon) => left + (lon * cosLat - x0) * scale,",
+      "replacement": "      ? (lon) => left + (lon - x0)\n      : (lon) => left + (lon * cosLat - x0),",
       "equivalent": null
     },
     {
       "id": "gp-72",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,",
-      "replacement": "    y: (lat) => top + (y0 + projectY(projection, lat)) * scale,",
+      "original": "      ? (lat) => top + (y0 - mercatorY(lat)) * scale\n      : (lat) => top + (y0 - lat) * scale,",
+      "replacement": "      ? (lat) => top + (y0 + mercatorY(lat)) * scale\n      : (lat) => top + (y0 + lat) * scale,",
       "equivalent": null
     },
     {
       "id": "gp-73",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,",
-      "replacement": "    y: (lat) => top - (y0 - projectY(projection, lat)) * scale,",
+      "original": "      ? (lat) => top + (y0 - mercatorY(lat)) * scale\n      : (lat) => top + (y0 - lat) * scale,",
+      "replacement": "      ? (lat) => top - (y0 - mercatorY(lat)) * scale\n      : (lat) => top - (y0 - lat) * scale,",
       "equivalent": null
     },
     {
       "id": "gp-74",
       "file": "src/geojson/project.ts",
       "test": "test/unit/geojson-project.test.ts",
-      "original": "    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,",
-      "replacement": "    y: (lat) => top + (y0 - projectY(projection, lat)),",
+      "original": "      ? (lat) => top + (y0 - mercatorY(lat)) * scale\n      : (lat) => top + (y0 - lat) * scale,",
+      "replacement": "      ? (lat) => top + (y0 - mercatorY(lat))\n      : (lat) => top + (y0 - lat),",
       "equivalent": null
     },
     {

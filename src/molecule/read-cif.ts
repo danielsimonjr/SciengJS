@@ -71,7 +71,7 @@ function scanCifTokens(source: string, emit: (kind: CifToken["kind"], text: stri
       if (len === 0 || text.charCodeAt(0) !== 59 /* ; */) {
         fieldChars += len + 1;
         if (fieldChars > MAX_CIF_TEXT_CHARS) {
-          throw new RenderError("E_LIMIT", `line ${fieldLine}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line: fieldLine });
+          fieldTooLong(fieldLine);
         }
         field.push(text);
         continue;
@@ -82,7 +82,7 @@ function scanCifTokens(source: string, emit: (kind: CifToken["kind"], text: stri
     } else if (len > 0 && text.charCodeAt(0) === 59 /* ; */) {
       fieldChars = len - 1;
       if (fieldChars > MAX_CIF_TEXT_CHARS) {
-        throw new RenderError("E_LIMIT", `line ${line}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line });
+        fieldTooLong(line);
       }
       field = [text.slice(1)];
       fieldLine = line;
@@ -146,7 +146,7 @@ export function* cifTokens(source: string): Generator<CifToken> {
       if (len === 0 || text.charCodeAt(0) !== 59 /* ; */) {
         fieldChars += len + 1;
         if (fieldChars > MAX_CIF_TEXT_CHARS) {
-          throw new RenderError("E_LIMIT", `line ${fieldLine}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line: fieldLine });
+          fieldTooLong(fieldLine);
         }
         field.push(text);
         continue;
@@ -157,7 +157,7 @@ export function* cifTokens(source: string): Generator<CifToken> {
     } else if (len > 0 && text.charCodeAt(0) === 59 /* ; */) {
       fieldChars = len - 1;
       if (fieldChars > MAX_CIF_TEXT_CHARS) {
-        throw new RenderError("E_LIMIT", `line ${line}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line });
+        fieldTooLong(line);
       }
       field = [text.slice(1)];
       fieldLine = line;
@@ -480,3 +480,7 @@ const TAG_NAMES: Readonly<Record<string, string>> = {
   _atom_site_cartn_y: "_atom_site_Cartn_y",
   _atom_site_cartn_z: "_atom_site_Cartn_z",
 };
+
+function fieldTooLong(line: number): never {
+  throw new RenderError("E_LIMIT", `line ${line}: a text field has more than ${MAX_CIF_TEXT_CHARS} characters`, { limit: "unregistered", line });
+}

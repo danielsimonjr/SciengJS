@@ -148,24 +148,24 @@
       "id": "gd-3",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "!key.startsWith(\"_\"),",
-      "replacement": "true,",
+      "original": "if (key.charCodeAt(0) === 95 /* _ */ || OWN_KEYS.has(key) || LAYOUT_ATTRIBUTES.has(key)) continue;",
+      "replacement": "if (false /* _ */ || OWN_KEYS.has(key) || LAYOUT_ATTRIBUTES.has(key)) continue;",
       "equivalent": null
     },
     {
       "id": "gd-4",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "typeof value === \"string\" && !OWN_KEYS.has(key)",
-      "replacement": "!OWN_KEYS.has(key)",
+      "original": "if (typeof value === \"string\") {",
+      "replacement": "if (true) {",
       "equivalent": null
     },
     {
       "id": "gd-5",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "return entries.length === 0 ? undefined : Object.fromEntries(entries);",
-      "replacement": "return Object.fromEntries(entries);",
+      "original": "return out;",
+      "replacement": "return out ?? {};",
       "equivalent": null
     },
     {
@@ -220,16 +220,16 @@
       "id": "gd-12",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "label === undefined || label === DEFAULT_NODE_LABEL ? {} : { label }",
-      "replacement": "label === undefined ? {} : { label }",
+      "original": "if (label !== undefined && label !== DEFAULT_NODE_LABEL) node.label = label;",
+      "replacement": "if (label !== undefined) node.label = label;",
       "equivalent": null
     },
     {
       "id": "gd-13",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "objects.slice(0, subgraphCount).forEach((object, index) => {",
-      "replacement": "objects.slice(0, 0).forEach((object, index) => {",
+      "original": "const subLimit = Math.min(subgraphCount, objects.length);",
+      "replacement": "const subLimit = 0;",
       "equivalent": null
     },
     {
@@ -268,16 +268,16 @@
       "id": "gd-18",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "if (!objects.every(isRecord) || !rawEdges.every(isRecord)) throw",
-      "replacement": "if (!objects.every(isRecord)) throw",
+      "original": "if (!isRecord(rawEdges[i])) throw malformed(\"an item that is not an object\");",
+      "replacement": "if (false) throw malformed(\"an item that is not an object\");",
       "equivalent": null
     },
     {
       "id": "gd-19",
       "file": "src/graph/structure.ts",
       "test": "test/unit/structure-write.test.ts",
-      "original": "nodes: members.map((member) => nameAt(objects, member)),",
-      "replacement": "nodes: [],",
+      "original": "for (let j = 0; j < members.length; j++) {",
+      "replacement": "for (let j = 0; j < 0; j++) {",
       "equivalent": null
     },
     {

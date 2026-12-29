@@ -52,8 +52,8 @@
       "id": "yaml-7",
       "file": "src/yaml/reader.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (line.text[line.at] !== \",\")",
-      "replacement": "if (line.text[line.at] !== \":\")",
+      "original": "if (sep !== 44) throw line.bad(\"expected a comma or \" + (list ? \"]\" : \"}\"));",
+      "replacement": "if (sep !== 58) throw line.bad(\"expected a comma or \" + (list ? \"]\" : \"}\"));",
       "equivalent": null
     },
     {
@@ -132,8 +132,8 @@
       "id": "yaml-17",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (text[this.at] === \"\\t\")",
-      "replacement": "if (false)",
+      "original": "if (at < len && text.charCodeAt(at) === 9) throw this.bad(\"a tab cannot indent a YAML value\");",
+      "replacement": "if (false && text.charCodeAt(at) === 9) throw this.bad(\"a tab cannot indent a YAML value\");",
       "equivalent": null
     },
     {
@@ -156,24 +156,24 @@
       "id": "yaml-20",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (/[\\ud800-\\udfff]/u.test(value))",
-      "replacement": "if (false)",
+      "original": "if (isDouble && LONE_SURROGATE.test(value)) throw this.bad(\"invalid Unicode in a string\", start);",
+      "replacement": "if (false && LONE_SURROGATE.test(value)) throw this.bad(\"invalid Unicode in a string\", start);",
       "equivalent": null
     },
     {
       "id": "yaml-21",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (this.ch === \"#\" && blank(this.text[this.at - 1]))",
-      "replacement": "if (this.ch === \"#\")",
+      "original": "if (at > 0 && isBlankCode(text.charCodeAt(at - 1))) break;",
+      "replacement": "if (true) break;",
       "equivalent": null
     },
     {
       "id": "yaml-22",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (underflow || !Number.isFinite(value)",
-      "replacement": "if (!Number.isFinite(value)",
+      "original": "if (underflow || !Number.isFinite(value) || (integer && !Number.isSafeInteger(value))) {",
+      "replacement": "if (!Number.isFinite(value) || (integer && !Number.isSafeInteger(value))) {",
       "equivalent": null
     },
     {
@@ -188,8 +188,8 @@
       "id": "yaml-24",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "\"__proto__\", \"prototype\", \"constructor\", \"<<\"",
-      "replacement": "\"__proto__\", \"constructor\", \"<<\"",
+      "original": "if (key === \"__proto__\" || key === \"prototype\" || key === \"constructor\" || key === \"<<\") {",
+      "replacement": "if (key === \"__proto__\" || key === \"constructor\" || key === \"<<\") {",
       "equivalent": null
     },
     {
@@ -212,16 +212,16 @@
       "id": "yaml-27",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (/^(?:false|False|FALSE)$/.test(text)) return false;",
-      "replacement": "if (/^(?:false|False)$/.test(text)) return false;",
+      "original": "if (raw === \"false\" || raw === \"False\" || raw === \"FALSE\") return false;",
+      "replacement": "if (raw === \"false\" || raw === \"False\") return false;",
       "equivalent": null
     },
     {
       "id": "yaml-28",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "if (/^(?:~|null|Null|NULL)$/.test(text)) return null;",
-      "replacement": "if (/^(?:null|Null|NULL)$/.test(text)) return null;",
+      "original": "if (rawLen === 1 && c0 === 126) return null;",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -252,8 +252,8 @@
       "id": "yaml-32",
       "file": "src/yaml/scalar.ts",
       "test": "test/unit/yaml-reader.test.ts",
-      "original": "(flow && FLOW.includes(this.text[this.at + 1]))",
-      "replacement": "false",
+      "original": "if (next === -1 || isBlankCode(next) || (flow && isFlowCode(next))) break;",
+      "replacement": "if (next === -1 || isBlankCode(next)) break;",
       "equivalent": null
     },
     {

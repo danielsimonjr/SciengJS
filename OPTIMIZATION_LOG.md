@@ -2,6 +2,8 @@
 
 Benchmark environment: Node.js v26.15.1 on Windows, warm medians across repeated runs on built `dist/` artifacts.
 
+These measurements apply to the listed commits. The final version reads the configuration file on each call so changes to network permissions take effect even when the file size and timestamp stay the same. The timings for `562d050d` include a cache that was removed during review.
+
 | Date | Operation | Before | After | Speedup | Commit / Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-28 | `render:markdown->html` (warm median) | 48.19 ms | 0.84 ms | 57.4x | Expand warm worker pool (`src/worker/pool.ts`) to pure stateless non-browser document, HTML, diagram, and vector backends (`options.browser === true` stays unpooled) |

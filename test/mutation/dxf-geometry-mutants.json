@@ -1684,56 +1684,56 @@
       "id": "dd-6",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "  if (shapes.length === 0) return undefined;",
-      "replacement": "  if (shapes.length !== 0) return undefined;",
+      "original": "if (len === 0) return undefined;",
+      "replacement": "if (len !== 0) return undefined;",
       "equivalent": null
     },
     {
       "id": "dd-7",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "  if (shapes.length === 0) return undefined;",
-      "replacement": "  if (shapes.length === 1) return undefined;",
+      "original": "if (len === 0) return undefined;",
+      "replacement": "if (len === 1) return undefined;",
       "equivalent": null
     },
     {
       "id": "dd-8",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    box.minX = Math.min(box.minX, x);",
-      "replacement": "    box.minX = Math.max(box.minX, x);",
+      "original": "let y = shape.start[1];\n    minX = Math.min(minX, x);",
+      "replacement": "let y = shape.start[1];\n    minX = Math.max(minX, x);",
       "equivalent": null
     },
     {
       "id": "dd-9",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    box.maxX = Math.max(box.maxX, x);",
-      "replacement": "    box.maxX = Math.min(box.maxX, x);",
+      "original": "minX = Math.min(minX, x);\n    maxX = Math.max(maxX, x);",
+      "replacement": "minX = Math.min(minX, x);\n    maxX = Math.min(maxX, x);",
       "equivalent": null
     },
     {
       "id": "dd-10",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    box.minY = Math.min(box.minY, y);",
-      "replacement": "    box.minY = Math.max(box.minY, y);",
+      "original": "maxX = Math.max(maxX, x);\n    minY = Math.min(minY, y);",
+      "replacement": "maxX = Math.max(maxX, x);\n    minY = Math.max(minY, y);",
       "equivalent": null
     },
     {
       "id": "dd-11",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    box.maxY = Math.max(box.maxY, y);",
-      "replacement": "    box.maxY = Math.min(box.maxY, y);",
+      "original": "minY = Math.min(minY, y);\n    maxY = Math.max(maxY, y);",
+      "replacement": "minY = Math.min(minY, y);\n    maxY = Math.min(maxY, y);",
       "equivalent": null
     },
     {
       "id": "dd-12",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    box.maxY = Math.max(box.maxY, y);\n  };\n  for (const shape of shapes) {\n    if (shape.kind === \"text\") {",
-      "replacement": "    box.maxY = Math.max(box.maxY, y);\n  };\n  for (const shape of shapes) {\n    if (shape.kind !== \"text\") {",
+      "original": "for (let i = 0; i < len; i += 1) {\n    const shape = shapes[i]!;\n    if (shape.kind === \"text\") {",
+      "replacement": "for (let i = 0; i < len; i += 1) {\n    const shape = shapes[i]!;\n    if (shape.kind !== \"text\") {",
       "equivalent": null
     },
     {
@@ -1772,208 +1772,208 @@
       "id": "dd-17",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
-      "replacement": "      add(shape.x - cos * along, shape.y + sin * along);",
+      "original": "const x1 = x0 + dx1;",
+      "replacement": "const x1 = x0 - dx1;",
       "equivalent": null
     },
     {
       "id": "dd-18",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
-      "replacement": "      add(shape.x + cos * along, shape.y - sin * along);",
+      "original": "const y1 = y0 + dy1;",
+      "replacement": "const y1 = y0 - dy1;",
       "equivalent": null
     },
     {
       "id": "dd-19",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
-      "replacement": "      add(shape.x + cos / along, shape.y + sin * along);",
+      "original": "const dx1 = cos * along;",
+      "replacement": "const dx1 = cos / along;",
       "equivalent": null
     },
     {
       "id": "dd-20",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along, shape.y + sin * along);",
-      "replacement": "      add(shape.x + cos * along, shape.y + sin / along);",
+      "original": "const dy1 = sin * along;",
+      "replacement": "const dy1 = sin / along;",
       "equivalent": null
     },
     {
       "id": "dd-21",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
-      "replacement": "      add(shape.x - sin * shape.height, shape.y - cos * shape.height);",
+      "original": "const y2 = y0 + dy2;",
+      "replacement": "const y2 = y0 - dy2;",
       "equivalent": null
     },
     {
       "id": "dd-22",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
-      "replacement": "      add(shape.x + sin * shape.height, shape.y + cos * shape.height);",
+      "original": "const x2 = x0 + dx2;",
+      "replacement": "const x2 = x0 - dx2;",
       "equivalent": null
     },
     {
       "id": "dd-23",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
-      "replacement": "      add(shape.x - sin / shape.height, shape.y + cos * shape.height);",
+      "original": "const dx2 = -sin * shape.height;",
+      "replacement": "const dx2 = -sin / shape.height;",
       "equivalent": null
     },
     {
       "id": "dd-24",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x - sin * shape.height, shape.y + cos * shape.height);",
-      "replacement": "      add(shape.x - sin * shape.height, shape.y + cos / shape.height);",
+      "original": "const dy2 = cos * shape.height;",
+      "replacement": "const dy2 = cos / shape.height;",
       "equivalent": null
     },
     {
       "id": "dd-25",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x - cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "original": "const x3 = x1 + dx2;",
+      "replacement": "const x3 = x0 - dx1 + dx2;",
       "equivalent": null
     },
     {
       "id": "dd-26",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y - sin * along + cos * shape.height);",
+      "original": "const y3 = y1 + dy2;",
+      "replacement": "const y3 = y0 - dy1 + dy2;",
       "equivalent": null
     },
     {
       "id": "dd-27",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along - cos * shape.height);",
+      "original": "const y3 = y1 + dy2;",
+      "replacement": "const y3 = y1 - dy2;",
       "equivalent": null
     },
     {
       "id": "dd-28",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos * along + sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "original": "const x3 = x1 + dx2;",
+      "replacement": "const x3 = x1 - dx2;",
       "equivalent": null
     },
     {
       "id": "dd-29",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos / along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
+      "original": "const x3 = x1 + dx2;",
+      "replacement": "const x3 = x0 + cos / along + dx2;",
       "equivalent": null
     },
     {
       "id": "dd-30",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos * along - sin / shape.height, shape.y + sin * along + cos * shape.height);",
+      "original": "const x3 = x1 + dx2;",
+      "replacement": "const x3 = x1 + (-sin / shape.height);",
       "equivalent": null
     },
     {
       "id": "dd-31",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin / along + cos * shape.height);",
+      "original": "const y3 = y1 + dy2;",
+      "replacement": "const y3 = y0 + sin / along + dy2;",
       "equivalent": null
     },
     {
       "id": "dd-32",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos * shape.height);",
-      "replacement": "      add(shape.x + cos * along - sin * shape.height, shape.y + sin * along + cos / shape.height);",
+      "original": "const y3 = y1 + dy2;",
+      "replacement": "const y3 = y1 + cos / shape.height;",
       "equivalent": null
     },
     {
       "id": "dd-33",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      if (curve.length === 6) {",
-      "replacement": "      if (curve.length !== 6) {",
+      "original": "for (let c = 0; c < curves.length; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length === 6) {",
+      "replacement": "for (let c = 0; c < curves.length; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length !== 6) {",
       "equivalent": null
     },
     {
       "id": "dd-34",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      if (curve.length === 6) {",
-      "replacement": "      if (curve.length === 7) {",
+      "original": "for (let c = 0; c < curves.length; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length === 6) {",
+      "replacement": "for (let c = 0; c < curves.length; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length === 7) {",
       "equivalent": null
     },
     {
       "id": "dd-35",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "        add(xs[0], ys[0]);",
-      "replacement": "        add(xs[1], ys[0]);",
+      "original": "minX = Math.min(minX, xs[0]);",
+      "replacement": "minX = Math.min(minX, xs[1]);",
       "equivalent": null
     },
     {
       "id": "dd-36",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "        add(xs[0], ys[0]);",
-      "replacement": "        add(xs[0], ys[1]);",
+      "original": "minY = Math.min(minY, ys[0]);",
+      "replacement": "minY = Math.min(minY, ys[1]);",
       "equivalent": null
     },
     {
       "id": "dd-37",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "        add(xs[1], ys[1]);",
-      "replacement": "        add(xs[2], ys[1]);",
+      "original": "maxX = Math.max(maxX, xs[1]);",
+      "replacement": "maxX = Math.max(maxX, xs[2]);",
       "equivalent": null
     },
     {
       "id": "dd-38",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "        add(xs[1], ys[1]);",
-      "replacement": "        add(xs[1], ys[2]);",
+      "original": "maxY = Math.max(maxY, ys[1]);",
+      "replacement": "maxY = Math.max(maxY, ys[2]);",
       "equivalent": null
     },
     {
       "id": "dd-39",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      x = curve[curve.length - 2] as number;",
-      "replacement": "      x = curve[curve.length + 2] as number;",
+      "original": "x = curve[0]!;",
+      "replacement": "x = curve[2]!;",
       "equivalent": null
     },
     {
       "id": "dd-40",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      x = curve[curve.length - 2] as number;",
-      "replacement": "      x = curve[curve.length - 3] as number;",
+      "original": "x = curve[0]!;",
+      "replacement": "x = curve[1]!;",
       "equivalent": null
     },
     {
       "id": "dd-41",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      y = curve[curve.length - 1] as number;",
-      "replacement": "      y = curve[curve.length + 1] as number;",
+      "original": "y = curve[1]!;",
+      "replacement": "y = curve[3]!;",
       "equivalent": null
     },
     {
       "id": "dd-42",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      y = curve[curve.length - 1] as number;",
-      "replacement": "      y = curve[curve.length - 2] as number;",
+      "original": "y = curve[1]!;",
+      "replacement": "y = curve[0]!;",
       "equivalent": null
     },
     {
@@ -2020,32 +2020,32 @@
       "id": "dd-48",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
-      "replacement": "const fmt = (value: number): string => String(Math.round(value / 100) / 100);",
+      "original": "function writeFmt(buf: Uint8Array, pos: number, value: number): number {\n  const rounded = Math.round(value * 100);",
+      "replacement": "function writeFmt(buf: Uint8Array, pos: number, value: number): number {\n  const rounded = Math.round(value / 100);",
       "equivalent": null
     },
     {
       "id": "dd-49",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
-      "replacement": "const fmt = (value: number): string => String(Math.round(value * 100) * 100);",
+      "original": "let whole = (abs - frac) / 100;",
+      "replacement": "let whole = (abs - frac) * 100;",
       "equivalent": null
     },
     {
       "id": "dd-50",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
-      "replacement": "const fmt = (value: number): string => String(Math.round(value * 101) / 100);",
+      "original": "function writeFmt(buf: Uint8Array, pos: number, value: number): number {\n  const rounded = Math.round(value * 100);",
+      "replacement": "function writeFmt(buf: Uint8Array, pos: number, value: number): number {\n  const rounded = Math.round(value * 101);",
       "equivalent": null
     },
     {
       "id": "dd-51",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "const fmt = (value: number): string => String(Math.round(value * 100) / 100);",
-      "replacement": "const fmt = (value: number): string => String(Math.round(value * 100) / 101);",
+      "original": "let whole = (abs - frac) / 100;",
+      "replacement": "let whole = (abs - frac) / 101;",
       "equivalent": null
     },
     {
@@ -2060,16 +2060,16 @@
       "id": "dd-53",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "  const wide = box.maxX - box.minX;",
-      "replacement": "  const wide = box.maxX + box.minX;",
+      "original": "const wide = box.maxX - minX;",
+      "replacement": "const wide = box.maxX + minX;",
       "equivalent": null
     },
     {
       "id": "dd-54",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "  const high = box.maxY - box.minY;",
-      "replacement": "  const high = box.maxY + box.minY;",
+      "original": "const high = maxY - box.minY;",
+      "replacement": "const high = maxY + box.minY;",
       "equivalent": null
     },
     {
@@ -2364,48 +2364,48 @@
       "id": "dd-91",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    if (d !== \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
-      "replacement": "    if (d === \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "original": "if (dPos > 0) {",
+      "replacement": "if (dPos <= 0) {",
       "equivalent": null
     },
     {
       "id": "dd-92",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    if (d !== \"\") out.push(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
-      "replacement": "    if (d !== \"\") out.unshift(`<path d=\"${d}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "original": "out.push(`<path d=\"${dBuf.toString(\"latin1\", 0, dPos)}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
+      "replacement": "out.unshift(`<path d=\"${dBuf.toString(\"latin1\", 0, dPos)}\" fill=\"none\" stroke=\"${stroke}\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>`);",
       "equivalent": null
     },
     {
       "id": "dd-93",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    d = \"\";\n  };\n  for (const shape of shapes) {\n    if (shape.kind === \"text\") {",
-      "replacement": "    d = \"\";\n  };\n  for (const shape of shapes) {\n    if (shape.kind !== \"text\") {",
+      "original": "for (let i = 0; i < shapes.length; i += 1) {\n    const shape = shapes[i]!;\n    if (shape.kind === \"text\") {",
+      "replacement": "for (let i = 0; i < shapes.length; i += 1) {\n    const shape = shapes[i]!;\n    if (shape.kind !== \"text\") {",
       "equivalent": null
     },
     {
       "id": "dd-94",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      const turn = shape.angle === 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
-      "replacement": "      const turn = shape.angle !== 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
+      "original": "const turn = shape.angle === 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${sx} ${sy})\"`;",
+      "replacement": "const turn = shape.angle !== 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${sx} ${sy})\"`;",
       "equivalent": null
     },
     {
       "id": "dd-95",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      const turn = shape.angle === 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
-      "replacement": "      const turn = shape.angle === 1 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${point})\"`;",
+      "original": "const turn = shape.angle === 0 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${sx} ${sy})\"`;",
+      "replacement": "const turn = shape.angle === 1 ? \"\" : ` transform=\"rotate(${fmt((-shape.angle * 180) / Math.PI)} ${sx} ${sy})\"`;",
       "equivalent": null
     },
     {
       "id": "dd-96",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      out.push(`<text x=\"${x}\" y=\"${y}\" font-family=\"sans-serif\" font-size=\"${fmt(shape.height * scale)}\" fill=\"${shape.colour}\"${turn}>${escapeXml(shape.text)}</text>`);",
-      "replacement": "      out.unshift(`<text x=\"${x}\" y=\"${y}\" font-family=\"sans-serif\" font-size=\"${fmt(shape.height * scale)}\" fill=\"${shape.colour}\"${turn}>${escapeXml(shape.text)}</text>`);",
+      "original": "out.push(`<text x=\"${sx}\" y=\"${sy}\" font-family=\"sans-serif\" font-size=\"${fmt(shape.height * scale)}\" fill=\"${shape.colour}\"${turn}>${escapeXml(shape.text)}</text>`);",
+      "replacement": "out.unshift(`<text x=\"${sx}\" y=\"${sy}\" font-family=\"sans-serif\" font-size=\"${fmt(shape.height * scale)}\" fill=\"${shape.colour}\"${turn}>${escapeXml(shape.text)}</text>`);",
       "equivalent": null
     },
     {
@@ -2420,48 +2420,48 @@
       "id": "dd-98",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    d += `M${at(...shape.start)}`;",
-      "replacement": "    d -= `M${at(...shape.start)}`;",
+      "original": "dBuf[dPos++] = 77; // 'M'",
+      "replacement": "dBuf[dPos++] = 76; // 'M'",
       "equivalent": null
     },
     {
       "id": "dd-99",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      if (curve.length === 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
-      "replacement": "      if (curve.length !== 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "original": "for (let c = 0; c < clen; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length === 6) {",
+      "replacement": "for (let c = 0; c < clen; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length !== 6) {",
       "equivalent": null
     },
     {
       "id": "dd-100",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      if (curve.length === 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
-      "replacement": "      if (curve.length === 6) d -= `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "original": "dBuf[dPos++] = 67; // 'C'",
+      "replacement": "dBuf[dPos++] = 76; // 'C'",
       "equivalent": null
     },
     {
       "id": "dd-101",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      if (curve.length === 6) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
-      "replacement": "      if (curve.length === 7) d += `C${at(curve[0] as number, curve[1] as number)} ${at(curve[2] as number, curve[3] as number)} ${at(curve[4] as number, curve[5] as number)}`;",
+      "original": "for (let c = 0; c < clen; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length === 6) {",
+      "replacement": "for (let c = 0; c < clen; c += 1) {\n      const curve = curves[c]!;\n      if (curve.length === 7) {",
       "equivalent": null
     },
     {
       "id": "dd-102",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "      else d += `L${at(curve[0] as number, curve[1] as number)}`;",
-      "replacement": "      else d -= `L${at(curve[0] as number, curve[1] as number)}`;",
+      "original": "dBuf[dPos++] = 76; // 'L'",
+      "replacement": "dBuf[dPos++] = 77; // 'L'",
       "equivalent": null
     },
     {
       "id": "dd-103",
       "file": "src/dxf/draw.ts",
       "test": "test/unit/dxf-draw.test.ts",
-      "original": "    if (shape.closed) d += \"Z\";",
-      "replacement": "    if (shape.closed) d -= \"Z\";",
+      "original": "if (shape.closed) dBuf[dPos++] = 90; // 'Z'",
+      "replacement": "if (shape.closed) dBuf[dPos++] = 77; // 'Z'",
       "equivalent": null
     },
     {

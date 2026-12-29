@@ -28,6 +28,12 @@ function atomLine(serial: number | string, name: string, x: number, y: number, z
 const conect = (...serials: (number | string)[]): string => `CONECT${serials.map((serial) => String(serial).padStart(5)).join("")}`;
 
 describe("the PDB reader", () => {
+  test("white space can pad the ATOM record name in columns 5 and 6", () => {
+    const line = atomLine(1, " C  ", 1, 2, 3);
+    expect(readPdb(line.replace("ATOM  ", "ATOM\t\u00a0")).atoms).toEqual(readPdb(line).atoms);
+    expect(fault(() => readPdb(line.replace("ATOM  ", "ATOM X"))).code).toBe("E_INPUT");
+  });
+
   test("the helper writes the columns of the format", () => {
     const line = atomLine(7, " CA ", 1.5, -2.25, 30, { element: "C" });
     expect(line).toBe("ATOM      7  CA  ALA A   1       1.500  -2.250  30.000  1.00  0.00           C");

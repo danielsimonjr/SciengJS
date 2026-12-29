@@ -212,136 +212,136 @@
       "id": "gr-27",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "!Array.isArray(value) || value.length < 2 || value.length > 3 ||",
-      "replacement": "!Array.isArray(value) || value.length < 1 || value.length > 3 ||",
+      "original": "  if (n < 2 || n > 3) throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
+      "replacement": "  if (n <= 2 || n > 3) throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
       "equivalent": null
     },
     {
       "id": "gr-28",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "!Array.isArray(value) || value.length < 2 || value.length > 3 ||",
-      "replacement": "!Array.isArray(value) || value.length < 2 || value.length > 4 ||",
+      "original": "  if (n < 2 || n > 3) throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
+      "replacement": "  if (n < 2 || n > 4) throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
       "equivalent": null
     },
     {
       "id": "gr-29",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "!Array.isArray(value) || value.length < 2 || value.length > 3 ||",
-      "replacement": "!Array.isArray(value) || value.length < 2 || value.length > 2 ||",
+      "original": "  if (n < 2 || n > 3) throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
+      "replacement": "  if (n < 2 || n > 2) throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
       "equivalent": null
     },
     {
       "id": "gr-30",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "!value.every((item) => Number.isFinite(item))",
-      "replacement": "!value.every((item) => typeof item === \"number\")",
+      "original": "  if (typeof lon !== \"number\" || !(lon - lon === 0) || typeof lat !== \"number\" || !(lat - lat === 0)) {\n    throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
+      "replacement": "  if (typeof lon !== \"number\" || typeof lat !== \"number\") {\n    throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
       "equivalent": null
     },
     {
       "id": "gr-31",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "!value.every((item) => Number.isFinite(item))",
-      "replacement": "!value.some((item) => Number.isFinite(item))",
+      "original": "  if (typeof lon !== \"number\" || !(lon - lon === 0) || typeof lat !== \"number\" || !(lat - lat === 0)) {\n    throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
+      "replacement": "  if ((typeof lon !== \"number\" || !(lon - lon === 0)) && (typeof lat !== \"number\" || !(lat - lat === 0))) {\n    throw fault(\"E_INPUT\", posPath(path, index), \"a position must be a list of two or three finite numbers\");",
       "equivalent": null
     },
     {
       "id": "gr-32",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  const lon = value[0] as number;",
-      "replacement": "  const lon = value[1] as number;",
+      "original": "  const lon = value[0];",
+      "replacement": "  const lon = value[1];",
       "equivalent": null
     },
     {
       "id": "gr-33",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  const lat = value[1] as number;",
-      "replacement": "  const lat = value[0] as number;",
+      "original": "  const lat = value[1];",
+      "replacement": "  const lat = value[0];",
       "equivalent": null
     },
     {
       "id": "gr-34",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lon < -180 || lon > 180) throw",
-      "replacement": "if (lon <= -180 || lon > 180) throw",
+      "original": "  if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);",
+      "replacement": "  if (lon <= -180 || lon > 180) throw fault(\"E_INPUT\", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);",
       "equivalent": null
     },
     {
       "id": "gr-35",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lon < -180 || lon > 180) throw",
-      "replacement": "if (lon < -180 || lon >= 180) throw",
+      "original": "  if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);",
+      "replacement": "  if (lon < -180 || lon >= 180) throw fault(\"E_INPUT\", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);",
       "equivalent": null
     },
     {
       "id": "gr-36",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lon < -180 || lon > 180) throw",
-      "replacement": "if (lon < -181 || lon > 180) throw",
+      "original": "    if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", `${path}[${index}]`, `the longitude ${lon} is outside the range from -180 to 180`);",
+      "replacement": "    if (lon < -181 || lon > 180) throw fault(\"E_INPUT\", `${path}[${index}]`, `the longitude ${lon} is outside the range from -180 to 180`);",
       "equivalent": null
     },
     {
       "id": "gr-37",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lon < -180 || lon > 180) throw",
-      "replacement": "if (lon < -180 || lon > 181) throw",
+      "original": "  if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);",
+      "replacement": "  if (lon < -180 || lon > 181) throw fault(\"E_INPUT\", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);",
       "equivalent": null
     },
     {
       "id": "gr-38",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lon < -180 || lon > 180) throw",
-      "replacement": "if (lon > 180) throw",
+      "original": "    if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", `${path}[${index}]`, `the longitude ${lon} is outside the range from -180 to 180`);",
+      "replacement": "    if (lon > 180) throw fault(\"E_INPUT\", `${path}[${index}]`, `the longitude ${lon} is outside the range from -180 to 180`);",
       "equivalent": null
     },
     {
       "id": "gr-39",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lat < -90 || lat > 90) throw",
-      "replacement": "if (lat <= -90 || lat > 90) throw",
+      "original": "  if (lat < -90 || lat > 90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
+      "replacement": "  if (lat <= -90 || lat > 90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
       "equivalent": null
     },
     {
       "id": "gr-40",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lat < -90 || lat > 90) throw",
-      "replacement": "if (lat < -90 || lat >= 90) throw",
+      "original": "  if (lat < -90 || lat > 90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
+      "replacement": "  if (lat < -90 || lat >= 90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
       "equivalent": null
     },
     {
       "id": "gr-41",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lat < -90 || lat > 90) throw",
-      "replacement": "if (lat < -91 || lat > 90) throw",
+      "original": "    if (lat < -90 || lat > 90) throw fault(\"E_INPUT\", `${path}[${index}]`, `the latitude ${lat} is outside the range from -90 to 90`);",
+      "replacement": "    if (lat < -91 || lat > 90) throw fault(\"E_INPUT\", `${path}[${index}]`, `the latitude ${lat} is outside the range from -90 to 90`);",
       "equivalent": null
     },
     {
       "id": "gr-42",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lat < -90 || lat > 90) throw",
-      "replacement": "if (lat < -90 || lat > 91) throw",
+      "original": "  if (lat < -90 || lat > 90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
+      "replacement": "  if (lat < -90 || lat > 91) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
       "equivalent": null
     },
     {
       "id": "gr-43",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (lat < -90 || lat > 90) throw",
-      "replacement": "if (lat < -90) throw",
+      "original": "  if (lat < -90 || lat > 90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
+      "replacement": "  if (lat < -90) throw fault(\"E_INPUT\", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);",
       "equivalent": null
     },
     {
@@ -380,48 +380,48 @@
       "id": "gr-48",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  out.push(lon, lat);",
-      "replacement": "  out.push(lat, lon);",
+      "original": "  out[outAt] = lon;\n  out[outAt + 1] = lat;",
+      "replacement": "  out[outAt] = lat;\n  out[outAt + 1] = lon;",
       "equivalent": null
     },
     {
       "id": "gr-49",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (items.length > MAX_LINE_POSITIONS) {",
-      "replacement": "  if (items.length >= MAX_LINE_POSITIONS) {",
+      "original": "  if (len > MAX_LINE_POSITIONS) {",
+      "replacement": "  if (len >= MAX_LINE_POSITIONS) {",
       "equivalent": null
     },
     {
       "id": "gr-50",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (items.length < least) throw fault(\"E_INPUT\", path, what);",
-      "replacement": "  if (items.length <= least) throw fault(\"E_INPUT\", path, what);",
+      "original": "  if (len < least) throw fault(\"E_INPUT\", path, what);",
+      "replacement": "  if (len <= least) throw fault(\"E_INPUT\", path, what);",
       "equivalent": null
     },
     {
       "id": "gr-51",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  countPositions(items.length, path, state);\n  const out: number[] = [];",
-      "replacement": "  countPositions(0, path, state);\n  const out: number[] = [];",
+      "original": "  countPositions(len, path, state);",
+      "replacement": "  countPositions(0, path, state);",
       "equivalent": null
     },
     {
       "id": "gr-52",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readPosition(items[index], `${path}[${index}]`, out, state);",
-      "replacement": "readPosition(items[index], `${path}[${index + 1}]`, out, state);",
+      "original": "    if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", `${path}[${index}]`, `the longitude ${lon} is outside the range from -180 to 180`);",
+      "replacement": "    if (lon < -180 || lon > 180) throw fault(\"E_INPUT\", `${path}[${index + 1}]`, `the longitude ${lon} is outside the range from -180 to 180`);",
       "equivalent": null
     },
     {
       "id": "gr-53",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  for (let index = 0; index < flat.length; index += 2) {\n    const lon = flat[index] as number;",
-      "replacement": "  for (let index = 1; index < flat.length; index += 2) {\n    const lon = flat[index] as number;",
+      "original": "      if (lon < low) low = lon;",
+      "replacement": "      if (lat < low) low = lat;",
       "equivalent": null
     },
     {
@@ -444,40 +444,40 @@
       "id": "gr-56",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (high - low > 180) state.wide += 1;",
-      "replacement": "  if (high - low >= 180) state.wide += 1;",
+      "original": "  if (trackSpan && high - low > 180) state.wide += 1;",
+      "replacement": "  if (trackSpan && high - low >= 180) state.wide += 1;",
       "equivalent": null
     },
     {
       "id": "gr-57",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (high - low > 180) state.wide += 1;",
-      "replacement": "  if (high - low > 181) state.wide += 1;",
+      "original": "  if (trackSpan && high - low > 180) state.wide += 1;",
+      "replacement": "  if (trackSpan && high - low > 181) state.wide += 1;",
       "equivalent": null
     },
     {
       "id": "gr-58",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (high - low > 180) state.wide += 1;",
-      "replacement": "  if (high - low > 180) state.wide += 2;",
+      "original": "  if (trackSpan && high - low > 180) state.wide += 1;",
+      "replacement": "  if (trackSpan && high - low > 180) state.wide += 2;",
       "equivalent": null
     },
     {
       "id": "gr-59",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readLine(value, path, 2, \"a line needs two or more positions\", state);",
-      "replacement": "readLine(value, path, 1, \"a line needs two or more positions\", state);",
+      "original": "  const flat = readLine(value, path, 2, \"a line needs two or more positions\", state, true);",
+      "replacement": "  const flat = readLine(value, path, 1, \"a line needs two or more positions\", state, true);",
       "equivalent": null
     },
     {
       "id": "gr-60",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readLine(value, path, 2, \"a line needs two or more positions\", state);",
-      "replacement": "readLine(value, path, 3, \"a line needs two or more positions\", state);",
+      "original": "  const flat = readLine(value, path, 2, \"a line needs two or more positions\", state, true);",
+      "replacement": "  const flat = readLine(value, path, 3, \"a line needs two or more positions\", state, true);",
       "equivalent": null
     },
     {
@@ -492,24 +492,24 @@
       "id": "gr-62",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "const flat = readLine(value, path, 2, \"a line needs two or more positions\", state);\n  checkSpan(flat, state);",
-      "replacement": "const flat = readLine(value, path, 2, \"a line needs two or more positions\", state);",
+      "original": "  const flat = readLine(value, path, 2, \"a line needs two or more positions\", state, true);",
+      "replacement": "  const flat = readLine(value, path, 2, \"a line needs two or more positions\", state, false);",
       "equivalent": null
     },
     {
       "id": "gr-63",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readLine(item, at, 4, \"a ring needs four or more positions\", state);",
-      "replacement": "readLine(item, at, 3, \"a ring needs four or more positions\", state);",
+      "original": "    const flat = readLine(rawRings[index], at, 4, \"a ring needs four or more positions\", state, index === 0);",
+      "replacement": "    const flat = readLine(rawRings[index], at, 3, \"a ring needs four or more positions\", state, index === 0);",
       "equivalent": null
     },
     {
       "id": "gr-64",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readLine(item, at, 4, \"a ring needs four or more positions\", state);",
-      "replacement": "readLine(item, at, 5, \"a ring needs four or more positions\", state);",
+      "original": "    const flat = readLine(rawRings[index], at, 4, \"a ring needs four or more positions\", state, index === 0);",
+      "replacement": "    const flat = readLine(rawRings[index], at, 5, \"a ring needs four or more positions\", state, index === 0);",
       "equivalent": null
     },
     {
@@ -540,16 +540,16 @@
       "id": "gr-68",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (rings.length === 0) return;",
-      "replacement": "  if (rings.length === 1) return;",
+      "original": "  if (count === 0) return;",
+      "replacement": "  if (count === 1) return;",
       "equivalent": null
     },
     {
       "id": "gr-69",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  checkSpan(rings[0] as number[], state);\n",
-      "replacement": "  \n",
+      "original": "    const flat = readLine(rawRings[index], at, 4, \"a ring needs four or more positions\", state, index === 0);",
+      "replacement": "    const flat = readLine(rawRings[index], at, 4, \"a ring needs four or more positions\", state, false);",
       "equivalent": null
     },
     {
@@ -572,8 +572,8 @@
       "id": "gr-72",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  if (typeof type !== \"string\" || !(GEOMETRY_TYPES as readonly string[]).includes(type)) {\n    throw fault(\"E_INPUT\", member(path, \"type\"), \"the type must be a geometry type of RFC 7946\");",
-      "replacement": "  if (typeof type !== \"string\") {\n    throw fault(\"E_INPUT\", member(path, \"type\"), \"the type must be a geometry type of RFC 7946\");",
+      "original": "  if (typeof type !== \"string\" || !GEOMETRY_TYPE_SET.has(type)) {",
+      "replacement": "  if (typeof type !== \"string\") {",
       "equivalent": null
     },
     {
@@ -612,16 +612,16 @@
       "id": "gr-77",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readGeometry(item, `${at}[${index}]`, level + 1, state, shapes));",
-      "replacement": "readGeometry(item, `${at}[${index}]`, level, state, shapes));",
+      "original": "    for (let index = 0; index < geoms.length; index += 1) readGeometry(geoms[index], `${at}[${index}]`, level + 1, state, shapes);",
+      "replacement": "    for (let index = 0; index < geoms.length; index += 1) readGeometry(geoms[index], `${at}[${index}]`, level, state, shapes);",
       "equivalent": null
     },
     {
       "id": "gr-78",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "readGeometry(item, `${at}[${index}]`, level + 1, state, shapes));",
-      "replacement": "readGeometry(item, `${at}[${index + 1}]`, level + 1, state, shapes));",
+      "original": "    for (let index = 0; index < geoms.length; index += 1) readGeometry(geoms[index], `${at}[${index}]`, level + 1, state, shapes);",
+      "replacement": "    for (let index = 0; index < geoms.length; index += 1) readGeometry(geoms[index], `${at}[${index + 1}]`, level + 1, state, shapes);",
       "equivalent": null
     },
     {
@@ -644,8 +644,8 @@
       "id": "gr-81",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "    readPosition(coordinates, at, flat, state);\n    shapes.push({ kind: \"point\", rings: [flat] });",
-      "replacement": "    readPosition(coordinates, at, flat, state);\n    shapes.push({ kind: \"line\", rings: [flat] });",
+      "original": "    shapes.push({ kind: \"point\", rings: [flat] });\n  } else if (type === \"MultiPoint\") {",
+      "replacement": "    shapes.push({ kind: \"line\", rings: [flat] });\n  } else if (type === \"MultiPoint\") {",
       "equivalent": null
     },
     {
@@ -660,16 +660,16 @@
       "id": "gr-83",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "      readPosition(item, `${at}[${index}]`, flat, state);\n      shapes.push({ kind: \"point\", rings: [flat] });",
-      "replacement": "      readPosition(item, `${at}[${index}]`, flat, state);\n      shapes.push({ kind: \"line\", rings: [flat] });",
+      "original": "      shapes.push({ kind: \"point\", rings: [flat] });",
+      "replacement": "      shapes.push({ kind: \"line\", rings: [flat] });",
       "equivalent": null
     },
     {
       "id": "gr-84",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "      readPosition(item, `${at}[${index}]`, flat, state);",
-      "replacement": "      readPosition(item, `${at}[${index + 1}]`, flat, state);",
+      "original": "      readPosition(items[index], at, index, flat, 0, state);",
+      "replacement": "      readPosition(items[index], at, index + 1, flat, 0, state);",
       "equivalent": null
     },
     {
@@ -684,8 +684,8 @@
       "id": "gr-86",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "  } else if (type === \"MultiLineString\") {\n    list(coordinates, at).forEach((item, index) => shapes.push(readLineShape(item, `${at}[${index}]`, state)));",
-      "replacement": "  } else if (type === \"MultiLineString\") {\n    list(coordinates, at).forEach((item, index) => shapes.push(readLineShape(item, `${at}[${index + 1}]`, state)));",
+      "original": "    for (let index = 0; index < items.length; index += 1) shapes.push(readLineShape(items[index], `${at}[${index}]`, state));",
+      "replacement": "    for (let index = 0; index < items.length; index += 1) shapes.push(readLineShape(items[index], `${at}[${index + 1}]`, state));",
       "equivalent": null
     },
     {
@@ -700,8 +700,8 @@
       "id": "gr-88",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "list(coordinates, at).forEach((item, index) => readPolygonShape(item, `${at}[${index}]`, state, shapes));",
-      "replacement": "list(coordinates, at).forEach((item, index) => readPolygonShape(item, `${at}[${index + 1}]`, state, shapes));",
+      "original": "    for (let index = 0; index < items.length; index += 1) readPolygonShape(items[index], `${at}[${index}]`, state, shapes);",
+      "replacement": "    for (let index = 0; index < items.length; index += 1) readPolygonShape(items[index], `${at}[${index + 1}]`, state, shapes);",
       "equivalent": null
     },
     {
@@ -716,16 +716,16 @@
       "id": "gr-90",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "if (properties !== null && !isRecord(properties)) throw",
-      "replacement": "if (properties !== null && isRecord(properties)) throw",
+      "original": "    if (!isRecord(properties)) throw fault(\"E_INPUT\", member(path, \"properties\"), \"the member must be an object or null\");",
+      "replacement": "    if (isRecord(properties)) throw fault(\"E_INPUT\", member(path, \"properties\"), \"the member must be an object or null\");",
       "equivalent": null
     },
     {
       "id": "gr-91",
       "file": "src/geojson/reader.ts",
       "test": "test/unit/geojson-reader.test.ts",
-      "original": "some((name) => name.length > MAX_PROPERTY_NAME_CHARS)",
-      "replacement": "some((name) => name.length >= MAX_PROPERTY_NAME_CHARS)",
+      "original": "      if (Object.hasOwn(properties, name) && name.length > MAX_PROPERTY_NAME_CHARS) {",
+      "replacement": "      if (Object.hasOwn(properties, name) && name.length >= MAX_PROPERTY_NAME_CHARS) {",
       "equivalent": null
     },
     {

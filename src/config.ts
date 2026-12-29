@@ -1,5 +1,4 @@
 import { homedir as osHomedir } from "node:os";
-import { readFileSync, statSync } from "node:fs";
 import { readFile as fsReadFile } from "node:fs/promises";
 import path from "node:path";
 import { RenderError } from "./errors.ts";
@@ -278,15 +277,6 @@ const KNOWN_CONFIG_KEYS: ReadonlySet<string> = new Set(ENV_KEY_LIST);
 const EMPTY_FILE_CONFIG: Readonly<Partial<Record<ConfigKey, unknown>>> = Object.freeze({});
 const DEFAULT_READ_FILE: ConfigDeps["readFile"] = (p) => fsReadFile(p, "utf8");
 
-interface CachedConfigFile {
-  readonly path: string;
-  readonly mtimeMs: number;
-  readonly size: number;
-  readonly parsed: Partial<Record<ConfigKey, unknown>>;
-}
-
-let cachedConfigFile: CachedConfigFile | undefined;
-
 function parseConfigJson(text: string, filePath: string): Partial<Record<ConfigKey, unknown>> {
   let parsed: unknown;
   try {
@@ -309,27 +299,6 @@ async function readConfigFile(
   explicit: boolean,
   d: ConfigDeps,
 ): Promise<Partial<Record<ConfigKey, unknown>>> {
-  if (d.readFile === DEFAULT_READ_FILE) {
-    try {
-      const st = statSync(filePath);
-      if (
-        cachedConfigFile !== undefined &&
-        cachedConfigFile.path === filePath &&
-        cachedConfigFile.mtimeMs === st.mtimeMs &&
-        cachedConfigFile.size === st.size
-      ) {
-        return cachedConfigFile.parsed;
-      }
-      const parsed = parseConfigJson(readFileSync(filePath, "utf8"), filePath);
-      cachedConfigFile = { path: filePath, mtimeMs: st.mtimeMs, size: st.size, parsed };
-      return parsed;
-    } catch (err) {
-      if (err instanceof RenderError) throw err;
-      const code = (err as NodeJS.ErrnoException).code;
-      if (code === "ENOENT" && !explicit) return EMPTY_FILE_CONFIG;
-      throw new RenderError("E_CONFIG", `cannot read config file ${filePath}: ${(err as Error).message}`);
-    }
-  }
   let text: string;
   try {
     text = await d.readFile(filePath);

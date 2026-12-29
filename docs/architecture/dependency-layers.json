@@ -106,13 +106,6 @@
             ]
           },
           {
-            "module": "fs",
-            "imports": [
-              "readFileSync",
-              "statSync"
-            ]
-          },
-          {
             "module": "fs/promises",
             "imports": [
               "readFile"
@@ -17073,6 +17066,7 @@
         "workspaceDependencies": [],
         "exports": [
           "crc32",
+          "crc32Fallback",
           "writeStoredZip"
         ],
         "interfaces": [
@@ -17080,6 +17074,7 @@
         ],
         "functions": [
           "crc32",
+          "crc32Fallback",
           "writeStoredZip"
         ]
       }

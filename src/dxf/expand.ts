@@ -196,8 +196,7 @@ function expand(drawing: DxfDrawing, layers?: ReadonlySet<string>): Expansion {
     const d = matrix[3];
     const e = matrix[4];
     const f = matrix[5];
-    for (let idx = 0; idx < entities.length; idx += 1) {
-      const entity = entities[idx]!;
+    for (const entity of entities) {
       const layerName = entity.layer === "0" && insertLayer !== undefined ? insertLayer : entity.layer;
       const layerRec = drawing.layers.get(layerName);
       const colour = entity.colour === 0 ? insertColour : entity.colour === BY_LAYER ? (layerRec?.colour ?? 7) : entity.colour;

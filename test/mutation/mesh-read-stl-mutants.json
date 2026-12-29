@@ -180,8 +180,8 @@
       "id": "rs-23",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "      if (!Number.isFinite(value)) {\n        throw new RenderError(\"E_INPUT\", `facet",
-      "replacement": "      if (Number.isNaN(value)) {\n        throw new RenderError(\"E_INPUT\", `facet",
+      "original": "        if (!Number.isFinite(value)) {",
+      "replacement": "        if (Number.isNaN(value)) {",
       "equivalent": null
     },
     {
@@ -196,8 +196,8 @@
       "id": "rs-25",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "positions[facet * 9 + k] = value;",
-      "replacement": "positions[facet * 9 + 8 - k] = value;",
+      "original": "    positions[p] = v0;\n    positions[p + 1] = v1;",
+      "replacement": "    positions[p] = v1; positions[p + 1] = v0;",
       "equivalent": null
     },
     {
@@ -220,7 +220,7 @@
       "id": "rs-28",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "    if (bytes[scan.at] === LF) scan.line++;\n",
+      "original": "      if (b === LF) line++;",
       "replacement": "",
       "equivalent": null
     },
@@ -228,7 +228,7 @@
       "id": "rs-29",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "  scan.wordLine = scan.line;\n",
+      "original": "  scan.wordLine = line;",
       "replacement": "",
       "equivalent": null
     },
@@ -236,72 +236,72 @@
       "id": "rs-30",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "if (word.toLowerCase() !== expected) throw",
-      "replacement": "if (word !== expected) throw",
+      "original": "  if (!matchesWord(scan.bytes, scan.wordStart, scan.wordEnd, expected)) {",
+      "replacement": "  if (sliceAscii(scan.bytes, scan.wordStart, scan.wordEnd) !== expected) {",
       "equivalent": null
     },
     {
       "id": "rs-31",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "const NUMBER = /^[+-]?",
-      "replacement": "const NUMBER = /[+-]?",
+      "original": "  let b = bytes[i]!;",
+      "replacement": "  while (i < end && bytes[i] === 45) i++; let b = bytes[i]!;",
       "equivalent": null
     },
     {
       "id": "rs-32",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "original": "    if (b !== 0x65 && b !== 0x45) return NaN;",
+      "replacement": "    if (b !== 0x65 && b !== 0x45) return Number.parseFloat(new TextDecoder().decode(bytes.subarray(start, end)));",
       "equivalent": null
     },
     {
       "id": "rs-33",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "const NUMBER = /^[+-]?",
-      "replacement": "const NUMBER = /^-?",
+      "original": "    i++;\n  } else if (b === 0x2b) {",
+      "replacement": "    i++;\n  } else if (false) {",
       "equivalent": null
     },
     {
       "id": "rs-34",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "(?:\\d+(?:\\.\\d*)?|",
-      "replacement": "(?:\\d+(?:\\.\\d+)?|",
+      "original": "  }\n\n  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    b = bytes[i]!;",
+      "replacement": "    if (fracDigits === 0) return NaN; }\n\n  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    b = bytes[i]!;",
       "equivalent": null
     },
     {
       "id": "rs-35",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "(?:\\.\\d*)?|\\.\\d+)",
-      "replacement": "(?:\\.\\d*)?)",
+      "original": "  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    b = bytes[i]!;",
+      "replacement": "  if (intDigits === 0 ) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    b = bytes[i]!;",
       "equivalent": null
     },
     {
       "id": "rs-36",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:e[+-]?\\d+)?$/;",
+      "original": "    if (b !== 0x65 && b !== 0x45) return NaN;",
+      "replacement": "    if (b !== 0x65 ) return NaN;",
       "equivalent": null
     },
     {
       "id": "rs-37",
-      "file": "src/mesh/read-stl.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[eE]-?\\d+)?$/;",
+      "original": "      } else if (b === 0x2b) {",
+      "replacement": "      } else if (false) {",
       "equivalent": null
     },
     {
       "id": "rs-38",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "const value = NUMBER.test(word) ? Number(word) : NaN;",
-      "replacement": "const value = Number(word);",
+      "original": "  const value = parseAsciiFloat(scan.bytes, scan.wordStart, scan.wordEnd);",
+      "replacement": "  const value = Number(sliceAscii(scan.bytes, scan.wordStart, scan.wordEnd));",
       "equivalent": null
     },
     {
@@ -340,8 +340,8 @@
       "id": "rs-43",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "if (word.toLowerCase() !== \"solid\") throw",
-      "replacement": "if (word !== \"solid\") throw",
+      "original": "    if (!matchesWord(bytes, scan.wordStart, scan.wordEnd, \"solid\")) {",
+      "replacement": "    if (sliceAscii(bytes, scan.wordStart, scan.wordEnd) !== \"solid\") {",
       "equivalent": null
     },
     {
@@ -364,24 +364,24 @@
       "id": "rs-46",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "for (let k = 0; k < 3; k++) numberWord(scan);",
-      "replacement": "for (let k = 0; k < 2; k++) numberWord(scan);",
+      "original": "      numberWord(scan);\n      numberWord(scan);",
+      "replacement": "      numberWord(scan);\n",
       "equivalent": null
     },
     {
       "id": "rs-47",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "positions[facets * 9 + vertex * 3 + k] = numberWord(scan);",
-      "replacement": "positions[facets * 9 + vertex * 3 + 2 - k] = numberWord(scan);",
+      "original": "      positions[base] = numberWord(scan);\n      positions[base + 1] = numberWord(scan);",
+      "replacement": "      positions[base + 1] = numberWord(scan); positions[base] = numberWord(scan);",
       "equivalent": null
     },
     {
       "id": "rs-48",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "for (let vertex = 0; vertex < 3; vertex++) {",
-      "replacement": "for (let vertex = 0; vertex < 4; vertex++) {",
+      "original": "      positions[base + 8] = numberWord(scan);",
+      "replacement": "      positions[base + 8] = numberWord(scan); keyWord(scan, \"vertex\");",
       "equivalent": null
     },
     {
@@ -444,8 +444,8 @@
       "id": "rs-56",
       "file": "src/mesh/read-stl.ts",
       "test": "test/unit/mesh-read-stl.test.ts",
-      "original": "if (word === undefined) throw inputError(scan.line, `the stl file ends where ${expected} must be`);",
-      "replacement": "if (word === undefined) throw inputError(scan.wordLine, `the stl file ends where ${expected} must be`);",
+      "original": "  if (!nextWordSpan(scan)) throw inputError(scan.line, `the stl file ends where ${expected} must be`);",
+      "replacement": "  if (!nextWordSpan(scan)) throw inputError(scan.wordLine, `the stl file ends where ${expected} must be`);",
       "equivalent": null
     }
   ]

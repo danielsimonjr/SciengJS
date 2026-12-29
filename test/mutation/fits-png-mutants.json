@@ -4,8 +4,8 @@
       "id": "fp-1",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "[0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];",
-      "replacement": "[0x89, 0x50, 0x4e, 0x47, 0x0a, 0x0d, 0x1a, 0x0a];",
+      "original": "const SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);",
+      "replacement": "const SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0a, 0x0d, 0x1a, 0x0a]);",
       "equivalent": null
     },
     {
@@ -26,55 +26,55 @@
     },
     {
       "id": "fp-4",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "for (let n = 0; n < 256; n++) {",
-      "replacement": "for (let n = 0; n < 255; n++) {",
+      "original": "const t3 = new Uint32Array(256);\n  for (let n = 0; n < 256; n++) {",
+      "replacement": "const t3 = new Uint32Array(256);\n  for (let n = 0; n < 255; n++) {",
       "equivalent": null
     },
     {
       "id": "fp-5",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "for (let k = 0; k < 8; k++)",
-      "replacement": "for (let k = 0; k < 7; k++)",
+      "original": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "for (let k = 0; k < 7; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
       "equivalent": null
     },
     {
       "id": "fp-6",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
-      "replacement": "c = c & 1 ? 0xedb88321 ^ (c >>> 1) : c >>> 1;",
+      "original": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88321 ^ (c >>> 1) : c >>> 1;",
       "equivalent": null
     },
     {
       "id": "fp-7",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
-      "replacement": "c = c & 1 ? 0xedb88320 ^ (c >> 1) : c >>> 1;",
+      "original": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >> 1) : c >>> 1;",
       "equivalent": null
     },
     {
       "id": "fp-8",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
-      "replacement": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >> 1;",
+      "original": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >> 1;",
       "equivalent": null
     },
     {
       "id": "fp-9",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
-      "replacement": "c = c & 1 ? c >>> 1 : 0xedb88320 ^ (c >>> 1);",
+      "original": "for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;",
+      "replacement": "for (let k = 0; k < 8; k++) c = c & 1 ? c >>> 1 : 0xedb88320 ^ (c >>> 1);",
       "equivalent": null
     },
     {
       "id": "fp-10",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
       "original": "let crc = 0xffffffff;",
       "replacement": "let crc = 0;",
@@ -82,39 +82,39 @@
     },
     {
       "id": "fp-11",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
-      "replacement": "CRC_TABLE[(crc ^ bytes[i]!) & 0x7f]! ^ (crc >>> 8);",
+      "original": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0x7f]! ^ (crc >>> 8);",
       "equivalent": null
     },
     {
       "id": "fp-12",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
-      "replacement": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >> 8);",
+      "original": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >> 8);",
       "equivalent": null
     },
     {
       "id": "fp-13",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
-      "replacement": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 7);",
+      "original": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 7);",
       "equivalent": null
     },
     {
       "id": "fp-14",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "CRC_TABLE[(crc ^ bytes[i]!) & 0xff]! ^ (crc >>> 8);",
-      "replacement": "CRC_TABLE[bytes[i]! & 0xff]! ^ (crc >>> 8);",
+      "original": "for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);",
+      "replacement": "for (; i < len; i++) crc = t0[(data[i]!) & 0xff]! ^ (crc >>> 8);",
       "equivalent": null
     },
     {
       "id": "fp-15",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
       "original": "return (crc ^ 0xffffffff) >>> 0;",
       "replacement": "return crc ^ 0xffffffff;",
@@ -122,7 +122,7 @@
     },
     {
       "id": "fp-16",
-      "file": "src/fits/png.ts",
+      "file": "src/mesh/zip.ts",
       "test": "test/unit/fits-png.test.ts",
       "original": "return (crc ^ 0xffffffff) >>> 0;",
       "replacement": "return crc >>> 0;",
@@ -132,16 +132,16 @@
       "id": "fp-17",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(offset, data.byteLength);",
-      "replacement": "view.setUint32(offset, data.byteLength + 1);",
+      "original": "writeUint32BE(out, offset, data.byteLength);",
+      "replacement": "writeUint32BE(out, offset, data.byteLength + 1);",
       "equivalent": null
     },
     {
       "id": "fp-18",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(offset, data.byteLength);",
-      "replacement": "view.setUint32(offset, data.byteLength, true);",
+      "original": "writeUint32BE(out, offset, data.byteLength);",
+      "replacement": "new DataView(out.buffer).setUint32(offset, data.byteLength, true);",
       "equivalent": null
     },
     {
@@ -164,24 +164,24 @@
       "id": "fp-21",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(end, crc32(out.subarray(offset + 4, end)));",
-      "replacement": "view.setUint32(end, crc32(out.subarray(offset + 8, end)));",
+      "original": "writeUint32BE(out, end, computeCrc32(out.subarray(offset + 4, end)));",
+      "replacement": "writeUint32BE(out, end, computeCrc32(out.subarray(offset + 8, end)));",
       "equivalent": null
     },
     {
       "id": "fp-22",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(end, crc32(out.subarray(offset + 4, end)));",
-      "replacement": "view.setUint32(end, crc32(out.subarray(offset, end)));",
+      "original": "writeUint32BE(out, end, computeCrc32(out.subarray(offset + 4, end)));",
+      "replacement": "writeUint32BE(out, end, computeCrc32(out.subarray(offset, end)));",
       "equivalent": null
     },
     {
       "id": "fp-23",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(end, crc32(out.subarray(offset + 4, end)));",
-      "replacement": "view.setUint32(end, crc32(out.subarray(offset + 4, end)), true);",
+      "original": "writeUint32BE(out, end, computeCrc32(out.subarray(offset + 4, end)));",
+      "replacement": "new DataView(out.buffer).setUint32(end, computeCrc32(out.subarray(offset + 4, end)), true);",
       "equivalent": null
     },
     {
@@ -260,24 +260,24 @@
       "id": "fp-33",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);",
-      "replacement": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1));",
+      "original": "for (let y = 0, srcAt = 0, dstAt = 1; y < height; y++, srcAt += width, dstAt += rowStride) {",
+      "replacement": "for (let y = 0, srcAt = 0, dstAt = 0; y < height; y++, srcAt += width, dstAt += rowStride) {",
       "equivalent": null
     },
     {
       "id": "fp-34",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);",
-      "replacement": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * width + 1);",
+      "original": "const rowStride = width + 1;",
+      "replacement": "const rowStride = width;",
       "equivalent": null
     },
     {
       "id": "fp-35",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "rows.set(pixels.subarray(y * width, (y + 1) * width), y * (width + 1) + 1);",
-      "replacement": "rows.set(pixels.subarray(0, width), y * (width + 1) + 1);",
+      "original": "src.copy(rows, dstAt, srcAt, srcAt + width);",
+      "replacement": "src.copy(rows, dstAt, 0, width);",
       "equivalent": null
     },
     {
@@ -292,24 +292,24 @@
       "id": "fp-37",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(0, width);",
-      "replacement": "view.setUint32(0, height);",
+      "original": "writeUint32BE(header, 0, width);",
+      "replacement": "writeUint32BE(header, 0, height);",
       "equivalent": null
     },
     {
       "id": "fp-38",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(4, height);",
-      "replacement": "view.setUint32(4, width);",
+      "original": "writeUint32BE(header, 4, height);",
+      "replacement": "writeUint32BE(header, 4, width);",
       "equivalent": null
     },
     {
       "id": "fp-39",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "view.setUint32(0, width);",
-      "replacement": "view.setUint16(2, width);",
+      "original": "writeUint32BE(header, 0, width);",
+      "replacement": "writeUint32BE(header, 0, width & 0xffff);",
       "equivalent": null
     },
     {
@@ -364,8 +364,8 @@
       "id": "fp-46",
       "file": "src/fits/png.ts",
       "test": "test/unit/fits-png.test.ts",
-      "original": "writeChunk(out, at, \"IEND\", new Uint8Array(0));",
-      "replacement": "writeChunk(out, at, \"IENd\", new Uint8Array(0));",
+      "original": "const IEND_CHUNK = new Uint8Array([0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]);",
+      "replacement": "const IEND_CHUNK = new Uint8Array([0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x64, 0xae, 0x42, 0x60, 0x82]);",
       "equivalent": null
     }
   ]

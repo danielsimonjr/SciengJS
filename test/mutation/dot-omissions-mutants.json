@@ -4,64 +4,64 @@
       "id": "dot-omit-1",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": "name.startsWith(\"_\")",
-      "replacement": "name.includes(\"_\")",
+      "original": "keyName.charCodeAt(0) === 95",
+      "replacement": "keyName.includes(\"_\")",
       "equivalent": null
     },
     {
       "id": "dot-omit-2",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": " && tokens[i + 1]?.kind === \"char\"",
-      "replacement": "",
+      "original": "const eqPos = skipAllTrivia(source, pos);\n      if (eqPos < len && source.charCodeAt(eqPos) === 61 /* = */) {",
+      "replacement": "const eqPos = skipAllTrivia(source, pos);\n      if (eqPos < len && source.charCodeAt(eqPos) === 34 /* = */) {",
       "equivalent": null
     },
     {
       "id": "dot-omit-3",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": " && tokens[i + 1].text === \"=\"",
-      "replacement": "",
+      "original": "const eqPos = skipAllTrivia(source, pos);\n      if (eqPos < len && source.charCodeAt(eqPos) === 61 /* = */) {",
+      "replacement": "const eqPos = skipAllTrivia(source, pos);\n      if (eqPos < len && true /* = */) {",
       "equivalent": null
     },
     {
       "id": "dot-omit-4",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": "omitted(name, lines.at(key.start));",
-      "replacement": "omitted(name, lines.at(key.end));",
+      "original": "omitted!(keyName, lineAt(start));",
+      "replacement": "omitted!(keyName, lineAt(i));",
       "equivalent": null
     },
     {
       "id": "dot-omit-5",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": "const name = key.name ?? key.text;",
-      "replacement": "const name = key.text;",
+      "original": "keyName = joined.name ?? joined.text;",
+      "replacement": "keyName = joined.text;",
       "equivalent": null
     },
     {
       "id": "dot-omit-6",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": "tokenize(source, omitted !== undefined)",
-      "replacement": "tokenize(source, false)",
+      "original": "const keepNames = omitted !== undefined;",
+      "replacement": "const keepNames = false;",
       "equivalent": null
     },
     {
       "id": "dot-omit-7",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": "if (prior.name !== undefined || token.name !== undefined)",
-      "replacement": "if (prior.name !== undefined)",
+      "original": "if (name !== undefined || seg.name !== undefined) {",
+      "replacement": "if (name !== undefined) {",
       "equivalent": null
     },
     {
       "id": "dot-omit-8",
       "file": "src/graph/image.ts",
       "test": "test/unit/dot-omissions.test.ts",
-      "original": "if (prior.name !== undefined || token.name !== undefined)",
-      "replacement": "if (token.name !== undefined)",
+      "original": "if (name !== undefined || seg.name !== undefined) {",
+      "replacement": "if (seg.name !== undefined) {",
       "equivalent": null
     },
     {

@@ -283,3 +283,7 @@ describe("constructs that Graphviz reads as deep record fields or deep elements 
     expect(await resolved(checkDot(`digraph { a [label="${half}"]; b [label=<${half}>] }`))).toEqual([]);
   });
 });
+
+test("a brace immediately after a closing quote contributes to the depth", () => {
+  expect(() => scanDotNesting('"graph"' + "{".repeat(BOUND + 2))).toThrow(LIMIT);
+});

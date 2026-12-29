@@ -14,6 +14,7 @@ import { readModel } from "../../src/model/reader.ts";
 import { cellVectors } from "../../src/molecule/cell.ts";
 import { readCif } from "../../src/molecule/read-cif.ts";
 import { magnitudeOf, toDb, toPhase } from "../../src/plot/touchstone.ts";
+import { STRETCH_WASM_MIN_PIXELS, stretchGreyPixels, stretchGreyPixelsJs } from "../../src/wasm/kernels.ts";
 import { drawEdges } from "../../src/wavedrom/overlay.ts";
 
 function rotation(): number[] {
@@ -63,6 +64,15 @@ function waveCorners(): number[] {
   return Array.from(out.join("").matchAll(/points="([^"]+)"/g), match => match[1].split(/[ ,]/).map(Number)).flat();
 }
 
+function kernelPixels(): number[] {
+  const size = STRETCH_WASM_MIN_PIXELS;
+  const values = Float64Array.from({ length: size }, (_, i) => i / (size - 1));
+  return STRETCHES.flatMap(kind => [
+    ...stretchGreyPixelsJs(values, size, 1, 0, 1, kind),
+    ...stretchGreyPixels(values, size, 1, 0, 1, kind),
+  ]);
+}
+
 export function samples(): Record<string, { values: number[]; scale: number }> {
   const arrow = arrowHead([{ x: 0, y: 0 }, { x: 31, y: 47 }])!;
   const arc = bulgeArc(0, 0, 7, 9, 0.37);
@@ -78,6 +88,7 @@ export function samples(): Record<string, { values: number[]; scale: number }> {
     model: { scale: 1, values: rotation() },
     molecule: { scale: 8, values: crystalValues() },
     plot: { scale: 1, values: [magnitudeOf("DB", -1, 0), toDb("RI", 0.37, 1)!, toPhase("RI", 0.37, 1)] },
+    wasm: { scale: 255, values: kernelPixels() },
     wavedrom: { scale: 47, values: waveCorners() },
   };
 }

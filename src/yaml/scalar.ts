@@ -123,10 +123,10 @@ export class YamlLine {
         return text.slice(at, close);
       }
     } else {
-      const slash = text.indexOf("\\", at);
-      if (slash < 0 || slash > close) {
+      const content = text.slice(at, close);
+      if (!content.includes("\\")) {
         this.at = close + 1;
-        return text.slice(at, close);
+        return content;
       }
     }
     // General path with escapes or doubled single quotes.

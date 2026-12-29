@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 1230,
     "totalModules": 3,
-    "totalExports": 3588
+    "totalExports": 3589
   },
   "modules": {
     "src": {
@@ -3061,7 +3061,6 @@
       "src/config.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
-          "node:fs",
           "node:fs/promises",
           "node:os",
           "node:path"
@@ -14086,6 +14085,7 @@
         "internalDependencies": [],
         "exports": [
           "crc32",
+          "crc32Fallback",
           "ZipEntry",
           "writeStoredZip"
         ]
@@ -32408,6 +32408,15 @@
             "typeOnly": false
           },
           {
+            "file": "src/wasm/kernels.ts",
+            "imports": [
+              "STRETCH_WASM_MIN_PIXELS",
+              "stretchGreyPixels",
+              "stretchGreyPixelsJs"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/wavedrom/overlay.ts",
             "imports": [
               "drawEdges"
@@ -36134,7 +36143,11 @@
         "externalDependencies": [
           "bun:test"
         ],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          "node:fs",
+          "node:os",
+          "node:path"
+        ],
         "internalDependencies": [
           {
             "file": "src/config.ts",
@@ -37580,6 +37593,13 @@
             "imports": [
               "crc32",
               "writeGreyPng"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/zip.ts",
+            "imports": [
+              "crc32Fallback"
             ],
             "typeOnly": false
           },
@@ -51670,8 +51690,8 @@
     "totalTypeScriptFiles": 1230,
     "totalSourceFiles": 1230,
     "totalModules": 3,
-    "totalLinesOfCode": 181065,
-    "totalExports": 3588,
+    "totalLinesOfCode": 181113,
+    "totalExports": 3589,
     "entryRoots": 452,
     "reachableFiles": 453,
     "dormantFiles": 20,
@@ -51689,7 +51709,7 @@
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 22,
     "totalInterfaces": 559,
-    "totalFunctions": 1353,
+    "totalFunctions": 1354,
     "totalTypeGuards": 34,
     "totalEnums": 0,
     "totalConstants": 565,

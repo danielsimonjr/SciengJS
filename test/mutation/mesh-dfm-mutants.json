@@ -12,24 +12,24 @@
    "id": "dfm-2",
    "file": "src/mesh/dfm.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "nz / length < limit",
-   "replacement": "nz / length <= -limit",
+   "original": "  const limit = -Math.sin((overhang * Math.PI) / 180);",
+   "replacement": "  const limit = Math.sin((overhang * Math.PI) / 180);",
    "equivalent": null
   },
   {
    "id": "dfm-3",
    "file": "src/mesh/dfm.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "positions[a + 2]! <= bed && positions[b + 2]! <= bed && positions[c + 2]! <= bed",
-   "replacement": "positions[a + 2]! <= bed || positions[b + 2]! <= bed || positions[c + 2]! <= bed",
+   "original": "    if (az <= bed && bz <= bed && cz <= bed) continue;",
+   "replacement": "    if (az <= bed || bz <= bed || cz <= bed) continue;",
    "equivalent": null
   },
   {
    "id": "dfm-4",
    "file": "src/mesh/dfm.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "total += length / 2",
-   "replacement": "total += length",
+   "original": "        if (nzUnit < limit - tol) total += length * 0.5;",
+   "replacement": "        if (nzUnit < limit - tol) total += length ;",
    "equivalent": null
   },
   {
@@ -428,8 +428,8 @@
    "id": "plane-frame-alignment",
    "file": "src/mesh/wall-clearance.ts",
    "test": "test/unit/mesh-dfm.test.ts",
-   "original": "<= NORMAL_TOLERANCE;",
-   "replacement": ">= NORMAL_TOLERANCE;",
+   "original": "      if (ex * ex + ey * ey + ez * ez <= NORMAL_TOLERANCE_SQ) {",
+   "replacement": "      if (ex * ex + ey * ey + ez * ez >= NORMAL_TOLERANCE_SQ) {",
    "equivalent": null
   },
   {

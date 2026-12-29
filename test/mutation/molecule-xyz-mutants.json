@@ -4,8 +4,8 @@
       "id": "mx-1",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const COUNT = /^\\d+$/;",
-      "replacement": "const COUNT = /^\\d+/;",
+      "original": "    if (c < 48 || c > 57) return false;",
+      "replacement": "    if (c < 48 || c > 57) return i > 0;",
       "equivalent": null
     },
     {
@@ -44,8 +44,8 @@
       "id": "mx-6",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "if (!COUNT.test(countText)) throw",
-      "replacement": "if (COUNT.test(countText)) throw",
+      "original": "  if (!isDigits(countText)) throw inputError(1, `the atom count \"${countText}\" is not an integer`);",
+      "replacement": "  if (isDigits(countText)) throw inputError(1, `the atom count \"${countText}\" is not an integer`);",
       "equivalent": null
     },
     {
@@ -92,16 +92,16 @@
       "id": "mx-12",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "while (atoms.length < count) {",
-      "replacement": "while (atoms.length <= count) {",
+      "original": "  while (filled < count) {",
+      "replacement": "  while (filled <= count) {",
       "equivalent": null
     },
     {
       "id": "mx-13",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "while (atoms.length < count) {",
-      "replacement": "while (atoms.length < count - 1) {",
+      "original": "  while (filled < count) {",
+      "replacement": "  while (filled < count - 1) {",
       "equivalent": null
     },
     {
@@ -124,56 +124,56 @@
       "id": "mx-16",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "if (text === undefined || text.trim() === \"\") {",
-      "replacement": "if (text === undefined) {",
+      "original": "    if (p >= len) {\n      throw inputError(line, `the atom count is ${count}, but the source has ${filled} atom lines`);\n    }",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mx-17",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "if (fields.length < 4) throw",
-      "replacement": "if (fields.length < 3) throw",
+      "original": "    if (f3.length === 0) throw inputError(line, \"an atom line needs an element and the x, y and z values\");",
+      "replacement": "    if (f2.length === 0) throw inputError(line, \"an atom line needs an element and the x, y and z values\");",
       "equivalent": null
     },
     {
       "id": "mx-18",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "if (fields.length < 4) throw",
-      "replacement": "if (fields.length !== 4) throw",
+      "original": "    if (f3.length === 0) throw inputError(line, \"an atom line needs an element and the x, y and z values\");",
+      "replacement": "    if (f3.length === 0 || p !== len) throw inputError(line, \"an atom line needs an element and the x, y and z values\");",
       "equivalent": null
     },
     {
       "id": "mx-19",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const fields = text.trim().split(/\\s+/);",
-      "replacement": "const fields = text.trim().split(\" \");",
+      "original": "  return c === 32 || (c >= 9 && c <= 13) || (c >= 0xa0 && /\\s/.test(String.fromCharCode(c)));",
+      "replacement": "  return c === 32  || (c >= 0xa0 && /\\s/.test(String.fromCharCode(c)));",
       "equivalent": null
     },
     {
       "id": "mx-20",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const fields = text.trim().split(/\\s+/);",
-      "replacement": "const fields = text.split(/\\s+/);",
+      "original": "    let p = 0;\n    while (p < len && isSpaceCode(text.charCodeAt(p))) p++;",
+      "replacement": "    let p = 0;\n",
       "equivalent": null
     },
     {
       "id": "mx-21",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "readCoordinate(fields[i + 1]!, axis, line)",
-      "replacement": "readCoordinate(fields[i]!, axis, line)",
+      "original": "    const x = readCoordinate(f1, \"x\", line);",
+      "replacement": "    const x = readCoordinate(f0, \"x\", line);",
       "equivalent": null
     },
     {
       "id": "mx-22",
       "file": "src/molecule/read-xyz.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const AXES = [\"x\", \"y\", \"z\"] as const;",
-      "replacement": "const AXES = [\"x\", \"z\", \"y\"] as const;",
+      "original": "    const y = readCoordinate(f2, \"y\", line);",
+      "replacement": "    const y = readCoordinate(f2, \"z\", line);",
       "equivalent": null
     },
     {
@@ -284,33 +284,33 @@
       "id": "mx-36",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const DECIMAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "const DECIMAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?/;",
+      "original": "    if (c !== 101 /* e */ && c !== 69 /* E */) return undefined;",
+      "replacement": "    if (c !== 101 /* e */ && c !== 69 /* E */) return Number.parseFloat(text);",
       "equivalent": null
     },
     {
       "id": "mx-37",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const DECIMAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "const DECIMAL = /[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/;",
+      "original": "  let c = text.charCodeAt(i);",
+      "replacement": "  while (i < len && text.charCodeAt(i) <= 32) i++; let c = text.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "mx-38",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const DECIMAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "const DECIMAL = /^[+-]?(?:\\d*(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/;",
+      "original": "  if (len === 0) return undefined;",
+      "replacement": "  if (len === 0) return 0;",
       "equivalent": null
     },
     {
       "id": "mx-39",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const DECIMAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "const DECIMAL = /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eEdD][+-]?\\d+)?$/;",
-      "equivalent": "The function Number gives NaN for a text with the exponent letter d, and the check of a finite value then gives undefined, as for a text that the expression does not match."
+      "original": "    if (c !== 101 /* e */ && c !== 69 /* E */) return undefined;",
+      "replacement": "    if (c !== 101 /* e */ && c !== 69 /* E */ && c !== 68 && c !== 100) return undefined;",
+      "equivalent": "Number gives NaN for a decimal with exponent letter d. The check for a finite value rejects it as before."
     },
     {
       "id": "mx-40",
@@ -372,24 +372,24 @@
       "id": "mx-47",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const LETTERS = /^[A-Za-z]{1,3}$/;",
-      "replacement": "const LETTERS = /^[A-Za-z]{1,3}/;",
+      "original": "    if (!((c >= 65 && c <= 90) || (c >= 97 && c <= 122))) return undefined;",
+      "replacement": "    if (!((c >= 65 && c <= 90) || (c >= 97 && c <= 122))) return i > 0 ? normalizeSymbol(text) : undefined;",
       "equivalent": null
     },
     {
       "id": "mx-48",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "const LETTERS = /^[A-Za-z]{1,3}$/;",
-      "replacement": "const LETTERS = /^[A-Za-z]{1,2}$/;",
+      "original": "  if (len < 1 || len > 3) return undefined;",
+      "replacement": "  if (len < 1 || len > 2) return undefined;",
       "equivalent": null
     },
     {
       "id": "mx-49",
       "file": "src/molecule/model.ts",
       "test": "test/unit/molecule-xyz.test.ts",
-      "original": "return LETTERS.test(text) ? normalizeSymbol(text) : undefined;",
-      "replacement": "return LETTERS.test(text) ? text : undefined;",
+      "original": "  return normalizeSymbol(text);",
+      "replacement": "  return text;",
       "equivalent": null
     },
     {

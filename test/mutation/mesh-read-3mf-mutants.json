@@ -130,66 +130,66 @@
     },
     {
       "id": "mf-17",
-      "file": "src/mesh/threemf-model.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "const NUMBER = /^[+-]?(?:",
-      "replacement": "const NUMBER = /^(?:",
+      "original": "    i++;\n  } else if (c === 0x2b) {",
+      "replacement": "    i++;\n  } else if (false) {",
       "equivalent": null
     },
     {
       "id": "mf-18",
-      "file": "src/mesh/threemf-model.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
-      "replacement": "(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE]",
+      "original": "  }\n\n  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
+      "replacement": "    if (fracDigits === 0) return NaN; }\n\n  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "mf-19",
-      "file": "src/mesh/threemf-model.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
-      "replacement": "(?:\\d+(?:\\.\\d*)?)(?:[eE]",
+      "original": "  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
+      "replacement": "  if (intDigits === 0 ) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "mf-20",
-      "file": "src/mesh/threemf-model.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[e][+-]?\\d+)?$/;",
+      "original": "    if (c !== 0x65 && c !== 0x45) return NaN;",
+      "replacement": "    if (c !== 0x65 ) return NaN;",
       "equivalent": null
     },
     {
       "id": "mf-21",
-      "file": "src/mesh/threemf-model.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "original": "    if (c !== 0x65 && c !== 0x45) return NaN;",
+      "replacement": "    if (c !== 0x65 && c !== 0x45) return Number.parseFloat(src.slice(start, end));",
       "equivalent": null
     },
     {
       "id": "mf-22",
-      "file": "src/mesh/threemf-model.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "const NUMBER = /^[+-]?",
-      "replacement": "const NUMBER = /[+-]?",
+      "original": "  let c = src.charCodeAt(i);",
+      "replacement": "  while (i < end && src.charCodeAt(i) === 32) i++; let c = src.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "mf-23",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "const INDEX = /^\\d+$/;",
-      "replacement": "const INDEX = /^\\d+/;",
+      "original": "    if (d < 0 || d > 9) return -1;",
+      "replacement": "    if (d < 0 || d > 9) return i === 0 ? -1 : value;",
       "equivalent": null
     },
     {
       "id": "mf-24",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "const INDEX = /^\\d+$/;",
-      "replacement": "const INDEX = /\\d+$/;",
+      "original": "  for (let i = 0; i < len; i++) {",
+      "replacement": "  for (let i = text.startsWith(\"+\") ? 1 : 0; i < len; i++) {",
       "equivalent": null
     },
     {
@@ -316,24 +316,24 @@
       "id": "mf-40",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "    if (value === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute ${name}`);\n",
-      "replacement": "\n",
+      "original": "  const parseCoordValue = (element: XmlElement, name: string, value: string | undefined): number => {\n    if (value === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute ${name}`);",
+      "replacement": "  const parseCoordValue = (element: XmlElement, name: string, value: string | undefined): number => {\n",
       "equivalent": null
     },
     {
       "id": "mf-41",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "const number = INDEX.test(value) ? Number(value) : NaN;\n    if (!Number.isSafeInteger(number)) throw",
-      "replacement": "const number = INDEX.test(value) ? Number(value) : NaN;\n    if (!Number.isInteger(number)) throw",
+      "original": "  return Number.isSafeInteger(value) ? value : -1;",
+      "replacement": "  return Number.isInteger(value) ? value : -1;",
       "equivalent": null
     },
     {
       "id": "mf-42",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "    need(element, name);\n    return index(element, name)!;",
-      "replacement": "    return index(element, name)!;",
+      "original": "    const value = need(element, name);",
+      "replacement": "    const value = xmlAttribute(element, name) ?? \"\";",
       "equivalent": null
     },
     {
@@ -388,16 +388,16 @@
       "id": "mf-49",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "vertices[3 * vertexCount + 1] = coordinate(element, \"y\");",
-      "replacement": "vertices[3 * vertexCount + 1] = coordinate(element, \"x\");",
+      "original": "    vertices[v3 + 1] = parseCoordValue(element, \"y\", sy);",
+      "replacement": "    vertices[v3 + 1] = parseCoordValue(element, \"x\", sx);",
       "equivalent": null
     },
     {
       "id": "mf-50",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "vertices[3 * vertexCount + 2] = coordinate(element, \"z\");",
-      "replacement": "vertices[3 * vertexCount + 2] = coordinate(element, \"y\");",
+      "original": "    vertices[v3 + 2] = parseCoordValue(element, \"z\", sz);",
+      "replacement": "    vertices[v3 + 2] = parseCoordValue(element, \"y\", sy);",
       "equivalent": null
     },
     {
@@ -428,16 +428,16 @@
       "id": "mf-54",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "if (vertex >= vertexCount) throw",
-      "replacement": "if (vertex > vertexCount) throw",
+      "original": "    if (v3 >= vertexCount) throw fail(element.offset, `the triangle of the 3mf model names the vertex ${v3}; its mesh has ${vertexCount} vertices`);",
+      "replacement": "    if (v3 > vertexCount) throw fail(element.offset, `the triangle of the 3mf model names the vertex ${v3}; its mesh has ${vertexCount} vertices`);",
       "equivalent": null
     },
     {
       "id": "mf-55",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "indices[3 * triangleCount + k] = vertex;",
-      "replacement": "indices[3 * triangleCount] = vertex;",
+      "original": "    indices[t3 + 2] = v3;",
+      "replacement": "    indices[t3 ] = v3;",
       "equivalent": null
     },
     {
@@ -572,16 +572,16 @@
       "id": "mf-72",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);",
-      "replacement": "if (attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);",
+      "original": "      if (ns !== \"\" && ns !== XML_NAMESPACE) foreign.add(ns, true);",
+      "replacement": "      if (ns !== XML_NAMESPACE) foreign.add(ns, true);",
       "equivalent": null
     },
     {
       "id": "mf-73",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "if (attribute.namespace !== \"\" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);",
-      "replacement": "if (attribute.namespace !== \"\") foreign.add(attribute.namespace, true);",
+      "original": "      if (ns !== \"\" && ns !== XML_NAMESPACE) foreign.add(ns, true);",
+      "replacement": "      if (ns !== \"\" ) foreign.add(ns, true);",
       "equivalent": null
     },
     {
@@ -596,24 +596,24 @@
       "id": "mf-75",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "    noteAttributes(element);\n    switch",
-      "replacement": "    switch",
+      "original": "  noteAttributes(root);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mf-76",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "        if (!inCore(parent, \"vertices\")) return false;\n",
-      "replacement": "\n",
+      "original": "        if (!inCore(parent, \"vertices\")) {\n          noteAttributes(element);\n          return false;\n        }",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mf-77",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "        if (!inCore(parent, \"triangles\")) return false;\n",
-      "replacement": "\n",
+      "original": "        if (!inCore(parent, \"triangles\")) {\n          noteAttributes(element);\n          return false;\n        }",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -756,16 +756,16 @@
       "id": "mf-95",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "      case \"metadata\":\n      case \"metadatagroup\":\n        return true;",
-      "replacement": "      case \"metadata\":\n        return true;",
+      "original": "      case \"metadatagroup\":",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mf-96",
       "file": "src/mesh/threemf-model.ts",
       "test": "test/unit/mesh-3mf-model.test.ts",
-      "original": "      case \"metadata\":\n      case \"metadatagroup\":\n        return true;",
-      "replacement": "      case \"metadatagroup\":\n        return true;",
+      "original": "      case \"metadata\":",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -1604,64 +1604,64 @@
       "id": "mf-201",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "if (parent === undefined || options.take === undefined || !options.take(element, parent)) return;",
-      "replacement": "if (parent === undefined || options.take === undefined || options.take(element, parent)) return;",
+      "original": "        if (take(element, parent)) {",
+      "replacement": "        if (!take(element, parent)) {",
       "equivalent": null
     },
     {
       "id": "mf-202",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "    parent.children.pop();\n    elements -= 1;",
-      "replacement": "    elements -= 1;",
+      "original": "        if (take(element, parent)) {\n          parent.children.pop();",
+      "replacement": "        if (take(element, parent)) {\n",
       "equivalent": null
     },
     {
       "id": "mf-203",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "    parent.children.pop();\n    elements -= 1;",
-      "replacement": "    parent.children.pop();",
+      "original": "        if (take(element, parent)) {\n          parent.children.pop();\n          elements -= 1;",
+      "replacement": "        if (take(element, parent)) {\n          parent.children.pop();\n",
       "equivalent": null
     },
     {
       "id": "mf-204",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "    if (empty) closed(element);\n",
-      "replacement": "\n",
+      "original": "      if (take !== undefined && stackDepth > 0) {\n        const parent = stack[stackDepth - 1]!.element;\n        if (take(element, parent)) {\n          parent.children.pop();\n          elements -= 1;\n        }\n      }",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mf-205",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "    closed(open.element);\n",
-      "replacement": "\n",
+      "original": "          if (take !== undefined && stackDepth > 0) {\n            const parent = stack[stackDepth - 1]!.element;\n            if (take(el, parent)) {\n              parent.children.pop();\n              elements -= 1;\n            }\n          }",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mf-206",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "if (options.skipBlankText === true && skipSpace(at) >= to) return to;",
-      "replacement": "if (skipSpace(at) >= to) return to;",
+      "original": "        if (skipBlankText) {",
+      "replacement": "        if (true) {",
       "equivalent": null
     },
     {
       "id": "mf-207",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "if (options.skipBlankText === true && skipSpace(at) >= to) return to;",
-      "replacement": "if (options.skipBlankText === true && skipSpace(at) > to) return to;",
+      "original": "          if (k === end || source.charCodeAt(k) === LESS) {",
+      "replacement": "          if (k === end) {",
       "equivalent": null
     },
     {
       "id": "mf-208",
       "file": "src/xml/strict.ts",
       "test": "test/unit/xml-take.test.ts",
-      "original": "if (options.skipBlankText === true && skipSpace(at) >= to) return to;",
-      "replacement": "if (options.skipBlankText === true) return to;",
+      "original": "          const less = indexFrom(source, \"<\", k);\n          const to = less < 0 ? end : less;\n          addElementText(source, stack[stackDepth - 1]!, i, to, false, refNext);",
+      "replacement": "          const less = indexFrom(source, \"<\", k); const to = less < 0 ? end : less;",
       "equivalent": null
     },
     {

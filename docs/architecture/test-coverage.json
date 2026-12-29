@@ -2341,6 +2341,7 @@
       "test/unit/mesh-dfm.test.ts"
     ],
     "src/mesh/zip.ts": [
+      "test/unit/fits-png.test.ts",
       "test/unit/mdz.test.ts",
       "test/unit/mesh-unzip.test.ts",
       "test/unit/mesh-zip.test.ts",
@@ -4927,7 +4928,8 @@
       "src/fits/render.ts"
     ],
     "test/unit/fits-png.test.ts": [
-      "src/fits/png.ts"
+      "src/fits/png.ts",
+      "src/mesh/zip.ts"
     ],
     "test/unit/fits-reader.test.ts": [
       "src/fits/reader.ts",

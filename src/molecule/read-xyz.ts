@@ -14,7 +14,7 @@ function isDigits(text: string): boolean {
 }
 
 function isSpaceCode(c: number): boolean {
-  return c === 32 || (c >= 9 && c <= 13);
+  return c === 32 || (c >= 9 && c <= 13) || (c >= 0xa0 && /\s/.test(String.fromCharCode(c)));
 }
 
 /** The element of the first field of an atom line: a symbol, or the symbol of an atomic number. */

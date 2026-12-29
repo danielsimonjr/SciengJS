@@ -156,24 +156,24 @@
       "id": "vr-20",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "return code === 32 || code === 9 || code === 10 || code === 13;",
-      "replacement": "return code === 32 || code === 9 || code === 10;",
+      "original": "return code <= 32 && (code === 32 || code === 10 || code === 13 || code === 9);",
+      "replacement": "return code <= 32 && (code === 32 || code === 10 || code === 9);",
       "equivalent": null
     },
     {
       "id": "vr-21",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "return code === 32 || code === 9 || code === 10 || code === 13;",
-      "replacement": "return code === 32 || code === 10 || code === 13;",
+      "original": "return code <= 32 && (code === 32 || code === 10 || code === 13 || code === 9);",
+      "replacement": "return code <= 32 && (code === 32 || code === 10 || code === 13);",
       "equivalent": null
     },
     {
       "id": "vr-22",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "return code === 32 || code === 9 || code === 10 || code === 13;",
-      "replacement": "return code === 9 || code === 10 || code === 13;",
+      "original": "return code <= 32 && (code === 32 || code === 10 || code === 13 || code === 9);",
+      "replacement": "return code <= 32 && (code === 10 || code === 13 || code === 9);",
       "equivalent": null
     },
     {
@@ -860,56 +860,56 @@
       "id": "vr-108",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (code === 120 || code === 88) return \"x\";",
-      "replacement": "  if (code === 120) return \"x\";",
+      "original": "if (c0 === 48 || c0 === 49 || c0 === 120 || c0 === 88 || c0 === 122 || c0 === 90) {",
+      "replacement": "if (c0 === 48 || c0 === 49 || c0 === 120 || c0 === 122 || c0 === 90) {",
       "equivalent": null
     },
     {
       "id": "vr-109",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (code === 122 || code === 90) return \"z\";",
-      "replacement": "  if (code === 122) return \"z\";",
+      "original": "if (c === 88 || c === 90) {",
+      "replacement": "if (c === 88) {",
       "equivalent": null
     },
     {
       "id": "vr-110",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (code === 120 || code === 88) return \"x\";",
-      "replacement": "  if (code === 88) return \"x\";",
+      "original": "if (c0 === 48 || c0 === 49 || c0 === 120 || c0 === 88 || c0 === 122 || c0 === 90) {",
+      "replacement": "if (c0 === 48 || c0 === 49 || c0 === 88 || c0 === 122 || c0 === 90) {",
       "equivalent": null
     },
     {
       "id": "vr-111",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  for (let index = 1; index < word.text.length; index += 1) {\n    const bit",
-      "replacement": "  for (let index = 0; index < word.text.length; index += 1) {\n    const bit",
+      "original": "let hasUpper = false;\n      for (let k = start + 1; k < wordEnd; k++) {",
+      "replacement": "let hasUpper = false;\n      for (let k = start; k < wordEnd; k++) {",
       "equivalent": null
     },
     {
       "id": "vr-112",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (bits === \"\") throw faultAt(word, `the value ${JSON.stringify(word.text)} holds no bit`);\n",
-      "replacement": "",
+      "original": "if (bitLen === 0) {",
+      "replacement": "if (false) {",
       "equivalent": null
     },
     {
       "id": "vr-113",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "(first === \"x\" || first === \"z\" ? first : \"0\")",
-      "replacement": "(first === \"x\" ? first : \"0\")",
+      "original": "if (c0 !== 120 && c0 !== 122) {",
+      "replacement": "if (c0 !== 120) {",
       "equivalent": null
     },
     {
       "id": "vr-114",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "(first === \"x\" || first === \"z\" ? first : \"0\")",
-      "replacement": "(first === \"z\" ? first : \"0\")",
+      "original": "if (c0 !== 120 && c0 !== 122) {",
+      "replacement": "if (c0 !== 122) {",
       "equivalent": null
     },
     {
@@ -1028,88 +1028,88 @@
       "id": "vr-129",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (code === undefined) throw faultAt(value, `the value change",
-      "replacement": "  if (code === undefined) throw faultAt(value, `a value change",
+      "original": "if (codeEnd === codeStart) {\n        const w = wordObj(start, wordEnd, wLine, wLineStart);\n        throw faultAt(w, `the value change ${JSON.stringify(w.text)} has no identifier code`);\n      }",
+      "replacement": "if (codeEnd === codeStart) {\n        const w = wordObj(start, wordEnd, wLine, wLineStart);\n        throw faultAt(w, `a value change ${JSON.stringify(w.text)} has no identifier code`);\n      }",
       "equivalent": null
     },
     {
       "id": "vr-130",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (bits.length > state.size) throw faultAt(value,",
-      "replacement": "  if (bits.length >= state.size) throw faultAt(value,",
+      "original": "if (bitLen > state.size) {",
+      "replacement": "if (bitLen >= state.size) {",
       "equivalent": null
     },
     {
       "id": "vr-131",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (state.selected) recordChange(body, state, extend(bits, state.size), value);",
-      "replacement": "  if (state.selected) recordChange(body, state, bits, value);",
+      "original": "const val = bitLen === state.size ? bits : extend(bits, state.size);",
+      "replacement": "const val = bitLen === state.size ? bits : bits;",
       "equivalent": null
     },
     {
       "id": "vr-132",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (state.selected) recordChange(body, state, extend(bits, state.size), value);",
-      "replacement": "  recordChange(body, state, extend(bits, state.size), value);",
+      "original": "if (state.selected && !pastWindow) {\n        const bit = c0 === 48",
+      "replacement": "if (!pastWindow) {\n        const bit = c0 === 48",
       "equivalent": null
     },
     {
       "id": "vr-133",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  const digits = word.text.slice(1);",
-      "replacement": "  const digits = word.text.slice(0);",
+      "original": "let time = 0;\n      for (let k = start + 1; k < wordEnd; k++) {",
+      "replacement": "let time = 0;\n      for (let k = start; k < wordEnd; k++) {",
       "equivalent": null
     },
     {
       "id": "vr-134",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (time > MAX_TIME) throw limitAt(word,",
-      "replacement": "  if (time >= MAX_TIME) throw limitAt(word,",
+      "original": "if (time > MAX_TIME) {",
+      "replacement": "if (time >= MAX_TIME) {",
       "equivalent": null
     },
     {
       "id": "vr-135",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (time < body.time) throw faultAt(word,",
-      "replacement": "  if (time <= body.time) throw faultAt(word,",
+      "original": "if (time < body.time) {",
+      "replacement": "if (time <= body.time) {",
       "equivalent": null
     },
     {
       "id": "vr-136",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  body.time = time;\n  body.end = time;",
-      "replacement": "  body.time = time;",
+      "original": "body.end = time;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "vr-137",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (body.marked) return;\n",
-      "replacement": "",
+      "original": "if (!body.marked) {",
+      "replacement": "if (true) {",
       "equivalent": null
     },
     {
       "id": "vr-138",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  body.marked = true;\n  body.start = time;",
-      "replacement": "  body.marked = true;",
+      "original": "body.start = time;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "vr-139",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "  if (body.from === undefined) {\n    body.from = time;",
-      "replacement": "  if (body.from === undefined) {\n    body.from = 0;",
+      "original": "body.from = time;",
+      "replacement": "body.from = 0;",
       "equivalent": null
     },
     {
@@ -1156,112 +1156,112 @@
       "id": "vr-145",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "    } else if (first === \"b\" || first === \"B\") {",
-      "replacement": "    } else if (first === \"b\") {",
+      "original": "if (c0 === 98 || c0 === 66) {",
+      "replacement": "if (c0 === 98) {",
       "equivalent": null
     },
     {
       "id": "vr-146",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "      if (word.text.length === 1) throw faultAt(word, `the value change ${JSON.stringify(word.text)} has no identifier code`);\n",
-      "replacement": "",
+      "original": "// Scalar value change `<bit><code>`.\n      if (wordEnd === start + 1) {",
+      "replacement": "// Scalar value change `<bit><code>`.\n      if (false) {",
       "equivalent": null
     },
     {
       "id": "vr-147",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "    } else if (first === \"r\" || first === \"R\" || first === \"s\" || first === \"S\") {",
-      "replacement": "    } else if (first === \"R\" || first === \"s\" || first === \"S\") {",
+      "original": "if (c0 === 114 || c0 === 82 || c0 === 115 || c0 === 83) {",
+      "replacement": "if (c0 === 82 || c0 === 115 || c0 === 83) {",
       "equivalent": null
     },
     {
       "id": "vr-148",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "    } else if (first === \"r\" || first === \"R\" || first === \"s\" || first === \"S\") {",
-      "replacement": "    } else if (first === \"r\" || first === \"s\" || first === \"S\") {",
+      "original": "if (c0 === 114 || c0 === 82 || c0 === 115 || c0 === 83) {",
+      "replacement": "if (c0 === 114 || c0 === 115 || c0 === 83) {",
       "equivalent": null
     },
     {
       "id": "vr-149",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "    } else if (first === \"r\" || first === \"R\" || first === \"s\" || first === \"S\") {",
-      "replacement": "    } else if (first === \"r\" || first === \"R\" || first === \"S\") {",
+      "original": "if (c0 === 114 || c0 === 82 || c0 === 115 || c0 === 83) {",
+      "replacement": "if (c0 === 114 || c0 === 82 || c0 === 83) {",
       "equivalent": null
     },
     {
       "id": "vr-150",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "    } else if (first === \"r\" || first === \"R\" || first === \"s\" || first === \"S\") {",
-      "replacement": "    } else if (first === \"r\" || first === \"R\" || first === \"s\") {",
+      "original": "if (c0 === 114 || c0 === 82 || c0 === 115 || c0 === 83) {",
+      "replacement": "if (c0 === 114 || c0 === 82 || c0 === 115) {",
       "equivalent": null
     },
     {
       "id": "vr-151",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "      codeAfter(words, word);\n      body.valueWarning = true;",
-      "replacement": "      body.valueWarning = true;",
+      "original": "if (index === codeStart) {",
+      "replacement": "if (false) {",
       "equivalent": null
     },
     {
       "id": "vr-152",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "      codeAfter(words, word);\n      body.valueWarning = true;",
-      "replacement": "      codeAfter(words, word);",
+      "original": "body.valueWarning = true;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "vr-153",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "    } else if (word.text === \"$comment\") {\n      skipSection(words, word);",
-      "replacement": "    } else if (word.text === \"$comment\") {",
+      "original": "skipSection(words, { text, line: wLine, column: start - wLineStart + 1 });",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "vr-154",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "word.text !== \"$end\" && word.text !== \"$dumpvars\"",
-      "replacement": "word.text !== \"$dumpvars\"",
+      "original": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
+      "replacement": "} else if (text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
       "equivalent": null
     },
     {
       "id": "vr-155",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "word.text !== \"$dumpvars\" && ",
-      "replacement": "",
+      "original": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
+      "replacement": "} else if (text !== \"$end\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
       "equivalent": null
     },
     {
       "id": "vr-156",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "word.text !== \"$dumpall\" && ",
-      "replacement": "",
+      "original": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
+      "replacement": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
       "equivalent": null
     },
     {
       "id": "vr-157",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": "word.text !== \"$dumpon\" && ",
-      "replacement": "",
+      "original": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
+      "replacement": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpoff\") {",
       "equivalent": null
     },
     {
       "id": "vr-158",
       "file": "src/vcd/reader.ts",
       "test": "test/unit/vcd-reader.test.ts",
-      "original": " && word.text !== \"$dumpoff\") {",
-      "replacement": ") {",
+      "original": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\" && text !== \"$dumpoff\") {",
+      "replacement": "} else if (text !== \"$end\" && text !== \"$dumpvars\" && text !== \"$dumpall\" && text !== \"$dumpon\") {",
       "equivalent": null
     },
     {

@@ -53,6 +53,11 @@ function getCrcTables(): [Uint32Array, Uint32Array, Uint32Array, Uint32Array] {
 /** The CRC-32 of the ZIP format. */
 export function crc32(data: Uint8Array): number {
   if (NATIVE_CRC32 !== null) return NATIVE_CRC32(data) >>> 0;
+  return crc32Fallback(data);
+}
+
+/** Computes CRC-32 on runtimes without a native zlib implementation. */
+export function crc32Fallback(data: Uint8Array): number {
   const [t0, t1, t2, t3] = getCrcTables();
   let crc = 0xffffffff;
   const len = data.length;

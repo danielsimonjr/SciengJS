@@ -404,8 +404,8 @@
       "id": "up-51",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "if (++p.depth > MAX_NESTING) throw",
-      "replacement": "if (++p.depth >= MAX_NESTING) throw",
+      "original": "  if (++p.depth > MAX_NESTING) throw nestingError(\"usda file\", at.line, at.column);",
+      "replacement": "  if (++p.depth >= MAX_NESTING) throw nestingError(\"usda file\", at.line, at.column);",
       "equivalent": null
     },
     {
@@ -468,8 +468,8 @@
       "id": "up-59",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "    if (!isPunct(token, \",\")) throw unexpected(token, '\",\" or \"]\"');",
-      "replacement": "    if (false) throw unexpected(token, '\",\" or \"]\"');",
+      "original": "    if (isPunct(token, \"]\")) return;\n    if (!isPunct(token, \",\")) throw unexpected(token, '\",\" or \"]\"');",
+      "replacement": "    if (isPunct(token, \"]\")) return;\n    if (false) throw unexpected(token, '\",\" or \"]\"');",
       "equivalent": null
     },
     {
@@ -484,16 +484,16 @@
       "id": "up-61",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "const limit = kind === \"counts\" ? p.maxFacets : 3 * p.maxFacets;",
-      "replacement": "const limit = kind === \"counts\" ? p.maxFacets : 2 * p.maxFacets;",
+      "original": "function spend(p: Parser, kind: Budget): void {\n  const limit = kind === \"counts\" ? p.maxFacets : 3 * p.maxFacets;",
+      "replacement": "function spend(p: Parser, kind: Budget): void {\n  const limit = kind === \"counts\" ? p.maxFacets : 2 * p.maxFacets;",
       "equivalent": null
     },
     {
       "id": "up-62",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "const limit = kind === \"counts\" ? p.maxFacets : 3 * p.maxFacets;",
-      "replacement": "const limit = 3 * p.maxFacets;",
+      "original": "function spend(p: Parser, kind: Budget): void {\n  const limit = kind === \"counts\" ? p.maxFacets : 3 * p.maxFacets;",
+      "replacement": "function spend(p: Parser, kind: Budget): void {\n  const limit = 3 * p.maxFacets;",
       "equivalent": null
     },
     {
@@ -852,24 +852,24 @@
       "id": "up-107",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "      spend(p, kind);\n",
-      "replacement": "      void kind;\n",
+      "original": "    }\n    p.used[kind]++;",
+      "replacement": "    }\n",
       "equivalent": null
     },
     {
       "id": "up-108",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "      spend(p, \"counts\");\n",
-      "replacement": "\n",
+      "original": "            p.used[kind]++;",
+      "replacement": "            if (kind !== \"counts\") p.used[kind]++;",
       "equivalent": null
     },
     {
       "id": "up-109",
       "file": "src/mesh/usda-parse.ts",
       "test": "test/unit/usda-parse.test.ts",
-      "original": "      spend(p, \"indices\");\n",
-      "replacement": "\n",
+      "original": "            p.used[kind]++;",
+      "replacement": "            if (kind === \"counts\") p.used[kind]++;",
       "equivalent": null
     },
     {

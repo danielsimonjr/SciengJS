@@ -468,48 +468,48 @@
       "id": "mc-59",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "} else if (!BLANK.test(element.text)) {",
-      "replacement": "} else if (!BLANK.test(element.text) && false) {",
+      "original": "} else if (element.text.length > 0 && !isBlankXml(element.text)) {",
+      "replacement": "} else if (element.text.length > 0 && false) {",
       "equivalent": null
     },
     {
       "id": "mc-60",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
-      "replacement": "const BLANK = /^[ \\t\\r\\n]*/;",
+      "original": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return false;",
+      "replacement": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return true;",
       "equivalent": null
     },
     {
       "id": "mc-61",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
-      "replacement": "const BLANK = /^[ \\t\\r]*$/;",
+      "original": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return false;",
+      "replacement": "if (c !== 32 && c !== 9 && c !== 13) return false;",
       "equivalent": null
     },
     {
       "id": "mc-62",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
-      "replacement": "const BLANK = /^[ \\r\\n]*$/;",
+      "original": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return false;",
+      "replacement": "if (c !== 32 && c !== 10 && c !== 13) return false;",
       "equivalent": null
     },
     {
       "id": "mc-63",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
-      "replacement": "const BLANK = /^[ \\t\\n]*$/;",
+      "original": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return false;",
+      "replacement": "if (c !== 32 && c !== 9 && c !== 10) return false;",
       "equivalent": null
     },
     {
       "id": "mc-64",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const BLANK = /^[ \\t\\r\\n]*$/;",
-      "replacement": "const BLANK = /^[\\w \\t\\r\\n]*$/;",
+      "original": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return false;",
+      "replacement": "if (c > 122 && c !== 9 && c !== 10 && c !== 13) return false;",
       "equivalent": null
     },
     {
@@ -884,32 +884,32 @@
       "id": "mc-111",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "return list.length > 0 && list.every((item) => LENGTH_ITEM.test(item));",
-      "replacement": "return list.every((item) => LENGTH_ITEM.test(item));",
+      "original": "return everyItemMatches(value, LENGTH_ITEM);",
+      "replacement": "return !value.trim() || everyItemMatches(value, LENGTH_ITEM);",
       "equivalent": null
     },
     {
       "id": "mc-112",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "return list.length > 0 && list.every((item) => LENGTH_ITEM.test(item));",
-      "replacement": "return list.length > 0 && list.some((item) => LENGTH_ITEM.test(item));",
+      "original": "return everyItemMatches(value, LENGTH_ITEM);",
+      "replacement": "return value.split(/\\s+/).some((part) => LENGTH_ITEM.test(part));",
       "equivalent": null
     },
     {
       "id": "mc-113",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "return list.length > 0 && list.every((item) => WORD_ITEM.test(item));",
-      "replacement": "return list.every((item) => WORD_ITEM.test(item));",
+      "original": "return everyItemMatches(value, WORD_ITEM);",
+      "replacement": "return !value.trim() || everyItemMatches(value, WORD_ITEM);",
       "equivalent": null
     },
     {
       "id": "mc-114",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "return list.length > 0 && list.every((item) => WORD_ITEM.test(item));",
-      "replacement": "return list.length > 0 && list.some((item) => WORD_ITEM.test(item));",
+      "original": "return everyItemMatches(value, WORD_ITEM);",
+      "replacement": "return value.split(/\\s+/).some((part) => WORD_ITEM.test(part));",
       "equivalent": null
     },
     {
@@ -1260,40 +1260,40 @@
       "id": "mc-158",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "return list.length > MAX_ITEMS ? [] : list;",
-      "replacement": "return list;",
+      "original": "if (count > MAX_ITEMS) return false;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "mc-159",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "if (value.length > MAX_ITEMS * 64) return [];",
-      "replacement": "if (value.length > MAX_ITEMS) return [];",
+      "original": "if (len === 0 || len > MAX_ITEMS * 64) return false;",
+      "replacement": "if (len === 0 || len > MAX_ITEMS) return false;",
       "equivalent": null
     },
     {
       "id": "mc-160",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "if (value.length > MAX_ITEMS * 64) return [];",
-      "replacement": "if (value.length > MAX_ITEMS * 64) return [value];",
-      "equivalent": "A value that long has an item of more than 64 characters or more than 64 items, so the item rules reject it with the early return and with no early return. The early return only bounds the work of the split."
+      "original": "if (len === 0 || len > MAX_ITEMS * 64) return false;",
+      "replacement": "if (len > MAX_ITEMS * 64) return pattern.test(value);",
+      "equivalent": "A value over the length limit cannot match either single-item pattern. Both paths reject it."
     },
     {
       "id": "mc-161",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const list = value.split(/[ \\t\\r\\n]+/).filter((item) => item !== \"\");",
-      "replacement": "const list = value.split(/[ \\t\\r\\n]+/);",
+      "original": "if (c === 32 || c === 9 || c === 10 || c === 13) i++;",
+      "replacement": "if (c === 32 || c === 9 || c === 10 || c === 13) return false;",
       "equivalent": null
     },
     {
       "id": "mc-162",
       "file": "src/math/mathml.ts",
       "test": "test/unit/mathml-check.test.ts",
-      "original": "const list = value.split(/[ \\t\\r\\n]+/).filter((item) => item !== \"\");",
-      "replacement": "const list = value.split(/[ ]/).filter((item) => item !== \"\");",
+      "original": "if (c !== 32 && c !== 9 && c !== 10 && c !== 13) i++;",
+      "replacement": "if (c !== 32) i++;",
       "equivalent": null
     },
     {

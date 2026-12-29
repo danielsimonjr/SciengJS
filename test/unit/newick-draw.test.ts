@@ -234,6 +234,14 @@ describe("the Newick drawing", () => {
     expect(sanitizeSvg(drawing.svg)).toEqual({ svg: drawing.svg, warnings: [] });
   });
 
+  test("the drawing replaces forbidden XML characters before sanitisation", () => {
+    const drawing = drawNewickTree(readNewick("('A\u0001B',C)'D\uD800E';"), "cladogram");
+    expect(drawing.svg).toContain(">A\uFFFDB</text>");
+    expect(drawing.svg).toContain(">D\uFFFDE</text>");
+    expect(xmlErrors(drawing.svg)).toEqual([]);
+    expect(sanitizeSvg(drawing.svg)).toEqual({ svg: drawing.svg, warnings: [] });
+  });
+
   test("the largest tree draws in linear time", () => {
     const leaves = Array.from({ length: 2000 }, (_, index) => `t${index}:${index % 7}`).join(",");
     const drawing = drawNewickTree(readNewick(`(${leaves});`), "rectangular");

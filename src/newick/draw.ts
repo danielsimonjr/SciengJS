@@ -150,16 +150,8 @@ function fmt(value: number): string {
   return String(Math.round(value * 100) / 100);
 }
 
-function escapeXmlFast(value: string): string {
-  for (let i = 0; i < value.length; i++) {
-    const c = value.charCodeAt(i);
-    if (c === 38 || c === 60 || c === 62 || c === 34 || c === 39) return escapeXml(value);
-  }
-  return value;
-}
-
 const text = (x: number, y: number, anchor: string, size: number, value: string): string =>
-  `<text x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}" font-family="sans-serif" font-size="${size}" fill="${INK}">${escapeXmlFast(value)}</text>`;
+  `<text x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}" font-family="sans-serif" font-size="${size}" fill="${INK}">${escapeXml(value)}</text>`;
 
 /** The text of a group at its node: the name, or the support value. A group with none has an empty text. */
 function groupText(node: NewickNode): string {

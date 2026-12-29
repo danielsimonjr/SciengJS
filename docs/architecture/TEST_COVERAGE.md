@@ -485,7 +485,7 @@ The following 120 source files are not directly imported by any test file:
 | `mesh/viewer-script.ts` | `mesh-viewer-script.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer-script.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/wall-clearance.ts` | `cad-names.test.ts`, `mesh-dfm.test.ts` |
-| `mesh/zip.ts` | `mdz.test.ts`, `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
+| `mesh/zip.ts` | `fits-png.test.ts`, `mdz.test.ts`, `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
 | `model/container.ts` | `digest.test.ts`, `writers.test.ts`, `model-container.test.ts` |
 | `model/digest.ts` | `digest.test.ts`, `large-keys.test.ts`, `gpx.test.ts`, `vectors.test.ts` |
 | `model/expand.ts` | `reader.test.ts`, `vectors.test.ts` |
@@ -826,7 +826,7 @@ The following 120 source files are not directly imported by any test file:
 | `unit/fits-cards.test.ts` | 1 files |
 | `unit/fits-corpus.test.ts` | 2 files |
 | `unit/fits-image.test.ts` | 4 files |
-| `unit/fits-png.test.ts` | 1 files |
+| `unit/fits-png.test.ts` | 2 files |
 | `unit/fits-reader.test.ts` | 2 files |
 | `unit/fits-stretch.test.ts` | 2 files |
 | `unit/fits-table-backends.test.ts` | 9 files |

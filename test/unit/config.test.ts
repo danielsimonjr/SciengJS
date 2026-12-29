@@ -1,4 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { loadConfig, type ConfigDeps } from "../../src/config.ts";
 import { rejectionOf, resolved } from "../support/rejections.ts";
 
@@ -116,6 +119,22 @@ describe("loadConfig defaults", () => {
 });
 
 describe("loadConfig precedence: call option > environment > file > default", () => {
+  test("a new network policy takes effect even when the file size and time do not change", async () => {
+    const folder = mkdtempSync(join(tmpdir(), "scieng-config-"));
+    const file = join(folder, "config.json");
+    const env = { SCIENG_CONFIG: file };
+    try {
+      for (const allowNetwork of ["tex-bundles,images", "none"] as const) {
+        writeFileSync(file, JSON.stringify({ allowNetwork }).padEnd(48));
+        utimesSync(file, 1700000000, 1700000000);
+        const cfg = await loadConfig({}, { env, platform: "linux", homedir: folder });
+        expect(cfg.allowNetwork).toBe(allowNetwork);
+      }
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
+
   test("the file overrides the default and the environment overrides the file", async () => {
     const file = JSON.stringify({ timeoutMs: 1000, maxMemoryMb: 512 });
     const readFile = fakeFs({ "/home/u/.config/scieng/config.json": file });

@@ -73,7 +73,7 @@ export function readPdb(source: string): Molecule {
     if (len < 3) continue;
     const c0 = text.charCodeAt(0);
     // Quick dispatch by first character before slicing the 6-column record tag.
-    if (c0 === 65 /* A */ && text.startsWith("ATOM") && (len === 4 || (text.charCodeAt(4) === 32 && (len === 5 || text.charCodeAt(5) === 32)))) {
+    if (c0 === 65 /* A */ && (text.startsWith("ATOM  ") || text.slice(0, 6).trimEnd() === "ATOM")) {
       if (pastModel) continue;
       if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);
       const loc = text.charCodeAt(16);

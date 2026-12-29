@@ -970,6 +970,7 @@
       "circle",
       "crateTables",
       "crc32",
+      "crc32Fallback",
       "cube",
       "curvedNotchProfiles",
       "cylinder",

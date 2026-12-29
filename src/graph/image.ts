@@ -265,23 +265,24 @@ function readValueToken(source: string, from: number): ValueToken | undefined {
 
 /** Counts the lines from a known position, so that a scan with many hits reads the source once. */
 class LineCounter {
-  private index = 0;
+  private nextLine: number;
   private line = 1;
 
   private readonly source: string;
 
   constructor(source: string) {
     this.source = source;
+    this.nextLine = source.indexOf("\n");
   }
 
   /** The line of an index. The indexes of the calls must not decrease. */
   at(index: number): number {
-    let nl = this.source.indexOf("\n", this.index);
+    let nl = this.nextLine;
     while (nl !== -1 && nl < index) {
       this.line++;
       nl = this.source.indexOf("\n", nl + 1);
     }
-    this.index = index;
+    this.nextLine = nl;
     return this.line;
   }
 }
@@ -290,10 +291,11 @@ class LineCounter {
 function applyRemovals(source: string, ranges: readonly Span[]): string {
   const parts: string[] = [];
   let cursor = 0;
+  let nl = 0;
   for (let r = 0; r < ranges.length; r++) {
     const { start, end } = ranges[r]!;
     if (start > cursor) parts.push(source.slice(cursor, start));
-    let nl = source.indexOf("\n", start);
+    if (r === 0 || (nl !== -1 && nl < start)) nl = source.indexOf("\n", start);
     if (nl === -1 || nl >= end) {
       parts.push(" ".repeat(end - start));
     } else {

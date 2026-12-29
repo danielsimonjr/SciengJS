@@ -356,32 +356,32 @@
       "id": "fi-45",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const size = Math.abs(unit.bitpix) / 8;",
-      "replacement": "const size = Math.abs(unit.bitpix) / 4;",
+      "original": "const size = Math.abs(bitpix) / 8;",
+      "replacement": "const size = Math.abs(bitpix) / 4;",
       "equivalent": null
     },
     {
       "id": "fi-46",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
-      "replacement": "unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
+      "original": "const base = unit.dataOffset + (choice.plane - 1) * count * size;",
+      "replacement": "const base = bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size;",
       "equivalent": null
     },
     {
       "id": "fi-47",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
-      "replacement": "bytes.byteOffset + unit.dataOffset + choice.plane * count * size, count * size);",
+      "original": "const base = unit.dataOffset + (choice.plane - 1) * count * size;",
+      "replacement": "const base = unit.dataOffset + (choice.plane) * count * size;",
       "equivalent": null
     },
     {
       "id": "fi-48",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);",
-      "replacement": "bytes.byteOffset + (choice.plane - 1) * count * size, count * size);",
+      "original": "const base = unit.dataOffset + (choice.plane - 1) * count * size;",
+      "replacement": "const base = (choice.plane - 1) * count * size;",
       "equivalent": null
     },
     {
@@ -404,64 +404,64 @@
       "id": "fi-51",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const blankValue = unit.bitpix > 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
-      "replacement": "const blankValue = numberOf(unit, \"BLANK\", Number.NaN);",
+      "original": "const blankValue = bitpix > 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
+      "replacement": "const blankValue = bitpix < 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
       "equivalent": null
     },
     {
       "id": "fi-52",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const blankValue = unit.bitpix > 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
-      "replacement": "const blankValue = unit.bitpix > 0 ? numberOf(unit, \"BLANK\", 0) : Number.NaN;",
+      "original": "const blankValue = bitpix > 0 ? numberOf(unit, \"BLANK\", Number.NaN) : Number.NaN;",
+      "replacement": "const blankValue = bitpix > 0 ? numberOf(unit, \"BLANK\", 0) : Number.NaN;",
       "equivalent": null
     },
     {
       "id": "fi-53",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
-      "replacement": "const value = stored === blankValue ? Number.NaN : bscale + bzero * stored;",
+      "original": "const stored = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;\n        const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "replacement": "const stored = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;\n        const value = stored === blankValue ? Number.NaN : bscale + bzero * stored;",
       "equivalent": null
     },
     {
       "id": "fi-54",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
-      "replacement": "const value = bzero + bscale * stored;",
+      "original": "const stored = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;\n        const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "replacement": "const stored = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;\n        const value = bzero + bscale * stored;",
       "equivalent": null
     },
     {
       "id": "fi-55",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
-      "replacement": "const value = bzero + bscale * stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "original": "const stored = bytes[base + i]!;\n        const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;",
+      "replacement": "const stored = bytes[base + i]!;\n        const value = bzero + bscale * stored === blankValue ? Number.NaN : bzero + bscale * stored;",
       "equivalent": null
     },
     {
       "id": "fi-56",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "if (Number.isFinite(value)) values[i] = value;",
-      "replacement": "if (!Number.isNaN(value)) values[i] = value;",
+      "original": "const value = view.getFloat32(at);\n        if (Number.isFinite(value)) values[i] = value === 0 ? 0 : value;",
+      "replacement": "const value = view.getFloat32(at);\n        if (!Number.isNaN(value)) values[i] = value === 0 ? 0 : value;",
       "equivalent": null
     },
     {
       "id": "fi-57",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "      blank += 1;",
-      "replacement": "      blank += 2;",
+      "original": "const value = view.getFloat32(at);\n        if (Number.isFinite(value)) values[i] = value === 0 ? 0 : value;\n        else {\n          values[i] = Number.NaN;\n          blank += 1;\n        }\n      }\n    } else {",
+      "replacement": "const value = view.getFloat32(at);\n        if (Number.isFinite(value)) values[i] = value === 0 ? 0 : value;\n        else {\n          values[i] = Number.NaN;\n          blank += 2;\n        }\n      }\n    } else {",
       "equivalent": null
     },
     {
       "id": "fi-58",
       "file": "src/fits/image.ts",
       "test": "test/unit/fits-image.test.ts",
-      "original": "const stored = get(view, i * size);",
-      "replacement": "const stored = get(view, i);",
+      "original": "values[i] = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;",
+      "replacement": "values[i] = ((bytes[at]! << 24) >> 16) | bytes[at]!;",
       "equivalent": null
     },
     {

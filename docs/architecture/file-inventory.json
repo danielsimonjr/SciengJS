@@ -544,7 +544,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 393
+      "loc": 362
     },
     {
       "file": "src/core.ts",
@@ -712,7 +712,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 309
+      "loc": 308
     },
     {
       "file": "src/dxf/geometry.ts",
@@ -1020,7 +1020,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 497
+      "loc": 499
     },
     {
       "file": "src/graph/index.ts",
@@ -1944,7 +1944,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 485
+      "loc": 489
     },
     {
       "file": "src/mesh/read-ply.ts",
@@ -2105,7 +2105,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 147
+      "loc": 152
     },
     {
       "file": "src/model/arrays.ts",
@@ -2343,7 +2343,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 482
+      "loc": 486
     },
     {
       "file": "src/molecule/read-pdb.ts",
@@ -2525,7 +2525,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 240
+      "loc": 232
     },
     {
       "file": "src/newick/index.ts",
@@ -3092,7 +3092,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 772
+      "loc": 768
     },
     {
       "file": "src/vcd/render.ts",
@@ -5136,7 +5136,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 85
+      "loc": 96
     },
     {
       "file": "test/support/network-fixture.ts",
@@ -5598,7 +5598,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 555
+      "loc": 556
     },
     {
       "file": "test/unit/browser-capture.test.ts",
@@ -5801,7 +5801,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 250
+      "loc": 252
     },
     {
       "file": "test/unit/check-stages.test.ts",
@@ -5927,7 +5927,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 382
+      "loc": 401
     },
     {
       "file": "test/unit/corpus-coverage.test.ts",
@@ -6025,7 +6025,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 66
+      "loc": 71
     },
     {
       "file": "test/unit/dxf-backends.test.ts",
@@ -6144,7 +6144,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 64
+      "loc": 70
     },
     {
       "file": "test/unit/fits-reader.test.ts",
@@ -6284,7 +6284,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 285
+      "loc": 289
     },
     {
       "file": "test/unit/graph-dot.test.ts",
@@ -7068,7 +7068,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 117
+      "loc": 118
     },
     {
       "file": "test/unit/model-limits.test.ts",
@@ -7180,14 +7180,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 249
+      "loc": 255
     },
     {
       "file": "test/unit/molecule-xyz.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 182
+      "loc": 187
     },
     {
       "file": "test/unit/nesting-scan.test.ts",
@@ -7201,7 +7201,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 214
+      "loc": 219
     },
     {
       "file": "test/unit/netcdf.test.ts",
@@ -7271,7 +7271,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 276
+      "loc": 284
     },
     {
       "file": "test/unit/newick-reader.test.ts",
@@ -7509,7 +7509,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 581
+      "loc": 585
     },
     {
       "file": "test/unit/ply-schema.test.ts",

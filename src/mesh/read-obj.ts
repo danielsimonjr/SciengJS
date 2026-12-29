@@ -443,7 +443,7 @@ export function readObj(source: string, maxFacets: number): MeshFile {
     if (to > at && source.charCodeAt(to - 1) === BACKSLASH) {
       to -= 1;
       if (to - at > MAX_OBJ_STATEMENT) {
-        throw new RenderError("E_LIMIT", `line ${first}: a statement of the obj file is longer than ${MAX_OBJ_STATEMENT} characters`, { limit: "unregistered", line: first });
+        statementTooLong(first);
       }
       let text = source.slice(at, to);
       at = stop + 1;
@@ -457,7 +457,7 @@ export function readObj(source: string, maxFacets: number): MeshFile {
         const nextJoined = nextTo > at && source.charCodeAt(nextTo - 1) === BACKSLASH;
         if (nextJoined) nextTo -= 1;
         if (text.length + (nextTo - at) > MAX_OBJ_STATEMENT) {
-          throw new RenderError("E_LIMIT", `line ${first}: a statement of the obj file is longer than ${MAX_OBJ_STATEMENT} characters`, { limit: "unregistered", line: first });
+          statementTooLong(first);
         }
         text += source.slice(at, nextTo);
         at = nextStop + 1;
@@ -466,7 +466,7 @@ export function readObj(source: string, maxFacets: number): MeshFile {
       statementSpan(text, 0, text.length, first);
     } else {
       if (to - at > MAX_OBJ_STATEMENT) {
-        throw new RenderError("E_LIMIT", `line ${first}: a statement of the obj file is longer than ${MAX_OBJ_STATEMENT} characters`, { limit: "unregistered", line: first });
+        statementTooLong(first);
       }
       statementSpan(source, at, to, first);
       at = stop + 1;
@@ -482,4 +482,8 @@ export function readObj(source: string, maxFacets: number): MeshFile {
     warnings.push(`the obj file has statements of free-form geometry or of display, first ${skipped.word} on line ${skipped.line}; the reader skips them`);
   }
   return { meshes, warnings };
+}
+
+function statementTooLong(first: number): never {
+  throw new RenderError("E_LIMIT", `line ${first}: a statement of the obj file is longer than ${MAX_OBJ_STATEMENT} characters`, { limit: "unregistered", line: first });
 }

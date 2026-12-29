@@ -189,10 +189,10 @@
     },
     {
       "id": "cw-5",
-      "file": "src/worker/run.ts",
+      "file": "src/worker/spawn.ts",
       "test": "test/unit/tex-bundle-wiring.test.ts",
-      "original": "...(data.ports === undefined ? {} : { transferList: [...data.ports] })",
-      "replacement": "",
+      "original": "{ workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb }, ...(data.ports === undefined ? {} : { transferList: [...data.ports] }) },",
+      "replacement": "{ workerData: data, resourceLimits: { maxOldGenerationSizeMb: maxMemoryMb },  },",
       "equivalent": null
     },
     {

@@ -139,7 +139,7 @@ interface Header {
 const plainError = (message: string): RenderError => new RenderError("E_INPUT", message);
 const plainLimit = (message: string): RenderError => new RenderError("E_LIMIT", message, { limit: "unregistered" });
 const faultAt = (word: Word, message: string): RenderError => inputError(word.line, message, word.column);
-const limitAt = (word: Word, message: string): RenderError => new RenderError("E_LIMIT", `line ${word.line}: ${message}`, { limit: "unregistered", line: word.line, column: word.column });
+const limitAt = (word: Pick<Word, "line" | "column">, message: string): RenderError => new RenderError("E_LIMIT", `line ${word.line}: ${message}`, { limit: "unregistered", line: word.line, column: word.column });
 
 /** Whether the character code is a blank between two words: a space, a tab, a line feed or a carriage return. */
 function isBlank(code: number): boolean {
@@ -454,11 +454,7 @@ function recordChangeAt(body: Body, state: CodeState, value: string, line: numbe
   }
   body.kept += 1;
   if (body.kept > MAX_VCD_CHANGES) {
-    throw new RenderError(
-      "E_LIMIT",
-      `line ${line}: the window holds more than ${MAX_VCD_CHANGES} changes of the selected signals; give a smaller window`,
-      { limit: "unregistered", line, column },
-    );
+    throw limitAt({ line, column }, `the window holds more than ${MAX_VCD_CHANGES} changes of the selected signals; give a smaller window`);
   }
   state.times.push(body.time);
   state.values.push(value);

@@ -20,16 +20,16 @@
       "id": "fs-3",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "const below = Math.floor(rank);",
-      "replacement": "const below = Math.ceil(rank);",
+      "original": "const rank = (percentile * (sorted.length - 1)) / 100;\n  const below = Math.floor(rank);",
+      "replacement": "const rank = (percentile * (sorted.length - 1)) / 100;\n  const below = Math.ceil(rank);",
       "equivalent": null
     },
     {
       "id": "fs-4",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "const below = Math.floor(rank);",
-      "replacement": "const below = Math.round(rank);",
+      "original": "const rank = (percentile * (sorted.length - 1)) / 100;\n  const below = Math.floor(rank);",
+      "replacement": "const rank = (percentile * (sorted.length - 1)) / 100;\n  const below = Math.round(rank);",
       "equivalent": null
     },
     {
@@ -92,64 +92,64 @@
       "id": "fs-12",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "if (Number.isFinite(values[i]!)) count += 1;",
-      "replacement": "if (!Number.isNaN(values[i]!)) count += 1;",
+      "original": "const v = values[i]!;\n      if (v - v === 0) {\n        found = true;",
+      "replacement": "const v = values[i]!;\n      if (!Number.isNaN(v)) {\n        found = true;",
       "equivalent": null
     },
     {
       "id": "fs-13",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "  if (count === 0) return undefined;\n",
-      "replacement": "",
+      "original": "}\n  if (count === 0) return undefined;",
+      "replacement": "}\n  ",
       "equivalent": null
     },
     {
       "id": "fs-14",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "if (Number.isFinite(value)) sorted[at++] = value;",
-      "replacement": "if (!Number.isNaN(value)) sorted[at++] = value;",
+      "original": "if (v - v === 0) finite[count++] = v;",
+      "replacement": "if (!Number.isNaN(v)) finite[count++] = v;",
       "equivalent": null
     },
     {
       "id": "fs-15",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "  sorted.sort();\n",
-      "replacement": "",
+      "original": "while (j >= lo && finite[j]! > v) {",
+      "replacement": "while (j >= lo && finite[j]! < v) {",
       "equivalent": null
     },
     {
       "id": "fs-16",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "low: options.min ?? percentileOf(sorted, 100 - options.percentile),",
-      "replacement": "low: options.min ?? percentileOf(sorted, options.percentile),",
+      "original": "const lowRank = ((100 - options.percentile) * (count - 1)) / 100;",
+      "replacement": "const lowRank = ((options.percentile) * (count - 1)) / 100;",
       "equivalent": null
     },
     {
       "id": "fs-17",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "high: options.max ?? percentileOf(sorted, options.percentile),",
-      "replacement": "high: options.max ?? percentileOf(sorted, 100 - options.percentile),",
+      "original": "const highRank = (options.percentile * (count - 1)) / 100;",
+      "replacement": "const highRank = ((100 - options.percentile) * (count - 1)) / 100;",
       "equivalent": null
     },
     {
       "id": "fs-18",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "low: options.min ?? percentileOf",
-      "replacement": "low: options.max ?? percentileOf",
+      "original": "return { low: options.min, high: selectPercentile(finite, 0, count - 1, count, options.percentile) };",
+      "replacement": "return { low: options.max, high: selectPercentile(finite, 0, count - 1, count, options.percentile) };",
       "equivalent": null
     },
     {
       "id": "fs-19",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "high: options.max ?? percentileOf",
-      "replacement": "high: options.min ?? percentileOf",
+      "original": "return { low: selectPercentile(finite, 0, count - 1, count, 100 - options.percentile), high: options.max };",
+      "replacement": "return { low: selectPercentile(finite, 0, count - 1, count, 100 - options.percentile), high: options.min };",
       "equivalent": null
     },
     {
@@ -172,32 +172,32 @@
       "id": "fs-22",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.log10(1 + LOG_FACTOR * t) / Math.log10(1 + LOG_FACTOR);",
-      "replacement": "return Math.log10(LOG_FACTOR * t) / Math.log10(1 + LOG_FACTOR);",
+      "original": "if (kind === \"log\") return Math.log10(1 + LOG_FACTOR * t) / LOG_DENOM;",
+      "replacement": "if (kind === \"log\") return Math.log10(LOG_FACTOR * t) / LOG_DENOM;",
       "equivalent": null
     },
     {
       "id": "fs-23",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.log10(1 + LOG_FACTOR * t) / Math.log10(1 + LOG_FACTOR);",
-      "replacement": "return Math.log10(1 + LOG_FACTOR * t) / Math.log10(LOG_FACTOR);",
+      "original": "const LOG_DENOM = Math.log10(1 + LOG_FACTOR);",
+      "replacement": "const LOG_DENOM = Math.log10(LOG_FACTOR);",
       "equivalent": null
     },
     {
       "id": "fs-24",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.log10(1 + LOG_FACTOR * t) / Math.log10(1 + LOG_FACTOR);",
-      "replacement": "return Math.log10(1 + LOG_FACTOR + t) / Math.log10(1 + LOG_FACTOR);",
+      "original": "if (kind === \"log\") return Math.log10(1 + LOG_FACTOR * t) / LOG_DENOM;",
+      "replacement": "if (kind === \"log\") return Math.log10(1 + LOG_FACTOR + t) / LOG_DENOM;",
       "equivalent": null
     },
     {
       "id": "fs-25",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.log10(1 + LOG_FACTOR * t) / Math.log10(1 + LOG_FACTOR);",
-      "replacement": "return Math.log2(1 + LOG_FACTOR * t) / Math.log10(1 + LOG_FACTOR);",
+      "original": "if (kind === \"log\") return Math.log10(1 + LOG_FACTOR * t) / LOG_DENOM;",
+      "replacement": "if (kind === \"log\") return Math.log2(1 + LOG_FACTOR * t) / LOG_DENOM;",
       "equivalent": null
     },
     {
@@ -220,24 +220,24 @@
       "id": "fs-28",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.asinh(ASINH_FACTOR * t) / Math.asinh(ASINH_FACTOR);",
-      "replacement": "return Math.sinh(ASINH_FACTOR * t) / Math.asinh(ASINH_FACTOR);",
+      "original": "if (kind === \"asinh\") return Math.asinh(ASINH_FACTOR * t) / ASINH_DENOM;",
+      "replacement": "if (kind === \"asinh\") return Math.sinh(ASINH_FACTOR * t) / ASINH_DENOM;",
       "equivalent": null
     },
     {
       "id": "fs-29",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.asinh(ASINH_FACTOR * t) / Math.asinh(ASINH_FACTOR);",
-      "replacement": "return Math.asinh(ASINH_FACTOR * t) / Math.sinh(ASINH_FACTOR);",
+      "original": "const ASINH_DENOM = Math.asinh(ASINH_FACTOR);",
+      "replacement": "const ASINH_DENOM = Math.sinh(ASINH_FACTOR);",
       "equivalent": null
     },
     {
       "id": "fs-30",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "return Math.asinh(ASINH_FACTOR * t) / Math.asinh(ASINH_FACTOR);",
-      "replacement": "return Math.asinh(t) / Math.asinh(ASINH_FACTOR);",
+      "original": "if (kind === \"asinh\") return Math.asinh(ASINH_FACTOR * t) / ASINH_DENOM;",
+      "replacement": "if (kind === \"asinh\") return Math.asinh(t) / ASINH_DENOM;",
       "equivalent": null
     },
     {
@@ -348,32 +348,32 @@
       "id": "fs-44",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "  if (limits === undefined) return pixels;\n",
-      "replacement": "  if (limits === undefined) return pixels.fill(255);\n",
+      "original": "if (limits === undefined || !(limits.high > limits.low)) return new Uint8Array(total);",
+      "replacement": "if (limits === undefined || !(limits.high > limits.low)) return new Uint8Array(total).fill(255);",
       "equivalent": null
     },
     {
       "id": "fs-45",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "const from = (height - 1 - row) * width;",
-      "replacement": "const from = row * width;",
+      "original": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {\n      const from = (height - 1 - row) * width;\n      const to = row * width;",
+      "replacement": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {\n      const from = row * width;\n      const to = row * width;",
       "equivalent": null
     },
     {
       "id": "fs-46",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "const from = (height - 1 - row) * width;",
-      "replacement": "const from = (height - row) * width;",
+      "original": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {\n      const from = (height - 1 - row) * width;\n      const to = row * width;",
+      "replacement": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {\n      const from = (height - row) * width;\n      const to = row * width;",
       "equivalent": null
     },
     {
       "id": "fs-47",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "const to = row * width;",
-      "replacement": "const to = row * height;",
+      "original": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {\n      const from = (height - 1 - row) * width;\n      const to = row * width;\n      for (let x = 0; x < width; x++) {\n        const v = values[from + x]!;",
+      "replacement": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {\n      const from = (height - 1 - row) * width;\n      const to = row * height;\n      for (let x = 0; x < width; x++) {\n        const v = values[from + x]!;",
       "equivalent": null
     },
     {
@@ -388,8 +388,8 @@
       "id": "fs-49",
       "file": "src/fits/stretch.ts",
       "test": "test/unit/fits-stretch.test.ts",
-      "original": "for (let row = 0; row < height; row++) {",
-      "replacement": "for (let row = 0; row < height - 1; row++) {",
+      "original": "const scale = 255 / span;\n    for (let row = 0; row < height; row++) {",
+      "replacement": "const scale = 255 / span;\n    for (let row = 0; row < height - 1; row++) {",
       "equivalent": null
     },
     {

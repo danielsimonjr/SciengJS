@@ -177,7 +177,6 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `os` | `homedir` |
-| `fs` | `readFileSync, statSync` |
 | `fs/promises` | `readFile` |
 | `path` | `default` |
 
@@ -5406,7 +5405,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ZipEntry`
-- Functions: `crc32`, `writeStoredZip`
+- Functions: `crc32`, `crc32Fallback`, `writeStoredZip`
 
 ---
 
@@ -9076,12 +9075,12 @@ graph TD
 |----------|-------|
 | Total Source Files | 1230 |
 | Subsystems | 51 |
-| Total Lines of Code | 181065 |
-| Total Exports | 3588 |
+| Total Lines of Code | 181113 |
+| Total Exports | 3589 |
 | Total Re-exports | 930 |
 | Total Classes | 22 |
 | Total Interfaces | 559 |
-| Total Functions | 1353 |
+| Total Functions | 1354 |
 | Total Type Guards | 34 |
 | Total Enums | 0 |
 | Type-only Imports | 486 |

@@ -428,15 +428,15 @@ function decodeText(source: string, from: number, to: number, refNext: [number])
 /** Copies a CDATA section from `from` to `to`, normalizing CRLF and CR to LF. */
 function decodeCdata(source: string, from: number, to: number): string {
   count(to - from);
-  let cr = source.indexOf("\r", from);
-  if (cr < 0 || cr >= to) return source.slice(from, to);
+  // Search only this section. A search to the end of the document for
+  // every short CDATA section would make the total work quadratic.
   let out = "";
   let run = from;
-  while (cr >= 0 && cr < to) {
+  for (let cr = from; cr < to; cr++) {
+    if (source.charCodeAt(cr) !== CR) continue;
     out += source.slice(run, cr) + "\n";
     if (cr + 1 < to && source.charCodeAt(cr + 1) === LF) cr += 1;
     run = cr + 1;
-    cr = source.indexOf("\r", run);
   }
   return out + source.slice(run, to);
 }
