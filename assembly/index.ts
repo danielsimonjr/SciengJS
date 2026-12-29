@@ -2,6 +2,20 @@
 // All buffers live in a single reusable linear-memory scratch region starting at SCRATCH_BASE
 // so calls perform zero per-element JS<->WASM crossings and zero heap allocations.
 
+// Lazy zero-initialized provably bit-exact LUTs for FITS log/asinh stretches (adds 0 bytes to .wasm binary).
+const FINE_BINS: i32 = 4096;
+const COARSE_BINS: i32 = 4096;
+const ASINH_BINS: i32 = 8192;
+const FINE_LIMIT: f64 = 1.0 / 64.0;
+const FINE_SCALE: f64 = 4096.0 * 64.0;
+
+const LOG_FINE_LUT = memory.data(4098 * 2);
+const LOG_COARSE_LUT = memory.data(4098 * 2);
+const ASINH_LUT = memory.data(8194 * 2);
+
+let logLutReady: bool = false;
+let asinhLutReady: bool = false;
+
 const SCRATCH_BASE: usize = (usize(__heap_base) + 15) & ~15;
 
 /** Returns the 16-byte-aligned start offset of the reusable linear-memory scratch region. */
@@ -229,12 +243,86 @@ export function meshBoundsAndFinite(posPtr: usize, floatCount: i32, outPtr: usiz
 // ---------------------------------------------------------------------------
 // 3. FITS/image stretch -> uint8 grayscale + row flip
 // kind: 0 = linear, 1 = sqrt, 2 = log, 3 = asinh
-// Uses exact division by (high - low) and exact IEEE-754 round-half-up for bit-identical parity.
+// Uses branchless 4-pixel SIMD f64x2 + provably bit-exact lazy LUTs (log/asinh)
+// and guarded boundary fallbacks for 100% bit-identical parity with JS.
 // ---------------------------------------------------------------------------
 @inline
-function roundHalfUpU8(x: f64): u8 {
+function roundHalfUpF64(x: f64): f64 {
   const fl = Math.floor(x);
-  return u8(x - fl >= 0.5 ? fl + 1.0 : fl);
+  return x - fl >= 0.5 ? fl + 1.0 : fl;
+}
+
+@inline
+function roundHalfUpU8(x: f64): u8 {
+  return u8(roundHalfUpF64(x));
+}
+
+function buildStretchLut(ptr: usize, bins: i32, maxT: f64, isAsinh: bool, topSentinel: i16): void {
+  const step = maxT / f64(bins);
+  const logScale = 255.0 / Math.log(1001.0);
+  const asinhScale = 255.0 / Math.asinh(10.0);
+  for (let b = 0; b < bins; b++) {
+    let t0 = f64(b) * step - 1e-12;
+    if (t0 < 0.0) t0 = 0.0;
+    let t1 = f64(b + 1) * step + 1e-12;
+    if (t1 > 1.0) t1 = 1.0;
+
+    let y0: f64;
+    let y1: f64;
+    if (isAsinh) {
+      const u0 = 10.0 * t0;
+      const u1 = 10.0 * t1;
+      y0 = asinhScale * Math.log(u0 + Math.sqrt(u0 * u0 + 1.0));
+      y1 = asinhScale * Math.log(u1 + Math.sqrt(u1 * u1 + 1.0));
+    } else {
+      y0 = logScale * Math.log(1.0 + 1000.0 * t0);
+      y1 = logScale * Math.log(1.0 + 1000.0 * t1);
+    }
+    const g0 = roundHalfUpF64(y0);
+    const g1 = roundHalfUpF64(y1);
+    const safe = g0 == g1 && Math.abs(y0 - g0) < 0.499999 && Math.abs(y1 - g1) < 0.499999;
+    store<i16>(ptr + usize(b) * 2, safe ? i16(g0) : -1);
+  }
+  store<i16>(ptr + usize(bins) * 2, topSentinel);
+}
+
+function ensureLogLut(): void {
+  if (logLutReady) return;
+  buildStretchLut(LOG_FINE_LUT, FINE_BINS, FINE_LIMIT, false, -1);
+  buildStretchLut(LOG_COARSE_LUT, COARSE_BINS, 1.0, false, 255);
+  // Bin 0 of LOG_COARSE_LUT is only reached when t == 0.0 (since 0 < t < 1/64 uses LOG_FINE_LUT).
+  store<i16>(LOG_COARSE_LUT, 0);
+  logLutReady = true;
+}
+
+function ensureAsinhLut(): void {
+  if (asinhLutReady) return;
+  buildStretchLut(ASINH_LUT, ASINH_BINS, 1.0, true, 255);
+  asinhLutReady = true;
+}
+
+@inline
+function evalLogPixel(v: f64, low: f64, high: f64, invSpan: f64, span: f64, logScale: f64): u8 {
+  if (!(v > low)) return 0;
+  if (v >= high) return 255;
+  const approxT = (v - low) * invSpan;
+  const g: i32 =
+    approxT < FINE_LIMIT
+      ? i32(load<i16>(LOG_FINE_LUT + usize(i32(approxT * FINE_SCALE)) * 2))
+      : i32(load<i16>(LOG_COARSE_LUT + usize(i32(approxT * 4096.0)) * 2));
+  if (g >= 0) return u8(g);
+  return roundHalfUpU8(logScale * Math.log(1.0 + 1000.0 * ((v - low) / span)));
+}
+
+@inline
+function evalAsinhPixel(v: f64, low: f64, high: f64, invSpan: f64, span: f64, asinhScale: f64): u8 {
+  if (!(v > low)) return 0;
+  if (v >= high) return 255;
+  const approxT = (v - low) * invSpan;
+  const g: i32 = i32(load<i16>(ASINH_LUT + usize(i32(approxT * 8192.0)) * 2));
+  if (g >= 0) return u8(g);
+  const u = 10.0 * ((v - low) / span);
+  return roundHalfUpU8(asinhScale * Math.log(u + Math.sqrt(u * u + 1.0)));
 }
 
 export function stretchGreyPixels(
@@ -253,47 +341,60 @@ export function stretchGreyPixels(
     return;
   }
   const span = high - low;
+  const invSpan = 1.0 / span;
+  const fastOk = isFinite(span) && invSpan > 1e-290 && invSpan < 1e290;
+
   const vLow = f64x2.splat(low);
-  const vSpan = f64x2.splat(span);
+  const vInvSpan = f64x2.splat(invSpan);
   const vZero = f64x2.splat(0.0);
   const vOne = f64x2.splat(1.0);
   const vHalf = f64x2.splat(0.5);
   const v255 = f64x2.splat(255.0);
+  const vGuard = f64x2.splat(0.499999);
 
   if (kind == 0) {
+    const vScale255 = f64x2.splat(255.0 / span);
     for (let row = 0; row < height; row++) {
       let src = inPtr + usize((height - 1 - row) * width) * 8;
       let dst = outPtr + usize(row * width);
       let x = 0;
       const limit4 = width - 3;
-      while (x < limit4) {
-        const va = v128.load(src);
-        const vb = v128.load(src + 16);
+      if (fastOk) {
+        while (x < limit4) {
+          const va = v128.load(src);
+          const vb = v128.load(src + 16);
 
-        let ta = f64x2.div(f64x2.sub(va, vLow), vSpan);
-        ta = f64x2.pmin(vOne, f64x2.pmax(vZero, ta));
-        const sa = f64x2.mul(ta, v255);
-        const fla = f64x2.floor(sa);
-        const ra = f64x2.add(fla, v128.and(f64x2.ge(f64x2.sub(sa, fla), vHalf), vOne));
-        const ia = i32x4.trunc_sat_f64x2_s_zero(ra);
+          const sa = f64x2.pmin(v255, f64x2.pmax(vZero, f64x2.mul(f64x2.sub(va, vLow), vScale255)));
+          const ra = f64x2.floor(f64x2.add(sa, vHalf));
+          const da = f64x2.abs(f64x2.sub(sa, ra));
 
-        let tb = f64x2.div(f64x2.sub(vb, vLow), vSpan);
-        tb = f64x2.pmin(vOne, f64x2.pmax(vZero, tb));
-        const sb = f64x2.mul(tb, v255);
-        const flb = f64x2.floor(sb);
-        const rb = f64x2.add(flb, v128.and(f64x2.ge(f64x2.sub(sb, flb), vHalf), vOne));
-        const ib = i32x4.trunc_sat_f64x2_s_zero(rb);
+          const sb = f64x2.pmin(v255, f64x2.pmax(vZero, f64x2.mul(f64x2.sub(vb, vLow), vScale255)));
+          const rb = f64x2.floor(f64x2.add(sb, vHalf));
+          const db = f64x2.abs(f64x2.sub(sb, rb));
 
-        const packed: u32 =
-          u32(i32x4.extract_lane(ia, 0)) |
-          (u32(i32x4.extract_lane(ia, 1)) << 8) |
-          (u32(i32x4.extract_lane(ib, 0)) << 16) |
-          (u32(i32x4.extract_lane(ib, 1)) << 24);
-        store<u32>(dst, packed);
+          if (v128.any_true(v128.or(f64x2.ge(da, vGuard), f64x2.ge(db, vGuard)))) {
+            for (let k = 0; k < 4; k++) {
+              const v = load<f64>(src + usize(k) * 8);
+              let t = (v - low) / span;
+              if (!(t > 0.0)) t = 0.0;
+              else if (t > 1.0) t = 1.0;
+              store<u8>(dst + usize(k), roundHalfUpU8(255.0 * t));
+            }
+          } else {
+            const ia = i32x4.trunc_sat_f64x2_s_zero(ra);
+            const ib = i32x4.trunc_sat_f64x2_s_zero(rb);
+            const packed: u32 =
+              u32(i32x4.extract_lane(ia, 0)) |
+              (u32(i32x4.extract_lane(ia, 1)) << 8) |
+              (u32(i32x4.extract_lane(ib, 0)) << 16) |
+              (u32(i32x4.extract_lane(ib, 1)) << 24);
+            store<u32>(dst, packed);
+          }
 
-        src += 32;
-        dst += 4;
-        x += 4;
+          src += 32;
+          dst += 4;
+          x += 4;
+        }
       }
       while (x < width) {
         const v = load<f64>(src);
@@ -315,34 +416,46 @@ export function stretchGreyPixels(
       let dst = outPtr + usize(row * width);
       let x = 0;
       const limit4 = width - 3;
-      while (x < limit4) {
-        const va = v128.load(src);
-        const vb = v128.load(src + 16);
+      if (fastOk) {
+        while (x < limit4) {
+          const va = v128.load(src);
+          const vb = v128.load(src + 16);
 
-        let ta = f64x2.div(f64x2.sub(va, vLow), vSpan);
-        ta = f64x2.pmin(vOne, f64x2.pmax(vZero, ta));
-        const sa = f64x2.mul(f64x2.sqrt(ta), v255);
-        const fla = f64x2.floor(sa);
-        const ra = f64x2.add(fla, v128.and(f64x2.ge(f64x2.sub(sa, fla), vHalf), vOne));
-        const ia = i32x4.trunc_sat_f64x2_s_zero(ra);
+          let ta = f64x2.mul(f64x2.sub(va, vLow), vInvSpan);
+          ta = f64x2.pmin(vOne, f64x2.pmax(vZero, ta));
+          const sa = f64x2.mul(f64x2.sqrt(ta), v255);
+          const ra = f64x2.floor(f64x2.add(sa, vHalf));
+          const da = f64x2.abs(f64x2.sub(sa, ra));
 
-        let tb = f64x2.div(f64x2.sub(vb, vLow), vSpan);
-        tb = f64x2.pmin(vOne, f64x2.pmax(vZero, tb));
-        const sb = f64x2.mul(f64x2.sqrt(tb), v255);
-        const flb = f64x2.floor(sb);
-        const rb = f64x2.add(flb, v128.and(f64x2.ge(f64x2.sub(sb, flb), vHalf), vOne));
-        const ib = i32x4.trunc_sat_f64x2_s_zero(rb);
+          let tb = f64x2.mul(f64x2.sub(vb, vLow), vInvSpan);
+          tb = f64x2.pmin(vOne, f64x2.pmax(vZero, tb));
+          const sb = f64x2.mul(f64x2.sqrt(tb), v255);
+          const rb = f64x2.floor(f64x2.add(sb, vHalf));
+          const db = f64x2.abs(f64x2.sub(sb, rb));
 
-        const packed: u32 =
-          u32(i32x4.extract_lane(ia, 0)) |
-          (u32(i32x4.extract_lane(ia, 1)) << 8) |
-          (u32(i32x4.extract_lane(ib, 0)) << 16) |
-          (u32(i32x4.extract_lane(ib, 1)) << 24);
-        store<u32>(dst, packed);
+          if (v128.any_true(v128.or(f64x2.ge(da, vGuard), f64x2.ge(db, vGuard)))) {
+            for (let k = 0; k < 4; k++) {
+              const v = load<f64>(src + usize(k) * 8);
+              let t = (v - low) / span;
+              if (!(t > 0.0)) t = 0.0;
+              else if (t > 1.0) t = 1.0;
+              store<u8>(dst + usize(k), roundHalfUpU8(255.0 * Math.sqrt(t)));
+            }
+          } else {
+            const ia = i32x4.trunc_sat_f64x2_s_zero(ra);
+            const ib = i32x4.trunc_sat_f64x2_s_zero(rb);
+            const packed: u32 =
+              u32(i32x4.extract_lane(ia, 0)) |
+              (u32(i32x4.extract_lane(ia, 1)) << 8) |
+              (u32(i32x4.extract_lane(ib, 0)) << 16) |
+              (u32(i32x4.extract_lane(ib, 1)) << 24);
+            store<u32>(dst, packed);
+          }
 
-        src += 32;
-        dst += 4;
-        x += 4;
+          src += 32;
+          dst += 4;
+          x += 4;
+        }
       }
       while (x < width) {
         const v = load<f64>(src);
@@ -359,20 +472,66 @@ export function stretchGreyPixels(
   }
 
   if (kind == 2) {
-    const scale = 255.0 / Math.log(1001.0);
+    const logScale = 255.0 / Math.log(1001.0);
+    if (fastOk) {
+      ensureLogLut();
+      const vCoarseBins = f64x2.splat(4096.0);
+      const vFineLimit = f64x2.splat(FINE_LIMIT);
+      for (let row = 0; row < height; row++) {
+        let src = inPtr + usize((height - 1 - row) * width) * 8;
+        let dst = outPtr + usize(row * width);
+        let x = 0;
+        const limit4 = width - 3;
+        while (x < limit4) {
+          const va = v128.load(src);
+          const vb = v128.load(src + 16);
+          const ta = f64x2.pmin(vOne, f64x2.pmax(vZero, f64x2.mul(f64x2.sub(va, vLow), vInvSpan)));
+          const tb = f64x2.pmin(vOne, f64x2.pmax(vZero, f64x2.mul(f64x2.sub(vb, vLow), vInvSpan)));
+
+          const needFineA = v128.and(f64x2.gt(ta, vZero), f64x2.lt(ta, vFineLimit));
+          const needFineB = v128.and(f64x2.gt(tb, vZero), f64x2.lt(tb, vFineLimit));
+          if (!v128.any_true(v128.or(needFineA, needFineB))) {
+            const ia = i32x4.trunc_sat_f64x2_s_zero(f64x2.mul(ta, vCoarseBins));
+            const ib = i32x4.trunc_sat_f64x2_s_zero(f64x2.mul(tb, vCoarseBins));
+            const g0 = i32(load<i16>(LOG_COARSE_LUT + usize(i32x4.extract_lane(ia, 0)) * 2));
+            const g1 = i32(load<i16>(LOG_COARSE_LUT + usize(i32x4.extract_lane(ia, 1)) * 2));
+            const g2 = i32(load<i16>(LOG_COARSE_LUT + usize(i32x4.extract_lane(ib, 0)) * 2));
+            const g3 = i32(load<i16>(LOG_COARSE_LUT + usize(i32x4.extract_lane(ib, 1)) * 2));
+            if ((g0 | g1 | g2 | g3) >= 0) {
+              store<u32>(dst, u32(g0) | (u32(g1) << 8) | (u32(g2) << 16) | (u32(g3) << 24));
+              src += 32;
+              dst += 4;
+              x += 4;
+              continue;
+            }
+          }
+          const b0 = evalLogPixel(load<f64>(src), low, high, invSpan, span, logScale);
+          const b1 = evalLogPixel(load<f64>(src + 8), low, high, invSpan, span, logScale);
+          const b2 = evalLogPixel(load<f64>(src + 16), low, high, invSpan, span, logScale);
+          const b3 = evalLogPixel(load<f64>(src + 24), low, high, invSpan, span, logScale);
+          store<u32>(dst, u32(b0) | (u32(b1) << 8) | (u32(b2) << 16) | (u32(b3) << 24));
+          src += 32;
+          dst += 4;
+          x += 4;
+        }
+        while (x < width) {
+          store<u8>(dst, evalLogPixel(load<f64>(src), low, high, invSpan, span, logScale));
+          src += 8;
+          dst += 1;
+          x += 1;
+        }
+      }
+      return;
+    }
     for (let row = 0; row < height; row++) {
       let src = inPtr + usize((height - 1 - row) * width) * 8;
       let dst = outPtr + usize(row * width);
       for (let x = 0; x < width; x++) {
         const v = load<f64>(src);
         const t = (v - low) / span;
-        if (!(t > 0.0)) {
-          store<u8>(dst, 0);
-        } else if (t >= 1.0) {
-          store<u8>(dst, 255);
-        } else {
-          store<u8>(dst, roundHalfUpU8(scale * Math.log(1.0 + 1000.0 * t)));
-        }
+        if (!(t > 0.0)) store<u8>(dst, 0);
+        else if (t >= 1.0) store<u8>(dst, 255);
+        else store<u8>(dst, roundHalfUpU8(logScale * Math.log(1.0 + 1000.0 * t)));
         src += 8;
         dst += 1;
       }
@@ -380,20 +539,60 @@ export function stretchGreyPixels(
     return;
   }
 
-  const scale = 255.0 / Math.asinh(10.0);
+  // kind == 3: asinh
+  const asinhScale = 255.0 / Math.asinh(10.0);
+  if (fastOk) {
+    ensureAsinhLut();
+    const vAsinhBins = f64x2.splat(8192.0);
+    for (let row = 0; row < height; row++) {
+      let src = inPtr + usize((height - 1 - row) * width) * 8;
+      let dst = outPtr + usize(row * width);
+      let x = 0;
+      const limit4 = width - 3;
+      while (x < limit4) {
+        const va = v128.load(src);
+        const vb = v128.load(src + 16);
+        const ta = f64x2.pmin(vOne, f64x2.pmax(vZero, f64x2.mul(f64x2.sub(va, vLow), vInvSpan)));
+        const tb = f64x2.pmin(vOne, f64x2.pmax(vZero, f64x2.mul(f64x2.sub(vb, vLow), vInvSpan)));
+        const ia = i32x4.trunc_sat_f64x2_s_zero(f64x2.mul(ta, vAsinhBins));
+        const ib = i32x4.trunc_sat_f64x2_s_zero(f64x2.mul(tb, vAsinhBins));
+        const g0 = i32(load<i16>(ASINH_LUT + usize(i32x4.extract_lane(ia, 0)) * 2));
+        const g1 = i32(load<i16>(ASINH_LUT + usize(i32x4.extract_lane(ia, 1)) * 2));
+        const g2 = i32(load<i16>(ASINH_LUT + usize(i32x4.extract_lane(ib, 0)) * 2));
+        const g3 = i32(load<i16>(ASINH_LUT + usize(i32x4.extract_lane(ib, 1)) * 2));
+        if ((g0 | g1 | g2 | g3) >= 0) {
+          store<u32>(dst, u32(g0) | (u32(g1) << 8) | (u32(g2) << 16) | (u32(g3) << 24));
+        } else {
+          const b0 = g0 >= 0 ? u8(g0) : evalAsinhPixel(load<f64>(src), low, high, invSpan, span, asinhScale);
+          const b1 = g1 >= 0 ? u8(g1) : evalAsinhPixel(load<f64>(src + 8), low, high, invSpan, span, asinhScale);
+          const b2 = g2 >= 0 ? u8(g2) : evalAsinhPixel(load<f64>(src + 16), low, high, invSpan, span, asinhScale);
+          const b3 = g3 >= 0 ? u8(g3) : evalAsinhPixel(load<f64>(src + 24), low, high, invSpan, span, asinhScale);
+          store<u32>(dst, u32(b0) | (u32(b1) << 8) | (u32(b2) << 16) | (u32(b3) << 24));
+        }
+        src += 32;
+        dst += 4;
+        x += 4;
+      }
+      while (x < width) {
+        store<u8>(dst, evalAsinhPixel(load<f64>(src), low, high, invSpan, span, asinhScale));
+        src += 8;
+        dst += 1;
+        x += 1;
+      }
+    }
+    return;
+  }
   for (let row = 0; row < height; row++) {
     let src = inPtr + usize((height - 1 - row) * width) * 8;
     let dst = outPtr + usize(row * width);
     for (let x = 0; x < width; x++) {
       const v = load<f64>(src);
       const t = (v - low) / span;
-      if (!(t > 0.0)) {
-        store<u8>(dst, 0);
-      } else if (t >= 1.0) {
-        store<u8>(dst, 255);
-      } else {
+      if (!(t > 0.0)) store<u8>(dst, 0);
+      else if (t >= 1.0) store<u8>(dst, 255);
+      else {
         const u = 10.0 * t;
-        store<u8>(dst, roundHalfUpU8(scale * Math.log(u + Math.sqrt(u * u + 1.0))));
+        store<u8>(dst, roundHalfUpU8(asinhScale * Math.log(u + Math.sqrt(u * u + 1.0))));
       }
       src += 8;
       dst += 1;

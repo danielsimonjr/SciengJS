@@ -38,7 +38,7 @@ Benchmark environment: Node.js v26.15.1 on Windows, warm medians across repeated
 
 ## AssemblyScript / WebAssembly Kernels
 
-Binary: `assets/scieng-kernels.wasm` (**10,211 bytes**, compiled with `assemblyscript@0.28.21` `asc -O3 --converge --noAssert --runtime stub --enable simd bulk-memory sign-extension nontrapping-f2i`).
+Binary: `assets/scieng-kernels.wasm` (**13,884 bytes** after SIMD+LUT stretch upgrade, compiled with `assemblyscript@0.28.21` `asc -O3 --converge --noAssert --runtime stub --enable simd bulk-memory sign-extension nontrapping-f2i`).
 Cold load + compile + instantiate: **1.561 ms** on Node v26.15.1 (`read 0.743 ms`, `compile 0.428 ms`, `instantiate 0.389 ms`); **11.307 ms** on Bun 1.5.0.
 All kept kernels are **100% bit-identical (0 byte diffs / 0 ULP)** vs already-optimized pure-JS fallbacks, use reused 16-byte-aligned linear-memory scratch buffers (zero per-element crossings), and fall back cleanly below their measured crossover threshold or when WebAssembly is unavailable.
 
@@ -52,6 +52,7 @@ All kept kernels are **100% bit-identical (0 byte diffs / 0 ULP)** vs already-op
 | 2026-12-28 | `plotTransformLinear` (200k / 1M pts `Float64Array`) | 3.384 / 17.057 ms (Node) | 1.164 / 5.909 ms (Node) | 2.91x / 2.89x (1.42–2.22x Bun) | 2048 pts | 0 maxAbsDiff; SIMD `f64x2` scale + extent + finiteness check |
 | 2026-12-28 | `writeStl` end-to-end (50k / 200k tris, Node `dist/`) | 1.626 / 6.489 ms (post-JS-opt) | 1.183 / 4.584 ms (cold 50k: 17.95 -> 4.55 ms) | 1.37x / 1.42x (3.94x cold) | 256 facets | Wired `encodeStlFacets` + `meshBoundsAndFinite` into `src/mesh/stl.ts`; 0 byte diffs; Bun 1.43x/1.17x |
 | 2026-12-28 | `writeGlb` end-to-end (50k / 200k tris, Node `dist/`) | 0.499 / 2.303 ms (post-JS-opt) | 0.279 / 1.220 ms (cold 50k: 4.53 -> 1.44 ms) | 1.79x / 1.89x (3.15x cold) | 512 verts | Wired `meshBoundsAndFinite` into `src/mesh/glb.ts`; 0 byte diffs; Bun 2.67x/1.26x |
+| 2026-12-28 | `greyPixels` end-to-end (1024x1024: linear / sqrt / log / asinh, Node `dist/`) | 2.94 / 5.93 / 7.12 / 7.11 ms (post-LUT-JS-opt) | 2.35 / 3.99 / 5.30 / 4.21 ms | 1.25x / 1.49x / 1.34x / 1.69x | 4096 px | Upgraded `stretchGreyPixels` with lazy linear-memory LUTs + 4-px `f64x2` SIMD clamping & wired into `src/fits/stretch.ts`; 16/16 SHA-256 bit-identical; Bun 1.01–1.48x at 1024x1024 (1.15–2.84x at 128–256) |
 
 ### WASM Kernels Benchmarked and Rejected
 - `crc32Slicing8`: Native C++ `node:zlib` `crc32` beats WASM slicing-by-8 by 2.3–2.7x on Node (`1.47 ms` vs `3.42 ms` at 4 MB) and 24–31x on Bun (`0.118 ms` vs `3.02 ms`).

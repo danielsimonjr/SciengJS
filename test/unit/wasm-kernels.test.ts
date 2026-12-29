@@ -431,3 +431,59 @@ describe("Phase 2A: writeStl and writeGlb WASM/JS parity", () => {
     }
   });
 });
+
+describe("Phase 2B: greyPixels WASM SIMD+LUT vs Track-A JS LUT parity", () => {
+  const kinds: readonly WasmStretchKind[] = ["linear", "sqrt", "log", "asinh"];
+
+  test("greyPixels produces bit-identical bytes with WASM enabled vs disabled across all 4 stretches and edge cases", () => {
+    for (const [w, h] of [
+      [17, 13],
+      [64, 64],
+      [101, 99],
+      [256, 256],
+    ]) {
+      const n = w * h;
+      const values = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        if (i % 193 === 0) values[i] = NaN;
+        else if (i % 197 === 0) values[i] = Infinity;
+        else if (i % 199 === 0) values[i] = -Infinity;
+        else if (i % 17 === 0) values[i] = -50 + (i % 50) * 1e-4; // exercise fine region (0, 1/64)
+        else values[i] = Math.sin(i * 0.031) * 150 + 50;
+      }
+      for (let k = 0; k < Math.min(256, n); k++) {
+        values[k] = -50 + ((k + 0.5) / 255) * 200;
+      }
+
+      for (const kind of kinds) {
+        setWasmKernelsEnabled(true);
+        const wasmOut = greyPixels(values, w, h, { low: -50, high: 150 }, kind);
+        setWasmKernelsEnabled(false);
+        const jsOut = greyPixels(values, w, h, { low: -50, high: 150 }, kind);
+        expect(Buffer.compare(wasmOut, jsOut)).toBe(0);
+      }
+    }
+  });
+
+  test("greyPixels matches JS on extreme spans (overflowing span=Infinity and tiny span=1e-300)", () => {
+    const w = 64;
+    const h = 64;
+    const n = w * h;
+    const huge = new Float64Array(n);
+    const tiny = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      huge[i] = (i / n - 0.5) * 2e307;
+      tiny[i] = (i / n) * 1e-300;
+    }
+    for (const kind of kinds) {
+      setWasmKernelsEnabled(true);
+      const wHuge = greyPixels(huge, w, h, { low: -1e308, high: 1e308 }, kind);
+      const wTiny = greyPixels(tiny, w, h, { low: 0, high: 1e-300 }, kind);
+      setWasmKernelsEnabled(false);
+      const jHuge = greyPixels(huge, w, h, { low: -1e308, high: 1e308 }, kind);
+      const jTiny = greyPixels(tiny, w, h, { low: 0, high: 1e-300 }, kind);
+      expect(Buffer.compare(wHuge, jHuge)).toBe(0);
+      expect(Buffer.compare(wTiny, jTiny)).toBe(0);
+    }
+  });
+});

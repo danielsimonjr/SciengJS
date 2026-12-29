@@ -1,4 +1,5 @@
 import { STRETCHES } from "../option-limits.ts";
+import { isWasmKernelsAvailable, STRETCH_WASM_MIN_PIXELS, stretchGreyPixels } from "../wasm/index.ts";
 
 export { STRETCHES } from "../option-limits.ts";
 
@@ -553,10 +554,14 @@ export function greyOf(value: number, limits: Limits, kind: Stretch): number {
  * bottom row, so the function turns the rows. Without limits, each pixel is 0.
  */
 export function greyPixels(values: Float64Array, width: number, height: number, limits: Limits | undefined, kind: Stretch): Uint8Array {
-  const pixels = new Uint8Array(width * height);
-  if (limits === undefined || !(limits.high > limits.low)) return pixels;
+  const total = width * height;
+  if (limits === undefined || !(limits.high > limits.low)) return new Uint8Array(total);
   const low = limits.low;
   const high = limits.high;
+  if (width > 0 && height > 0 && total >= STRETCH_WASM_MIN_PIXELS && isWasmKernelsAvailable()) {
+    return stretchGreyPixels(values, width, height, low, high, kind);
+  }
+  const pixels = new Uint8Array(total);
   const span = high - low;
   const invSpan = 1 / span;
   const useFastScale = Number.isFinite(span) && invSpan > 1e-290 && invSpan < 1e290;
