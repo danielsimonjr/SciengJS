@@ -3,6 +3,7 @@
  * to right, and uses no regular expression on the text. Each token has the line and the column of its first character.
  */
 import { RenderError, inputError } from "../errors.ts";
+import { parseStringFloat } from "./ascii-number.ts";
 
 /** The largest number of tokens of one file. */
 export const MAX_USDA_TOKENS = 16000000;
@@ -61,8 +62,9 @@ const AT = 64;
 const BACKSLASH = 92;
 const UNDERSCORE = 95;
 
-/** The punctuation characters. Each one is one token. */
-const PUNCTUATION = "()[]{}=,;:";
+/** Pre-indexed single-character punctuation strings for O(1) lookup without allocation. */
+const PUNCT_BY_CODE: (string | undefined)[] = new Array(128);
+for (const ch of "()[]{}=,;:") PUNCT_BY_CODE[ch.charCodeAt(0)] = ch;
 
 /** Whether the character code is a decimal digit. */
 function isDigit(c: number): boolean {
@@ -76,7 +78,7 @@ function isIdentStart(c: number): boolean {
 
 /** Whether the character code can continue an identifier: an ASCII letter, a digit or an underscore. */
 function isIdentPart(c: number): boolean {
-  return isIdentStart(c) || isDigit(c);
+  return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === UNDERSCORE;
 }
 
 /** Whether the character code ends a line. */
@@ -105,15 +107,27 @@ function passLineEnd(scan: UsdaScanner, at: number): number {
 }
 
 /** Moves the scanner past the blanks, the line ends and the comments. */
-function skipBlanks(scan: UsdaScanner): void {
-  const { text } = scan;
+export function skipUsdaBlanks(scan: UsdaScanner): void {
+  const text = scan.text;
+  const len = text.length;
   let at = scan.at;
-  while (at < text.length) {
+  while (at < len) {
     const c = text.charCodeAt(at);
     if (c === SPACE || c === TAB) at++;
-    else if (isLineEnd(c)) at = passLineEnd(scan, at);
-    else if (c === HASH) {
-      while (at < text.length && !isLineEnd(text.charCodeAt(at))) at++;
+    else if (c === LF) {
+      at++;
+      scan.line++;
+      scan.lineStart = at;
+    } else if (c === CR) {
+      at = text.charCodeAt(at + 1) === LF ? at + 2 : at + 1;
+      scan.line++;
+      scan.lineStart = at;
+    } else if (c === HASH) {
+      while (at < len) {
+        const d = text.charCodeAt(at);
+        if (d === LF || d === CR) break;
+        at++;
+      }
     } else break;
   }
   scan.at = at;
@@ -140,7 +154,7 @@ function digitsEnd(text: string, at: number): number {
 /** Whether a number can start at `at`: a digit, or a full stop and a digit. */
 function startsNumber(text: string, at: number): boolean {
   const c = text.charCodeAt(at);
-  return isDigit(c) || (c === FULL_STOP && isDigit(text.charCodeAt(at + 1)));
+  return (c >= 48 && c <= 57) || (c === FULL_STOP && isDigit(text.charCodeAt(at + 1)));
 }
 
 /**
@@ -148,38 +162,43 @@ function startsNumber(text: string, at: number): boolean {
  * string or a path that does not end reject with E_INPUT. One token more than the limit rejects with E_LIMIT.
  */
 export function nextToken(scan: UsdaScanner): UsdaToken {
-  skipBlanks(scan);
-  const { text } = scan;
+  skipUsdaBlanks(scan);
+  const text = scan.text;
+  const len = text.length;
   const at = scan.at;
   const line = scan.line;
   const column = at - scan.lineStart + 1;
-  const token = (kind: UsdaTokenKind, content: string, end: number, value = NaN, integer = false): UsdaToken => {
-    scan.at = end;
-    return { kind, text: content, value, integer, line, column };
-  };
-  if (at >= text.length) return token("end", "", at);
+  if (at >= len) return { kind: "end", text: "", value: NaN, integer: false, line, column };
   if (scan.tokens >= scan.maxTokens) {
     throw new RenderError("E_LIMIT", `line ${line}: the usda file has more than ${scan.maxTokens} tokens`, { limit: "unregistered", line, column });
   }
   scan.tokens++;
-  const fail = (message: string): RenderError => inputError(line, message, column);
   const c = text.charCodeAt(at);
+
+  if (c < 128) {
+    const punct = PUNCT_BY_CODE[c];
+    if (punct !== undefined) {
+      scan.at = at + 1;
+      return { kind: "punct", text: punct, value: NaN, integer: false, line, column };
+    }
+  }
 
   if (c === DOUBLE_QUOTE || c === SINGLE_QUOTE) {
     const triple = text.charCodeAt(at + 1) === c && text.charCodeAt(at + 2) === c;
     const from = triple ? at + 3 : at + 1;
     let i = from;
     for (;;) {
-      if (i >= text.length) throw fail("the string does not end");
+      if (i >= len) throw inputError(line, "the string does not end", column);
       const d = text.charCodeAt(i);
       if (d === BACKSLASH) i += 2;
-      else if (isLineEnd(d)) {
-        if (!triple) throw fail("the string does not end on its line");
+      else if (d === LF || d === CR) {
+        if (!triple) throw inputError(line, "the string does not end on its line", column);
         i = passLineEnd(scan, i);
       } else if (d === c && (!triple || (text.charCodeAt(i + 1) === c && text.charCodeAt(i + 2) === c))) break;
       else i++;
     }
-    return token("string", text.slice(from, i), triple ? i + 3 : i + 1);
+    scan.at = triple ? i + 3 : i + 1;
+    return { kind: "string", text: text.slice(from, i), value: NaN, integer: false, line, column };
   }
 
   if (c === AT) {
@@ -188,28 +207,31 @@ export function nextToken(scan: UsdaScanner): UsdaToken {
     let i = from;
     for (;;) {
       const d = text.charCodeAt(i);
-      if (i >= text.length || isLineEnd(d)) throw fail("the asset path does not end on its line");
+      if (i >= len || d === LF || d === CR) throw inputError(line, "the asset path does not end on its line", column);
       if (d === AT && (!triple || (text.charCodeAt(i + 1) === AT && text.charCodeAt(i + 2) === AT))) break;
       i++;
     }
     scan.assets++;
-    return token("asset", text.slice(from, i), triple ? i + 3 : i + 1);
+    scan.at = triple ? i + 3 : i + 1;
+    return { kind: "asset", text: text.slice(from, i), value: NaN, integer: false, line, column };
   }
 
   if (c === LESS) {
     let i = at + 1;
     for (;;) {
       const d = text.charCodeAt(i);
-      if (i >= text.length || isLineEnd(d)) throw fail("the scene path does not end on its line");
+      if (i >= len || d === LF || d === CR) throw inputError(line, "the scene path does not end on its line", column);
       if (d === GREATER) break;
       i++;
     }
-    return token("path", text.slice(at + 1, i), i + 1);
+    scan.at = i + 1;
+    return { kind: "path", text: text.slice(at + 1, i), value: NaN, integer: false, line, column };
   }
 
   if (isIdentStart(c)) {
     const end = identEnd(text, at);
-    return token("ident", text.slice(at, end), end);
+    scan.at = end;
+    return { kind: "ident", text: text.slice(at, end), value: NaN, integer: false, line, column };
   }
 
   const signed = c === PLUS || c === MINUS;
@@ -227,24 +249,25 @@ export function nextToken(scan: UsdaScanner): UsdaToken {
       const sign = text.charCodeAt(i + 1);
       const digits = sign === PLUS || sign === MINUS ? i + 2 : i + 1;
       i = digitsEnd(text, digits);
-      if (i === digits) throw fail("the exponent of a number has no digit");
+      if (i === digits) throw inputError(line, "the exponent of a number has no digit", column);
     }
     const after = text.charCodeAt(i);
     if (isIdentPart(after) || after === FULL_STOP) {
-      throw fail(`a letter, a digit, an underscore or a full stop follows the number ${text.slice(at, i)}`);
+      throw inputError(line, `a letter, a digit, an underscore or a full stop follows the number ${text.slice(at, i)}`, column);
     }
-    const content = text.slice(at, i);
-    return token("number", content, i, Number(content), integer);
+    const value = parseStringFloat(text, at, i);
+    scan.at = i;
+    return { kind: "number", text: text.slice(at, i), value, integer, line, column };
   }
   if (signed) {
     const end = isIdentStart(text.charCodeAt(first)) ? identEnd(text, first) : first;
     const word = text.slice(first, end);
-    if (word !== "inf" && word !== "nan") throw fail("a sign has no number after it");
-    return token("ident", text.slice(at, end), end);
+    if (word !== "inf" && word !== "nan") throw inputError(line, "a sign has no number after it", column);
+    scan.at = end;
+    return { kind: "ident", text: text.slice(at, end), value: NaN, integer: false, line, column };
   }
 
-  if (PUNCTUATION.includes(text[at]!)) return token("punct", text[at]!, at + 1);
-  throw fail(`the character ${JSON.stringify(String.fromCodePoint(text.codePointAt(at)!))} is not in the USD text subset`);
+  throw inputError(line, `the character ${JSON.stringify(String.fromCodePoint(text.codePointAt(at)!))} is not in the USD text subset`, column);
 }
 
 /** The value of a hexadecimal digit, or -1 for each other character code. */

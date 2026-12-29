@@ -8,6 +8,7 @@ import { WarningKinds } from "../diagnostics.ts";
 import { RenderError, stageError, type ErrorLimit } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { readXml, xmlAttribute, xmlPosition, type XmlElement } from "../xml/strict.ts";
+import { parseStringFloat } from "./ascii-number.ts";
 import { withRoom } from "./grow.ts";
 import { MESH_NAME_MAX, type CadFace, type CadMesh, type MeshFile } from "./read.ts";
 
@@ -30,9 +31,20 @@ const MAX_SHOWN = 100;
 /** The largest number of copies of objects that one build gives, when the caller gives no limit. */
 export const MAX_3MF_COPIES = 65536;
 
+/** Parses a non-negative decimal integer string `/^\d+$/` into a safe integer, or returns -1 if invalid. */
+function parseUnsignedInt(text: string): number {
+  const len = text.length;
+  if (len === 0) return -1;
+  let value = 0;
+  for (let i = 0; i < len; i++) {
+    const d = text.charCodeAt(i) - 48;
+    if (d < 0 || d > 9) return -1;
+    value = value * 10 + d;
+  }
+  return Number.isSafeInteger(value) ? value : -1;
+}
+
 /** A decimal number with an optional sign, fraction and exponent. The rule is that of an ASCII STL file. */
-const NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
-const INDEX = /^\d+$/;
 const COLOUR = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})(?:[0-9a-fA-F]{2})?$/;
 
 /** The warning of a model with a property that the reader does not read. */
@@ -140,17 +152,25 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
   const index = (element: XmlElement, name: string): number | undefined => {
     const value = xmlAttribute(element, name);
     if (value === undefined) return undefined;
-    const number = INDEX.test(value) ? Number(value) : NaN;
-    if (!Number.isSafeInteger(number)) throw fail(element.offset, `the attribute ${name} of the ${element.local} of the 3mf model is ${shown(value)}; the value is a decimal index`);
+    const number = parseUnsignedInt(value);
+    if (number < 0) throw fail(element.offset, `the attribute ${name} of the ${element.local} of the 3mf model is ${shown(value)}; the value is a decimal index`);
     return number;
   };
   const needIndex = (element: XmlElement, name: string): number => {
-    need(element, name);
-    return index(element, name)!;
-  };
-  const coordinate = (element: XmlElement, name: string): number => {
     const value = need(element, name);
-    const number = NUMBER.test(value) ? Number(value) : NaN;
+    const number = parseUnsignedInt(value);
+    if (number < 0) throw fail(element.offset, `the attribute ${name} of the ${element.local} of the 3mf model is ${shown(value)}; the value is a decimal index`);
+    return number;
+  };
+  const parseIndexValue = (element: XmlElement, name: string, value: string | undefined): number | undefined => {
+    if (value === undefined) return undefined;
+    const number = parseUnsignedInt(value);
+    if (number < 0) throw fail(element.offset, `the attribute ${name} of the ${element.local} of the 3mf model is ${shown(value)}; the value is a decimal index`);
+    return number;
+  };
+  const parseCoordValue = (element: XmlElement, name: string, value: string | undefined): number => {
+    if (value === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute ${name}`);
+    const number = parseStringFloat(value, 0, value.length);
     if (!Number.isFinite(Math.fround(number))) throw fail(element.offset, `the attribute ${name} of the ${element.local} of the 3mf model is ${shown(value)}; the value is a finite number`);
     return number;
   };
@@ -159,7 +179,7 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
     const value = xmlAttribute(element, "transform");
     if (value === undefined) return IDENTITY;
     const words = value.trim().split(/ +/);
-    const numbers = words.map((word) => (NUMBER.test(word) ? Number(word) : NaN));
+    const numbers = words.map((word) => parseStringFloat(word, 0, word.length));
     if (numbers.length !== 12 || !numbers.every(Number.isFinite)) {
       throw fail(element.offset, `the transform of the ${element.local} of the 3mf model is ${shown(value)}; a transform is 12 finite numbers`);
     }
@@ -183,12 +203,17 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
   /** The table of the properties of the triangles. The entry 0 is a triangle with no `pid` and no `p1`. */
   const propertyTable: Property[] = [{ pid: undefined, index: undefined }];
   const propertyNumber = new Map<string, number>();
+  let lastPid: number | undefined = undefined;
+  let lastP1: number | undefined = undefined;
+  let lastPropNum = 0;
   const foreign = new WarningKinds();
   let ignoredProperty = false;
 
   const noteAttributes = (element: XmlElement): void => {
-    for (const attribute of element.attributes) {
-      if (attribute.namespace !== "" && attribute.namespace !== XML_NAMESPACE) foreign.add(attribute.namespace, true);
+    const attrs = element.attributes;
+    for (let i = 0; i < attrs.length; i++) {
+      const ns = attrs[i]!.namespace;
+      if (ns !== "" && ns !== XML_NAMESPACE) foreign.add(ns, true);
     }
   };
   const inCore = (element: XmlElement, local: string): boolean => element.local === local && element.namespace === THREEMF_CORE_NAMESPACE;
@@ -197,37 +222,97 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
     if (allVertices >= maxVertices) {
       throw error("maxCadFacets", element.offset, `the 3mf model has more than ${maxVertices} vertices; the limit is three times the facet limit ${maxFacets}`);
     }
-    vertices = withRoom(vertices, 3 * vertexCount, 3);
-    vertices[3 * vertexCount] = coordinate(element, "x");
-    vertices[3 * vertexCount + 1] = coordinate(element, "y");
-    vertices[3 * vertexCount + 2] = coordinate(element, "z");
+    let sx: string | undefined;
+    let sy: string | undefined;
+    let sz: string | undefined;
+    const attrs = element.attributes;
+    for (let i = 0; i < attrs.length; i++) {
+      const a = attrs[i]!;
+      if (a.namespace === "") {
+        if (a.local === "x") sx = a.value;
+        else if (a.local === "y") sy = a.value;
+        else if (a.local === "z") sz = a.value;
+      } else if (a.namespace !== XML_NAMESPACE) {
+        foreign.add(a.namespace, true);
+      }
+    }
+    const v3 = 3 * vertexCount;
+    if (v3 + 3 > vertices.length) vertices = withRoom(vertices, v3, 3);
+    vertices[v3] = parseCoordValue(element, "x", sx);
+    vertices[v3 + 1] = parseCoordValue(element, "y", sy);
+    vertices[v3 + 2] = parseCoordValue(element, "z", sz);
     vertexCount += 1;
     allVertices += 1;
   };
 
   const takeTriangle = (element: XmlElement): void => {
     if (allTriangles >= maxFacets) throw error("maxCadFacets", element.offset, `the 3mf model has more than ${maxFacets} triangles; the limit is ${maxFacets}`);
-    indices = withRoom(indices, 3 * triangleCount, 3);
-    properties = withRoom(properties, triangleCount, 1);
-    for (const [k, name] of ["v1", "v2", "v3"].entries()) {
-      const vertex = needIndex(element, name);
-      if (vertex >= vertexCount) throw fail(element.offset, `the triangle of the 3mf model names the vertex ${vertex}; its mesh has ${vertexCount} vertices`);
-      indices[3 * triangleCount + k] = vertex;
+    let sv1: string | undefined;
+    let sv2: string | undefined;
+    let sv3: string | undefined;
+    let spid: string | undefined;
+    let sp1: string | undefined;
+    let sp2: string | undefined;
+    let sp3: string | undefined;
+    const attrs = element.attributes;
+    for (let i = 0; i < attrs.length; i++) {
+      const a = attrs[i]!;
+      if (a.namespace === "") {
+        const local = a.local;
+        if (local === "v1") sv1 = a.value;
+        else if (local === "v2") sv2 = a.value;
+        else if (local === "v3") sv3 = a.value;
+        else if (local === "pid") spid = a.value;
+        else if (local === "p1") sp1 = a.value;
+        else if (local === "p2") sp2 = a.value;
+        else if (local === "p3") sp3 = a.value;
+      } else if (a.namespace !== XML_NAMESPACE) {
+        foreign.add(a.namespace, true);
+      }
     }
-    const pid = index(element, "pid");
-    const p1 = index(element, "p1");
-    const p2 = index(element, "p2");
-    const p3 = index(element, "p3");
+    if (sv1 === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute v1`);
+    const v1 = parseUnsignedInt(sv1);
+    if (v1 < 0) throw fail(element.offset, `the attribute v1 of the ${element.local} of the 3mf model is ${shown(sv1)}; the value is a decimal index`);
+    if (v1 >= vertexCount) throw fail(element.offset, `the triangle of the 3mf model names the vertex ${v1}; its mesh has ${vertexCount} vertices`);
+
+    if (sv2 === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute v2`);
+    const v2 = parseUnsignedInt(sv2);
+    if (v2 < 0) throw fail(element.offset, `the attribute v2 of the ${element.local} of the 3mf model is ${shown(sv2)}; the value is a decimal index`);
+    if (v2 >= vertexCount) throw fail(element.offset, `the triangle of the 3mf model names the vertex ${v2}; its mesh has ${vertexCount} vertices`);
+
+    if (sv3 === undefined) throw fail(element.offset, `the ${element.local} of the 3mf model has no attribute v3`);
+    const v3 = parseUnsignedInt(sv3);
+    if (v3 < 0) throw fail(element.offset, `the attribute v3 of the ${element.local} of the 3mf model is ${shown(sv3)}; the value is a decimal index`);
+    if (v3 >= vertexCount) throw fail(element.offset, `the triangle of the 3mf model names the vertex ${v3}; its mesh has ${vertexCount} vertices`);
+
+    const t3 = 3 * triangleCount;
+    if (t3 + 3 > indices.length) indices = withRoom(indices, t3, 3);
+    if (triangleCount + 1 > properties.length) properties = withRoom(properties, triangleCount, 1);
+    indices[t3] = v1;
+    indices[t3 + 1] = v2;
+    indices[t3 + 2] = v3;
+
+    const pid = parseIndexValue(element, "pid", spid);
+    const p1 = parseIndexValue(element, "p1", sp1);
+    const p2 = parseIndexValue(element, "p2", sp2);
+    const p3 = parseIndexValue(element, "p3", sp3);
     if ((p2 !== undefined && p2 !== p1) || (p3 !== undefined && p3 !== p1)) ignoredProperty = true;
     let number = 0;
     if (pid !== undefined || p1 !== undefined) {
-      const key = `${pid ?? ""}/${p1 ?? ""}`;
-      const known = propertyNumber.get(key);
-      if (known === undefined) {
-        number = propertyTable.length;
-        propertyNumber.set(key, number);
-        propertyTable.push({ pid, index: p1 });
-      } else number = known;
+      if (pid === lastPid && p1 === lastP1) {
+        number = lastPropNum;
+      } else {
+        const key = `${pid ?? ""}/${p1 ?? ""}`;
+        const known = propertyNumber.get(key);
+        if (known === undefined) {
+          number = propertyTable.length;
+          propertyNumber.set(key, number);
+          propertyTable.push({ pid, index: p1 });
+        } else number = known;
+        lastPid = pid;
+        lastP1 = p1;
+        lastPropNum = number;
+      }
     }
     properties[triangleCount] = number;
     if (!firstUse.has(number)) firstUse.set(number, element.offset);
@@ -241,27 +326,35 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
       foreign.add(element.namespace, true);
       return true;
     }
-    noteAttributes(element);
     switch (element.local) {
       case "vertex":
-        if (!inCore(parent, "vertices")) return false;
+        if (!inCore(parent, "vertices")) {
+          noteAttributes(element);
+          return false;
+        }
         takeVertex(element);
         return true;
       case "triangle":
-        if (!inCore(parent, "triangles")) return false;
+        if (!inCore(parent, "triangles")) {
+          noteAttributes(element);
+          return false;
+        }
         takeTriangle(element);
         return true;
       case "vertices":
+        noteAttributes(element);
         if (!inCore(parent, "mesh")) throw fail(element.offset, "the vertices element of the 3mf model is not in a mesh");
         if (verticesClosed) throw fail(element.offset, "a mesh of the 3mf model has two vertices elements");
         verticesClosed = true;
         return false;
       case "triangles":
+        noteAttributes(element);
         if (!inCore(parent, "mesh")) throw fail(element.offset, "the triangles element of the 3mf model is not in a mesh");
         if (trianglesClosed) throw fail(element.offset, "a mesh of the 3mf model has two triangles elements");
         trianglesClosed = true;
         return false;
       case "mesh":
+        noteAttributes(element);
         if (!inCore(parent, "object")) throw fail(element.offset, "the mesh element of the 3mf model is not in an object");
         meshOf.set(element, { positions: vertices.slice(0, 3 * vertexCount), indices: indices.slice(0, 3 * triangleCount), properties: properties.slice(0, triangleCount), firstUse });
         vertexCount = 0;
@@ -272,8 +365,10 @@ export function read3mfModel(source: string, maxFacets: number, maxCopies: numbe
         return false;
       case "metadata":
       case "metadatagroup":
+        noteAttributes(element);
         return true;
       default:
+        noteAttributes(element);
         return false;
     }
   };

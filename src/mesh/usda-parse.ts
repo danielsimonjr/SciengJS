@@ -7,7 +7,8 @@
 import { WarningKinds } from "../diagnostics.ts";
 import { RenderError, inputError, type ErrorLimit, stageError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
-import { decodeUsdaString, nextToken, usdaScanner, type UsdaScanner, type UsdaToken } from "./usda-tokens.ts";
+import { parseStringFloat } from "./ascii-number.ts";
+import { decodeUsdaString, nextToken, skipUsdaBlanks, usdaScanner, type UsdaScanner, type UsdaToken } from "./usda-tokens.ts";
 
 /** The largest number of names of one `xformOpOrder`. */
 export const MAX_USDA_OPS = 64;
@@ -250,6 +251,258 @@ function spend(p: Parser, kind: Budget): void {
 }
 
 /**
+ * Fast-scans a plain decimal number directly on `scan` without allocating a `UsdaToken` or substring.
+ * Returns the parsed finite number and advances `scan.at` & `scan.tokens`, or returns `NaN` leaving `scan` unchanged
+ * so the caller falls back to `nextToken` for exact error reporting.
+ */
+function scanFastFiniteNumber(scan: UsdaScanner): number {
+  skipUsdaBlanks(scan);
+  const text = scan.text;
+  const len = text.length;
+  const at = scan.at;
+  if (at >= len || scan.tokens >= scan.maxTokens) return NaN;
+  const c0 = text.charCodeAt(at);
+  let i = c0 === 43 || c0 === 45 ? at + 1 : at;
+  if (i >= len) return NaN;
+  const first = text.charCodeAt(i);
+  if (!((first >= 48 && first <= 57) || (first === 46 && i + 1 < len && text.charCodeAt(i + 1) >= 48 && text.charCodeAt(i + 1) <= 57))) return NaN;
+  while (i < len) {
+    const d = text.charCodeAt(i) - 48;
+    if (d < 0 || d > 9) break;
+    i++;
+  }
+  if (i < len && text.charCodeAt(i) === 46) {
+    i++;
+    while (i < len) {
+      const d = text.charCodeAt(i) - 48;
+      if (d < 0 || d > 9) break;
+      i++;
+    }
+  }
+  if (i < len) {
+    const e = text.charCodeAt(i);
+    if (e === 69 || e === 101) {
+      i++;
+      if (i < len && (text.charCodeAt(i) === 43 || text.charCodeAt(i) === 45)) i++;
+      const dStart = i;
+      while (i < len) {
+        const d = text.charCodeAt(i) - 48;
+        if (d < 0 || d > 9) break;
+        i++;
+      }
+      if (i === dStart) return NaN;
+    }
+  }
+  if (i < len) {
+    const after = text.charCodeAt(i);
+    if ((after >= 65 && after <= 90) || (after >= 97 && after <= 122) || (after >= 48 && after <= 57) || after === 95 || after === 46) return NaN;
+  }
+  const value = parseStringFloat(text, at, i);
+  if (!Number.isFinite(value)) return NaN;
+  scan.at = i;
+  scan.tokens++;
+  return value;
+}
+
+/**
+ * Fast-reads a `[ (x, y, z), ... ]` numeric tuple array directly from `p.scan` with zero token-object allocations.
+ * Falls back to the exact `nextToken`/`unexpected`/`spend` path on any anomaly or limit hit.
+ */
+function readTuple3Array(p: Parser, kind: "points" | "colours"): number[] {
+  const values: number[] = [];
+  expectPunct(p, "[");
+  if (p.peeked !== undefined) {
+    if (isPunct(p.peeked, "]")) {
+      p.peeked = undefined;
+      return values;
+    }
+    for (;;) {
+      spend(p, kind);
+      tuple(p, 3, values);
+      const token = next(p);
+      if (isPunct(token, "]")) return values;
+      if (!isPunct(token, ",")) throw unexpected(token, '"," or "]"');
+    }
+  }
+  const scan = p.scan;
+  const text = scan.text;
+  const len = text.length;
+  const limit = 3 * p.maxFacets;
+  skipUsdaBlanks(scan);
+  if (scan.at < len && text.charCodeAt(scan.at) === 93 /* ']' */ && scan.tokens < scan.maxTokens) {
+    scan.at++;
+    scan.tokens++;
+    return values;
+  }
+  for (;;) {
+    if (p.used[kind] >= limit) {
+      spend(p, kind);
+    }
+    skipUsdaBlanks(scan);
+    if (scan.at >= len || text.charCodeAt(scan.at) !== 40 /* '(' */ || scan.tokens >= scan.maxTokens) {
+      // Exact fallback for error/limit reporting
+      spend(p, kind);
+      tuple(p, 3, values);
+      const token = next(p);
+      if (isPunct(token, "]")) return values;
+      if (!isPunct(token, ",")) throw unexpected(token, '"," or "]"');
+      continue;
+    }
+    p.used[kind]++;
+    scan.at++;
+    scan.tokens++;
+    const x = scanFastFiniteNumber(scan);
+    if (Number.isNaN(x)) {
+      values.push(finiteNumber(p));
+      expectPunct(p, ",");
+      values.push(finiteNumber(p));
+      expectPunct(p, ",");
+      values.push(finiteNumber(p));
+      expectPunct(p, ")");
+    } else {
+      skipUsdaBlanks(scan);
+      if (scan.at < len && text.charCodeAt(scan.at) === 44 /* ',' */ && scan.tokens < scan.maxTokens) {
+        scan.at++;
+        scan.tokens++;
+      } else {
+        expectPunct(p, ",");
+      }
+      const y = scanFastFiniteNumber(scan);
+      if (Number.isNaN(y)) {
+        values.push(x, finiteNumber(p));
+        expectPunct(p, ",");
+        values.push(finiteNumber(p));
+        expectPunct(p, ")");
+      } else {
+        skipUsdaBlanks(scan);
+        if (scan.at < len && text.charCodeAt(scan.at) === 44 /* ',' */ && scan.tokens < scan.maxTokens) {
+          scan.at++;
+          scan.tokens++;
+        } else {
+          expectPunct(p, ",");
+        }
+        const z = scanFastFiniteNumber(scan);
+        if (Number.isNaN(z)) {
+          values.push(x, y, finiteNumber(p));
+          expectPunct(p, ")");
+        } else {
+          values.push(x, y, z);
+          skipUsdaBlanks(scan);
+          if (scan.at < len && text.charCodeAt(scan.at) === 41 /* ')' */ && scan.tokens < scan.maxTokens) {
+            scan.at++;
+            scan.tokens++;
+          } else {
+            expectPunct(p, ")");
+          }
+        }
+      }
+    }
+    skipUsdaBlanks(scan);
+    if (scan.at < len && scan.tokens < scan.maxTokens) {
+      const ch = text.charCodeAt(scan.at);
+      if (ch === 44 /* ',' */) {
+        scan.at++;
+        scan.tokens++;
+        continue;
+      }
+      if (ch === 93 /* ']' */) {
+        scan.at++;
+        scan.tokens++;
+        return values;
+      }
+    }
+    const token = next(p);
+    if (isPunct(token, "]")) return values;
+    if (!isPunct(token, ",")) throw unexpected(token, '"," or "]"');
+  }
+}
+
+/**
+ * Fast-reads a `[ i0, i1, ... ]` non-negative integer array (`faceVertexCounts` or `faceVertexIndices`) directly from
+ * `p.scan` with zero token-object allocations, falling back to `nextToken` on any error or limit.
+ */
+function readIntArray(p: Parser, kind: "counts" | "indices", minVal: number): number[] {
+  const values: number[] = [];
+  expectPunct(p, "[");
+  const scan = p.scan;
+  const text = scan.text;
+  const len = text.length;
+  const limit = kind === "counts" ? p.maxFacets : 3 * p.maxFacets;
+  if (p.peeked === undefined) {
+    skipUsdaBlanks(scan);
+    if (scan.at < len && text.charCodeAt(scan.at) === 93 /* ']' */ && scan.tokens < scan.maxTokens) {
+      scan.at++;
+      scan.tokens++;
+      return values;
+    }
+  } else if (isPunct(p.peeked, "]")) {
+    p.peeked = undefined;
+    return values;
+  }
+  for (;;) {
+    if (p.peeked === undefined && p.used[kind] < limit) {
+      skipUsdaBlanks(scan);
+      const at = scan.at;
+      if (at < len && scan.tokens < scan.maxTokens) {
+        const d0 = text.charCodeAt(at) - 48;
+        if (d0 >= 0 && d0 <= 9) {
+          let i = at + 1;
+          let val = d0;
+          while (i < len) {
+            const d = text.charCodeAt(i) - 48;
+            if (d < 0 || d > 9) break;
+            val = val * 10 + d;
+            i++;
+          }
+          const after = i < len ? text.charCodeAt(i) : 0;
+          const cleanEnd =
+            i - at <= 15 &&
+            val >= minVal &&
+            !(after === 46 || after === 69 || after === 101 || after === 95 || (after >= 65 && after <= 90) || (after >= 97 && after <= 122));
+          if (cleanEnd) {
+            p.used[kind]++;
+            scan.at = i;
+            scan.tokens++;
+            values.push(val);
+            skipUsdaBlanks(scan);
+            if (scan.at < len && scan.tokens < scan.maxTokens) {
+              const sep = text.charCodeAt(scan.at);
+              if (sep === 44 /* ',' */) {
+                scan.at++;
+                scan.tokens++;
+                continue;
+              }
+              if (sep === 93 /* ']' */) {
+                scan.at++;
+                scan.tokens++;
+                return values;
+              }
+            }
+            const token = next(p);
+            if (isPunct(token, "]")) return values;
+            if (!isPunct(token, ",")) throw unexpected(token, '"," or "]"');
+            continue;
+          }
+        }
+      }
+    }
+    // Exact fallback for negative numbers, bad tokens, large integers, or limits.
+    spend(p, kind);
+    const token = integer(p);
+    if (kind === "counts") {
+      if (token.value < 3) throw fault("E_INPUT", token, `a face has ${token.value} points; a face has 3 points or more`);
+      values.push(token.value);
+    } else {
+      if (token.value < 0) throw fault("E_INPUT", token, `the index ${token.value} is less than 0`);
+      values.push(token.value + 0);
+    }
+    const sep = next(p);
+    if (isPunct(sep, "]")) return values;
+    if (!isPunct(sep, ",")) throw unexpected(sep, '"," or "]"');
+  }
+}
+
+/**
  * Skips one value: one token, or one group in brackets. The function checks the tokens and the pairs of the brackets
  * of the group, and no more. It keeps no part of the value.
  */
@@ -260,15 +513,103 @@ function skipValue(p: Parser): void {
     return;
   }
   if (!Object.hasOwn(CLOSER, first.text)) throw unexpected(first, "a value");
-  const open: string[] = [CLOSER[first.text]!];
+  const open: number[] = [CLOSER[first.text]!.charCodeAt(0)];
   enter(p, first);
+  const scan = p.scan;
+  const text = scan.text;
+  const len = text.length;
   while (open.length > 0) {
+    if (p.peeked === undefined) {
+      skipUsdaBlanks(scan);
+      const at = scan.at;
+      if (at < len && scan.tokens < scan.maxTokens) {
+        const c = text.charCodeAt(at);
+        // Fast path for punctuation and plain numbers inside skipped arrays (e.g. normals).
+        if (c === 44 /* ',' */ || c === 59 /* ';' */ || c === 58 /* ':' */ || c === 61 /* '=' */) {
+          scan.at = at + 1;
+          scan.tokens++;
+          continue;
+        }
+        if (c === 40 /* '(' */) {
+          scan.at = at + 1;
+          scan.tokens++;
+          if (++p.depth > MAX_NESTING) throw nestingError("usda file", scan.line, at - scan.lineStart + 1);
+          open.push(41);
+          continue;
+        }
+        if (c === 91 /* '[' */) {
+          scan.at = at + 1;
+          scan.tokens++;
+          if (++p.depth > MAX_NESTING) throw nestingError("usda file", scan.line, at - scan.lineStart + 1);
+          open.push(93);
+          continue;
+        }
+        if (c === 123 /* '{' */) {
+          scan.at = at + 1;
+          scan.tokens++;
+          if (++p.depth > MAX_NESTING) throw nestingError("usda file", scan.line, at - scan.lineStart + 1);
+          open.push(125);
+          continue;
+        }
+        if (c === 41 || c === 93 || c === 125) {
+          if (c === open[open.length - 1]) {
+            scan.at = at + 1;
+            scan.tokens++;
+            open.pop();
+            p.depth--;
+            continue;
+          }
+        }
+        // Fast skip of valid numbers (digits, optional sign, dot, exponent) without allocating a token or parsing.
+        const signed = c === 43 || c === 45;
+        let i = signed ? at + 1 : at;
+        if (i < len) {
+          const f = text.charCodeAt(i);
+          if ((f >= 48 && f <= 57) || (f === 46 && i + 1 < len && text.charCodeAt(i + 1) >= 48 && text.charCodeAt(i + 1) <= 57)) {
+            while (i < len) {
+              const d = text.charCodeAt(i) - 48;
+              if (d < 0 || d > 9) break;
+              i++;
+            }
+            if (i < len && text.charCodeAt(i) === 46) {
+              i++;
+              while (i < len) {
+                const d = text.charCodeAt(i) - 48;
+                if (d < 0 || d > 9) break;
+                i++;
+              }
+            }
+            let ok = true;
+            if (i < len && (text.charCodeAt(i) === 69 || text.charCodeAt(i) === 101)) {
+              i++;
+              if (i < len && (text.charCodeAt(i) === 43 || text.charCodeAt(i) === 45)) i++;
+              const dStart = i;
+              while (i < len) {
+                const d = text.charCodeAt(i) - 48;
+                if (d < 0 || d > 9) break;
+                i++;
+              }
+              if (i === dStart) ok = false;
+            }
+            if (ok && i < len) {
+              const after = text.charCodeAt(i);
+              if ((after >= 65 && after <= 90) || (after >= 97 && after <= 122) || (after >= 48 && after <= 57) || after === 95 || after === 46) ok = false;
+            }
+            if (ok) {
+              scan.at = i;
+              scan.tokens++;
+              continue;
+            }
+          }
+        }
+      }
+    }
     const token = next(p);
-    const closer = open[open.length - 1]!;
+    const closer = String.fromCharCode(open[open.length - 1]!);
     if (token.kind === "end") throw unexpected(token, `"${closer}"`);
     if (token.kind !== "punct") continue;
     if (Object.hasOwn(CLOSER, token.text)) {
-      open.push(CLOSER[token.text]!);
+      open.push(CLOSER[token.text]!.charCodeAt(0));
       enter(p, token);
     } else if (token.text === ")" || token.text === "]" || token.text === "}") {
       if (token.text !== closer) throw unexpected(token, `"${closer}"`);
@@ -360,30 +701,11 @@ function readAttribute(p: Parser, prim: UsdaPrim, name: string, at: UsdaToken): 
     prim.ops.set(name, opValue(p, name, here));
   } else if (name === "points" || name === "primvars:displayColor") {
     const kind = name === "points" ? "points" : "colours";
-    const values: number[] = [];
-    array(p, () => {
-      spend(p, kind);
-      tuple(p, 3, values);
-    });
-    mesh[kind] = { values, ...here };
+    mesh[kind] = { values: readTuple3Array(p, kind), ...here };
   } else if (name === "faceVertexCounts") {
-    const values: number[] = [];
-    array(p, () => {
-      spend(p, "counts");
-      const token = integer(p);
-      if (token.value < 3) throw fault("E_INPUT", token, `a face has ${token.value} points; a face has 3 points or more`);
-      values.push(token.value);
-    });
-    mesh.counts = { values, ...here };
+    mesh.counts = { values: readIntArray(p, "counts", 3), ...here };
   } else if (name === "faceVertexIndices") {
-    const values: number[] = [];
-    array(p, () => {
-      spend(p, "indices");
-      const token = integer(p);
-      if (token.value < 0) throw fault("E_INPUT", token, `the index ${token.value} is less than 0`);
-      values.push(token.value + 0);
-    });
-    mesh.indices = { values, ...here };
+    mesh.indices = { values: readIntArray(p, "indices", 0), ...here };
   } else if (name === "holeIndices") {
     expectPunct(p, "[");
     if (!isPunct(peek(p), "]")) throw fault("E_UNSUPPORTED", at, "the mesh has holeIndices; the reader reads no hole of a face");
