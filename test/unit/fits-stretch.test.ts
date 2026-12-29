@@ -144,4 +144,100 @@ describe("greyPixels", () => {
     expect([...greyPixels(Float64Array.from([0, 10, 5]), 3, 1, { low: 0, high: 10 }, "linear")]).toEqual([0, 255, 128]);
     expect([...greyPixels(Float64Array.from([0, 10, 5]), 1, 3, { low: 0, high: 10 }, "linear")]).toEqual([128, 255, 0]);
   });
+  test("matches per-pixel greyOf bit-for-bit across all stretches, boundaries and special values", () => {
+    const low = -13.7;
+    const high = 942.3;
+    const span = high - low;
+    const sample: number[] = [
+      Number.NaN,
+      Number.NEGATIVE_INFINITY,
+      Number.POSITIVE_INFINITY,
+      low - 10,
+      low,
+      high,
+      high + 10,
+      low + span * (1 / 64),
+      low + span * (1 / 64 - 1e-16),
+      low + span * (1 / 64 + 1e-16),
+      high - Number.EPSILON * high,
+    ];
+    // Include exact and perturbed half-integer rounding boundaries for all 4 stretches.
+    for (let k = 0; k < 255; k++) {
+      const y = (k + 0.5) / 255;
+      const ts = [
+        y,
+        y * y,
+        (Math.pow(10, y * Math.log10(1001)) - 1) / 1000,
+        Math.sinh(y * Math.asinh(10)) / 10,
+      ];
+      for (const t of ts) {
+        const v = low + t * span;
+        sample.push(v, v * (1 - 1e-15), v * (1 + 1e-15));
+      }
+    }
+    const width = sample.length;
+    const values = Float64Array.from(sample);
+    const limits = { low, high };
+    for (const kind of ["linear", "sqrt", "log", "asinh"] as const) {
+      const got = greyPixels(values, width, 1, limits, kind);
+      for (let i = 0; i < width; i++) {
+        expect(got[i]).toBe(greyOf(values[i]!, limits, kind));
+      }
+    }
+    // Extreme spans where 1 / span overflows or underflows fall back cleanly.
+    const huge = Float64Array.from([-1e308, 0, 1e308, Number.NaN]);
+    for (const kind of ["linear", "sqrt", "log", "asinh"] as const) {
+      const got = greyPixels(huge, 4, 1, { low: -1e308, high: 1e308 }, kind);
+      for (let i = 0; i < 4; i++) expect(got[i]).toBe(new Uint8Array([greyOf(huge[i]!, { low: -1e308, high: 1e308 }, kind)])[0]);
+    }
+  });
+});
+
+describe("limitsOf equivalence with full sort", () => {
+  const reference = (values: Float64Array, options: { min?: number; max?: number; percentile: number }) => {
+    if (options.min !== undefined && options.max !== undefined) return { low: options.min, high: options.max };
+    const finite = Float64Array.from([...values].filter((v) => Number.isFinite(v))).sort();
+    if (finite.length === 0) return undefined;
+    return {
+      low: options.min ?? percentileOf(finite, 100 - options.percentile),
+      high: options.max ?? percentileOf(finite, options.percentile),
+    };
+  };
+
+  test("matches full sort across sizes, distributions and percentile options", () => {
+    let seed = 0x12345678;
+    const nextRand = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const cases: Float64Array[] = [
+      Float64Array.from([42]),
+      Float64Array.from([5, 1]),
+      Float64Array.from({ length: 17 }, (_, i) => (i * 7) % 17),
+      Float64Array.from({ length: 100 }, () => nextRand() * 1000 - 500),
+      Float64Array.from({ length: 5000 }, (_, i) => i), // sorted
+      Float64Array.from({ length: 5000 }, (_, i) => 5000 - i), // reverse sorted
+      Float64Array.from({ length: 5000 }, () => 9), // all equal
+      Float64Array.from({ length: 6000 }, (_, i) => (i % 10 === 0 ? Number.NaN : i < 4500 ? 100 + (i % 7) : nextRand() * 50000)),
+      Float64Array.from({ length: 5000 }, () => (nextRand() < 0.98 ? Number.NaN : nextRand() * 100)), // mostly NaN
+      Float64Array.from({ length: 5000 }, (_, i) => (i < 50 ? i : i < 4950 ? 500 : 1000 + i)), // sharp steps
+    ];
+    for (const values of cases) {
+      const before = Float64Array.from(values);
+      for (const opts of [
+        { percentile: 99.5 },
+        { percentile: 99.9 },
+        { percentile: 90 },
+        { percentile: 75 },
+        { percentile: 50.5 },
+        { percentile: 100 },
+        { percentile: 99.5, min: 0 },
+        { percentile: 99.5, max: 100 },
+      ]) {
+        expect(limitsOf(values, opts)).toEqual(reference(values, opts));
+      }
+      // Input must not be mutated.
+      expect(Buffer.from(values.buffer).equals(Buffer.from(before.buffer))).toBe(true);
+    }
+  });
 });
