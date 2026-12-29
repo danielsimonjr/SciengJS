@@ -15,27 +15,17 @@ import {
   MESH_BOUNDS_WASM_MIN_VERTS,
   meshBoundsAndFinite,
   meshBoundsAndFiniteJs,
-  PLOT_TRANSFORM_WASM_MIN_POINTS,
-  plotTransformLinear,
-  plotTransformLinearJs,
   resetWasmKernels,
-  scanXmlForbiddenBytes,
-  scanXmlForbiddenBytesJs,
-  scanXmlForbiddenString,
-  scanXmlSpecialBytes,
-  scanXmlSpecialBytesJs,
-  scanXmlSpecialString,
   setWasmKernelsEnabled,
   STL_WASM_MIN_FACETS,
   STRETCH_WASM_MIN_PIXELS,
   stretchGreyPixels,
   stretchGreyPixelsJs,
   type WasmStretchKind,
-  XML_SCAN_BYTES_WASM_MIN,
-  XML_SCAN_STRING_WASM_MIN,
 } from "../../src/wasm/index.ts";
 
 const WASM_PATH = join(import.meta.dir, "..", "..", "assets", KERNELS_WASM_FILE);
+const SRC_WASM_DIR = join(import.meta.dir, "..", "..", "src", "wasm");
 
 afterEach(() => {
   resetWasmKernels();
@@ -86,6 +76,13 @@ describe("wasm kernel loader & lifecycle", () => {
     for (let i = 0; i < pos.length; i++) pos[i] = i - 500;
     const res = meshBoundsAndFinite(pos);
     expect(res).toEqual(meshBoundsAndFiniteJs(pos));
+  });
+
+  test("browser compatibility: src/wasm/ holds zero top-level node:* imports", () => {
+    for (const file of ["loader.ts", "kernels.ts", "index.ts"]) {
+      const text = readFileSync(join(SRC_WASM_DIR, file), "utf8");
+      expect(text).not.toMatch(/^\s*import\s+[^;]*["']node:/m);
+    }
   });
 });
 
@@ -233,93 +230,6 @@ describe("stretchGreyPixels", () => {
     expect(out.length).toBe(4096);
     expect(out.every((v) => v === 0)).toBe(true);
     expect(stretchGreyPixels(new Float64Array(0), 0, 0, 0, 1, "linear").length).toBe(0);
-  });
-});
-
-describe("XML/SVG SIMD scanners", () => {
-  test("scanXmlSpecialBytes & scanXmlSpecialString find exact first special byte/char or -1", () => {
-    const len = XML_SCAN_STRING_WASM_MIN + 500;
-    const cleanStr = "a".repeat(len);
-    const cleanBytes = new TextEncoder().encode(cleanStr);
-    expect(scanXmlSpecialBytes(cleanBytes)).toBe(-1);
-    expect(scanXmlSpecialBytesJs(cleanBytes)).toBe(-1);
-    expect(scanXmlSpecialString(cleanStr)).toBe(-1);
-
-    const specials = [0x00, 0x09, 0x0a, 0x0d, 0x1f, 0x22, 0x26, 0x27, 0x3c, 0x3e, 0x7f, 0x80];
-    for (const pos of [0, 15, 16, 31, 32, XML_SCAN_BYTES_WASM_MIN + 13, len - 1]) {
-      for (const code of specials) {
-        const b = cleanBytes.slice();
-        b[pos] = code;
-        expect(scanXmlSpecialBytes(b)).toBe(pos);
-        expect(scanXmlSpecialBytesJs(b)).toBe(pos);
-      }
-    }
-
-    // String tests including lone surrogate & non-ASCII
-    for (const ch of ["<", ">", "&", '"', "'", "\x00", "\n", "\x7f", "\u00e9", "\ud800", "\ufffe"]) {
-      const pos = XML_SCAN_STRING_WASM_MIN + 77;
-      const dirty = cleanStr.slice(0, pos) + ch + cleanStr.slice(pos + 1);
-      expect(scanXmlSpecialString(dirty)).toBe(pos);
-    }
-  });
-
-  test("scanXmlForbiddenBytes & scanXmlForbiddenString allow tab/LF/CR/0x7f and catch controls & non-ASCII", () => {
-    const len = XML_SCAN_STRING_WASM_MIN + 500;
-    const cleanStr = "Hello\tWorld\nLine\r<tag attr=\"1\" & '2'>\x7f".repeat(Math.ceil(len / 37)).slice(0, len);
-    const cleanBytes = new TextEncoder().encode(cleanStr);
-    expect(scanXmlForbiddenBytes(cleanBytes)).toBe(-1);
-    expect(scanXmlForbiddenBytesJs(cleanBytes)).toBe(-1);
-    expect(scanXmlForbiddenString(cleanStr)).toBe(-1);
-
-    for (const code of [0x00, 0x08, 0x0b, 0x0c, 0x0e, 0x1f, 0x80, 0xff]) {
-      for (const pos of [0, 15, 31, 32, len - 1]) {
-        const b = cleanBytes.slice();
-        b[pos] = code;
-        expect(scanXmlForbiddenBytes(b)).toBe(pos);
-        expect(scanXmlForbiddenBytesJs(b)).toBe(pos);
-      }
-    }
-
-    for (const ch of ["\x00", "\x0b", "\x1f", "\u0080", "\ud800", "\uffff"]) {
-      const pos = XML_SCAN_STRING_WASM_MIN + 33;
-      const dirty = cleanStr.slice(0, pos) + ch + cleanStr.slice(pos + 1);
-      expect(scanXmlForbiddenString(dirty)).toBe(pos);
-    }
-  });
-});
-
-describe("plotTransformLinear", () => {
-  test("matches pure-JS bit-for-bit on Float64Array and number[] inputs (even & odd lengths)", () => {
-    for (const n of [10, PLOT_TRANSFORM_WASM_MIN_POINTS - 1, PLOT_TRANSFORM_WASM_MIN_POINTS, 4097]) {
-      const fxs = new Float64Array(n);
-      const fys = new Float64Array(n);
-      const axs: number[] = new Array(n);
-      const ays: number[] = new Array(n);
-      for (let i = 0; i < n; i++) {
-        fxs[i] = axs[i] = i * 0.5 - 100;
-        fys[i] = ays[i] = Math.sin(i * 0.03) * 200;
-      }
-      const ref = plotTransformLinearJs(fxs, fys, -100, 0.25, 70, -200, -0.75, 420);
-      const resF64 = plotTransformLinear(fxs, fys, -100, 0.25, 70, -200, -0.75, 420);
-      const resArr = plotTransformLinear(axs, ays, -100, 0.25, 70, -200, -0.75, 420);
-      expect(resF64).toEqual(ref);
-      expect(resArr).toEqual(ref);
-    }
-  });
-
-  test("returns exact badIndex when x or y holds NaN or Infinity", () => {
-    const n = PLOT_TRANSFORM_WASM_MIN_POINTS + 15; // odd length to test tail
-    for (const badVal of [NaN, Infinity, -Infinity]) {
-      for (const badIdx of [0, 1, 500, n - 1]) {
-        const xs = new Float64Array(n);
-        const ys = new Float64Array(n);
-        xs[badIdx] = badVal;
-        expect(plotTransformLinear(xs, ys, 0, 1, 0, 0, 1, 0)).toEqual({ finite: false, badIndex: badIdx });
-        xs[badIdx] = 0;
-        ys[badIdx] = badVal;
-        expect(plotTransformLinear(xs, ys, 0, 1, 0, 0, 1, 0)).toEqual({ finite: false, badIndex: badIdx });
-      }
-    }
   });
 });
 

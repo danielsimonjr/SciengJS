@@ -39,22 +39,6 @@ export interface WasmKernelExports {
   encodeStlFacets(posPtr: number, idxPtr: number, outPtr: number, vertexCount: number, facetCount: number): number;
   meshBoundsAndFinite(posPtr: number, floatCount: number, outPtr: number): number;
   stretchGreyPixels(inPtr: number, outPtr: number, width: number, height: number, low: number, high: number, kind: number): void;
-  scanXmlSpecial(ptr: number, len: number): number;
-  scanXmlForbidden(ptr: number, len: number): number;
-  plotTransformLinear(
-    xPtr: number,
-    yPtr: number,
-    pxPtr: number,
-    pyPtr: number,
-    n: number,
-    xLo: number,
-    xScale: number,
-    xOff: number,
-    yLo: number,
-    yScale: number,
-    yOff: number,
-    outExtentPtr: number,
-  ): number;
 }
 
 /** Instantiated WebAssembly kernel state with cached typed-array views over linear memory. */
@@ -100,10 +84,7 @@ function isKernelExports(raw: Record<string, unknown>, api: WasmApiLike): raw is
     typeof raw.ensureScratch === "function" &&
     typeof raw.encodeStlFacets === "function" &&
     typeof raw.meshBoundsAndFinite === "function" &&
-    typeof raw.stretchGreyPixels === "function" &&
-    typeof raw.scanXmlSpecial === "function" &&
-    typeof raw.scanXmlForbidden === "function" &&
-    typeof raw.plotTransformLinear === "function"
+    typeof raw.stretchGreyPixels === "function"
   );
 }
 
