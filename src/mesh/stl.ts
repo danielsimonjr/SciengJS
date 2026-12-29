@@ -9,10 +9,14 @@ const FACET_BYTES = 50;
 
 /** The text of the STL header. A binary STL header must not start with "solid". */
 const HEADER_TEXT = "binary STL from sciengjs";
+/** The encoded bytes of the STL header. */
+const HEADER_ENCODED = new TextEncoder().encode(HEADER_TEXT);
 
 /** The number of facets of the meshes. */
 export function stlFacetCount(meshes: CadMesh[]): number {
-  return meshes.reduce((n, m) => n + m.indices.length / 3, 0);
+  let count = 0;
+  for (const mesh of meshes) count += mesh.indices.length / 3;
+  return count;
 }
 
 /** The size of the binary STL file of the meshes, in bytes. */
@@ -26,40 +30,64 @@ export function stlByteLength(meshes: CadMesh[]): number {
  * float cannot hold, or a vertex index outside the mesh, rejects with E_INPUT before the first byte.
  */
 export function writeStl(meshes: CadMesh[]): Uint8Array {
+  let facetCount = 0;
   for (const mesh of meshes) {
     assertFinite("stl", `mesh "${mesh.name}" positions`, mesh.positions, true);
     const vertices = mesh.positions.length / 3;
-    for (let i = 0; i < mesh.indices.length; i++) {
-      if (!(mesh.indices[i]! < vertices)) {
-        throw new RenderError("E_INPUT", `the stl output cannot hold mesh "${mesh.name}" indices[${i}] = ${mesh.indices[i]}: the mesh has ${vertices} vertices`);
+    const indices = mesh.indices;
+    const len = indices.length;
+    for (let i = 0; i < len; i++) {
+      if (!(indices[i]! < vertices)) {
+        throw new RenderError("E_INPUT", `the stl output cannot hold mesh "${mesh.name}" indices[${i}] = ${indices[i]}: the mesh has ${vertices} vertices`);
       }
     }
+    facetCount += len / 3;
   }
-  const bytes = new Uint8Array(stlByteLength(meshes));
+  const bytes = new Uint8Array(HEADER_BYTES + 4 + FACET_BYTES * facetCount);
   const view = new DataView(bytes.buffer);
-  bytes.set(new TextEncoder().encode(HEADER_TEXT));
-  view.setUint32(HEADER_BYTES, stlFacetCount(meshes), true);
+  bytes.set(HEADER_ENCODED);
+  view.setUint32(HEADER_BYTES, facetCount, true);
   let at = HEADER_BYTES + 4;
   for (const mesh of meshes) {
     const p = mesh.positions;
-    for (let t = 0; t < mesh.indices.length; t += 3) {
-      const [a, b, c] = [mesh.indices[t]! * 3, mesh.indices[t + 1]! * 3, mesh.indices[t + 2]! * 3];
-      const u = [p[b]! - p[a]!, p[b + 1]! - p[a + 1]!, p[b + 2]! - p[a + 2]!];
-      const v = [p[c]! - p[a]!, p[c + 1]! - p[a + 1]!, p[c + 2]! - p[a + 2]!];
-      const n = [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
-      const length = Math.hypot(n[0]!, n[1]!, n[2]!) || 1;
-      for (const value of [n[0]! / length, n[1]! / length, n[2]! / length]) {
-        view.setFloat32(at, value, true);
-        at += 4;
-      }
-      for (const vertex of [a, b, c]) {
-        for (let k = 0; k < 3; k++) {
-          view.setFloat32(at, p[vertex + k]!, true);
-          at += 4;
-        }
-      }
-      view.setUint16(at, 0, true);
-      at += 2;
+    const indices = mesh.indices;
+    const len = indices.length;
+    for (let t = 0; t < len; t += 3) {
+      const a = indices[t]! * 3;
+      const b = indices[t + 1]! * 3;
+      const c = indices[t + 2]! * 3;
+      const ax = p[a]!;
+      const ay = p[a + 1]!;
+      const az = p[a + 2]!;
+      const bx = p[b]!;
+      const by = p[b + 1]!;
+      const bz = p[b + 2]!;
+      const cx = p[c]!;
+      const cy = p[c + 1]!;
+      const cz = p[c + 2]!;
+      const ux = bx - ax;
+      const uy = by - ay;
+      const uz = bz - az;
+      const vx = cx - ax;
+      const vy = cy - ay;
+      const vz = cz - az;
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      view.setFloat32(at, nx / length, true);
+      view.setFloat32(at + 4, ny / length, true);
+      view.setFloat32(at + 8, nz / length, true);
+      view.setFloat32(at + 12, ax, true);
+      view.setFloat32(at + 16, ay, true);
+      view.setFloat32(at + 20, az, true);
+      view.setFloat32(at + 24, bx, true);
+      view.setFloat32(at + 28, by, true);
+      view.setFloat32(at + 32, bz, true);
+      view.setFloat32(at + 36, cx, true);
+      view.setFloat32(at + 40, cy, true);
+      view.setFloat32(at + 44, cz, true);
+      at += FACET_BYTES;
     }
   }
   return bytes;

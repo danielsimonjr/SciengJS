@@ -9,6 +9,8 @@ const CHUNK_BIN = 0x004e4942; // "BIN" and a zero byte
 const COMPONENT_UINT32 = 5125;
 const COMPONENT_FLOAT32 = 5126;
 const MODE_TRIANGLES = 4;
+const DEFAULT_STYLE_KEY = "[null,null]";
+const TEXT_ENCODER = new TextEncoder();
 /** The RGB colour, as three numbers from 0 to 1, of a triangle group that names no colour: a light grey. */
 export const DEFAULT_COLOUR: [number, number, number] = [0.8, 0.8, 0.8];
 
@@ -16,6 +18,13 @@ export const DEFAULT_COLOUR: [number, number, number] = [0.8, 0.8, 0.8];
 interface Material {
   name: string;
   colour: [number, number, number];
+}
+
+/** One distinct style (colour and name) assigned to a group of triangles. */
+interface TriangleStyle {
+  key: string;
+  colour: [number, number, number] | null;
+  name: string | null;
 }
 
 /** One buffer view and its accessor, as they go into the JSON chunk. */
@@ -42,41 +51,142 @@ export function materialName(group: Pick<TriangleGroup, "colour" | "name">): str
   return group.name ?? (group.colour === null ? "default" : `face ${group.colour.join(",")}`);
 }
 
+/** The default style shared by triangles that no styled face covers. */
+const DEFAULT_STYLE: TriangleStyle = { key: DEFAULT_STYLE_KEY, colour: null, name: null };
+
+/**
+ * Assigns each triangle a compact integer style ID from `mesh.faces`, or returns `null` when every triangle has the
+ * default style. Style keys are computed once per face rather than once per triangle.
+ */
+function triangleStyleIds(mesh: CadMesh, triangles: number): { styles: TriangleStyle[]; styleIdOf: Uint32Array } | null {
+  const faces = mesh.faces as CadFace[];
+  if (faces.length === 0) return null;
+  let styleIdOf: Uint32Array | null = null;
+  let styles: TriangleStyle[] | null = null;
+  let idByKey: Map<string, number> | null = null;
+  for (let i = 0; i < faces.length; i++) {
+    const face = faces[i]!;
+    if (face.color === null && face.name === undefined) continue;
+    const start = face.first < 0 ? 0 : face.first;
+    const end = face.last < triangles ? face.last : triangles - 1;
+    if (start > end) continue;
+    if (styleIdOf === null) {
+      styleIdOf = new Uint32Array(triangles);
+      styles = [DEFAULT_STYLE];
+      idByKey = new Map<string, number>([[DEFAULT_STYLE_KEY, 0]]);
+    }
+    const name = face.name ?? null;
+    const key = JSON.stringify([face.color, name]);
+    let id = idByKey!.get(key);
+    if (id === undefined) {
+      id = styles!.length;
+      styles!.push({ key, colour: face.color, name });
+      idByKey!.set(key, id);
+    }
+    styleIdOf.fill(id, start, end + 1);
+  }
+  return styleIdOf === null ? null : { styles: styles!, styleIdOf };
+}
+
 /**
  * Splits the triangles of a mesh into groups with one colour and one name. The groups come in the order of the first
  * triangle of each group. A triangle that no face covers is in the group with no colour and no name.
  */
 export function triangleGroups(mesh: CadMesh): TriangleGroup[] {
   const triangles = mesh.indices.length / 3;
-  const styleOf = new Array<{ colour: [number, number, number] | null; name: string | null } | undefined>(triangles);
-  for (const face of mesh.faces as CadFace[]) {
-    if (face.color === null && face.name === undefined) continue;
-    const style = { colour: face.color, name: face.name ?? null };
-    for (let t = face.first; t <= face.last && t < triangles; t++) styleOf[t] = style;
+  if (triangles === 0) return [];
+  const assigned = triangleStyleIds(mesh, triangles);
+  if (assigned === null) {
+    const list = new Array<number>(triangles);
+    for (let t = 0; t < triangles; t++) list[t] = t;
+    return [{ key: DEFAULT_STYLE_KEY, colour: null, name: null, triangles: list }];
   }
-  const groups = new Map<string, TriangleGroup>();
+  const { styles, styleIdOf } = assigned;
+  const groupById = new Array<TriangleGroup | undefined>(styles.length);
+  const out: TriangleGroup[] = [];
   for (let t = 0; t < triangles; t++) {
-    const { colour, name } = styleOf[t] ?? { colour: null, name: null };
-    const key = JSON.stringify([colour, name]);
-    const group = groups.get(key);
-    if (group === undefined) groups.set(key, { key, colour, name, triangles: [t] });
-    else group.triangles.push(t);
+    const id = styleIdOf[t]!;
+    let group = groupById[id];
+    if (group === undefined) {
+      const style = styles[id]!;
+      group = { key: style.key, colour: style.colour, name: style.name, triangles: [t] };
+      groupById[id] = group;
+      out.push(group);
+    } else {
+      group.triangles.push(t);
+    }
   }
-  return [...groups.values()];
+  return out;
+}
+
+/** One primitive group of a mesh, with its packed triangle index buffer ready for glTF. */
+interface GlbPrimitiveGroup {
+  style: TriangleStyle;
+  indices: Uint32Array;
+}
+
+/**
+ * Builds the primitive index buffers for a mesh directly from its style IDs, avoiding intermediate per-triangle arrays
+ * and copying the source index buffer without allocation when the whole mesh shares one style.
+ */
+function glbPrimitiveGroups(mesh: CadMesh): GlbPrimitiveGroup[] {
+  const triangles = mesh.indices.length / 3;
+  if (triangles === 0) return [];
+  const srcIndices = mesh.indices instanceof Uint32Array ? mesh.indices : Uint32Array.from(mesh.indices);
+  const assigned = triangleStyleIds(mesh, triangles);
+  if (assigned === null) {
+    return [{ style: DEFAULT_STYLE, indices: srcIndices }];
+  }
+  const { styles, styleIdOf } = assigned;
+  const counts = new Uint32Array(styles.length);
+  const order: number[] = [];
+  for (let t = 0; t < triangles; t++) {
+    const id = styleIdOf[t]!;
+    if (counts[id] === 0) order.push(id);
+    counts[id]!++;
+  }
+  if (order.length === 1) {
+    return [{ style: styles[order[0]!]!, indices: srcIndices }];
+  }
+  const outIndices = new Array<Uint32Array | undefined>(styles.length);
+  const cursors = new Uint32Array(styles.length);
+  for (let i = 0; i < order.length; i++) {
+    const id = order[i]!;
+    outIndices[id] = new Uint32Array(counts[id]! * 3);
+  }
+  let runStart = 0;
+  let runId = styleIdOf[0]!;
+  for (let t = 1; t <= triangles; t++) {
+    const id = t < triangles ? styleIdOf[t]! : -1;
+    if (id !== runId) {
+      const dst = outIndices[runId]!;
+      const w = cursors[runId]!;
+      const runLen = t - runStart;
+      if (runLen === 1) {
+        const r = runStart * 3;
+        dst[w] = srcIndices[r]!;
+        dst[w + 1] = srcIndices[r + 1]!;
+        dst[w + 2] = srcIndices[r + 2]!;
+        cursors[runId] = w + 3;
+      } else {
+        dst.set(srcIndices.subarray(runStart * 3, t * 3), w);
+        cursors[runId] = w + runLen * 3;
+      }
+      runStart = t;
+      runId = id;
+    }
+  }
+  const groups: GlbPrimitiveGroup[] = new Array(order.length);
+  for (let i = 0; i < order.length; i++) {
+    const id = order[i]!;
+    groups[i] = { style: styles[id]!, indices: outIndices[id]! };
+  }
+  return groups;
 }
 
 /** Packs a typed array as the bytes of one buffer view. */
 function bytesOf(array: ArrayBufferView): Uint8Array {
   return new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
-}
-
-/** Pads a byte array with the given byte to a multiple of four bytes. */
-function pad4(bytes: Uint8Array, fill: number): Uint8Array {
-  const padded = (bytes.byteLength + 3) & ~3;
-  if (padded === bytes.byteLength) return bytes;
-  const out = new Uint8Array(padded).fill(fill);
-  out.set(bytes);
-  return out;
 }
 
 /**
@@ -90,7 +200,7 @@ function pad4(bytes: Uint8Array, fill: number): Uint8Array {
 export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
   const materials: Material[] = [];
   const materialIndex = new Map<string, number>();
-  const materialOf = (group: TriangleGroup): number => {
+  const materialOf = (group: TriangleStyle): number => {
     let index = materialIndex.get(group.key);
     if (index === undefined) {
       index = materials.length;
@@ -109,23 +219,40 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
   const nodes: unknown[] = [];
 
   for (const mesh of meshes) {
-    const groups = triangleGroups(mesh);
+    const groups = glbPrimitiveGroups(mesh);
     if (groups.length === 0 && !(mesh.points && mesh.positions.length)) continue;
-    const positions = Float32Array.from(mesh.positions);
+    const positions = mesh.positions instanceof Float32Array ? mesh.positions : Float32Array.from(mesh.positions);
     assertFinite(format, `mesh "${mesh.name}" positions`, positions);
     const vertexCount = positions.length / 3;
-    const min = [Infinity, Infinity, Infinity];
-    const max = [-Infinity, -Infinity, -Infinity];
-    for (let i = 0; i < positions.length; i++) {
-      const k = i % 3;
-      min[k] = Math.min(min[k]!, positions[i]!);
-      max[k] = Math.max(max[k]!, positions[i]!);
+    let min0 = Infinity;
+    let min1 = Infinity;
+    let min2 = Infinity;
+    let max0 = -Infinity;
+    let max1 = -Infinity;
+    let max2 = -Infinity;
+    for (let i = 0, len = positions.length; i < len; i += 3) {
+      const x = positions[i]!;
+      const y = positions[i + 1]!;
+      const z = positions[i + 2]!;
+      if (x < min0) min0 = x;
+      if (x > max0) max0 = x;
+      if (y < min1) min1 = y;
+      if (y > max1) max1 = y;
+      if (z < min2) min2 = z;
+      if (z > max2) max2 = z;
     }
     const attributes: Record<string, number> = {
-      POSITION: addAccessor({ bytes: bytesOf(positions), componentType: COMPONENT_FLOAT32, type: "VEC3", count: vertexCount, min, max }),
+      POSITION: addAccessor({
+        bytes: bytesOf(positions),
+        componentType: COMPONENT_FLOAT32,
+        type: "VEC3",
+        count: vertexCount,
+        min: [min0, min1, min2],
+        max: [max0, max1, max2],
+      }),
     };
     if (mesh.normals !== undefined) {
-      const normals = Float32Array.from(mesh.normals);
+      const normals = mesh.normals instanceof Float32Array ? mesh.normals : Float32Array.from(mesh.normals);
       assertFinite(format, `mesh "${mesh.name}" normals`, normals);
       attributes.NORMAL = addAccessor({ bytes: bytesOf(normals), componentType: COMPONENT_FLOAT32, type: "VEC3", count: normals.length / 3 });
     }
@@ -137,15 +264,10 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
 
     const primitives: unknown[] = [];
     if (mesh.points) primitives.push({ attributes, mode: 0 });
-    for (const group of groups) {
-      const indices = new Uint32Array(group.triangles.length * 3);
-      group.triangles.forEach((t, n) => {
-        indices[n * 3] = mesh.indices[t * 3]!;
-        indices[n * 3 + 1] = mesh.indices[t * 3 + 1]!;
-        indices[n * 3 + 2] = mesh.indices[t * 3 + 2]!;
-      });
-      const indexAccessor = addAccessor({ bytes: bytesOf(indices), componentType: COMPONENT_UINT32, type: "SCALAR", count: indices.length });
-      primitives.push({ attributes, indices: indexAccessor, ...(mesh.colors ? {} : { material: materialOf(group) }), mode: MODE_TRIANGLES });
+    for (let g = 0; g < groups.length; g++) {
+      const group = groups[g]!;
+      const indexAccessor = addAccessor({ bytes: bytesOf(group.indices), componentType: COMPONENT_UINT32, type: "SCALAR", count: group.indices.length });
+      primitives.push({ attributes, indices: indexAccessor, ...(mesh.colors ? {} : { material: materialOf(group.style) }), mode: MODE_TRIANGLES });
     }
     nodes.push({ mesh: gltfMeshes.length, name: mesh.name });
     gltfMeshes.push({ name: mesh.name, primitives });
@@ -156,19 +278,12 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
   }
 
   // Lay out the buffer: one buffer view per accessor, each on a four-byte boundary.
-  const views: { byteOffset: number; byteLength: number }[] = [];
-  const chunks: Uint8Array[] = [];
+  const views: { byteOffset: number; byteLength: number }[] = new Array(accessors.length);
   let total = 0;
-  for (const accessor of accessors) {
-    chunks.push(accessor.bytes);
-    views.push({ byteOffset: total, byteLength: accessor.bytes.byteLength });
-    total += accessor.bytes.byteLength;
-  }
-  const bin = new Uint8Array(total);
-  let cursor = 0;
-  for (const chunk of chunks) {
-    bin.set(chunk, cursor);
-    cursor += chunk.byteLength;
+  for (let i = 0; i < accessors.length; i++) {
+    const byteLength = accessors[i]!.bytes.byteLength;
+    views[i] = { byteOffset: total, byteLength };
+    total += byteLength;
   }
 
   const json = {
@@ -193,20 +308,27 @@ export function writeGlb(meshes: CadMesh[], format = "glb"): Uint8Array {
     buffers: [{ byteLength: total }],
   };
 
-  const jsonBytes = pad4(new TextEncoder().encode(JSON.stringify(json)), 0x20);
-  const binBytes = pad4(bin, 0);
-  const length = 12 + 8 + jsonBytes.byteLength + 8 + binBytes.byteLength;
+  const jsonRaw = TEXT_ENCODER.encode(JSON.stringify(json));
+  const jsonLength = (jsonRaw.byteLength + 3) & ~3;
+  const binLength = (total + 3) & ~3;
+  const length = 12 + 8 + jsonLength + 8 + binLength;
   const out = new Uint8Array(length);
   const view = new DataView(out.buffer);
   view.setUint32(0, MAGIC, true);
   view.setUint32(4, VERSION, true);
   view.setUint32(8, length, true);
-  view.setUint32(12, jsonBytes.byteLength, true);
+  view.setUint32(12, jsonLength, true);
   view.setUint32(16, CHUNK_JSON, true);
-  out.set(jsonBytes, 20);
-  const binHeader = 20 + jsonBytes.byteLength;
-  view.setUint32(binHeader, binBytes.byteLength, true);
+  out.set(jsonRaw, 20);
+  for (let i = jsonRaw.byteLength; i < jsonLength; i++) out[20 + i] = 0x20;
+  const binHeader = 20 + jsonLength;
+  view.setUint32(binHeader, binLength, true);
   view.setUint32(binHeader + 4, CHUNK_BIN, true);
-  out.set(binBytes, binHeader + 8);
+  let cursor = binHeader + 8;
+  for (let i = 0; i < accessors.length; i++) {
+    const bytes = accessors[i]!.bytes;
+    out.set(bytes, cursor);
+    cursor += bytes.byteLength;
+  }
   return out;
 }

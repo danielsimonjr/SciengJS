@@ -3,6 +3,7 @@
  * no compression and no encryption. Each entry has a fixed date and its CRC-32, so the same entries always give the
  * same bytes. The 3MF, MDZ and usdz writers use this module.
  */
+import * as zlib from "node:zlib";
 
 /** The DOS date 1980-01-01 of every ZIP entry. The DOS time is 0. */
 const DOS_DATE = 0x0021;
@@ -17,20 +18,51 @@ const PADDING_ID = 0x1986;
 /** The bytes of the header of an extra field: the ID and the length. */
 const EXTRA_HEADER_BYTES = 4;
 
-const CRC_TABLE = (() => {
-  const table = new Uint32Array(256);
+const TEXT_ENCODER = new TextEncoder();
+
+/** Native zlib CRC-32 when provided by the runtime (Node 22.2+ and Bun). */
+const NATIVE_CRC32: ((data: Uint8Array) => number) | null = typeof zlib.crc32 === "function" ? zlib.crc32 : null;
+
+/** Slicing-by-4 lookup tables, initialized lazily only if native zlib CRC-32 is unavailable. */
+let crcTables: [Uint32Array, Uint32Array, Uint32Array, Uint32Array] | null = null;
+
+function getCrcTables(): [Uint32Array, Uint32Array, Uint32Array, Uint32Array] {
+  if (crcTables !== null) return crcTables;
+  const t0 = new Uint32Array(256);
+  const t1 = new Uint32Array(256);
+  const t2 = new Uint32Array(256);
+  const t3 = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
     let c = n;
     for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    table[n] = c >>> 0;
+    t0[n] = c >>> 0;
   }
-  return table;
-})();
+  for (let n = 0; n < 256; n++) {
+    let c = t0[n]!;
+    c = t0[c & 0xff]! ^ (c >>> 8);
+    t1[n] = c >>> 0;
+    c = t0[c & 0xff]! ^ (c >>> 8);
+    t2[n] = c >>> 0;
+    c = t0[c & 0xff]! ^ (c >>> 8);
+    t3[n] = c >>> 0;
+  }
+  crcTables = [t0, t1, t2, t3];
+  return crcTables;
+}
 
 /** The CRC-32 of the ZIP format. */
 export function crc32(data: Uint8Array): number {
+  if (NATIVE_CRC32 !== null) return NATIVE_CRC32(data) >>> 0;
+  const [t0, t1, t2, t3] = getCrcTables();
   let crc = 0xffffffff;
-  for (const byte of data) crc = CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 8);
+  const len = data.length;
+  const limit = len & ~3;
+  let i = 0;
+  for (; i < limit; i += 4) {
+    crc ^= data[i]! | (data[i + 1]! << 8) | (data[i + 2]! << 16) | (data[i + 3]! << 24);
+    crc = t3[crc & 0xff]! ^ t2[(crc >>> 8) & 0xff]! ^ t1[(crc >>> 16) & 0xff]! ^ t0[crc >>> 24]!;
+  }
+  for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);
   return (crc ^ 0xffffffff) >>> 0;
 }
 
@@ -55,26 +87,28 @@ function paddingLength(at: number, nameLength: number, align: number): number {
  * header holds the padding, as zero bytes. The central header has no extra field.
  */
 export function writeStoredZip(entries: readonly ZipEntry[], align = 1): Uint8Array {
-  const encoder = new TextEncoder();
-  const plan: { name: Uint8Array; data: Uint8Array; offset: number; extra: number }[] = [];
+  const count = entries.length;
+  const plan: { name: Uint8Array; data: Uint8Array; offset: number; extra: number; utf8: boolean; crc: number }[] = new Array(count);
   let localSize = 0;
   let centralSize = 0;
-  for (const entry of entries) {
-    const name = encoder.encode(entry.name);
+  for (let i = 0; i < count; i++) {
+    const entry = entries[i]!;
+    const name = TEXT_ENCODER.encode(entry.name);
     const extra = paddingLength(localSize, name.length, align);
-    plan.push({ name, data: entry.data, offset: localSize, extra });
+    plan[i] = { name, data: entry.data, offset: localSize, extra, utf8: name.length !== entry.name.length, crc: 0 };
     localSize += LOCAL_BYTES + name.length + extra + entry.data.length;
     centralSize += CENTRAL_BYTES + name.length;
   }
   const bytes = new Uint8Array(localSize + centralSize + END_BYTES);
   const view = new DataView(bytes.buffer);
-  const crcs: number[] = [];
-  for (const { name, data, offset: at, extra } of plan) {
+  for (let i = 0; i < count; i++) {
+    const item = plan[i]!;
+    const { name, data, offset: at, extra, utf8 } = item;
     const crc = crc32(data);
-    crcs.push(crc);
+    item.crc = crc;
     view.setUint32(at, 0x04034b50, true);
     view.setUint16(at + 4, ZIP_VERSION, true);
-    if (name.some((byte) => byte >= 128)) view.setUint16(at + 6, 0x0800, true); // UTF-8 name
+    if (utf8) view.setUint16(at + 6, 0x0800, true); // UTF-8 name
     view.setUint16(at + 12, DOS_DATE, true);
     view.setUint32(at + 14, crc, true);
     view.setUint32(at + 18, data.length, true);
@@ -89,13 +123,14 @@ export function writeStoredZip(entries: readonly ZipEntry[], align = 1): Uint8Ar
     bytes.set(data, at + LOCAL_BYTES + name.length + extra);
   }
   let at = localSize;
-  for (const [n, { name, data, offset }] of plan.entries()) {
+  for (let i = 0; i < count; i++) {
+    const { name, data, offset, utf8, crc } = plan[i]!;
     view.setUint32(at, 0x02014b50, true);
     view.setUint16(at + 4, ZIP_VERSION, true);
     view.setUint16(at + 6, ZIP_VERSION, true);
-    if (name.some((byte) => byte >= 128)) view.setUint16(at + 8, 0x0800, true);
+    if (utf8) view.setUint16(at + 8, 0x0800, true);
     view.setUint16(at + 14, DOS_DATE, true);
-    view.setUint32(at + 16, crcs[n]!, true);
+    view.setUint32(at + 16, crc, true);
     view.setUint32(at + 20, data.length, true);
     view.setUint32(at + 24, data.length, true);
     view.setUint16(at + 28, name.length, true);
@@ -104,8 +139,8 @@ export function writeStoredZip(entries: readonly ZipEntry[], align = 1): Uint8Ar
     at += CENTRAL_BYTES + name.length;
   }
   view.setUint32(at, 0x06054b50, true);
-  view.setUint16(at + 8, plan.length, true);
-  view.setUint16(at + 10, plan.length, true);
+  view.setUint16(at + 8, count, true);
+  view.setUint16(at + 10, count, true);
   view.setUint32(at + 12, centralSize, true);
   view.setUint32(at + 16, localSize, true);
   return bytes;
