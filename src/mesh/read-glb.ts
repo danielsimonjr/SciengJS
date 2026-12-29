@@ -20,6 +20,7 @@ const MAX_STRIDE = 252;
 const DEFAULT_NAME = "model";
 /** The asset version that the reader reads: 2 and a minor number. */
 const ASSET_VERSION = /^2\.\d+$/;
+const UTF8_DECODER = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
 /** A JSON object. */
 type Json = Record<string, unknown>;
@@ -134,7 +135,7 @@ function readContainer(bytes: Uint8Array): Container {
   checkJsonNesting(jsonBytes);
   let text: string;
   try {
-    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(jsonBytes);
+    text = UTF8_DECODER.decode(jsonBytes);
   } catch {
     throw new RenderError("E_INPUT", "the JSON chunk of the glb file is not valid UTF-8 text");
   }
@@ -407,11 +408,6 @@ function instancesOf(json: Json, doc: Document, maxFacets: number): Instance[] {
   return instances;
 }
 
-/** Reads one unsigned integer of 1, 2 or 4 bytes, little-endian. */
-function readIndex(data: DataView, at: number, bytes: number): number {
-  return bytes === 1 ? data.getUint8(at) : bytes === 2 ? data.getUint16(at, true) : data.getUint32(at, true);
-}
-
 /**
  * Builds the mesh of one use: the positions of each primitive with the transform applied, and the indices with the
  * offset of the primitive. A mirror transform changes the order of each triangle, so the triangles stay turned outward.
@@ -420,38 +416,159 @@ function buildMesh(doc: Document, { name, info, matrix: m }: Instance): CadMesh 
   const positions = new Float32Array(info.vertices * 3);
   const indices = new Uint32Array(info.triangles * 3);
   const faces: CadFace[] = [];
-  const mirrored = determinant(m) < 0;
+  const data = doc.data;
+  const isIdentity =
+    m[0] === 1 && m[1] === 0 && m[2] === 0 &&
+    m[4] === 0 && m[5] === 1 && m[6] === 0 &&
+    m[8] === 0 && m[9] === 0 && m[10] === 1 &&
+    m[12] === 0 && m[13] === 0 && m[14] === 0;
+  const mirrored = !isIdentity && determinant(m) < 0;
+  const m0 = m[0]!;
+  const m1 = m[1]!;
+  const m2 = m[2]!;
+  const m4 = m[4]!;
+  const m5 = m[5]!;
+  const m6 = m[6]!;
+  const m8 = m[8]!;
+  const m9 = m[9]!;
+  const m10 = m[10]!;
+  const m12 = m[12]!;
+  const m13 = m[13]!;
+  const m14 = m[14]!;
   let vertexBase = 0;
   let corner = 0;
   for (const primitive of info.primitives) {
     const span = primitive.positions;
-    for (let v = 0; v < span.count; v++) {
-      const at = span.at + v * span.stride;
-      const source = [doc.data.getFloat32(at, true), doc.data.getFloat32(at + 4, true), doc.data.getFloat32(at + 8, true)];
-      // The values of the file are checked first, so that the message gives a value of the file and not a product with it.
-      const bad = source.find((value) => !Number.isFinite(value));
-      for (let r = 0; r < 3; r++) {
-        const value = bad ?? Math.fround(m[r]! * source[0]! + m[4 + r]! * source[1]! + m[8 + r]! * source[2]! + m[12 + r]!);
-        if (!Number.isFinite(value)) {
-          fail(`gives the coordinate ${value} to vertex ${vertexBase + v} of mesh ${JSON.stringify(name)}; a coordinate is a finite single-precision number`);
+    const vCount = span.count;
+    const vStride = span.stride;
+    let pAt = span.at;
+    let pOut = vertexBase * 3;
+    if (isIdentity) {
+      for (let v = 0; v < vCount; v++) {
+        const sx = data.getFloat32(pAt, true);
+        const sy = data.getFloat32(pAt + 4, true);
+        const sz = data.getFloat32(pAt + 8, true);
+        if (!Number.isFinite(sx + sy + sz)) {
+          const bad = !Number.isFinite(sx) ? sx : !Number.isFinite(sy) ? sy : sz;
+          fail(`gives the coordinate ${bad} to vertex ${vertexBase + v} of mesh ${JSON.stringify(name)}; a coordinate is a finite single-precision number`);
         }
-        positions[(vertexBase + v) * 3 + r] = value;
+        positions[pOut] = sx + 0;
+        positions[pOut + 1] = sy + 0;
+        positions[pOut + 2] = sz + 0;
+        pAt += vStride;
+        pOut += 3;
+      }
+    } else {
+      for (let v = 0; v < vCount; v++) {
+        const sx = data.getFloat32(pAt, true);
+        const sy = data.getFloat32(pAt + 4, true);
+        const sz = data.getFloat32(pAt + 8, true);
+        if (!Number.isFinite(sx + sy + sz)) {
+          const bad = !Number.isFinite(sx) ? sx : !Number.isFinite(sy) ? sy : sz;
+          fail(`gives the coordinate ${bad} to vertex ${vertexBase + v} of mesh ${JSON.stringify(name)}; a coordinate is a finite single-precision number`);
+        }
+        const ox = Math.fround(m0 * sx + m4 * sy + m8 * sz + m12);
+        const oy = Math.fround(m1 * sx + m5 * sy + m9 * sz + m13);
+        const oz = Math.fround(m2 * sx + m6 * sy + m10 * sz + m14);
+        if (!Number.isFinite(ox + oy + oz)) {
+          const bad = !Number.isFinite(ox) ? ox : !Number.isFinite(oy) ? oy : oz;
+          fail(`gives the coordinate ${bad} to vertex ${vertexBase + v} of mesh ${JSON.stringify(name)}; a coordinate is a finite single-precision number`);
+        }
+        positions[pOut] = ox;
+        positions[pOut + 1] = oy;
+        positions[pOut + 2] = oz;
+        pAt += vStride;
+        pOut += 3;
       }
     }
     const first = corner / 3;
     const order = primitive.indices;
-    for (let i = 0; i < primitive.triangles * 3; i++) {
-      const value = order === undefined ? i : readIndex(doc.data, order.at + i * order.stride, order.componentBytes);
-      if (order !== undefined && value >= span.count) {
-        fail(`has the index ${value} at place ${i} of accessor ${order.accessor}, but the primitive has ${span.count} vertices`);
+    const idxCount = primitive.triangles * 3;
+    if (order === undefined) {
+      if (!mirrored) {
+        for (let i = 0; i < idxCount; i++) indices[corner + i] = vertexBase + i;
+      } else {
+        for (let i = 0; i < idxCount; i += 3) {
+          indices[corner + i] = vertexBase + i;
+          indices[corner + i + 1] = vertexBase + i + 2;
+          indices[corner + i + 2] = vertexBase + i + 1;
+        }
       }
-      // A mirror transform changes the second corner and the third corner of each triangle.
-      const place = mirrored && i % 3 !== 0 ? i + (i % 3 === 1 ? 1 : -1) : i;
-      indices[corner + place] = vertexBase + value;
+    } else {
+      const iStride = order.stride;
+      const accessorId = order.accessor;
+      let iAt = order.at;
+      if (order.componentBytes === 4) {
+        if (!mirrored) {
+          for (let i = 0; i < idxCount; i++) {
+            const value = data.getUint32(iAt, true);
+            if (value >= vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            indices[corner + i] = vertexBase + value;
+            iAt += iStride;
+          }
+        } else {
+          for (let i = 0; i < idxCount; i += 3) {
+            const a = data.getUint32(iAt, true);
+            if (a >= vCount) fail(`has the index ${a} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            const b = data.getUint32(iAt + iStride, true);
+            if (b >= vCount) fail(`has the index ${b} at place ${i + 1} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            const c = data.getUint32(iAt + 2 * iStride, true);
+            if (c >= vCount) fail(`has the index ${c} at place ${i + 2} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            indices[corner + i] = vertexBase + a;
+            indices[corner + i + 1] = vertexBase + c;
+            indices[corner + i + 2] = vertexBase + b;
+            iAt += 3 * iStride;
+          }
+        }
+      } else if (order.componentBytes === 2) {
+        if (!mirrored) {
+          for (let i = 0; i < idxCount; i++) {
+            const value = data.getUint16(iAt, true);
+            if (value >= vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            indices[corner + i] = vertexBase + value;
+            iAt += iStride;
+          }
+        } else {
+          for (let i = 0; i < idxCount; i += 3) {
+            const a = data.getUint16(iAt, true);
+            if (a >= vCount) fail(`has the index ${a} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            const b = data.getUint16(iAt + iStride, true);
+            if (b >= vCount) fail(`has the index ${b} at place ${i + 1} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            const c = data.getUint16(iAt + 2 * iStride, true);
+            if (c >= vCount) fail(`has the index ${c} at place ${i + 2} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            indices[corner + i] = vertexBase + a;
+            indices[corner + i + 1] = vertexBase + c;
+            indices[corner + i + 2] = vertexBase + b;
+            iAt += 3 * iStride;
+          }
+        }
+      } else {
+        if (!mirrored) {
+          for (let i = 0; i < idxCount; i++) {
+            const value = data.getUint8(iAt);
+            if (value >= vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            indices[corner + i] = vertexBase + value;
+            iAt += iStride;
+          }
+        } else {
+          for (let i = 0; i < idxCount; i += 3) {
+            const a = data.getUint8(iAt);
+            if (a >= vCount) fail(`has the index ${a} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            const b = data.getUint8(iAt + iStride);
+            if (b >= vCount) fail(`has the index ${b} at place ${i + 1} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            const c = data.getUint8(iAt + 2 * iStride);
+            if (c >= vCount) fail(`has the index ${c} at place ${i + 2} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);
+            indices[corner + i] = vertexBase + a;
+            indices[corner + i + 1] = vertexBase + c;
+            indices[corner + i + 2] = vertexBase + b;
+            iAt += 3 * iStride;
+          }
+        }
+      }
     }
-    corner += primitive.triangles * 3;
+    corner += idxCount;
     faces.push({ first, last: corner / 3 - 1, color: primitive.color, ...(primitive.name === undefined ? {} : { name: primitive.name }) });
-    vertexBase += span.count;
+    vertexBase += vCount;
   }
   return { name, positions, normals: undefined, indices, faces };
 }

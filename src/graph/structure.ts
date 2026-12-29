@@ -29,10 +29,16 @@ function malformed(what: string): RenderError {
 
 /** The string attributes of a Graphviz object, without the fields of the schema, the layout names and the internal names. */
 function attributesOf(object: Json): Record<string, string> | undefined {
-  const entries = Object.entries(object).filter(
-    ([key, value]) => typeof value === "string" && !OWN_KEYS.has(key) && !LAYOUT_ATTRIBUTES.has(key) && !key.startsWith("_"),
-  ) as [string, string][];
-  return entries.length === 0 ? undefined : Object.fromEntries(entries);
+  let out: Record<string, string> | undefined;
+  for (const key in object) {
+    if (key.charCodeAt(0) === 95 /* _ */ || OWN_KEYS.has(key) || LAYOUT_ATTRIBUTES.has(key)) continue;
+    const value = object[key];
+    if (typeof value === "string") {
+      if (out === undefined) out = {};
+      out[key] = value;
+    }
+  }
+  return out;
 }
 
 /** A text attribute of a Graphviz object, or undefined when it is absent or empty. */
@@ -61,54 +67,90 @@ export function graphOfDotJson(text: string): GraphStructure {
     throw malformed("a syntax error");
   }
   if (!isRecord(root)) throw malformed("no object at the top");
-  const objects = Array.isArray(root.objects) ? (root.objects as unknown[]) : [];
+  const rawObjects = Array.isArray(root.objects) ? (root.objects as unknown[]) : [];
   const rawEdges = Array.isArray(root.edges) ? (root.edges as unknown[]) : [];
-  if (!objects.every(isRecord) || !rawEdges.every(isRecord)) throw malformed("an item that is not an object");
+  for (let i = 0; i < rawObjects.length; i++) {
+    if (!isRecord(rawObjects[i])) throw malformed("an item that is not an object");
+  }
+  for (let i = 0; i < rawEdges.length; i++) {
+    if (!isRecord(rawEdges[i])) throw malformed("an item that is not an object");
+  }
+  const objects = rawObjects as Json[];
+  const edgeRecords = rawEdges as Json[];
   const subgraphCount = typeof root._subgraph_cnt === "number" ? root._subgraph_cnt : 0;
 
   const nodes: GraphNode[] = [];
   const groups: GraphGroup[] = [];
   const parents = new Map<number, string>();
-  objects.slice(0, subgraphCount).forEach((object, index) => {
-    const inner = Array.isArray(object.subgraphs) ? (object.subgraphs as unknown[]) : [];
-    for (const child of inner) if (typeof child === "number") parents.set(child, nameAt(objects, index));
-  });
-  objects.forEach((object, index) => {
+  const subLimit = Math.min(subgraphCount, objects.length);
+  for (let index = 0; index < subLimit; index++) {
+    const object = objects[index]!;
+    const inner = Array.isArray(object.subgraphs) ? (object.subgraphs as unknown[]) : undefined;
+    if (inner !== undefined && inner.length > 0) {
+      const parentName = nameAt(objects, index);
+      for (let j = 0; j < inner.length; j++) {
+        const child = inner[j];
+        if (typeof child === "number") parents.set(child, parentName);
+      }
+    }
+  }
+
+  for (let index = 0; index < objects.length; index++) {
+    const object = objects[index]!;
     const id = nameAt(objects, index);
     const label = textOf(object, "label");
     const attributes = attributesOf(object);
     if (index >= subgraphCount) {
-      nodes.push({ id, ...(label === undefined || label === DEFAULT_NODE_LABEL ? {} : { label }), ...(attributes === undefined ? {} : { attributes }) });
-      return;
+      const node: GraphNode = { id };
+      if (label !== undefined && label !== DEFAULT_NODE_LABEL) node.label = label;
+      if (attributes !== undefined) node.attributes = attributes;
+      nodes.push(node);
+      continue;
     }
     const parent = parents.get(index);
     const members = Array.isArray(object.nodes) ? (object.nodes as unknown[]) : [];
-    groups.push({
-      id,
-      ...(label === undefined ? {} : { label }),
-      ...(parent === undefined ? {} : { parent }),
-      nodes: members.map((member) => nameAt(objects, member)),
-      ...(attributes === undefined ? {} : { attributes }),
-    });
-  });
+    const memberNames = new Array<string>(members.length);
+    for (let j = 0; j < members.length; j++) {
+      memberNames[j] = nameAt(objects, members[j]);
+    }
+    const group: GraphGroup = { id, nodes: memberNames };
+    if (label !== undefined) group.label = label;
+    if (parent !== undefined) group.parent = parent;
+    if (attributes !== undefined) group.attributes = attributes;
+    // Preserve exact field order: id, label?, parent?, nodes, attributes?
+    groups.push(
+      label !== undefined || parent !== undefined
+        ? {
+            id,
+            ...(label === undefined ? {} : { label }),
+            ...(parent === undefined ? {} : { parent }),
+            nodes: memberNames,
+            ...(attributes === undefined ? {} : { attributes }),
+          }
+        : group,
+    );
+  }
 
-  const edges: GraphEdge[] = rawEdges.map((edge) => {
+  const edges = new Array<GraphEdge>(edgeRecords.length);
+  for (let i = 0; i < edgeRecords.length; i++) {
+    const edge = edgeRecords[i]!;
     const label = textOf(edge, "label");
     const fromPort = textOf(edge, "tailport");
     const toPort = textOf(edge, "headport");
     const attributes = attributesOf(edge);
-    return {
+    const out: GraphEdge = {
       from: nameAt(objects, edge.tail),
       to: nameAt(objects, edge.head),
-      ...(label === undefined ? {} : { label }),
-      ...(fromPort === undefined ? {} : { fromPort }),
-      ...(toPort === undefined ? {} : { toPort }),
-      ...(attributes === undefined ? {} : { attributes }),
     };
-  });
+    if (label !== undefined) out.label = label;
+    if (fromPort !== undefined) out.fromPort = fromPort;
+    if (toPort !== undefined) out.toPort = toPort;
+    if (attributes !== undefined) out.attributes = attributes;
+    edges[i] = out;
+  }
 
   const name = textOf(root, "name");
-  return {
+  const result: GraphStructure = {
     schema: "graph",
     version: STRUCTURE_VERSION,
     source: "dot",
@@ -118,4 +160,5 @@ export function graphOfDotJson(text: string): GraphStructure {
     edges,
     groups,
   };
+  return result;
 }

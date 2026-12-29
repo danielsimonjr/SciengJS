@@ -32,43 +32,59 @@ function format4(view: DataView, start: number): CoverageTest {
     if (cp > 0xffff) {
       return false;
     }
-    for (let s = 0; s < segments; s++) {
-      if (cp > view.getUint16(ends + s * 2)) {
-        continue;
+    let lo = 0;
+    let hi = segments - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (cp > view.getUint16(ends + mid * 2)) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
       }
-      const first = view.getUint16(starts + s * 2);
-      if (cp < first) {
+    }
+    const s = lo;
+    if (s >= segments || cp > view.getUint16(ends + s * 2)) {
+      return false;
+    }
+    const first = view.getUint16(starts + s * 2);
+    if (cp < first) {
+      return false;
+    }
+    const offset = view.getUint16(ranges + s * 2);
+    let glyph: number;
+    if (offset === 0) {
+      glyph = (cp + view.getUint16(deltas + s * 2)) & 0xffff;
+    } else {
+      const at = ranges + s * 2 + offset + (cp - first) * 2;
+      if (at + 2 > view.byteLength) {
         return false;
       }
-      const offset = view.getUint16(ranges + s * 2);
-      let glyph: number;
-      if (offset === 0) {
-        glyph = (cp + view.getUint16(deltas + s * 2)) & 0xffff;
-      } else {
-        const at = ranges + s * 2 + offset + (cp - first) * 2;
-        if (at + 2 > view.byteLength) {
-          return false;
-        }
-        glyph = view.getUint16(at);
-        if (glyph !== 0) {
-          glyph = (glyph + view.getUint16(deltas + s * 2)) & 0xffff;
-        }
+      glyph = view.getUint16(at);
+      if (glyph !== 0) {
+        glyph = (glyph + view.getUint16(deltas + s * 2)) & 0xffff;
       }
-      return glyph !== 0;
     }
-    return false;
+    return glyph !== 0;
   };
 }
 
 function format12(view: DataView, start: number): CoverageTest {
   const groups = view.getUint32(start + 12);
   return (cp) => {
-    for (let g = 0; g < groups; g++) {
-      const at = start + 16 + g * 12;
+    let lo = 0;
+    let hi = groups - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >>> 1;
+      const at = start + 16 + mid * 12;
       if (at + 12 > view.byteLength) {
         return false;
       }
-      if (cp >= view.getUint32(at) && cp <= view.getUint32(at + 4)) {
+      const startCode = view.getUint32(at);
+      if (cp < startCode) {
+        hi = mid - 1;
+      } else if (cp > view.getUint32(at + 4)) {
+        lo = mid + 1;
+      } else {
         return true;
       }
     }
@@ -76,14 +92,16 @@ function format12(view: DataView, start: number): CoverageTest {
   };
 }
 
-const NO_COVERAGE = Symbol("no-coverage");
-const coverageCache = new WeakMap<Uint8Array, CoverageTest | typeof NO_COVERAGE>();
+interface CoverageEntry {
+  readonly ascii: Uint8Array;
+  readonly raw: CoverageTest;
+  readonly fn: CoverageTest;
+}
 
-/**
- * Reads the Unicode character map of a TrueType or OpenType font (formats 4 and 12).
- * Returns undefined when the font has no readable map, so the caller skips the check.
- */
-export function fontCovers(font: Uint8Array): CoverageTest | undefined {
+const NO_COVERAGE = Symbol("no-coverage");
+const coverageCache = new WeakMap<Uint8Array, CoverageEntry | typeof NO_COVERAGE>();
+
+function resolveCoverage(font: Uint8Array): CoverageEntry | undefined {
   const cached = coverageCache.get(font);
   if (cached !== undefined) {
     return cached === NO_COVERAGE ? undefined : cached;
@@ -117,17 +135,30 @@ export function fontCovers(font: Uint8Array): CoverageTest | undefined {
       coverageCache.set(font, NO_COVERAGE);
       return undefined;
     }
-    const result: CoverageTest = tests.length === 1 ? tests[0]! : (cp) => tests.some((test) => test(cp));
-    coverageCache.set(font, result);
-    return result;
+    const raw: CoverageTest = tests.length === 1 ? tests[0]! : (cp) => tests.some((test) => test(cp));
+    const ascii = new Uint8Array(128);
+    for (let cp = 0; cp < 128; cp++) ascii[cp] = raw(cp) ? 1 : 0;
+    const fn: CoverageTest = (cp) => (cp < 128 ? ascii[cp] === 1 : raw(cp));
+    const entry: CoverageEntry = { ascii, raw, fn };
+    coverageCache.set(font, entry);
+    return entry;
   } catch {
     coverageCache.set(font, NO_COVERAGE);
     return undefined;
   }
 }
 
+/**
+ * Reads the Unicode character map of a TrueType or OpenType font (formats 4 and 12).
+ * Returns undefined when the font has no readable map, so the caller skips the check.
+ */
+export function fontCovers(font: Uint8Array): CoverageTest | undefined {
+  return resolveCoverage(font)?.fn;
+}
+
 // A named entity of SVG (amp, lt, gt, quot, apos) stands for an ASCII character, which the check skips. Only a numeric reference can name a character that the font lacks.
 function decodeEntities(text: string): string {
+  if (!text.includes("&#")) return text;
   return text.replace(/&#(x[0-9a-fA-F]+|[0-9]+);/g, (whole, body: string) => {
     const value = body.startsWith("x") ? parseInt(body.slice(1), 16) : parseInt(body, 10);
     return value <= 0x10ffff ? String.fromCodePoint(value) : whole;
@@ -141,7 +172,11 @@ function isBold(weight: string): boolean {
 
 /** The code point text of an SVG fragment: the markup removed and the entities read. */
 function textOf(markup: string): string {
-  return decodeEntities(markup.replace(/<[^>]*>/g, ""));
+  return decodeEntities(markup.includes("<") ? markup.replace(/<[^>]*>/g, "") : markup);
+}
+
+function isWordCode(c: number): boolean {
+  return (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c === 95;
 }
 
 /**
@@ -149,36 +184,92 @@ function textOf(markup: string): string {
  * italic text draw in that face. A character without a glyph draws no pixel. Each kind gives one warning.
  */
 export function rasterWarnings(svg: string, font: Uint8Array): string[] {
-  if (!svg.includes("<text") && !svg.includes("<tspan")) {
+  const hasText = svg.includes("<text");
+  if (!hasText && !svg.includes("<tspan")) {
     return [];
   }
-  const covers = fontCovers(font);
+  const coverage = resolveCoverage(font);
   let bold = 0;
   let italic = 0;
-  const missing = new Set<number>();
-  for (const match of svg.matchAll(/<(?:text|tspan)\b([^>]*)>/g)) {
-    const attributes = match[1];
-    const weight = /\sfont-weight="([^"]*)"/.exec(attributes);
-    if (weight !== null && isBold(weight[1])) {
-      bold++;
-    }
-    const style = /\sfont-style="([^"]*)"/.exec(attributes);
-    if (style !== null && (style[1] === "italic" || style[1] === "oblique")) {
-      italic++;
-    }
-  }
-  if (covers !== undefined) {
-    for (const match of svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)) {
-      for (const ch of textOf(match[1])) {
-        const cp = ch.codePointAt(0) as number;
-        if (cp > 0x20 && cp !== 0xa0 && !(cp >= 0x7f && cp < 0xa0) && !covers(cp)) {
-          missing.add(cp);
+  const hasWeight = svg.includes("font-weight=");
+  const hasStyle = svg.includes("font-style=");
+  if (hasWeight || hasStyle) {
+    for (const match of svg.matchAll(/<(?:text|tspan)\b([^>]*)>/g)) {
+      const attributes = match[1]!;
+      if (hasWeight && attributes.includes("font-weight=")) {
+        const weight = /\sfont-weight="([^"]*)"/.exec(attributes);
+        if (weight !== null && isBold(weight[1]!)) {
+          bold++;
+        }
+      }
+      if (hasStyle && attributes.includes("font-style=")) {
+        const style = /\sfont-style="([^"]*)"/.exec(attributes);
+        if (style !== null && (style[1] === "italic" || style[1] === "oblique")) {
+          italic++;
         }
       }
     }
   }
+  const missing = new Set<number>();
+  if (coverage !== undefined && hasText) {
+    const { ascii, raw } = coverage;
+    const len = svg.length;
+    let nextNumEntity = svg.indexOf("&#");
+    let pos = 0;
+    while (pos < len) {
+      const idx = svg.indexOf("<text", pos);
+      if (idx === -1) break;
+      const afterName = idx + 5;
+      if (afterName < len && isWordCode(svg.charCodeAt(afterName))) {
+        pos = afterName;
+        continue;
+      }
+      const gt = svg.indexOf(">", afterName);
+      if (gt === -1) break;
+      const close = svg.indexOf("</text>", gt + 1);
+      if (close === -1) break;
+      const bodyStart = gt + 1;
+      if (nextNumEntity !== -1 && nextNumEntity < bodyStart) {
+        nextNumEntity = svg.indexOf("&#", bodyStart);
+      }
+      if (nextNumEntity !== -1 && nextNumEntity < close) {
+        const txt = textOf(svg.slice(bodyStart, close));
+        for (let i = 0; i < txt.length; ) {
+          const cp = txt.codePointAt(i)!;
+          i += cp > 0xffff ? 2 : 1;
+          if (cp < 128) {
+            if (cp > 0x20 && cp < 0x7f && ascii[cp] === 0) missing.add(cp);
+          } else if (cp !== 0xa0 && !(cp >= 0x7f && cp < 0xa0) && !raw(cp)) {
+            missing.add(cp);
+          }
+        }
+      } else {
+        let i = bodyStart;
+        while (i < close) {
+          const c = svg.charCodeAt(i);
+          if (c === 60 /* < */) {
+            const tagEnd = svg.indexOf(">", i + 1);
+            if (tagEnd === -1 || tagEnd >= close) break;
+            i = tagEnd + 1;
+            continue;
+          }
+          if (c < 128) {
+            if (c > 0x20 && c < 0x7f && ascii[c] === 0) missing.add(c);
+            i++;
+          } else {
+            const cp = svg.codePointAt(i)!;
+            i += cp > 0xffff ? 2 : 1;
+            if (cp !== 0xa0 && !(cp >= 0x7f && cp < 0xa0) && !raw(cp)) {
+              missing.add(cp);
+            }
+          }
+        }
+      }
+      pos = close + 7;
+    }
+  }
   const warnings: string[] = [];
-  if (covers === undefined && /<text\b/.test(svg)) {
+  if (coverage === undefined && hasText && /<text\b/.test(svg)) {
     warnings.push("the raster font has no readable character map, so the render cannot check which characters it draws");
   }
   if (bold > 0) {
@@ -188,7 +279,7 @@ export function rasterWarnings(svg: string, font: Uint8Array): string[] {
     warnings.push(`${italic} italic text element(s) draw in the one face of the raster font`);
   }
   if (missing.size > 0) {
-    const first = [...missing][0];
+    const first = [...missing][0]!;
     const code = "U+" + first.toString(16).toUpperCase().padStart(4, "0");
     warnings.push(`${missing.size} character(s) have no glyph in the raster font and draw blank (first: ${code})`);
   }

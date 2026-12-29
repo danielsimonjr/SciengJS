@@ -7,9 +7,22 @@ import { RenderError } from "../errors.ts";
  * no output holds NaN, Infinity or a JSON null in place of a number.
  */
 export function assertFinite(format: string, what: string, values: ArrayLike<number>, float32 = false): void {
-  for (let i = 0; i < values.length; i++) {
+  const len = values.length;
+  if (float32 && !(values instanceof Float32Array)) {
+    for (let i = 0; i < len; i++) {
+      const value = values[i]!;
+      if (!Number.isFinite(Math.fround(value))) {
+        throw new RenderError(
+          "E_INPUT",
+          `the ${format} output cannot hold ${what}[${i}] = ${value}: each value must be a finite single-precision number`,
+        );
+      }
+    }
+    return;
+  }
+  for (let i = 0; i < len; i++) {
     const value = values[i]!;
-    if (!Number.isFinite(float32 ? Math.fround(value) : value)) {
+    if (!Number.isFinite(value)) {
       throw new RenderError(
         "E_INPUT",
         `the ${format} output cannot hold ${what}[${i}] = ${value}: each value must be a finite ${float32 ? "single-precision " : ""}number`,

@@ -579,3 +579,7 @@ describe("a point with no value in dB", () => {
     expect((fig.data[0] as { x: number[] }).x).toEqual([100, 200, 300]);
   });
 });
+
+test("a comma cannot replace the separator between options", () => {
+  expect(() => readTouchstone("# MHz,RI\n1 0.5 10\n")).toThrow();
+});

@@ -20,48 +20,48 @@
       "id": "mp-3",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const SERIAL = /^\\d+$/;",
-      "replacement": "const SERIAL = /^\\d+/;",
+      "original": "    if (c < 48 || c > 57) return false;",
+      "replacement": "    if (c < 48 || c > 57) return i > 0;",
       "equivalent": null
     },
     {
       "id": "mp-4",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const SERIAL = /^\\d+$/;",
-      "replacement": "const SERIAL = /^-?\\d+$/;",
+      "original": "  for (let i = 0; i < len; i++) {",
+      "replacement": "  for (let i = text.startsWith(\"-\") ? 1 : 0; i < len; i++) {",
       "equivalent": null
     },
     {
       "id": "mp-5",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const ELEMENT = /^[A-Za-z]{1,2}$/;",
-      "replacement": "const ELEMENT = /^[A-Za-z]{1,2}/;",
+      "original": "  return len === 1 || isLetterCode(text.charCodeAt(1));",
+      "replacement": "  return true;",
       "equivalent": null
     },
     {
       "id": "mp-6",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const field = text.slice(76, 78).trim();",
-      "replacement": "const field = text.slice(76, 79).trim();",
+      "original": "  const field = text.length > 76 ? text.slice(76, 78).trim() : \"\";",
+      "replacement": "  const field = text.length > 76 ? text.slice(76, 79).trim() : \"\";",
       "equivalent": null
     },
     {
       "id": "mp-7",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const field = text.slice(76, 78).trim();",
-      "replacement": "const field = text.slice(77, 78).trim();",
+      "original": "  const field = text.length > 76 ? text.slice(76, 78).trim() : \"\";",
+      "replacement": "  const field = text.length > 76 ? text.slice(77, 78).trim() : \"\";",
       "equivalent": null
     },
     {
       "id": "mp-8",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const field = text.slice(76, 78).trim();",
-      "replacement": "const field = text.slice(76, 78);",
+      "original": "  const field = text.length > 76 ? text.slice(76, 78).trim() : \"\";",
+      "replacement": "  const field = text.length > 76 ? text.slice(76, 78) : \"\";",
       "equivalent": null
     },
     {
@@ -92,56 +92,56 @@
       "id": "mp-12",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
-      "replacement": "return isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
+      "original": "    if (hetero && isLetterCode(c13)) {",
+      "replacement": "    if (isLetterCode(c13)) {",
       "equivalent": null
     },
     {
       "id": "mp-13",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
-      "replacement": "return hetero && isLetter(second) ? two : first.toUpperCase();",
+      "original": "      if (isKnownElement(two)) return two;",
+      "replacement": "      return two;",
       "equivalent": null
     },
     {
       "id": "mp-14",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
-      "replacement": "return hetero && isLetter(second) && isKnownElement(two) ? two : first;",
+      "original": "    return c12 >= 65 && c12 <= 90 ? first : first.toUpperCase();",
+      "replacement": "    return c12 >= 65 && c12 <= 90 ? first : first;",
       "equivalent": null
     },
     {
       "id": "mp-15",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "return hetero && isLetter(second) && isKnownElement(two) ? two : first.toUpperCase();",
-      "replacement": "return hetero && isKnownElement(two) ? two : first.toUpperCase();",
-      "equivalent": "The table holds no symbol with a character that is not a letter. Thus isKnownElement gives false for each pair whose second character is not a letter, and the check of the letter adds nothing."
+      "original": "    if (hetero && isLetterCode(c13)) {",
+      "replacement": "    if (hetero ) {",
+      "equivalent": "The table has no element symbol with a second character other than a letter. The lookup rejects these pairs without the extra letter check."
     },
     {
       "id": "mp-16",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if ((first === \" \" || (first >= \"0\" && first <= \"9\")) && isLetter(second)) return second.toUpperCase();",
-      "replacement": "if ((first === \" \" || (first >= \"0\" && first <= \"9\"))) return second.toUpperCase();",
+      "original": "  if ((c12 === 32 || (c12 >= 48 && c12 <= 57)) && isLetterCode(c13)) {",
+      "replacement": "  if ((c12 === 32 || (c12 >= 48 && c12 <= 57)) ) {",
       "equivalent": null
     },
     {
       "id": "mp-17",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if ((first === \" \" || (first >= \"0\" && first <= \"9\")) && isLetter(second)) return second.toUpperCase();",
-      "replacement": "if (first === \" \" && isLetter(second)) return second.toUpperCase();",
+      "original": "  if ((c12 === 32 || (c12 >= 48 && c12 <= 57)) && isLetterCode(c13)) {",
+      "replacement": "  if ((c12 === 32 ) && isLetterCode(c13)) {",
       "equivalent": null
     },
     {
       "id": "mp-18",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if ((first === \" \" || (first >= \"0\" && first <= \"9\")) && isLetter(second)) return second.toUpperCase();",
-      "replacement": "if ((first >= \"0\" && first <= \"9\") && isLetter(second)) return second.toUpperCase();",
+      "original": "  if ((c12 === 32 || (c12 >= 48 && c12 <= 57)) && isLetterCode(c13)) {",
+      "replacement": "  if (((c12 >= 48 && c12 <= 57)) && isLetterCode(c13)) {",
       "equivalent": null
     },
     {
@@ -180,192 +180,192 @@
       "id": "mp-23",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "      if (pastModel) continue;\n",
-      "replacement": "",
+      "original": "    if (c0 === 65 /* A */ && (text.startsWith(\"ATOM  \") || text.slice(0, 6).trimEnd() === \"ATOM\")) {\n      if (pastModel) continue;",
+      "replacement": "    if (c0 === 65 /* A */ && (text.startsWith(\"ATOM  \") || text.slice(0, 6).trimEnd() === \"ATOM\")) {\n",
       "equivalent": null
     },
     {
       "id": "mp-24",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (text.length < 54) throw",
-      "replacement": "if (text.length < 55) throw",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);",
+      "replacement": "      if (len < 55) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);",
       "equivalent": null
     },
     {
       "id": "mp-25",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (text.length < 54) throw",
-      "replacement": "if (text.length < 53) throw",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);",
+      "replacement": "      if (len < 53) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);",
       "equivalent": null
     },
     {
       "id": "mp-26",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const location = text.charAt(16);",
-      "replacement": "const location = text.charAt(15);",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);",
+      "replacement": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(15);",
       "equivalent": null
     },
     {
       "id": "mp-27",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (location !== \" \" && location !== \"A\") continue;",
-      "replacement": "if (location !== \" \") continue;",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;",
+      "replacement": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 ) continue;",
       "equivalent": null
     },
     {
       "id": "mp-28",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (location !== \" \" && location !== \"A\") continue;",
-      "replacement": "if (location !== \"A\") continue;",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;",
+      "replacement": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 65) continue;",
       "equivalent": null
     },
     {
       "id": "mp-29",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (location !== \" \" && location !== \"A\") continue;",
-      "replacement": "",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;",
+      "replacement": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n",
       "equivalent": null
     },
     {
       "id": "mp-30",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "      checkAtomCount(atoms.length + 1, line);\n",
-      "replacement": "",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;\n      checkAtomCount(atoms.length + 1, line);",
+      "replacement": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;\n",
       "equivalent": null
     },
     {
       "id": "mp-31",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "      checkAtomCount(atoms.length + 1, line);\n",
-      "replacement": "      checkAtomCount(atoms.length, line);\n",
+      "original": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;\n      checkAtomCount(atoms.length + 1, line);",
+      "replacement": "      if (len < 54) throw inputError(line, `an ATOM record needs 54 columns; the line has ${len}`);\n      const loc = text.charCodeAt(16);\n      if (loc !== 32 && loc !== 65) continue;\n      checkAtomCount(atoms.length , line);",
       "equivalent": null
     },
     {
       "id": "mp-32",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const x = readCoordinate(text.slice(30, 38).trim(), \"x\", line);",
-      "replacement": "const x = readCoordinate(text.slice(31, 38).trim(), \"x\", line);",
+      "original": "      const x = readCoordinate(text.slice(30, 38).trim(), \"x\", line);\n      const y = readCoordinate(text.slice(38, 46).trim(), \"y\", line);\n      const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
+      "replacement": "      const x = readCoordinate(text.slice(31, 38).trim(), \"x\", line);\n      const y = readCoordinate(text.slice(38, 46).trim(), \"y\", line);\n      const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
       "equivalent": null
     },
     {
       "id": "mp-33",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const y = readCoordinate(text.slice(38, 46).trim(), \"y\", line);",
-      "replacement": "const y = readCoordinate(text.slice(38, 45).trim(), \"y\", line);",
+      "original": "      const y = readCoordinate(text.slice(38, 46).trim(), \"y\", line);\n      const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
+      "replacement": "      const y = readCoordinate(text.slice(38, 45).trim(), \"y\", line);\n      const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
       "equivalent": null
     },
     {
       "id": "mp-34",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);",
-      "replacement": "const z = readCoordinate(text.slice(46, 55).trim(), \"z\", line);",
+      "original": "      const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
+      "replacement": "      const z = readCoordinate(text.slice(46, 55).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
       "equivalent": null
     },
     {
       "id": "mp-35",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);",
-      "replacement": "const z = readCoordinate(text.slice(46, 54).trim(), \"y\", line);",
+      "original": "      const z = readCoordinate(text.slice(46, 54).trim(), \"z\", line);\n      const element = elementOf(text, false, line);",
+      "replacement": "      const z = readCoordinate(text.slice(46, 54).trim(), \"y\", line);\n      const element = elementOf(text, false, line);",
       "equivalent": null
     },
     {
       "id": "mp-36",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const element = elementOf(text, record === \"HETATM\", line);",
-      "replacement": "const element = elementOf(text, true, line);",
+      "original": "      const element = elementOf(text, false, line);",
+      "replacement": "      const element = elementOf(text, true, line);",
       "equivalent": null
     },
     {
       "id": "mp-37",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const label = text.slice(12, 16).trim();",
-      "replacement": "const label = text.slice(12, 15).trim();",
+      "original": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();",
+      "replacement": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 15).trim();",
       "equivalent": null
     },
     {
       "id": "mp-38",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const residue = text.slice(17, 20).trim();",
-      "replacement": "const residue = text.slice(17, 21).trim();",
+      "original": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();",
+      "replacement": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 21).trim();",
       "equivalent": null
     },
     {
       "id": "mp-39",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const residue = text.slice(17, 20).trim();",
-      "replacement": "const residue = text.slice(16, 20).trim();",
+      "original": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();",
+      "replacement": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(16, 20).trim();",
       "equivalent": null
     },
     {
       "id": "mp-40",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const serial = text.slice(6, 11).trim();",
-      "replacement": "const serial = text.slice(6, 10).trim();",
+      "original": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();\n      const serial = text.slice(6, 11).trim();",
+      "replacement": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();\n      const serial = text.slice(6, 10).trim();",
       "equivalent": null
     },
     {
       "id": "mp-41",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (SERIAL.test(serial) && !bySerial.has(Number(serial))) bySerial.set",
-      "replacement": "if (SERIAL.test(serial)) bySerial.set",
+      "original": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();\n      const serial = text.slice(6, 11).trim();\n      if (isDigits(serial)) {\n        const num = Number(serial);\n        if (!bySerial.has(num)) bySerial.set(num, atoms.length);",
+      "replacement": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();\n      const serial = text.slice(6, 11).trim();\n      if (isDigits(serial)) {\n        const num = Number(serial);\n        bySerial.set(num, atoms.length);",
       "equivalent": null
     },
     {
       "id": "mp-42",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (SERIAL.test(serial) && !bySerial.has(Number(serial))) bySerial.set",
-      "replacement": "if (!bySerial.has(Number(serial))) bySerial.set",
+      "original": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();\n      const serial = text.slice(6, 11).trim();\n      if (isDigits(serial)) {",
+      "replacement": "      const element = elementOf(text, false, line);\n      const label = text.slice(12, 16).trim();\n      const residue = text.slice(17, 20).trim();\n      const serial = text.slice(6, 11).trim();\n      {",
       "equivalent": null
     },
     {
       "id": "mp-43",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "...(label === \"\" ? {} : { label }), ...(residue === \"\" ? {} : { residue }) });",
-      "replacement": "...{ label }, ...(residue === \"\" ? {} : { residue }) });",
+      "original": "      if (label !== \"\") atom.label = label;\n      if (residue !== \"\") atom.residue = residue;\n      atoms.push(atom);\n      continue;\n    }\n    if (c0 === 72 /* H */ && text.startsWith(\"HETATM\")) {",
+      "replacement": "      atom.label = label;\n      if (residue !== \"\") atom.residue = residue;\n      atoms.push(atom);\n      continue;\n    }\n    if (c0 === 72 /* H */ && text.startsWith(\"HETATM\")) {",
       "equivalent": null
     },
     {
       "id": "mp-44",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "...(label === \"\" ? {} : { label }), ...(residue === \"\" ? {} : { residue }) });",
-      "replacement": "...(label === \"\" ? {} : { label }), ...{ residue } });",
+      "original": "      if (residue !== \"\") atom.residue = residue;\n      atoms.push(atom);\n      continue;\n    }\n    if (c0 === 72 /* H */ && text.startsWith(\"HETATM\")) {",
+      "replacement": "      atom.residue = residue;\n      atoms.push(atom);\n      continue;\n    }\n    if (c0 === 72 /* H */ && text.startsWith(\"HETATM\")) {",
       "equivalent": null
     },
     {
       "id": "mp-45",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (text.length < 11) throw",
-      "replacement": "if (text.length < 10) throw",
+      "original": "      if (len < 11) throw inputError(line, `a CONECT record needs 11 columns; the line has ${len}`);",
+      "replacement": "      if (len < 10) throw inputError(line, `a CONECT record needs 11 columns; the line has ${len}`);",
       "equivalent": null
     },
     {
       "id": "mp-46",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "if (text.length < 11) throw",
-      "replacement": "if (text.length < 12) throw",
+      "original": "      if (len < 11) throw inputError(line, `a CONECT record needs 11 columns; the line has ${len}`);",
+      "replacement": "      if (len < 12) throw inputError(line, `a CONECT record needs 11 columns; the line has ${len}`);",
       "equivalent": null
     },
     {
@@ -548,16 +548,16 @@
       "id": "mp-69",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const key = Math.min(a, b) * atoms.length + Math.max(a, b);",
-      "replacement": "const key = a * atoms.length + b;",
+      "original": "    const key = lo * atoms.length + hi;",
+      "replacement": "    const key = a * atoms.length + b;",
       "equivalent": null
     },
     {
       "id": "mp-70",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "const key = Math.min(a, b) * atoms.length + Math.max(a, b);",
-      "replacement": "const key = Math.min(a, b) + Math.max(a, b);",
+      "original": "    const key = lo * atoms.length + hi;",
+      "replacement": "    const key = lo  + hi;",
       "equivalent": null
     },
     {
@@ -572,8 +572,8 @@
       "id": "mp-72",
       "file": "src/molecule/read-pdb.ts",
       "test": "test/unit/molecule-pdb.test.ts",
-      "original": "explicitBonds.push([Math.min(a, b), Math.max(a, b)]);",
-      "replacement": "explicitBonds.push([a, b]);",
+      "original": "    explicitBonds.push([lo, hi]);",
+      "replacement": "    explicitBonds.push([a, b]);",
       "equivalent": null
     },
     {

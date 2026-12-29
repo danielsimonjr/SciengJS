@@ -1,11 +1,9 @@
-import { runBounded } from "./batch.ts";
 import { loadConfig, MAX_BATCH_REQUESTS, type ConfigDeps, type SciengConfig } from "./config.ts";
 import { isRenderError, RenderError, copyError } from "./errors.ts";
-import { LIMITS } from "./limits.ts";
 import { checkOptions } from "./options.ts";
 import { PAIRS, findPair } from "./pairs.ts";
 import { isBasicFormat, isNativeSource } from "./interchange/basic-routes.ts";
-import { BASIC_MODULE_URL, type BackendEntry, CHECK_MODULE_URL, SOURCE_MODULE_URL, registryKey, type Registry } from "./registry.ts";
+import type { BackendEntry, Registry } from "./registry.ts";
 import {
   MAX_WARNING_CODE_POINTS,
   cappedDiagnostics,
@@ -18,11 +16,50 @@ import {
   warningDiagnostic,
   type Diagnostic,
 } from "./diagnostics.ts";
-import { CHECKED_TYPES, noCheck } from "./check/stages.ts";
-import { canPoolBackend, runInPooledWorker } from "./worker/pool.ts";
-import { runInWorker } from "./worker/run.ts";
 import type { BackendSettings, BackendOutput, WorkerInputType } from "./worker/protocol.ts";
 import { BINARY_INPUT_TYPES, INPUT_TYPES, OUTPUT_FORMATS, type Capability, type CheckRequest, type CheckResult, type InputType, type OutputFormat, type RenderOptions, type RenderRequest, type RenderResult, type RenderSettled } from "./types.ts";
+
+type BatchModule = typeof import("./batch.ts");
+type CheckStagesModule = typeof import("./check/stages.ts");
+type LimitsModule = typeof import("./limits.ts");
+type RegistryModule = typeof import("./registry.ts");
+type WorkerPoolModule = typeof import("./worker/pool.ts");
+type WorkerRunModule = typeof import("./worker/run.ts");
+
+let batchMod: BatchModule | undefined;
+let checkStagesMod: CheckStagesModule | undefined;
+let limitsMod: LimitsModule | undefined;
+let registryMod: RegistryModule | undefined;
+let workerPoolMod: WorkerPoolModule | undefined;
+let workerRunMod: WorkerRunModule | undefined;
+
+async function getBatch(): Promise<BatchModule> {
+  return (batchMod ??= await import("./batch.ts"));
+}
+
+async function getCheckStages(): Promise<CheckStagesModule> {
+  return (checkStagesMod ??= await import("./check/stages.ts"));
+}
+
+async function getLimits(): Promise<LimitsModule> {
+  return (limitsMod ??= await import("./limits.ts"));
+}
+
+async function getRegistry(): Promise<RegistryModule> {
+  return (registryMod ??= await import("./registry.ts"));
+}
+
+async function getWorkerPool(): Promise<WorkerPoolModule> {
+  return (workerPoolMod ??= await import("./worker/pool.ts"));
+}
+
+async function getWorkerRun(): Promise<WorkerRunModule> {
+  return (workerRunMod ??= await import("./worker/run.ts"));
+}
+
+function registryKey(type: string, format: string): string {
+  return `${type}:${format}`;
+}
 
 /** The MIME type of each output format. */
 const MIME: Record<OutputFormat, string> = {
@@ -121,9 +158,10 @@ export async function renderAllWithRegistry(
     if (count > cfg.maxBatchRequests) {
       throw new RenderError("E_LIMIT", `the call has ${count} requests; the limit maxBatchRequests is ${cfg.maxBatchRequests}`, { limit: "maxBatchRequests" });
     }
+    const { runBounded } = batchMod ?? (await getBatch());
     return await runBounded(list, cfg.batchConcurrency, async (request): Promise<RenderSettled> => {
       try {
-        return { ok: true, result: await renderWithRegistry(request as RenderRequest, options, registry, configDeps) };
+        return { ok: true, result: await renderCheckedWithConfig(readRequest(request), cfg, registry) };
       } catch (err) {
         return { ok: false, error: apiError(err, "the render failed") };
       }
@@ -266,7 +304,7 @@ export async function checkWithDeps(
   request: CheckRequest,
   options: Partial<SciengConfig>,
   configDeps?: Partial<ConfigDeps>,
-  moduleUrl: string = CHECK_MODULE_URL,
+  moduleUrl?: string,
 ): Promise<CheckResult> {
   try {
     const found = await checkRead(readCheckRequest(request), options, configDeps, moduleUrl);
@@ -294,18 +332,21 @@ async function checkRead(
   req: CheckRequest,
   options: Partial<SciengConfig>,
   configDeps: Partial<ConfigDeps> | undefined,
-  moduleUrl: string,
+  moduleUrl: string | undefined,
 ): Promise<Diagnostic[]> {
   const cfg = await loadConfig(options, configDeps);
   checkInputType(req.type);
   const { source, sourceBytes } = readSource(req.type, req.source);
   if (sourceBytes > cfg.maxSourceBytes) return [errorDiagnostic(sourceSizeError(sourceBytes, cfg.maxSourceBytes))];
+  const { CHECKED_TYPES, noCheck } = checkStagesMod ?? (await getCheckStages());
   // A type with no check needs no worker: the answer does not read the source.
   if (!(CHECKED_TYPES as readonly string[]).includes(req.type)) return [noCheck(req.type)];
+  const resolvedUrl = moduleUrl ?? (registryMod ?? (await getRegistry())).CHECK_MODULE_URL;
+  const { runInWorker } = workerRunMod ?? (await getWorkerRun());
   try {
     const out = await runInWorker(
       {
-        moduleUrl,
+        moduleUrl: resolvedUrl,
         backend: "check",
         call: "check",
         request: { type: req.type, format: "svg", source: ownSource(source), options: {}, settings: backendSettings(cfg) },
@@ -332,9 +373,14 @@ async function openModel(req: RenderRequest, cfg: SciengConfig) {
     throw new RenderError("E_INPUT", "expected .scng bytes or .scng.json text or bytes");
   }
   const size = typeof source === "string" ? Buffer.byteLength(source) : source.byteLength;
+  const { LIMITS } = limitsMod ?? (await getLimits());
   if (size > LIMITS.maxModelBytes.default) {
     throw new RenderError("E_LIMIT", "model file exceeds 64 MiB", { limit: "maxModelBytes" });
   }
+  const [{ SOURCE_MODULE_URL }, { runInWorker }] = await Promise.all([
+    registryMod ? Promise.resolve(registryMod) : getRegistry(),
+    workerRunMod ? Promise.resolve(workerRunMod) : getWorkerRun(),
+  ]);
   return runInWorker({
     moduleUrl: SOURCE_MODULE_URL,
     backend: "model/file",
@@ -349,6 +395,14 @@ async function renderChecked(
   configDeps?: Partial<ConfigDeps>,
 ): Promise<RenderResult> {
   const cfg = await loadConfig(options, configDeps);
+  return renderCheckedWithConfig(req, cfg, registry);
+}
+
+async function renderCheckedWithConfig(
+  req: RenderRequest,
+  cfg: SciengConfig,
+  registry: Registry,
+): Promise<RenderResult> {
   const started = performance.now();
   const prior: string[] = [];
   if (!OUTPUT_FORMAT_SET.has(req.format)) {
@@ -375,6 +429,7 @@ async function renderChecked(
       const source = via !== "source" && typeof raw === "string" ? stripByteOrderMark(raw) : raw;
       // The TeX service belongs to the parent, including when the SVG goes inside a page.
       const tex = type === "tikz" && via === "svg" ? registry["tikz:svg"] : undefined;
+      const { BASIC_MODULE_URL } = registryMod ?? (await getRegistry());
       const entry = { ...tex, backend: "model/" + via, moduleUrl: BASIC_MODULE_URL };
       const drawing = via === "png" || via === "svg" ? via : undefined;
       return dispatch({ type, format: req.format, drawing }, source, entry, cfg, started, prior);
@@ -432,7 +487,7 @@ async function dispatch(
 
   settings.timeoutMs = remainingMs;
   // The service of the parent gives the worker the extra bundles of its source. It ends with the render, whatever the result.
-  const service = entry.serve?.(settings);
+  const service = await entry.serve?.(settings);
   if (service !== undefined) settings.texBundles = service.port;
   const job = {
     moduleUrl: entry.moduleUrl,
@@ -449,18 +504,19 @@ async function dispatch(
     },
   };
   const limits = { timeoutMs: remainingMs, maxMemoryMb: cfg.maxMemoryMb };
-  let out: Awaited<ReturnType<typeof runInWorker>>;
+  let out: BackendOutput;
   try {
-    if (
+    const mayPool =
       service === undefined &&
       entry.preload === undefined &&
       !fromModel &&
       req.format !== "scng" &&
-      req.format !== "model" &&
-      canPoolBackend(entry.backend, entry.moduleUrl)
-    ) {
-      out = await runInPooledWorker(job, limits);
+      req.format !== "model";
+    const pool = mayPool ? (workerPoolMod ?? (await getWorkerPool())) : undefined;
+    if (pool !== undefined && pool.canPoolBackend(entry.backend, entry.moduleUrl, req.options)) {
+      out = await pool.runInPooledWorker(job, limits);
     } else {
+      const { runInWorker } = workerRunMod ?? (await getWorkerRun());
       out = await runInWorker(
         job,
         { ...limits, ...(req.format === "scng" && { model: {} }) },

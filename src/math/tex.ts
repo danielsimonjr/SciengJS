@@ -9,8 +9,8 @@ import "@mathjax/src/js/input/tex/mhchem/MhchemConfiguration.js";
 import { RenderError } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
 import { count } from "../scan-work.ts";
-import { sharedAdaptor } from "./adaptor.ts";
-import { resetSharedSvgOutput, sharedSvgOutput } from "./runtime.ts";
+import { serializeLiteXml, sharedAdaptor } from "./adaptor.ts";
+import { resetSharedSvgOutput, sharedSvgOutput, svgOutputGeneration } from "./runtime.ts";
 import { rejectFontFallback, standaloneSvg } from "./svg-post.ts";
 import { fixedWidthSvg, isFullWidth } from "./tag.ts";
 
@@ -37,6 +37,7 @@ const REQUIRE = /\\require\s*\{([^}]*)\}/g;
  * the package. MathJax never fetches a package.
  */
 export function stripRequires(source: string): string {
+  if (!source.includes("\\require")) return source;
   for (const match of source.matchAll(REQUIRE)) {
     for (const raw of match[1]!.split(",")) {
       const name = raw.trim();
@@ -48,49 +49,67 @@ export function stripRequires(source: string): string {
   return source.replace(REQUIRE, "");
 }
 
-/** The commands that open and close a level of the TeX parser of MathJax, as \left and \right do. */
-const OPENERS = ["\\left", "\\begin"];
-const CLOSERS = ["\\right", "\\end"];
-
-/** The commands whose argument goes to the mhchem parser. */
-const CHEM_COMMANDS = ["\\ce", "\\pu"];
-
 /**
  * Reads the source once and returns the sum of the argument lengths of every \ce and \pu command. A braced argument
  * counts with its braces, up to the brace that closes it (or up to the end of the source). An argument without braces
  * counts one character. Throws E_LIMIT when the depth passes `maxNesting` or the sum passes `maxChemChars`.
  */
 function scanTex(source: string, maxNesting: number, maxChemChars: number): number {
+  const len = source.length;
   let depth = 0;
   let i = 0;
   let chem = 0;
   // The depth at which the open \ce or \pu argument started, or -1 outside an argument.
   let chemDepth = -1;
   let chemPending = false;
-  while (i < source.length) {
-    const ch = source[i]!;
+  while (i < len) {
+    const code = source.charCodeAt(i);
     let step = 1;
-    let word: string | undefined;
-    if (ch === "\\") {
-      word = /^\\[A-Za-z]+/.exec(source.slice(i, i + 8))?.[0];
-      if (word !== undefined && OPENERS.includes(word)) depth += 1;
-      else if (word !== undefined && CLOSERS.includes(word)) depth -= 1;
-      step = word === undefined ? 2 : word.length;
-      // The name of an environment, as in \begin{matrix}, is part of the command and adds no level.
-      if ((word === "\\begin" || word === "\\end") && source[i + step] === "{") {
-        const close = source.indexOf("}", i + step);
-        step = close < 0 ? source.length - i : close + 1 - i;
+    let isChemCmd = false;
+    if (code === 92 /* \ */) {
+      let end = i + 1;
+      const maxEnd = Math.min(i + 8, len);
+      while (end < maxEnd) {
+        const c = source.charCodeAt(end);
+        if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) end++;
+        else break;
       }
-    } else if (ch === "{") {
+      const wordLen = end - i;
+      if (wordLen === 1) {
+        step = 2;
+      } else {
+        step = wordLen;
+        if (wordLen === 5 && source.startsWith("\\left", i)) {
+          depth += 1;
+        } else if (wordLen === 6 && source.startsWith("\\begin", i)) {
+          depth += 1;
+          // The name of an environment, as in \begin{matrix}, is part of the command and adds no level.
+          if (source.charCodeAt(i + step) === 123 /* { */) {
+            const close = source.indexOf("}", i + step);
+            step = close < 0 ? len - i : close + 1 - i;
+          }
+        } else if (wordLen === 6 && source.startsWith("\\right", i)) {
+          depth -= 1;
+        } else if (wordLen === 4 && source.startsWith("\\end", i)) {
+          depth -= 1;
+          if (source.charCodeAt(i + step) === 123 /* { */) {
+            const close = source.indexOf("}", i + step);
+            step = close < 0 ? len - i : close + 1 - i;
+          }
+        } else if (wordLen === 3 && (source.startsWith("\\ce", i) || source.startsWith("\\pu", i))) {
+          isChemCmd = true;
+        }
+      }
+    } else if (code === 123 /* { */) {
       depth += 1;
-    } else if (ch === "}") {
+    } else if (code === 125 /* } */) {
       depth -= 1;
     }
     if (depth > maxNesting) throw nestingError("math source");
-    step = Math.min(step, source.length - i);
-    if (chemPending && ch !== " " && ch !== "\t" && ch !== "\n" && ch !== "\r") {
+    if (step > len - i) step = len - i;
+    if (chemPending && code !== 32 && code !== 9 && code !== 10 && code !== 13) {
       chemPending = false;
-      if (ch === "{") chemDepth = depth;
+      if (code === 123 /* { */) chemDepth = depth;
       else chem += 1;
     }
     if (chemDepth >= 0) {
@@ -100,7 +119,7 @@ function scanTex(source: string, maxNesting: number, maxChemChars: number): numb
     if (chem > maxChemChars) {
       throw new RenderError("E_LIMIT", `the \\ce and \\pu arguments of the math source hold more than ${maxChemChars} characters (maxChemChars)`, { limit: "maxChemChars" });
     }
-    if (chemDepth < 0 && word !== undefined && CHEM_COMMANDS.includes(word)) chemPending = true;
+    if (chemDepth < 0 && isChemCmd) chemPending = true;
     count(step);
     i += step;
   }
@@ -123,8 +142,33 @@ export function checkTexNesting(source: string, maxChemChars = Number.POSITIVE_I
   scanTex(source, MAX_NESTING, maxChemChars);
 }
 
+/** Token map names populated by user-defined macros, delimiters, and environments (via ams/newcommand). */
+const USER_TEX_MAPS = ["new-Delimiter", "new-Command", "new-Environment"] as const;
+
+/** A reusable TeX input jax paired with per-call error tracking and full state reset. */
+export interface TexReader {
+  readonly input: InstanceType<typeof TeX>;
+  readonly rejectInputError: () => void;
+  readonly reset: () => void;
+}
+
+/** Clears tags, labels, equation counters, user colors, and user-defined macros/delimiters/environments on a TeX jax. */
+function resetTexInput(input: InstanceType<typeof TeX>): void {
+  input.reset(0);
+  const colorPkg = input.parseOptions.packageData.get("color") as { model?: { userColors?: Map<string, string> } } | undefined;
+  if (colorPkg?.model?.userColors !== undefined && colorPkg.model.userColors.size > 0) {
+    colorPkg.model.userColors.clear();
+  }
+  for (const name of USER_TEX_MAPS) {
+    const tokenMap = input.parseOptions.handlers.retrieve(name) as { map?: Map<string, unknown> } | undefined;
+    if (tokenMap?.map !== undefined && tokenMap.map.size > 0) {
+      tokenMap.map.clear();
+    }
+  }
+}
+
 /** The TeX input of MathJax with the packages of this build. It keeps the first input error of a conversion. */
-export function texReader(): { input: InstanceType<typeof TeX>; rejectInputError: () => void } {
+export function texReader(): TexReader {
   let inputError: string | undefined;
   const input = new TeX({
     packages: [...MATH_PACKAGES],
@@ -136,7 +180,37 @@ export function texReader(): { input: InstanceType<typeof TeX>; rejectInputError
   const rejectInputError = (): void => {
     if (inputError !== undefined) throw new RenderError("E_INPUT", `TeX input error: ${inputError}`);
   };
-  return { input, rejectInputError };
+  const reset = (): void => {
+    inputError = undefined;
+    resetTexInput(input);
+  };
+  return { input, rejectInputError, reset };
+}
+
+type TexDoc = ReturnType<typeof mathjax.document>;
+let cachedTexOnly: { reader: TexReader; doc: TexDoc } | undefined;
+let cachedTexSvg: { gen: number; reader: TexReader; doc: TexDoc } | undefined;
+
+/** Returns a shared TeX-only MathJax document (no SVG output jax) with its reader reset before use. */
+export function sharedTexOnlyDocument(): { reader: TexReader; doc: TexDoc } {
+  if (cachedTexOnly === undefined) {
+    const reader = texReader();
+    const doc = mathjax.document("", { InputJax: reader.input });
+    cachedTexOnly = { reader, doc };
+  }
+  cachedTexOnly.reader.reset();
+  return cachedTexOnly;
+}
+
+function sharedTexSvgDocument(): { reader: TexReader; doc: TexDoc } {
+  const output = sharedSvgOutput(false);
+  const gen = svgOutputGeneration();
+  if (cachedTexSvg === undefined || cachedTexSvg.gen !== gen) {
+    const reader = texReader();
+    const doc = mathjax.document("", { InputJax: reader.input, OutputJax: output });
+    cachedTexSvg = { gen, reader, doc };
+  }
+  return cachedTexSvg;
 }
 
 /**
@@ -148,8 +222,7 @@ export async function checkMath(source: string, options: MathOptions): Promise<v
   checkTexNesting(source, options.maxChemChars);
   const tex = stripRequires(source);
   sharedAdaptor();
-  const reader = texReader();
-  const doc = mathjax.document("", { InputJax: reader.input });
+  const { reader, doc } = sharedTexOnlyDocument();
   doc.convert(tex, { display: options.display, end: STATE.COMPILED });
   reader.rejectInputError();
 }
@@ -162,19 +235,23 @@ export async function checkMath(source: string, options: MathOptions): Promise<v
 export async function mathToSvg(source: string, options: MathOptions): Promise<string> {
   checkTexNesting(source, options.maxChemChars);
   const tex = stripRequires(source);
-  const adaptor = sharedAdaptor();
-  const output = sharedSvgOutput(false);
+  sharedAdaptor();
+  const { reader, doc } = sharedTexSvgDocument();
   let container: string;
   try {
     container = await mathjax.handleRetriesFor(() => {
-      const reader = texReader();
-      const doc = mathjax.document("", { InputJax: reader.input, OutputJax: output });
+      reader.reset();
       const node = doc.convert(tex, { display: options.display });
       reader.rejectInputError();
-      return adaptor.serializeXML(node);
+      return serializeLiteXml(node);
     });
   } catch (err) {
-    if (!(err instanceof RenderError)) resetSharedSvgOutput();
+    if (!(err instanceof RenderError)) {
+      cachedTexSvg = undefined;
+      resetSharedSvgOutput();
+    } else {
+      reader.reset();
+    }
     throw err;
   }
   const svg = standaloneSvg(isFullWidth(container) ? fixedWidthSvg(container) : container);

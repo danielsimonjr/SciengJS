@@ -2,748 +2,21 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1221
+  totalFiles: 1230
   totalModules: 3
-  totalExports: 3499
+  totalExports: 3589
 modules:
-  tools:
-    scripts/3d/cases.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies: []
-      exports:
-        - cases
-        - input
-    scripts/3d/check-prc.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:assert/strict
-        - node:child_process
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: scripts/3d/cases.mjs
-          imports:
-            - cases
-            - input
-          typeOnly: false
-      exports: []
-    scripts/3d/render.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:assert/strict
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: scripts/3d/cases.mjs
-          imports:
-            - cases
-            - input
-          typeOnly: false
-      exports: []
-    scripts/browser-soak.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - DEFAULTS
-        - METRICS
-        - SoakError
-        - percentile
-        - summarize
-        - renderSummary
-        - parseOptions
-        - runSoak
-        - makeBrowserMeasure
-        - main
-    scripts/build-changelog.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - KINDS
-        - NO_ENTRY
-        - FragmentError
-        - parseFragment
-        - readFragments
-        - mergeUnreleased
-        - isExemptAuthor
-        - checkChange
-        - main
-    scripts/check-audit.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:url
-      internalDependencies: []
-      exports:
-        - DEFAULT_CONFIG
-        - loadConfig
-        - advisoriesOf
-        - evaluate
-        - main
-    scripts/check-installed.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:os
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - USAGE
-        - parseVersion
-        - cleanEnv
-        - checkProbe
-        - runCheck
-    scripts/check-temp-leaks.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:os
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - loadPrefixes
-        - listEntries
-        - newEntries
-    scripts/embedded-versions.mjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - versionStrings
-        - embeddedVersions
-    scripts/mermaid-licenses.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: scripts/embedded-versions.mjs
-          imports:
-            - embeddedVersions
-          typeOnly: false
-      exports: []
-    scripts/mutation-plan.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - needsOf
-        - matrixOf
-        - main
-    scripts/prepare-build.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs/promises
-        - node:module
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports: []
-    scripts/release-guard.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:crypto
-        - node:fs
-        - node:path
-        - node:url
-        - node:zlib
-      internalDependencies: []
-      exports:
-        - loadRequirements
-        - entryFilesOf
-        - checkPackList
-        - checkBuild
-        - checkChangelog
-        - registryViewArgs
-        - checkVersionNotPublished
-        - defaultFetchAsset
-        - checkBundles
-        - readTarEntries
-        - checkTarball
-        - runGuard
-        - readBundleUrl
-    scripts/sync-pins.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:crypto
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - stripTrailingCommas
-        - lockfileVersions
-        - plan
-        - main
-    tools/options-readme.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:url
-      internalDependencies:
-        - file: src/options.ts
-          imports:
-            - describeSpec
-            - OPTION_TABLE
-            - OptionSpec
-          typeOnly: false
-      exports:
-        - OPTION_BLOCK_START
-        - OPTION_BLOCK_END
-        - optionMarkdown
-    tools/tex/add-bundle-package.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:crypto
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports: []
-    tools/tex/build-lib.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:crypto
-        - node:fs
-        - node:path
-        - node:zlib
-      internalDependencies:
-        - file: tools/tex/tangle.mjs
-          imports:
-            - tangle
-          typeOnly: false
-        - file: tools/tex/pascal.mjs
-          imports:
-            - compile
-          typeOnly: false
-      exports:
-        - sha
-        - fetchPinned
-        - buildProgram
-        - runtimeName
-    tools/tex/build.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: tools/tex/build-lib.mjs
-          imports:
-            - fetchPinned
-            - buildProgram
-            - runtimeName
-            - sha
-          typeOnly: false
-        - file: tools/tex/primitives.mjs
-          imports:
-            - addedPrimitives
-          typeOnly: false
-      exports: []
-    tools/tex/bundle-tree.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies: []
-      exports:
-        - collectTree
-    tools/tex/bundles.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:path
-        - node:url
-        - node:zlib
-      internalDependencies:
-        - file: tools/tex/build-lib.mjs
-          imports:
-            - fetchPinned
-            - sha
-          typeOnly: false
-        - file: tools/tex/bundle-tree.mjs
-          imports:
-            - collectTree
-          typeOnly: false
-      exports:
-        - MAGIC
-        - packBundle
-        - unpackBundle
-        - RELEASE_SOURCES_LIST
-        - packReleaseSources
-    tools/tex/check-bundles.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies: []
-      exports: []
-    tools/tex/check-format.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies: []
-      exports: []
-    tools/tex/compare-builds.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies: []
-      exports: []
-    tools/tex/compile-cli.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies:
-        - file: tools/tex/pascal.mjs
-          imports:
-            - compile
-          typeOnly: false
-      exports: []
-    tools/tex/etrip-gate.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: tools/tex/linediff.mjs
-          imports:
-            - lineDiff
-          typeOnly: false
-      exports:
-        - COMPARISONS
-        - etripConstants
-        - parseReferenceDiffs
-        - dropEchoText
-        - etripMessageOf
-        - judgeFile
-        - etripGate
-    tools/tex/etrip.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: tools/tex/linediff.mjs
-          imports:
-            - lineDiff
-          typeOnly: false
-        - file: tools/tex/trip-steps.mjs
-          imports:
-            - latin
-            - loadProgram
-            - plRoundTrip
-            - texRun
-            - dvitypeRun
-          typeOnly: false
-        - file: tools/tex/tree.mjs
-          imports:
-            - treeOf
-          typeOnly: false
-        - file: tools/tex/etrip-gate.mjs
-          imports:
-            - etripGate
-            - COMPARISONS
-          typeOnly: false
-      exports: []
-    tools/tex/library-table.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies: []
-      exports:
-        - hasPrefix
-        - librariesOf
-        - buildLibraryTable
-    tools/tex/linediff.mjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - lineDiff
-    tools/tex/pascal.mjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: tools/tex/wasm.mjs
-          imports:
-            - ModuleBuilder
-            - OP
-            - I32
-            - F64
-            - VOID
-            - uleb
-            - sleb
-            - f64bytes
-          typeOnly: false
-      exports:
-        - canon
-        - compile
-    tools/tex/primitives.mjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - addedPrimitives
-    tools/tex/readme-libraries.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:url
-      internalDependencies:
-        - file: src/tex/detect.ts
-          imports:
-            - COLOR_TABLES
-            - knownLibraries
-            - knownPackages
-            - libraryBundles
-          typeOnly: false
-      exports:
-        - LIBRARY_BLOCK_START
-        - LIBRARY_BLOCK_END
-        - libraryMarkdown
-    tools/tex/record-bundle-files.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/render.ts
-          imports:
-            - renderTex
-          typeOnly: false
-        - file: src/tex/vfs.ts
-          imports:
-            - TexTree
-          typeOnly: false
-        - file: tools/tex/bundle-tree.mjs
-          imports:
-            - collectTree
-          typeOnly: false
-      exports: []
-    tools/tex/record-library-files.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/render.ts
-          imports:
-            - renderTex
-          typeOnly: false
-        - file: src/tex/vfs.ts
-          imports:
-            - TexTree
-          typeOnly: false
-        - file: tools/tex/bundle-tree.mjs
-          imports:
-            - collectTree
-          typeOnly: false
-        - file: tools/tex/library-table.mjs
-          imports:
-            - librariesOf
-          typeOnly: false
-      exports: []
-    tools/tex/render.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/run.ts
-          imports:
-            - runProgram
-          typeOnly: false
-        - file: src/tex/dvi.ts
-          imports:
-            - dviToSvg
-          typeOnly: false
-        - file: src/tex/specials.ts
-          imports:
-            - createSpecials
-            - SPECIAL_UNIT_PER_PT
-          typeOnly: false
-        - file: tools/tex/tree.mjs
-          imports:
-            - flatKey
-            - treeFromRoots
-          typeOnly: false
-      exports: []
-    tools/tex/run-texware.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies:
-        - file: src/tex/run.ts
-          imports:
-            - runProgram
-          typeOnly: false
-        - file: tools/tex/tree.mjs
-          imports:
-            - treeOf
-          typeOnly: false
-      exports: []
-    tools/tex/set-bundle-includes.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: tools/tex/bundle-tree.mjs
-          imports:
-            - collectTree
-          typeOnly: false
-        - file: src/tex/fontmap.ts
-          imports:
-            - FONT_MAP_FILES
-            - parseFontMap
-          typeOnly: false
-      exports: []
-    tools/tex/sizes.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:zlib
-      internalDependencies: []
-      exports: []
-    tools/tex/tangle-cli.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-      internalDependencies:
-        - file: tools/tex/tangle.mjs
-          imports:
-            - tangle
-          typeOnly: false
-      exports: []
-    tools/tex/tangle.mjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - applyChanges
-        - tangle
-    tools/tex/tex-run.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/run.ts
-          imports:
-            - runProgram
-          typeOnly: false
-        - file: tools/tex/tree.mjs
-          imports:
-            - flatKey
-            - treeFromRoots
-          typeOnly: false
-      exports: []
-    tools/tex/tree.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/vfs.ts
-          imports:
-            - TexTree
-          typeOnly: false
-      exports:
-        - treeFromRoots
-        - treeOf
-        - flatKey
-    tools/tex/trip-gate.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: tools/tex/linediff.mjs
-          imports:
-            - lineDiff
-          typeOnly: false
-      exports:
-        - TEX_BANNER
-        - buildBanner
-        - tripGate
-    tools/tex/trip-steps.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/tex/run.ts
-          imports:
-            - runProgram
-          typeOnly: false
-        - file: tools/tex/tree.mjs
-          imports:
-            - flatKey
-            - treeOf
-          typeOnly: false
-        - file: tools/tex/linediff.mjs
-          imports:
-            - lineDiff
-          typeOnly: false
-      exports:
-        - latin
-        - loadProgram
-        - plRoundTrip
-        - texRun
-        - dvitypeRun
-    tools/tex/trip.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: tools/tex/linediff.mjs
-          imports:
-            - lineDiff
-          typeOnly: false
-        - file: tools/tex/trip-gate.mjs
-          imports:
-            - tripGate
-            - buildBanner
-          typeOnly: false
-        - file: tools/tex/trip-steps.mjs
-          imports:
-            - latin
-            - loadProgram
-            - plRoundTrip
-            - texRun
-            - dvitypeRun
-          typeOnly: false
-        - file: tools/tex/tree.mjs
-          imports:
-            - treeOf
-          typeOnly: false
-      exports: []
-    tools/tex/wasm.mjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports:
-        - I32
-        - F64
-        - VOID
-        - OP
-        - uleb
-        - sleb
-        - f64bytes
-        - ModuleBuilder
-    tools/viewer/watch.ts:
-      externalDependencies: []
-      nodeDependencies:
-        - node:events
-        - node:fs
-        - node:fs/promises
-        - node:http
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: src/index.ts
-          imports:
-            - render
-            - InputType
-          typeOnly: false
-      exports:
-        - watchViewer
-    trials/t3-tex/tools/build-format.cjs:
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies: []
-      exports: []
-    trials/t3-tex/tools/collect.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: trials/t3-tex/tools/tex-engine.mjs
-          imports:
-            - loadEngine
-            - renderTex
-            - setCoreDump
-          typeOnly: false
-      exports: []
-    trials/t3-tex/tools/make-bundle.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies: []
-      exports: []
-    trials/t3-tex/tools/measure.mjs:
-      externalDependencies:
-        - '@drgrice1/dvi2html'
-      nodeDependencies:
-        - node:fs
-        - node:os
-        - node:path
-        - node:perf_hooks
-        - node:stream
-        - node:url
-        - node:zlib
-      internalDependencies:
-        - file: trials/t3-tex/tools/tex-engine.mjs
-          imports:
-            - loadEngine
-            - renderTex
-            - setCoreDump
-            - requiredEnv
-          typeOnly: false
-      exports: []
-    trials/t3-tex/tools/sizes.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:path
-        - node:url
-        - node:zlib
-      internalDependencies: []
-      exports: []
-    trials/t3-tex/tools/tex-engine.mjs:
-      externalDependencies: []
-      nodeDependencies:
-        - node:fs
-        - node:module
-        - node:path
-        - node:perf_hooks
-      internalDependencies: []
-      exports:
-        - requiredEnv
-        - loadEngine
-        - setCoreDump
-        - renderTex
   src:
+    assembly/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - getScratchBase
+        - ensureScratch
+        - encodeStlFacets
+        - meshBoundsAndFinite
+        - stretchGreyPixels
     src/assets.ts:
       externalDependencies: []
       nodeDependencies:
@@ -1668,6 +941,12 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - CDF_TIMES
+            - CDF_X_MAX
+            - CDF_Y_MAX
+          typeOnly: false
         - file: src/plot/table.ts
           imports:
             - TableFigure
@@ -1690,12 +969,18 @@ modules:
             - valuesInRecord
             - CdfValues
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - CDF_TIMES
+            - CDF_X_MAX
+            - CDF_Y_MAX
+          typeOnly: false
       exports:
+        - CDF_TIMES
+        - CDF_X_MAX
+        - CDF_Y_MAX
         - MAX_CDF_PLOT_RECORDS
         - MAX_CDF_TRACES
-        - CDF_Y_MAX
-        - CDF_X_MAX
-        - CDF_TIMES
         - CdfPlotOptions
         - cdfToFigure
         - cdfPlotFigure
@@ -2827,10 +2112,6 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/batch.ts
-          imports:
-            - runBounded
-          typeOnly: false
         - file: src/config.ts
           imports:
             - loadConfig
@@ -2843,10 +2124,6 @@ modules:
             - isRenderError
             - RenderError
             - copyError
-          typeOnly: false
-        - file: src/limits.ts
-          imports:
-            - LIMITS
           typeOnly: false
         - file: src/options.ts
           imports:
@@ -2864,13 +2141,9 @@ modules:
           typeOnly: false
         - file: src/registry.ts
           imports:
-            - BASIC_MODULE_URL
             - BackendEntry
-            - CHECK_MODULE_URL
-            - SOURCE_MODULE_URL
-            - registryKey
             - Registry
-          typeOnly: false
+          typeOnly: true
         - file: src/diagnostics.ts
           imports:
             - MAX_WARNING_CODE_POINTS
@@ -2883,20 +2156,6 @@ modules:
             - returnedText
             - warningDiagnostic
             - Diagnostic
-          typeOnly: false
-        - file: src/check/stages.ts
-          imports:
-            - CHECKED_TYPES
-            - noCheck
-          typeOnly: false
-        - file: src/worker/pool.ts
-          imports:
-            - canPoolBackend
-            - runInPooledWorker
-          typeOnly: false
-        - file: src/worker/run.ts
-          imports:
-            - runInWorker
           typeOnly: false
         - file: src/worker/protocol.ts
           imports:
@@ -2918,6 +2177,30 @@ modules:
             - RenderRequest
             - RenderResult
             - RenderSettled
+          typeOnly: false
+        - file: src/batch.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/check/stages.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/limits.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/worker/pool.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/worker/run.ts
+          imports:
+            - '*'
           typeOnly: false
       exports:
         - stripByteOrderMark
@@ -3077,10 +2360,18 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_FRAMES
+          typeOnly: false
         - file: src/structure/types.ts
           imports:
             - STRUCTURE_VERSION
             - DicomStructure
+          typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_FRAMES
           typeOnly: false
       exports:
         - MAX_FRAMES
@@ -4336,6 +3627,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - crc32
+          typeOnly: false
       exports:
         - crc32
         - writeGreyPng
@@ -4349,6 +3644,10 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_UNITS
+          typeOnly: false
         - file: src/fits/cards.ts
           imports:
             - CARD_CHARS
@@ -4357,9 +3656,13 @@ modules:
             - FitsCard
             - ReadCard
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_UNITS
+          typeOnly: false
       exports:
-        - BLOCK_BYTES
         - MAX_UNITS
+        - BLOCK_BYTES
         - MAX_AXES
         - BITPIX_VALUES
         - FitsKind
@@ -4433,7 +3736,21 @@ modules:
     src/fits/stretch.ts:
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: src/option-limits.ts
+          imports:
+            - STRETCHES
+          typeOnly: false
+        - file: src/wasm/index.ts
+          imports:
+            - isWasmKernelsAvailable
+            - STRETCH_WASM_MIN_PIXELS
+            - stretchGreyPixels
+          typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - STRETCHES
+          typeOnly: false
       exports:
         - STRETCHES
         - Stretch
@@ -4724,6 +4041,7 @@ modules:
             - graticuleStep
             - lineMiddle
             - mapBounds
+            - mercatorY
             - ringCentroid
             - scaleBar
             - MapFit
@@ -4931,11 +4249,16 @@ modules:
           imports:
             - GeoBounds
           typeOnly: true
+        - file: src/option-limits.ts
+          imports:
+            - MAX_MAP_SIDE
+            - MIN_MAP_SIDE
+          typeOnly: false
       exports:
+        - MAX_MAP_SIDE
+        - MIN_MAP_SIDE
         - Projection
         - MERCATOR_MAX_LAT
-        - MIN_MAP_SIDE
-        - MAX_MAP_SIDE
         - EARTH_RADIUS_KM
         - KM_PER_UNIT
         - mercatorY
@@ -4967,12 +4290,20 @@ modules:
             - MAX_NESTING
             - nestingError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_PROPERTY_NAME_CHARS
+          typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_PROPERTY_NAME_CHARS
+          typeOnly: false
       exports:
+        - MAX_PROPERTY_NAME_CHARS
         - MAX_FEATURES
         - MAX_POSITIONS
         - MAX_LINE_POSITIONS
         - MAX_COLLECTION_NESTING
-        - MAX_PROPERTY_NAME_CHARS
         - GEOMETRY_TYPES
         - GeometryType
         - GeoShape
@@ -5476,6 +4807,7 @@ modules:
           typeOnly: false
         - file: src/scan-work.ts
           imports:
+            - countRead
             - indexFrom
           typeOnly: false
         - file: src/svg/safe.ts
@@ -5590,18 +4922,11 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
-        - file: src/core.ts
-          imports:
-            - capabilitiesWithRegistry
-            - checkWithDeps
-            - renderAllWithRegistry
-            - renderWithRegistry
-          typeOnly: false
         - file: src/config.ts
           imports:
-            - loadConfig
             - ConfigDeps
-          typeOnly: false
+            - SciengConfig
+          typeOnly: true
         - file: src/diagnostics.ts
           imports:
             - returnedError
@@ -5610,14 +4935,6 @@ modules:
           imports:
             - isRenderError
           typeOnly: false
-        - file: src/registry.ts
-          imports:
-            - DEFAULT_REGISTRY
-          typeOnly: false
-        - file: src/config.ts
-          imports:
-            - SciengConfig
-          typeOnly: true
         - file: src/types.ts
           imports:
             - Capability
@@ -5763,6 +5080,18 @@ modules:
             - CheckResult
             - Capability
             - CapabilityRoute
+          typeOnly: false
+        - file: src/core.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/registry.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/config.ts
+          imports:
+            - '*'
           typeOnly: false
       exports:
         - RenderError
@@ -6885,6 +6214,7 @@ modules:
       internalDependencies: []
       exports:
         - sharedAdaptor
+        - serializeLiteXml
     src/math/backend-mathml-pdf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -7170,12 +6500,14 @@ modules:
           typeOnly: false
         - file: src/math/adaptor.ts
           imports:
+            - serializeLiteXml
             - sharedAdaptor
           typeOnly: false
         - file: src/math/runtime.ts
           imports:
             - resetSharedSvgOutput
             - sharedSvgOutput
+            - svgOutputGeneration
           typeOnly: false
         - file: src/math/svg-post.ts
           imports:
@@ -7185,11 +6517,10 @@ modules:
       exports:
         - MathmlSvg
         - finishMathmlSvg
+        - sharedMathmlDocument
         - drawMathmlAsync
     src/math/mathml-draw.ts:
       externalDependencies:
-        - '@mathjax/src/js/input/mathml.js'
-        - '@mathjax/src/js/mathjax.js'
         - '@mathjax/src/js/util/Entities.js'
       nodeDependencies: []
       internalDependencies:
@@ -7208,16 +6539,17 @@ modules:
         - file: src/math/mathml-draw-async.ts
           imports:
             - finishMathmlSvg
+            - sharedMathmlDocument
             - MathmlSvg
           typeOnly: false
         - file: src/math/adaptor.ts
           imports:
+            - serializeLiteXml
             - sharedAdaptor
           typeOnly: false
         - file: src/math/runtime.ts
           imports:
             - resetSharedSvgOutput
-            - sharedSvgOutput
           typeOnly: false
         - file: src/math/mathml-draw-async.ts
           imports:
@@ -7232,7 +6564,6 @@ modules:
         - '@mathjax/src/js/core/MathItem.js'
         - '@mathjax/src/js/core/MmlTree/MmlNode.js'
         - '@mathjax/src/js/core/MmlTree/SerializedMmlVisitor.js'
-        - '@mathjax/src/js/mathjax.js'
       nodeDependencies: []
       internalDependencies:
         - file: src/errors.ts
@@ -7260,8 +6591,8 @@ modules:
         - file: src/math/tex.ts
           imports:
             - checkTexNesting
+            - sharedTexOnlyDocument
             - stripRequires
-            - texReader
             - MathOptions
           typeOnly: false
       exports:
@@ -7303,6 +6634,7 @@ modules:
             - loadFontRanges
           typeOnly: false
       exports:
+        - svgOutputGeneration
         - sharedSvgOutput
         - resetSharedSvgOutput
     src/math/source.ts:
@@ -7387,12 +6719,14 @@ modules:
           typeOnly: false
         - file: src/math/adaptor.ts
           imports:
+            - serializeLiteXml
             - sharedAdaptor
           typeOnly: false
         - file: src/math/runtime.ts
           imports:
             - resetSharedSvgOutput
             - sharedSvgOutput
+            - svgOutputGeneration
           typeOnly: false
         - file: src/math/svg-post.ts
           imports:
@@ -7419,7 +6753,9 @@ modules:
         - stripRequires
         - chemArgumentChars
         - checkTexNesting
+        - TexReader
         - texReader
+        - sharedTexOnlyDocument
         - checkMath
         - mathToSvg
     src/mdz/archive.ts:
@@ -8228,6 +7564,13 @@ modules:
         - sequenceToStructure
         - MermaidStructure
         - mermaidStructure
+    src/mesh/ascii-number.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - parseStringFloat
+        - parseAsciiFloat
     src/mesh/backend-3mf.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9124,6 +8467,11 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/wasm/index.ts
+          imports:
+            - MESH_BOUNDS_WASM_MIN_VERTS
+            - meshBoundsAndFinite
+          typeOnly: false
         - file: src/mesh/finite.ts
           imports:
             - assertFinite
@@ -9370,6 +8718,11 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - LAS_COLORS
+            - LAS_LIMIT
+          typeOnly: false
         - file: src/structure/types.ts
           imports:
             - LasHeader
@@ -9378,9 +8731,14 @@ modules:
           imports:
             - CadMesh
           typeOnly: true
+        - file: src/option-limits.ts
+          imports:
+            - LAS_COLORS
+            - LAS_LIMIT
+          typeOnly: false
       exports:
-        - LAS_LIMIT
         - LAS_COLORS
+        - LAS_LIMIT
         - lasHeader
         - lasPoints
     src/mesh/occt-import-js.d.ts:
@@ -9543,6 +8901,10 @@ modules:
             - RenderError
             - inputError
           typeOnly: false
+        - file: src/mesh/ascii-number.ts
+          imports:
+            - parseStringFloat
+          typeOnly: false
         - file: src/mesh/grow.ts
           imports:
             - withRoom
@@ -9567,6 +8929,14 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/mesh/ascii-number.ts
+          imports:
+            - parseAsciiFloat
+          typeOnly: false
+        - file: src/mesh/grow.ts
+          imports:
+            - withRoom
+          typeOnly: false
         - file: src/mesh/read.ts
           imports:
             - CadMesh
@@ -9583,6 +8953,10 @@ modules:
           imports:
             - RenderError
             - inputError
+          typeOnly: false
+        - file: src/mesh/ascii-number.ts
+          imports:
+            - parseAsciiFloat
           typeOnly: false
         - file: src/mesh/read.ts
           imports:
@@ -9671,6 +9045,13 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/wasm/index.ts
+          imports:
+            - encodeStlFacets
+            - MESH_BOUNDS_WASM_MIN_VERTS
+            - meshBoundsAndFinite
+            - STL_WASM_MIN_FACETS
+          typeOnly: false
         - file: src/mesh/finite.ts
           imports:
             - assertFinite
@@ -9723,6 +9104,10 @@ modules:
             - xmlAttribute
             - xmlPosition
             - XmlElement
+          typeOnly: false
+        - file: src/mesh/ascii-number.ts
+          imports:
+            - parseStringFloat
           typeOnly: false
         - file: src/mesh/grow.ts
           imports:
@@ -9926,10 +9311,15 @@ modules:
             - MAX_NESTING
             - nestingError
           typeOnly: false
+        - file: src/mesh/ascii-number.ts
+          imports:
+            - parseStringFloat
+          typeOnly: false
         - file: src/mesh/usda-tokens.ts
           imports:
             - decodeUsdaString
             - nextToken
+            - skipUsdaBlanks
             - usdaScanner
             - UsdaScanner
             - UsdaToken
@@ -9954,12 +9344,17 @@ modules:
             - RenderError
             - inputError
           typeOnly: false
+        - file: src/mesh/ascii-number.ts
+          imports:
+            - parseStringFloat
+          typeOnly: false
       exports:
         - MAX_USDA_TOKENS
         - UsdaTokenKind
         - UsdaToken
         - UsdaScanner
         - usdaScanner
+        - skipUsdaBlanks
         - nextToken
         - decodeUsdaString
     src/mesh/usdc-tables.ts:
@@ -10080,10 +9475,6 @@ modules:
           typeOnly: true
         - file: src/mesh/edges.ts
           imports:
-            - triangleNormal
-          typeOnly: false
-        - file: src/mesh/edges.ts
-          imports:
             - EdgeMesh
           typeOnly: true
       exports:
@@ -10094,10 +9485,12 @@ modules:
         - curvedNotchProfiles
     src/mesh/zip.ts:
       externalDependencies: []
-      nodeDependencies: []
+      nodeDependencies:
+        - node:zlib
       internalDependencies: []
       exports:
         - crc32
+        - crc32Fallback
         - ZipEntry
         - writeStoredZip
     src/model/arrays.ts:
@@ -11185,6 +10578,7 @@ modules:
             - cutText
             - lineReader
             - MAX_COORDINATE
+            - parseDecimal
             - unknownElementWarnings
             - Molecule
             - MoleculeAtom
@@ -12043,6 +11437,30 @@ modules:
         - NewickSvg
         - readNewickLayout
         - renderNewickSvg
+    src/option-limits.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - TABLE_TYPES
+        - MAX_TOUCHSTONE_PORTS
+        - TOUCHSTONE_PARAMS_MAX
+        - TOUCHSTONE_VIEWS
+        - MIN_MAP_SIDE
+        - MAX_MAP_SIDE
+        - MAX_PROPERTY_NAME_CHARS
+        - MAX_VCD_SIGNALS
+        - DEFAULT_VCD_SIGNALS
+        - DEFAULT_VCD_CELLS
+        - MAX_VCD_SIGNALS_CHARS
+        - MAX_UNITS
+        - STRETCHES
+        - LAS_LIMIT
+        - LAS_COLORS
+        - MAX_FRAMES
+        - CDF_Y_MAX
+        - CDF_X_MAX
+        - CDF_TIMES
     src/options.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -12073,54 +11491,27 @@ modules:
             - NETWORK_LAYOUTS
             - RANK_DIRECTIONS
           typeOnly: false
-        - file: src/plot/table.ts
-          imports:
-            - TABLE_TYPES
-          typeOnly: false
-        - file: src/plot/touchstone.ts
-          imports:
-            - MAX_TOUCHSTONE_PORTS
-            - TOUCHSTONE_PARAMS_MAX
-            - TOUCHSTONE_VIEWS
-          typeOnly: false
-        - file: src/geojson/project.ts
-          imports:
-            - MAX_MAP_SIDE
-            - MIN_MAP_SIDE
-          typeOnly: false
-        - file: src/geojson/reader.ts
-          imports:
-            - MAX_PROPERTY_NAME_CHARS
-          typeOnly: false
-        - file: src/vcd/reader.ts
-          imports:
-            - DEFAULT_VCD_CELLS
-            - DEFAULT_VCD_SIGNALS
-            - MAX_VCD_SIGNALS
-            - MAX_VCD_SIGNALS_CHARS
-          typeOnly: false
-        - file: src/fits/reader.ts
-          imports:
-            - MAX_UNITS
-          typeOnly: false
-        - file: src/fits/stretch.ts
-          imports:
-            - STRETCHES
-          typeOnly: false
-        - file: src/mesh/las.ts
-          imports:
-            - LAS_COLORS
-            - LAS_LIMIT
-          typeOnly: false
-        - file: src/dicom/reader.ts
-          imports:
-            - MAX_FRAMES
-          typeOnly: false
-        - file: src/cdf/figure.ts
+        - file: src/option-limits.ts
           imports:
             - CDF_TIMES
             - CDF_X_MAX
             - CDF_Y_MAX
+            - DEFAULT_VCD_CELLS
+            - DEFAULT_VCD_SIGNALS
+            - LAS_COLORS
+            - LAS_LIMIT
+            - MAX_FRAMES
+            - MAX_MAP_SIDE
+            - MAX_PROPERTY_NAME_CHARS
+            - MAX_TOUCHSTONE_PORTS
+            - MAX_UNITS
+            - MAX_VCD_SIGNALS
+            - MAX_VCD_SIGNALS_CHARS
+            - MIN_MAP_SIDE
+            - STRETCHES
+            - TABLE_TYPES
+            - TOUCHSTONE_PARAMS_MAX
+            - TOUCHSTONE_VIEWS
           typeOnly: false
         - file: src/types.ts
           imports:
@@ -12846,19 +12237,28 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - TABLE_TYPES
+          typeOnly: false
         - file: src/plot/plotter.ts
           imports:
             - defaultColor
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - TABLE_TYPES
+          typeOnly: false
       exports:
+        - TABLE_TYPES
         - MAX_TABLE_ROWS
         - MAX_TABLE_COLUMNS
         - MAX_FIELD_CHARS
         - MAX_BARS
-        - TABLE_TYPES
         - TableOptions
         - TableFigure
         - scanTable
+        - parseCellSpan
         - parseCell
         - columnOf
         - ySelectors
@@ -12895,17 +12295,29 @@ modules:
           imports:
             - RenderError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_TOUCHSTONE_PORTS
+            - TOUCHSTONE_VIEWS
+          typeOnly: false
         - file: src/plot/table.ts
           imports:
             - parseCell
+            - parseCellSpan
             - TableFigure
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - MAX_TOUCHSTONE_PORTS
+            - TOUCHSTONE_PARAMS_MAX
+            - TOUCHSTONE_VIEWS
+          typeOnly: false
       exports:
-        - MAX_TOUCHSTONE_RECORDS
-        - MAX_TOUCHSTONE_LINE_CHARS
         - MAX_TOUCHSTONE_PORTS
         - TOUCHSTONE_PARAMS_MAX
         - TOUCHSTONE_VIEWS
+        - MAX_TOUCHSTONE_RECORDS
+        - MAX_TOUCHSTONE_LINE_CHARS
         - TouchstoneFormat
         - TouchstoneUnit
         - TouchstoneParameter
@@ -12969,10 +12381,12 @@ modules:
           typeOnly: false
         - file: src/tex/bundles.ts
           imports:
-            - serveBundles
-            - texCoreFiles
             - BundleService
             - BundleSettings
+          typeOnly: true
+        - file: src/tex/bundles.ts
+          imports:
+            - '*'
           typeOnly: false
       exports:
         - BackendEntry
@@ -13263,7 +12677,8 @@ modules:
         - scxmlToGraph
     src/structure/schemas.ts:
       externalDependencies: []
-      nodeDependencies: []
+      nodeDependencies:
+        - node:fs
       internalDependencies: []
       exports:
         - STRUCTURE_SCHEMAS
@@ -14475,21 +13890,34 @@ modules:
             - RenderError
             - stageError
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - DEFAULT_VCD_CELLS
+            - DEFAULT_VCD_SIGNALS
+            - MAX_VCD_SIGNALS
+          typeOnly: false
         - file: src/scan-work.ts
           imports:
             - countRead
           typeOnly: false
+        - file: src/option-limits.ts
+          imports:
+            - DEFAULT_VCD_CELLS
+            - DEFAULT_VCD_SIGNALS
+            - MAX_VCD_SIGNALS
+            - MAX_VCD_SIGNALS_CHARS
+          typeOnly: false
       exports:
+        - DEFAULT_VCD_CELLS
+        - DEFAULT_VCD_SIGNALS
+        - MAX_VCD_SIGNALS
+        - MAX_VCD_SIGNALS_CHARS
         - MAX_VCD_SCOPE_DEPTH
         - MAX_VCD_DECLARATIONS
         - MAX_VCD_WORD_CHARS
-        - MAX_VCD_SIGNALS
         - MAX_VCD_VECTOR_BITS
         - MAX_VCD_CELLS
         - MAX_VCD_CHANGES
-        - DEFAULT_VCD_SIGNALS
-        - DEFAULT_VCD_CELLS
-        - MAX_VCD_SIGNALS_CHARS
         - VcdOptions
         - VcdTimescale
         - VcdScope
@@ -14579,6 +14007,104 @@ modules:
       internalDependencies: []
       exports:
         - ENGINE_VERSION
+    src/wasm/index.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/wasm/loader.ts
+          imports:
+            - getWasmKernels
+            - initWasmKernels
+            - initWasmKernelsAsync
+            - isWasmKernelsAvailable
+            - KERNELS_WASM_FILE
+            - MAX_WASM_SCRATCH_BYTES
+            - resetWasmKernels
+            - setWasmKernelsEnabled
+            - WasmKernelExports
+            - WasmKernelState
+            - WasmMemoryLike
+            - WasmModuleLike
+          typeOnly: false
+        - file: src/wasm/kernels.ts
+          imports:
+            - encodeStlFacets
+            - encodeStlFacetsJs
+            - MESH_BOUNDS_WASM_MIN_VERTS
+            - meshBoundsAndFinite
+            - meshBoundsAndFiniteJs
+            - MeshBoundsResult
+            - STL_WASM_MIN_FACETS
+            - StlEncodeResult
+            - STRETCH_WASM_MIN_PIXELS
+            - stretchGreyPixels
+            - stretchGreyPixelsJs
+            - WasmStretchKind
+          typeOnly: false
+      exports:
+        - getWasmKernels
+        - initWasmKernels
+        - initWasmKernelsAsync
+        - isWasmKernelsAvailable
+        - KERNELS_WASM_FILE
+        - MAX_WASM_SCRATCH_BYTES
+        - resetWasmKernels
+        - setWasmKernelsEnabled
+        - WasmKernelExports
+        - WasmKernelState
+        - WasmMemoryLike
+        - WasmModuleLike
+        - encodeStlFacets
+        - encodeStlFacetsJs
+        - MESH_BOUNDS_WASM_MIN_VERTS
+        - meshBoundsAndFinite
+        - meshBoundsAndFiniteJs
+        - MeshBoundsResult
+        - STL_WASM_MIN_FACETS
+        - StlEncodeResult
+        - STRETCH_WASM_MIN_PIXELS
+        - stretchGreyPixels
+        - stretchGreyPixelsJs
+        - WasmStretchKind
+    src/wasm/kernels.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/wasm/loader.ts
+          imports:
+            - getWasmKernels
+            - MAX_WASM_SCRATCH_BYTES
+          typeOnly: false
+      exports:
+        - STL_WASM_MIN_FACETS
+        - MESH_BOUNDS_WASM_MIN_VERTS
+        - STRETCH_WASM_MIN_PIXELS
+        - WasmStretchKind
+        - StlEncodeResult
+        - MeshBoundsResult
+        - encodeStlFacetsJs
+        - encodeStlFacets
+        - meshBoundsAndFiniteJs
+        - meshBoundsAndFinite
+        - stretchGreyPixelsJs
+        - stretchGreyPixels
+    src/wasm/loader.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - KERNELS_WASM_FILE
+        - MAX_WASM_SCRATCH_BYTES
+        - WasmMemoryLike
+        - WasmModuleLike
+        - WasmKernelExports
+        - WasmKernelState
+        - initWasmKernels
+        - initWasmKernelsAsync
+        - getWasmKernels
+        - isWasmKernelsAvailable
+        - setWasmKernelsEnabled
+        - resetWasmKernels
     src/wavedrom/annotations.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -14904,15 +14430,6 @@ modules:
             - cappedDiagnostics
             - cappedWarnings
           typeOnly: false
-        - file: src/browser/profile.ts
-          imports:
-            - setProfileRoot
-          typeOnly: false
-        - file: src/browser/launcher.ts
-          imports:
-            - parentLauncher
-            - setBrowserLauncher
-          typeOnly: false
         - file: src/nesting.ts
           imports:
             - stackOverflowError
@@ -14925,6 +14442,14 @@ modules:
           imports:
             - installWasmLimit
             - WasmLimit
+          typeOnly: false
+        - file: src/browser/profile.ts
+          imports:
+            - '*'
+          typeOnly: false
+        - file: src/browser/launcher.ts
+          imports:
+            - '*'
           typeOnly: false
       exports: []
     src/worker/heap-flags.ts:
@@ -14950,6 +14475,10 @@ modules:
             - checkDelay
             - startTimer
           typeOnly: false
+        - file: src/types.ts
+          imports:
+            - RenderOptions
+          typeOnly: true
         - file: src/worker/protocol.ts
           imports:
             - BackendOutput
@@ -14958,7 +14487,7 @@ modules:
             - WorkerJob
             - WorkerMessage
           typeOnly: true
-        - file: src/worker/run.ts
+        - file: src/worker/spawn.ts
           imports:
             - DEFAULT_TERMINATE_WAIT_MS
             - spawnConfiguredWorker
@@ -15023,15 +14552,8 @@ modules:
         - node:fs
         - node:os
         - node:path
-        - node:url
-        - node:v8
         - node:worker_threads
       internalDependencies:
-        - file: src/worker/heap-flags.ts
-          imports:
-            - hostHeapFlags
-            - startUnderOwnLimit
-          typeOnly: false
         - file: src/errors.ts
           imports:
             - RenderError
@@ -15057,6 +14579,17 @@ modules:
             - WorkerJob
             - WorkerMessage
           typeOnly: true
+        - file: src/worker/spawn.ts
+          imports:
+            - DEFAULT_REAP_WAIT_MS
+            - DEFAULT_TERMINATE_WAIT_MS
+            - constructWorker
+            - createDefaultWorker
+            - spawnConfiguredWorker
+            - stopWorker
+            - workerEntryUrl
+            - workerExecArgv
+          typeOnly: false
         - file: src/worker/thrown.ts
           imports:
             - describeThrown
@@ -15095,19 +14628,50 @@ modules:
             - isRecordedBrowser
           typeOnly: false
       exports:
-        - WorkerExit
-        - WorkerLimits
         - DEFAULT_REAP_WAIT_MS
         - DEFAULT_TERMINATE_WAIT_MS
+        - constructWorker
+        - spawnConfiguredWorker
+        - stopWorker
+        - workerEntryUrl
+        - workerExecArgv
+        - WorkerExit
+        - WorkerLimits
         - JOB_PREFIX
         - reapJob
         - ReapDeps
+        - runInWorker
+    src/worker/spawn.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:path
+        - node:url
+        - node:v8
+        - node:worker_threads
+      internalDependencies:
+        - file: src/timer.ts
+          imports:
+            - startTimer
+          typeOnly: false
+        - file: src/worker/heap-flags.ts
+          imports:
+            - hostHeapFlags
+            - startUnderOwnLimit
+          typeOnly: false
+        - file: src/worker/protocol.ts
+          imports:
+            - WorkerInputType
+            - WorkerJob
+          typeOnly: true
+      exports:
+        - DEFAULT_REAP_WAIT_MS
+        - DEFAULT_TERMINATE_WAIT_MS
         - workerExecArgv
         - constructWorker
         - workerEntryUrl
         - spawnConfiguredWorker
+        - createDefaultWorker
         - stopWorker
-        - runInWorker
     src/worker/thrown.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -15448,6 +15012,743 @@ modules:
           typeOnly: true
       exports:
         - VOCABS
+  tools:
+    scripts/3d/cases.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports:
+        - cases
+        - input
+    scripts/3d/check-prc.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:child_process
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: scripts/3d/cases.mjs
+          imports:
+            - cases
+            - input
+          typeOnly: false
+      exports: []
+    scripts/3d/render.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: scripts/3d/cases.mjs
+          imports:
+            - cases
+            - input
+          typeOnly: false
+      exports: []
+    scripts/browser-soak.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - DEFAULTS
+        - METRICS
+        - SoakError
+        - percentile
+        - summarize
+        - renderSummary
+        - parseOptions
+        - runSoak
+        - makeBrowserMeasure
+        - main
+    scripts/build-changelog.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - KINDS
+        - NO_ENTRY
+        - FragmentError
+        - parseFragment
+        - readFragments
+        - mergeUnreleased
+        - isExemptAuthor
+        - checkChange
+        - main
+    scripts/check-audit.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:url
+      internalDependencies: []
+      exports:
+        - DEFAULT_CONFIG
+        - loadConfig
+        - advisoriesOf
+        - evaluate
+        - main
+    scripts/check-installed.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - USAGE
+        - parseVersion
+        - cleanEnv
+        - checkProbe
+        - runCheck
+    scripts/check-temp-leaks.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - loadPrefixes
+        - listEntries
+        - newEntries
+    scripts/embedded-versions.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - versionStrings
+        - embeddedVersions
+    scripts/mermaid-licenses.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: scripts/embedded-versions.mjs
+          imports:
+            - embeddedVersions
+          typeOnly: false
+      exports: []
+    scripts/mutation-plan.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - needsOf
+        - matrixOf
+        - main
+    scripts/prepare-build.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs/promises
+        - node:module
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports: []
+    scripts/release-guard.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies: []
+      exports:
+        - loadRequirements
+        - entryFilesOf
+        - checkPackList
+        - checkBuild
+        - checkChangelog
+        - registryViewArgs
+        - checkVersionNotPublished
+        - defaultFetchAsset
+        - checkBundles
+        - readTarEntries
+        - checkTarball
+        - runGuard
+        - readBundleUrl
+    scripts/sync-pins.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - stripTrailingCommas
+        - lockfileVersions
+        - plan
+        - main
+    tools/options-readme.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/options.ts
+          imports:
+            - describeSpec
+            - OPTION_TABLE
+            - OptionSpec
+          typeOnly: false
+      exports:
+        - OPTION_BLOCK_START
+        - OPTION_BLOCK_END
+        - optionMarkdown
+    tools/tex/add-bundle-package.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports: []
+    tools/tex/build-lib.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:path
+        - node:zlib
+      internalDependencies:
+        - file: tools/tex/tangle.mjs
+          imports:
+            - tangle
+          typeOnly: false
+        - file: tools/tex/pascal.mjs
+          imports:
+            - compile
+          typeOnly: false
+      exports:
+        - sha
+        - fetchPinned
+        - buildProgram
+        - runtimeName
+    tools/tex/build.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: tools/tex/build-lib.mjs
+          imports:
+            - fetchPinned
+            - buildProgram
+            - runtimeName
+            - sha
+          typeOnly: false
+        - file: tools/tex/primitives.mjs
+          imports:
+            - addedPrimitives
+          typeOnly: false
+      exports: []
+    tools/tex/bundle-tree.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports:
+        - collectTree
+    tools/tex/bundles.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies:
+        - file: tools/tex/build-lib.mjs
+          imports:
+            - fetchPinned
+            - sha
+          typeOnly: false
+        - file: tools/tex/bundle-tree.mjs
+          imports:
+            - collectTree
+          typeOnly: false
+      exports:
+        - MAGIC
+        - packBundle
+        - unpackBundle
+        - RELEASE_SOURCES_LIST
+        - packReleaseSources
+    tools/tex/check-bundles.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports: []
+    tools/tex/check-format.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports: []
+    tools/tex/compare-builds.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies: []
+      exports: []
+    tools/tex/compile-cli.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: tools/tex/pascal.mjs
+          imports:
+            - compile
+          typeOnly: false
+      exports: []
+    tools/tex/etrip-gate.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: tools/tex/linediff.mjs
+          imports:
+            - lineDiff
+          typeOnly: false
+      exports:
+        - COMPARISONS
+        - etripConstants
+        - parseReferenceDiffs
+        - dropEchoText
+        - etripMessageOf
+        - judgeFile
+        - etripGate
+    tools/tex/etrip.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: tools/tex/linediff.mjs
+          imports:
+            - lineDiff
+          typeOnly: false
+        - file: tools/tex/trip-steps.mjs
+          imports:
+            - latin
+            - loadProgram
+            - plRoundTrip
+            - texRun
+            - dvitypeRun
+          typeOnly: false
+        - file: tools/tex/tree.mjs
+          imports:
+            - treeOf
+          typeOnly: false
+        - file: tools/tex/etrip-gate.mjs
+          imports:
+            - etripGate
+            - COMPARISONS
+          typeOnly: false
+      exports: []
+    tools/tex/library-table.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - hasPrefix
+        - librariesOf
+        - buildLibraryTable
+    tools/tex/linediff.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - lineDiff
+    tools/tex/pascal.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: tools/tex/wasm.mjs
+          imports:
+            - ModuleBuilder
+            - OP
+            - I32
+            - F64
+            - VOID
+            - uleb
+            - sleb
+            - f64bytes
+          typeOnly: false
+      exports:
+        - canon
+        - compile
+    tools/tex/primitives.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - addedPrimitives
+    tools/tex/readme-libraries.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:url
+      internalDependencies:
+        - file: src/tex/detect.ts
+          imports:
+            - COLOR_TABLES
+            - knownLibraries
+            - knownPackages
+            - libraryBundles
+          typeOnly: false
+      exports:
+        - LIBRARY_BLOCK_START
+        - LIBRARY_BLOCK_END
+        - libraryMarkdown
+    tools/tex/record-bundle-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/render.ts
+          imports:
+            - renderTex
+          typeOnly: false
+        - file: src/tex/vfs.ts
+          imports:
+            - TexTree
+          typeOnly: false
+        - file: tools/tex/bundle-tree.mjs
+          imports:
+            - collectTree
+          typeOnly: false
+      exports: []
+    tools/tex/record-library-files.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/render.ts
+          imports:
+            - renderTex
+          typeOnly: false
+        - file: src/tex/vfs.ts
+          imports:
+            - TexTree
+          typeOnly: false
+        - file: tools/tex/bundle-tree.mjs
+          imports:
+            - collectTree
+          typeOnly: false
+        - file: tools/tex/library-table.mjs
+          imports:
+            - librariesOf
+          typeOnly: false
+      exports: []
+    tools/tex/render.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/run.ts
+          imports:
+            - runProgram
+          typeOnly: false
+        - file: src/tex/dvi.ts
+          imports:
+            - dviToSvg
+          typeOnly: false
+        - file: src/tex/specials.ts
+          imports:
+            - createSpecials
+            - SPECIAL_UNIT_PER_PT
+          typeOnly: false
+        - file: tools/tex/tree.mjs
+          imports:
+            - flatKey
+            - treeFromRoots
+          typeOnly: false
+      exports: []
+    tools/tex/run-texware.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: src/tex/run.ts
+          imports:
+            - runProgram
+          typeOnly: false
+        - file: tools/tex/tree.mjs
+          imports:
+            - treeOf
+          typeOnly: false
+      exports: []
+    tools/tex/set-bundle-includes.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: tools/tex/bundle-tree.mjs
+          imports:
+            - collectTree
+          typeOnly: false
+        - file: src/tex/fontmap.ts
+          imports:
+            - FONT_MAP_FILES
+            - parseFontMap
+          typeOnly: false
+      exports: []
+    tools/tex/sizes.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:zlib
+      internalDependencies: []
+      exports: []
+    tools/tex/tangle-cli.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+      internalDependencies:
+        - file: tools/tex/tangle.mjs
+          imports:
+            - tangle
+          typeOnly: false
+      exports: []
+    tools/tex/tangle.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - applyChanges
+        - tangle
+    tools/tex/tex-run.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/run.ts
+          imports:
+            - runProgram
+          typeOnly: false
+        - file: tools/tex/tree.mjs
+          imports:
+            - flatKey
+            - treeFromRoots
+          typeOnly: false
+      exports: []
+    tools/tex/tree.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/vfs.ts
+          imports:
+            - TexTree
+          typeOnly: false
+      exports:
+        - treeFromRoots
+        - treeOf
+        - flatKey
+    tools/tex/trip-gate.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: tools/tex/linediff.mjs
+          imports:
+            - lineDiff
+          typeOnly: false
+      exports:
+        - TEX_BANNER
+        - buildBanner
+        - tripGate
+    tools/tex/trip-steps.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/tex/run.ts
+          imports:
+            - runProgram
+          typeOnly: false
+        - file: tools/tex/tree.mjs
+          imports:
+            - flatKey
+            - treeOf
+          typeOnly: false
+        - file: tools/tex/linediff.mjs
+          imports:
+            - lineDiff
+          typeOnly: false
+      exports:
+        - latin
+        - loadProgram
+        - plRoundTrip
+        - texRun
+        - dvitypeRun
+    tools/tex/trip.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: tools/tex/linediff.mjs
+          imports:
+            - lineDiff
+          typeOnly: false
+        - file: tools/tex/trip-gate.mjs
+          imports:
+            - tripGate
+            - buildBanner
+          typeOnly: false
+        - file: tools/tex/trip-steps.mjs
+          imports:
+            - latin
+            - loadProgram
+            - plRoundTrip
+            - texRun
+            - dvitypeRun
+          typeOnly: false
+        - file: tools/tex/tree.mjs
+          imports:
+            - treeOf
+          typeOnly: false
+      exports: []
+    tools/tex/wasm.mjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - I32
+        - F64
+        - VOID
+        - OP
+        - uleb
+        - sleb
+        - f64bytes
+        - ModuleBuilder
+    tools/viewer/watch.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:events
+        - node:fs
+        - node:fs/promises
+        - node:http
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/index.ts
+          imports:
+            - render
+            - InputType
+          typeOnly: false
+      exports:
+        - watchViewer
+    trials/t3-tex/tools/build-format.cjs:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies: []
+      exports: []
+    trials/t3-tex/tools/collect.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: trials/t3-tex/tools/tex-engine.mjs
+          imports:
+            - loadEngine
+            - renderTex
+            - setCoreDump
+          typeOnly: false
+      exports: []
+    trials/t3-tex/tools/make-bundle.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    trials/t3-tex/tools/measure.mjs:
+      externalDependencies:
+        - '@drgrice1/dvi2html'
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:perf_hooks
+        - node:stream
+        - node:url
+        - node:zlib
+      internalDependencies:
+        - file: trials/t3-tex/tools/tex-engine.mjs
+          imports:
+            - loadEngine
+            - renderTex
+            - setCoreDump
+            - requiredEnv
+          typeOnly: false
+      exports: []
+    trials/t3-tex/tools/sizes.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+        - node:zlib
+      internalDependencies: []
+      exports: []
+    trials/t3-tex/tools/tex-engine.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:module
+        - node:path
+        - node:perf_hooks
+      internalDependencies: []
+      exports:
+        - requiredEnv
+        - loadEngine
+        - setCoreDump
+        - renderTex
   tests:
     test/corpus/dxf/make.ts:
       externalDependencies: []
@@ -20422,6 +20723,15 @@ modules:
         - node:url
       internalDependencies: []
       exports: []
+    test/node/wasm-kernels.node.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:assert/strict
+        - node:path
+        - node:test
+        - node:url
+      internalDependencies: []
+      exports: []
     test/node/wasm-limit.node.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -21478,6 +21788,12 @@ modules:
             - magnitudeOf
             - toDb
             - toPhase
+          typeOnly: false
+        - file: src/wasm/kernels.ts
+          imports:
+            - STRETCH_WASM_MIN_PIXELS
+            - stretchGreyPixels
+            - stretchGreyPixelsJs
           typeOnly: false
         - file: src/wavedrom/overlay.ts
           imports:
@@ -23930,7 +24246,10 @@ modules:
     test/unit/config.test.ts:
       externalDependencies:
         - bun:test
-      nodeDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
       internalDependencies:
         - file: src/config.ts
           imports:
@@ -24841,6 +25160,10 @@ modules:
           imports:
             - crc32
             - writeGreyPng
+          typeOnly: false
+        - file: src/mesh/zip.ts
+          imports:
+            - crc32Fallback
           typeOnly: false
         - file: test/support/fits-files.ts
           imports:
@@ -27725,6 +28048,7 @@ modules:
           imports:
             - curvedNotchProfiles
             - intersectsWallIntervals
+            - possibleWallIntervals
           typeOnly: false
         - file: src/mesh/wall-clearance.ts
           imports:
@@ -27738,6 +28062,11 @@ modules:
           imports:
             - WorkerJob
           typeOnly: true
+        - file: test/support/mesh-files.ts
+          imports:
+            - BOX_INDICES
+            - boxVertices
+          typeOnly: false
         - file: test/support/rejections.ts
           imports:
             - rejectionOf
@@ -33246,6 +33575,46 @@ modules:
             - renderIsolated
           typeOnly: false
       exports: []
+    test/unit/wasm-kernels.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/fits/stretch.ts
+          imports:
+            - greyPixels
+          typeOnly: false
+        - file: src/mesh/glb.ts
+          imports:
+            - writeGlb
+          typeOnly: false
+        - file: src/mesh/stl.ts
+          imports:
+            - writeStl
+          typeOnly: false
+        - file: src/wasm/index.ts
+          imports:
+            - encodeStlFacets
+            - encodeStlFacetsJs
+            - getWasmKernels
+            - initWasmKernels
+            - initWasmKernelsAsync
+            - isWasmKernelsAvailable
+            - KERNELS_WASM_FILE
+            - MESH_BOUNDS_WASM_MIN_VERTS
+            - meshBoundsAndFinite
+            - meshBoundsAndFiniteJs
+            - resetWasmKernels
+            - setWasmKernelsEnabled
+            - STL_WASM_MIN_FACETS
+            - STRETCH_WASM_MIN_PIXELS
+            - stretchGreyPixels
+            - stretchGreyPixelsJs
+            - WasmStretchKind
+          typeOnly: false
+      exports: []
     test/unit/wavedrom-annotations.test.ts:
       externalDependencies:
         - bun:test
@@ -33445,6 +33814,11 @@ modules:
             - render
             - renderAll
           typeOnly: false
+        - file: src/math/index.ts
+          imports:
+            - mathToMathml
+            - mathToSvg
+          typeOnly: false
         - file: src/worker/pool.ts
           imports:
             - canPoolBackend
@@ -33586,33 +33960,33 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1221
-  totalSourceFiles: 1221
+  totalTypeScriptFiles: 1230
+  totalSourceFiles: 1230
   totalModules: 3
-  totalLinesOfCode: 170963
-  totalExports: 3499
-  entryRoots: 446
-  reachableFiles: 447
-  dormantFiles: 19
-  orphanedFiles: 19
+  totalLinesOfCode: 181123
+  totalExports: 3589
+  entryRoots: 452
+  reachableFiles: 453
+  dormantFiles: 20
+  orphanedFiles: 20
   testOnlyFiles: 0
   runtimeCircularDeps: 0
-  typeOnlyCircularDeps: 13
-  totalTypeOnlyImports: 482
-  noImporterFileCount: 15
-  unusedExportsCount: 142
+  typeOnlyCircularDeps: 11
+  totalTypeOnlyImports: 486
+  noImporterFileCount: 16
+  unusedExportsCount: 139
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 8
   runtimeFilesInCycles: 0
-  typeOnlyFilesInCycles: 22
+  typeOnlyFilesInCycles: 19
   totalClasses: 22
-  totalInterfaces: 555
-  totalFunctions: 1327
-  totalTypeGuards: 33
+  totalInterfaces: 559
+  totalFunctions: 1354
+  totalTypeGuards: 34
   totalEnums: 0
-  totalConstants: 560
-  totalReExports: 887
+  totalConstants: 565
+  totalReExports: 930
 reachability:
   roots:
     - src/index.ts
@@ -33847,6 +34221,7 @@ reachability:
     - src/mermaid/sequence.ts
     - src/mermaid/state.ts
     - src/mermaid/structure.ts
+    - src/mesh/ascii-number.ts
     - src/mesh/backend-3mf.ts
     - src/mesh/backend-dfm.ts
     - src/mesh/backend-dxf.ts
@@ -33967,6 +34342,7 @@ reachability:
     - src/newick/draw.ts
     - src/newick/reader.ts
     - src/newick/render.ts
+    - src/option-limits.ts
     - src/options.ts
     - src/outline/backend.ts
     - src/outline/mesh.ts
@@ -34042,6 +34418,9 @@ reachability:
     - src/vcd/sample.ts
     - src/vcd/structure.ts
     - src/version.ts
+    - src/wasm/index.ts
+    - src/wasm/kernels.ts
+    - src/wasm/loader.ts
     - src/wavedrom/annotations.ts
     - src/wavedrom/backend-pdf.ts
     - src/wavedrom/backend-png.ts
@@ -34055,15 +34434,17 @@ reachability:
     - src/worker/pool.ts
     - src/worker/protocol.ts
     - src/worker/run.ts
+    - src/worker/spawn.ts
     - src/worker/thrown.ts
     - src/worker/wasm-limit.ts
     - src/xml/omissions.ts
     - src/xml/strict.ts
     - src/yaml/reader.ts
     - src/yaml/scalar.ts
-  reachableCount: 447
-  dormantCount: 19
+  reachableCount: 453
+  dormantCount: 20
   orphaned:
+    - assembly/index.ts
     - trials/t1-graph/compare-layout.mjs
     - trials/t1-graph/make-sources.mjs
     - trials/t1-graph/measure.mjs

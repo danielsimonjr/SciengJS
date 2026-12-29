@@ -481,69 +481,81 @@ function controllableForm(tf: TransferFunction): StateSpace {
   return { A, B, C: rem.slice(1), D };
 }
 
-function identity(size: number): number[][] {
-  return Array.from({ length: size }, (_unused, i) =>
-    Array.from({ length: size }, (_unused2, j) => (i === j ? 1 : 0)),
-  );
-}
-
-function matMul(a: number[][], b: number[][]): number[][] {
-  const size = a.length;
-  const inner = b.length;
-  const cols = b[0]?.length ?? 0;
-  return Array.from({ length: size }, (_unused, i) =>
-    Array.from({ length: cols }, (_unused2, j) => {
+/** Multiplies flat `size x size` row-major matrices `a` and `b` into `out`. */
+function matMulFlat(a: Float64Array, b: Float64Array, out: Float64Array, size: number): void {
+  for (let i = 0; i < size; i += 1) {
+    const rowOff = i * size;
+    for (let j = 0; j < size; j += 1) {
       let sum = 0;
-      for (let k = 0; k < inner; k += 1) sum += (a[i]?.[k] ?? 0) * (b[k]?.[j] ?? 0);
-      return sum;
-    }),
-  );
+      for (let k = 0; k < size; k += 1) sum += a[rowOff + k]! * b[k * size + j]!;
+      out[rowOff + j] = sum;
+    }
+  }
 }
 
 /** Matrix exponential by scaling and squaring, with a Taylor series on the scaled matrix. */
-function expm(M: number[][]): number[][] {
-  const size = M.length;
+function expmFlat(M: Float64Array, size: number): Float64Array {
+  const nn = size * size;
   let norm = 0;
-  for (const row of M) norm = Math.max(norm, row.reduce((acc, v) => acc + Math.abs(v), 0));
+  for (let i = 0; i < size; i += 1) {
+    const rowOff = i * size;
+    let rowSum = 0;
+    for (let j = 0; j < size; j += 1) rowSum += Math.abs(M[rowOff + j]!);
+    if (rowSum > norm) norm = rowSum;
+  }
   let squarings = 0;
   while (norm / 2 ** squarings > EXPM_NORM_TARGET) squarings += 1;
   const scale = 2 ** -squarings;
-  const X = M.map((row) => row.map((v) => v * scale));
-  let result = identity(size);
-  let term = identity(size);
-  for (let k = 1; k <= EXPM_TERMS; k += 1) {
-    term = matMul(term, X).map((row) => row.map((v) => v / k));
-    result = result.map((row, i) => row.map((v, j) => v + (term[i]?.[j] ?? 0)));
+  const X = new Float64Array(nn);
+  for (let i = 0; i < nn; i += 1) X[i] = M[i]! * scale;
+  let result = new Float64Array(nn);
+  let term = new Float64Array(nn);
+  let tmp = new Float64Array(nn);
+  for (let i = 0; i < size; i += 1) {
+    result[i * size + i] = 1;
+    term[i * size + i] = 1;
   }
-  for (let s = 0; s < squarings; s += 1) result = matMul(result, result);
+  for (let k = 1; k <= EXPM_TERMS; k += 1) {
+    matMulFlat(term, X, tmp, size);
+    const swap = term;
+    term = tmp;
+    tmp = swap;
+    for (let i = 0; i < nn; i += 1) {
+      const v = term[i]! / k;
+      term[i] = v;
+      result[i] = result[i]! + v;
+    }
+  }
+  for (let s = 0; s < squarings; s += 1) {
+    matMulFlat(result, result, tmp, size);
+    const swap = result;
+    result = tmp;
+    tmp = swap;
+  }
   return result;
 }
 
 /** Exact zero-order-hold discretization: Ad = e^(A dt), Bd = integral of e^(A s) ds times B. */
-function discretize(ss: StateSpace, dt: number): { Ad: number[][]; Bd: number[] } {
+function discretizeFlat(ss: StateSpace, dt: number): { Ad: Float64Array; Bd: Float64Array } {
   const n = ss.B.length;
-  const M: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(n + 1).fill(0));
+  const stride = n + 1;
+  const M = new Float64Array(stride * stride);
   for (let i = 0; i < n; i += 1) {
-    for (let j = 0; j < n; j += 1) {
-      const row = M[i];
-      if (row !== undefined) row[j] = (ss.A[i]?.[j] ?? 0) * dt;
-    }
-    const row = M[i];
-    if (row !== undefined) row[n] = (ss.B[i] ?? 0) * dt;
+    const row = ss.A[i]!;
+    const off = i * stride;
+    for (let j = 0; j < n; j += 1) M[off + j] = (row[j] ?? 0) * dt;
+    M[off + n] = (ss.B[i] ?? 0) * dt;
   }
-  const E = expm(M);
-  return {
-    Ad: E.slice(0, n).map((row) => row.slice(0, n)),
-    Bd: E.slice(0, n).map((row) => row[n] ?? 0),
-  };
-}
-
-function matVec(M: number[][], x: number[]): number[] {
-  return M.map((row) => row.reduce((acc, v, j) => acc + v * (x[j] ?? 0), 0));
-}
-
-function dot(a: number[], x: number[]): number {
-  return a.reduce((acc, v, j) => acc + v * (x[j] ?? 0), 0);
+  const E = expmFlat(M, stride);
+  const Ad = new Float64Array(n * n);
+  const Bd = new Float64Array(n);
+  for (let i = 0; i < n; i += 1) {
+    const eOff = i * stride;
+    const aOff = i * n;
+    for (let j = 0; j < n; j += 1) Ad[aOff + j] = E[eOff + j]!;
+    Bd[i] = E[eOff + n]!;
+  }
+  return { Ad, Bd };
 }
 
 function timeHorizon(tf: TransferFunction, options: TimeOptions): number {
@@ -649,21 +661,35 @@ export function step(input: unknown, options: TimeOptions = {}): ControlResult<S
   const dt = tEnd / points;
   const ss = controllableForm(tf);
   const n = ss.B.length;
-  const y: number[] = [];
+  const count = points + 1;
+  const y = new Array<number>(count);
   if (n === 0) {
-    for (let k = 0; k <= points; k += 1) y.push(ss.D);
+    for (let k = 0; k < count; k += 1) y[k] = ss.D;
   } else {
-    const { Ad, Bd } = discretize(ss, dt);
-    let x = new Array<number>(n).fill(0);
-    for (let k = 0; k <= points; k += 1) {
-      y.push(dot(ss.C, x) + ss.D);
-      const advanced = matVec(Ad, x);
-      x = advanced.map((v, i) => v + (Bd[i] ?? 0));
+    const { Ad, Bd } = discretizeFlat(ss, dt);
+    const C = Float64Array.from(ss.C);
+    const D = ss.D;
+    let x = new Float64Array(n);
+    let xNext = new Float64Array(n);
+    for (let k = 0; k < count; k += 1) {
+      let yk = 0;
+      for (let j = 0; j < n; j += 1) yk += C[j]! * x[j]!;
+      y[k] = yk + D;
+      for (let i = 0; i < n; i += 1) {
+        const off = i * n;
+        let sum = 0;
+        for (let j = 0; j < n; j += 1) sum += Ad[off + j]! * x[j]!;
+        xNext[i] = sum + Bd[i]!;
+      }
+      const swap = x;
+      x = xNext;
+      xNext = swap;
     }
   }
   const dc = evalPoly(tf.den, { re: 0, im: 0 });
   const finalValue = dc.re === 0 || !isStable(tf) ? null : evalPoly(tf.num, { re: 0, im: 0 }).re / dc.re;
-  const t = y.map((_unused, k) => k * dt);
+  const t = new Array<number>(count);
+  for (let k = 0; k < count; k += 1) t[k] = k * dt;
   return {
     figure: timeFigure(t, checkFinite(y, "step y"), "Step response", "y(t)"),
     numbers: checkNumbers(stepNumbers(y, dt, finalValue), "step"),
@@ -678,19 +704,33 @@ export function impulse(input: unknown, options: TimeOptions = {}): ControlResul
   const dt = tEnd / points;
   const ss = controllableForm(tf);
   const n = ss.B.length;
-  const y: number[] = [];
+  const count = points + 1;
+  const y = new Array<number>(count);
   if (n === 0) {
-    for (let k = 0; k <= points; k += 1) y.push(0);
+    for (let k = 0; k < count; k += 1) y[k] = 0;
   } else {
-    const { Ad } = discretize(ss, dt);
-    let x = ss.B.slice();
-    for (let k = 0; k <= points; k += 1) {
-      y.push(dot(ss.C, x));
-      x = matVec(Ad, x);
+    const { Ad } = discretizeFlat(ss, dt);
+    const C = Float64Array.from(ss.C);
+    let x = Float64Array.from(ss.B);
+    let xNext = new Float64Array(n);
+    for (let k = 0; k < count; k += 1) {
+      let yk = 0;
+      for (let j = 0; j < n; j += 1) yk += C[j]! * x[j]!;
+      y[k] = yk;
+      for (let i = 0; i < n; i += 1) {
+        const off = i * n;
+        let sum = 0;
+        for (let j = 0; j < n; j += 1) sum += Ad[off + j]! * x[j]!;
+        xNext[i] = sum;
+      }
+      const swap = x;
+      x = xNext;
+      xNext = swap;
     }
   }
   const peak = refinedPeak(y, dt);
-  const t = y.map((_unused, k) => k * dt);
+  const t = new Array<number>(count);
+  for (let k = 0; k < count; k += 1) t[k] = k * dt;
   return {
     figure: timeFigure(t, checkFinite(y, "impulse y"), "Impulse response", "y(t)"),
     numbers: checkNumbers({ peak: peak.value, peakTime: peak.time }, "impulse"),

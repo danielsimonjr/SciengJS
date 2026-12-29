@@ -60,16 +60,16 @@
       "id": "hm-8",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": ".replace(ENTITY_START, \"\\\\&\").replace(URL_COLON, \"$1\\\\:\")",
-      "replacement": ".replace(ENTITY_START, \"\\\\&\")",
+      "original": "  if ((flags & 4) !== 0) out = out.replace(URL_COLON, \"$1\\\\:\");",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "hm-9",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": ".replace(URL_COLON, \"$1\\\\:\").replace(WWW_DOT, \"$1\\\\.\");",
-      "replacement": ".replace(URL_COLON, \"$1\\\\:\");",
+      "original": "  if ((flags & 8) !== 0) out = out.replace(WWW_DOT, \"$1\\\\.\");",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -84,7 +84,7 @@
       "id": "hm-11",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "    .replace(ENCODED, (c) => encodeURIComponent(c))\n",
+      "original": "    flat = flat.replace(ENCODED, (c) => encodeURIComponent(c));",
       "replacement": "",
       "equivalent": null
     },
@@ -92,7 +92,7 @@
       "id": "hm-12",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "    .replace(DESTINATION_MARK, \"\\\\$&\")\n",
+      "original": "    flat = flat.replace(DESTINATION_MARK, \"\\\\$&\");",
       "replacement": "",
       "equivalent": null
     },
@@ -100,16 +100,16 @@
       "id": "hm-13",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "    .replace(URL_COLON, \"$1\\\\:\")\n    .replace(WWW_DOT, \"$1\\\\.\");\n  return inCell",
-      "replacement": "    .replace(WWW_DOT, \"$1\\\\.\");\n  return inCell",
+      "original": "    flat = flat.replace(XMPP_COLON, \"$1\\\\:\").replace(URL_COLON, \"$1\\\\:\");",
+      "replacement": "    flat = flat.replace(XMPP_COLON, \"$1\\\\:\");",
       "equivalent": null
     },
     {
       "id": "hm-14",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "    .replace(WWW_DOT, \"$1\\\\.\");\n  return inCell",
-      "replacement": "    ;\n  return inCell",
+      "original": "    flat = flat.replace(WWW_DOT, \"$1\\\\.\");",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -156,8 +156,8 @@
       "id": "hm-20",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "return inCell ? flat.replace(/\\|/g, \"\\\\|\") : flat;",
-      "replacement": "return flat;",
+      "original": "  return inCell && flat.includes(\"|\") ? flat.replace(/\\|/g, \"\\\\|\") : flat;",
+      "replacement": "  return flat;",
       "equivalent": null
     },
     {
@@ -236,47 +236,47 @@
       "id": "hm-30",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/g, \"&quot;\");",
-      "replacement": "const alt = escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \")).replace(/\"/g, \"&quot;\");",
+      "original": "      const alt = bracketReferences(escapeText(collapseSpace(attr(el, \"alt\") ?? \"\"))).replace(/\"/g, \"&quot;\");",
+      "replacement": "      const alt = escapeText(collapseSpace(attr(el, \"alt\") ?? \"\")).replace(/\"/g, \"&quot;\");",
       "equivalent": null
     },
     {
       "id": "hm-31",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/g, \"&quot;\");",
-      "replacement": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \")));",
+      "original": "      const alt = bracketReferences(escapeText(collapseSpace(attr(el, \"alt\") ?? \"\"))).replace(/\"/g, \"&quot;\");",
+      "replacement": "      const alt = bracketReferences(escapeText(collapseSpace(attr(el, \"alt\") ?? \"\")));",
       "equivalent": null
     },
     {
       "id": "hm-32",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/g, \"&quot;\");",
-      "replacement": "const alt = bracketReferences(escapeText((attr(el, \"alt\") ?? \"\").replace(/\\s+/g, \" \"))).replace(/\"/, \"&quot;\");",
+      "original": "      const alt = bracketReferences(escapeText(collapseSpace(attr(el, \"alt\") ?? \"\"))).replace(/\"/g, \"&quot;\");",
+      "replacement": "      const alt = bracketReferences(escapeText(collapseSpace(attr(el, \"alt\") ?? \"\"))).replace(/\"/, \"&quot;\");",
       "equivalent": null
     },
     {
       "id": "hm-33",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const part = isText(node) ? escapePageText(node.value.replace(/\\s+/g, \" \"), ctx)",
-      "replacement": "const part = isText(node) ? escapeText(node.value.replace(/\\s+/g, \" \"))",
+      "original": "      ? escapePageText(collapseSpace(node.value), ctx)",
+      "replacement": "      ? escapeText(collapseSpace(node.value))",
       "equivalent": null
     },
     {
       "id": "hm-34",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "return tex === undefined ? escapePageText(rawText(el).trim().replace(/\\s+/g, \" \"), ctx) : formula(tex, \"$\", ctx);",
-      "replacement": "return tex === undefined ? escapeText(rawText(el).trim().replace(/\\s+/g, \" \")) : formula(tex, \"$\", ctx);",
+      "original": "      return tex === undefined ? escapePageText(collapseSpace(rawText(el).trim()), ctx) : formula(tex, \"$\", ctx);",
+      "replacement": "      return tex === undefined ? escapeText(collapseSpace(rawText(el).trim())) : formula(tex, \"$\", ctx);",
       "equivalent": null
     },
     {
       "id": "hm-35",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "      if (ctx.inLink) {\n        return children();\n      }\n",
+      "original": "      if (ctx.inLink) {\n        return inline(el.childNodes, ctx);\n      }",
       "replacement": "",
       "equivalent": null
     },
@@ -308,7 +308,7 @@
       "id": "hm-39",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  if (part.startsWith(\"[\") && endsWithMark(out, \"]\")) return `${out} ${part}`;\n",
+      "original": "    if (right === 91 && endsWithMark(out, \"]\")) return `${out} ${part}`;",
       "replacement": "",
       "equivalent": null
     },
@@ -316,15 +316,15 @@
       "id": "hm-40",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "if (part.startsWith(\"[\") && endsWithMark(out, \"]\")) return",
-      "replacement": "if (part.startsWith(\"[\") && out.endsWith(\"]\")) return",
+      "original": "    if (right === 91 && endsWithMark(out, \"]\")) return `${out} ${part}`;",
+      "replacement": "    if (right === 91 && out.endsWith(\"]\")) return `${out} ${part}`;",
       "equivalent": null
     },
     {
       "id": "hm-41",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  if (part.startsWith(\"[\") && out.endsWith(\"!\")) return `${out.slice(0, -1)}\\\\!${part}`;\n",
+      "original": "    if (right === 91) return `${out.slice(0, -1)}\\\\!${part}`;",
       "replacement": "",
       "equivalent": null
     },
@@ -332,15 +332,15 @@
       "id": "hm-42",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "if (part.startsWith(\"[\") && out.endsWith(\"!\")) return",
-      "replacement": "if (part.startsWith(\"[\") && endsWithMark(out, \"!\")) return",
+      "original": "  } else if (left === 33) {",
+      "replacement": "  } else if (endsWithMark(out, \"!\")) {",
       "equivalent": "No run of the converter ends with a \"!\" after an odd count of backslashes. escapeText writes each backslash of the page as two backslashes and does not escape a \"!\", and joined() writes \"\\\\!\" only before a \"[\". So endsWithMark(out, \"!\") and out.endsWith(\"!\") give the same result."
     },
     {
       "id": "hm-43",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  if (part.startsWith(\"`\") && endsWithMark(out, \"`\")) return `${out}&#8203;${part}`;\n",
+      "original": "    if (right === 96 && endsWithMark(out, \"`\")) return `${out}&#8203;${part}`;",
       "replacement": "",
       "equivalent": null
     },
@@ -348,8 +348,8 @@
       "id": "hm-44",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "if (part.startsWith(\"`\") && endsWithMark(out, \"`\")) return",
-      "replacement": "if (part.startsWith(\"`\") && out.endsWith(\"`\")) return",
+      "original": "    if (right === 96 && endsWithMark(out, \"`\")) return `${out}&#8203;${part}`;",
+      "replacement": "    if (right === 96 && out.endsWith(\"`\")) return `${out}&#8203;${part}`;",
       "equivalent": null
     },
     {
@@ -380,8 +380,8 @@
       "id": "hm-48",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "let text = raw.replace(/\\r\\n?|\\n/g, \" \");",
-      "replacement": "let text = raw.replace(/\\r?\\n/g, \" \");",
+      "original": "  let text = raw.includes(\"\\n\") || raw.includes(\"\\r\") ? raw.replace(/\\r\\n?|\\n/g, \" \") : raw;",
+      "replacement": "  let text = raw.includes(\"\\n\") || raw.includes(\"\\r\") ? raw.replace(/\\r?\\n/g, \" \") : raw;",
       "equivalent": null
     },
     {
@@ -404,32 +404,32 @@
       "id": "hm-51",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  if (text === \"\") {\n    return \"\";\n  }\n  const allSpace",
-      "replacement": "  const allSpace",
+      "original": "  if (text === \"\") {\n    return \"\";\n  }",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "hm-52",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const pad = !allSpace && (text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \")));",
-      "replacement": "const pad = !allSpace && text.startsWith(\" \") && text.endsWith(\" \");",
+      "original": "  const pad = !allSpace && (last === 92 || (text.charCodeAt(0) === 32 && last === 32));",
+      "replacement": "  const pad = !allSpace && ((text.charCodeAt(0) === 32 && last === 32));",
       "equivalent": null
     },
     {
       "id": "hm-53",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "const pad = !allSpace && (text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \")));",
-      "replacement": "const pad = text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \"));",
+      "original": "  const pad = !allSpace && (last === 92 || (text.charCodeAt(0) === 32 && last === 32));",
+      "replacement": "  const pad = (last === 92 || (text.charCodeAt(0) === 32 && last === 32));",
       "equivalent": null
     },
     {
       "id": "hm-54",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert-escape.test.ts",
-      "original": "const pad = !allSpace && (text.endsWith(\"\\\\\") || (text.startsWith(\" \") && text.endsWith(\" \")));",
-      "replacement": "const pad = !allSpace && (text.endsWith(\"\\\\\") || text.startsWith(\" \") || text.endsWith(\" \"));",
+      "original": "  const pad = !allSpace && (last === 92 || (text.charCodeAt(0) === 32 && last === 32));",
+      "replacement": "  const pad = !allSpace && (last === 92 || (text.charCodeAt(0) === 32 || last === 32));",
       "equivalent": null
     },
     {
@@ -820,16 +820,16 @@
       "id": "hm-103",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\\s+/g, \" \"))) : formula(tex, \"$$\", ctx));",
-      "replacement": "out.push(tex === undefined ? rawText(node).trim() : formula(tex, \"$$\", ctx));",
+      "original": "      out.push(tex === undefined ? escapeLineStarts(escapeText(collapseSpace(rawText(node).trim()))) : formula(tex, \"$$\", ctx));",
+      "replacement": "      out.push(tex === undefined ? rawText(node).trim() : formula(tex, \"$$\", ctx));",
       "equivalent": null
     },
     {
       "id": "hm-104",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "out.push(tex === undefined ? escapeLineStarts(escapeText(rawText(node).trim().replace(/\\s+/g, \" \"))) : formula(tex, \"$$\", ctx));",
-      "replacement": "out.push(tex === undefined ? escapeText(rawText(node).trim().replace(/\\s+/g, \" \")) : formula(tex, \"$$\", ctx));",
+      "original": "      out.push(tex === undefined ? escapeLineStarts(escapeText(collapseSpace(rawText(node).trim()))) : formula(tex, \"$$\", ctx));",
+      "replacement": "      out.push(tex === undefined ? escapeText(collapseSpace(rawText(node).trim())) : formula(tex, \"$$\", ctx));",
       "equivalent": null
     },
     {
@@ -996,8 +996,8 @@
       "id": "hm-125",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  const [out, part] = escapedAcross(first, second);\n",
-      "replacement": "  const [out, part] = [first, second];\n",
+      "original": "    [out, part] = escapedAcross(out, part);",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -1060,7 +1060,7 @@
       "id": "hm-133",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  if (ctx.inCell) {\n    text = cellPipes(text);\n  }\n",
+      "original": "  if (ctx.inCell && text.includes(\"|\")) {\n    text = cellPipes(text);\n  }",
       "replacement": "",
       "equivalent": null
     },
@@ -1172,16 +1172,16 @@
       "id": "hm-147",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "  return escaped.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);",
-      "replacement": "  return escaped;",
+      "original": "  if ((flags & 16) !== 0) out = out.replace(XMPP_COLON, `$1${ZERO_WIDTH_SPACE}:`);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "hm-148",
       "file": "src/html/convert.ts",
       "test": "test/unit/html-convert.test.ts",
-      "original": "    .replace(XMPP_COLON, \"$1\\\\:\")\n    .replace(URL_COLON",
-      "replacement": "    .replace(URL_COLON",
+      "original": "    flat = flat.replace(XMPP_COLON, \"$1\\\\:\").replace(URL_COLON, \"$1\\\\:\");",
+      "replacement": "    flat = flat.replace(URL_COLON, \"$1\\\\:\");",
       "equivalent": null
     },
     {

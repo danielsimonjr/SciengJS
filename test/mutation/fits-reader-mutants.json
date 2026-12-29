@@ -10,7 +10,7 @@
     },
     {
       "id": "fr-2",
-      "file": "src/fits/reader.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/fits-reader.test.ts",
       "original": "export const MAX_UNITS = 1000;",
       "replacement": "export const MAX_UNITS = 1001;",

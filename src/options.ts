@@ -3,16 +3,27 @@ import { MAX_SCALE, MAX_SELECTOR_CHARS, MAX_SIDE } from "./browser/input.ts";
 import { RenderError } from "./errors.ts";
 import { describeNumber, inRange, type NumberRange } from "./range.ts";
 import { LABEL_OPTION_MAX, NETWORK_LAYOUTS, RANK_DIRECTIONS } from "./network/options.ts";
-import { TABLE_TYPES } from "./plot/table.ts";
-import { MAX_TOUCHSTONE_PORTS, TOUCHSTONE_PARAMS_MAX, TOUCHSTONE_VIEWS } from "./plot/touchstone.ts";
-import { MAX_MAP_SIDE, MIN_MAP_SIDE } from "./geojson/project.ts";
-import { MAX_PROPERTY_NAME_CHARS } from "./geojson/reader.ts";
-import { DEFAULT_VCD_CELLS, DEFAULT_VCD_SIGNALS, MAX_VCD_SIGNALS, MAX_VCD_SIGNALS_CHARS } from "./vcd/reader.ts";
-import { MAX_UNITS } from "./fits/reader.ts";
-import { STRETCHES } from "./fits/stretch.ts";
-import { LAS_COLORS, LAS_LIMIT } from "./mesh/las.ts";
-import { MAX_FRAMES } from "./dicom/reader.ts";
-import { CDF_TIMES, CDF_X_MAX, CDF_Y_MAX } from "./cdf/figure.ts";
+import {
+  CDF_TIMES,
+  CDF_X_MAX,
+  CDF_Y_MAX,
+  DEFAULT_VCD_CELLS,
+  DEFAULT_VCD_SIGNALS,
+  LAS_COLORS,
+  LAS_LIMIT,
+  MAX_FRAMES,
+  MAX_MAP_SIDE,
+  MAX_PROPERTY_NAME_CHARS,
+  MAX_TOUCHSTONE_PORTS,
+  MAX_UNITS,
+  MAX_VCD_SIGNALS,
+  MAX_VCD_SIGNALS_CHARS,
+  MIN_MAP_SIDE,
+  STRETCHES,
+  TABLE_TYPES,
+  TOUCHSTONE_PARAMS_MAX,
+  TOUCHSTONE_VIEWS,
+} from "./option-limits.ts";
 import type { RenderOptions } from "./types.ts";
 
 /** An option that is true or false. */

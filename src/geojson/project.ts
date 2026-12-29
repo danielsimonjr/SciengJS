@@ -5,15 +5,13 @@
 import type { GEOJSON_PROJECTIONS } from "../options.ts";
 import type { GeoBounds } from "./reader.ts";
 
+export { MAX_MAP_SIDE, MIN_MAP_SIDE } from "../option-limits.ts";
+
 /** One projection of a map. */
 export type Projection = (typeof GEOJSON_PROJECTIONS)[number];
 
 /** The latitude at which the Mercator projection of the world is a square. A latitude beyond it is cut to it. */
 export const MERCATOR_MAX_LAT = 85.05113;
-/** The smallest side of a map page, in CSS pixels. The margins, the graticule and the scale bar fit in it. */
-export const MIN_MAP_SIDE = 200;
-/** The largest side of a map page, in CSS pixels. */
-export const MAX_MAP_SIDE = 4096;
 /** The mean radius of the Earth, in km. */
 export const EARTH_RADIUS_KM = 6371.0088;
 /** The length on the ground of one unit of the equirectangular projection: one degree of a great circle, in km. */
@@ -93,10 +91,12 @@ export interface MapFit {
  * extent at all have the scale 1.
  */
 export function fitMap(bounds: GeoBounds, projection: Projection, midLat: number, box: PageBox): MapFit {
-  const x0 = projectX(projection, bounds.west, midLat);
-  const y0 = projectY(projection, bounds.north);
-  const spanX = projectX(projection, bounds.east, midLat) - x0;
-  const spanY = y0 - projectY(projection, bounds.south);
+  const isMercator = projection === "mercator";
+  const cosLat = isMercator ? 1 : Math.cos(midLat * RAD);
+  const x0 = isMercator ? bounds.west : bounds.west * cosLat;
+  const y0 = isMercator ? mercatorY(bounds.north) : bounds.north;
+  const spanX = (isMercator ? bounds.east : bounds.east * cosLat) - x0;
+  const spanY = y0 - (isMercator ? mercatorY(bounds.south) : bounds.south);
   // A span of 0 gives an infinite quotient, so that direction does not limit the scale.
   const least = Math.min(box.width / spanX, box.height / spanY);
   const scale = Number.isFinite(least) ? least : 1;
@@ -108,8 +108,12 @@ export function fitMap(bounds: GeoBounds, projection: Projection, midLat: number
     top,
     right: left + spanX * scale,
     bottom: top + spanY * scale,
-    x: (lon) => left + (projectX(projection, lon, midLat) - x0) * scale,
-    y: (lat) => top + (y0 - projectY(projection, lat)) * scale,
+    x: isMercator
+      ? (lon) => left + (lon - x0) * scale
+      : (lon) => left + (lon * cosLat - x0) * scale,
+    y: isMercator
+      ? (lat) => top + (y0 - mercatorY(lat)) * scale
+      : (lat) => top + (y0 - lat) * scale,
   };
 }
 

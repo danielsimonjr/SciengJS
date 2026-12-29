@@ -10,8 +10,9 @@
 import type { Worker } from "node:worker_threads";
 import { RenderError, copyError } from "../errors.ts";
 import { checkDelay, startTimer } from "../timer.ts";
+import type { RenderOptions } from "../types.ts";
 import type { BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
-import { DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl } from "./run.ts";
+import { DEFAULT_TERMINATE_WAIT_MS, spawnConfiguredWorker, stopWorker, workerEntryUrl } from "./spawn.ts";
 import { describeThrown } from "./thrown.ts";
 
 /** Root URL of this package's modules (`src/` or `dist/`). External test stubs are never pooled. */
@@ -24,21 +25,129 @@ const POOLED_BACKEND_GROUP: ReadonlyMap<string, string> = new Map([
   ["graph/viz", "graph"],
   ["graph/viz+raster/resvg", "graph"],
   ["graph/viz+structure", "graph"],
+  ["sysml/graph", "graph"],
+  ["sysml/graph+raster/resvg", "graph"],
+  ["sysml/structure", "graph"],
+  ["bpmn/graph", "graph"],
+  ["bpmn/graph+raster/resvg", "graph"],
+  ["scxml/graph", "graph"],
+  ["scxml/graph+raster/resvg", "graph"],
+  ["scxml/structure", "graph"],
+  ["cmmn/graph", "graph"],
+  ["cmmn/graph+raster/resvg", "graph"],
+  ["cmmn/structure", "graph"],
+  ["modelica/graph", "graph"],
+  ["modelica/graph+raster/resvg", "graph"],
+  ["modelica/structure", "graph"],
+  ["dmn/graph", "graph"],
+  ["dmn/graph+raster/resvg", "graph"],
+  ["dmn/structure", "graph"],
+  ["dmn/md", "graph"],
+  ["dmn/md+mdz", "graph"],
+  ["network/graph", "graph"],
+  ["network/graph+raster/resvg", "graph"],
+  ["network/structure", "graph"],
   ["chem/openchemlib", "chem"],
   ["chem/openchemlib+raster/resvg", "chem"],
   ["chem/structure", "chem"],
   ["plot/svg", "plot"],
   ["plot/svg+raster/resvg", "plot"],
   ["plot/structure", "plot"],
+  ["plot/plotly", "plot"],
   ["wavedrom/svg", "wavedrom"],
   ["wavedrom/svg+raster/resvg", "wavedrom"],
+  ["wavedrom/vcd", "wavedrom"],
+  ["wavedrom/vcd+raster/resvg", "wavedrom"],
+  ["wavedrom/vcd+structure", "wavedrom"],
   ["newick/svg", "newick"],
   ["newick/svg+raster/resvg", "newick"],
   ["newick/structure", "newick"],
+  ["markdown/document", "document"],
+  ["markdown/mdz", "document"],
+  ["markdown/notebook", "document"],
+  ["markdown/notebook+mdz", "document"],
+  ["html/md", "html"],
+  ["html/md+mdz", "html"],
+  ["mermaid/native+structure", "mermaid"],
+  ["geojson/svg", "geojson"],
+  ["geojson/svg+raster/resvg", "geojson"],
+  ["geojson/structure", "geojson"],
+  ["dxf/svg", "dxf"],
+  ["dxf/svg+raster/resvg", "dxf"],
+  ["dxf/structure", "dxf"],
+  ["mesh/stl+glb", "mesh-io"],
+  ["mesh/stl+usda", "mesh-io"],
+  ["mesh/stl+usdz", "mesh-io"],
+  ["mesh/stl+u3d", "mesh-io"],
+  ["mesh/stl+prc", "mesh-io"],
+  ["mesh/gltf+stl", "mesh-io"],
+  ["mesh/gltf+usda", "mesh-io"],
+  ["mesh/gltf+usdz", "mesh-io"],
+  ["mesh/gltf+u3d", "mesh-io"],
+  ["mesh/gltf+prc", "mesh-io"],
+  ["mesh/obj+glb", "mesh-io"],
+  ["mesh/obj+stl", "mesh-io"],
+  ["mesh/obj+usda", "mesh-io"],
+  ["mesh/obj+usdz", "mesh-io"],
+  ["mesh/obj+u3d", "mesh-io"],
+  ["mesh/obj+prc", "mesh-io"],
+  ["mesh/ply+glb", "mesh-io"],
+  ["mesh/ply+stl", "mesh-io"],
+  ["mesh/ply+json", "mesh-io"],
+  ["mesh/3mf+glb", "mesh-io"],
+  ["mesh/3mf+stl", "mesh-io"],
+  ["mesh/3mf+usda", "mesh-io"],
+  ["mesh/3mf+usdz", "mesh-io"],
+  ["mesh/3mf+u3d", "mesh-io"],
+  ["mesh/3mf+prc", "mesh-io"],
+  ["mesh/usda+glb", "mesh-io"],
+  ["mesh/usda+stl", "mesh-io"],
+  ["mesh/usda+usdz", "mesh-io"],
+  ["mesh/usda+u3d", "mesh-io"],
+  ["mesh/usda+prc", "mesh-io"],
+  ["mesh/usdc+glb", "mesh-io"],
+  ["mesh/usdc+stl", "mesh-io"],
+  ["mesh/usdc+usdz", "mesh-io"],
+  ["mesh/usdc+u3d", "mesh-io"],
+  ["mesh/usdc+prc", "mesh-io"],
+  ["mesh/usdz+glb", "mesh-io"],
+  ["mesh/usdz+stl", "mesh-io"],
+  ["mesh/usdz+usda", "mesh-io"],
+  ["mesh/usdz+u3d", "mesh-io"],
+  ["mesh/usdz+prc", "mesh-io"],
+  ["mesh/molecule+glb", "mesh-io"],
+  ["mesh/molecule+structure", "mesh-io"],
+  ["mesh/las+glb", "mesh-io"],
+  ["mesh/las+structure", "mesh-io"],
+  ["outline/lean", "outline"],
+  ["outline/lean+raster/resvg", "outline"],
+  ["outline/lean+mdz", "outline"],
+  ["outline/yaml", "outline"],
+  ["outline/yaml+raster/resvg", "outline"],
+  ["outline/yaml+mdz", "outline"],
+  ["fits/structure", "data"],
+  ["fits/png", "data"],
+  ["fits/table+plot/svg", "data"],
+  ["fits/table+plot/plotly", "data"],
+  ["cdf/structure", "data"],
+  ["dicom/structure", "data"],
+  ["dicom/png", "data"],
+  ["netcdf/svg", "data"],
+  ["netcdf/png", "data"],
+  ["netcdf/html", "data"],
+  ["netcdf/json", "data"],
+  ["hdf5/svg", "data"],
+  ["hdf5/png", "data"],
+  ["hdf5/html", "data"],
+  ["hdf5/json", "data"],
+  ["netcdf4/svg", "data"],
+  ["netcdf4/png", "data"],
+  ["netcdf4/html", "data"],
+  ["netcdf4/json", "data"],
 ]);
 
 /** Maximum idle workers kept across all keys. */
-const MAX_IDLE_TOTAL = 8;
+const MAX_IDLE_TOTAL = 12;
 
 /** Maximum idle workers kept per `(moduleUrl, maxMemoryMb, assetsUrl)` key. */
 const MAX_IDLE_PER_KEY = 4;
@@ -64,8 +173,9 @@ interface IdleSlot {
 const idleByKey = new Map<string, IdleSlot[]>();
 const idleLru: IdleSlot[] = [];
 
-/** Tells whether a built-in backend is eligible for the warm worker pool. */
-export function canPoolBackend(backend: string, moduleUrl: string): boolean {
+/** Tells whether a built-in backend is eligible for the warm worker pool. Backends that request Chromium are never pooled. */
+export function canPoolBackend(backend: string, moduleUrl: string, options?: RenderOptions): boolean {
+  if (options?.browser === true) return false;
   return POOLED_BACKEND_GROUP.has(backend) && moduleUrl.startsWith(PACKAGE_ROOT_URL);
 }
 
@@ -203,7 +313,8 @@ export function runInPooledWorker(
           returnToPool(key, worker, nextJobs);
           // Let the worker message callback unwind before the caller can immediately
           // reuse this worker. Bun 1.4.4 can otherwise stall delivery of the next reply.
-          setImmediate(() => resolve(result));
+          if (process.versions.bun !== undefined) setImmediate(() => resolve(result));
+          else resolve(result);
         } else {
           stopWorker(worker, DEFAULT_TERMINATE_WAIT_MS).then(
             () => resolve(result),

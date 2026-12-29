@@ -50,6 +50,9 @@ export function rowPositions(sizes: readonly number[]): Int32Array {
   return map;
 }
 
+/** True on little-endian hosts (enabling direct typed-array copies when endianness and alignment match). */
+const HOST_LITTLE_ENDIAN = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+
 /**
  * Reads the values of one variable of a file that `readCdf` read. The stored size is checked against MAX_VALUE_BYTES
  * before an array exists. A compressed stream expands to the byte count of its records at most, because that count is the
@@ -64,28 +67,37 @@ export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariab
     throw new RenderError("E_UNSUPPORTED", `the variable ${name} has the compression ${variable.compression}; the reader reads RLE, Huffman, adaptive Huffman and gzip`);
   }
   const perRecord = valuesInRecord(variable);
-  const inRecord = perRecord * variable.elements;
-  const recordBytes = inRecord * type.bytes;
+  const elements = variable.elements;
+  const inRecord = perRecord * elements;
+  const elemBytes = type.bytes;
+  const recordBytes = inRecord * elemBytes;
   const records = variable.recordVariance ? variable.records : Math.min(variable.records, 1);
   const stored = records * recordBytes;
   if (stored > MAX_VALUE_BYTES) throw new RenderError("E_LIMIT", `the variable ${name} stores ${stored} bytes; the limit is ${MAX_VALUE_BYTES}`, { limit: "unregistered" });
 
   const segments: CdfSegment[] = [...variable.segments].sort((a, b) => a.first - b.first);
   let next = 0;
+  let plannedCovered = 0;
   for (const segment of segments) {
     if (segment.last >= records) throw new RenderError("E_INPUT", `the index of the variable ${name} gives the record ${segment.last}; a variable with no record variance has one record`);
     if (segment.first < next) throw new RenderError("E_INPUT", `the index of the variable ${name} gives the record ${segment.first} two times`);
     next = segment.last + 1;
+    plannedCovered += segment.last - segment.first + 1;
   }
 
   const count = records * inRecord;
-  const numbers = new Float64Array(count).fill(Number.NaN);
+  const hasMissing = plannedCovered < records;
+  const numbers = new Float64Array(count);
+  if (hasMissing) numbers.fill(Number.NaN);
   const wide = type.kind === "int64" || type.kind === "tt2000";
   const exact = wide ? new BigInt64Array(count) : undefined;
-  const pico = type.kind === "epoch16" ? new Float64Array(count).fill(Number.NaN) : undefined;
+  const pico = type.kind === "epoch16" ? new Float64Array(count) : undefined;
+  if (pico !== undefined && hasMissing) pico.fill(Number.NaN);
   const sizes = variable.dims.filter((_size, k) => variable.dimVarys[k] === true);
   const map = records > 0 && !file.rowMajority && sizes.length > 1 ? rowPositions(sizes) : undefined;
   const little = file.littleEndian;
+  const nativeOrder = little === HOST_LITTLE_ENDIAN;
+  const kind = type.kind;
   let covered = 0;
 
   for (const segment of segments) {
@@ -110,14 +122,93 @@ export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariab
       data = bytes.subarray(segment.offset, segment.offset + need);
     }
     covered += rows;
+    const totalVals = rows * inRecord;
+    const dstStart = segment.first * inRecord;
+
+    if (map === undefined) {
+      // Contiguous row-major fast paths (hoists all type/endianness branching out of the inner loop).
+      if (exact !== undefined) {
+        if (nativeOrder && (data.byteOffset & 7) === 0) {
+          const src = new BigInt64Array(data.buffer, data.byteOffset, totalVals);
+          exact.set(src, dstStart);
+          for (let i = 0; i < totalVals; i++) numbers[dstStart + i] = Number(src[i]!);
+        } else {
+          const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+          for (let i = 0, p = 0; i < totalVals; i++, p += 8) {
+            const v = view.getBigInt64(p, little);
+            exact[dstStart + i] = v;
+            numbers[dstStart + i] = Number(v);
+          }
+        }
+      } else if (pico !== undefined) {
+        const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+        for (let i = 0, p = 0; i < totalVals; i++, p += 16) {
+          numbers[dstStart + i] = view.getFloat64(p, little);
+          pico[dstStart + i] = view.getFloat64(p + 8, little);
+        }
+      } else if (kind === "float" || kind === "epoch") {
+        if (elemBytes === 8) {
+          if (nativeOrder && (data.byteOffset & 7) === 0) {
+            numbers.set(new Float64Array(data.buffer, data.byteOffset, totalVals), dstStart);
+          } else {
+            const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+            for (let i = 0, p = 0; i < totalVals; i++, p += 8) numbers[dstStart + i] = view.getFloat64(p, little);
+          }
+        } else {
+          if (nativeOrder && (data.byteOffset & 3) === 0) {
+            const src = new Float32Array(data.buffer, data.byteOffset, totalVals);
+            for (let i = 0; i < totalVals; i++) numbers[dstStart + i] = src[i]!;
+          } else {
+            const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+            for (let i = 0, p = 0; i < totalVals; i++, p += 4) numbers[dstStart + i] = view.getFloat32(p, little);
+          }
+        }
+      } else if (elemBytes === 1) {
+        if (kind === "int") {
+          for (let i = 0; i < totalVals; i++) numbers[dstStart + i] = (data[i]! << 24) >> 24;
+        } else {
+          for (let i = 0; i < totalVals; i++) numbers[dstStart + i] = data[i]!;
+        }
+      } else if (elemBytes === 2) {
+        if (nativeOrder && (data.byteOffset & 1) === 0) {
+          const src = kind === "int"
+            ? new Int16Array(data.buffer, data.byteOffset, totalVals)
+            : new Uint16Array(data.buffer, data.byteOffset, totalVals);
+          for (let i = 0; i < totalVals; i++) numbers[dstStart + i] = src[i]!;
+        } else {
+          const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+          if (kind === "int") {
+            for (let i = 0, p = 0; i < totalVals; i++, p += 2) numbers[dstStart + i] = view.getInt16(p, little);
+          } else {
+            for (let i = 0, p = 0; i < totalVals; i++, p += 2) numbers[dstStart + i] = view.getUint16(p, little);
+          }
+        }
+      } else {
+        if (nativeOrder && (data.byteOffset & 3) === 0) {
+          const src = kind === "int"
+            ? new Int32Array(data.buffer, data.byteOffset, totalVals)
+            : new Uint32Array(data.buffer, data.byteOffset, totalVals);
+          for (let i = 0; i < totalVals; i++) numbers[dstStart + i] = src[i]!;
+        } else {
+          const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+          if (kind === "int") {
+            for (let i = 0, p = 0; i < totalVals; i++, p += 4) numbers[dstStart + i] = view.getInt32(p, little);
+          } else {
+            for (let i = 0, p = 0; i < totalVals; i++, p += 4) numbers[dstStart + i] = view.getUint32(p, little);
+          }
+        }
+      }
+      continue;
+    }
+
     const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
     for (let row = 0; row < rows; row++) {
       const from = row * recordBytes;
       const to = (segment.first + row) * inRecord;
       for (let position = 0; position < perRecord; position++) {
-        const target = to + (map === undefined ? position : map[position]!) * variable.elements;
-        for (let element = 0; element < variable.elements; element++) {
-          const p = from + (position * variable.elements + element) * type.bytes;
+        const target = to + map[position]! * elements;
+        for (let element = 0; element < elements; element++) {
+          const p = from + (position * elements + element) * elemBytes;
           const at = target + element;
           if (exact !== undefined) {
             exact[at] = view.getBigInt64(p, little);
@@ -125,14 +216,14 @@ export function readValues(bytes: Uint8Array, file: CdfFile, variable: CdfVariab
           } else if (pico !== undefined) {
             numbers[at] = view.getFloat64(p, little);
             pico[at] = view.getFloat64(p + 8, little);
-          } else if (type.kind === "float" || type.kind === "epoch") {
-            numbers[at] = type.bytes === 4 ? view.getFloat32(p, little) : view.getFloat64(p, little);
-          } else if (type.bytes === 1) {
-            numbers[at] = type.kind === "int" ? view.getInt8(p) : view.getUint8(p);
-          } else if (type.bytes === 2) {
-            numbers[at] = type.kind === "int" ? view.getInt16(p, little) : view.getUint16(p, little);
+          } else if (kind === "float" || kind === "epoch") {
+            numbers[at] = elemBytes === 4 ? view.getFloat32(p, little) : view.getFloat64(p, little);
+          } else if (elemBytes === 1) {
+            numbers[at] = kind === "int" ? view.getInt8(p) : view.getUint8(p);
+          } else if (elemBytes === 2) {
+            numbers[at] = kind === "int" ? view.getInt16(p, little) : view.getUint16(p, little);
           } else {
-            numbers[at] = type.kind === "int" ? view.getInt32(p, little) : view.getUint32(p, little);
+            numbers[at] = kind === "int" ? view.getInt32(p, little) : view.getUint32(p, little);
           }
         }
       }

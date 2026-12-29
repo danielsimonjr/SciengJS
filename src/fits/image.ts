@@ -137,17 +137,132 @@ export interface PlaneValues {
 export function readPlane(bytes: Uint8Array, choice: ImageChoice): PlaneValues {
   const { unit, width, height } = choice;
   if (isTileImage(unit)) return readTiles(bytes, unit, choice.plane, GETTERS);
-  const size = Math.abs(unit.bitpix) / 8;
+  const bitpix = unit.bitpix;
+  const size = Math.abs(bitpix) / 8;
   const count = width * height;
-  const view = new DataView(bytes.buffer, bytes.byteOffset + unit.dataOffset + (choice.plane - 1) * count * size, count * size);
-  const get = GETTERS[unit.bitpix]!;
+  const base = unit.dataOffset + (choice.plane - 1) * count * size;
   const bscale = numberOf(unit, "BSCALE", 1);
   const bzero = numberOf(unit, "BZERO", 0);
-  const blankValue = unit.bitpix > 0 ? numberOf(unit, "BLANK", Number.NaN) : Number.NaN;
+  const blankValue = bitpix > 0 ? numberOf(unit, "BLANK", Number.NaN) : Number.NaN;
   const values = new Float64Array(count);
   let blank = 0;
-  for (let i = 0; i < count; i++) {
-    const stored = get(view, i * size);
+  const identity = bscale === 1 && bzero === 0;
+  const hasBlank = !Number.isNaN(blankValue);
+
+  if (bitpix === 8) {
+    if (!hasBlank && identity) {
+      for (let i = 0; i < count; i++) values[i] = bytes[base + i]!;
+    } else if (!hasBlank && Number.isFinite(bzero) && Number.isFinite(bzero + bscale * 255)) {
+      for (let i = 0; i < count; i++) values[i] = bzero + bscale * bytes[base + i]!;
+    } else {
+      for (let i = 0; i < count; i++) {
+        const stored = bytes[base + i]!;
+        const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;
+        if (Number.isFinite(value)) values[i] = value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    }
+    return { values, blank };
+  }
+
+  if (bitpix === 16) {
+    if (!hasBlank && identity) {
+      for (let i = 0, at = base; i < count; i++, at += 2) {
+        values[i] = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;
+      }
+    } else if (!hasBlank && Number.isFinite(bzero + bscale * -32768) && Number.isFinite(bzero + bscale * 32767)) {
+      for (let i = 0, at = base; i < count; i++, at += 2) {
+        values[i] = bzero + bscale * (((bytes[at]! << 24) >> 16) | bytes[at + 1]!);
+      }
+    } else {
+      for (let i = 0, at = base; i < count; i++, at += 2) {
+        const stored = ((bytes[at]! << 24) >> 16) | bytes[at + 1]!;
+        const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;
+        if (Number.isFinite(value)) values[i] = value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    }
+    return { values, blank };
+  }
+
+  if (bitpix === 32) {
+    if (!hasBlank && identity) {
+      for (let i = 0, at = base; i < count; i++, at += 4) {
+        values[i] = (bytes[at]! << 24) | (bytes[at + 1]! << 16) | (bytes[at + 2]! << 8) | bytes[at + 3]!;
+      }
+    } else if (!hasBlank && Number.isFinite(bzero + bscale * -2147483648) && Number.isFinite(bzero + bscale * 2147483647)) {
+      for (let i = 0, at = base; i < count; i++, at += 4) {
+        values[i] = bzero + bscale * ((bytes[at]! << 24) | (bytes[at + 1]! << 16) | (bytes[at + 2]! << 8) | bytes[at + 3]!);
+      }
+    } else {
+      for (let i = 0, at = base; i < count; i++, at += 4) {
+        const stored = (bytes[at]! << 24) | (bytes[at + 1]! << 16) | (bytes[at + 2]! << 8) | bytes[at + 3]!;
+        const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;
+        if (Number.isFinite(value)) values[i] = value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    }
+    return { values, blank };
+  }
+
+  const view = new DataView(bytes.buffer, bytes.byteOffset + base, count * size);
+  if (bitpix === -32) {
+    if (identity) {
+      for (let i = 0, at = 0; i < count; i++, at += 4) {
+        const value = view.getFloat32(at);
+        if (Number.isFinite(value)) values[i] = value === 0 ? 0 : value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    } else {
+      for (let i = 0, at = 0; i < count; i++, at += 4) {
+        const value = bzero + bscale * view.getFloat32(at);
+        if (Number.isFinite(value)) values[i] = value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    }
+    return { values, blank };
+  }
+
+  if (bitpix === -64) {
+    if (identity) {
+      for (let i = 0, at = 0; i < count; i++, at += 8) {
+        const value = view.getFloat64(at);
+        if (Number.isFinite(value)) values[i] = value === 0 ? 0 : value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    } else {
+      for (let i = 0, at = 0; i < count; i++, at += 8) {
+        const value = bzero + bscale * view.getFloat64(at);
+        if (Number.isFinite(value)) values[i] = value;
+        else {
+          values[i] = Number.NaN;
+          blank += 1;
+        }
+      }
+    }
+    return { values, blank };
+  }
+
+  for (let i = 0, at = 0; i < count; i++, at += 8) {
+    const stored = Number(view.getBigInt64(at));
     const value = stored === blankValue ? Number.NaN : bzero + bscale * stored;
     if (Number.isFinite(value)) values[i] = value;
     else {

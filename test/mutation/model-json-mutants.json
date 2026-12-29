@@ -12,40 +12,40 @@
       "id": "model-json-2",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "parseInt(hex, 16)",
-      "replacement": "parseInt(hex, 10)",
+      "original": "return String.fromCharCode((hexVal(h0) << 12) | (hexVal(h1) << 8) | (hexVal(h2) << 4) | hexVal(h3));",
+      "replacement": "return String.fromCharCode((hexVal(h0) * 1000) | (hexVal(h1) << 8) | (hexVal(h2) << 4) | hexVal(h3));",
       "equivalent": null
     },
     {
       "id": "model-json-3",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "if (!ascii && LONE.test(result))",
-      "replacement": "if (false)",
+      "original": "if (!ascii && LONE.test(out)) bad();",
+      "replacement": "if (false) bad();",
       "equivalent": null
     },
     {
       "id": "model-json-4",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "Buffer.byteLength(result) > limits.maxStringBytes",
-      "replacement": "result.length > limits.maxStringBytes",
+      "original": "if (rawLen * 3 > maxStringBytes && Buffer.byteLength(slice) > maxStringBytes) {",
+      "replacement": "if (rawLen * 3 > maxStringBytes && slice.length > maxStringBytes) {",
       "equivalent": null
     },
     {
       "id": "model-json-5",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "++count > limits.maxJsonValues",
-      "replacement": "++count >= limits.maxJsonValues",
+      "original": "if (++count > maxJsonValues) throw limitError(\"maxJsonValues\", \"too many JSON values\", { line });",
+      "replacement": "if (++count >= maxJsonValues) throw limitError(\"maxJsonValues\", \"too many JSON values\", { line });",
       "equivalent": null
     },
     {
       "id": "model-json-6",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "stack.length >= LIMITS.maxJsonDepth.default",
-      "replacement": "stack.length > LIMITS.maxJsonDepth.default",
+      "original": "if (stack.length >= maxJsonDepth) throw limitError(\"maxJsonDepth\", \"too many JSON levels\", { line });",
+      "replacement": "if (stack.length > maxJsonDepth) throw limitError(\"maxJsonDepth\", \"too many JSON levels\", { line });",
       "equivalent": null
     },
     {
@@ -60,8 +60,8 @@
       "id": "model-json-8",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "value === 0 && /[1-9]/",
-      "replacement": "value === 1 && /[1-9]/",
+      "original": "if (!Number.isFinite(value) || Object.is(value, -0) || (value === 0 && hasNonZeroMantissa)) bad();",
+      "replacement": "if (!Number.isFinite(value) || Object.is(value, -0) || (value === 1 && hasNonZeroMantissa)) bad();",
       "equivalent": null
     },
     {
@@ -76,8 +76,8 @@
       "id": "model-json-10",
       "file": "src/model/json.ts",
       "test": "test/unit/model-json.test.ts",
-      "original": "Object.keys(value).sort()",
-      "replacement": "Object.keys(value)",
+      "original": "keys.sort();",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -172,8 +172,8 @@
       "id": "model-order-2",
       "file": "src/model/json.ts",
       "test": "test/model/large-keys.test.ts",
-      "original": "index.set(item,keys);",
-      "replacement": "index.set(item,keys.reverse());",
+      "original": "index.set(item, keys);",
+      "replacement": "index.set(item, keys.reverse());",
       "equivalent": null
     }
   ]

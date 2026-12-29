@@ -266,7 +266,7 @@
     },
     {
       "id": "ts-34",
-      "file": "src/plot/touchstone.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/plot-touchstone.test.ts",
       "original": "export const MAX_TOUCHSTONE_PORTS = 4;",
       "replacement": "export const MAX_TOUCHSTONE_PORTS = 5;",
@@ -708,24 +708,24 @@
       "id": "ts-89",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "while (i < size && text[i] !== \"\\n\" && text[i] !== \"\\r\") {",
-      "replacement": "while (i < size && text[i] !== \"\\n\") {",
+      "original": "if (c === 10 || c === 13) break;",
+      "replacement": "if (c === 10) break;",
       "equivalent": null
     },
     {
       "id": "ts-90",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "if (comment < 0 && text[i] === \"!\") comment = i;",
-      "replacement": "if (text[i] === \"!\") comment = i;",
+      "original": "if (comment < 0 && c === 33) comment = i;",
+      "replacement": "if (c === 33) comment = i;",
       "equivalent": null
     },
     {
       "id": "ts-91",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "if (comment < 0 && text[i] === \"!\") comment = i;",
-      "replacement": "if (comment < 0 && text[i] === \"#\") comment = i;",
+      "original": "if (comment < 0 && c === 33) comment = i;",
+      "replacement": "if (comment < 0 && c === 35) comment = i;",
       "equivalent": null
     },
     {
@@ -740,15 +740,15 @@
       "id": "ts-93",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "const body = text.slice(start, comment < 0 ? i : comment);",
-      "replacement": "const body = text.slice(start, i);",
+      "original": "const bodyEnd = comment < 0 ? i : comment;",
+      "replacement": "const bodyEnd = i;",
       "equivalent": null
     },
     {
       "id": "ts-94",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "if (i < size) i += text[i] === \"\\r\" && text[i + 1] === \"\\n\" ? 2 : 1;",
+      "original": "if (i < size) i += text.charCodeAt(i) === 13 && i + 1 < size && text.charCodeAt(i + 1) === 10 ? 2 : 1;",
       "replacement": "if (i < size) i += 1;",
       "equivalent": null
     },
@@ -756,40 +756,40 @@
       "id": "ts-95",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "if (i < size) i += text[i] === \"\\r\" && text[i + 1] === \"\\n\" ? 2 : 1;",
-      "replacement": "if (i < size) i += text[i] === \"\\r\" ? 2 : 1;",
+      "original": "if (i < size) i += text.charCodeAt(i) === 13 && i + 1 < size && text.charCodeAt(i + 1) === 10 ? 2 : 1;",
+      "replacement": "if (i < size) i += text.charCodeAt(i) === 13 ? 2 : 1;",
       "equivalent": null
     },
     {
       "id": "ts-96",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "const tokens = body.split(/[ \\t]+/).filter((token) => token !== \"\");",
-      "replacement": "const tokens = body.split(/[ ]+/).filter((token) => token !== \"\");",
+      "original": "const tokens = text.slice(p, bodyEnd).split(/[ \\t]+/).filter((token) => token !== \"\");",
+      "replacement": "const tokens = text.slice(p, bodyEnd).split(/[ ]+/).filter((token) => token !== \"\");",
       "equivalent": null
     },
     {
       "id": "ts-97",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "const tokens = body.split(/[ \\t]+/).filter((token) => token !== \"\");",
-      "replacement": "const tokens = body.split(/[ \\t]/).filter((token) => token !== \"\");",
+      "original": "const tokens = text.slice(p, bodyEnd).split(/[ \\t]+/).filter((token) => token !== \"\");",
+      "replacement": "const tokens = text.slice(p, bodyEnd).split(/[ \\t]/).filter((token) => token !== \"\");",
       "equivalent": "The split with no plus gives an empty token between two blanks, and the filter drops each empty token. The token list is the same."
     },
     {
       "id": "ts-98",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "const tokens = body.split(/[ \\t]+/).filter((token) => token !== \"\");",
-      "replacement": "const tokens = body.split(/[ \\t,]+/).filter((token) => token !== \"\");",
+      "original": "const tokens = text.slice(p, bodyEnd).split(/[ \\t]+/).filter((token) => token !== \"\");",
+      "replacement": "const tokens = text.slice(p, bodyEnd).split(/[ \\t,]+/).filter((token) => token !== \"\");",
       "equivalent": null
     },
     {
       "id": "ts-99",
       "file": "src/plot/touchstone.ts",
       "test": "test/unit/plot-touchstone.test.ts",
-      "original": "if (head.startsWith(\"[\")) {",
-      "replacement": "if (head === \"[\") {",
+      "original": "if (headCh === 91) {",
+      "replacement": "if (headCh === 91 && p + 1 === bodyEnd) {",
       "equivalent": null
     },
     {

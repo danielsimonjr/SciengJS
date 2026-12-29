@@ -4,24 +4,24 @@
       "id": "ply-1",
       "file": "src/mesh/read-ply.ts",
       "test": "test/unit/mesh-ply.test.ts",
-      "original": "index >= vertex.rows",
-      "replacement": "index > vertex.rows",
+      "original": "              const index = parseAsciiInt(bytes, tStart, offset, idxCode);\n              if (index < 0 || index >= vertexRows) bad(\"face index out of range\");",
+      "replacement": "              const index = parseAsciiInt(bytes, tStart, offset, idxCode);\n              if (index < 0 || index > vertexRows) bad(\"face index out of range\");",
       "equivalent": null
     },
     {
       "id": "ply-2",
       "file": "src/mesh/read-ply.ts",
       "test": "test/unit/mesh-ply.test.ts",
-      "original": "input.next(p.count)",
-      "replacement": "3",
+      "original": "          const n = parseAsciiInt(bytes, cStart, offset, prop.countCode);",
+      "replacement": "          const n = 3;",
       "equivalent": null
     },
     {
       "id": "ply-3",
       "file": "src/mesh/read-ply.ts",
       "test": "test/unit/mesh-ply.test.ts",
-      "original": "triangles + n - 2",
-      "replacement": "triangles + n - 3",
+      "original": "          limit(n, 65536, \"list length\");\n          if (prop.isFaceIndex) {\n            const added = n - 2;",
+      "replacement": "          limit(n, 65536, \"list length\");\n          if (prop.isFaceIndex) {\n            const added = n - 3;",
       "equivalent": null
     },
     {
@@ -36,8 +36,8 @@
       "id": "ply-5",
       "file": "src/mesh/read-ply.ts",
       "test": "test/unit/mesh-ply.test.ts",
-      "original": "first, previous, index",
-      "replacement": "first, index, previous",
+      "original": "                outIndices[t3 + 1] = previous;\n                outIndices[t3 + 2] = index;",
+      "replacement": "                outIndices[t3 + 1] = index; outIndices[t3 + 2] = previous;",
       "equivalent": null
     },
     {
@@ -52,16 +52,16 @@
       "id": "ply-7",
       "file": "src/mesh/read-ply.ts",
       "test": "test/unit/mesh-ply.test.ts",
-      "original": "offset !== bytes.length",
-      "replacement": "offset > bytes.length",
+      "original": "    else break;\n  }\n  if (offset !== byteLen) bad(\"extra data\");",
+      "replacement": "    else break;\n  }\n  if (offset > byteLen) bad(\"extra data\");",
       "equivalent": null
     },
     {
       "id": "ply-8",
       "file": "src/mesh/read-ply.ts",
       "test": "test/unit/mesh-ply.test.ts",
-      "original": "value >= min + range",
-      "replacement": "value > min + range",
+      "original": "  if (value < INT_MIN[typeCode]! || value > INT_MAX[typeCode]!) bad(\"integer out of range\");",
+      "replacement": "  if (value < INT_MIN[typeCode]! || value > INT_MAX[typeCode]! + 1) bad(\"integer out of range\");",
       "equivalent": null
     },
     {

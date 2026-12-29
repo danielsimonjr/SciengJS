@@ -164,24 +164,24 @@
    "id": "u-21",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "let digits = 6; digits < 9",
-   "replacement": "let digits = 9; digits < 9",
+   "original": "  const n6 = Number(value.toPrecision(6));\n  if (Math.fround(n6) === value) return String(n6);\n  const n7 = Number(value.toPrecision(7));\n  if (Math.fround(n7) === value) return String(n7);\n  const n8 = Number(value.toPrecision(8));\n  if (Math.fround(n8) === value) return String(n8);",
+   "replacement": "",
    "equivalent": null
   },
   {
    "id": "u-22",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "digits < 9; digits++",
-   "replacement": "digits < 8; digits++",
+   "original": "  if (Math.fround(n8) === value) return String(n8);",
+   "replacement": "",
    "equivalent": null
   },
   {
    "id": "u-23",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "if (Math.fround(Number(text)) === value) return text;",
-   "replacement": "if (Number(text) === value) return text;",
+   "original": "  if (Math.fround(n8) === value) return String(n8);",
+   "replacement": "  if (n8 === value) return String(n8);",
    "equivalent": null
   },
   {
@@ -388,16 +388,16 @@
    "id": "u-49",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "${floatText(values[i + 1]!)}, ${floatText(values[i + 2]!)})`",
-   "replacement": "${floatText(values[i + 2]!)}, ${floatText(values[i + 1]!)})`",
+   "original": "    items[k] = `(${cachedFloatText(values[i]!, c)}, ${cachedFloatText(values[i + 1]!, c)}, ${cachedFloatText(values[i + 2]!, c)})`;",
+   "replacement": "    items[k] = `(${cachedFloatText(values[i]!, c)}, ${cachedFloatText(values[i + 2]!, c)}, ${cachedFloatText(values[i + 1]!, c)})`;",
    "equivalent": null
   },
   {
    "id": "u-50",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "for (let i = 0; i + 2 < values.length; i += 3) {",
-   "replacement": "for (let i = 0; i + 3 < values.length; i += 3) {",
+   "original": "  for (let k = 0; k < count; k++) {",
+   "replacement": "  for (let k = 0; k < count - 1; k++) {",
    "equivalent": null
   },
   {
@@ -508,24 +508,24 @@
    "id": "u-64",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "const k = i % 3;",
-   "replacement": "const k = i % 2;",
+   "original": "    const x = p[i]!, y = p[i + 1]!, z = p[i + 2]!;",
+   "replacement": "    const x = p[i]!, y = p[i + 1]!, z = p[i]!;",
    "equivalent": null
   },
   {
    "id": "u-65",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "if (p[i]! < min[k]!) min[k] = p[i]!;",
-   "replacement": "if (p[i]! > min[k]!) min[k] = p[i]!;",
+   "original": "    if (x < min0) min0 = x;",
+   "replacement": "    if (x > min0) min0 = x;",
    "equivalent": null
   },
   {
    "id": "u-66",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "if (p[i]! > max[k]!) max[k] = p[i]!;",
-   "replacement": "if (p[i]! < max[k]!) max[k] = p[i]!;",
+   "original": "    if (x > max0) max0 = x;",
+   "replacement": "    if (x < max0) max0 = x;",
    "equivalent": null
   },
   {
@@ -548,24 +548,24 @@
    "id": "u-69",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "fill(\"3\")",
-   "replacement": "fill(\"4\")",
+   "original": "  const countsText = triangles > 0 ? `${\"3, \".repeat(triangles - 1)}3` : \"\";",
+   "replacement": "  const countsText = triangles > 0 ? `${\"4, \".repeat(triangles - 1)}3` : \"\";",
    "equivalent": null
   },
   {
    "id": "u-70",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "Array.from(mesh.indices).join(\", \")",
-   "replacement": "Array.from(mesh.indices).reverse().join(\", \")",
+   "original": "    `int[] faceVertexIndices = [${mesh.indices.join(\", \")}]`,",
+   "replacement": "    `int[] faceVertexIndices = [${mesh.indices.slice().reverse().join(\", \")}]`,",
    "equivalent": null
   },
   {
    "id": "u-71",
    "file": "src/mesh/usd.ts",
    "test": "test/unit/mesh-usd.test.ts",
-   "original": "vectorList(normals)}`, \"vertex\")",
-   "replacement": "vectorList(normals)}`, \"faceVarying\")",
+   "original": "  if (normals !== undefined) props.push(...withInterpolation(`normal3f[] normals = ${vectorList(normals, floatCache)}`, \"vertex\"));",
+   "replacement": "  if (normals !== undefined) props.push(...withInterpolation(`normal3f[] normals = ${vectorList(normals, floatCache)}`, \"faceVarying\"));",
    "equivalent": null
   },
   {
@@ -947,7 +947,7 @@
   {
    "id": "z-6",
    "file": "src/mesh/zip.ts",
-   "test": "test/unit/mesh-zip.test.ts",
+   "test": "test/unit/fits-png.test.ts",
    "original": "0xedb88320 ^ (c >>> 1)",
    "replacement": "0xedb88321 ^ (c >>> 1)",
    "equivalent": null
@@ -955,7 +955,7 @@
   {
    "id": "z-7",
    "file": "src/mesh/zip.ts",
-   "test": "test/unit/mesh-zip.test.ts",
+   "test": "test/unit/fits-png.test.ts",
    "original": "for (let k = 0; k < 8; k++)",
    "replacement": "for (let k = 0; k < 7; k++)",
    "equivalent": null
@@ -963,7 +963,7 @@
   {
    "id": "z-8",
    "file": "src/mesh/zip.ts",
-   "test": "test/unit/mesh-zip.test.ts",
+   "test": "test/unit/fits-png.test.ts",
    "original": "let crc = 0xffffffff;",
    "replacement": "let crc = 0;",
    "equivalent": null
@@ -971,7 +971,7 @@
   {
    "id": "z-9",
    "file": "src/mesh/zip.ts",
-   "test": "test/unit/mesh-zip.test.ts",
+   "test": "test/unit/fits-png.test.ts",
    "original": "return (crc ^ 0xffffffff) >>> 0;",
    "replacement": "return crc >>> 0;",
    "equivalent": null
@@ -979,9 +979,9 @@
   {
    "id": "z-10",
    "file": "src/mesh/zip.ts",
-   "test": "test/unit/mesh-zip.test.ts",
-   "original": "CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 8)",
-   "replacement": "CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 4)",
+   "test": "test/unit/fits-png.test.ts",
+   "original": "  for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 8);",
+   "replacement": "  for (; i < len; i++) crc = t0[(crc ^ data[i]!) & 0xff]! ^ (crc >>> 4);",
    "equivalent": null
   },
   {
@@ -1084,8 +1084,8 @@
    "id": "z-23",
    "file": "src/mesh/zip.ts",
    "test": "test/unit/mesh-zip.test.ts",
-   "original": "    view.setUint32(at + 16, crcs[n]!, true);\n",
-   "replacement": "    view.setUint32(at + 16, crcs[0]!, true);\n",
+   "original": "    view.setUint32(at + 16, crc, true);",
+   "replacement": "    view.setUint32(at + 16, 0, true);",
    "equivalent": null
   },
   {
@@ -1124,7 +1124,7 @@
    "id": "z-28",
    "file": "src/mesh/zip.ts",
    "test": "test/unit/mesh-zip.test.ts",
-   "original": "  view.setUint16(at + 10, plan.length, true);\n",
+   "original": "  view.setUint16(at + 10, count, true);",
    "replacement": "",
    "equivalent": null
   },
@@ -1132,7 +1132,7 @@
    "id": "z-29",
    "file": "src/mesh/zip.ts",
    "test": "test/unit/mesh-zip.test.ts",
-   "original": "  view.setUint16(at + 8, plan.length, true);\n",
+   "original": "  view.setUint16(at + 8, count, true);",
    "replacement": "",
    "equivalent": null
   },

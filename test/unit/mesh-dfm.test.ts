@@ -5,10 +5,11 @@
 import { describe, expect, test } from "bun:test";
 import { render as renderDfm } from "../../src/mesh/backend-dfm.ts";
 import type { SolidNode } from "../../src/mesh/cad-document.ts";
-import { curvedNotchProfiles, intersectsWallIntervals } from "../../src/mesh/wall-clearance.ts";
+import { curvedNotchProfiles, intersectsWallIntervals, possibleWallIntervals } from "../../src/mesh/wall-clearance.ts";
 import type { WallProjection } from "../../src/mesh/wall-clearance.ts";
 import { findPair } from "../../src/pairs.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
+import { BOX_INDICES, boxVertices } from "../support/mesh-files.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
 
@@ -536,6 +537,15 @@ describe("cad to md (design for manufacture)", () => {
     expect(await wallVerdicts(lip(1.9))).toEqual(["fail", "fail", "fail", "fail"]);
     expect(await wallVerdicts(rib(1.4))).toEqual(["fail", "fail", "fail", "fail"]);
   }, 60000);
+
+  test("opposite faces of a thin box give one wall interval along its short axis", () => {
+    const mesh = { positions: boxVertices([1, 2, 0.5]), triangles: BOX_INDICES };
+    const axes = possibleWallIntervals(mesh, [0, 0, 0], [1, 2, 0.5], 0.8);
+    expect(axes).not.toBeNull();
+    expect(axes).toHaveLength(1);
+    expect(intersectsWallIntervals(axes!, [[0, 0, 0], [1, 2, 0.5]])).toBe(true);
+    expect(intersectsWallIntervals(axes!, [[0, 0, 1], [1, 2, 2]])).toBe(false);
+  });
 
   test("a projected region meets only intervals that overlap or touch it", () => {
     const axes: WallProjection[] = [{ direction: [1, 0, 0], intervals: [{ min: 2, max: 3 }] }];

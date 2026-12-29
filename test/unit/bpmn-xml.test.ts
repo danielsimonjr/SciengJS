@@ -173,6 +173,7 @@ describe("the XML reader reads the constructs of XML", () => {
     expect(xmlAttribute(r, "y")).toBeUndefined();
     expect(xmlAttribute(r, "x", "urn:q")).toBeUndefined();
     expect(xmlAttribute(r, "constructor")).toBe("3");
+    expect(xmlAttribute(root('<a xmlns:xmlnsx="urn:x" xmlnsx:key="value"/>'), "key", "urn:x")).toBe("value");
     expect(xmlAttribute(root("<a/>"), "constructor")).toBeUndefined();
   });
 });

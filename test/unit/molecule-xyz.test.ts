@@ -100,6 +100,11 @@ describe("the shared helpers of the readers", () => {
 });
 
 describe("the XYZ reader", () => {
+  test("Unicode white space separates fields and can surround the atom line", () => {
+    expect(readXyz("1\nTitle\n\ufeffH\u00a00\u20031\u202f2\u3000").atoms).toEqual([{ element: "H", x: 0, y: 1, z: 2 }]);
+    expect(fault(() => readXyz("1\nTitle\nH\u200b0 1 2")).code).toBe("E_INPUT");
+  });
+
   test("water: three atoms, the comment as the title and no warning", () => {
     expect(readXyz(read("water.xyz"))).toEqual({
       type: "xyz",

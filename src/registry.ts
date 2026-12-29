@@ -1,7 +1,7 @@
 import { sourceEntries } from "./interchange/pairs.ts";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { serveBundles, texCoreFiles, type BundleService, type BundleSettings } from "./tex/bundles.ts";
+import type { BundleService, BundleSettings } from "./tex/bundles.ts";
 
 /** One backend: the module that the worker loads for a (type, format) pair. */
 export interface BackendEntry {
@@ -18,16 +18,18 @@ export interface BackendEntry {
    * Opens a service of the parent process for the worker of one render. The worker gets its port as `settings.texBundles`.
    * The parent ends the service when the render is over, whatever its result.
    */
-  serve?: (settings: BundleSettings) => BundleService;
+  serve?: (settings: BundleSettings) => BundleService | Promise<BundleService>;
 }
 
 /** Maps "type:format" to a backend. A key is missing when no backend is built in. */
 export type Registry = Record<string, BackendEntry>;
 
+const MODULE_EXTENSION = extname(fileURLToPath(import.meta.url));
+const MODULE_BASE_URL = new URL("./", import.meta.url).href;
+
 /** The URL of a backend module of this package. The extension follows the build: .ts from src, .js from dist. */
 function backendUrl(name: string): string {
-  const extension = extname(fileURLToPath(import.meta.url));
-  return new URL(`./${name}${extension}`, import.meta.url).href;
+  return `${MODULE_BASE_URL}${name}${MODULE_EXTENSION}`;
 }
 
 /**
@@ -37,11 +39,15 @@ function backendUrl(name: string): string {
  */
 async function texPreload(settings: BundleSettings, source: string | Uint8Array): Promise<ReadonlyMap<string, Uint8Array> | undefined> {
   if (typeof source !== "string") return undefined;
+  const { texCoreFiles } = await import("./tex/bundles.ts");
   return texCoreFiles(settings);
 }
 
 /** The service of the tikz entries: the parent loads each extra bundle once for all workers. */
-const texServe = (settings: BundleSettings): BundleService => serveBundles(settings);
+const texServe = async (settings: BundleSettings): Promise<BundleService> => {
+  const { serveBundles } = await import("./tex/bundles.ts");
+  return serveBundles(settings);
+};
 
 /** The module of the call `check`. The worker calls its export `check`. */
 export const CHECK_MODULE_URL: string = backendUrl("check/backend");

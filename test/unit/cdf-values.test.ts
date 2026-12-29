@@ -58,6 +58,8 @@ describe("readValues: the data types", () => {
       ];
       for (const [type, values] of cases) {
         const out = read(buildCdf(one({ type, records: values.map((value) => [value]) }, { encoding })).bytes);
+        const column = one({ type, dims: [2, 2], records: [[values[0]!, values[2]!, values[1]!, 0]] }, { encoding, majority: "column" });
+        expect(numbers(column)).toEqual([...out.values.numbers, 0]);
         expect([type, ...out.values.numbers]).toEqual([type, ...values.map((value) => (type === CDF_REAL4 ? Math.fround(value) : value))]);
         expect([out.warnings, out.values.records, out.values.perRecord, out.values.missing, out.values.exact, out.values.pico]).toEqual([[], 3, 1, 0, undefined, undefined]);
       }

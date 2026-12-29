@@ -1,5 +1,8 @@
 import { RenderError } from "../errors.ts";
+import { MAX_FRAMES } from "../option-limits.ts";
 import { STRUCTURE_VERSION, type DicomStructure } from "../structure/types.ts";
+
+export { MAX_FRAMES } from "../option-limits.ts";
 
 /** Transfer syntaxes of Part 10 images that the reader accepts. */
 const SYNTAX = ["1.2.840.10008.1.2", "1.2.840.10008.1.2.1", "1.2.840.10008.1.2.2", "1.2.840.10008.1.2.5"] as const;
@@ -10,8 +13,6 @@ const ITEM_END = 0xfffee00d;
 const SEQUENCE_END = 0xfffee0dd;
 const UNDEFINED = 0xffffffff;
 const PIXELS = 0x7fe00010;
-/** The frame limit applies to native and compressed data. */
-export const MAX_FRAMES = 10000;
 
 /** The tag numbers and value representations needed for the preview. */
 const VR = new Map<number, string>([

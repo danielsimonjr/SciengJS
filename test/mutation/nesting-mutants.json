@@ -36,32 +36,32 @@
       "id": "ne-5",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "OPENERS.includes(word)) depth += 1;",
-      "replacement": "OPENERS.includes(word)) depth += 0;",
+      "original": "if (wordLen === 5 && source.startsWith(\"\\\\left\", i)) {\n          depth += 1;",
+      "replacement": "if (wordLen === 5 && source.startsWith(\"\\\\left\", i)) {\n          depth += 0;",
       "equivalent": null
     },
     {
       "id": "ne-6",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "CLOSERS.includes(word)) depth -= 1;",
-      "replacement": "CLOSERS.includes(word)) depth -= 0;",
+      "original": "} else if (wordLen === 6 && source.startsWith(\"\\\\right\", i)) {\n          depth -= 1;",
+      "replacement": "} else if (wordLen === 6 && source.startsWith(\"\\\\right\", i)) {\n          depth -= 0;",
       "equivalent": null
     },
     {
       "id": "ne-7",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "      step = word === undefined ? 2 : word.length;",
-      "replacement": "      step = word === undefined ? 1 : word.length;",
+      "original": "step = 2;",
+      "replacement": "step = 1;",
       "equivalent": null
     },
     {
       "id": "ne-8",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "      if ((word === \"\\\\begin\" || word === \"\\\\end\") && source[i + step] === \"{\") {",
-      "replacement": "      if (false) {",
+      "original": "// The name of an environment, as in \\begin{matrix}, is part of the command and adds no level.\n          if (source.charCodeAt(i + step) === 123 /* { */) {",
+      "replacement": "// The name of an environment, as in \\begin{matrix}, is part of the command and adds no level.\n          if (false /* { */) {",
       "equivalent": null
     },
     {
@@ -76,8 +76,8 @@
       "id": "ne-10",
       "file": "src/math/tex.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "  checkTexNesting(source, options.maxChemChars);\n  const tex = stripRequires(source);\n  const adaptor = sharedAdaptor();",
-      "replacement": "  const tex = stripRequires(source);\n  const adaptor = sharedAdaptor();",
+      "original": "export async function mathToSvg(source: string, options: MathOptions): Promise<string> {\n  checkTexNesting(source, options.maxChemChars);",
+      "replacement": "export async function mathToSvg(source: string, options: MathOptions): Promise<string> {\n  ",
       "equivalent": null
     },
     {
@@ -132,8 +132,8 @@
       "id": "ne-17",
       "file": "src/html/convert.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "      if (n > 0) {\n        open.set(name, n - 1);",
-      "replacement": "      if (true) {\n        open.set(name, n - 1);",
+      "original": "if (n > 0) {",
+      "replacement": "if (true) {",
       "equivalent": null
     },
     {
@@ -148,24 +148,24 @@
       "id": "ne-19",
       "file": "src/html/convert.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "    if (NO_LEVEL.has(name) || html[gt - 1] === \"/\") continue;",
-      "replacement": "    if (html[gt - 1] === \"/\") continue;",
+      "original": "if (NO_LEVEL.has(name) || html.charCodeAt(gt - 1) === 47) continue;",
+      "replacement": "if (html.charCodeAt(gt - 1) === 47) continue;",
       "equivalent": null
     },
     {
       "id": "ne-20",
       "file": "src/html/convert.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "    if (NO_LEVEL.has(name) || html[gt - 1] === \"/\") continue;",
-      "replacement": "    if (NO_LEVEL.has(name)) continue;",
+      "original": "if (NO_LEVEL.has(name) || html.charCodeAt(gt - 1) === 47) continue;",
+      "replacement": "if (NO_LEVEL.has(name)) continue;",
       "equivalent": null
     },
     {
       "id": "ne-21",
       "file": "src/html/convert.ts",
       "test": "test/unit/nesting.test.ts",
-      "original": "    if (html.startsWith(\"!--\", lt + 1)) {",
-      "replacement": "    if (false) {",
+      "original": "if (c1 === 33 && lt + 3 < len && html.charCodeAt(lt + 2) === 45 && html.charCodeAt(lt + 3) === 45) {",
+      "replacement": "if (false && lt + 3 < len && html.charCodeAt(lt + 2) === 45 && html.charCodeAt(lt + 3) === 45) {",
       "equivalent": null
     },
     {

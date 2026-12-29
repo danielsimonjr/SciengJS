@@ -1,11 +1,13 @@
 {
-  "needs": ["tex-bundles"],
+  "needs": [
+    "tex-bundles"
+  ],
   "mutants": [
     {
       "id": "sf-1",
       "file": "src/svg/safe.ts",
       "test": "test/unit/tex-svg-sanitize.test.ts",
-      "original": "if (name === \"attributeName\") return ANIMATED_ATTRIBUTES.has(value) ? \"keep\" : \"element\";",
+      "original": "if (name === \"attributeName\") return ANIMATED_ATTRIBUTES.has(attrValue(svg, attr)) ? \"keep\" : \"element\";",
       "replacement": "",
       "equivalent": null
     },

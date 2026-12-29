@@ -64,3 +64,8 @@ test("external resource removals still use the source order and their own line n
     'line 3: stylesheet attribute "y.css" removed; the graph stage links no external style sheet',
   ]);
 });
+
+test("a joined name keeps the continuation and the literal suffix", async () => {
+  const source = 'digraph Test { a ["\\\n_hidden" + "suffix"=foo] }';
+  expect((await dotToGraph(source)).warnings).toEqual([warning("_hiddensuffix", 1)]);
+});

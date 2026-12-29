@@ -28,8 +28,8 @@
       "id": "las-3",
       "file": "src/mesh/las.ts",
       "test": "test/unit/las.test.ts",
-      "original": "d.getInt32(p + 4 * j",
-      "replacement": "d.getUint32(p + 4 * j",
+      "original": "    const classMask = h.pointFormat < 6 ? 31 : 255;\n    for (let i = 0; i < count; i++) {\n      const px = d.getInt32(p, true) * sx + ox;",
+      "replacement": "    const classMask = h.pointFormat < 6 ? 31 : 255;\n    for (let i = 0; i < count; i++) {\n      const px = d.getUint32(p, true) * sx + ox;",
       "equivalent": null
     },
     {
@@ -44,24 +44,24 @@
       "id": "las-5",
       "file": "src/mesh/las.ts",
       "test": "test/unit/las.test.ts",
-      "original": "i * stride * h.pointSize",
-      "replacement": "i * h.pointSize",
+      "original": "  const step = stride * h.pointSize;",
+      "replacement": "  const step = h.pointSize;",
       "equivalent": null
     },
     {
       "id": "las-6",
       "file": "src/mesh/las.ts",
       "test": "test/unit/las.test.ts",
-      "original": "h.pointFormat < 6",
-      "replacement": "h.pointFormat > 6",
+      "original": "    const classOff = h.pointFormat < 6 ? 15 : 16;",
+      "replacement": "    const classOff = h.pointFormat > 6 ? 15 : 16;",
       "equivalent": null
     },
     {
       "id": "las-7",
       "file": "src/mesh/las.ts",
       "test": "test/unit/las.test.ts",
-      "original": " / 65535",
-      "replacement": " / 65536",
+      "original": "      colors[k + 1] = d.getUint16(p + rgb + 2, true) / 65535;",
+      "replacement": "      colors[k + 1] = d.getUint16(p + rgb + 2, true) / 65536;",
       "equivalent": null
     },
     {

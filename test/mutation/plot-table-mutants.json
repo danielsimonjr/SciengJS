@@ -140,16 +140,16 @@
       "id": "tb-18",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "if (i - start > MAX_FIELD_CHARS) {",
-      "replacement": "if (i - start >= MAX_FIELD_CHARS) {",
+      "original": "i += 1;\n          if (i - start > MAX_FIELD_CHARS) {",
+      "replacement": "i += 1;\n          if (i - start >= MAX_FIELD_CHARS) {",
       "equivalent": null
     },
     {
       "id": "tb-19",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "if (i - start > MAX_FIELD_CHARS) {",
-      "replacement": "if (false) {",
+      "original": "i += 1;\n          if (i - start > MAX_FIELD_CHARS) {",
+      "replacement": "i += 1;\n          if (false) {",
       "equivalent": null
     },
     {
@@ -188,64 +188,64 @@
       "id": "tb-24",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
-      "replacement": "const NUMBER_PATTERN = /[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "original": "if (first === 45) {",
+      "replacement": "if (first === 45 || first === 61) {",
       "equivalent": null
     },
     {
       "id": "tb-25",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
-      "replacement": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?/;",
+      "original": "if (i === end) {",
+      "replacement": "if (i === end || text[i] === \",\") {",
       "equivalent": null
     },
     {
       "id": "tb-26",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
-      "replacement": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*)([eE][+-]?\\d+)?$/;",
+      "original": "if (i < end && text.charCodeAt(i) === 46) {",
+      "replacement": "if (intDigits > 0 && i < end && text.charCodeAt(i) === 46) {",
       "equivalent": null
     },
     {
       "id": "tb-27",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
-      "replacement": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d*)([eE][+-]?\\d+)?$/;",
-      "equivalent": "The new pattern also accepts a point with no digit, such as \".\" or \"+.e5\". Number() reads each such text as NaN, and the finite check then gives undefined, as before."
+      "original": "if (intDigits === 0 && fracDigits === 0) return undefined;",
+      "replacement": "if (intDigits === 0 && fracDigits === 0) return Number.isFinite(Number(text.slice(start, end))) && text[start] === \".\" ? Number(text.slice(start, end)) : undefined;",
+      "equivalent": "Both digit counts are nonnegative. Their sum is zero exactly when both counts are zero."
     },
     {
       "id": "tb-28",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "const NUMBER_PATTERN = /^[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
-      "replacement": "const NUMBER_PATTERN = /^-?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?$/;",
+      "original": "} else if (first === 43) {",
+      "replacement": "} else if (false) {",
       "equivalent": null
     },
     {
       "id": "tb-29",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "if (!NUMBER_PATTERN.test(body)) return undefined;",
-      "replacement": "if (false) return undefined;",
+      "original": "if (e !== 101 && e !== 69) return undefined;",
+      "replacement": "if (e !== 101 && e !== 69) return Number(text.slice(start, end));",
       "equivalent": null
     },
     {
       "id": "tb-30",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "return Number.isFinite(value) ? value : undefined;",
-      "replacement": "return value;",
+      "original": "const value = Number(text.slice(start, end));\n  return Number.isFinite(value) ? value : undefined;",
+      "replacement": "const value = Number(text.slice(start, end));\n  return value;",
       "equivalent": null
     },
     {
       "id": "tb-31",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "while (end > start && (cell[end - 1] === \" \" || cell[end - 1] === \"\\t\")) end -= 1;",
-      "replacement": "while (end > start && cell[end - 1] === \" \") end -= 1;",
+      "original": "if (c === 32 || c === 9) end -= 1;",
+      "replacement": "if (c === 32) end -= 1;",
       "equivalent": null
     },
     {
@@ -524,16 +524,16 @@
       "id": "tb-66",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "if (rows > MAX_TABLE_ROWS) throw limitError",
-      "replacement": "if (rows >= MAX_TABLE_ROWS) throw limitError",
+      "original": "if (rows > MAX_TABLE_ROWS) throw limitError(`the table has more than ${MAX_TABLE_ROWS} data records (line ${recordLine})`, recordLine);",
+      "replacement": "if (rows >= MAX_TABLE_ROWS) throw limitError(`the table has more than ${MAX_TABLE_ROWS} data records (line ${recordLine})`, recordLine);",
       "equivalent": null
     },
     {
       "id": "tb-67",
       "file": "src/plot/table.ts",
       "test": "test/unit/plot-table.test.ts",
-      "original": "if (rows > MAX_TABLE_ROWS) throw limitError",
-      "replacement": "if (false) throw limitError",
+      "original": "if (rows > MAX_TABLE_ROWS) throw limitError(`the table has more than ${MAX_TABLE_ROWS} data records (line ${recordLine})`, recordLine);",
+      "replacement": "if (false) throw limitError(`the table has more than ${MAX_TABLE_ROWS} data records (line ${recordLine})`, recordLine);",
       "equivalent": null
     },
     {

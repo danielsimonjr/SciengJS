@@ -6,13 +6,13 @@
 
 ## Summary
 
-- **Files with no in-repo importer**: 15
-- **Dormant files**: 19
-  - **Orphaned (reachable from nothing)**: 19
+- **Files with no in-repo importer**: 16
+- **Dormant files**: 20
+  - **Orphaned (reachable from nothing)**: 20
   - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 142
-  - **Unreferenced anywhere**: 9
-  - **Referenced in their own module**: 133
+- **Potentially unused exports**: 139
+  - **Unreferenced anywhere**: 14
+  - **Referenced in their own module**: 125
   - **Not classified**: 0
 
 ## Caveats
@@ -27,6 +27,7 @@
 
 Source files that no root and no test reaches. Verify each one before you delete it.
 
+- `assembly/index.ts`
 - `trials/t1-graph/compare-layout.mjs`
 - `trials/t1-graph/make-sources.mjs`
 - `trials/t1-graph/measure.mjs`
@@ -57,6 +58,7 @@ _None._
 
 No file of this repository imports these files. Do not use the list as a deletion list.
 
+- `assembly/index.ts`
 - `src/mesh/occt-import-js.d.ts`
 - `trials/t1-graph/compare-layout.mjs`
 - `trials/t1-graph/make-sources.mjs`
@@ -77,6 +79,7 @@ No file of this repository imports these files. Do not use the list as a deletio
 
 No other file imports these names, and their own module does not use them.
 
+- `assembly/index.ts`: `encodeStlFacets`, `ensureScratch`, `getScratchBase`, `meshBoundsAndFinite`, `stretchGreyPixels`
 - `src/check/backend.ts`: `check`
 - `src/dicom/backend.ts`: `render`
 - `src/interchange/backend.ts`: `render`
@@ -89,6 +92,11 @@ No other file imports these names, and their own module does not use them.
 
 ### Notes
 
+- `assembly/index.ts` `encodeStlFacets`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'encodeStlFacets' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `assembly/index.ts` `ensureScratch`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ensureScratch' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `assembly/index.ts` `getScratchBase`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getScratchBase' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `assembly/index.ts` `meshBoundsAndFinite`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'meshBoundsAndFinite' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `assembly/index.ts` `stretchGreyPixels`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'stretchGreyPixels' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/check/backend.ts` `check`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/check/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'check' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/dicom/backend.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/dicom/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
 - `src/interchange/backend.ts` `render`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/interchange/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'render' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
@@ -108,12 +116,9 @@ No other file imports these names, but their own module uses them.
 - `src/bpmn/di.ts`: `DC_NAMESPACE`, `DI_NAMESPACE`, `DiagramInput`
 - `src/browser/element.ts`: `ElementCheck`, `ElementClip`
 - `src/browser/input.ts`: `ImageOptions`, `PngOptions`
-- `src/browser/launcher.ts`: `BrowserLauncher`, `LaunchRequest`, `RecordCheck`, `spawnHere`
 - `src/browser/page.ts`: `scriptData`
 - `src/browser/processes.ts`: `ProcStat`
-- `src/browser/profile.ts`: `UnreadableRecord`
 - `src/cdf/compression.ts`: `MAX_EXPANDED_BYTES`
-- `src/check/stages.ts`: `CheckLimits`
 - `src/chem/draw.ts`: `ChemCanvas`
 - `src/chem/sdf-draw.ts`: `SdfGridCell`
 - `src/cmmn/backend-pdf.ts`: `render`
@@ -180,14 +185,12 @@ No other file imports these names, but their own module uses them.
 - `src/structure/types.ts`: `PlotRecord`
 - `src/structure/write.ts`: `StructureOutput`
 - `src/sysml/backend-pdf.ts`: `render`
-- `src/tex/bundles.ts`: `BundleFiles`
 - `src/tex/fontmap.ts`: `MapEntry`
 - `src/tex/stage.ts`: `LoadedCore`
 - `src/vcd/backend-png.ts`: `render`
 - `src/wavedrom/backend-png.ts`: `render`
 - `src/wavedrom/overlay.ts`: `Point`
 - `src/worker/heap-flags.ts`: `StartedWorker`
-- `src/worker/run.ts`: `WorkerExit`
 - `src/worker/thrown.ts`: `MAX_THROWN_TEXT`
 - `trials/t7-universal-fit/core.ts`: `CheckResult`, `DOC_FIELDS`, `DTYPES`, `KindDef`, `Loss`, `NODE_FIELDS`, `OpaqueField`, `Point`, `Position`, `Scalar`, `VType`
 

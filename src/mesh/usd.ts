@@ -49,16 +49,33 @@ export function usdUpAxis(value: unknown, format: string): "Y" | "Z" {
   throw new RenderError("E_INPUT", `${format} upAxis must be Y or Z`);
 }
 
+const TEXT_ENCODER = new TextEncoder();
+
 /**
  * The text of a single-precision number: the shortest decimal text that gives the same single-precision number. The
  * value is a single-precision number already. Nine significant digits always give the same number.
  */
 export function floatText(value: number): string {
-  for (let digits = 6; digits < 9; digits++) {
-    const text = String(Number(value.toPrecision(digits)));
-    if (Math.fround(Number(text)) === value) return text;
-  }
+  if (value === 0) return "0";
+  if (Number.isInteger(value) && value >= -999999 && value <= 999999) return String(value);
+  const n6 = Number(value.toPrecision(6));
+  if (Math.fround(n6) === value) return String(n6);
+  const n7 = Number(value.toPrecision(7));
+  if (Math.fround(n7) === value) return String(n7);
+  const n8 = Number(value.toPrecision(8));
+  if (Math.fround(n8) === value) return String(n8);
   return String(Number(value.toPrecision(9)));
+}
+
+/** Formats a single-precision value using a bounded per-call cache for repeated coordinates and normals. */
+function cachedFloatText(value: number, cache: Map<number, string>): string {
+  if (value === 0) return "0";
+  if (Number.isInteger(value) && value >= -999999 && value <= 999999) return String(value);
+  let text = cache.get(value);
+  if (text !== undefined) return text;
+  text = floatText(value);
+  if (cache.size < 8192) cache.set(value, text);
+  return text;
 }
 
 /**
@@ -140,10 +157,13 @@ function pushPrim(out: string[], prim: Prim, indent: string): void {
 const withInterpolation = (attribute: string, interpolation: string): string[] => [`${attribute} (`, `    interpolation = "${interpolation}"`, ")"];
 
 /** The text of a list of vectors of three single-precision numbers: `[(x, y, z), ...]`. */
-function vectorList(values: ArrayLike<number>): string {
-  const items: string[] = [];
-  for (let i = 0; i + 2 < values.length; i += 3) {
-    items.push(`(${floatText(values[i]!)}, ${floatText(values[i + 1]!)}, ${floatText(values[i + 2]!)})`);
+function vectorList(values: ArrayLike<number>, cache?: Map<number, string>): string {
+  const count = Math.floor(values.length / 3);
+  const items = new Array<string>(count);
+  const c = cache ?? new Map<number, string>();
+  for (let k = 0; k < count; k++) {
+    const i = k * 3;
+    items[k] = `(${cachedFloatText(values[i]!, c)}, ${cachedFloatText(values[i + 1]!, c)}, ${cachedFloatText(values[i + 2]!, c)})`;
   }
   return `[${items.join(", ")}]`;
 }
@@ -210,28 +230,33 @@ function checkMesh(format: string, mesh: CadMesh, normals: Float32Array | undefi
 }
 
 /** The `Xform` prim of one mesh, with its `Mesh` prim. The function adds the materials of the mesh to the materials of the stage. */
-function solidPrim(mesh: CadMesh, identifier: string, materials: Materials, format: string): Prim {
+function solidPrim(mesh: CadMesh, identifier: string, materials: Materials, format: string, floatCache: Map<number, string>): Prim {
   const normals = mesh.normals !== undefined && mesh.normals.length === mesh.positions.length ? mesh.normals : undefined;
   checkMesh(format, mesh, normals);
   const p = mesh.positions;
-  const min = [Infinity, Infinity, Infinity];
-  const max = [-Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < p.length; i++) {
-    const k = i % 3;
-    if (p[i]! < min[k]!) min[k] = p[i]!;
-    if (p[i]! > max[k]!) max[k] = p[i]!;
+  let min0 = Infinity, min1 = Infinity, min2 = Infinity;
+  let max0 = -Infinity, max1 = -Infinity, max2 = -Infinity;
+  for (let i = 0, len = p.length; i < len; i += 3) {
+    const x = p[i]!, y = p[i + 1]!, z = p[i + 2]!;
+    if (x < min0) min0 = x;
+    if (x > max0) max0 = x;
+    if (y < min1) min1 = y;
+    if (y > max1) max1 = y;
+    if (z < min2) min2 = z;
+    if (z > max2) max2 = z;
   }
   const triangles = mesh.indices.length / 3;
   const groups = triangleGroups(mesh).map((group) => ({ group, material: materialOf(materials, format, mesh.name, group) }));
   const single = groups.length === 1;
+  const countsText = triangles > 0 ? `${"3, ".repeat(triangles - 1)}3` : "";
   const props = [
-    `float3[] extent = ${vectorList([...min, ...max])}`,
-    `int[] faceVertexCounts = [${new Array<string>(triangles).fill("3").join(", ")}]`,
-    `int[] faceVertexIndices = [${Array.from(mesh.indices).join(", ")}]`,
+    `float3[] extent = ${vectorList([min0, min1, min2, max0, max1, max2], floatCache)}`,
+    `int[] faceVertexCounts = [${countsText}]`,
+    `int[] faceVertexIndices = [${mesh.indices.join(", ")}]`,
   ];
   if (single) props.push(`rel material:binding = </${ROOT}/${LOOKS}/${groups[0]!.material}>`);
-  if (normals !== undefined) props.push(...withInterpolation(`normal3f[] normals = ${vectorList(normals)}`, "vertex"));
-  props.push(`point3f[] points = ${vectorList(p)}`);
+  if (normals !== undefined) props.push(...withInterpolation(`normal3f[] normals = ${vectorList(normals, floatCache)}`, "vertex"));
+  props.push(`point3f[] points = ${vectorList(p, floatCache)}`);
   if (single) {
     props.push(...withInterpolation(`color3f[] primvars:displayColor = [${colourText(groups[0]!.group.colour ?? DEFAULT_COLOUR)}]`, "constant"));
   } else {
@@ -278,9 +303,10 @@ function usdaText(meshes: CadMesh[], options: UsdOptions): string {
   const usedSolids = new Set<string>([LOOKS]);
   const solidSuffixes = new Map<string, number>();
   const solids: Prim[] = [];
+  const floatCache = new Map<number, string>();
   for (const mesh of meshes) {
     if (mesh.indices.length < 3) continue;
-    solids.push(solidPrim(mesh, uniqueIdentifier(mesh.name, usedSolids, solidSuffixes), materials, format));
+    solids.push(solidPrim(mesh, uniqueIdentifier(mesh.name, usedSolids, solidSuffixes), materials, format, floatCache));
   }
   if (solids.length === 0) throw new RenderError("E_INPUT", "the meshes hold no triangles");
   const yUp = usdUpAxis(options.upAxis, format) === "Y";
@@ -325,7 +351,7 @@ export function usdzByteLength(meshes: CadMesh[]): number {
  * a metersPerUnit that is not a finite number larger than 0.
  */
 export function writeUsda(meshes: CadMesh[], options: UsdOptions = {}): Uint8Array {
-  return new TextEncoder().encode(usdaText(meshes, options));
+  return TEXT_ENCODER.encode(usdaText(meshes, options));
 }
 
 /**

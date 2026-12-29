@@ -2,6 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import { crc32 as zlibCrc32 } from "node:zlib";
 import { crc32, writeGreyPng } from "../../src/fits/png.ts";
+import { crc32Fallback } from "../../src/mesh/zip.ts";
 import { ascii } from "../support/fits-files.ts";
 import { decodeGreyPng } from "../support/fits-png.ts";
 import { rejection } from "../support/rejections.ts";
@@ -19,6 +20,11 @@ describe("crc32", () => {
   test("it agrees with the CRC-32 of node:zlib on each byte value", () => {
     const all = Uint8Array.from({ length: 1024 }, (_, i) => (i * 7) & 0xff);
     expect(crc32(all)).toBe(zlibCrc32(all));
+    // The portable path handles the final zero to three bytes separately.
+    for (let n = 0; n <= all.length; n++) {
+      const part = all.subarray(0, n);
+      expect(crc32Fallback(part)).toBe(zlibCrc32(part));
+    }
     for (let b = 0; b < 256; b++) expect(crc32(new Uint8Array([b, 255 - b]))).toBe(zlibCrc32(new Uint8Array([b, 255 - b])));
   });
 });

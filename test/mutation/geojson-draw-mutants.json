@@ -212,152 +212,152 @@
       "id": "gd-27",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    bad.set(name, (bad.get(name) ?? 0) + 1);",
-      "replacement": "    bad.set(name, (bad.get(name) ?? 0) + 2);",
+      "original": "    else bad.set(\"stroke\", (bad.get(\"stroke\") ?? 0) + 1);",
+      "replacement": "    else bad.set(\"stroke\", (bad.get(\"stroke\") ?? 0) + 2);",
       "equivalent": null
     },
     {
       "id": "gd-28",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    bad.set(name, (bad.get(name) ?? 0) + 1);",
-      "replacement": "    bad.set(name, (bad.get(name) ?? 1) + 1);",
+      "original": "    else bad.set(\"stroke\", (bad.get(\"stroke\") ?? 0) + 1);",
+      "replacement": "    else bad.set(\"stroke\", (bad.get(\"stroke\") ?? 1) + 1);",
       "equivalent": null
     },
     {
       "id": "gd-29",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"string\" && COLOR.test(value)) return value;",
-      "replacement": "    if (typeof value === \"string\") return value;",
+      "original": "    if (typeof rawStroke === \"string\" && COLOR.test(rawStroke)) stroke = rawStroke;",
+      "replacement": "    if (typeof rawStroke === \"string\") stroke = rawStroke;",
       "equivalent": null
     },
     {
       "id": "gd-30",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"string\" && COLOR.test(value)) return value;",
-      "replacement": "    if (COLOR.test(value as string)) return value as string;",
+      "original": "    if (typeof rawStroke === \"string\" && COLOR.test(rawStroke)) stroke = rawStroke;",
+      "replacement": "    if (COLOR.test(rawStroke as string)) stroke = rawStroke as string;",
       "equivalent": null
     },
     {
       "id": "gd-31",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"string\" && COLOR.test(value)) return value;\n    fail(name);",
-      "replacement": "    if (typeof value === \"string\" && COLOR.test(value)) return value;",
+      "original": "    else bad.set(\"stroke\", (bad.get(\"stroke\") ?? 0) + 1);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "gd-32",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
-      "replacement": "    if (typeof value === \"number\" && value > 0 && value <= most) return value;",
+      "original": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 20) strokeWidth = rawWidth;",
+      "replacement": "    if (typeof rawWidth === \"number\" && rawWidth > 0 && rawWidth <= 20) strokeWidth = rawWidth;",
       "equivalent": null
     },
     {
       "id": "gd-33",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
-      "replacement": "    if (typeof value === \"number\" && value >= 0 && value < most) return value;",
+      "original": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 20) strokeWidth = rawWidth;",
+      "replacement": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth < 20) strokeWidth = rawWidth;",
       "equivalent": null
     },
     {
       "id": "gd-34",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
-      "replacement": "    if (typeof value === \"number\" && value >= 0) return value;",
+      "original": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 20) strokeWidth = rawWidth;",
+      "replacement": "    if (typeof rawWidth === \"number\" && rawWidth >= 0) strokeWidth = rawWidth;",
       "equivalent": null
     },
     {
       "id": "gd-35",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
-      "replacement": "    if (typeof value === \"number\" && value <= most) return value;",
+      "original": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 20) strokeWidth = rawWidth;",
+      "replacement": "    if (typeof rawWidth === \"number\" && rawWidth <= 20) strokeWidth = rawWidth;",
       "equivalent": null
     },
     {
       "id": "gd-36",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
-      "replacement": "    if ((value as number) >= 0 && (value as number) <= most) return value as number;",
+      "original": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 20) strokeWidth = rawWidth;",
+      "replacement": "    if ((rawWidth as number) >= 0 && (rawWidth as number) <= 20) strokeWidth = rawWidth as number;",
       "equivalent": null
     },
     {
       "id": "gd-37",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;\n    fail(name);",
-      "replacement": "    if (typeof value === \"number\" && value >= 0 && value <= most) return value;",
+      "original": "    else bad.set(\"stroke-width\", (bad.get(\"stroke-width\") ?? 0) + 1);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "gd-38",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    stroke: color(\"stroke\", \"#555555\"),",
-      "replacement": "    stroke: color(\"stroke\", \"#555556\"),",
+      "original": "  let stroke = \"#555555\";",
+      "replacement": "  let stroke = \"#555556\";",
       "equivalent": null
     },
     {
       "id": "gd-39",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    strokeWidth: number(\"stroke-width\", 20, 2),",
-      "replacement": "    strokeWidth: number(\"stroke-width\", 21, 2),",
+      "original": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 20) strokeWidth = rawWidth;",
+      "replacement": "    if (typeof rawWidth === \"number\" && rawWidth >= 0 && rawWidth <= 21) strokeWidth = rawWidth;",
       "equivalent": null
     },
     {
       "id": "gd-40",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    strokeWidth: number(\"stroke-width\", 20, 2),",
-      "replacement": "    strokeWidth: number(\"stroke-width\", 20, 3),",
+      "original": "  let strokeWidth = 2;",
+      "replacement": "  let strokeWidth = 3;",
       "equivalent": null
     },
     {
       "id": "gd-41",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    strokeOpacity: number(\"stroke-opacity\", 1, 1),",
-      "replacement": "    strokeOpacity: number(\"stroke-opacity\", 2, 1),",
+      "original": "    if (typeof rawStrokeOpacity === \"number\" && rawStrokeOpacity >= 0 && rawStrokeOpacity <= 1) strokeOpacity = rawStrokeOpacity;",
+      "replacement": "    if (typeof rawStrokeOpacity === \"number\" && rawStrokeOpacity >= 0 && rawStrokeOpacity <= 2) strokeOpacity = rawStrokeOpacity;",
       "equivalent": null
     },
     {
       "id": "gd-42",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    fill: color(\"fill\", \"#555555\"),",
-      "replacement": "    fill: color(\"stroke\", \"#555555\"),",
+      "original": "  const rawFill = properties.fill;",
+      "replacement": "  const rawFill = properties.stroke;",
       "equivalent": null
     },
     {
       "id": "gd-43",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    fillOpacity: number(\"fill-opacity\", 1, 0.6),",
-      "replacement": "    fillOpacity: number(\"fill-opacity\", 2, 0.6),",
+      "original": "    if (typeof rawFillOpacity === \"number\" && rawFillOpacity >= 0 && rawFillOpacity <= 1) fillOpacity = rawFillOpacity;",
+      "replacement": "    if (typeof rawFillOpacity === \"number\" && rawFillOpacity >= 0 && rawFillOpacity <= 2) fillOpacity = rawFillOpacity;",
       "equivalent": null
     },
     {
       "id": "gd-44",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    fillOpacity: number(\"fill-opacity\", 1, 0.6),",
-      "replacement": "    fillOpacity: number(\"fill-opacity\", 1, 0.7),",
+      "original": "  let fillOpacity = 0.6;",
+      "replacement": "  let fillOpacity = 0.7;",
       "equivalent": null
     },
     {
       "id": "gd-45",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    markerColor: color(\"marker-color\", \"#7e7e7e\"),",
-      "replacement": "    markerColor: color(\"marker-color\", \"#7e7e7f\"),",
+      "original": "  let markerColor = \"#7e7e7e\";",
+      "replacement": "  let markerColor = \"#7e7e7f\";",
       "equivalent": null
     },
     {
@@ -428,15 +428,15 @@
       "id": "gd-54",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "  return String(Math.round(value * 100) / 100);",
-      "replacement": "  return String(Math.round(value * 10) / 10);",
+      "original": "  const rounded = Math.round(value * 100);\n  if (rounded === 0) return \"0\";",
+      "replacement": "  const rounded = Math.round(value * 10) * 10;\n  if (rounded === 0) return \"0\";",
       "equivalent": null
     },
     {
       "id": "gd-55",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "  return String(Math.round(value * 100) / 100);",
+      "original": "  const rounded = Math.round(value * 100);\n  if (rounded === 0) return \"0\";\n  if (rounded > -2_000_000_000 && rounded < 2_000_000_000) {\n    const neg = rounded < 0;\n    const abs = neg ? -rounded : rounded;\n    const frac = abs % 100;\n    const whole = (abs - frac) / 100;\n    if (frac === 0) return (neg ? \"-\" : \"\") + whole;\n    if (frac % 10 === 0) return (neg ? \"-\" : \"\") + whole + \".\" + frac / 10;\n    return (neg ? \"-\" : \"\") + whole + (frac < 10 ? \".0\" : \".\") + frac;\n  }\n  return String(rounded / 100);",
       "replacement": "  return String(value);",
       "equivalent": null
     },
@@ -452,40 +452,40 @@
       "id": "gd-57",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    out[index] = fit.x(flat[index] as number);",
-      "replacement": "    out[index] = fit.y(flat[index] as number);",
+      "original": "  const lon0 = flat[0]!;",
+      "replacement": "  const lon0 = flat[1]!;",
       "equivalent": null
     },
     {
       "id": "gd-58",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    out[index + 1] = fit.y(flat[index + 1] as number);",
-      "replacement": "    out[index + 1] = fit.x(flat[index + 1] as number);",
+      "original": "  const lat0 = flat[1]!;",
+      "replacement": "  const lat0 = flat[0]!;",
       "equivalent": null
     },
     {
       "id": "gd-59",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    out += `${index > 2 ? \" \" : \"\"}${fmt(",
-      "replacement": "    out += `${index > 0 ? \" \" : \"\"}${fmt(",
+      "original": "        if (index > 2) buf[pos++] = 32;\n        pos = writeFmt(buf, pos, left + (flat[index]! * cosLat - x0) * scale);",
+      "replacement": "        if (index > 0) buf[pos++] = 32;\n        pos = writeFmt(buf, pos, left + (flat[index]! * cosLat - x0) * scale);",
       "equivalent": null
     },
     {
       "id": "gd-60",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "    out += `${index > 2 ? \" \" : \"\"}${fmt(",
-      "replacement": "    out += `${index > 4 ? \" \" : \"\"}${fmt(",
+      "original": "        if (index > 2) buf[pos++] = 32;\n        pos = writeFmt(buf, pos, left + (flat[index]! * cosLat - x0) * scale);",
+      "replacement": "        if (index > 4) buf[pos++] = 32;\n        pos = writeFmt(buf, pos, left + (flat[index]! * cosLat - x0) * scale);",
       "equivalent": null
     },
     {
       "id": "gd-61",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "  for (let index = 2; index < pixels.length; index += 2) {",
-      "replacement": "  for (let index = 4; index < pixels.length; index += 2) {",
+      "original": "      for (let index = 2; index < len; index += 2) {\n        if (index > 2) buf[pos++] = 32;\n        pos = writeFmt(buf, pos, left + (flat[index]! * cosLat - x0) * scale);",
+      "replacement": "      for (let index = 4; index < len; index += 2) {\n        if (index > 2) buf[pos++] = 32;\n        pos = writeFmt(buf, pos, left + (flat[index]! * cosLat - x0) * scale);",
       "equivalent": null
     },
     {
@@ -524,8 +524,8 @@
       "id": "gd-66",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "        labels.push(text(x, y - LINE_LABEL_RISE, \"middle\", LABEL_SIZE, INK, label));",
-      "replacement": "        labels.push(text(x, y + LINE_LABEL_RISE, \"middle\", LABEL_SIZE, INK, label));",
+      "original": "        labels.push(text(x, y - LINE_LABEL_RISE, \"middle\", LABEL_SIZE, INK, label!));",
+      "replacement": "        labels.push(text(x, y + LINE_LABEL_RISE, \"middle\", LABEL_SIZE, INK, label!));",
       "equivalent": null
     },
     {
@@ -540,16 +540,16 @@
       "id": "gd-68",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "      const d = rings.map((ring) => `${pathData(ring)}Z`).join(\"\");",
-      "replacement": "      const d = rings.map((ring) => `${pathData(ring)}`).join(\"\");",
+      "original": "  if (close) buf[pos++] = 90; // 'Z'",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "gd-69",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "      const d = rings.map((ring) => `${pathData(ring)}Z`).join(\"\");",
-      "replacement": "      const d = `${pathData(first)}Z`;",
+      "original": "      for (let r = 1; r < rings.length; r++) end = writeRingPath(proj, end, rings[r]!, true);",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -572,8 +572,8 @@
       "id": "gd-72",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "        labels.push(text(x, y + LABEL_BASELINE, \"middle\", LABEL_SIZE, INK, label));",
-      "replacement": "        labels.push(text(x, y - LABEL_BASELINE, \"middle\", LABEL_SIZE, INK, label));",
+      "original": "        labels.push(text(x, y + LABEL_BASELINE, \"middle\", LABEL_SIZE, INK, label!));",
+      "replacement": "        labels.push(text(x, y - LABEL_BASELINE, \"middle\", LABEL_SIZE, INK, label!));",
       "equivalent": null
     },
     {
@@ -796,8 +796,8 @@
       "id": "gd-100",
       "file": "src/geojson/draw.ts",
       "test": "test/unit/geojson-draw.test.ts",
-      "original": "      drawFeature(feature, style, label, fit, out, texts);",
-      "replacement": "      drawFeature(feature, style, label, fit, texts, out);",
+      "original": "      drawFeature(feature, style, label, proj, out, texts);",
+      "replacement": "      drawFeature(feature, style, label, proj, texts, out);",
       "equivalent": null
     },
     {
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "gd-136",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MIN_MAP_SIDE = 200;",
       "replacement": "export const MIN_MAP_SIDE = 199;",
@@ -1090,7 +1090,7 @@
     },
     {
       "id": "gd-137",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MIN_MAP_SIDE = 200;",
       "replacement": "export const MIN_MAP_SIDE = 201;",
@@ -1098,7 +1098,7 @@
     },
     {
       "id": "gd-138",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MAX_MAP_SIDE = 4096;",
       "replacement": "export const MAX_MAP_SIDE = 4097;",
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "gd-139",
-      "file": "src/geojson/project.ts",
+      "file": "src/option-limits.ts",
       "test": "test/unit/geojson-draw.test.ts",
       "original": "export const MAX_MAP_SIDE = 4096;",
       "replacement": "export const MAX_MAP_SIDE = 4095;",

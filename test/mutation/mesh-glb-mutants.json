@@ -4,56 +4,56 @@
    "id": "glb-1",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "(bytes.byteLength + 3) & ~3",
-   "replacement": "(bytes.byteLength + 0) & ~3",
+   "original": "  const jsonLength = (jsonRaw.byteLength + 3) & ~3;",
+   "replacement": "  const jsonLength = (jsonRaw.byteLength + 0) & ~3;",
    "equivalent": null
   },
   {
    "id": "glb-2",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "(bytes.byteLength + 3) & ~3",
-   "replacement": "(bytes.byteLength + 4) & ~3",
+   "original": "  const jsonLength = (jsonRaw.byteLength + 3) & ~3;",
+   "replacement": "  const jsonLength = (jsonRaw.byteLength + 4) & ~3;",
    "equivalent": null
   },
   {
    "id": "glb-3",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "(bytes.byteLength + 3) & ~3",
-   "replacement": "(bytes.byteLength + 3) & ~1",
+   "original": "  const jsonLength = (jsonRaw.byteLength + 3) & ~3;",
+   "replacement": "  const jsonLength = (jsonRaw.byteLength + 3) & ~1;",
    "equivalent": null
   },
   {
    "id": "glb-4",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "JSON.stringify(json)), 0x20)",
-   "replacement": "JSON.stringify(json)), 0x00)",
+   "original": "  for (let i = jsonRaw.byteLength; i < jsonLength; i++) out[20 + i] = 0x20;",
+   "replacement": "  for (let i = jsonRaw.byteLength; i < jsonLength; i++) out[20 + i] = 0x00;",
    "equivalent": null
   },
   {
    "id": "glb-5",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "pad4(bin, 0)",
-   "replacement": "pad4(bin, 0x20)",
-   "equivalent": "Every accessor of the BIN chunk has four-byte elements, so the BIN chunk length is always a multiple of four and pad4 returns the input unchanged. The fill byte is never written."
+   "original": "  const binLength = (total + 3) & ~3;",
+   "replacement": "  const binLength = Math.ceil(total / 4) * 4;",
+   "equivalent": "Each accessor of the BIN chunk has four-byte elements. The two calculations round the chunk length up to the same multiple of four."
   },
   {
    "id": "glb-6",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "  if (padded === bytes.byteLength) return bytes;\n",
-   "replacement": "",
-   "equivalent": "Without the early return, pad4 copies the bytes into a new array of the same length and the same content. The output bytes are the same."
+   "original": "    out.set(bytes, cursor);",
+   "replacement": "    out.set(bytes.slice(), cursor);",
+   "equivalent": "The slice makes a copy of the same bytes. The output has the same content."
   },
   {
    "id": "glb-7",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "12 + 8 + jsonBytes.byteLength + 8 + binBytes.byteLength",
-   "replacement": "12 + 8 + jsonBytes.byteLength + binBytes.byteLength",
+   "original": "  const length = 12 + 8 + jsonLength + 8 + binLength;",
+   "replacement": "  const length = 12 + 8 + jsonLength + binLength;",
    "equivalent": null
   },
   {
@@ -68,32 +68,32 @@
    "id": "glb-9",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "view.setUint32(12, jsonBytes.byteLength, true)",
-   "replacement": "view.setUint32(12, jsonBytes.byteLength + 4, true)",
+   "original": "  view.setUint32(12, jsonLength, true);",
+   "replacement": "  view.setUint32(12, jsonLength + 4, true);",
    "equivalent": null
   },
   {
    "id": "glb-10",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "const binHeader = 20 + jsonBytes.byteLength;",
-   "replacement": "const binHeader = 24 + jsonBytes.byteLength;",
+   "original": "  const binHeader = 20 + jsonLength;",
+   "replacement": "  const binHeader = 24 + jsonLength;",
    "equivalent": null
   },
   {
    "id": "glb-11",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "out.set(binBytes, binHeader + 8);",
-   "replacement": "out.set(binBytes, binHeader + 4);",
+   "original": "  let cursor = binHeader + 8;",
+   "replacement": "  let cursor = binHeader + 4;",
    "equivalent": null
   },
   {
    "id": "glb-12",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "view.setUint32(binHeader, binBytes.byteLength, true);",
-   "replacement": "view.setUint32(binHeader, binBytes.byteLength + 4, true);",
+   "original": "  view.setUint32(binHeader, binLength, true);",
+   "replacement": "  view.setUint32(binHeader, binLength + 4, true);",
    "equivalent": null
   },
   {
@@ -162,66 +162,66 @@
   },
   {
    "id": "glb-21",
-   "file": "src/mesh/glb.ts",
+   "file": "src/wasm/kernels.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "const k = i % 3;",
-   "replacement": "const k = i % 2;",
+   "original": "    const z = positions[i + 2]!;",
+   "replacement": "    const z = positions[i + 1]!;",
    "equivalent": null
   },
   {
    "id": "glb-22",
-   "file": "src/mesh/glb.ts",
+   "file": "src/wasm/kernels.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "min[k] = Math.min(",
-   "replacement": "min[k] = Math.max(",
+   "original": "    if (x < minX) minX = x;",
+   "replacement": "    if (x > minX) minX = x;",
    "equivalent": null
   },
   {
    "id": "glb-23",
-   "file": "src/mesh/glb.ts",
+   "file": "src/wasm/kernels.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "max[k] = Math.max(",
-   "replacement": "max[k] = Math.min(",
+   "original": "    if (x > maxX) maxX = x;",
+   "replacement": "    if (x < maxX) maxX = x;",
    "equivalent": null
   },
   {
    "id": "glb-24",
-   "file": "src/mesh/glb.ts",
+   "file": "src/wasm/kernels.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "const min = [Infinity, Infinity, Infinity];",
-   "replacement": "const min = [0, 0, 0];",
+   "original": "export function meshBoundsAndFiniteJs(positions: Float32Array): MeshBoundsResult {\n  let minX = Infinity;\n  let minY = Infinity;\n  let minZ = Infinity;",
+   "replacement": "export function meshBoundsAndFiniteJs(positions: Float32Array): MeshBoundsResult {\n  let minX = Infinity;\n  let minY = Infinity;\n  let minZ = 0;",
    "equivalent": null
   },
   {
    "id": "glb-25",
-   "file": "src/mesh/glb.ts",
+   "file": "src/wasm/kernels.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "const max = [-Infinity, -Infinity, -Infinity];",
-   "replacement": "const max = [0, 0, 0];",
+   "original": "  let maxX = -Infinity;\n  let maxY = -Infinity;\n  let maxZ = -Infinity;\n  const len = positions.length;",
+   "replacement": "  let maxX = 0;\n  let maxY = -Infinity;\n  let maxZ = -Infinity;\n  const len = positions.length;",
    "equivalent": null
   },
   {
    "id": "glb-26",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "t <= face.last && t < triangles",
-   "replacement": "t < face.last && t < triangles",
+   "original": "    styleIdOf.fill(id, start, end + 1);",
+   "replacement": "    styleIdOf.fill(id, start, end);",
    "equivalent": null
   },
   {
    "id": "glb-27",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "t <= face.last && t < triangles",
-   "replacement": "t <= face.last",
-   "equivalent": "Output-equivalent: without the bound, the loop writes keyOf entries past the last triangle, and the grouping loop never reads them. The bound limits the work for a face range that runs past the mesh; no output byte shows it, and a test that measured the work would end as a timeout, which is never a kill."
+   "original": "    const end = face.last < triangles ? face.last : triangles - 1;",
+   "replacement": "    const end = face.last;",
+   "equivalent": "The typed array fill operation stops at the end of the array even if the face ends past the last triangle."
   },
   {
    "id": "glb-28",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "let t = face.first;",
-   "replacement": "let t = 0;",
+   "original": "    const start = face.first < 0 ? 0 : face.first;",
+   "replacement": "    const start = 0;",
    "equivalent": null
   },
   {
@@ -236,24 +236,24 @@
    "id": "glb-30",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "indices[n * 3] = mesh.indices[t * 3]!;",
-   "replacement": "indices[n * 3] = mesh.indices[t]!;",
+   "original": "        dst[w] = srcIndices[r]!;",
+   "replacement": "        dst[w] = srcIndices[runStart]!;",
    "equivalent": null
   },
   {
    "id": "glb-31",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "indices[n * 3 + 1] = mesh.indices[t * 3 + 1]!;",
-   "replacement": "indices[n * 3 + 1] = mesh.indices[t * 3]!;",
+   "original": "        dst[w + 1] = srcIndices[r + 1]!;",
+   "replacement": "        dst[w + 1] = srcIndices[r]!;",
    "equivalent": null
   },
   {
    "id": "glb-32",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "indices[n * 3 + 2] = mesh.indices[t * 3 + 2]!;",
-   "replacement": "indices[n * 3 + 2] = mesh.indices[t * 3 + 1]!;",
+   "original": "        dst[w + 2] = srcIndices[r + 2]!;",
+   "replacement": "        dst[w + 2] = srcIndices[r + 1]!;",
    "equivalent": null
   },
   {
@@ -292,8 +292,8 @@
    "id": "glb-37",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "count: vertexCount, min, max",
-   "replacement": "count: vertexCount - 1, min, max",
+   "original": "        count: vertexCount,",
+   "replacement": "        count: vertexCount - 1,",
    "equivalent": null
   },
   {
@@ -316,16 +316,16 @@
    "id": "glb-40",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "total += accessor.bytes.byteLength;",
-   "replacement": "total += 0;",
+   "original": "    total += byteLength;",
+   "replacement": "    total += 0;",
    "equivalent": null
   },
   {
    "id": "glb-41",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/glb-writer.test.ts",
-   "original": "cursor += chunk.byteLength;",
-   "replacement": "cursor += 0;",
+   "original": "    cursor += bytes.byteLength;",
+   "replacement": "    cursor += 0;",
    "equivalent": null
   },
   {

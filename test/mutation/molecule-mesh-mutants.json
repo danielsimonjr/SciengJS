@@ -324,24 +324,24 @@
       "id": "mm-41",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "out.positions[3 * out.vertex] = centre[0] + radius * shape.positions[i]!;",
-      "replacement": "out.positions[3 * out.vertex] = centre[0] + shape.positions[i]!;",
+      "original": "    outPos[vp] = cx + radius * sPos[i]!;",
+      "replacement": "    outPos[vp] = cx + sPos[i]!;",
       "equivalent": null
     },
     {
       "id": "mm-42",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "out.positions[3 * out.vertex + 1] = centre[1] + radius * shape.positions[i + 1]!;",
-      "replacement": "out.positions[3 * out.vertex + 1] = centre[1] - radius * shape.positions[i + 1]!;",
+      "original": "    outPos[vp + 1] = cy + radius * sPos[i + 1]!;",
+      "replacement": "    outPos[vp + 1] = cy - radius * sPos[i + 1]!;",
       "equivalent": null
     },
     {
       "id": "mm-43",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "out.positions[3 * out.vertex + 2] = centre[2] + radius * shape.positions[i + 2]!;",
-      "replacement": "out.positions[3 * out.vertex + 2] = centre[1] + radius * shape.positions[i + 2]!;",
+      "original": "    outPos[vp + 2] = cz + radius * sPos[i + 2]!;",
+      "replacement": "    outPos[vp + 2] = cy + radius * sPos[i + 2]!;",
       "equivalent": null
     },
     {
@@ -372,24 +372,24 @@
       "id": "mm-47",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "const helper: Vec = Math.abs(wx) < 0.9 ? [1, 0, 0] : [0, 1, 0];",
-      "replacement": "const helper: Vec = [1, 0, 0];",
+      "original": "  if (Math.abs(wx) < 0.9) {",
+      "replacement": "  if (true) {",
       "equivalent": null
     },
     {
       "id": "mm-48",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "const helper: Vec = Math.abs(wx) < 0.9 ? [1, 0, 0] : [0, 1, 0];",
-      "replacement": "const helper: Vec = [0, 1, 0];",
+      "original": "  if (Math.abs(wx) < 0.9) {",
+      "replacement": "  if (false) {",
       "equivalent": null
     },
     {
       "id": "mm-49",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "let ux = helper[1] * wz - helper[2] * wy;",
-      "replacement": "let ux = helper[2] * wy - helper[1] * wz;",
+      "original": "    ux = wz;",
+      "replacement": "    ux = -wz;",
       "equivalent": null
     },
     {
@@ -412,24 +412,24 @@
       "id": "mm-52",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "const z = length * shape.positions[i + 2]!;",
-      "replacement": "const z = shape.positions[i + 2]!;",
+      "original": "  const lwx = length * wx;",
+      "replacement": "  const lwx = wx;",
       "equivalent": null
     },
     {
       "id": "mm-53",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "out.positions[3 * out.vertex] = from[0] + x * ux + y * vx + z * wx;",
-      "replacement": "out.positions[3 * out.vertex] = x * ux + y * vx + z * wx;",
+      "original": "    const px = fx + x * ux + y * vx;",
+      "replacement": "    const px = x * ux + y * vx;",
       "equivalent": null
     },
     {
       "id": "mm-54",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "out.positions[3 * out.vertex + 2] = from[2] + x * uz + y * vz + z * wz;",
-      "replacement": "out.positions[3 * out.vertex + 2] = from[2] + x * uz + y * vz;",
+      "original": "    outPos[vp1 + 2] = pz + lwz;",
+      "replacement": "    outPos[vp1 + 2] = pz ;",
       "equivalent": null
     },
     {
@@ -500,8 +500,8 @@
       "id": "mm-63",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "    if (shown[i] === 0) continue;\n    const group",
-      "replacement": "    const group",
+      "original": "    if (shown[i] === 0) continue;",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -524,16 +524,16 @@
       "id": "mm-66",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "groups.get(atoms[b]!.element)!.halves.push([b, a]);",
-      "replacement": "groups.get(atoms[b]!.element)!.halves.push([a, b]);",
+      "original": "      groupHalves[atomGroup[b]!]!.push(b, a);",
+      "replacement": "      groupHalves[atomGroup[b]!]!.push(a, b);",
       "equivalent": null
     },
     {
       "id": "mm-67",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "groups.get(atoms[b]!.element)!.halves.push([b, a]);",
-      "replacement": "groups.get(atoms[a]!.element)!.halves.push([b, a]);",
+      "original": "      groupHalves[atomGroup[b]!]!.push(b, a);",
+      "replacement": "      groupHalves[atomGroup[a]!]!.push(b, a);",
       "equivalent": null
     },
     {
@@ -572,24 +572,24 @@
       "id": "mm-72",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "[(from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2], bondRadius);",
-      "replacement": "[to.x, to.y, to.z], bondRadius);",
+      "original": "        (from.x + to.x) * 0.5,\n        (from.y + to.y) * 0.5,\n        (from.z + to.z) * 0.5,",
+      "replacement": "        to.x, to.y, to.z,",
       "equivalent": null
     },
     {
       "id": "mm-73",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "faces.push({ first, last: out.index / 3 - 1, color: data.color, name: symbol });",
-      "replacement": "faces.push({ first, last: out.index / 3, color: data.color, name: symbol });",
+      "original": "    faces.push({ first, last: index / 3 - 1, color: data.color, name: symbol });",
+      "replacement": "    faces.push({ first, last: index / 3 , color: data.color, name: symbol });",
       "equivalent": null
     },
     {
       "id": "mm-74",
       "file": "src/molecule/build.ts",
       "test": "test/unit/molecule-mesh.test.ts",
-      "original": "faces.push({ first, last: out.index / 3 - 1, color: CELL_COLOR, name: \"cell\" });",
-      "replacement": "faces.push({ first, last: out.index / 3 - 1, color: CELL_COLOR });",
+      "original": "    faces.push({ first, last: index / 3 - 1, color: CELL_COLOR, name: \"cell\" });",
+      "replacement": "    faces.push({ first, last: index / 3 - 1, color: CELL_COLOR });",
       "equivalent": null
     },
     {

@@ -13,7 +13,7 @@
   { "id": "frame-11", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "(opening && held.filter((v) => v.convex).length === 1)", "replacement": "false", "equivalent": null },
   { "id": "frame-12", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "build.keep(turned.translate(min.map((lo) => -lo)))", "replacement": "turned", "equivalent": null },
   { "id": "frame-13", "file": "src/mesh/cad-build.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "thin.push({ axis, at: origin + at, area: areaOf(walls) })", "replacement": "thin.push({ axis, at, area: areaOf(walls) })", "equivalent": null },
-  { "id": "frame-14", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "nz / length < limit - normalTolerance(", "replacement": "nz / length < limit + normalTolerance(", "equivalent": null },
+  { "id": "frame-14", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "        if (nzUnit < limit - tol) total += length * 0.5;", "replacement": "        if (nzUnit < limit + tol) total += length * 0.5;", "equivalent": null },
   { "id": "frame-15", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "const FLOAT32_ROUNDING = 2 ** -24;", "replacement": "const FLOAT32_ROUNDING = 2 ** -12;", "equivalent": null },
   { "id": "frame-16", "file": "src/mesh/dfm.ts", "test": "test/unit/mesh-dfm-orientation.test.ts", "original": "(8 * FLOAT32_ROUNDING * largest", "replacement": "(0 * FLOAT32_ROUNDING * largest", "equivalent": null }
  ]

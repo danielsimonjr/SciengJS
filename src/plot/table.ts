@@ -1,5 +1,8 @@
 import { RenderError } from "../errors.ts";
+import { TABLE_TYPES } from "../option-limits.ts";
 import { defaultColor } from "./plotter.ts";
+
+export { TABLE_TYPES } from "../option-limits.ts";
 
 /** The largest count of data records of a table. */
 export const MAX_TABLE_ROWS = 100000;
@@ -9,8 +12,6 @@ export const MAX_TABLE_COLUMNS = 256;
 export const MAX_FIELD_CHARS = 1024;
 /** The largest count of bars of a bar figure. */
 export const MAX_BARS = 5000;
-/** The trace types of a table figure. */
-export const TABLE_TYPES = ["line", "scatter", "bar"] as const;
 
 /** The options of a table figure. `x` and `y` select columns by name, or by number from 1. */
 export interface TableOptions {
@@ -27,8 +28,6 @@ export interface TableFigure {
   layout: Record<string, unknown>;
 }
 
-// A decimal number: a sign, digits with one optional point, and an optional exponent. Each part can match in one way only.
-const NUMBER_PATTERN = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
 const DATE_PATTERN = /^\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}/;
 const COLUMN_NUMBER_PATTERN = /^[1-9]\d{0,3}$/;
 const CELL_START_CHARS = 40;
@@ -41,16 +40,17 @@ function limitError(message: string, line: number): RenderError {
   return new RenderError("E_LIMIT", message, { limit: "unregistered", line });
 }
 
-/**
- * Reads a table by RFC 4180 and gives each record to `onRecord` with the line of its start. The reader reads each
- * character once and keeps no record. A field in double quotes can hold the separator, a line end and a quote pair.
- * A record ends at CRLF, LF or CR. A line with no character is not a record. A byte order mark at the start is dropped.
- * A bad quote rejects with E_INPUT. A field over MAX_FIELD_CHARS or a record over MAX_TABLE_COLUMNS rejects with E_LIMIT.
- */
-export function scanTable(text: string, separator: string, onRecord: (fields: string[], line: number) => void): void {
+/** Internal RFC 4180 table scanner starting at `startIndex` and `startLine`. */
+function scanTableFrom(
+  text: string,
+  startIndex: number,
+  startLine: number,
+  separator: string,
+  onRecord: (fields: string[], line: number) => void,
+): void {
   const n = text.length;
-  let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
-  let line = 1;
+  let i = startIndex;
+  let line = startLine;
   const isEnd = (c: string | undefined): boolean => c === "\n" || c === "\r";
   while (i < n) {
     if (isEnd(text[i])) {
@@ -117,16 +117,104 @@ export function scanTable(text: string, separator: string, onRecord: (fields: st
   }
 }
 
+/**
+ * Reads a table by RFC 4180 and gives each record to `onRecord` with the line of its start. The reader reads each
+ * character once and keeps no record. A field in double quotes can hold the separator, a line end and a quote pair.
+ * A record ends at CRLF, LF or CR. A line with no character is not a record. A byte order mark at the start is dropped.
+ * A bad quote rejects with E_INPUT. A field over MAX_FIELD_CHARS or a record over MAX_TABLE_COLUMNS rejects with E_LIMIT.
+ */
+export function scanTable(text: string, separator: string, onRecord: (fields: string[], line: number) => void): void {
+  scanTableFrom(text, text.charCodeAt(0) === 0xfeff ? 1 : 0, 1, separator, onRecord);
+}
+
+const POW10: readonly number[] = [
+  1, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15,
+];
+
+/**
+ * Reads a finite decimal number from `text[s0..e0)` with optional leading/trailing blanks or tabs. Returns undefined
+ * for any other text. Avoids substring slicing and `Number()` for decimals of at most 15 digits with no exponent.
+ */
+export function parseCellSpan(text: string, s0: number, e0: number): number | undefined {
+  let start = s0;
+  let end = e0;
+  while (start < end) {
+    const c = text.charCodeAt(start);
+    if (c === 32 || c === 9) start += 1;
+    else break;
+  }
+  while (end > start) {
+    const c = text.charCodeAt(end - 1);
+    if (c === 32 || c === 9) end -= 1;
+    else break;
+  }
+  if (start >= end) return undefined;
+  let i = start;
+  let neg = false;
+  const first = text.charCodeAt(i);
+  if (first === 45) {
+    neg = true;
+    i += 1;
+  } else if (first === 43) {
+    i += 1;
+  }
+  let intVal = 0;
+  let intDigits = 0;
+  let totalDigits = 0;
+  while (i < end) {
+    const d = text.charCodeAt(i) - 48;
+    if (d >= 0 && d <= 9) {
+      if (totalDigits < 15) intVal = intVal * 10 + d;
+      intDigits += 1;
+      totalDigits += 1;
+      i += 1;
+    } else break;
+  }
+  let fracDigits = 0;
+  if (i < end && text.charCodeAt(i) === 46) {
+    i += 1;
+    while (i < end) {
+      const d = text.charCodeAt(i) - 48;
+      if (d >= 0 && d <= 9) {
+        if (totalDigits < 15) intVal = intVal * 10 + d;
+        fracDigits += 1;
+        totalDigits += 1;
+        i += 1;
+      } else break;
+    }
+  }
+  if (intDigits === 0 && fracDigits === 0) return undefined;
+  if (i === end) {
+    if (totalDigits <= 15) {
+      const val = fracDigits === 0 ? intVal : intVal / POW10[fracDigits]!;
+      return neg ? -val : val;
+    }
+    const value = Number(text.slice(start, end));
+    return Number.isFinite(value) ? value : undefined;
+  }
+  const e = text.charCodeAt(i);
+  if (e !== 101 && e !== 69) return undefined;
+  i += 1;
+  if (i < end) {
+    const s = text.charCodeAt(i);
+    if (s === 43 || s === 45) i += 1;
+  }
+  let expDigits = 0;
+  while (i < end) {
+    const d = text.charCodeAt(i) - 48;
+    if (d >= 0 && d <= 9) {
+      expDigits += 1;
+      i += 1;
+    } else break;
+  }
+  if (expDigits === 0 || i !== end) return undefined;
+  const value = Number(text.slice(start, end));
+  return Number.isFinite(value) ? value : undefined;
+}
+
 /** Reads one cell as a finite decimal number. Blanks and tabs around the number are permitted. Any other cell gives undefined. The cell is never evaluated. */
 export function parseCell(cell: string): number | undefined {
-  let start = 0;
-  let end = cell.length;
-  while (start < end && (cell[start] === " " || cell[start] === "\t")) start += 1;
-  while (end > start && (cell[end - 1] === " " || cell[end - 1] === "\t")) end -= 1;
-  const body = cell.slice(start, end);
-  if (!NUMBER_PATTERN.test(body)) return undefined;
-  const value = Number(body);
-  return Number.isFinite(value) ? value : undefined;
+  return parseCellSpan(cell, 0, cell.length);
 }
 
 /** Finds the column of one selector: a name of exactly one column, else a column number from 1. */
@@ -248,7 +336,7 @@ export function tableToFigure(text: string, separator: string, options: TableOpt
     }
   };
 
-  scanTable(text, separator, (fields, line) => {
+  const processRecord = (fields: string[], line: number): void => {
     if (names === undefined) {
       select(fields);
       if (header) return;
@@ -263,12 +351,96 @@ export function tableToFigure(text: string, separator: string, options: TableOpt
       if (value === undefined) throw cellError(fields[xColumn]!, names![xColumn]!, line);
       xs!.push(value);
     }
-    yColumns.forEach((column, k) => {
+    for (let k = 0; k < yColumns.length; k += 1) {
+      const column = yColumns[k]!;
       const value = parseCell(fields[column]!);
       if (value === undefined) throw cellError(fields[column]!, names![column]!, line);
       ys[k]!.push(value);
-    });
-  });
+    }
+  };
+
+  // Fast unquoted streaming path: parses numeric cells directly from source offsets without slicing field strings.
+  // Falls back to RFC 4180 scanTable from the current line whenever a double-quote appears.
+  const n = text.length;
+  const sepCode = separator.charCodeAt(0);
+  let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
+  let line = 1;
+  const fStarts = new Int32Array(MAX_TABLE_COLUMNS);
+  const fEnds = new Int32Array(MAX_TABLE_COLUMNS);
+  let fallbackAt = -1;
+  let fallbackLine = 1;
+
+  while (i < n) {
+    const ch0 = text.charCodeAt(i);
+    if (ch0 === 10 || ch0 === 13) {
+      i += ch0 === 13 && i + 1 < n && text.charCodeAt(i + 1) === 10 ? 2 : 1;
+      line += 1;
+      continue;
+    }
+    const lineStart = i;
+    const recordLine = line;
+    let fieldCount = 0;
+    let sawQuote = false;
+    for (;;) {
+      if (fieldCount === MAX_TABLE_COLUMNS) {
+        throw limitError(`line ${recordLine} has more than ${MAX_TABLE_COLUMNS} fields`, recordLine);
+      }
+      if (i < n && text.charCodeAt(i) === 34) {
+        sawQuote = true;
+        break;
+      }
+      const start = i;
+      while (i < n) {
+        const c = text.charCodeAt(i);
+        if (c === sepCode || c === 10 || c === 13) break;
+        if (c === 34) throw inputError(`line ${line} has a quote in a field with no quotes`, line);
+        i += 1;
+        if (i - start > MAX_FIELD_CHARS) {
+          throw limitError(`a field on line ${line} has more than ${MAX_FIELD_CHARS} characters`, line);
+        }
+      }
+      fStarts[fieldCount] = start;
+      fEnds[fieldCount] = i;
+      fieldCount += 1;
+      if (i >= n || text.charCodeAt(i) !== sepCode) break;
+      i += 1;
+    }
+    if (sawQuote) {
+      fallbackAt = lineStart;
+      fallbackLine = recordLine;
+      break;
+    }
+    if (i < n) {
+      const endCh = text.charCodeAt(i);
+      i += endCh === 13 && i + 1 < n && text.charCodeAt(i + 1) === 10 ? 2 : 1;
+      line += 1;
+    }
+    if (names === undefined) {
+      const firstFields = new Array<string>(fieldCount);
+      for (let c = 0; c < fieldCount; c += 1) firstFields[c] = text.slice(fStarts[c]!, fEnds[c]!);
+      select(firstFields);
+      if (header) continue;
+    }
+    if (fieldCount !== names!.length) {
+      throw inputError(`line ${recordLine} has ${fieldCount} field(s); the first record has ${names!.length}`, recordLine);
+    }
+    rows += 1;
+    if (rows > MAX_TABLE_ROWS) throw limitError(`the table has more than ${MAX_TABLE_ROWS} data records (line ${recordLine})`, recordLine);
+    if (xColumn !== undefined) {
+      const value = parseCellSpan(text, fStarts[xColumn]!, fEnds[xColumn]!);
+      if (value === undefined) throw cellError(text.slice(fStarts[xColumn]!, fEnds[xColumn]!), names![xColumn]!, recordLine);
+      xs!.push(value);
+    }
+    for (let k = 0; k < yColumns.length; k += 1) {
+      const col = yColumns[k]!;
+      const value = parseCellSpan(text, fStarts[col]!, fEnds[col]!);
+      if (value === undefined) throw cellError(text.slice(fStarts[col]!, fEnds[col]!), names![col]!, recordLine);
+      ys[k]!.push(value);
+    }
+  }
+  if (fallbackAt >= 0) {
+    scanTableFrom(text, fallbackAt, fallbackLine, separator, processRecord);
+  }
   if (names === undefined || rows === 0) throw inputError("the table has no data record");
 
   const all: string[] = names;

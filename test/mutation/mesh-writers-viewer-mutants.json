@@ -12,24 +12,24 @@
    "id": "w-2",
    "file": "src/mesh/threemf.ts",
    "test": "test/unit/mesh-3mf.test.ts",
-   "original": "slotOf.push(slot);",
-   "replacement": "slotOf.push(0);",
+   "original": "    slotOf[v] = slot;",
+   "replacement": "    slotOf[v] = 0;",
    "equivalent": null
   },
   {
    "id": "w-3",
    "file": "src/mesh/threemf.ts",
    "test": "test/unit/mesh-3mf.test.ts",
-   "original": "v1=\"${slotOf[ix[v]!]}\"",
-   "replacement": "v1=\"${ix[v]}\"",
+   "original": "        faces[t] = `<triangle v1=\"${slotOf[ix[v]!]}\" v2=\"${slotOf[ix[v + 1]!]}\" v3=\"${slotOf[ix[v + 2]!]}` + tail;",
+   "replacement": "        faces[t] = `<triangle v1=\"${ix[v]}\" v2=\"${slotOf[ix[v + 1]!]}\" v3=\"${slotOf[ix[v + 2]!]}` + tail;",
    "equivalent": null
   },
   {
    "id": "w-4",
    "file": "src/mesh/threemf.ts",
    "test": "test/unit/mesh-3mf.test.ts",
-   "original": "v2=\"${slotOf[ix[v + 1]!]}\"",
-   "replacement": "v2=\"${slotOf[ix[v + 2]!]}\"",
+   "original": "        faces[t] = `<triangle v1=\"${slotOf[ix[v]!]}\" v2=\"${slotOf[ix[v + 1]!]}\" v3=\"${slotOf[ix[v + 2]!]}` + tail;",
+   "replacement": "        faces[t] = `<triangle v1=\"${slotOf[ix[v]!]}\" v2=\"${slotOf[ix[v + 2]!]}\" v3=\"${slotOf[ix[v + 2]!]}` + tail;",
    "equivalent": null
   },
   {
@@ -44,8 +44,8 @@
    "id": "w-6",
    "file": "src/mesh/threemf.ts",
    "test": "test/unit/mesh-3mf.test.ts",
-   "original": "z=\"${coordinate(p[i + 2]!)}\"/>`;\n    let slot",
-   "replacement": "z=\"0\"/>`;\n    let slot",
+   "original": "    const text = `<vertex x=\"${coordinate(p[i]!, coordCache)}\" y=\"${coordinate(p[i + 1]!, coordCache)}\" z=\"${coordinate(p[i + 2]!, coordCache)}\"/>`;",
+   "replacement": "    const text = `<vertex x=\"${coordinate(p[i]!, coordCache)}\" y=\"${coordinate(p[i + 1]!, coordCache)}\" z=\"0\"/>`;",
    "equivalent": null
   },
   {

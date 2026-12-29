@@ -868,112 +868,112 @@
       "id": "rg-109",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "bytes === 2 ? data.getUint16(at, true)",
-      "replacement": "bytes === 2 ? data.getUint16(at, false)",
+      "original": "            const value = data.getUint16(iAt, true);",
+      "replacement": "            const value = data.getUint16(iAt, false);",
       "equivalent": null
     },
     {
       "id": "rg-110",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": ": data.getUint32(at, true);",
-      "replacement": ": data.getUint32(at, false);",
+      "original": "            const value = data.getUint32(iAt, true);",
+      "replacement": "            const value = data.getUint32(iAt, false);",
       "equivalent": null
     },
     {
       "id": "rg-111",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "return bytes === 1 ? data.getUint8(at) :",
-      "replacement": "return bytes === 1 ? data.getInt8(at) :",
+      "original": "            const value = data.getUint8(iAt);",
+      "replacement": "            const value = data.getInt8(iAt);",
       "equivalent": null
     },
     {
       "id": "rg-112",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "const mirrored = determinant(m) < 0;",
-      "replacement": "const mirrored = false;",
+      "original": "  const mirrored = !isIdentity && determinant(m) < 0;",
+      "replacement": "  const mirrored = false;",
       "equivalent": null
     },
     {
       "id": "rg-113",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "const mirrored = determinant(m) < 0;",
-      "replacement": "const mirrored = determinant(m) > 0;",
+      "original": "  const mirrored = !isIdentity && determinant(m) < 0;",
+      "replacement": "  const mirrored = !isIdentity && determinant(m) > 0;",
       "equivalent": null
     },
     {
       "id": "rg-114",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "const at = span.at + v * span.stride;",
-      "replacement": "const at = span.at + v * 12;",
+      "original": "    const vStride = span.stride;",
+      "replacement": "    const vStride = 12;",
       "equivalent": null
     },
     {
       "id": "rg-115",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "doc.data.getFloat32(at + 8, true)];",
-      "replacement": "doc.data.getFloat32(at + 8, false)];",
+      "original": "    if (isIdentity) {\n      for (let v = 0; v < vCount; v++) {\n        const sx = data.getFloat32(pAt, true);\n        const sy = data.getFloat32(pAt + 4, true);\n        const sz = data.getFloat32(pAt + 8, true);",
+      "replacement": "    if (isIdentity) {\n      for (let v = 0; v < vCount; v++) {\n        const sx = data.getFloat32(pAt, true);\n        const sy = data.getFloat32(pAt + 4, true);\n        const sz = data.getFloat32(pAt + 8, false);",
       "equivalent": null
     },
     {
       "id": "rg-116",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "const bad = source.find((value) => !Number.isFinite(value));",
-      "replacement": "const bad = source.find((value) => Number.isNaN(value));",
+      "original": "        if (!Number.isFinite(sx + sy + sz)) {\n          const bad = !Number.isFinite(sx) ? sx : !Number.isFinite(sy) ? sy : sz;\n          fail(`gives the coordinate ${bad} to vertex ${vertexBase + v} of mesh ${JSON.stringify(name)}; a coordinate is a finite single-precision number`);\n        }\n        positions[pOut] = sx + 0;",
+      "replacement": "        if (Number.isNaN(sx + sy + sz)) {\n          const bad = !Number.isFinite(sx) ? sx : !Number.isFinite(sy) ? sy : sz;\n          fail(`gives the coordinate ${bad} to vertex ${vertexBase + v} of mesh ${JSON.stringify(name)}; a coordinate is a finite single-precision number`);\n        }\n        positions[pOut] = sx + 0;",
       "equivalent": null
     },
     {
       "id": "rg-117",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "const value = bad ?? Math.fround(m[r]! * source[0]!",
-      "replacement": "const value = bad ?? (m[r]! * source[0]!",
+      "original": "        const ox = Math.fround(m0 * sx + m4 * sy + m8 * sz + m12);",
+      "replacement": "        const ox = (m0 * sx + m4 * sy + m8 * sz + m12);",
       "equivalent": null
     },
     {
       "id": "rg-118",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "positions[(vertexBase + v) * 3 + r] = value;",
-      "replacement": "positions[(vertexBase + v) * 3 + 2 - r] = value;",
+      "original": "        positions[pOut] = sx + 0;\n        positions[pOut + 1] = sy + 0;\n        positions[pOut + 2] = sz + 0;",
+      "replacement": "        positions[pOut] = sz + 0; positions[pOut + 1] = sy + 0; positions[pOut + 2] = sx + 0;",
       "equivalent": null
     },
     {
       "id": "rg-119",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "order.at + i * order.stride",
-      "replacement": "order.at + i",
+      "original": "      const iStride = order.stride;",
+      "replacement": "      const iStride = 1;",
       "equivalent": null
     },
     {
       "id": "rg-120",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "if (order !== undefined && value >= span.count) {",
-      "replacement": "if (order !== undefined && value > span.count) {",
+      "original": "            const value = data.getUint16(iAt, true);\n            if (value >= vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);",
+      "replacement": "            const value = data.getUint16(iAt, true);\n            if (value > vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);",
       "equivalent": null
     },
     {
       "id": "rg-121",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "i + (i % 3 === 1 ? 1 : -1) : i;",
-      "replacement": "i + (i % 3 === 1 ? -1 : 1) : i;",
+      "original": "            const c = data.getUint16(iAt + 2 * iStride, true);\n            if (c >= vCount) fail(`has the index ${c} at place ${i + 2} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);\n            indices[corner + i] = vertexBase + a;\n            indices[corner + i + 1] = vertexBase + c;\n            indices[corner + i + 2] = vertexBase + b;",
+      "replacement": "            const c = data.getUint16(iAt + 2 * iStride, true);\n            if (c >= vCount) fail(`has the index ${c} at place ${i + 2} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);\n            indices[corner + i] = vertexBase + a;\n            indices[corner + i + 1] = vertexBase + b; indices[corner + i + 2] = vertexBase + c;",
       "equivalent": null
     },
     {
       "id": "rg-122",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "indices[corner + place] = vertexBase + value;",
-      "replacement": "indices[corner + place] = value;",
+      "original": "            const value = data.getUint16(iAt, true);\n            if (value >= vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);\n            indices[corner + i] = vertexBase + value;",
+      "replacement": "            const value = data.getUint16(iAt, true);\n            if (value >= vCount) fail(`has the index ${value} at place ${i} of accessor ${accessorId}, but the primitive has ${vCount} vertices`);\n            indices[corner + i] = value;",
       "equivalent": null
     },
     {
@@ -996,7 +996,7 @@
       "id": "rg-125",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "    vertexBase += span.count;\n",
+      "original": "    vertexBase += vCount;",
       "replacement": "",
       "equivalent": null
     },
@@ -1004,8 +1004,8 @@
       "id": "rg-126",
       "file": "src/mesh/read-glb.ts",
       "test": "test/unit/mesh-read-glb.test.ts",
-      "original": "    corner += primitive.triangles * 3;\n    faces.push",
-      "replacement": "    faces.push",
+      "original": "    corner += idxCount;",
+      "replacement": "",
       "equivalent": null
     }
   ]

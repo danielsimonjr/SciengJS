@@ -66,98 +66,98 @@
     },
     {
       "id": "ro-9",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "const NUMBER = /^[+-]?(?:",
-      "replacement": "const NUMBER = /^(?:",
+      "original": "    i++;\n  } else if (c === 0x2b) {",
+      "replacement": "    i++;\n  } else if (false) {",
       "equivalent": null
     },
     {
       "id": "ro-10",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
-      "replacement": "(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE]",
+      "original": "  }\n\n  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
+      "replacement": "    if (fracDigits === 0) return NaN; }\n\n  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "ro-11",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE]",
-      "replacement": "(?:\\d+(?:\\.\\d*)?)(?:[eE]",
+      "original": "  if (intDigits === 0 && fracDigits === 0) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
+      "replacement": "  if (intDigits === 0 ) return NaN;\n\n  let exp = 0;\n  if (i < end) {\n    c = src.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "ro-12",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[e][+-]?\\d+)?$/;",
+      "original": "    if (c !== 0x65 && c !== 0x45) return NaN;",
+      "replacement": "    if (c !== 0x65 ) return NaN;",
       "equivalent": null
     },
     {
       "id": "ro-13",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "original": "    if (c !== 0x65 && c !== 0x45) return NaN;",
+      "replacement": "    if (c !== 0x65 && c !== 0x45) return Number.parseFloat(src.slice(start, end));",
       "equivalent": null
     },
     {
       "id": "ro-14",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[eE]\\d+)?$/;",
+      "original": "      } else if (c === 0x2b) {",
+      "replacement": "      } else if (false) {",
       "equivalent": null
     },
     {
       "id": "ro-15",
-      "file": "src/mesh/read-obj.ts",
+      "file": "src/mesh/ascii-number.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "const NUMBER = /^[+-]?",
-      "replacement": "const NUMBER = /[+-]?",
+      "original": "  let c = src.charCodeAt(i);",
+      "replacement": "  while (i < end && src.charCodeAt(i) === 45) i++; let c = src.charCodeAt(i);",
       "equivalent": null
     },
     {
       "id": "ro-16",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "const REFERENCE = /^(-?\\d+)",
-      "replacement": "const REFERENCE = /^(\\d+)",
+      "original": "  if (p < wEnd && src.charCodeAt(p) === MINUS) {\n    neg = true;\n    p++;\n  }",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "ro-17",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
-      "replacement": "(?:\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "original": "        } else if (p < wEnd) {",
+      "replacement": "        } else if (p < wEnd || p === wEnd) {",
       "equivalent": null
     },
     {
       "id": "ro-18",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
-      "replacement": "(?:\\/-?\\d+|\\/-?\\d+\\/-?\\d+)?$/;",
+      "original": "        }\n        valid = p > nStart && p === wEnd;",
+      "replacement": "        }\n        valid = false;",
       "equivalent": null
     },
     {
       "id": "ro-19",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
-      "replacement": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?/;",
+      "original": "            valid = p > nStart && p === wEnd;",
+      "replacement": "            valid = p > nStart ;",
       "equivalent": null
     },
     {
       "id": "ro-20",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "(?:\\/-?\\d+|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
-      "replacement": "(?:\\/-?\\d*|\\/(?:-?\\d+)?\\/-?\\d+)?$/;",
+      "original": "        if (p <= tStart) {",
+      "replacement": "        if (p < tStart) {",
       "equivalent": null
     },
     {
@@ -260,8 +260,8 @@
       "id": "ro-33",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (!Number.isFinite(Math.fround(value))) throw",
-      "replacement": "if (!Number.isFinite(value)) throw",
+      "original": "  if (!Number.isFinite(Math.fround(value))) {",
+      "replacement": "  if (!Number.isFinite(value)) {",
       "equivalent": null
     },
     {
@@ -348,8 +348,8 @@
       "id": "ro-44",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (words.length < 4) throw",
-      "replacement": "if (words.length < 3) throw",
+      "original": "    if (p >= end) throw inputError(line, `the vertex has 2 coordinates; a vertex has x, y and z`);",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -364,8 +364,8 @@
       "id": "ro-46",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "vertices[3 * vertexCount + k] = numberWord(words[k + 1]!, line);",
-      "replacement": "vertices[3 * vertexCount + k] = numberWord(words[k + 1]!, line + 1);",
+      "original": "    vertices[v3 + 1] = numberSpan(src, s2, e2, line);",
+      "replacement": "    vertices[v3 + 1] = numberSpan(src, s2, e2, line + 1);",
       "equivalent": null
     },
     {
@@ -444,8 +444,8 @@
       "id": "ro-56",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "positions[3 * positionCount + k] = vertices[3 * index + k]!;",
-      "replacement": "positions[3 * positionCount + k] = vertices[3 * index]!;",
+      "original": "      positions[p3 + 1] = vertices[v3 + 1]!;",
+      "replacement": "      positions[p3 + 1] = vertices[v3]!;",
       "equivalent": null
     },
     {
@@ -460,8 +460,8 @@
       "id": "ro-58",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (corners < 3) throw",
-      "replacement": "if (corners < 2) throw",
+      "original": "    if (p >= end) throw inputError(line, `the face has 2 vertices; a face has 3 or more`);",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -492,24 +492,24 @@
       "id": "ro-62",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (corners > 3) fan = true;",
-      "replacement": "if (corners >= 3) fan = true;",
+      "original": "      triangles += 1;",
+      "replacement": "      triangles += 1; fan = true;",
       "equivalent": null
     },
     {
       "id": "ro-63",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "indices = withRoom(indices, indexCount, 3 * (corners - 2));",
-      "replacement": "indices = withRoom(indices, indexCount, 3);",
+      "original": "    const needed = 3 * (corners - 2);",
+      "replacement": "    const needed = 3;",
       "equivalent": null
     },
     {
       "id": "ro-64",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "for (let k = 3; k <= corners; k++) {",
-      "replacement": "for (let k = 3; k < corners; k++) {",
+      "original": "    for (let k = 2; k < corners; k++) {",
+      "replacement": "    for (let k = 2; k < corners - 1; k++) {",
       "equivalent": null
     },
     {
@@ -540,48 +540,48 @@
       "id": "ro-68",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (trimmed === \"\" || trimmed.startsWith(\"#\")) return;",
-      "replacement": "if (trimmed.startsWith(\"#\")) return;",
+      "original": "    if (s >= e) return;",
+      "replacement": "    if (s >= e) throw inputError(line, \"an empty statement\");",
       "equivalent": null
     },
     {
       "id": "ro-69",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (trimmed === \"\" || trimmed.startsWith(\"#\")) return;",
-      "replacement": "if (trimmed === \"\") return;",
+      "original": "    if (src.charCodeAt(s) === HASH) return;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "ro-70",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "else if (key === \"o\" || key === \"g\") {",
-      "replacement": "else if (key === \"o\") {",
+      "original": "      if (c0 === 0x6f /* 'o' */ || c0 === 0x67 /* 'g' */) {",
+      "replacement": "      if (c0 === 0x6f /* 'o' */ ) {",
       "equivalent": null
     },
     {
       "id": "ro-71",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "else if (key === \"o\" || key === \"g\") {",
-      "replacement": "else if (key === \"g\") {",
+      "original": "      if (c0 === 0x6f /* 'o' */ || c0 === 0x67 /* 'g' */) {",
+      "replacement": "      if (c0 === 0x67 /* 'g' */) {",
       "equivalent": null
     },
     {
       "id": "ro-72",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "      closeMesh();\n      const given",
-      "replacement": "      const given",
+      "original": "        closeMesh();",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "ro-73",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "const given = trimmed.slice(1).trim().slice(0, MESH_NAME_MAX);",
-      "replacement": "const given = trimmed.slice(1).trim();",
+      "original": "        const given = src.slice(s + 1, e).trim().slice(0, MESH_NAME_MAX);",
+      "replacement": "        const given = src.slice(s + 1, e).trim();",
       "equivalent": null
     },
     {
@@ -596,8 +596,8 @@
       "id": "ro-75",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "else if (MATERIAL.has(key)) material = true;",
-      "replacement": "else if (MATERIAL.has(key)) return;",
+      "original": "    if (MATERIAL.has(key)) material = true;",
+      "replacement": "    if (MATERIAL.has(key)) return;",
       "equivalent": null
     },
     {
@@ -636,40 +636,40 @@
       "id": "ro-80",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "      line += 1;\n      let to = stop;",
-      "replacement": "      let to = stop;",
+      "original": "    const stop = feed < 0 ? end : feed;\n    line += 1;",
+      "replacement": "    const stop = feed < 0 ? end : feed;\n",
       "equivalent": null
     },
     {
       "id": "ro-81",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "      if (source.charCodeAt(to - 1) === CR) to -= 1;\n",
-      "replacement": "\n",
+      "original": "    if (to > at && source.charCodeAt(to - 1) === CR) to -= 1;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "ro-82",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "      if (joined) to -= 1;\n",
-      "replacement": "\n",
+      "original": "      to -= 1;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "ro-83",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (text.length + (to - at) > MAX_OBJ_STATEMENT) {",
-      "replacement": "if (text.length + (to - at) >= MAX_OBJ_STATEMENT) {",
+      "original": "    } else {\n      if (to - at > MAX_OBJ_STATEMENT) {",
+      "replacement": "    } else {\n      if (to - at >= MAX_OBJ_STATEMENT) {",
       "equivalent": null
     },
     {
       "id": "ro-84",
       "file": "src/mesh/read-obj.ts",
       "test": "test/unit/mesh-read-obj.test.ts",
-      "original": "if (text.length + (to - at) > MAX_OBJ_STATEMENT) {",
-      "replacement": "if (to - at > MAX_OBJ_STATEMENT) {",
+      "original": "        if (text.length + (nextTo - at) > MAX_OBJ_STATEMENT) {",
+      "replacement": "        if ((nextTo - at) > MAX_OBJ_STATEMENT) {",
       "equivalent": null
     },
     {

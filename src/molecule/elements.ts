@@ -116,6 +116,12 @@ export const ELEMENT_COUNT = ROWS.length;
 
 /** The symbol in its usual form: the first letter in upper case and each other letter in lower case. */
 export function normalizeSymbol(text: string): string {
+  const len = text.length;
+  if (len === 0) return "";
+  const c0 = text.charCodeAt(0);
+  if (len === 1) return c0 >= 65 && c0 <= 90 ? text : text.toUpperCase();
+  const c1 = text.charCodeAt(1);
+  if (len === 2 && c0 >= 65 && c0 <= 90 && c1 >= 97 && c1 <= 122) return text;
   return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 }
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Build-time preparation, runs before tsc:
 //   1. Generates src/version.ts from the "version" field of package.json.
-//   2. Copies the resvg WASM binary into assets/.
+//   2. Compiles assembly/index.ts to assets/scieng-kernels.wasm with AssemblyScript.
+//   3. Copies the resvg WASM binary and pinned browser assets into assets/.
 
 import { createRequire } from "node:module";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +20,8 @@ const VERSION_DOC_COMMENT = '/** The version of the engine. It equals the "versi
 const VERSION_TS_PATH = path.join("src", "version.ts");
 const ASSETS_DIR = "assets";
 const WASM_TARGET_PATH = path.join(ASSETS_DIR, "index_bg.wasm");
+const KERNELS_SOURCE_PATH = path.join("assembly", "index.ts");
+const KERNELS_TARGET_PATH = path.join(ASSETS_DIR, "scieng-kernels.wasm");
 
 // Package (and the subpath inside it) whose WASM binary gets copied.
 const WASM_PACKAGE = "@resvg/resvg-wasm";
@@ -89,6 +92,9 @@ async function main() {
   await mkdir(path.join(root, ASSETS_DIR), { recursive: true });
   await writeFile(path.join(root, WASM_TARGET_PATH), wasmBytes);
 
+  // Compile the AssemblyScript SIMD kernels into assets/scieng-kernels.wasm.
+  await buildWasmKernels();
+
   // The pinned Mermaid build, a devDependency, is copied the same way. The browser stage serves it to pages.
   const mermaidSourcePath = createRequire(path.join(root, "package.json")).resolve(MERMAID_PACKAGE_FILE);
   await writeFile(path.join(root, MERMAID_TARGET_PATH), await readFile(mermaidSourcePath));
@@ -97,6 +103,68 @@ async function main() {
   const packageDir = path.join(root, "node_modules", "three");
   for (const [packagePath, target] of THREE_FILES) {
     await writeFile(path.join(root, ASSETS_DIR, target), await readFile(path.join(packageDir, packagePath)));
+  }
+
+  // Copy the structure JSON Schema files into dist/structure/schemas/ so lazy STRUCTURE_SCHEMAS reads and subpath exports find them.
+  const schemaSrcDir = path.join(root, "src", "structure", "schemas");
+  const schemaOutDir = path.join(root, "dist", "structure", "schemas");
+  await mkdir(schemaOutDir, { recursive: true });
+  for (const name of await readdir(schemaSrcDir)) {
+    if (!name.endsWith(".schema.json")) continue;
+    await writeFile(path.join(schemaOutDir, name), await readFile(path.join(schemaSrcDir, name)));
+  }
+}
+
+/** Compiles assembly/index.ts to assets/scieng-kernels.wasm using AssemblyScript. */
+async function buildWasmKernels() {
+  const asc = await import("assemblyscript/asc");
+  let compiledBytes;
+  const stderr = asc.createMemoryStream();
+  const { error } = await asc.main(
+    [
+      path.join(root, KERNELS_SOURCE_PATH),
+      "--outFile",
+      KERNELS_TARGET_PATH,
+      "--optimizeLevel",
+      "3",
+      "--shrinkLevel",
+      "0",
+      "--converge",
+      "--noAssert",
+      "--runtime",
+      "stub",
+      "--initialMemory",
+      "2",
+      "--enable",
+      "simd",
+      "--enable",
+      "bulk-memory",
+      "--enable",
+      "sign-extension",
+      "--enable",
+      "nontrapping-f2i",
+    ],
+    {
+      stderr,
+      writeFile(name, contents) {
+        if (name === KERNELS_TARGET_PATH) {
+          compiledBytes = contents;
+        }
+      },
+    },
+  );
+  if (error || !compiledBytes) {
+    throw new Error(`failed to compile ${KERNELS_SOURCE_PATH}: ${error?.message ?? stderr.toString()}`);
+  }
+  const targetPath = path.join(root, KERNELS_TARGET_PATH);
+  let currentBytes;
+  try {
+    currentBytes = await readFile(targetPath);
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+  }
+  if (!currentBytes || !currentBytes.equals(compiledBytes)) {
+    await writeFile(targetPath, compiledBytes);
   }
 }
 

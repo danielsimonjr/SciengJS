@@ -364,8 +364,8 @@
       "id": "md-rd-20",
       "file": "src/markdown/reader.ts",
       "test": "test/unit/markdown-reader.test.ts",
-      "original": "if (row[i] === \"\\\\\" && row[i + 1] === \"|\") {",
-      "replacement": "if (false) {",
+      "original": "    if (pipe > start && row.charCodeAt(pipe - 1) === 92) {",
+      "replacement": "    if (false) {",
       "equivalent": null
     },
     {
@@ -460,8 +460,8 @@
       "id": "md-rd-32",
       "file": "src/markdown/reader.ts",
       "test": "test/unit/markdown-reader.test.ts",
-      "original": "source.replace(/\\r\\n?/g, \"\\n\").split(\"\\n\")",
-      "replacement": "source.split(\"\\n\")",
+      "original": "  const normalized = source.includes(\"\\r\") ? source.replace(/\\r\\n?/g, \"\\n\") : source;",
+      "replacement": "  const normalized = source;",
       "equivalent": null
     },
     {
@@ -764,8 +764,8 @@
       "id": "md-dc-19",
       "file": "src/markdown/document.ts",
       "test": "test/unit/markdown-reader.test.ts",
-      "original": "const start = list.ordered && list.start !== 1 ?",
-      "replacement": "const start = list.ordered ?",
+      "original": "    let out = list.ordered && list.start !== 1 ? `<${tag} start=\"${list.start}\">\\n` : `<${tag}>\\n`;",
+      "replacement": "    let out = list.ordered ? `<${tag} start=\"${list.start}\">\\n` : `<${tag}>\\n`;",
       "equivalent": null
     },
     {

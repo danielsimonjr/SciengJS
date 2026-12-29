@@ -212,3 +212,8 @@ test("sibling SysML blocks are not a nest", () => {
   const source = Array.from({ length: MAX_NESTING + 10 }, (_, i) => `package p${i} { part def A${i}; }`).join("\n");
   expect(() => parseSysml(source, false)).not.toThrow();
 });
+
+test("a closing tag with no matching opener does not lower the scan depth", () => {
+  const page = "<div>".repeat(MAX_NESTING) + "</span><div>";
+  expect(rejection(() => prescanHtmlDepth(page)).code).toBe("E_LIMIT");
+});

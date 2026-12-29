@@ -106,7 +106,7 @@ describe("YAML errors", () => {
       "k: &anchor hi", "v: *anchor", "a: [!custom x]", "row: !!str ok", "a: {<<: {x: 1}}", "a: 1\n---\nb: 2", "%YAML 1.2\n---\nx",
       "1: x", "true: x", "{null: y}", "? [a, b]\n: c", ".NaN", "-.Inf", "+.INF", "1e400", "9007199254740992", "0x20000000000000",
       "__proto__: {bad: true}", "a: {prototype: x}", "constructor: {x: 1}", "a: [\"k\", {\"__pro\\u0074o__\": 0}]",
-      "---\n---\n", "---\n--- 2\n", "x: 1e-5000", "a: |2\n  x",
+      "---\n---\n", "---\n--- 2\n", "x: 1e-5000", "x: -1e-5000", "a: |2\n  x",
     ]) {
       expect(rejection(() => parseYaml(source)).code, source).toBe("E_UNSUPPORTED");
     }

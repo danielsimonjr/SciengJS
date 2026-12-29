@@ -188,75 +188,163 @@ function reference(scope: Scope, ref: unknown): void {
   }
 }
 
+const REF_PROPS_CACHE = new WeakMap<object, readonly string[]>();
+
+function refPropsOf(definition: { props?: Record<string, unknown> } | undefined): readonly string[] {
+  const props = definition?.props;
+  if (!props) return [];
+  let cached = REF_PROPS_CACHE.get(props);
+  if (cached === undefined) {
+    const refs: string[] = [];
+    for (const key in props) {
+      if (props[key] === "ref") refs.push(key);
+    }
+    cached = refs;
+    REF_PROPS_CACHE.set(props, cached);
+  }
+  return cached;
+}
+
 // Only references in the meaning tree and its source levels decide which ids enter.
 // Do this pass before the writer so that backward and forward links have one rule.
-function scopes(input: Input, root: Element): WeakMap<object,Scope> {
-  const known = new WeakMap<object,Scope>();
+function scopes(input: Input, root: Element): WeakMap<object, Scope> {
+  const known = new WeakMap<object, Scope>();
   const first: Scope = { doc: input.model, ids: new Set() };
   const stack = [{ node: root, scope: first }];
   while (stack.length) {
     const { node, scope } = stack.pop()!;
-    const [id,kind] = pair(scope,node.type);
-    const prefix = node.type.split(":",1)[0];
-    if (id !== "core" && own(scope.doc.vocabularies,prefix)?.required !== true) continue;
-    known.set(node,scope);
-    if (node.type === "core:table" && Array.isArray(node.recordChunks)) {
-      for (const child of node.children ?? []) {
-        const column = child.props?.values;
-        if (object(column) && object(column.chunks) && typeof column.chunks.record === "number") {
-          input.records?.set(column,node.recordChunks[column.chunks.record]);
+    const nodeType = node.type;
+    const colon = nodeType.indexOf(":");
+    const prefix = nodeType.slice(0, colon);
+    const kind = nodeType.slice(colon + 1);
+    const vocabEntry = own(scope.doc.vocabularies, prefix);
+    const id = String(vocabEntry?.id ?? prefix);
+    if (id !== "core" && vocabEntry?.required !== true) continue;
+    known.set(node, scope);
+    if (nodeType === "core:table" && Array.isArray(node.recordChunks)) {
+      const children = node.children;
+      if (children !== undefined) {
+        for (let i = 0; i < children.length; i++) {
+          const column = children[i]!.props?.values;
+          if (object(column) && object(column.chunks) && typeof column.chunks.record === "number") {
+            input.records?.set(column, node.recordChunks[column.chunks.record]);
+          }
         }
       }
     }
-    const vocab = id === "core" ? CORE : own(BASE,id) ?? own(input.registry,id);
-    const definition = own(vocab?.kinds,kind);
-    for (const [key, spec] of Object.entries(definition?.props ?? {})) {
-      if (spec === "ref") reference(scope,own(node.props,key));
+    const vocab = id === "core" ? CORE : (own(BASE, id) ?? own(input.registry, id));
+    const definition = own(vocab?.kinds, kind);
+    const refs = refPropsOf(definition);
+    if (refs.length > 0 && node.props !== undefined) {
+      for (let i = 0; i < refs.length; i++) reference(scope, own(node.props, refs[i]!));
     }
-    if (node.type === "core:comment") reference(scope,node.at);
-    for (const end of node.ends ?? []) {
-      reference(scope,end.ref);
-      if (Array.isArray(end.path)) for (const hop of end.path) reference(scope,hop);
+    if (nodeType === "core:comment") reference(scope, node.at);
+    const ends = node.ends;
+    if (ends !== undefined) {
+      for (let i = 0; i < ends.length; i++) {
+        const end = ends[i]!;
+        reference(scope, end.ref);
+        if (Array.isArray(end.path)) {
+          for (let j = 0; j < end.path.length; j++) reference(scope, end.path[j]);
+        }
+      }
     }
-    for (const level of node.levels ?? []) if (level.origin === "source") {
-      reference(scope,(level as Fields).view);
-      stack.push({ node:level.node, scope });
+    const levels = node.levels;
+    if (levels !== undefined) {
+      for (let i = 0; i < levels.length; i++) {
+        const level = levels[i]!;
+        if (level.origin === "source") {
+          reference(scope, (level as Fields).view);
+          stack.push({ node: level.node, scope });
+        }
+      }
     }
-    for (const child of node.children ?? []) if (child.derived !== true) stack.push({ node:child,scope });
-    if (node.type === "core:embed" && object(node.source) && node.source.text === undefined) {
+    const children = node.children;
+    if (children !== undefined) {
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i]!;
+        if (child.derived !== true) stack.push({ node: child, scope });
+      }
+    }
+    if (nodeType === "core:embed" && object(node.source) && node.source.text === undefined) {
       const doc = node as unknown as Model;
-      stack.push({ node: doc.root, scope: { doc, parent:scope, ids:new Set() } });
+      stack.push({ node: doc.root, scope: { doc, parent: scope, ids: new Set() } });
     }
   }
   return known;
 }
 
+function hasAnyKey(obj: Fields): boolean {
+  for (const _ in obj) return true;
+  return false;
+}
+
 function element(node: Element, scope: Scope, input: Input): Fields {
   const out: Fields = Object.create(null);
-  for (const [key,value] of Object.entries(node)) {
+  const isEmbed = node.type === "core:embed";
+  const embedHasSource = isEmbed && object(node.source) && node.source.text !== undefined;
+  const isOpaque = node.type === "core:opaque";
+  for (const key in node) {
+    if (!Object.hasOwn(node, key)) continue;
     if (key === "recordChunks" || key === "position" || key === "derived" || key === "from") continue;
+    const value = (node as unknown as Fields)[key];
     if (key === "id" && !scope.ids.has(String(value))) continue;
-    if (node.type === "core:embed") {
-      const source = object(node.source) && node.source.text !== undefined;
-      if (["scieng","vocabularies","losses","request","positionEncoding"].includes(key) ||
-          (source && key === "root") || (!source && key === "source")) continue;
-    }
-    if (key === "type") out.type = pair(scope,node.type);
-    else if (key === "data" && object(value)) {
-      const data: Fields = Object.create(null);
-      for (const name of Object.keys(value)) data[JSON.stringify(pair(scope,name))] = value[name];
-      if (Object.keys(data).length) out.data = data;
-    } else if (key === "props" && object(value)) {
-      const props: Fields = Object.create(null);
-      const skip = new Set(Array.isArray(node.derived) ? node.derived : []);
-      for (const name of Object.keys(value)) if (!skip.has(name)) {
-        props[name] = node.type === "core:opaque" && name === "chunk" ? digest(bytes(input,value[name])) : value[name];
+    if (isEmbed) {
+      if (
+        key === "scieng" ||
+        key === "vocabularies" ||
+        key === "losses" ||
+        key === "request" ||
+        key === "positionEncoding" ||
+        (embedHasSource && key === "root") ||
+        (!embedHasSource && key === "source")
+      ) {
+        continue;
       }
-      if (Object.keys(props).length) out.props = props;
+    }
+    if (key === "type") {
+      out.type = pair(scope, node.type);
+    } else if (key === "data" && object(value)) {
+      const data: Fields = Object.create(null);
+      let count = 0;
+      for (const name in value) {
+        if (!Object.hasOwn(value, name)) continue;
+        data[JSON.stringify(pair(scope, name))] = value[name];
+        count++;
+      }
+      if (count > 0) out.data = data;
+    } else if (key === "props" && object(value)) {
+      const derived = Array.isArray(node.derived) && node.derived.length > 0 ? node.derived : undefined;
+      if (derived === undefined && !isOpaque) {
+        if (hasAnyKey(value)) out.props = value;
+      } else {
+        const skip = derived !== undefined ? new Set(derived) : undefined;
+        const props: Fields = Object.create(null);
+        let count = 0;
+        for (const name in value) {
+          if (!Object.hasOwn(value, name) || (skip !== undefined && skip.has(name))) continue;
+          props[name] = isOpaque && name === "chunk" ? digest(bytes(input, value[name])) : value[name];
+          count++;
+        }
+        if (count > 0) out.props = props;
+      }
     } else if (key === "levels" || key === "children") {
-      const kept = (value as Fields[]).filter(item => key === "levels" ? item.origin === "source" : item.derived !== true);
-      if (kept.length) out[key] = kept;
-    } else out[key] = value;
+      const arr = value as Fields[];
+      let kept: Fields[] | undefined;
+      for (let i = 0; i < arr.length; i++) {
+        const item = arr[i]!;
+        const keep = key === "levels" ? item.origin === "source" : item.derived !== true;
+        if (!keep) {
+          if (kept === undefined) kept = arr.slice(0, i);
+        } else if (kept !== undefined) {
+          kept.push(item);
+        }
+      }
+      const finalList = kept ?? arr;
+      if (finalList.length > 0) out[key] = finalList;
+    } else {
+      out[key] = value;
+    }
   }
   return out;
 }

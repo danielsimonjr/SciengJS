@@ -2,8 +2,6 @@ import { parentPort, workerData } from "node:worker_threads";
 import { RenderError, RENDER_ERROR_CODES, isRenderError, type RenderErrorCode } from "../errors.ts";
 import type { BackendOutput, PooledWorkerInit, WorkerInputType, WorkerJob, WorkerMessage } from "./protocol.ts";
 import { cappedDiagnostics, cappedWarnings } from "../diagnostics.ts";
-import { setProfileRoot } from "../browser/profile.ts";
-import { parentLauncher, setBrowserLauncher } from "../browser/launcher.ts";
 import { stackOverflowError } from "../nesting.ts";
 import { describeThrown } from "./thrown.ts";
 import { installWasmLimit, type WasmLimit } from "./wasm-limit.ts";
@@ -59,18 +57,33 @@ async function run(job: WorkerJob<WorkerInputType>, wasm: WasmLimit | undefined,
   }
 }
 
+function isWholeArrayBuffer(view: Uint8Array): view is Uint8Array<ArrayBuffer> {
+  return view.buffer instanceof ArrayBuffer && view.byteOffset === 0 && view.byteLength === view.buffer.byteLength;
+}
+
 function postReply(message: WorkerMessage): void {
   if (!message.ok && !(RENDER_ERROR_CODES as readonly string[]).includes(message.code)) {
     message.code = "E_INTERNAL" satisfies RenderErrorCode;
   }
-  if (
-    message.ok &&
-    message.bytes.buffer instanceof ArrayBuffer &&
-    message.bytes.byteOffset === 0 &&
-    message.bytes.byteLength === message.bytes.buffer.byteLength
-  ) {
-    parentPort?.postMessage(message, [message.bytes.buffer]);
-    return;
+  if (message.ok) {
+    const assets = message.assets;
+    if (assets === undefined || assets.length === 0) {
+      if (isWholeArrayBuffer(message.bytes)) {
+        parentPort?.postMessage(message, [message.bytes.buffer]);
+        return;
+      }
+    } else {
+      const buffers = new Set<ArrayBuffer>();
+      if (isWholeArrayBuffer(message.bytes)) buffers.add(message.bytes.buffer);
+      for (let i = 0; i < assets.length; i++) {
+        const bytes = assets[i]!.bytes;
+        if (isWholeArrayBuffer(bytes)) buffers.add(bytes.buffer);
+      }
+      if (buffers.size > 0) {
+        parentPort?.postMessage(message, [...buffers]);
+        return;
+      }
+    }
   }
   parentPort?.postMessage(message);
 }
@@ -83,9 +96,15 @@ if ("pooled" in init && init.pooled === true) {
   });
 } else {
   const job = init as WorkerJob<WorkerInputType>;
-  setProfileRoot(job.jobDir);
+  if (job.jobDir !== undefined) {
+    const { setProfileRoot } = await import("../browser/profile.ts");
+    setProfileRoot(job.jobDir);
+  }
   // The parent starts each browser, so that the parent reads its exit after this worker ends at any point.
-  if (parentPort !== null) setBrowserLauncher(parentLauncher(parentPort));
+  if (parentPort !== null) {
+    const { parentLauncher, setBrowserLauncher } = await import("../browser/launcher.ts");
+    setBrowserLauncher(parentLauncher(parentPort));
+  }
   const wasm = job.maxMemoryMb === undefined ? undefined : installWasmLimit(job.maxMemoryMb);
   const message = await run(job, wasm, false);
   postReply(message);

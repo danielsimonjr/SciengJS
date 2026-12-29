@@ -1,15 +1,24 @@
 import { RenderError } from "../errors.ts";
+import { LAS_COLORS, LAS_LIMIT } from "../option-limits.ts";
 import type { LasHeader } from "../structure/types.ts";
 import type { CadMesh } from "./read.ts";
+
+export { LAS_COLORS, LAS_LIMIT } from "../option-limits.ts";
 
 /** The minimum byte count of each supported point format. Zero marks a waveform format. */
 const SIZES = [20, 28, 26, 34, 0, 0, 30, 36, 38];
 /** The offset of the first RGB channel in a record. Zero means no colour. */
 const RGB = [0, 0, 20, 28, 0, 0, 0, 30, 30];
-/** The largest selection, before the memory check. */
-export const LAS_LIMIT = 1000000;
-/** The available colour methods. */
-export const LAS_COLORS = ["class", "elevation", "rgb"] as const;
+
+/** Precomputed RGB colour table for LAS classification codes 0..255. */
+const CLASS_R = new Float32Array(256);
+const CLASS_G = new Float32Array(256);
+const CLASS_B = new Float32Array(256);
+for (let id = 0; id < 256; id++) {
+  CLASS_R[id] = ((id * 97 + 37) % 256) / 255;
+  CLASS_G[id] = ((id * 157 + 157) % 256) / 255;
+  CLASS_B[id] = ((id * 53 + 211) % 256) / 255;
+}
 
 /** Rejects an invalid LAS field before the reader uses it. */
 function reject(field: string): never {
@@ -87,26 +96,63 @@ export function lasPoints(source: string | Uint8Array, options: Record<string, u
   if (stride > 1) warnings.push(`LAS output keeps ${count} of ${h.pointCount} points`);
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const p = h.pointOffset + i * stride * h.pointSize;
-    const k = i * 3;
-    for (let j = 0; j < 3; j++) {
-      positions[k + j] = d.getInt32(p + 4 * j, true) * h.scale[j]! + h.offset[j]!;
-      if (!Number.isFinite(positions[k + j])) reject("point coordinate");
+  const sx = h.scale[0]!, sy = h.scale[1]!, sz = h.scale[2]!;
+  const ox = h.offset[0]!, oy = h.offset[1]!, oz = h.offset[2]!;
+  const step = stride * h.pointSize;
+  let p = h.pointOffset;
+  let k = 0;
+  if (color === "rgb") {
+    for (let i = 0; i < count; i++) {
+      const px = d.getInt32(p, true) * sx + ox;
+      const py = d.getInt32(p + 4, true) * sy + oy;
+      const pz = d.getInt32(p + 8, true) * sz + oz;
+      positions[k] = px;
+      positions[k + 1] = py;
+      positions[k + 2] = pz;
+      if (!Number.isFinite(positions[k]! + positions[k + 1]! + positions[k + 2]!)) reject("point coordinate");
+      colors[k] = d.getUint16(p + rgb, true) / 65535;
+      colors[k + 1] = d.getUint16(p + rgb + 2, true) / 65535;
+      colors[k + 2] = d.getUint16(p + rgb + 4, true) / 65535;
+      p += step;
+      k += 3;
     }
-    if (color === "rgb") {
-      for (let j = 0; j < 3; j++) colors[k + j] = d.getUint16(p + rgb + j * 2, true) / 65535;
-    } else if (color === "elevation") {
-      const z = d.getInt32(p + 8, true) * h.scale[2]! + h.offset[2]!;
-      const t = Math.max(0, Math.min(1, (z - h.min[2]!) / (h.max[2]! - h.min[2]! || 1)));
+  } else if (color === "elevation") {
+    const minZ = h.min[2]!;
+    const spanZ = h.max[2]! - minZ || 1;
+    for (let i = 0; i < count; i++) {
+      const px = d.getInt32(p, true) * sx + ox;
+      const py = d.getInt32(p + 4, true) * sy + oy;
+      const pz = d.getInt32(p + 8, true) * sz + oz;
+      positions[k] = px;
+      positions[k + 1] = py;
+      positions[k + 2] = pz;
+      if (!Number.isFinite(positions[k]! + positions[k + 1]! + positions[k + 2]!)) reject("point coordinate");
+      let t = (pz - minZ) / spanZ;
+      if (t < 0) t = 0;
+      else if (t > 1) t = 1;
       if (!Number.isFinite(t)) reject("elevation");
       colors[k] = t;
       colors[k + 2] = 1 - t;
-    } else {
-      const id = h.pointFormat < 6 ? d.getUint8(p + 15) & 31 : d.getUint8(p + 16);
-      colors[k] = ((id * 97 + 37) % 256) / 255;
-      colors[k + 1] = ((id * 157 + 157) % 256) / 255;
-      colors[k + 2] = ((id * 53 + 211) % 256) / 255;
+      p += step;
+      k += 3;
+    }
+  } else {
+    const classOff = h.pointFormat < 6 ? 15 : 16;
+    const classMask = h.pointFormat < 6 ? 31 : 255;
+    for (let i = 0; i < count; i++) {
+      const px = d.getInt32(p, true) * sx + ox;
+      const py = d.getInt32(p + 4, true) * sy + oy;
+      const pz = d.getInt32(p + 8, true) * sz + oz;
+      positions[k] = px;
+      positions[k + 1] = py;
+      positions[k + 2] = pz;
+      if (!Number.isFinite(positions[k]! + positions[k + 1]! + positions[k + 2]!)) reject("point coordinate");
+      const id = d.getUint8(p + classOff) & classMask;
+      colors[k] = CLASS_R[id]!;
+      colors[k + 1] = CLASS_G[id]!;
+      colors[k + 2] = CLASS_B[id]!;
+      p += step;
+      k += 3;
     }
   }
   return { name: "LAS", positions, colors, points: true, normals: undefined, indices: new Uint32Array(), faces: [] };

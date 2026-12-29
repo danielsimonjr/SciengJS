@@ -1,12 +1,10 @@
-import { MathML } from "@mathjax/src/js/input/mathml.js";
-import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { options as entityOptions } from "@mathjax/src/js/util/Entities.js";
 import { isRenderError, RenderError } from "../errors.ts";
 import "./font-ranges.ts";
 import { readMathml } from "./mathml.ts";
-import { finishMathmlSvg, type MathmlSvg } from "./mathml-draw-async.ts";
-import { sharedAdaptor } from "./adaptor.ts";
-import { resetSharedSvgOutput, sharedSvgOutput } from "./runtime.ts";
+import { finishMathmlSvg, sharedMathmlDocument, type MathmlSvg } from "./mathml-draw-async.ts";
+import { serializeLiteXml, sharedAdaptor } from "./adaptor.ts";
+import { resetSharedSvgOutput } from "./runtime.ts";
 
 export type { MathmlSvg } from "./mathml-draw-async.ts";
 
@@ -19,12 +17,11 @@ export type { MathmlSvg } from "./mathml-draw-async.ts";
 export function drawMathml(checked: string): MathmlSvg {
   // The checked text holds only the five entities that MathJax knows. The load of an entity file stays off as a second guard.
   entityOptions.loadMissingEntities = false;
-  const adaptor = sharedAdaptor();
-  const output = sharedSvgOutput(true);
+  sharedAdaptor();
+  const doc = sharedMathmlDocument(true);
   let container: string;
   try {
-    const doc = mathjax.document("", { InputJax: new MathML(), OutputJax: output });
-    container = adaptor.serializeXML(doc.convert(checked, {}));
+    container = serializeLiteXml(doc.convert(checked, {}));
   } catch (err) {
     resetSharedSvgOutput();
     // A full call stack keeps its type, so the worker maps it to E_LIMIT.

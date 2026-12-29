@@ -8,16 +8,20 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 465 |
-| Total Test Files | 500 |
-| Source Files with Tests | 348 |
-| Source Files without Tests | 117 |
-| Coverage (raw, direct-import) | **74.8%** |
+| Total Source Files | 472 |
+| Total Test Files | 501 |
+| Source Files with Tests | 352 |
+| Source Files without Tests | 120 |
+| Coverage (raw, direct-import) | **74.6%** |
 ---
 
 ## Source Files Not Imported By A Test
 
-The following 117 source files are not directly imported by any test file:
+The following 120 source files are not directly imported by any test file:
+
+### root/
+
+- `assembly/index.ts`
 
 ### bpmn/
 
@@ -130,6 +134,7 @@ The following 117 source files are not directly imported by any test file:
 
 ### mesh/
 
+- `src/mesh/ascii-number.ts`
 - `src/mesh/backend-las.ts`
 - `src/mesh/backend-pdf3d.ts`
 - `src/mesh/backend-ply.ts`
@@ -209,6 +214,7 @@ The following 117 source files are not directly imported by any test file:
 ### worker/
 
 - `src/worker/entry.ts`
+- `src/worker/spawn.ts`
 - `src/worker/wasm-limit.ts`
 
 ### xml/
@@ -343,7 +349,7 @@ The following 117 source files are not directly imported by any test file:
 | `fits/render.ts` | `fits.test.ts`, `writers.test.ts`, `fits-image.test.ts`, `fits-tiles.test.ts` |
 | `fits/rice.ts` | `fits-tiles.test.ts` |
 | `fits/source.ts` | `fits-backends.test.ts` |
-| `fits/stretch.ts` | `fits-stretch.test.ts` |
+| `fits/stretch.ts` | `fits-stretch.test.ts`, `wasm-kernels.test.ts` |
 | `fits/table-figure.ts` | `fits-table-corpus.test.ts`, `fits-table-figure.test.ts` |
 | `fits/table.ts` | `fits-table.test.ts` |
 | `geojson/backend-json.ts` | `geojson-backends.test.ts`, `geojson-corpus.test.ts`, `geojson-map-types.test.ts` |
@@ -403,15 +409,15 @@ The following 117 source files are not directly imported by any test file:
 | `math/backend-png.ts` | `math-backends.test.ts`, `math-char-limit.test.ts` |
 | `math/backend-svg.ts` | `math-backends.test.ts`, `math-char-limit.test.ts` |
 | `math/font-lazy.ts` | `math-font-ranges.test.ts`, `mathml-output.test.ts` |
-| `math/font-ranges.ts` | `math-backends.test.ts`, `math-font-ranges.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/index.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-draw-async.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-draw.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts` |
-| `math/mathml-write.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/mathml.ts` | `format-pairs.test.ts`, `math-backends.test.ts`, `math-tag.test.ts`, `mathml-check.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts` |
-| `math/svg-post.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts` |
+| `math/font-ranges.ts` | `math-backends.test.ts`, `math-font-ranges.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `worker-pool.test.ts` |
+| `math/index.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `worker-pool.test.ts` |
+| `math/mathml-draw-async.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `worker-pool.test.ts` |
+| `math/mathml-draw.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `worker-pool.test.ts` |
+| `math/mathml-write.ts` | `math-backends.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `worker-pool.test.ts` |
+| `math/mathml.ts` | `format-pairs.test.ts`, `math-backends.test.ts`, `math-tag.test.ts`, `mathml-check.test.ts`, `mathml-input.test.ts`, `mathml-output.test.ts`, `worker-pool.test.ts` |
+| `math/svg-post.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts`, `worker-pool.test.ts` |
 | `math/tag.ts` | `math-tag.test.ts` |
-| `math/tex.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts` |
+| `math/tex.ts` | `math-backends.test.ts`, `math-chem-limit.test.ts`, `math-svg.test.ts`, `math-tag.test.ts`, `mathml-input.test.ts`, `nesting.test.ts`, `worker-pool.test.ts` |
 | `mdz/archive.ts` | `format-pairs.test.ts`, `mdz-archive.test.ts`, `mdz-page.test.ts`, `mdz-write.test.ts`, `mdz.test.ts`, `stage-network.test.ts` |
 | `mdz/index.ts` | `mdz-write.test.ts`, `mdz.test.ts` |
 | `mdz/page.ts` | `mdz-page.test.ts` |
@@ -447,7 +453,7 @@ The following 117 source files are not directly imported by any test file:
 | `mesh/edges.ts` | `mesh-edges-linear.test.ts`, `mesh-edges.test.ts` |
 | `mesh/file-unit.ts` | `mesh-unit-scan.test.ts`, `mesh-units.test.ts` |
 | `mesh/finite.ts` | `mesh-finite.test.ts` |
-| `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-points.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
+| `mesh/glb.ts` | `mesh-viewer.test.ts`, `glb-writer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-points.test.ts`, `mesh-read-glb.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `wasm-kernels.test.ts` |
 | `mesh/index.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
 | `mesh/las.ts` | `array-budgets.test.ts`, `las.test.ts` |
 | `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
@@ -463,7 +469,7 @@ The following 117 source files are not directly imported by any test file:
 | `mesh/read-usd.ts` | `usd-source-render.test.ts` |
 | `mesh/read.ts` | `mesh-viewer.test.ts`, `geometry-size.test.ts`, `geometry.test.ts`, `cad-numeric-contract.test.ts`, `format-pairs.test.ts`, `glb-writer.test.ts`, `interchange-binary.test.ts`, `mesh-dxf.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-glb.test.ts`, `mesh-limit.test.ts`, `mesh-read-3mf.test.ts`, `mesh-units.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `u3d.test.ts`, `usd-source-render.test.ts`, `usda-mesh.test.ts`, `usdz-read.test.ts` |
 | `mesh/section-index.ts` | `mesh-section-index.test.ts` |
-| `mesh/stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
+| `mesh/stl.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `wasm-kernels.test.ts` |
 | `mesh/structure.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `structure-write.test.ts`, `usd-source-render.test.ts` |
 | `mesh/threemf-model.ts` | `mesh-3mf-copies.test.ts`, `mesh-3mf-model.test.ts`, `mesh-read-3mf.test.ts` |
 | `mesh/threemf.ts` | `mesh-viewer.test.ts`, `cad-names.test.ts`, `mesh-3mf.test.ts`, `mesh-file-render.test.ts`, `mesh-finite.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `mesh-zip.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts` |
@@ -479,7 +485,7 @@ The following 117 source files are not directly imported by any test file:
 | `mesh/viewer-script.ts` | `mesh-viewer-script.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer-script.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/wall-clearance.ts` | `cad-names.test.ts`, `mesh-dfm.test.ts` |
-| `mesh/zip.ts` | `mdz.test.ts`, `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
+| `mesh/zip.ts` | `fits-png.test.ts`, `mdz.test.ts`, `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
 | `model/container.ts` | `digest.test.ts`, `writers.test.ts`, `model-container.test.ts` |
 | `model/digest.ts` | `digest.test.ts`, `large-keys.test.ts`, `gpx.test.ts`, `vectors.test.ts` |
 | `model/expand.ts` | `reader.test.ts`, `vectors.test.ts` |
@@ -530,6 +536,7 @@ The following 117 source files are not directly imported by any test file:
 | `newick/draw.ts` | `newick-draw.test.ts` |
 | `newick/reader.ts` | `newick-backends.test.ts`, `newick-draw.test.ts`, `newick-reader.test.ts` |
 | `newick/render.ts` | `newick-backends.test.ts`, `newick-corpus.test.ts`, `newick-draw.test.ts` |
+| `src/option-limits.ts` | `fits.test.ts`, `array-budgets.test.ts`, `cdf-figure.test.ts`, `cdf-nasa.test.ts`, `dicom.test.ts`, `fits-image.test.ts`, `fits-reader.test.ts`, `fits-stretch.test.ts`, `fits-table-backends.test.ts`, `fits-table-corpus.test.ts`, `fits-table-figure.test.ts`, `fits-table.test.ts`, `fits-tiles.test.ts`, `geojson-backends.test.ts`, `geojson-corpus.test.ts`, `geojson-draw.test.ts`, `geojson-gpx.test.ts`, `geojson-map-types.test.ts`, `geojson-project.test.ts`, `geojson-reader.test.ts`, `geojson-wkt.test.ts`, `interchange-cdf.test.ts`, `las.test.ts`, `plot-table-corpus.test.ts`, `plot-table.test.ts`, `plot-touchstone-corpus.test.ts`, `plot-touchstone.test.ts`, `stage-bounds.test.ts`, `vcd-corpus.test.ts`, `vcd-reader.test.ts`, `vcd-sample.test.ts`, `wasm-kernels.test.ts` |
 | `src/options.ts` | `additional.test.ts`, `model.test.ts`, `browser-egress.test.ts`, `browser-element.test.ts`, `browser-lifetime.test.ts`, `browser-navigation.test.ts`, `browser-render.test.ts`, `cdf-image-formats.test.ts`, `chem-pdf.test.ts`, `dicom-images.test.ts`, `fits-image-formats.test.ts`, `fits-table-formats.test.ts`, `format-pairs.test.ts`, `image-formats.test.ts`, `interchange-cdf.test.ts`, `interchange-ply.test.ts`, `ipynb-pdf.test.ts`, `las-images.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `mermaid-browser-corpus.test.ts`, `mermaid-browser.test.ts`, `mermaid-embedded-reach.test.ts`, `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `obj-3mf-browser.test.ts`, `pdf-pages.test.ts`, `plot-pdf.test.ts`, `svg-output-safety-browser.test.ts`, `tex-font-rdf.test.ts`, `tex-special-markup.test.ts`, `tikz-render.test.ts`, `usd-browser.test.ts`, `cad-deep-nesting.test.ts`, `cad-numeric-contract.test.ts`, `cdf-backends.test.ts`, `check.test.ts`, `chem-render.test.ts`, `chem-sdf-render.test.ts`, `cmmn-backends.test.ts`, `dmn-backends.test.ts`, `dmn-md.test.ts`, `dmn-structure.test.ts`, `dxf-binary-render.test.ts`, `fits-table-backends.test.ts`, `format-pairs.test.ts`, `gallery-page.test.ts`, `geojson-map-types.test.ts`, `graph-dot-nesting.test.ts`, `hdf5-render.test.ts`, `html-md-render.test.ts`, `html-output-safety.test.ts`, `image-formats.test.ts`, `index-exports.test.ts`, `interchange-pairs.test.ts`, `interchange-render.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts`, `math-char-limit.test.ts`, `math-chem-limit.test.ts`, `mdz.test.ts`, `mermaid-linear-scan.test.ts`, `mermaid-route-lenient.test.ts`, `mesh-drawing-limit.test.ts`, `mesh-drawing-svg.test.ts`, `mesh-file-drawing.test.ts`, `mesh-file-render.test.ts`, `mesh-ply-render.test.ts`, `mesh-prc-render.test.ts`, `mesh-usd.test.ts`, `model-basic.test.ts`, `modelica-backends.test.ts`, `molecule-backends.test.ts`, `molecule-json.test.ts`, `nesting.test.ts`, `network-backends.test.ts`, `obj-3mf-render.test.ts`, `options-contract.test.ts`, `options-export.test.ts`, `options-table.test.ts`, `outline.test.ts`, `plot-jcamp-render.test.ts`, `plot-table-render.test.ts`, `plot-touchstone-render.test.ts`, `ply-schema.test.ts`, `render-all.test.ts`, `returned-error.test.ts`, `sarif.test.ts`, `scxml-backends.test.ts`, `svg-output-safety.test.ts`, `tex-detect-scale.test.ts`, `usd-source-render.test.ts`, `usdc-render.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts`, `worker-pool.test.ts` |
 | `outline/mesh.ts` | `outline-mesh.test.ts` |
 | `outline/model.ts` | `interchange-files.test.ts` |
@@ -594,6 +601,9 @@ The following 117 source files are not directly imported by any test file:
 | `vcd/render.ts` | `vcd-backends.test.ts`, `vcd-corpus.test.ts` |
 | `vcd/sample.ts` | `vcd-corpus.test.ts`, `vcd-sample.test.ts` |
 | `src/version.ts` | `config-assets.test.ts`, `sarif.test.ts`, `version.test.ts` |
+| `wasm/index.ts` | `wasm-kernels.test.ts` |
+| `wasm/kernels.ts` | `wasm-kernels.test.ts` |
+| `wasm/loader.ts` | `wasm-kernels.test.ts` |
 | `wavedrom/annotations.ts` | `wavedrom-annotations.test.ts` |
 | `wavedrom/backend-pdf.ts` | `wavedrom-backends.test.ts` |
 | `wavedrom/draw.ts` | `wavedrom-draw.test.ts`, `wavedrom-overlay.test.ts` |
@@ -689,7 +699,7 @@ The following 117 source files are not directly imported by any test file:
 | `drawing/drawing.test.ts` | 3 files |
 | `dxf/blocks.test.ts` | 5 files |
 | `dxf/source.test.ts` | 2 files |
-| `fits/fits.test.ts` | 3 files |
+| `fits/fits.test.ts` | 4 files |
 | `gpx/gpx.test.ts` | 4 files |
 | `markdown/route.test.ts` | 2 files |
 | `slice/recorder.test.ts` | 0 files |
@@ -728,7 +738,7 @@ The following 117 source files are not directly imported by any test file:
 | `tex-tools/release-sources.test.mjs` | 0 files |
 | `tex-tools/tangle.test.mjs` | 0 files |
 | `tex-tools/trip-gate.test.mjs` | 0 files |
-| `unit/array-budgets.test.ts` | 7 files |
+| `unit/array-budgets.test.ts` | 8 files |
 | `unit/assets.test.ts` | 2 files |
 | `unit/bpmn-backends.test.ts` | 0 files |
 | `unit/bpmn-corpus.test.ts` | 2 files |
@@ -763,8 +773,8 @@ The following 117 source files are not directly imported by any test file:
 | `unit/capability-routes.test.ts` | 5 files |
 | `unit/cdf-backends.test.ts` | 11 files |
 | `unit/cdf-corpus.test.ts` | 2 files |
-| `unit/cdf-figure.test.ts` | 2 files |
-| `unit/cdf-nasa.test.ts` | 8 files |
+| `unit/cdf-figure.test.ts` | 3 files |
+| `unit/cdf-nasa.test.ts` | 9 files |
 | `unit/cdf-records.test.ts` | 1 files |
 | `unit/cdf-time.test.ts` | 1 files |
 | `unit/cdf-values.test.ts` | 2 files |
@@ -790,7 +800,7 @@ The following 117 source files are not directly imported by any test file:
 | `unit/crash-handler-wait.test.ts` | 0 files |
 | `unit/dataset-render.test.ts` | 1 files |
 | `unit/declared-imports.test.ts` | 0 files |
-| `unit/dicom.test.ts` | 3 files |
+| `unit/dicom.test.ts` | 4 files |
 | `unit/dmn-backends.test.ts` | 2 files |
 | `unit/dmn-corpus.test.ts` | 6 files |
 | `unit/dmn-dot.test.ts` | 3 files |
@@ -815,25 +825,25 @@ The following 117 source files are not directly imported by any test file:
 | `unit/fits-backends.test.ts` | 9 files |
 | `unit/fits-cards.test.ts` | 1 files |
 | `unit/fits-corpus.test.ts` | 2 files |
-| `unit/fits-image.test.ts` | 3 files |
-| `unit/fits-png.test.ts` | 1 files |
-| `unit/fits-reader.test.ts` | 1 files |
-| `unit/fits-stretch.test.ts` | 1 files |
-| `unit/fits-table-backends.test.ts` | 8 files |
-| `unit/fits-table-corpus.test.ts` | 5 files |
-| `unit/fits-table-figure.test.ts` | 3 files |
-| `unit/fits-table.test.ts` | 2 files |
-| `unit/fits-tiles.test.ts` | 5 files |
+| `unit/fits-image.test.ts` | 4 files |
+| `unit/fits-png.test.ts` | 2 files |
+| `unit/fits-reader.test.ts` | 2 files |
+| `unit/fits-stretch.test.ts` | 2 files |
+| `unit/fits-table-backends.test.ts` | 9 files |
+| `unit/fits-table-corpus.test.ts` | 6 files |
+| `unit/fits-table-figure.test.ts` | 4 files |
+| `unit/fits-table.test.ts` | 3 files |
+| `unit/fits-tiles.test.ts` | 6 files |
 | `unit/format-pairs.test.ts` | 25 files |
 | `unit/gallery-page.test.ts` | 11 files |
-| `unit/geojson-backends.test.ts` | 10 files |
-| `unit/geojson-corpus.test.ts` | 3 files |
-| `unit/geojson-draw.test.ts` | 4 files |
-| `unit/geojson-gpx.test.ts` | 3 files |
-| `unit/geojson-map-types.test.ts` | 13 files |
-| `unit/geojson-project.test.ts` | 1 files |
-| `unit/geojson-reader.test.ts` | 1 files |
-| `unit/geojson-wkt.test.ts` | 3 files |
+| `unit/geojson-backends.test.ts` | 11 files |
+| `unit/geojson-corpus.test.ts` | 4 files |
+| `unit/geojson-draw.test.ts` | 5 files |
+| `unit/geojson-gpx.test.ts` | 4 files |
+| `unit/geojson-map-types.test.ts` | 14 files |
+| `unit/geojson-project.test.ts` | 2 files |
+| `unit/geojson-reader.test.ts` | 2 files |
+| `unit/geojson-wkt.test.ts` | 4 files |
 | `unit/glb-writer.test.ts` | 2 files |
 | `unit/graph-corpus.test.ts` | 1 files |
 | `unit/graph-dot-nesting.test.ts` | 16 files |
@@ -858,7 +868,7 @@ The following 117 source files are not directly imported by any test file:
 | `unit/image-formats.test.ts` | 7 files |
 | `unit/index-exports.test.ts` | 11 files |
 | `unit/interchange-binary.test.ts` | 7 files |
-| `unit/interchange-cdf.test.ts` | 3 files |
+| `unit/interchange-cdf.test.ts` | 4 files |
 | `unit/interchange-documents.test.ts` | 2 files |
 | `unit/interchange-files.test.ts` | 6 files |
 | `unit/interchange-media.test.ts` | 4 files |
@@ -868,7 +878,7 @@ The following 117 source files are not directly imported by any test file:
 | `unit/ipynb-document.test.ts` | 23 files |
 | `unit/ipynb-image.test.ts` | 1 files |
 | `unit/ipynb-reader.test.ts` | 3 files |
-| `unit/las.test.ts` | 5 files |
+| `unit/las.test.ts` | 6 files |
 | `unit/lean.test.ts` | 2 files |
 | `unit/markdown-document.test.ts` | 17 files |
 | `unit/markdown-inline-svg.test.ts` | 1 files |
@@ -1005,13 +1015,13 @@ The following 117 source files are not directly imported by any test file:
 | `unit/plot-reader.test.ts` | 2 files |
 | `unit/plot-registry.test.ts` | 2 files |
 | `unit/plot-svg.test.ts` | 2 files |
-| `unit/plot-table-corpus.test.ts` | 2 files |
+| `unit/plot-table-corpus.test.ts` | 3 files |
 | `unit/plot-table-render.test.ts` | 4 files |
-| `unit/plot-table.test.ts` | 3 files |
+| `unit/plot-table.test.ts` | 4 files |
 | `unit/plot-ticks.test.ts` | 2 files |
-| `unit/plot-touchstone-corpus.test.ts` | 2 files |
+| `unit/plot-touchstone-corpus.test.ts` | 3 files |
 | `unit/plot-touchstone-render.test.ts` | 5 files |
-| `unit/plot-touchstone.test.ts` | 1 files |
+| `unit/plot-touchstone.test.ts` | 2 files |
 | `unit/ply-schema.test.ts` | 13 files |
 | `unit/process-group.test.ts` | 1 files |
 | `unit/process-guard.test.ts` | 1 files |
@@ -1040,7 +1050,7 @@ The following 117 source files are not directly imported by any test file:
 | `unit/scxml-structure.test.ts` | 4 files |
 | `unit/source-budget.test.ts` | 1 files |
 | `unit/source-bytes.test.ts` | 2 files |
-| `unit/stage-bounds.test.ts` | 4 files |
+| `unit/stage-bounds.test.ts` | 5 files |
 | `unit/stage-network.test.ts` | 5 files |
 | `unit/structure-json.test.ts` | 12 files |
 | `unit/structure-write.test.ts` | 9 files |
@@ -1094,12 +1104,13 @@ The following 117 source files are not directly imported by any test file:
 | `unit/usdc.test.ts` | 4 files |
 | `unit/usdz-read.test.ts` | 5 files |
 | `unit/vcd-backends.test.ts` | 19 files |
-| `unit/vcd-corpus.test.ts` | 3 files |
-| `unit/vcd-reader.test.ts` | 2 files |
-| `unit/vcd-sample.test.ts` | 3 files |
+| `unit/vcd-corpus.test.ts` | 4 files |
+| `unit/vcd-reader.test.ts` | 3 files |
+| `unit/vcd-sample.test.ts` | 4 files |
 | `unit/version.test.ts` | 1 files |
 | `unit/warning-cap.test.ts` | 6 files |
 | `unit/warning-text.test.ts` | 3 files |
+| `unit/wasm-kernels.test.ts` | 7 files |
 | `unit/wavedrom-annotations.test.ts` | 2 files |
 | `unit/wavedrom-backends.test.ts` | 17 files |
 | `unit/wavedrom-corpus.test.ts` | 1 files |
@@ -1108,7 +1119,7 @@ The following 117 source files are not directly imported by any test file:
 | `unit/wavedrom-reader.test.ts` | 2 files |
 | `unit/worker-exec-argv.test.ts` | 3 files |
 | `unit/worker-heap-flags.test.ts` | 1 files |
-| `unit/worker-pool.test.ts` | 12 files |
+| `unit/worker-pool.test.ts` | 20 files |
 | `unit/worker-reap.test.ts` | 4 files |
 | `unit/worker-run.test.ts` | 4 files |
 | `unit/worker-wasm-limit.test.ts` | 4 files |

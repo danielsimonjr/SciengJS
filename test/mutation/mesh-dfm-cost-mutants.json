@@ -12,32 +12,32 @@
    "id": "cost-2",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "b.minX <= q.maxX",
-   "replacement": "b.minX < q.maxX",
+   "original": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
+   "replacement": "          if (bMinX[i]! < qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
    "equivalent": null
   },
   {
    "id": "cost-3",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "b.maxX >= q.minX",
-   "replacement": "b.maxX > q.minX",
+   "original": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
+   "replacement": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! > qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
    "equivalent": null
   },
   {
    "id": "cost-4",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "b.minY <= q.maxY",
-   "replacement": "b.minY < q.maxY",
+   "original": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
+   "replacement": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! < qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
    "equivalent": null
   },
   {
    "id": "cost-5",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "b.maxY >= q.minY",
-   "replacement": "b.maxY > q.minY",
+   "original": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! >= qMinY) found.push(i);",
+   "replacement": "          if (bMinX[i]! <= qMaxX && bMaxX[i]! >= qMinX && bMinY[i]! <= qMaxY && bMaxY[i]! > qMinY) found.push(i);",
    "equivalent": null
   },
   {
@@ -52,16 +52,16 @@
    "id": "cost-7",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "this.lines = Math.max(1, Math.min(MAX_LINES, Math.ceil(Math.sqrt(boxes.length / 2))));",
-   "replacement": "this.lines = 1;",
+   "original": "    this.lines = Math.max(1, Math.min(MAX_LINES, Math.ceil(Math.sqrt(n / 2))));",
+   "replacement": "    this.lines = 1;",
    "equivalent": null
   },
   {
    "id": "cost-8",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "    countSteps(read);\n",
-   "replacement": "",
+   "original": "    countSteps(read);\n    return found.sort((a, b) => a - b);",
+   "replacement": "\n    return found.sort((a, b) => a - b);",
    "equivalent": null
   },
   {
@@ -100,8 +100,8 @@
    "id": "cost-13",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "if (ay > cy === by > cy) continue;",
-   "replacement": "if (ay > cy !== by > cy) continue;",
+   "original": "      if ((ay > cy) !== (by > cy)) {",
+   "replacement": "      if ((ay > cy) === (by > cy)) {",
    "equivalent": null
   },
   {
@@ -124,8 +124,8 @@
    "id": "cost-16",
    "file": "src/mesh/section-index.ts",
    "test": "test/unit/mesh-section-index.test.ts",
-   "original": "const t = (from + to) / 2;",
-   "replacement": "const t = from;",
+   "original": "    const t = (from + to) * 0.5;",
+   "replacement": "    const t = from;",
    "equivalent": null
   },
   {

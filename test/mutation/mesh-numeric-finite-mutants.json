@@ -116,40 +116,40 @@
    "id": "mfx-15",
    "file": "src/mesh/finite.ts",
    "test": "test/unit/mesh-finite.test.ts",
-   "original": "Number.isFinite(float32 ? Math.fround(value) : value)",
-   "replacement": "Number.isFinite(value)",
+   "original": "      if (!Number.isFinite(Math.fround(value))) {",
+   "replacement": "      if (!Number.isFinite(value)) {",
    "equivalent": null
   },
   {
    "id": "mfx-16",
    "file": "src/mesh/finite.ts",
    "test": "test/unit/mesh-finite.test.ts",
-   "original": "for (let i = 0; i < values.length; i++) {",
-   "replacement": "for (let i = 0; i < values.length - 1; i++) {",
+   "original": "  }\n  for (let i = 0; i < len; i++) {",
+   "replacement": "  }\n  for (let i = 0; i < len - 1; i++) {",
    "equivalent": null
   },
   {
    "id": "mfx-17",
    "file": "src/mesh/stl.ts",
    "test": "test/unit/mesh-finite.test.ts",
-   "original": "if (!(mesh.indices[i]! < vertices)) {",
-   "replacement": "if (mesh.indices[i]! > vertices) {",
+   "original": "      if (!(indices[i]! < vertices)) {",
+   "replacement": "      if (indices[i]! > vertices) {",
    "equivalent": null
   },
   {
    "id": "mfx-18",
    "file": "src/mesh/stl.ts",
    "test": "test/unit/mesh-finite.test.ts",
-   "original": "assertFinite(\"stl\", `mesh \"${mesh.name}\" positions`, mesh.positions, true);",
-   "replacement": "assertFinite(\"stl\", `mesh \"${mesh.name}\" positions`, mesh.positions);",
+   "original": "  }\n  assertFinite(\"stl\", `mesh \"${mesh.name}\" positions`, positions, true);",
+   "replacement": "  }\n  assertFinite(\"stl\", `mesh \"${mesh.name}\" positions`, positions);",
    "equivalent": null
   },
   {
    "id": "mfx-19",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/mesh-finite.test.ts",
-   "original": "      assertFinite(format, `mesh \"${mesh.name}\" normals`, normals);\n",
-   "replacement": "",
+   "original": "      } else {\n        assertFinite(format, `mesh \"${mesh.name}\" normals`, normals);",
+   "replacement": "      } else {\n",
    "equivalent": null
   },
   {
@@ -228,31 +228,31 @@
    "id": "mfx-29",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges-linear.test.ts",
-   "original": "2 * COVER_DISTANCE + 2 * EPSILON * length",
-   "replacement": "0.1 * COVER_DISTANCE + 2 * EPSILON * length",
+   "original": "  const baseWiden = 2 * COVER_DISTANCE;",
+   "replacement": "  const baseWiden = 0.1 * COVER_DISTANCE;",
    "equivalent": null
   },
   {
    "id": "mfx-30",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges-linear.test.ts",
-   "original": "Math.max(total / ordered.length, 4 * widening(0),",
-   "replacement": "Math.max(total, 4 * widening(0),",
+   "original": "  const side = Math.max(total / n, 4 * baseWiden, (Math.max(maxX - minX, maxY - minY) + 2 * maxWiden) / GRID_SIDE);",
+   "replacement": "  const side = Math.max(total, 4 * baseWiden, (Math.max(maxX - minX, maxY - minY) + 2 * maxWiden) / GRID_SIDE);",
    "equivalent": null
   },
   {
    "id": "mfx-31",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges-linear.test.ts",
-   "original": "const pad = widening(Math.hypot(x2 - x1, y2 - y1));",
-   "replacement": "const pad = 0;",
+   "original": "    const pad = baseWiden + 2 * EPSILON * Math.sqrt(len2);",
+   "replacement": "    const pad = 0;",
    "equivalent": null
   },
   {
    "id": "mfx-32",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges-linear.test.ts",
-   "original": "if (stats !== undefined) stats.tests++;",
+   "original": "        if (hasStats) stats!.tests++;",
    "replacement": "",
    "equivalent": null
   },
@@ -260,24 +260,24 @@
    "id": "mfx-33",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges-linear.test.ts",
-   "original": "const ordered = [...pieces.filter((x) => !x.hidden), ...pieces.filter((x) => x.hidden)];",
-   "replacement": "const ordered = [...pieces];",
+   "original": "  for (let i = 0; i < n; i++) if (!pieces[i]!.hidden) ordered[outIdx++] = pieces[i]!;\n  for (let i = 0; i < n; i++) if (pieces[i]!.hidden) ordered[outIdx++] = pieces[i]!;",
+   "replacement": "  for (let i = 0; i < n; i++) ordered[outIdx++] = pieces[i]!;",
    "equivalent": null
   },
   {
    "id": "mfx-34",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges-linear.test.ts",
-   "original": "const hidden = grid.at(mid[0], mid[1]).some(",
-   "replacement": "const hidden = false && grid.at(mid[0], mid[1]).some(",
+   "original": "          hidden = true;",
+   "replacement": "          hidden = false;",
    "equivalent": null
   },
   {
    "id": "mfx-35",
    "file": "src/mesh/glb.ts",
    "test": "test/unit/cad-names.test.ts",
-   "original": "const style = { colour: face.color, name: face.name ?? null };",
-   "replacement": "const style = { colour: face.color, name: null };",
+   "original": "    const name = face.name ?? null;",
+   "replacement": "    const name = null;",
    "equivalent": null
   },
   {

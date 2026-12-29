@@ -5,6 +5,9 @@
  */
 import { RenderError, stageError, type ErrorLimit } from "../errors.ts";
 import { MAX_NESTING, nestingError } from "../nesting.ts";
+import { MAX_PROPERTY_NAME_CHARS } from "../option-limits.ts";
+
+export { MAX_PROPERTY_NAME_CHARS } from "../option-limits.ts";
 
 /** The most features of a source. */
 export const MAX_FEATURES = 5000;
@@ -14,13 +17,13 @@ export const MAX_POSITIONS = 100000;
 export const MAX_LINE_POSITIONS = 20000;
 /** The deepest nesting of GeometryCollection objects, in levels. */
 export const MAX_COLLECTION_NESTING = 8;
-/** The most characters of one property name of a feature, in UTF-16 code units. */
-export const MAX_PROPERTY_NAME_CHARS = 256;
 
 /** The seven geometry types of RFC 7946. */
 export const GEOMETRY_TYPES = ["Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"] as const;
 /** One geometry type of RFC 7946. */
 export type GeometryType = (typeof GEOMETRY_TYPES)[number];
+
+const GEOMETRY_TYPE_SET: ReadonlySet<string> = new Set(GEOMETRY_TYPES);
 
 /**
  * One shape to draw. Each list of `rings` is flat: a longitude, then a latitude, for each position. A point has one
@@ -88,9 +91,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  * outside a string adds a level. A text that nests deeper than MAX_NESTING rejects with E_LIMIT.
  */
 function checkNesting(text: string): void {
+  const len = text.length;
   let depth = 0;
   let inString = false;
-  for (let index = 0; index < text.length; index += 1) {
+  for (let index = 0; index < len; index += 1) {
     const code = text.charCodeAt(index);
     if (inString) {
       if (code === 92) index += 1;
@@ -125,66 +129,109 @@ function countPositions(count: number, path: string, state: ReadState): void {
   if (state.positions > MAX_POSITIONS) throw fault("unregistered", path, `the source has more than ${MAX_POSITIONS} positions`);
 }
 
+/** Builds an error path for position `index` (or returns `path` when `index < 0`). */
+function posPath(path: string, index: number): string {
+  return index < 0 ? path : `${path}[${index}]`;
+}
+
 /** Reads one position into a flat list and widens the bounds of the source. */
-function readPosition(value: unknown, path: string, out: number[], state: ReadState): void {
-  if (!Array.isArray(value) || value.length < 2 || value.length > 3 || !value.every((item) => Number.isFinite(item))) {
-    throw fault("E_INPUT", path, "a position must be a list of two or three finite numbers");
+function readPosition(value: unknown, path: string, index: number, out: number[], outAt: number, state: ReadState): void {
+  if (!Array.isArray(value)) throw fault("E_INPUT", posPath(path, index), "a position must be a list of two or three finite numbers");
+  const n = value.length;
+  if (n < 2 || n > 3) throw fault("E_INPUT", posPath(path, index), "a position must be a list of two or three finite numbers");
+  const lon = value[0];
+  const lat = value[1];
+  if (typeof lon !== "number" || !(lon - lon === 0) || typeof lat !== "number" || !(lat - lat === 0)) {
+    throw fault("E_INPUT", posPath(path, index), "a position must be a list of two or three finite numbers");
   }
-  const lon = value[0] as number;
-  const lat = value[1] as number;
-  if (lon < -180 || lon > 180) throw fault("E_INPUT", path, `the longitude ${lon} is outside the range from -180 to 180`);
-  if (lat < -90 || lat > 90) throw fault("E_INPUT", path, `the latitude ${lat} is outside the range from -90 to 90`);
+  if (n === 3) {
+    const alt = value[2];
+    if (typeof alt !== "number" || !(alt - alt === 0)) {
+      throw fault("E_INPUT", posPath(path, index), "a position must be a list of two or three finite numbers");
+    }
+  }
+  if (lon < -180 || lon > 180) throw fault("E_INPUT", posPath(path, index), `the longitude ${lon} is outside the range from -180 to 180`);
+  if (lat < -90 || lat > 90) throw fault("E_INPUT", posPath(path, index), `the latitude ${lat} is outside the range from -90 to 90`);
   if (lon < state.west) state.west = lon;
   if (lon > state.east) state.east = lon;
   if (lat < state.south) state.south = lat;
   if (lat > state.north) state.north = lat;
-  out.push(lon, lat);
+  out[outAt] = lon;
+  out[outAt + 1] = lat;
 }
 
 /** Reads the positions of one line or of one ring into a flat list. The list has `least` or more positions. */
-function readLine(value: unknown, path: string, least: number, what: string, state: ReadState): number[] {
+function readLine(value: unknown, path: string, least: number, what: string, state: ReadState, trackSpan: boolean): number[] {
   const items = list(value, path);
-  if (items.length > MAX_LINE_POSITIONS) {
-    throw fault("unregistered", path, `a ring or a line has ${items.length} positions; the limit is ${MAX_LINE_POSITIONS}`);
+  const len = items.length;
+  if (len > MAX_LINE_POSITIONS) {
+    throw fault("unregistered", path, `a ring or a line has ${len} positions; the limit is ${MAX_LINE_POSITIONS}`);
   }
-  if (items.length < least) throw fault("E_INPUT", path, what);
-  countPositions(items.length, path, state);
-  const out: number[] = [];
-  for (let index = 0; index < items.length; index += 1) readPosition(items[index], `${path}[${index}]`, out, state);
-  return out;
-}
-
-/** Counts a line or a ring whose longitudes span more than 180 degrees. */
-function checkSpan(flat: number[], state: ReadState): void {
+  if (len < least) throw fault("E_INPUT", path, what);
+  countPositions(len, path, state);
+  const out = new Array<number>(len * 2);
+  let west = state.west;
+  let east = state.east;
+  let south = state.south;
+  let north = state.north;
   let low = Infinity;
   let high = -Infinity;
-  for (let index = 0; index < flat.length; index += 2) {
-    const lon = flat[index] as number;
-    if (lon < low) low = lon;
-    if (lon > high) high = lon;
+  for (let index = 0, at = 0; index < len; index += 1, at += 2) {
+    const item = items[index];
+    if (!Array.isArray(item)) throw fault("E_INPUT", `${path}[${index}]`, "a position must be a list of two or three finite numbers");
+    const n = item.length;
+    if (n < 2 || n > 3) throw fault("E_INPUT", `${path}[${index}]`, "a position must be a list of two or three finite numbers");
+    const lon = item[0];
+    const lat = item[1];
+    if (typeof lon !== "number" || !(lon - lon === 0) || typeof lat !== "number" || !(lat - lat === 0)) {
+      throw fault("E_INPUT", `${path}[${index}]`, "a position must be a list of two or three finite numbers");
+    }
+    if (n === 3) {
+      const alt = item[2];
+      if (typeof alt !== "number" || !(alt - alt === 0)) {
+        throw fault("E_INPUT", `${path}[${index}]`, "a position must be a list of two or three finite numbers");
+      }
+    }
+    if (lon < -180 || lon > 180) throw fault("E_INPUT", `${path}[${index}]`, `the longitude ${lon} is outside the range from -180 to 180`);
+    if (lat < -90 || lat > 90) throw fault("E_INPUT", `${path}[${index}]`, `the latitude ${lat} is outside the range from -90 to 90`);
+    if (lon < west) west = lon;
+    if (lon > east) east = lon;
+    if (lat < south) south = lat;
+    if (lat > north) north = lat;
+    if (trackSpan) {
+      if (lon < low) low = lon;
+      if (lon > high) high = lon;
+    }
+    out[at] = lon;
+    out[at + 1] = lat;
   }
-  if (high - low > 180) state.wide += 1;
+  state.west = west;
+  state.east = east;
+  state.south = south;
+  state.north = north;
+  if (trackSpan && high - low > 180) state.wide += 1;
+  return out;
 }
 
 /** Reads one line into a shape. */
 function readLineShape(value: unknown, path: string, state: ReadState): GeoShape {
-  const flat = readLine(value, path, 2, "a line needs two or more positions", state);
-  checkSpan(flat, state);
+  const flat = readLine(value, path, 2, "a line needs two or more positions", state, true);
   return { kind: "line", rings: [flat] };
 }
 
 /** Reads the rings of one polygon into a shape. A polygon with no ring gives no shape. */
 function readPolygonShape(value: unknown, path: string, state: ReadState, shapes: GeoShape[]): void {
-  const rings: number[][] = [];
-  list(value, path).forEach((item, index) => {
+  const rawRings = list(value, path);
+  const count = rawRings.length;
+  if (count === 0) return;
+  const rings = new Array<number[]>(count);
+  for (let index = 0; index < count; index += 1) {
     const at = `${path}[${index}]`;
-    const flat = readLine(item, at, 4, "a ring needs four or more positions", state);
+    const flat = readLine(rawRings[index], at, 4, "a ring needs four or more positions", state, index === 0);
     const last = flat.length - 2;
     if (flat[0] !== flat[last] || flat[1] !== flat[last + 1]) throw fault("E_INPUT", at, "the first position of a ring must be equal to its last position");
-    rings.push(flat);
-  });
-  if (rings.length === 0) return;
-  checkSpan(rings[0] as number[], state);
+    rings[index] = flat;
+  }
   shapes.push({ kind: "polygon", rings });
 }
 
@@ -192,7 +239,7 @@ function readPolygonShape(value: unknown, path: string, state: ReadState, shapes
 function readGeometry(value: unknown, path: string, level: number, state: ReadState, shapes: GeoShape[]): void {
   if (!isRecord(value)) throw fault("E_INPUT", path, "a geometry must be an object");
   const type = value.type;
-  if (typeof type !== "string" || !(GEOMETRY_TYPES as readonly string[]).includes(type)) {
+  if (typeof type !== "string" || !GEOMETRY_TYPE_SET.has(type)) {
     throw fault("E_INPUT", member(path, "type"), "the type must be a geometry type of RFC 7946");
   }
   refuseCrs(value, path);
@@ -201,7 +248,8 @@ function readGeometry(value: unknown, path: string, level: number, state: ReadSt
     const at = member(path, "geometries");
     if (!Array.isArray(value.geometries)) throw fault("E_INPUT", at, "the member must be a list of geometry objects");
     state.geometries.GeometryCollection += 1;
-    value.geometries.forEach((item, index) => readGeometry(item, `${at}[${index}]`, level + 1, state, shapes));
+    const geoms = value.geometries;
+    for (let index = 0; index < geoms.length; index += 1) readGeometry(geoms[index], `${at}[${index}]`, level + 1, state, shapes);
     return;
   }
   const at = member(path, "coordinates");
@@ -209,25 +257,27 @@ function readGeometry(value: unknown, path: string, level: number, state: ReadSt
   state.geometries[type as GeometryType] += 1;
   if (type === "Point") {
     countPositions(1, at, state);
-    const flat: number[] = [];
-    readPosition(coordinates, at, flat, state);
+    const flat = new Array<number>(2);
+    readPosition(coordinates, at, -1, flat, 0, state);
     shapes.push({ kind: "point", rings: [flat] });
   } else if (type === "MultiPoint") {
     const items = list(coordinates, at);
     countPositions(items.length, at, state);
-    items.forEach((item, index) => {
-      const flat: number[] = [];
-      readPosition(item, `${at}[${index}]`, flat, state);
+    for (let index = 0; index < items.length; index += 1) {
+      const flat = new Array<number>(2);
+      readPosition(items[index], at, index, flat, 0, state);
       shapes.push({ kind: "point", rings: [flat] });
-    });
+    }
   } else if (type === "LineString") {
     shapes.push(readLineShape(coordinates, at, state));
   } else if (type === "MultiLineString") {
-    list(coordinates, at).forEach((item, index) => shapes.push(readLineShape(item, `${at}[${index}]`, state)));
+    const items = list(coordinates, at);
+    for (let index = 0; index < items.length; index += 1) shapes.push(readLineShape(items[index], `${at}[${index}]`, state));
   } else if (type === "Polygon") {
     readPolygonShape(coordinates, at, state, shapes);
   } else {
-    list(coordinates, at).forEach((item, index) => readPolygonShape(item, `${at}[${index}]`, state, shapes));
+    const items = list(coordinates, at);
+    for (let index = 0; index < items.length; index += 1) readPolygonShape(items[index], `${at}[${index}]`, state, shapes);
   }
 }
 
@@ -235,9 +285,13 @@ function readGeometry(value: unknown, path: string, level: number, state: ReadSt
 function readFeature(value: Record<string, unknown>, path: string, state: ReadState): GeoFeature {
   refuseCrs(value, path);
   const properties = value.properties ?? null;
-  if (properties !== null && !isRecord(properties)) throw fault("E_INPUT", member(path, "properties"), "the member must be an object or null");
-  if (properties !== null && Object.keys(properties).some((name) => name.length > MAX_PROPERTY_NAME_CHARS)) {
-    throw fault("unregistered", member(path, "properties"), `a property name is longer than ${MAX_PROPERTY_NAME_CHARS} characters`);
+  if (properties !== null) {
+    if (!isRecord(properties)) throw fault("E_INPUT", member(path, "properties"), "the member must be an object or null");
+    for (const name in properties) {
+      if (Object.hasOwn(properties, name) && name.length > MAX_PROPERTY_NAME_CHARS) {
+        throw fault("unregistered", member(path, "properties"), `a property name is longer than ${MAX_PROPERTY_NAME_CHARS} characters`);
+      }
+    }
   }
   const geometry = value.geometry;
   const shapes: GeoShape[] = [];
@@ -278,14 +332,15 @@ export function readGeoJson(source: string): GeoData {
     const items = parsed.features;
     if (!Array.isArray(items)) throw fault("E_INPUT", "features", "the member must be a list of Feature objects");
     if (items.length > MAX_FEATURES) throw fault("unregistered", "features", `the source has ${items.length} features; the limit is ${MAX_FEATURES}`);
-    items.forEach((item, index) => {
+    for (let index = 0; index < items.length; index += 1) {
+      const item = items[index];
       const at = `features[${index}]`;
       if (!isRecord(item) || item.type !== "Feature") throw fault("E_INPUT", at, "a member of features must be an object of the type Feature");
       features.push(readFeature(item, at, state));
-    });
+    }
   } else if (type === "Feature") {
     features.push(readFeature(parsed, "", state));
-  } else if (typeof type === "string" && (GEOMETRY_TYPES as readonly string[]).includes(type)) {
+  } else if (typeof type === "string" && GEOMETRY_TYPE_SET.has(type)) {
     const shapes: GeoShape[] = [];
     readGeometry(parsed, "", 0, state, shapes);
     features.push({ properties: null, shapes });

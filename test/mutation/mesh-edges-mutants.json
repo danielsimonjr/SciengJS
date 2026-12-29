@@ -20,65 +20,65 @@
    "id": "edg-3",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (edge.faces.length !== 2) return true;",
-   "replacement": "if (edge.faces.length !== 2) return false;",
+   "original": "    if (edge.faces.length !== 2) {\n      out.push(edge);",
+   "replacement": "    if (edge.faces.length !== 2) {\n",
    "equivalent": null
   },
   {
    "id": "edg-4",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < limit) return true;",
-   "replacement": "if (n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] > limit) return true;",
+   "original": "    if (n1x * n2x + n1y * n2y + n1z * n2z < limit) {",
+   "replacement": "    if (n1x * n2x + n1y * n2y + n1z * n2z > limit) {",
    "equivalent": null
   },
   {
    "id": "edg-5",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (w1 < tolerance || w2 < tolerance || w3 < tolerance) return null;",
-   "replacement": "if (w1 < tolerance || w2 < tolerance) return null;",
+   "original": "        if (w3 < baryTol) continue;",
+   "replacement": "",
    "equivalent": null
   },
   {
    "id": "edg-6",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "return depth !== null && depth > mid[2] + EPSILON * 1000;",
-   "replacement": "return depth !== null && depth < mid[2] - EPSILON * 1000;",
+   "original": "        if (w1 * t.az + w2 * t.bz + w3 * t.cz > threshold) {",
+   "replacement": "        if (w1 * t.az + w2 * t.bz + w3 * t.cz < threshold) {",
    "equivalent": null
   },
   {
    "id": "edg-7",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (own.has(t.index) ||",
-   "replacement": "if (",
-   "equivalent": "a triangle that holds the edge has the depth of the edge on the edge, so the test depth > edge depth + 0.001 is false for it; the exclusion guards rounding only"
+   "original": "        if (ownSet !== null ? ownSet.has(t.index) : (t.index === f0 || t.index === f1)) continue;",
+   "replacement": "",
+   "equivalent": "Each triangle that holds this edge has the same depth along the edge. The depth test includes an allowance for rounding."
   },
   {
    "id": "edg-8",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "return onSegment(mid, k.seg);",
-   "replacement": "return false;",
+   "original": "            if (ex * ex + ey * ey < COVER_DISTANCE_SQ) {",
+   "replacement": "            if (ex * ex + ey * ey < 0) {",
    "equivalent": null
   },
   {
    "id": "edg-9",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (Math.abs(area) < EPSILON * EPSILON) continue;",
-   "replacement": "if (false) continue;",
-   "equivalent": "a triangle with no area gives NaN weights in depthAt, and a NaN comparison covers nothing; the skip saves time only"
+   "original": "    if (Math.abs(area) < EPSILON_SQ) continue;",
+   "replacement": "",
+   "equivalent": "A triangle with zero area has no interior. The depth test cannot hide a segment behind this triangle."
   },
   {
    "id": "edg-10",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "if (length < EPSILON) return;",
-   "replacement": "if (false) return;",
-   "equivalent": "an edge seen end on is a point at the end of another drawn edge, so the check of drawn pieces drops it; the skip saves time only"
+   "original": "    if (length < EPSILON) continue;",
+   "replacement": "",
+   "equivalent": "An edge seen end on is a point at the end of another drawn edge. The check of drawn pieces drops this point."
   },
   {
    "id": "edg-11",
@@ -92,8 +92,8 @@
    "id": "edg-12",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-edges.test.ts",
-   "original": "for (let i = cell(t.minU, minU, du); i <= cell(t.maxU, minU, du); i++) {",
-   "replacement": "for (let i = cell(t.minU, minU, du); i < cell(t.maxU, minU, du); i++) {",
+   "original": "    if (j1 < 0) j1 = 0; else if (j1 > maxIdx) j1 = maxIdx;\n    for (let i = i0; i <= i1; i++) {",
+   "replacement": "    if (j1 < 0) j1 = 0; else if (j1 > maxIdx) j1 = maxIdx;\n    for (let i = i0; i < i1; i++) {",
    "equivalent": null
   },
   {
@@ -116,8 +116,8 @@
    "id": "edg-15",
    "file": "src/mesh/edges.ts",
    "test": "test/unit/mesh-drawing.test.ts",
-   "original": "return silhouette(...n1)[2] * silhouette(...n2)[2] < 0;",
-   "replacement": "return silhouette(...n1)[2] * silhouette(...n2)[2] < -1;",
+   "original": "    if (d1 * d2 < 0) out.push(edge);",
+   "replacement": "    if (d1 * d2 < -1) out.push(edge);",
    "equivalent": null
   },
   {

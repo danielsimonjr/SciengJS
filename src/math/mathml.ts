@@ -91,14 +91,40 @@ const MAX_ITEMS = 64;
 const MAX_TEXT_VALUE = 16;
 /** The longest part of a rejected value that a message shows. */
 const MAX_SHOWN_VALUE = 40;
-/** Text that holds only the white space of XML. */
-const BLANK = /^[ \t\r\n]*$/;
+/** Whether text holds only the white space of XML (space, tab, CR, LF). */
+function isBlankXml(text: string): boolean {
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c !== 32 && c !== 9 && c !== 10 && c !== 13) return false;
+  }
+  return true;
+}
 
-/** The items of a value with white space between them, or an empty list when the value has too many characters to hold MAX_ITEMS items. */
-function items(value: string): string[] {
-  if (value.length > MAX_ITEMS * 64) return [];
-  const list = value.split(/[ \t\r\n]+/).filter((item) => item !== "");
-  return list.length > MAX_ITEMS ? [] : list;
+/** Tests every whitespace-separated item in `value` against `pattern` without allocating arrays on single-item values. */
+function everyItemMatches(value: string, pattern: RegExp): boolean {
+  const len = value.length;
+  if (len === 0 || len > MAX_ITEMS * 64) return false;
+  let count = 0;
+  let i = 0;
+  while (i < len) {
+    while (i < len) {
+      const c = value.charCodeAt(i);
+      if (c === 32 || c === 9 || c === 10 || c === 13) i++;
+      else break;
+    }
+    if (i >= len) break;
+    const start = i;
+    while (i < len) {
+      const c = value.charCodeAt(i);
+      if (c !== 32 && c !== 9 && c !== 10 && c !== 13) i++;
+      else break;
+    }
+    count++;
+    if (count > MAX_ITEMS) return false;
+    const token = start === 0 && i === len ? value : value.slice(start, i);
+    if (!pattern.test(token)) return false;
+  }
+  return count > 0;
 }
 
 /** Whether the attribute table holds the name and the rule of its kind accepts the value. */
@@ -109,16 +135,12 @@ export function mathmlValueAllowed(name: string, value: string): boolean {
       return value === "true" || value === "false";
     case "integer":
       return (name === "scriptlevel" ? SIGNED_INTEGER : INTEGER).test(value);
-    case "length": {
-      const list = items(value);
-      return list.length > 0 && list.every((item) => LENGTH_ITEM.test(item));
-    }
+    case "length":
+      return everyItemMatches(value, LENGTH_ITEM);
     case "size":
       return value === "small" || value === "normal" || value === "big" || (SIZE.test(value) && Number.parseFloat(value) > 0);
-    case "words": {
-      const list = items(value);
-      return list.length > 0 && list.every((item) => WORD_ITEM.test(item));
-    }
+    case "words":
+      return everyItemMatches(value, WORD_ITEM);
     case "list":
       return LISTS[name]!.includes(value);
     case "colour":
@@ -132,7 +154,13 @@ export function mathmlValueAllowed(name: string, value: string): boolean {
 
 /** Escapes text for a text node or a quoted attribute value of the new MathML text. The apostrophe stays, because MathJax holds no name for it. */
 function escapeMathml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c === 38 || c === 60 || c === 62 || c === 34) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  }
+  return text;
 }
 
 /** The result of the checker. */
@@ -220,7 +248,7 @@ export function readMathml(source: string, maxMathChars: number): CheckedMathml 
       textChars += element.text.length;
       if (textChars > maxMathChars) throw reject(element, `the token elements of the MathML source hold more than ${maxMathChars} characters (maxMathChars)`, "maxMathChars");
       text = escapeMathml(element.text);
-    } else if (!BLANK.test(element.text)) {
+    } else if (element.text.length > 0 && !isBlankXml(element.text)) {
       if (EMPTY.has(name)) throw reject(element, `the element ${name} must be empty`);
       throw reject(element, `the element ${name} holds text outside a token element; put the text in mi, mn, mo, mtext or ms`);
     }

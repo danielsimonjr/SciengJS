@@ -68,8 +68,8 @@
       "id": "bx-9",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "a.local === local && a.namespace === namespace)?.value",
-      "replacement": "a.local === local)?.value",
+      "original": "    if (a.local === local && a.namespace === namespace) return a.value;",
+      "replacement": "    if (a.local === local) return a.value;",
       "equivalent": null
     },
     {
@@ -84,33 +84,33 @@
       "id": "bx-11",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "  return code === SPACE || code === TAB || code === LF || code === CR;",
-      "replacement": "  return code === SPACE || code === TAB || code === LF;",
+      "original": "  while (k < end && source.charCodeAt(k) <= SPACE) k += 1;\n  count(k - from + 1);",
+      "replacement": "  while (k < end && source.charCodeAt(k) <= SPACE && source.charCodeAt(k) !== CR) k += 1;\n  count(k - from + 1);",
       "equivalent": null
     },
     {
       "id": "bx-12",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "code === 0x5f || code >= 0x80;",
-      "replacement": "code === 0x5f;",
+      "original": "  if (c0 < 128 && NAME_START[c0] === 0) rejectXml(source, from, \"a name must come here\");",
+      "replacement": "  if (c0 >= 128 || NAME_START[c0] === 0) rejectXml(source, from, \"a name must come here\");",
       "equivalent": null
     },
     {
       "id": "bx-13",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "(code >= 0x30 && code <= 0x39) || code === 0x2d || code === 0x2e;",
-      "replacement": "(code >= 0x30 && code <= 0x39) || code === 0x2d;",
+      "original": "NAME_CHAR[0x2e] = 1;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-14",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "return isNameStart(code) || (code >= 0x30",
-      "replacement": "return isNameStart(code) || code === COLON || (code >= 0x30",
-      "equivalent": "The loop of readName handles a colon before it calls isNameChar, and no other code calls isNameChar. So the function never gets a colon."
+      "original": "NAME_CHAR[0x2e] = 1;",
+      "replacement": "NAME_CHAR[0x2e] = 1;\nNAME_CHAR[COLON] = 1;",
+      "equivalent": "The scanName loop handles a colon before it looks in NAME_CHAR. The lookup never reads the entry for a colon."
     },
     {
       "id": "bx-15",
@@ -148,47 +148,47 @@
       "id": "bx-19",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (code >= 0x20 && code < 0xd800) continue;",
-      "replacement": "      if (code >= 0x1f && code < 0xd800) continue;",
+      "original": "    if (code >= 0x20 && code < 0xd800) continue;",
+      "replacement": "    if (code >= 0x1f && code < 0xd800) continue;",
       "equivalent": null
     },
     {
       "id": "bx-20",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (code >= 0xe000 && code <= 0xfffd) continue;",
-      "replacement": "      if (code >= 0xe000 && code <= 0xffff) continue;",
+      "original": "    if (code >= 0xe000 && code <= 0xfffd) continue;",
+      "replacement": "    if (code >= 0xe000 && code <= 0xffff) continue;",
       "equivalent": null
     },
     {
       "id": "bx-21",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (low >= 0xdc00 && low <= 0xdfff) {",
-      "replacement": "        if (low >= 0xd800 && low <= 0xdfff) {",
+      "original": "      if (low >= 0xdc00 && low <= 0xdfff) {",
+      "replacement": "      if (low >= 0xd800 && low <= 0xdfff) {",
       "equivalent": null
     },
     {
       "id": "bx-22",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (code >= 0xd800 && code <= 0xdbff) {",
-      "replacement": "      if (code >= 0xd800 && code <= 0xdfff) {",
+      "original": "    if (code >= 0xd800 && code <= 0xdbff) {",
+      "replacement": "    if (code >= 0xd800 && code <= 0xdfff) {",
       "equivalent": null
     },
     {
       "id": "bx-23",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "  checkCharacters();\n",
-      "replacement": "  \n",
+      "original": "  checkCharacters(source, end);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-24",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (colon >= 0) reject(from, \"a name holds more than one colon\");\n",
+      "original": "      if (colon >= 0) rejectXml(source, from, \"a name holds more than one colon\");",
       "replacement": "",
       "equivalent": null
     },
@@ -196,15 +196,15 @@
       "id": "bx-25",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (k - from >= MAX_XML_NAME) overLimit(",
-      "replacement": "      if (k - from > MAX_XML_NAME) overLimit(",
+      "original": "    if (k >= limit) limitXml(source, from, `a name holds more than ${MAX_XML_NAME} characters`);",
+      "replacement": "    if (k > limit) limitXml(source, from, `a name holds more than ${MAX_XML_NAME} characters`);",
       "equivalent": null
     },
     {
       "id": "bx-26",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (colon >= 0 && !isNameStart(source.charCodeAt(colon + 1))) reject(from, \"a colon must be between a prefix and a local name\");\n",
+      "original": "    if (after < 128 && NAME_START[after] === 0) rejectXml(source, from, \"a colon must be between a prefix and a local name\");",
       "replacement": "",
       "equivalent": null
     },
@@ -212,7 +212,7 @@
       "id": "bx-27",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (!isNameStart(source.charCodeAt(from))) reject(from, \"a name must come here\");\n",
+      "original": "  if (c0 < 128 && NAME_START[c0] === 0) rejectXml(source, from, \"a name must come here\");",
       "replacement": "",
       "equivalent": null
     },
@@ -220,31 +220,31 @@
       "id": "bx-28",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    const last = Math.min(to, at + MAX_REFERENCE);",
-      "replacement": "    const last = at + MAX_REFERENCE;",
+      "original": "  const last = to < at + MAX_REFERENCE ? to : at + MAX_REFERENCE;",
+      "replacement": "  const last = at + MAX_REFERENCE;",
       "equivalent": null
     },
     {
       "id": "bx-29",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "(hex ? /^[0-9A-Fa-f]+$/ : /^[0-9]+$/)",
-      "replacement": "(hex ? /^[0-9A-Fa-f]*$/ : /^[0-9]*$/)",
+      "original": "const HEX_DIGITS = /^[0-9A-Fa-f]+$/;\nconst DEC_DIGITS = /^[0-9]+$/;",
+      "replacement": "const HEX_DIGITS = /^[0-9A-Fa-f]*$/;\nconst DEC_DIGITS = /^[0-9]*$/;",
       "equivalent": null
     },
     {
       "id": "bx-30",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "(hex ? /^[0-9A-Fa-f]+$/ : /^[0-9]+$/)",
-      "replacement": "(/^[0-9A-Fa-f]+$/)",
+      "original": "    if (!(hex ? HEX_DIGITS : DEC_DIGITS).test(digits)) rejectXml(source, at, \"the character reference is not a number\");",
+      "replacement": "    if (!HEX_DIGITS.test(digits)) rejectXml(source, at, \"the character reference is not a number\");",
       "equivalent": null
     },
     {
       "id": "bx-31",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (!isXmlChar(point)) reject(at, `the character reference &${body}; names a character that XML 1.0 does not permit`);\n",
+      "original": "    if (!isXmlChar(point)) rejectXml(source, at, `the character reference &${body}; names a character that XML 1.0 does not permit`);",
       "replacement": "",
       "equivalent": null
     },
@@ -252,15 +252,15 @@
       "id": "bx-32",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    const text = PREDEFINED.get(body);\n    if (text === undefined) return reject(",
-      "replacement": "    const text = PREDEFINED.get(body) ?? \"\";\n    if (text === undefined) return reject(",
+      "original": "  const text = PREDEFINED.get(body);",
+      "replacement": "  const text = PREDEFINED.get(body) ?? \"\";",
       "equivalent": null
     },
     {
       "id": "bx-33",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (!/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(body)) reject(at, \"the character & starts no reference; write &amp;\");\n",
+      "original": "  if (!ENTITY_NAME.test(body)) rejectXml(source, at, \"the character & starts no reference; write &amp;\");",
       "replacement": "",
       "equivalent": null
     },
@@ -268,47 +268,47 @@
       "id": "bx-34",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (code === AMPERSAND && kind !== \"cdata\") {",
-      "replacement": "      if (code === AMPERSAND) {",
+      "original": "  const chunk = cdata ? decodeCdata(source, from, to) : decodeText(source, from, to, refNext);",
+      "replacement": "  const chunk = cdata ? decodeText(source, from, to, refNext) : decodeText(source, from, to, refNext);",
       "equivalent": null
     },
     {
       "id": "bx-35",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (code === AMPERSAND && kind !== \"cdata\") {",
-      "replacement": "      if (code === AMPERSAND && kind === \"text\") {",
+      "original": "    if (code === AMPERSAND) {\n      const text = readReference(source, k, to, refNext);\n      out += source.slice(run, k) + text;\n      run = refNext[0];\n      k = run - 1;\n    } else if (code < SPACE) {",
+      "replacement": "    if (false) {\n      const text = readReference(source, k, to, refNext);\n      out += source.slice(run, k) + text;\n      run = refNext[0];\n      k = run - 1;\n    } else if (code < SPACE) {",
       "equivalent": null
     },
     {
       "id": "bx-36",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      } else if (code === CR || (kind === \"value\" && (code === TAB || code === LF))) {",
-      "replacement": "      } else if (kind === \"value\" && (code === CR || code === TAB || code === LF)) {",
+      "original": "    if (code === AMPERSAND || code === CR) break;",
+      "replacement": "    if (code === AMPERSAND) break;",
       "equivalent": null
     },
     {
       "id": "bx-37",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "(kind === \"value\" && (code === TAB || code === LF))) {",
-      "replacement": "(kind === \"value\" && (code === LF))) {",
+      "original": "    } else if (code < SPACE) {",
+      "replacement": "    } else if (code < SPACE && code !== TAB) {",
       "equivalent": null
     },
     {
       "id": "bx-38",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        out += source.slice(run, k) + (kind === \"value\" ? \" \" : \"\\n\");",
-      "replacement": "        out += source.slice(run, k) + \"\\n\";",
+      "original": "      out += source.slice(run, k) + \" \";",
+      "replacement": "      out += source.slice(run, k) + \"\\n\";",
       "equivalent": null
     },
     {
       "id": "bx-39",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (code === CR && source.charCodeAt(k + 1) === LF && k + 1 < to) k += 1;\n",
+      "original": "      if (k + 1 < to && source.charCodeAt(k + 1) === LF) k += 1;",
       "replacement": "",
       "equivalent": null
     },
@@ -316,15 +316,15 @@
       "id": "bx-40",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "source.charCodeAt(k + 1) === LF && k + 1 < to) k += 1;",
-      "replacement": "source.charCodeAt(k + 1) === LF) k += 1;",
+      "original": "      if (code === CR && k + 1 < to && source.charCodeAt(k + 1) === LF) k += 1;",
+      "replacement": "      if (code === CR && source.charCodeAt(k + 1) === LF) k += 1;",
       "equivalent": "A value ends at a quote and a text ends at a < or at the end of the source. A CDATA section ends at ]]>. So the character at `to` is never LF, and the bound never changes the result."
     },
     {
       "id": "bx-41",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      } else if (code === LESS && kind === \"value\") {\n        reject(k, \"the character < is not permitted in an attribute value; write &lt;\");\n",
+      "original": "      rejectXml(source, k, \"the character < is not permitted in an attribute value; write &lt;\");",
       "replacement": "",
       "equivalent": null
     },
@@ -332,47 +332,47 @@
       "id": "bx-42",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "kind === \"text\" && k - from >= 2 && source.charCodeAt(k - 1) === BRACKET",
-      "replacement": "kind === \"text\" && source.charCodeAt(k - 1) === BRACKET",
+      "original": "    if (code === GREATER && k - from >= 2 && source.charCodeAt(k - 1) === BRACKET && source.charCodeAt(k - 2) === BRACKET) {",
+      "replacement": "    if (code === GREATER && source.charCodeAt(k - 1) === BRACKET && source.charCodeAt(k - 2) === BRACKET) {",
       "equivalent": "The character before a text run in an element is always the > of a tag, a comment or a CDATA section. So the two characters before a > at offset 0 or 1 of a run are never two brackets."
     },
     {
       "id": "bx-43",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "code === GREATER && kind === \"text\" && k - from >= 2",
-      "replacement": "code === GREATER && k - from >= 2",
+      "original": "      const value = plain ? source.slice(valStart, close) : decodeValue(source, valStart, close, refNext);",
+      "replacement": "      const value = decodeText(source, valStart, close, refNext);",
       "equivalent": null
     },
     {
       "id": "bx-44",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "source.charCodeAt(k - 1) === BRACKET && source.charCodeAt(k - 2) === BRACKET) {",
-      "replacement": "source.charCodeAt(k - 1) === BRACKET) {",
+      "original": "    if (code === GREATER && k - from >= 2 && source.charCodeAt(k - 1) === BRACKET && source.charCodeAt(k - 2) === BRACKET) {",
+      "replacement": "    if (code === GREATER && k - from >= 2 && source.charCodeAt(k - 1) === BRACKET) {",
       "equivalent": null
     },
     {
       "id": "bx-45",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (open.textLength + (to - from) > MAX_XML_TEXT) {",
-      "replacement": "    if (to - from > MAX_XML_TEXT) {",
+      "original": "  if (open.textLength + (to - from) > MAX_XML_TEXT) {",
+      "replacement": "  if ((to - from) > MAX_XML_TEXT) {",
       "equivalent": null
     },
     {
       "id": "bx-46",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (open.textLength + (to - from) > MAX_XML_TEXT) {",
-      "replacement": "    if (open.textLength + (to - from) >= MAX_XML_TEXT) {",
+      "original": "  if (open.textLength + (to - from) > MAX_XML_TEXT) {",
+      "replacement": "  if (open.textLength + (to - from) >= MAX_XML_TEXT) {",
       "equivalent": null
     },
     {
       "id": "bx-47",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (first < to) reject(first, \"text is outside the root element\");\n",
+      "original": "      if (first < to) rejectXml(source, first, \"text is outside the root element\");",
       "replacement": "",
       "equivalent": null
     },
@@ -380,7 +380,7 @@
       "id": "bx-48",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (source.charCodeAt(close + 2) !== GREATER) reject(close, \"a comment holds -- before its end\");\n",
+      "original": "        if (close + 2 >= end || source.charCodeAt(close + 2) !== GREATER) rejectXml(source, close, \"a comment holds -- before its end\");",
       "replacement": "",
       "equivalent": null
     },
@@ -388,15 +388,15 @@
       "id": "bx-49",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      const close = indexFrom(source, \"--\", at + 4);",
-      "replacement": "      const close = indexFrom(source, \"--\", at + 2);",
+      "original": "        const close = indexFrom(source, \"--\", i + 4);",
+      "replacement": "        const close = indexFrom(source, \"--\", i + 2);",
       "equivalent": null
     },
     {
       "id": "bx-50",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (stack.length === 0) reject(at, \"a CDATA section is outside the root element\");\n",
+      "original": "        if (stackDepth === 0) rejectXml(source, i, \"a CDATA section is outside the root element\");",
       "replacement": "",
       "equivalent": null
     },
@@ -404,15 +404,15 @@
       "id": "bx-51",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      addText(at + 9, close, \"cdata\");",
-      "replacement": "      addText(at + 9, close, \"text\");",
+      "original": "        addElementText(source, stack[stackDepth - 1]!, i + 9, close, true, refNext);",
+      "replacement": "        addElementText(source, stack[stackDepth - 1]!, i + 9, close, false, refNext);",
       "equivalent": null
     },
     {
       "id": "bx-52",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (source.startsWith(\"<!DOCTYPE\", at)) reject(at, \"a DOCTYPE declaration is not permitted; the reader reads no DTD and expands no entity\");\n",
+      "original": "      if (source.startsWith(\"<!DOCTYPE\", i)) rejectXml(source, i, \"a DOCTYPE declaration is not permitted; the reader reads no DTD and expands no entity\");",
       "replacement": "",
       "equivalent": null
     },
@@ -420,7 +420,7 @@
       "id": "bx-53",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (source.startsWith(\"<!ENTITY\", at)) reject(at, \"an entity declaration is not permitted; the reader expands no entity\");\n",
+      "original": "      if (source.startsWith(\"<!ENTITY\", i)) rejectXml(source, i, \"an entity declaration is not permitted; the reader expands no entity\");",
       "replacement": "",
       "equivalent": null
     },
@@ -428,47 +428,47 @@
       "id": "bx-54",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    return reject(at, \"a <! declaration is not permitted\");",
-      "replacement": "    return indexFrom(source, \">\", at) + 1 || end;",
+      "original": "      return rejectXml(source, i, \"a <! declaration is not permitted\");",
+      "replacement": "      i = indexFrom(source, \">\", i) + 1 || end;\n      continue;",
       "equivalent": null
     },
     {
       "id": "bx-55",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (index === 0) reject(at, \"the XML declaration must have the version 1.0\");\n        return k + 2;",
-      "replacement": "        return k + 2;",
+      "original": "      if (index === 0) rejectXml(source, at, \"the XML declaration must have the version 1.0\");",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-56",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (name !== \"version\" || value !== \"1.0\") reject(",
-      "replacement": "        if (name !== \"version\") reject(",
+      "original": "      if (name !== \"version\" || value !== \"1.0\") rejectXml(source, at, \"the XML declaration must have the version 1.0\");",
+      "replacement": "      if (name !== \"version\") rejectXml(source, at, \"the XML declaration must have the version 1.0\");",
       "equivalent": null
     },
     {
       "id": "bx-57",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (name !== \"version\" || value !== \"1.0\") reject(",
-      "replacement": "        if (value !== \"1.0\") reject(",
+      "original": "      if (name !== \"version\" || value !== \"1.0\") rejectXml(source, at, \"the XML declaration must have the version 1.0\");",
+      "replacement": "      if (value !== \"1.0\") rejectXml(source, at, \"the XML declaration must have the version 1.0\");",
       "equivalent": null
     },
     {
       "id": "bx-58",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      const place = DECLARATION_ORDER.indexOf(name, next);",
-      "replacement": "      const place = DECLARATION_ORDER.indexOf(name);",
+      "original": "    const place = DECLARATION_ORDER.indexOf(name, next);",
+      "replacement": "    const place = DECLARATION_ORDER.indexOf(name);",
       "equivalent": null
     },
     {
       "id": "bx-59",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (value !== \"yes\" && value !== \"no\") reject(nameStart, \"the standalone value of the XML declaration must be yes or no\");\n",
+      "original": "      if (value !== \"yes\" && value !== \"no\") rejectXml(source, nameStart, \"the standalone value of the XML declaration must be yes or no\");",
       "replacement": "",
       "equivalent": null
     },
@@ -476,31 +476,31 @@
       "id": "bx-60",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      } else if (!/^[A-Za-z][A-Za-z0-9._-]*$/.test(value)) {",
-      "replacement": "      } else if (false) {",
+      "original": "    } else if (!ENCODING_NAME.test(value)) {",
+      "replacement": "    } else if (false) {",
       "equivalent": null
     },
     {
       "id": "bx-61",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      } else if (value.toUpperCase() !== \"UTF-8\") {",
-      "replacement": "      } else if (value !== \"UTF-8\") {",
+      "original": "    } else if (value.toUpperCase() !== \"UTF-8\") {",
+      "replacement": "    } else if (value !== \"UTF-8\") {",
       "equivalent": null
     },
     {
       "id": "bx-62",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (close < 0 || close - k > MAX_XML_VALUE) open();",
-      "replacement": "      if (close - k > MAX_XML_VALUE) open();",
+      "original": "    if (close < 0 || close - k > MAX_XML_VALUE) rejectXml(source, at, \"the XML declaration does not close\");",
+      "replacement": "    if (close - k > MAX_XML_VALUE) rejectXml(source, at, \"the XML declaration does not close\");",
       "equivalent": null
     },
     {
       "id": "bx-63",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (prefix === \"xml\") return XML_NAMESPACE;\n",
+      "original": "  if (prefix === \"xml\") return XML_NAMESPACE;",
       "replacement": "",
       "equivalent": null
     },
@@ -508,15 +508,15 @@
       "id": "bx-64",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (declarations !== undefined && declarations.length > 0) return declarations[declarations.length - 1]!;",
-      "replacement": "    if (declarations !== undefined && declarations.length > 0) return declarations[0]!;",
+      "original": "  if (declarations !== undefined && declarations.length > 0) return declarations[declarations.length - 1]!;",
+      "replacement": "  if (declarations !== undefined && declarations.length > 0) return declarations[0]!;",
       "equivalent": null
     },
     {
       "id": "bx-65",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (prefix !== \"\") reject(at, `the prefix ${shownName(prefix)} has no declaration`);\n",
+      "original": "  if (prefix !== \"\") rejectXml(source, at, `the prefix ${shownName(prefix)} has no declaration`);",
       "replacement": "",
       "equivalent": null
     },
@@ -524,15 +524,15 @@
       "id": "bx-66",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    for (const prefix of declared) scopes.get(prefix)!.pop();",
-      "replacement": "    for (const prefix of declared) scopes.get(prefix)!.length;",
+      "original": "    declarations.pop();",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-67",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (stack.length === 0 && root !== undefined) reject(at, \"a second root element is not permitted\");\n",
+      "original": "    if (stackDepth === 0 && root !== undefined) rejectXml(source, at, \"a second root element is not permitted\");",
       "replacement": "",
       "equivalent": null
     },
@@ -540,23 +540,23 @@
       "id": "bx-68",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (stack.length >= MAX_NESTING) {",
-      "replacement": "    if (stack.length > MAX_NESTING) {",
+      "original": "    if (stackDepth >= MAX_NESTING) {",
+      "replacement": "    if (stackDepth > MAX_NESTING) {",
       "equivalent": null
     },
     {
       "id": "bx-69",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (elements >= maxElements) overLimit(",
-      "replacement": "    if (elements > maxElements) overLimit(",
+      "original": "    if (elements >= maxElements) limitXml(source, at, `the XML source holds more than ${maxElements} elements`);",
+      "replacement": "    if (elements > maxElements) limitXml(source, at, `the XML source holds more than ${maxElements} elements`);",
       "equivalent": null
     },
     {
       "id": "bx-70",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "        if (source.charCodeAt(next + 1) !== GREATER) unclosed();\n",
+      "original": "        if (next + 1 >= end || source.charCodeAt(next + 1) !== GREATER) {\n          rejectXml(source, at, `the tag ${shownName(name)} does not close`);\n        }",
       "replacement": "",
       "equivalent": null
     },
@@ -564,7 +564,7 @@
       "id": "bx-71",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (next >= end) unclosed();\n",
+      "original": "      if (next >= end) rejectXml(source, at, `the tag ${shownName(name)} does not close`);",
       "replacement": "",
       "equivalent": null
     },
@@ -572,7 +572,7 @@
       "id": "bx-72",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (next === k) reject(next, \"white space must come before an attribute\");\n",
+      "original": "      if (next === k) rejectXml(source, next, \"white space must come before an attribute\");",
       "replacement": "",
       "equivalent": null
     },
@@ -580,23 +580,23 @@
       "id": "bx-73",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (written.size >= MAX_XML_ATTRIBUTES) overLimit(",
-      "replacement": "      if (written.size > MAX_XML_ATTRIBUTES) overLimit(",
+      "original": "      if (attrCount >= MAX_XML_ATTRIBUTES) limitXml(source, next, `the element ${shownName(name)} holds more than ${MAX_XML_ATTRIBUTES} attributes`);",
+      "replacement": "      if (attrCount > MAX_XML_ATTRIBUTES) limitXml(source, next, `the element ${shownName(name)} holds more than ${MAX_XML_ATTRIBUTES} attributes`);",
       "equivalent": null
     },
     {
       "id": "bx-74",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (written.size >= MAX_XML_ATTRIBUTES) overLimit(",
-      "replacement": "      if (pending.length >= MAX_XML_ATTRIBUTES) overLimit(",
+      "original": "      if (attrCount >= MAX_XML_ATTRIBUTES) limitXml(source, next, `the element ${shownName(name)} holds more than ${MAX_XML_ATTRIBUTES} attributes`);",
+      "replacement": "      if (attributes.length >= MAX_XML_ATTRIBUTES) limitXml(source, next, `the element ${shownName(name)} holds more than ${MAX_XML_ATTRIBUTES} attributes`);",
       "equivalent": null
     },
     {
       "id": "bx-75",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (source.charCodeAt(equals) !== EQUALS) reject(next, `the attribute ${shown} has no value`);\n",
+      "original": "      if (equals >= end || source.charCodeAt(equals) !== EQUALS) rejectXml(source, next, `the attribute ${shownName(attributeName)} has no value`);",
       "replacement": "",
       "equivalent": null
     },
@@ -604,7 +604,7 @@
       "id": "bx-76",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (quote !== DOUBLE_QUOTE && quote !== SINGLE_QUOTE) reject(open, `the value of the attribute ${shown} has no quotes`);\n",
+      "original": "      if (quote !== DOUBLE_QUOTE && quote !== SINGLE_QUOTE) rejectXml(source, open, `the value of the attribute ${shownName(attributeName)} has no quotes`);",
       "replacement": "",
       "equivalent": null
     },
@@ -612,31 +612,31 @@
       "id": "bx-77",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      const close = indexFrom(source, quote === DOUBLE_QUOTE ? '\"' : \"'\", open + 1);\n      if (close < 0) reject(open, `the value of the attribute",
-      "replacement": "      const close = indexFrom(source, '\"', open + 1);\n      if (close < 0) reject(open, `the value of the attribute",
+      "original": "        if (c === quote) {",
+      "replacement": "        if (c === DOUBLE_QUOTE) {",
       "equivalent": null
     },
     {
       "id": "bx-78",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (close - open - 1 > MAX_XML_VALUE) overLimit(",
-      "replacement": "      if (close - open - 1 >= MAX_XML_VALUE) overLimit(",
+      "original": "        if (close - valStart > MAX_XML_VALUE) {",
+      "replacement": "        if (close - valStart > MAX_XML_VALUE + 1) {",
       "equivalent": null
     },
     {
       "id": "bx-79",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (close - open - 1 > MAX_XML_VALUE) overLimit(",
-      "replacement": "      if (close - open > MAX_XML_VALUE) overLimit(",
+      "original": "      const valLimit = valStart + MAX_XML_VALUE + 1 < end ? valStart + MAX_XML_VALUE + 1 : end;",
+      "replacement": "      const valLimit = valStart + MAX_XML_VALUE + 2 < end ? valStart + MAX_XML_VALUE + 2 : end;",
       "equivalent": null
     },
     {
       "id": "bx-80",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (written.has(attributeName)) reject(next, `the attribute ${shown} is on the element two times`);\n",
+      "original": "          if (seenNames[s] === attributeName) rejectXml(source, next, `the attribute ${shownName(attributeName)} is on the element two times`);",
       "replacement": "",
       "equivalent": null
     },
@@ -644,31 +644,31 @@
       "id": "bx-81",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      const value = decode(open + 1, close, \"value\");",
-      "replacement": "      const value = decode(open + 1, close, \"text\");",
+      "original": "      const value = plain ? source.slice(valStart, close) : decodeValue(source, valStart, close, refNext);",
+      "replacement": "      const value = plain ? source.slice(valStart, close) : decodeText(source, valStart, close, refNext);",
       "equivalent": null
     },
     {
       "id": "bx-82",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (attributeName !== \"xmlns\" && !attributeName.startsWith(\"xmlns:\")) {",
-      "replacement": "      if (!attributeName.startsWith(\"xmlns:\")) {",
+      "original": "        if (attributeName === \"xmlns\") {",
+      "replacement": "        if (false) {",
       "equivalent": null
     },
     {
       "id": "bx-83",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (attributeName !== \"xmlns\" && !attributeName.startsWith(\"xmlns:\")) {",
-      "replacement": "      if (attributeName !== \"xmlns\" && !attributeName.startsWith(\"xmlns\")) {",
-      "equivalent": "A name that starts with xmlns and is not xmlns or xmlns:prefix, such as xmlnsx, would become a declaration of the prefix that slice(6) gives. No test has such a name."
+      "original": "      if (colonRel === 5 && attributeName.startsWith(\"xmlns:\")) {",
+      "replacement": "      if (attributeName.startsWith(\"xmlns\")) {",
+      "equivalent": null
     },
     {
       "id": "bx-84",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (prefix === \"xml\" && value === XML_NAMESPACE) continue;\n",
+      "original": "        if (nsPrefix === \"xml\" && value === XML_NAMESPACE) continue;",
       "replacement": "",
       "equivalent": null
     },
@@ -676,39 +676,39 @@
       "id": "bx-85",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (prefix === \"xml\" || prefix === \"xmlns\" || (prefix !== \"\" && value === \"\")) reject(",
-      "replacement": "      if (prefix === \"xmlns\" || (prefix !== \"\" && value === \"\")) reject(",
+      "original": "        if (nsPrefix === \"xml\" || nsPrefix === \"xmlns\" || value === \"\") {",
+      "replacement": "        if (nsPrefix === \"xmlns\" || value === \"\") {",
       "equivalent": null
     },
     {
       "id": "bx-86",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (prefix === \"xml\" || prefix === \"xmlns\" || (prefix !== \"\" && value === \"\")) reject(",
-      "replacement": "      if (prefix === \"xml\" || (prefix !== \"\" && value === \"\")) reject(",
+      "original": "        if (nsPrefix === \"xml\" || nsPrefix === \"xmlns\" || value === \"\") {",
+      "replacement": "        if (nsPrefix === \"xml\" || value === \"\") {",
       "equivalent": null
     },
     {
       "id": "bx-87",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (prefix === \"xml\" || prefix === \"xmlns\" || (prefix !== \"\" && value === \"\")) reject(",
-      "replacement": "      if (prefix === \"xml\" || prefix === \"xmlns\" || (value === \"\")) reject(",
+      "original": "          defaultNamespace = value;",
+      "replacement": "          if (value === \"\") rejectXml(source, next, \"empty default namespace\");\n          defaultNamespace = value;",
       "equivalent": null
     },
     {
       "id": "bx-88",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (prefix === \"xml\" || prefix === \"xmlns\" || (prefix !== \"\" && value === \"\")) reject(",
-      "replacement": "      if (prefix === \"xml\" || prefix === \"xmlns\") reject(",
+      "original": "        if (nsPrefix === \"xml\" || nsPrefix === \"xmlns\" || value === \"\") {",
+      "replacement": "        if (nsPrefix === \"xml\" || nsPrefix === \"xmlns\") {",
       "equivalent": null
     },
     {
       "id": "bx-89",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (prefix === \"xmlns\") reject(at, \"the prefix xmlns is not permitted on an element\");\n",
+      "original": "      if (prefix === \"xmlns\") rejectXml(source, at, \"the prefix xmlns is not permitted on an element\");",
       "replacement": "",
       "equivalent": null
     },
@@ -716,31 +716,31 @@
       "id": "bx-90",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      const namespace = split < 0 ? \"\" : resolve(attribute.name.slice(0, split), attribute.offset);",
-      "replacement": "      const namespace = resolve(split < 0 ? \"\" : attribute.name.slice(0, split), attribute.offset);",
+      "original": "          attributes.push({ name: attributeName, namespace: \"\", local: attributeName, value });",
+      "replacement": "          attributes.push({ name: attributeName, namespace: defaultNamespace, local: attributeName, value });",
       "equivalent": null
     },
     {
       "id": "bx-91",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "      if (expanded.has(key)) {",
-      "replacement": "      if (false) {",
+      "original": "            if (prev.local === loc && prev.namespace === ns) {",
+      "replacement": "            if (false) {",
       "equivalent": null
     },
     {
       "id": "bx-92",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (empty) leave(declared);\n    else stack.push(",
-      "replacement": "    if (empty) declared.length;\n    else stack.push(",
+      "original": "      if (declared !== undefined) defaultNamespace = leaveScopes(scopes, declared, defaultNamespace);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-93",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (source.charCodeAt(close) !== GREATER) reject(at, `the end tag ${shownName(name)} does not close`);\n",
+      "original": "      if (close >= end || source.charCodeAt(close) !== GREATER) rejectXml(source, i, `the end tag ${shownName(name)} does not close`);",
       "replacement": "",
       "equivalent": null
     },
@@ -748,8 +748,8 @@
       "id": "bx-94",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    if (open === undefined) return reject(at, `the end tag ${shownName(name)} has no start tag`);",
-      "replacement": "    if (open === undefined) return close + 1;",
+      "original": "      if (stackDepth === 0) return rejectXml(source, i, `the end tag ${shownName(name)} has no start tag`);",
+      "replacement": "      if (stackDepth === 0) { i = close + 1; continue; }",
       "equivalent": null
     },
     {
@@ -764,15 +764,15 @@
       "id": "bx-96",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    leave(open.declared);\n    return close + 1;",
-      "replacement": "    return close + 1;",
+      "original": "          if (dec !== undefined) defaultNamespace = leaveScopes(scopes, dec, defaultNamespace);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-97",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "  let i = source.charCodeAt(0) === 0xfeff ? 1 : 0;",
+      "original": "  let i = end > 0 && source.charCodeAt(0) === 0xfeff ? 1 : 0;",
       "replacement": "  let i = 0;",
       "equivalent": null
     },
@@ -780,23 +780,23 @@
       "id": "bx-98",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "source.startsWith(\"<?xml\", at) && isSpace(source.charCodeAt(at + 5));",
-      "replacement": "source.startsWith(\"<?xml\", at);",
+      "original": "  if (i + 5 < end && source.charCodeAt(i) === LESS && source.charCodeAt(i + 1) === QUESTION && source.startsWith(\"<?xml\", i) && source.charCodeAt(i + 5) <= SPACE) {",
+      "replacement": "  if (i + 5 < end && source.charCodeAt(i) === LESS && source.charCodeAt(i + 1) === QUESTION && source.startsWith(\"<?xml\", i)) {",
       "equivalent": null
     },
     {
       "id": "bx-99",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    else if (isDeclaration(i)) reject(i, \"the XML declaration must be at the start of the source\");\n    else reject(i, \"a processing instruction is not permitted\");",
-      "replacement": "    else if (isDeclaration(i)) reject(i, \"the XML declaration must be at the start of the source\");\n    else i = (indexFrom(source, \"?>\", i) + 2) || end;",
+      "original": "      rejectXml(source, i, \"a processing instruction is not permitted\");",
+      "replacement": "      i = indexFrom(source, \"?>\", i) + 2;\n      if (i === 1) i = end;\n      continue;",
       "equivalent": null
     },
     {
       "id": "bx-100",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "  if (open !== undefined) reject(open.element.offset, `the element ${shownName(open.element.name)} does not close`);\n",
+      "original": "  if (stackDepth > 0) {\n    const open = stack[stackDepth - 1]!;\n    rejectXml(source, open.element.offset, `the element ${shownName(open.element.name)} does not close`);\n  }",
       "replacement": "",
       "equivalent": null
     },
@@ -804,48 +804,48 @@
       "id": "bx-101",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "  if (root === undefined) return reject(end, \"the source holds no element\");",
-      "replacement": "  if (root === undefined) return reject(0, \"the source holds no element\");",
+      "original": "  if (root === undefined) return rejectXml(source, end, \"the source holds no element\");",
+      "replacement": "  if (root === undefined) return rejectXml(source, 0, \"the source holds no element\");",
       "equivalent": null
     },
     {
       "id": "bx-102",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-linear-scan.test.ts",
-      "original": "    count(end);\n    for (let k = 0; k < end; k++) {",
-      "replacement": "    for (let k = 0; k < end; k++) {",
+      "original": "  count(end);",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "bx-103",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-linear-scan.test.ts",
-      "original": "    count(to - from);\n    let out = \"\";",
-      "replacement": "    let out = \"\";",
+      "original": "  count(to - from);\n  let k = from;\n  for (; k < to; k++) {\n    const code = source.charCodeAt(k);\n    if (code > GREATER) continue;",
+      "replacement": "\n  let k = from;\n  for (; k < to; k++) {\n    const code = source.charCodeAt(k);\n    if (code > GREATER) continue;",
       "equivalent": null
     },
     {
       "id": "bx-104",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-linear-scan.test.ts",
-      "original": "    const declarations = scopes.get(prefix);\n",
-      "replacement": "    const declarations = scopes.get(prefix);\n    count(elements);\n",
+      "original": "  const declarations = scopes.get(prefix);",
+      "replacement": "  const declarations = scopes.get(prefix);\n  count(at);",
       "equivalent": null
     },
     {
       "id": "bx-105",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-linear-scan.test.ts",
-      "original": "    const less = indexFrom(source, \"<\", at);\n    const to = less < 0 ? end : less;",
-      "replacement": "    const less = indexFrom(source, \"<\", at);\n    indexFrom(source, \"\\u0000\", at);\n    const to = less < 0 ? end : less;",
+      "original": "        const less = indexFrom(source, \"<\", i);",
+      "replacement": "        const less = indexFrom(source, \"<\", i);\n        indexFrom(source, \"\\u0000\", i);",
       "equivalent": null
     },
     {
       "id": "bx-106",
       "file": "src/xml/strict.ts",
       "test": "test/unit/bpmn-xml.test.ts",
-      "original": "    const last = Math.min(to, at + MAX_REFERENCE);",
-      "replacement": "    const last = to;",
+      "original": "  const last = to < at + MAX_REFERENCE ? to : at + MAX_REFERENCE;",
+      "replacement": "  const last = to;",
       "equivalent": null
     },
     {

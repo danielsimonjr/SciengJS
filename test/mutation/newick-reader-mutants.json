@@ -28,144 +28,144 @@
       "id": "nr-4",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:",
-      "replacement": "const NUMBER_AT = /[-]?(?:",
+      "original": "  if (c === 43 /* + */ || c === 45 /* - */) {",
+      "replacement": "  if (c === 45 /* - */) {",
       "equivalent": null
     },
     {
       "id": "nr-5",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
-      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*)(?:[eE][+-]?\\d+)?/y;",
+      "original": "  if (i < end && source.charCodeAt(i) === 46 /* . */) {",
+      "replacement": "  if (digits > 0 && i < end && source.charCodeAt(i) === 46 /* . */) {",
       "equivalent": null
     },
     {
       "id": "nr-6",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
-      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
+      "original": "  if (i < end && source.charCodeAt(i) === 46 /* . */) {",
+      "replacement": "  if (digits === 0 && i < end && source.charCodeAt(i) === 46 /* . */) {",
       "equivalent": null
     },
     {
       "id": "nr-7",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
-      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[e][+-]?\\d+)?/y;",
+      "original": "    if (c === 101 /* e */ || c === 69 /* E */) {",
+      "replacement": "    if (c === 101 /* e */) {",
       "equivalent": null
     },
     {
       "id": "nr-8",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
-      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-]?\\d+)?/y;",
+      "original": "        if (s === 43 || s === 45) i++;",
+      "replacement": "        if (s === 45) i++;",
       "equivalent": null
     },
     {
       "id": "nr-9",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
-      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)/y;",
+      "original": "    if (c === 101 /* e */ || c === 69 /* E */) {",
+      "replacement": "    if (false) {",
       "equivalent": null
     },
     {
       "id": "nr-10",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/y;",
-      "replacement": "const NUMBER_AT = /[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?/g;",
+      "original": "    const numEnd = scanDecimalEnd(source, at, end);",
+      "replacement": "    const numEnd = scanDecimalEnd(source, at, end) < 0 ? scanDecimalEnd(source, at + 1, end) : scanDecimalEnd(source, at, end);",
       "equivalent": null
     },
     {
       "id": "nr-11",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_ONLY = /^[+-]?",
-      "replacement": "const NUMBER_ONLY = /[+-]?",
+      "original": "        if (group && scanDecimalEnd(source, start, at) === at) {\n          const value = Number(text);",
+      "replacement": "        if (group && scanDecimalEnd(source, start, at) !== at && scanDecimalEnd(source, start + 1, at) === at) {\n          node.support = Number(text.slice(1));\n        } else if (group && scanDecimalEnd(source, start, at) === at) {\n          const value = Number(text);",
       "equivalent": null
     },
     {
       "id": "nr-12",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "(?:[eE][+-]?\\d+)?$/;",
-      "replacement": "(?:[eE][+-]?\\d+)?/;",
+      "original": "        if (group && scanDecimalEnd(source, start, at) === at) {\n          const value = Number(text);",
+      "replacement": "        const endOfNumber = scanDecimalEnd(source, start, at);\n        if (group && endOfNumber > start) {\n          const value = Number(source.slice(start, endOfNumber));",
       "equivalent": null
     },
     {
       "id": "nr-13",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_ONLY = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)",
-      "replacement": "const NUMBER_ONLY = /^[+-]?(?:\\d+\\.?\\d*)",
+      "original": "        if (group && scanDecimalEnd(source, start, at) === at) {",
+      "replacement": "        if (group && !/^[+-]?\\./.test(text) && scanDecimalEnd(source, start, at) === at) {",
       "equivalent": null
     },
     {
       "id": "nr-14",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const NUMBER_ONLY = /^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)",
-      "replacement": "const NUMBER_ONLY = /^[+]?(?:\\d+\\.?\\d*|\\.\\d+)",
+      "original": "        if (group && scanDecimalEnd(source, start, at) === at) {",
+      "replacement": "        if (group && !text.startsWith(\"-\") && scanDecimalEnd(source, start, at) === at) {",
       "equivalent": null
     },
     {
       "id": "nr-15",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const MARKS = \"()[]':;,\";",
-      "replacement": "const MARKS = \"()[]:;,\";",
+      "original": "for (const ch of \"()[]':;,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
+      "replacement": "for (const ch of \"()[]:;,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
       "equivalent": null
     },
     {
       "id": "nr-16",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const MARKS = \"()[]':;,\";",
-      "replacement": "const MARKS = \"()[':;,\";",
+      "original": "for (const ch of \"()[]':;,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
+      "replacement": "for (const ch of \"()[':;,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
       "equivalent": null
     },
     {
       "id": "nr-17",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const MARKS = \"()[]':;,\";",
-      "replacement": "const MARKS = \"()[]';,\";",
+      "original": "for (const ch of \"()[]':;,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
+      "replacement": "for (const ch of \"()[]';,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
       "equivalent": null
     },
     {
       "id": "nr-18",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "const MARKS = \"()[]':;,\";",
-      "replacement": "const MARKS = \"()[]':;,.\";",
+      "original": "for (const ch of \"()[]':;,\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
+      "replacement": "for (const ch of \"()[]':;,.\") CHAR_KIND[ch.charCodeAt(0)] = 2;",
       "equivalent": null
     },
     {
       "id": "nr-19",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "char === \" \" || char === \"\\t\" || char === \"\\n\" || char === \"\\r\";",
-      "replacement": "char === \" \" || char === \"\\t\" || char === \"\\n\";",
+      "original": "CHAR_KIND[13] = 1;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "nr-20",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "char === \" \" || char === \"\\t\" || char === \"\\n\" || char === \"\\r\";",
-      "replacement": "char === \" \" || char === \"\\n\" || char === \"\\r\";",
+      "original": "CHAR_KIND[9] = 1;",
+      "replacement": "",
       "equivalent": null
     },
     {
       "id": "nr-21",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "char === \" \" || char === \"\\t\" || char === \"\\n\" || char === \"\\r\";",
-      "replacement": "char === \" \" || char === \"\\t\" || char === \"\\r\";",
+      "original": "CHAR_KIND[10] = 1;",
+      "replacement": "",
       "equivalent": null
     },
     {
@@ -212,8 +212,8 @@
       "id": "nr-27",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      if (at < end && isBlank(char)) {",
-      "replacement": "      if (at < end && !isBlank(char)) {",
+      "original": "      if (c < 128 && CHAR_KIND[c] === 1) {",
+      "replacement": "      if (c < 128 && CHAR_KIND[c] !== 1) {",
       "equivalent": null
     },
     {
@@ -236,16 +236,16 @@
       "id": "nr-30",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "          if (source[at] === \"[\") depth += 1;",
-      "replacement": "          if (source[at] === \"[\") depth = 1;",
+      "original": "          if (ch === 91) depth += 1;",
+      "replacement": "          if (ch === 91) depth = 1;",
       "equivalent": null
     },
     {
       "id": "nr-31",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "          else if (source[at] === \"]\") depth -= 1;",
-      "replacement": "          else if (source[at] === \"]\") depth = 0;",
+      "original": "          else if (ch === 93) depth -= 1;",
+      "replacement": "          else if (ch === 93) depth = 0;",
       "equivalent": null
     },
     {
@@ -268,56 +268,56 @@
       "id": "nr-34",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "    const parent = open.length === 0 ? -1 : (open[open.length - 1] as number);",
-      "replacement": "    const parent = open.length === 0 ? -1 : (open[0] as number);",
+      "original": "    const parent = open.length === 0 ? -1 : open[open.length - 1]!;",
+      "replacement": "    const parent = open.length === 0 ? -1 : open[0]!;",
       "equivalent": null
     },
     {
       "id": "nr-35",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "    const parent = open.length === 0 ? -1 : (open[open.length - 1] as number);",
-      "replacement": "    const parent = open.length === 0 ? 0 : (open[open.length - 1] as number);",
+      "original": "    const parent = open.length === 0 ? -1 : open[open.length - 1]!;",
+      "replacement": "    const parent = open.length === 0 ? 0 : open[open.length - 1]!;",
       "equivalent": null
     },
     {
       "id": "nr-36",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "    if (parent !== -1) (nodes[parent] as NewickNode).children.push(place);",
-      "replacement": "    if (parent !== -1) (nodes[parent] as NewickNode).children.unshift(place);",
+      "original": "    if (parent !== -1) nodes[parent]!.children.push(place);",
+      "replacement": "    if (parent !== -1) nodes[parent]!.children.unshift(place);",
       "equivalent": null
     },
     {
       "id": "nr-37",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      if (at >= end) throw fault(start, \"a name in quotes has no closing quote\");",
-      "replacement": "      if (at >= end) throw fault(at, \"a name in quotes has no closing quote\");",
+      "original": "        throw fault(start, \"a name in quotes has no closing quote\");",
+      "replacement": "        throw fault(at, \"a name in quotes has no closing quote\");",
       "equivalent": null
     },
     {
       "id": "nr-38",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "        if (source[at] !== \"'\") return name;",
-      "replacement": "        if (source[at] !== \"'\" || true) return name;",
+      "original": "      if (at < end && source.charCodeAt(at) === 39 /* ' */) {",
+      "replacement": "      if (false && at < end && source.charCodeAt(at) === 39 /* ' */) {",
       "equivalent": null
     },
     {
       "id": "nr-39",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      if (name.length >= MAX_NAME_CHARS) throw limit(start, `a name",
-      "replacement": "      if (name.length > MAX_NAME_CHARS) throw limit(start, `a name",
+      "original": "      if (chars > MAX_NAME_CHARS) throw limit(start, `a name has more than ${MAX_NAME_CHARS} characters`);\n      at = quoteIdx + 1;",
+      "replacement": "      if (chars > MAX_NAME_CHARS + 1) throw limit(start, `a name has more than ${MAX_NAME_CHARS} characters`);\n      at = quoteIdx + 1;",
       "equivalent": null
     },
     {
       "id": "nr-40",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      if (name.length >= MAX_NAME_CHARS) throw limit(start, `a name",
-      "replacement": "      if (name.length >= MAX_NAME_CHARS) throw limit(at, `a name",
+      "original": "      if (chars > MAX_NAME_CHARS) throw limit(start, `a name has more than ${MAX_NAME_CHARS} characters`);\n      at = quoteIdx + 1;",
+      "replacement": "      if (chars > MAX_NAME_CHARS) throw limit(at, `a name has more than ${MAX_NAME_CHARS} characters`);\n      at = quoteIdx + 1;",
       "equivalent": null
     },
     {
@@ -348,24 +348,24 @@
       "id": "nr-44",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      while (at < end && !isBlank(source[at] as string) && !MARKS.includes(source[at] as string)) {",
-      "replacement": "      while (at < end && !MARKS.includes(source[at] as string)) {",
+      "original": "        if (c < 128 && CHAR_KIND[c] !== 0) break;",
+      "replacement": "        if (c < 128 && CHAR_KIND[c] === 2) break;",
       "equivalent": null
     },
     {
       "id": "nr-45",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      const value = group && NUMBER_ONLY.test(text) ? Number(text) : Number.NaN;",
-      "replacement": "      const value = NUMBER_ONLY.test(text) ? Number(text) : Number.NaN;",
+      "original": "        if (group && scanDecimalEnd(source, start, at) === at) {",
+      "replacement": "        if (scanDecimalEnd(source, start, at) === at) {",
       "equivalent": null
     },
     {
       "id": "nr-46",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      const value = group && NUMBER_ONLY.test(text) ? Number(text) : Number.NaN;",
-      "replacement": "      const value = group ? Number(text) : Number.NaN;",
+      "original": "        if (group && scanDecimalEnd(source, start, at) === at) {",
+      "replacement": "        if (group) {",
       "equivalent": null
     },
     {
@@ -380,48 +380,48 @@
       "id": "nr-48",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");",
-      "replacement": "      else if (text !== \"\") node.name = text.replace(/_/, \" \");",
+      "original": "          node.name = hasUnderscore ? text.replace(/_/g, \" \") : text;",
+      "replacement": "          node.name = hasUnderscore ? text.replace(/_/, \" \") : text;",
       "equivalent": null
     },
     {
       "id": "nr-49",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");",
-      "replacement": "      else if (text !== \"\") node.name = text;",
+      "original": "          node.name = hasUnderscore ? text.replace(/_/g, \" \") : text;",
+      "replacement": "          node.name = text;",
       "equivalent": null
     },
     {
       "id": "nr-50",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");",
-      "replacement": "      else node.name = text.replace(/_/g, \" \");",
+      "original": "      if (at > start) {",
+      "replacement": "      if (at >= start) {",
       "equivalent": null
     },
     {
       "id": "nr-51",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "    if (source[at] !== \":\") return;\n    at += 1;\n    skip();",
-      "replacement": "    if (source[at] !== \":\") return;\n    at += 1;",
+      "original": "    skip();\n    const numEnd = scanDecimalEnd(source, at, end);",
+      "replacement": "\n    const numEnd = scanDecimalEnd(source, at, end);",
       "equivalent": null
     },
     {
       "id": "nr-52",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");\n    }\n    skip();",
-      "replacement": "      else if (text !== \"\") node.name = text.replace(/_/g, \" \");\n    }",
+      "original": "    skip();\n    if (at >= end || source.charCodeAt(at) !== 58 /* : */) return;",
+      "replacement": "\n    if (at >= end || source.charCodeAt(at) !== 58 /* : */) return;",
       "equivalent": null
     },
     {
       "id": "nr-53",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "    NUMBER_AT.lastIndex = at;",
-      "replacement": "    NUMBER_AT.lastIndex = 0;",
+      "original": "    const numEnd = scanDecimalEnd(source, at, end);",
+      "replacement": "    const numEnd = scanDecimalEnd(source, 0, end);",
       "equivalent": null
     },
     {
@@ -436,8 +436,8 @@
       "id": "nr-55",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "    at += match[0].length;",
-      "replacement": "    at += match[0].length - 1;",
+      "original": "    at = numEnd;",
+      "replacement": "    at = numEnd - 1;",
       "equivalent": null
     },
     {
@@ -476,16 +476,16 @@
       "id": "nr-60",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      label(nodes[add()] as NewickNode, false);",
-      "replacement": "      label(nodes[add()] as NewickNode, true);",
+      "original": "      label(nodes[add()]!, false);",
+      "replacement": "      label(nodes[add()]!, true);",
       "equivalent": null
     },
     {
       "id": "nr-61",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "      label(nodes[group] as NewickNode, true);",
-      "replacement": "      label(nodes[group] as NewickNode, false);",
+      "original": "      label(nodes[group]!, true);",
+      "replacement": "      label(nodes[group]!, false);",
       "equivalent": null
     },
     {
@@ -508,8 +508,8 @@
       "id": "nr-64",
       "file": "src/newick/reader.ts",
       "test": "test/unit/newick-reader.test.ts",
-      "original": "  while (at < end && isBlank(source[at] as string)) at += 1;\n  if (at < end) throw",
-      "replacement": "  if (at < end) throw",
+      "original": "  while (at < end) {\n    const c = source.charCodeAt(at);\n    if (c < 128 && CHAR_KIND[c] === 1) at += 1;\n    else break;\n  }",
+      "replacement": "",
       "equivalent": null
     },
     {

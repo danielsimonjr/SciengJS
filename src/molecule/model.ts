@@ -89,12 +89,60 @@ export function lineReader(source: string): LineReader {
   };
 }
 
-/** A decimal number and nothing else: an optional sign, digits with an optional fraction, and an optional exponent. */
-const DECIMAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
-
 /** The value of a decimal number, or undefined when the text is not a decimal number or its value is not finite. */
 export function parseDecimal(text: string): number | undefined {
-  if (!DECIMAL.test(text)) return undefined;
+  const len = text.length;
+  if (len === 0) return undefined;
+  let i = 0;
+  let c = text.charCodeAt(i);
+  if (c === 43 /* + */ || c === 45 /* - */) {
+    i++;
+    if (i >= len) return undefined;
+  }
+  let digitsBefore = 0;
+  while (i < len) {
+    c = text.charCodeAt(i);
+    if (c >= 48 && c <= 57) {
+      digitsBefore++;
+      i++;
+    } else {
+      break;
+    }
+  }
+  let digitsAfter = 0;
+  if (i < len && text.charCodeAt(i) === 46 /* . */) {
+    i++;
+    while (i < len) {
+      c = text.charCodeAt(i);
+      if (c >= 48 && c <= 57) {
+        digitsAfter++;
+        i++;
+      } else {
+        break;
+      }
+    }
+  }
+  if (digitsBefore === 0 && digitsAfter === 0) return undefined;
+  if (i < len) {
+    c = text.charCodeAt(i);
+    if (c !== 101 /* e */ && c !== 69 /* E */) return undefined;
+    i++;
+    if (i < len) {
+      c = text.charCodeAt(i);
+      if (c === 43 || c === 45) i++;
+    }
+    let expDigits = 0;
+    while (i < len) {
+      c = text.charCodeAt(i);
+      if (c >= 48 && c <= 57) {
+        expDigits++;
+        i++;
+      } else {
+        return undefined;
+      }
+    }
+    if (expDigits === 0) return undefined;
+  }
   const value = Number(text);
   return Number.isFinite(value) ? value : undefined;
 }
@@ -128,10 +176,13 @@ export function unknownElementWarnings(atoms: readonly MoleculeAtom[]): string[]
   return [...seen].map((symbol) => `the element table has no symbol ${symbol}; the atom draws with a default radius and colour`);
 }
 
-/** One to three letters: the form of an element symbol. */
-const LETTERS = /^[A-Za-z]{1,3}$/;
-
 /** The usual form of a symbol of one to three letters, or undefined when the text has another form. */
 export function symbolOf(text: string): string | undefined {
-  return LETTERS.test(text) ? normalizeSymbol(text) : undefined;
+  const len = text.length;
+  if (len < 1 || len > 3) return undefined;
+  for (let i = 0; i < len; i++) {
+    const c = text.charCodeAt(i);
+    if (!((c >= 65 && c <= 90) || (c >= 97 && c <= 122))) return undefined;
+  }
+  return normalizeSymbol(text);
 }

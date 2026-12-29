@@ -52,8 +52,20 @@ function displayColor(colour: readonly number[]): string {
   return `#${hex.join("")}FF`;
 }
 
+const TEXT_ENCODER = new TextEncoder();
+const CONTENT_TYPES_BYTES = TEXT_ENCODER.encode(CONTENT_TYPES);
+const RELATIONSHIPS_BYTES = TEXT_ENCODER.encode(RELATIONSHIPS);
+
 /** A float32 coordinate as text, with seven significant digits. */
-const coordinate = (value: number): string => String(Number(value.toPrecision(7)));
+function coordinate(value: number, cache: Map<number, string>): string {
+  if (value === 0) return "0";
+  if (Number.isInteger(value) && value >= -9999999 && value <= 9999999) return String(value);
+  let text = cache.get(value);
+  if (text !== undefined) return text;
+  text = String(Number(value.toPrecision(7)));
+  if (cache.size < 8192) cache.set(value, text);
+  return text;
+}
 
 /**
  * The vertices of a mesh with the vertices at one position joined, and the new index of each old vertex. The mesh of
@@ -62,19 +74,21 @@ const coordinate = (value: number): string => String(Number(value.toPrecision(7)
  * coordinates is the key, so two vertices that a reader sees at one position are one vertex. The triangles keep their
  * order and their count.
  */
-function weldedVertices(p: ArrayLike<number>): { vertices: string[]; slotOf: number[] } {
+function weldedVertices(p: ArrayLike<number>, coordCache: Map<number, string>): { vertices: string[]; slotOf: Int32Array } {
+  const vCount = Math.floor(p.length / 3);
   const vertices: string[] = [];
   const slotByText = new Map<string, number>();
-  const slotOf: number[] = [];
-  for (let i = 0; i + 2 < p.length; i += 3) {
-    const text = `<vertex x="${coordinate(p[i]!)}" y="${coordinate(p[i + 1]!)}" z="${coordinate(p[i + 2]!)}"/>`;
+  const slotOf = new Int32Array(vCount);
+  for (let v = 0; v < vCount; v++) {
+    const i = v * 3;
+    const text = `<vertex x="${coordinate(p[i]!, coordCache)}" y="${coordinate(p[i + 1]!, coordCache)}" z="${coordinate(p[i + 2]!, coordCache)}"/>`;
     let slot = slotByText.get(text);
     if (slot === undefined) {
       slot = vertices.length;
       slotByText.set(text, slot);
       vertices.push(text);
     }
-    slotOf.push(slot);
+    slotOf[v] = slot;
   }
   return { vertices, slotOf };
 }
@@ -85,30 +99,52 @@ function modelXml(meshes: CadMesh[]): string {
   const baseOf = new Map<string, number>();
   const objects: string[] = [];
   const items: string[] = [];
+  const coordCache = new Map<number, string>();
   let nextId = 2;
   for (const mesh of meshes) {
     const triangles = mesh.indices.length / 3;
     if (triangles === 0) continue;
-    const keyOf = new Array<string>(triangles);
-    for (const group of triangleGroups(mesh)) {
-      for (const t of group.triangles) keyOf[t] = group.key;
-      if (!baseOf.has(group.key)) {
-        baseOf.set(group.key, bases.length);
+    const groups = triangleGroups(mesh);
+    const groupBase = new Int32Array(groups.length);
+    for (let g = 0; g < groups.length; g++) {
+      const group = groups[g]!;
+      let baseIdx = baseOf.get(group.key);
+      if (baseIdx === undefined) {
+        baseIdx = bases.length;
+        baseOf.set(group.key, baseIdx);
         bases.push(`<base name="${escapeAttribute(materialName(group))}" displaycolor="${displayColor(group.colour ?? DEFAULT_COLOUR)}"/>`);
       }
+      groupBase[g] = baseIdx;
     }
     const p = mesh.positions;
     assertFinite("3mf", `mesh "${mesh.name}" positions`, p);
-    const { vertices, slotOf } = weldedVertices(p);
+    const { vertices, slotOf } = weldedVertices(p, coordCache);
     const ix = mesh.indices;
-    const faces: string[] = [];
-    for (let t = 0; t < triangles; t++) {
-      const v = 3 * t;
-      faces.push(`<triangle v1="${slotOf[ix[v]!]}" v2="${slotOf[ix[v + 1]!]}" v3="${slotOf[ix[v + 2]!]}" pid="1" p1="${baseOf.get(keyOf[t]!)}"/>`);
+    const faces = new Array<string>(triangles);
+    let firstBase: number;
+    if (groups.length === 1) {
+      firstBase = groupBase[0]!;
+      const tail = `" pid="1" p1="${firstBase}"/>`;
+      for (let t = 0; t < triangles; t++) {
+        const v = 3 * t;
+        faces[t] = `<triangle v1="${slotOf[ix[v]!]}" v2="${slotOf[ix[v + 1]!]}" v3="${slotOf[ix[v + 2]!]}` + tail;
+      }
+    } else {
+      const baseIndexOf = new Int32Array(triangles);
+      for (let g = 0; g < groups.length; g++) {
+        const bIdx = groupBase[g]!;
+        const tris = groups[g]!.triangles;
+        for (let k = 0; k < tris.length; k++) baseIndexOf[tris[k]!] = bIdx;
+      }
+      firstBase = baseIndexOf[0]!;
+      for (let t = 0; t < triangles; t++) {
+        const v = 3 * t;
+        faces[t] = `<triangle v1="${slotOf[ix[v]!]}" v2="${slotOf[ix[v + 1]!]}" v3="${slotOf[ix[v + 2]!]}" pid="1" p1="${baseIndexOf[t]}"/>`;
+      }
     }
     const id = nextId++;
     objects.push(
-      `<object id="${id}" type="model" name="${escapeAttribute(mesh.name)}" pid="1" pindex="${baseOf.get(keyOf[0]!)}">` +
+      `<object id="${id}" type="model" name="${escapeAttribute(mesh.name)}" pid="1" pindex="${firstBase}">` +
         `<mesh><vertices>${vertices.join("")}</vertices><triangles>${faces.join("")}</triangles></mesh></object>`,
     );
     items.push(`<item objectid="${id}"/>`);
@@ -147,10 +183,9 @@ export function threemfByteLength(meshes: CadMesh[]): number {
  * triangle, the function rejects with E_INPUT, because a 3MF build holds at least one item.
  */
 export function write3mf(meshes: CadMesh[]): Uint8Array {
-  const encoder = new TextEncoder();
   return writeStoredZip([
-    { name: "[Content_Types].xml", data: encoder.encode(CONTENT_TYPES) },
-    { name: "_rels/.rels", data: encoder.encode(RELATIONSHIPS) },
-    { name: "3D/3dmodel.model", data: encoder.encode(modelXml(meshes)) },
+    { name: "[Content_Types].xml", data: CONTENT_TYPES_BYTES },
+    { name: "_rels/.rels", data: RELATIONSHIPS_BYTES },
+    { name: "3D/3dmodel.model", data: TEXT_ENCODER.encode(modelXml(meshes)) },
   ]);
 }

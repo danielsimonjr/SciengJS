@@ -29,6 +29,7 @@ test("the scanner counts values, depth and UTF-8 bytes before the parse", () => 
     expect(() => parseModelJson(source, limits)).toThrow(expect.objectContaining({ code: "E_LIMIT", limit: Object.keys(limits)[0] }));
   }
   expect(() => parseModelJson('{"😀":1}', { maxStringBytes: 3 })).toThrow(expect.objectContaining({ code: "E_LIMIT" }));
+  expect(() => parseModelJson('["😀"]', { maxStringBytes: 3 })).toThrow(expect.objectContaining({ code: "E_LIMIT", limit: "maxStringBytes" }));
   const deep = "[".repeat(32768) + "]".repeat(32768);
   expect(writeModelJson(parseModelJson(deep))).toBe(deep);
   expect(equal(parseModelJson(deep), parseModelJson(deep))).toBe(true);

@@ -13,6 +13,29 @@
     }
   ],
   "modules": {
+    "assembly": {
+      "assembly/index.ts": {
+        "description": "Ensures the linear-memory scratch region has at least `byteLength` bytes available,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "getScratchBase",
+          "ensureScratch",
+          "encodeStlFacets",
+          "meshBoundsAndFinite",
+          "stretchGreyPixels"
+        ],
+        "functions": [
+          "getScratchBase",
+          "ensureScratch",
+          "encodeStlFacets",
+          "meshBoundsAndFinite",
+          "stretchGreyPixels"
+        ]
+      }
+    },
     "root": {
       "src/assets.ts": {
         "description": "assets module",
@@ -161,12 +184,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "./batch.ts",
-            "imports": [
-              "runBounded"
-            ]
-          },
-          {
             "file": "./config.ts",
             "imports": [
               "loadConfig",
@@ -181,12 +198,6 @@
               "isRenderError",
               "RenderError",
               "copyError"
-            ]
-          },
-          {
-            "file": "./limits.ts",
-            "imports": [
-              "LIMITS"
             ]
           },
           {
@@ -212,13 +223,10 @@
           {
             "file": "./registry.ts",
             "imports": [
-              "BASIC_MODULE_URL",
               "BackendEntry",
-              "CHECK_MODULE_URL",
-              "SOURCE_MODULE_URL",
-              "registryKey",
               "Registry"
-            ]
+            ],
+            "typeOnly": true
           },
           {
             "file": "./diagnostics.ts",
@@ -233,26 +241,6 @@
               "returnedText",
               "warningDiagnostic",
               "Diagnostic"
-            ]
-          },
-          {
-            "file": "./check/stages.ts",
-            "imports": [
-              "CHECKED_TYPES",
-              "noCheck"
-            ]
-          },
-          {
-            "file": "./worker/pool.ts",
-            "imports": [
-              "canPoolBackend",
-              "runInPooledWorker"
-            ]
-          },
-          {
-            "file": "./worker/run.ts",
-            "imports": [
-              "runInWorker"
             ]
           },
           {
@@ -279,6 +267,42 @@
               "RenderRequest",
               "RenderResult",
               "RenderSettled"
+            ]
+          },
+          {
+            "file": "./batch.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./check/stages.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./limits.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./registry.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./worker/pool.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./worker/run.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -462,6 +486,55 @@
           "MAX_NESTING"
         ]
       },
+      "src/option-limits.ts": {
+        "description": "Shared scalar and enum limits referenced by `src/options.ts` and re-exported by their owning stages.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "TABLE_TYPES",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS",
+          "MIN_MAP_SIDE",
+          "MAX_MAP_SIDE",
+          "MAX_PROPERTY_NAME_CHARS",
+          "MAX_VCD_SIGNALS",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_UNITS",
+          "STRETCHES",
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "MAX_FRAMES",
+          "CDF_Y_MAX",
+          "CDF_X_MAX",
+          "CDF_TIMES"
+        ],
+        "constants": [
+          "TABLE_TYPES",
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS",
+          "MIN_MAP_SIDE",
+          "MAX_MAP_SIDE",
+          "MAX_PROPERTY_NAME_CHARS",
+          "MAX_VCD_SIGNALS",
+          "DEFAULT_VCD_SIGNALS",
+          "DEFAULT_VCD_CELLS",
+          "MAX_VCD_SIGNALS_CHARS",
+          "MAX_UNITS",
+          "STRETCHES",
+          "LAS_LIMIT",
+          "LAS_COLORS",
+          "MAX_FRAMES",
+          "CDF_Y_MAX",
+          "CDF_X_MAX",
+          "CDF_TIMES"
+        ]
+      },
       "src/options.ts": {
         "description": "The options of the image outputs of an SD file. The backend has the rules that span two of them. The three bounds",
         "externalDependencies": [],
@@ -504,72 +577,27 @@
             ]
           },
           {
-            "file": "./plot/table.ts",
-            "imports": [
-              "TABLE_TYPES"
-            ]
-          },
-          {
-            "file": "./plot/touchstone.ts",
-            "imports": [
-              "MAX_TOUCHSTONE_PORTS",
-              "TOUCHSTONE_PARAMS_MAX",
-              "TOUCHSTONE_VIEWS"
-            ]
-          },
-          {
-            "file": "./geojson/project.ts",
-            "imports": [
-              "MAX_MAP_SIDE",
-              "MIN_MAP_SIDE"
-            ]
-          },
-          {
-            "file": "./geojson/reader.ts",
-            "imports": [
-              "MAX_PROPERTY_NAME_CHARS"
-            ]
-          },
-          {
-            "file": "./vcd/reader.ts",
-            "imports": [
-              "DEFAULT_VCD_CELLS",
-              "DEFAULT_VCD_SIGNALS",
-              "MAX_VCD_SIGNALS",
-              "MAX_VCD_SIGNALS_CHARS"
-            ]
-          },
-          {
-            "file": "./fits/reader.ts",
-            "imports": [
-              "MAX_UNITS"
-            ]
-          },
-          {
-            "file": "./fits/stretch.ts",
-            "imports": [
-              "STRETCHES"
-            ]
-          },
-          {
-            "file": "./mesh/las.ts",
-            "imports": [
-              "LAS_COLORS",
-              "LAS_LIMIT"
-            ]
-          },
-          {
-            "file": "./dicom/reader.ts",
-            "imports": [
-              "MAX_FRAMES"
-            ]
-          },
-          {
-            "file": "./cdf/figure.ts",
+            "file": "./option-limits.ts",
             "imports": [
               "CDF_TIMES",
               "CDF_X_MAX",
-              "CDF_Y_MAX"
+              "CDF_Y_MAX",
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "LAS_COLORS",
+              "LAS_LIMIT",
+              "MAX_FRAMES",
+              "MAX_MAP_SIDE",
+              "MAX_PROPERTY_NAME_CHARS",
+              "MAX_TOUCHSTONE_PORTS",
+              "MAX_UNITS",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS",
+              "MIN_MAP_SIDE",
+              "STRETCHES",
+              "TABLE_TYPES",
+              "TOUCHSTONE_PARAMS_MAX",
+              "TOUCHSTONE_VIEWS"
             ]
           },
           {
@@ -714,10 +742,15 @@
           {
             "file": "./tex/bundles.ts",
             "imports": [
-              "serveBundles",
-              "texCoreFiles",
               "BundleService",
               "BundleSettings"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./tex/bundles.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -2557,6 +2590,14 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "CDF_TIMES",
+              "CDF_X_MAX",
+              "CDF_Y_MAX"
+            ]
+          },
+          {
             "file": "../plot/table.ts",
             "imports": [
               "TableFigure"
@@ -2586,17 +2627,31 @@
               "valuesInRecord",
               "CdfValues"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "CDF_TIMES",
+              "CDF_X_MAX",
+              "CDF_Y_MAX"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "CDF_TIMES",
+          "CDF_X_MAX",
+          "CDF_Y_MAX",
           "MAX_CDF_PLOT_RECORDS",
           "MAX_CDF_TRACES",
-          "CDF_Y_MAX",
-          "CDF_X_MAX",
-          "CDF_TIMES",
           "cdfToFigure",
           "cdfPlotFigure"
+        ],
+        "reExported": [
+          "CDF_TIMES",
+          "CDF_X_MAX",
+          "CDF_Y_MAX"
         ],
         "interfaces": [
           "CdfPlotOptions"
@@ -2607,10 +2662,7 @@
         ],
         "constants": [
           "MAX_CDF_PLOT_RECORDS",
-          "MAX_CDF_TRACES",
-          "CDF_Y_MAX",
-          "CDF_X_MAX",
-          "CDF_TIMES"
+          "MAX_CDF_TRACES"
         ]
       },
       "src/cdf/index.ts": {
@@ -4645,11 +4697,24 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_FRAMES"
+            ]
+          },
+          {
             "file": "../structure/types.ts",
             "imports": [
               "STRUCTURE_VERSION",
               "DicomStructure"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_FRAMES"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
@@ -4658,15 +4723,15 @@
           "readDicom",
           "imagePixels"
         ],
+        "reExported": [
+          "MAX_FRAMES"
+        ],
         "interfaces": [
           "DicomImage"
         ],
         "functions": [
           "readDicom",
           "imagePixels"
-        ],
-        "constants": [
-          "MAX_FRAMES"
         ]
       }
     },
@@ -6742,6 +6807,12 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "../mesh/zip.ts",
+            "imports": [
+              "crc32"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -6770,6 +6841,12 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_UNITS"
+            ]
+          },
+          {
             "file": "./cards.ts",
             "imports": [
               "CARD_CHARS",
@@ -6778,16 +6855,26 @@
               "FitsCard",
               "ReadCard"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_UNITS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "BLOCK_BYTES",
           "MAX_UNITS",
+          "BLOCK_BYTES",
           "MAX_AXES",
           "BITPIX_VALUES",
           "findCard",
           "readFits"
+        ],
+        "reExported": [
+          "MAX_UNITS"
         ],
         "interfaces": [
           "FitsUnit",
@@ -6799,7 +6886,6 @@
         ],
         "constants": [
           "BLOCK_BYTES",
-          "MAX_UNITS",
           "MAX_AXES",
           "BITPIX_VALUES"
         ]
@@ -6913,10 +6999,32 @@
         ]
       },
       "src/fits/stretch.ts": {
-        "description": "The percentile of sorted values, from 0 to 100. The rank is the percentile times the count less 1, divided by 100.",
+        "description": "Builds a uniform lookup table over `[0, maxT]` with `bins` entries. Each entry stores the exact rounded grey level",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "STRETCHES"
+            ]
+          },
+          {
+            "file": "../wasm/index.ts",
+            "imports": [
+              "isWasmKernelsAvailable",
+              "STRETCH_WASM_MIN_PIXELS",
+              "stretchGreyPixels"
+            ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "STRETCHES"
+            ],
+            "reExport": true
+          }
+        ],
         "workspaceDependencies": [],
         "exports": [
           "STRETCHES",
@@ -6928,6 +7036,9 @@
           "stretchOf",
           "greyOf",
           "greyPixels"
+        ],
+        "reExported": [
+          "STRETCHES"
         ],
         "interfaces": [
           "Limits",
@@ -6941,7 +7052,6 @@
           "greyPixels"
         ],
         "constants": [
-          "STRETCHES",
           "LOG_FACTOR",
           "ASINH_FACTOR",
           "DEFAULT_PERCENTILE"
@@ -7424,6 +7534,7 @@
               "graticuleStep",
               "lineMiddle",
               "mapBounds",
+              "mercatorY",
               "ringCentroid",
               "scaleBar",
               "MapFit",
@@ -7763,13 +7874,21 @@
               "GeoBounds"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_MAP_SIDE",
+              "MIN_MAP_SIDE"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "MERCATOR_MAX_LAT",
-          "MIN_MAP_SIDE",
           "MAX_MAP_SIDE",
+          "MIN_MAP_SIDE",
+          "MERCATOR_MAX_LAT",
           "EARTH_RADIUS_KM",
           "KM_PER_UNIT",
           "mercatorY",
@@ -7784,6 +7903,10 @@
           "scaleBar",
           "ringCentroid",
           "lineMiddle"
+        ],
+        "reExported": [
+          "MAX_MAP_SIDE",
+          "MIN_MAP_SIDE"
         ],
         "interfaces": [
           "PageBox",
@@ -7805,8 +7928,6 @@
         ],
         "constants": [
           "MERCATOR_MAX_LAT",
-          "MIN_MAP_SIDE",
-          "MAX_MAP_SIDE",
           "EARTH_RADIUS_KM",
           "KM_PER_UNIT"
         ]
@@ -7830,17 +7951,33 @@
               "MAX_NESTING",
               "nestingError"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_PROPERTY_NAME_CHARS"
+            ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_PROPERTY_NAME_CHARS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "MAX_PROPERTY_NAME_CHARS",
           "MAX_FEATURES",
           "MAX_POSITIONS",
           "MAX_LINE_POSITIONS",
           "MAX_COLLECTION_NESTING",
-          "MAX_PROPERTY_NAME_CHARS",
           "GEOMETRY_TYPES",
           "readGeoJson"
+        ],
+        "reExported": [
+          "MAX_PROPERTY_NAME_CHARS"
         ],
         "interfaces": [
           "GeoShape",
@@ -7856,7 +7993,6 @@
           "MAX_POSITIONS",
           "MAX_LINE_POSITIONS",
           "MAX_COLLECTION_NESTING",
-          "MAX_PROPERTY_NAME_CHARS",
           "GEOMETRY_TYPES"
         ]
       },
@@ -8348,7 +8484,7 @@
         ]
       },
       "src/graph/image.ts": {
-        "description": "The attribute keys of a font name. Graphviz writes a font name into the SVG with no escape, so the scanner removes",
+        "description": "Removes each image and stylesheet attribute of a DOT source, each font name with a character outside FONT_NAME and",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -8748,6 +8884,7 @@
           {
             "file": "../scan-work.ts",
             "imports": [
+              "countRead",
               "indexFrom"
             ]
           },
@@ -8975,20 +9112,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "./core.ts",
-            "imports": [
-              "capabilitiesWithRegistry",
-              "checkWithDeps",
-              "renderAllWithRegistry",
-              "renderWithRegistry"
-            ]
-          },
-          {
             "file": "./config.ts",
             "imports": [
-              "loadConfig",
-              "ConfigDeps"
-            ]
+              "ConfigDeps",
+              "SciengConfig"
+            ],
+            "typeOnly": true
           },
           {
             "file": "./diagnostics.ts",
@@ -9001,19 +9130,6 @@
             "imports": [
               "isRenderError"
             ]
-          },
-          {
-            "file": "./registry.ts",
-            "imports": [
-              "DEFAULT_REGISTRY"
-            ]
-          },
-          {
-            "file": "./config.ts",
-            "imports": [
-              "SciengConfig"
-            ],
-            "typeOnly": true
           },
           {
             "file": "./types.ts",
@@ -9194,6 +9310,24 @@
               "CapabilityRoute"
             ],
             "reExport": true
+          },
+          {
+            "file": "./core.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./registry.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./config.ts",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -11090,7 +11224,7 @@
     },
     "math": {
       "src/math/adaptor.ts": {
-        "description": "Shared MathJax liteAdaptor for this isolate.",
+        "description": "Shared MathJax liteAdaptor for this isolate and a fast iterative XML serializer for LiteElement trees.",
         "externalDependencies": [
           {
             "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
@@ -11109,10 +11243,12 @@
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
-          "sharedAdaptor"
+          "sharedAdaptor",
+          "serializeLiteXml"
         ],
         "functions": [
-          "sharedAdaptor"
+          "sharedAdaptor",
+          "serializeLiteXml"
         ]
       },
       "src/math/backend-mathml-pdf.ts": {
@@ -11726,6 +11862,7 @@
           {
             "file": "./adaptor.ts",
             "imports": [
+              "serializeLiteXml",
               "sharedAdaptor"
             ]
           },
@@ -11733,7 +11870,8 @@
             "file": "./runtime.ts",
             "imports": [
               "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "sharedSvgOutput",
+              "svgOutputGeneration"
             ]
           },
           {
@@ -11747,6 +11885,7 @@
         "workspaceDependencies": [],
         "exports": [
           "finishMathmlSvg",
+          "sharedMathmlDocument",
           "drawMathmlAsync"
         ],
         "interfaces": [
@@ -11754,24 +11893,13 @@
         ],
         "functions": [
           "finishMathmlSvg",
+          "sharedMathmlDocument",
           "drawMathmlAsync"
         ]
       },
       "src/math/mathml-draw.ts": {
         "description": "Draws checked MathML text to a standalone SVG with the glyphs as paths. The text must come from `readMathml`: this",
         "externalDependencies": [
-          {
-            "package": "@mathjax/src/js/input/mathml.js",
-            "imports": [
-              "MathML"
-            ]
-          },
-          {
-            "package": "@mathjax/src/js/mathjax.js",
-            "imports": [
-              "mathjax"
-            ]
-          },
           {
             "package": "@mathjax/src/js/util/Entities.js",
             "imports": [
@@ -11802,20 +11930,21 @@
             "file": "./mathml-draw-async.ts",
             "imports": [
               "finishMathmlSvg",
+              "sharedMathmlDocument",
               "MathmlSvg"
             ]
           },
           {
             "file": "./adaptor.ts",
             "imports": [
+              "serializeLiteXml",
               "sharedAdaptor"
             ]
           },
           {
             "file": "./runtime.ts",
             "imports": [
-              "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "resetSharedSvgOutput"
             ]
           },
           {
@@ -11862,12 +11991,6 @@
             "imports": [
               "SerializedMmlVisitor"
             ]
-          },
-          {
-            "package": "@mathjax/src/js/mathjax.js",
-            "imports": [
-              "mathjax"
-            ]
           }
         ],
         "nodeDependencies": [],
@@ -11908,8 +12031,8 @@
             "file": "./tex.ts",
             "imports": [
               "checkTexNesting",
+              "sharedTexOnlyDocument",
               "stripRequires",
-              "texReader",
               "MathOptions"
             ]
           }
@@ -11989,10 +12112,12 @@
         ],
         "workspaceDependencies": [],
         "exports": [
+          "svgOutputGeneration",
           "sharedSvgOutput",
           "resetSharedSvgOutput"
         ],
         "functions": [
+          "svgOutputGeneration",
           "sharedSvgOutput",
           "resetSharedSvgOutput"
         ]
@@ -12164,6 +12289,7 @@
           {
             "file": "./adaptor.ts",
             "imports": [
+              "serializeLiteXml",
               "sharedAdaptor"
             ]
           },
@@ -12171,7 +12297,8 @@
             "file": "./runtime.ts",
             "imports": [
               "resetSharedSvgOutput",
-              "sharedSvgOutput"
+              "sharedSvgOutput",
+              "svgOutputGeneration"
             ]
           },
           {
@@ -12208,6 +12335,7 @@
           "chemArgumentChars",
           "checkTexNesting",
           "texReader",
+          "sharedTexOnlyDocument",
           "checkMath",
           "mathToSvg"
         ],
@@ -12217,13 +12345,15 @@
           "standaloneSvg"
         ],
         "interfaces": [
-          "MathOptions"
+          "MathOptions",
+          "TexReader"
         ],
         "functions": [
           "stripRequires",
           "chemArgumentChars",
           "checkTexNesting",
           "texReader",
+          "sharedTexOnlyDocument",
           "checkMath",
           "mathToSvg"
         ],
@@ -13591,6 +13721,21 @@
       }
     },
     "mesh": {
+      "src/mesh/ascii-number.ts": {
+        "description": "Fast exact decimal float parsers for ASCII mesh formats (OBJ, STL, PLY).",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseStringFloat",
+          "parseAsciiFloat"
+        ],
+        "functions": [
+          "parseStringFloat",
+          "parseAsciiFloat"
+        ]
+      },
       "src/mesh/backend-3mf.ts": {
         "description": "Renders a CAD document to a 3MF Core package. The worker calls this function. The package keeps the colours and",
         "externalDependencies": [],
@@ -15068,7 +15213,7 @@
         ]
       },
       "src/mesh/glb.ts": {
-        "description": "Splits the triangles of a mesh into groups with one colour and one name. The groups come in the order of the first",
+        "description": "Assigns each triangle a compact integer style ID from `mesh.faces`, or returns `null` when every triangle has the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -15076,6 +15221,13 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError"
+            ]
+          },
+          {
+            "file": "../wasm/index.ts",
+            "imports": [
+              "MESH_BOUNDS_WASM_MIN_VERTS",
+              "meshBoundsAndFinite"
             ]
           },
           {
@@ -15531,6 +15683,13 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ]
+          },
+          {
             "file": "../structure/types.ts",
             "imports": [
               "LasHeader"
@@ -15543,22 +15702,30 @@
               "CadMesh"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "LAS_COLORS",
+              "LAS_LIMIT"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "LAS_LIMIT",
           "LAS_COLORS",
+          "LAS_LIMIT",
           "lasHeader",
           "lasPoints"
+        ],
+        "reExported": [
+          "LAS_COLORS",
+          "LAS_LIMIT"
         ],
         "functions": [
           "lasHeader",
           "lasPoints"
-        ],
-        "constants": [
-          "LAS_LIMIT",
-          "LAS_COLORS"
         ]
       },
       "src/mesh/occt-import-js.d.ts": {
@@ -15858,6 +16025,12 @@
             ]
           },
           {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
+            ]
+          },
+          {
             "file": "./grow.ts",
             "imports": [
               "withRoom"
@@ -15902,6 +16075,18 @@
             ]
           },
           {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseAsciiFloat"
+            ]
+          },
+          {
+            "file": "./grow.ts",
+            "imports": [
+              "withRoom"
+            ]
+          },
+          {
             "file": "./read.ts",
             "imports": [
               "CadMesh"
@@ -15932,6 +16117,12 @@
             "imports": [
               "RenderError",
               "inputError"
+            ]
+          },
+          {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseAsciiFloat"
             ]
           },
           {
@@ -16094,6 +16285,15 @@
             ]
           },
           {
+            "file": "../wasm/index.ts",
+            "imports": [
+              "encodeStlFacets",
+              "MESH_BOUNDS_WASM_MIN_VERTS",
+              "meshBoundsAndFinite",
+              "STL_WASM_MIN_FACETS"
+            ]
+          },
+          {
             "file": "./finite.ts",
             "imports": [
               "assertFinite"
@@ -16181,6 +16381,12 @@
               "xmlAttribute",
               "xmlPosition",
               "XmlElement"
+            ]
+          },
+          {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
             ]
           },
           {
@@ -16539,10 +16745,17 @@
             ]
           },
           {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
+            ]
+          },
+          {
             "file": "./usda-tokens.ts",
             "imports": [
               "decodeUsdaString",
               "nextToken",
+              "skipUsdaBlanks",
               "usdaScanner",
               "UsdaScanner",
               "UsdaToken"
@@ -16581,12 +16794,19 @@
               "RenderError",
               "inputError"
             ]
+          },
+          {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "MAX_USDA_TOKENS",
           "usdaScanner",
+          "skipUsdaBlanks",
           "nextToken",
           "decodeUsdaString"
         ],
@@ -16596,6 +16816,7 @@
         ],
         "functions": [
           "usdaScanner",
+          "skipUsdaBlanks",
           "nextToken",
           "decodeUsdaString"
         ],
@@ -16809,12 +17030,6 @@
           {
             "file": "./edges.ts",
             "imports": [
-              "triangleNormal"
-            ]
-          },
-          {
-            "file": "./edges.ts",
-            "imports": [
               "EdgeMesh"
             ],
             "typeOnly": true
@@ -16839,11 +17054,19 @@
       "src/mesh/zip.ts": {
         "description": "The ZIP writer of the mesh stage (design sections \"CAD\" and \"USD output\"). The archive holds stored entries only:",
         "externalDependencies": [],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
           "crc32",
+          "crc32Fallback",
           "writeStoredZip"
         ],
         "interfaces": [
@@ -16851,6 +17074,7 @@
         ],
         "functions": [
           "crc32",
+          "crc32Fallback",
           "writeStoredZip"
         ]
       }
@@ -18745,6 +18969,7 @@
               "cutText",
               "lineReader",
               "MAX_COORDINATE",
+              "parseDecimal",
               "unknownElementWarnings",
               "Molecule",
               "MoleculeAtom",
@@ -21331,25 +21556,42 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "TABLE_TYPES"
+            ]
+          },
+          {
             "file": "./plotter.ts",
             "imports": [
               "defaultColor"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "TABLE_TYPES"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "TABLE_TYPES",
           "MAX_TABLE_ROWS",
           "MAX_TABLE_COLUMNS",
           "MAX_FIELD_CHARS",
           "MAX_BARS",
-          "TABLE_TYPES",
           "scanTable",
+          "parseCellSpan",
           "parseCell",
           "columnOf",
           "ySelectors",
           "barFigure",
           "tableToFigure"
+        ],
+        "reExported": [
+          "TABLE_TYPES"
         ],
         "interfaces": [
           "TableOptions",
@@ -21357,6 +21599,7 @@
         ],
         "functions": [
           "scanTable",
+          "parseCellSpan",
           "parseCell",
           "columnOf",
           "ySelectors",
@@ -21367,8 +21610,7 @@
           "MAX_TABLE_ROWS",
           "MAX_TABLE_COLUMNS",
           "MAX_FIELD_CHARS",
-          "MAX_BARS",
-          "TABLE_TYPES"
+          "MAX_BARS"
         ]
       },
       "src/plot/ticks.ts": {
@@ -21429,26 +21671,48 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_PORTS",
+              "TOUCHSTONE_VIEWS"
+            ]
+          },
+          {
             "file": "./table.ts",
             "imports": [
               "parseCell",
+              "parseCellSpan",
               "TableFigure"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "MAX_TOUCHSTONE_PORTS",
+              "TOUCHSTONE_PARAMS_MAX",
+              "TOUCHSTONE_VIEWS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
-          "MAX_TOUCHSTONE_RECORDS",
-          "MAX_TOUCHSTONE_LINE_CHARS",
           "MAX_TOUCHSTONE_PORTS",
           "TOUCHSTONE_PARAMS_MAX",
           "TOUCHSTONE_VIEWS",
+          "MAX_TOUCHSTONE_RECORDS",
+          "MAX_TOUCHSTONE_LINE_CHARS",
           "magnitudeOf",
           "toDb",
           "toPhase",
           "toVswr",
           "readTouchstone",
           "touchstoneToFigure"
+        ],
+        "reExported": [
+          "MAX_TOUCHSTONE_PORTS",
+          "TOUCHSTONE_PARAMS_MAX",
+          "TOUCHSTONE_VIEWS"
         ],
         "interfaces": [
           "TouchstoneOptions",
@@ -21464,10 +21728,7 @@
         ],
         "constants": [
           "MAX_TOUCHSTONE_RECORDS",
-          "MAX_TOUCHSTONE_LINE_CHARS",
-          "MAX_TOUCHSTONE_PORTS",
-          "TOUCHSTONE_PARAMS_MAX",
-          "TOUCHSTONE_VIEWS"
+          "MAX_TOUCHSTONE_LINE_CHARS"
         ]
       }
     },
@@ -21969,7 +22230,14 @@
       "src/structure/schemas.ts": {
         "description": "The JSON Schema (draft 2020-12) for each JSON output. PLY uses the input type as its key. Other outputs give a field `sc",
         "externalDependencies": [],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -23968,25 +24236,49 @@
             ]
           },
           {
+            "file": "../option-limits.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS"
+            ]
+          },
+          {
             "file": "../scan-work.ts",
             "imports": [
               "countRead"
             ]
+          },
+          {
+            "file": "../option-limits.ts",
+            "imports": [
+              "DEFAULT_VCD_CELLS",
+              "DEFAULT_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS",
+              "MAX_VCD_SIGNALS_CHARS"
+            ],
+            "reExport": true
           }
         ],
         "workspaceDependencies": [],
         "exports": [
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS",
           "MAX_VCD_SCOPE_DEPTH",
           "MAX_VCD_DECLARATIONS",
           "MAX_VCD_WORD_CHARS",
-          "MAX_VCD_SIGNALS",
           "MAX_VCD_VECTOR_BITS",
           "MAX_VCD_CELLS",
           "MAX_VCD_CHANGES",
-          "DEFAULT_VCD_SIGNALS",
-          "DEFAULT_VCD_CELLS",
-          "MAX_VCD_SIGNALS_CHARS",
           "readVcd"
+        ],
+        "reExported": [
+          "DEFAULT_VCD_CELLS",
+          "DEFAULT_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS",
+          "MAX_VCD_SIGNALS_CHARS"
         ],
         "interfaces": [
           "VcdOptions",
@@ -24004,13 +24296,9 @@
           "MAX_VCD_SCOPE_DEPTH",
           "MAX_VCD_DECLARATIONS",
           "MAX_VCD_WORD_CHARS",
-          "MAX_VCD_SIGNALS",
           "MAX_VCD_VECTOR_BITS",
           "MAX_VCD_CELLS",
-          "MAX_VCD_CHANGES",
-          "DEFAULT_VCD_SIGNALS",
-          "DEFAULT_VCD_CELLS",
-          "MAX_VCD_SIGNALS_CHARS"
+          "MAX_VCD_CHANGES"
         ]
       },
       "src/vcd/render.ts": {
@@ -24140,6 +24428,177 @@
         ],
         "functions": [
           "vcdToStructure"
+        ]
+      }
+    },
+    "wasm": {
+      "src/wasm/index.ts": {
+        "description": "AssemblyScript-compiled WebAssembly SIMD kernels with reusable linear-memory scratch buffers,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./loader.ts",
+            "imports": [
+              "getWasmKernels",
+              "initWasmKernels",
+              "initWasmKernelsAsync",
+              "isWasmKernelsAvailable",
+              "KERNELS_WASM_FILE",
+              "MAX_WASM_SCRATCH_BYTES",
+              "resetWasmKernels",
+              "setWasmKernelsEnabled",
+              "WasmKernelExports",
+              "WasmKernelState",
+              "WasmMemoryLike",
+              "WasmModuleLike"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./kernels.ts",
+            "imports": [
+              "encodeStlFacets",
+              "encodeStlFacetsJs",
+              "MESH_BOUNDS_WASM_MIN_VERTS",
+              "meshBoundsAndFinite",
+              "meshBoundsAndFiniteJs",
+              "MeshBoundsResult",
+              "STL_WASM_MIN_FACETS",
+              "StlEncodeResult",
+              "STRETCH_WASM_MIN_PIXELS",
+              "stretchGreyPixels",
+              "stretchGreyPixelsJs",
+              "WasmStretchKind"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "getWasmKernels",
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "isWasmKernelsAvailable",
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES",
+          "resetWasmKernels",
+          "setWasmKernelsEnabled",
+          "WasmKernelExports",
+          "WasmKernelState",
+          "WasmMemoryLike",
+          "WasmModuleLike",
+          "encodeStlFacets",
+          "encodeStlFacetsJs",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "meshBoundsAndFinite",
+          "meshBoundsAndFiniteJs",
+          "MeshBoundsResult",
+          "STL_WASM_MIN_FACETS",
+          "StlEncodeResult",
+          "STRETCH_WASM_MIN_PIXELS",
+          "stretchGreyPixels",
+          "stretchGreyPixelsJs",
+          "WasmStretchKind"
+        ],
+        "reExported": [
+          "getWasmKernels",
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "isWasmKernelsAvailable",
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES",
+          "resetWasmKernels",
+          "setWasmKernelsEnabled",
+          "WasmKernelExports",
+          "WasmKernelState",
+          "WasmMemoryLike",
+          "WasmModuleLike",
+          "encodeStlFacets",
+          "encodeStlFacetsJs",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "meshBoundsAndFinite",
+          "meshBoundsAndFiniteJs",
+          "MeshBoundsResult",
+          "STL_WASM_MIN_FACETS",
+          "StlEncodeResult",
+          "STRETCH_WASM_MIN_PIXELS",
+          "stretchGreyPixels",
+          "stretchGreyPixelsJs",
+          "WasmStretchKind"
+        ]
+      },
+      "src/wasm/kernels.ts": {
+        "description": "Pure-JS optimized binary STL facet encoder (50 bytes per facet, IEEE-754 f64 normal, bit-identical to `Math.hypot`).",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./loader.ts",
+            "imports": [
+              "getWasmKernels",
+              "MAX_WASM_SCRATCH_BYTES"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "STL_WASM_MIN_FACETS",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "STRETCH_WASM_MIN_PIXELS",
+          "encodeStlFacetsJs",
+          "encodeStlFacets",
+          "meshBoundsAndFiniteJs",
+          "meshBoundsAndFinite",
+          "stretchGreyPixelsJs",
+          "stretchGreyPixels"
+        ],
+        "functions": [
+          "encodeStlFacetsJs",
+          "encodeStlFacets",
+          "meshBoundsAndFiniteJs",
+          "meshBoundsAndFinite",
+          "stretchGreyPixelsJs",
+          "stretchGreyPixels"
+        ],
+        "constants": [
+          "STL_WASM_MIN_FACETS",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "STRETCH_WASM_MIN_PIXELS"
+        ]
+      },
+      "src/wasm/loader.ts": {
+        "description": "Synchronously compiles and instantiates the WebAssembly kernels from raw bytes or a pre-compiled `WebAssembly.Module`.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES",
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "getWasmKernels",
+          "isWasmKernelsAvailable",
+          "setWasmKernelsEnabled",
+          "resetWasmKernels"
+        ],
+        "interfaces": [
+          "WasmMemoryLike",
+          "WasmKernelExports",
+          "WasmKernelState"
+        ],
+        "functions": [
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "getWasmKernels",
+          "isWasmKernelsAvailable",
+          "setWasmKernelsEnabled",
+          "resetWasmKernels"
+        ],
+        "constants": [
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES"
         ]
       }
     },
@@ -24694,19 +25153,6 @@
             ]
           },
           {
-            "file": "../browser/profile.ts",
-            "imports": [
-              "setProfileRoot"
-            ]
-          },
-          {
-            "file": "../browser/launcher.ts",
-            "imports": [
-              "parentLauncher",
-              "setBrowserLauncher"
-            ]
-          },
-          {
             "file": "../nesting.ts",
             "imports": [
               "stackOverflowError"
@@ -24723,6 +25169,18 @@
             "imports": [
               "installWasmLimit",
               "WasmLimit"
+            ]
+          },
+          {
+            "file": "../browser/profile.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "../browser/launcher.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -24774,6 +25232,13 @@
             ]
           },
           {
+            "file": "../types.ts",
+            "imports": [
+              "RenderOptions"
+            ],
+            "typeOnly": true
+          },
+          {
             "file": "./protocol.ts",
             "imports": [
               "BackendOutput",
@@ -24785,7 +25250,7 @@
             "typeOnly": true
           },
           {
-            "file": "./run.ts",
+            "file": "./spawn.ts",
             "imports": [
               "DEFAULT_TERMINATE_WAIT_MS",
               "spawnConfiguredWorker",
@@ -24884,16 +25349,9 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
-            "module": "v8",
-            "imports": [
-              "setFlagsFromString"
-            ]
-          },
-          {
             "module": "worker_threads",
             "imports": [
-              "Worker",
-              "WorkerOptions"
+              "Worker"
             ]
           },
           {
@@ -24912,14 +25370,7 @@
           {
             "module": "path",
             "imports": [
-              "extname",
               "join"
-            ]
-          },
-          {
-            "module": "url",
-            "imports": [
-              "fileURLToPath"
             ]
           },
           {
@@ -24930,13 +25381,6 @@
           }
         ],
         "internalDependencies": [
-          {
-            "file": "./heap-flags.ts",
-            "imports": [
-              "hostHeapFlags",
-              "startUnderOwnLimit"
-            ]
-          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -24970,6 +25414,19 @@
               "WorkerMessage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./spawn.ts",
+            "imports": [
+              "DEFAULT_REAP_WAIT_MS",
+              "DEFAULT_TERMINATE_WAIT_MS",
+              "constructWorker",
+              "createDefaultWorker",
+              "spawnConfiguredWorker",
+              "stopWorker",
+              "workerEntryUrl",
+              "workerExecArgv"
+            ]
           },
           {
             "file": "./thrown.ts",
@@ -25031,14 +25488,14 @@
         "exports": [
           "DEFAULT_REAP_WAIT_MS",
           "DEFAULT_TERMINATE_WAIT_MS",
+          "constructWorker",
+          "spawnConfiguredWorker",
+          "stopWorker",
+          "workerEntryUrl",
+          "workerExecArgv",
           "JOB_PREFIX",
           "reapJob",
           "ReapDeps",
-          "workerExecArgv",
-          "constructWorker",
-          "workerEntryUrl",
-          "spawnConfiguredWorker",
-          "stopWorker",
           "runInWorker"
         ],
         "reExported": [
@@ -25051,12 +25508,80 @@
           "WorkerLimits"
         ],
         "functions": [
+          "runInWorker"
+        ]
+      },
+      "src/worker/spawn.ts": {
+        "description": "Lightweight worker-spawning helpers shared by both the warm worker pool and one-shot worker runner.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "v8",
+            "imports": [
+              "setFlagsFromString"
+            ]
+          },
+          {
+            "module": "worker_threads",
+            "imports": [
+              "Worker",
+              "WorkerOptions"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "extname"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "startTimer"
+            ]
+          },
+          {
+            "file": "./heap-flags.ts",
+            "imports": [
+              "hostHeapFlags",
+              "startUnderOwnLimit"
+            ]
+          },
+          {
+            "file": "./protocol.ts",
+            "imports": [
+              "WorkerInputType",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS",
           "workerExecArgv",
           "constructWorker",
           "workerEntryUrl",
           "spawnConfiguredWorker",
-          "stopWorker",
-          "runInWorker"
+          "createDefaultWorker",
+          "stopWorker"
+        ],
+        "functions": [
+          "workerExecArgv",
+          "constructWorker",
+          "workerEntryUrl",
+          "spawnConfiguredWorker",
+          "createDefaultWorker",
+          "stopWorker"
         ],
         "constants": [
           "DEFAULT_REAP_WAIT_MS",
@@ -25920,17 +26445,15 @@
       },
       {
         "members": [
-          "src/geojson/project.ts",
           "src/interchange/pairs.ts",
-          "src/mesh/las.ts",
-          "src/mesh/read.ts",
           "src/options.ts",
           "src/types.ts"
         ],
         "cycle": [
-          "src/geojson/project.ts",
+          "src/interchange/pairs.ts",
+          "src/types.ts",
           "src/options.ts",
-          "src/geojson/project.ts"
+          "src/interchange/pairs.ts"
         ]
       },
       {
@@ -25960,6 +26483,12 @@
   },
   "layers": [
     {
+      "name": "Assembly",
+      "files": [
+        "assembly/index.ts"
+      ]
+    },
+    {
       "name": "Root",
       "files": [
         "src/assets.ts",
@@ -25970,6 +26499,7 @@
         "src/errors.ts",
         "src/limits.ts",
         "src/nesting.ts",
+        "src/option-limits.ts",
         "src/options.ts",
         "src/pairs.ts",
         "src/range.ts",
@@ -26311,6 +26841,7 @@
     {
       "name": "Mesh",
       "files": [
+        "src/mesh/ascii-number.ts",
         "src/mesh/backend-3mf.ts",
         "src/mesh/backend-dfm.ts",
         "src/mesh/backend-dxf.ts",
@@ -26586,6 +27117,14 @@
       ]
     },
     {
+      "name": "Wasm",
+      "files": [
+        "src/wasm/index.ts",
+        "src/wasm/kernels.ts",
+        "src/wasm/loader.ts"
+      ]
+    },
+    {
       "name": "Wavedrom",
       "files": [
         "src/wavedrom/annotations.ts",
@@ -26607,6 +27146,7 @@
         "src/worker/pool.ts",
         "src/worker/protocol.ts",
         "src/worker/run.ts",
+        "src/worker/spawn.ts",
         "src/worker/thrown.ts",
         "src/worker/wasm-limit.ts"
       ]
