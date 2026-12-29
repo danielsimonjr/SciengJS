@@ -13,6 +13,29 @@
     }
   ],
   "modules": {
+    "assembly": {
+      "assembly/index.ts": {
+        "description": "Ensures the linear-memory scratch region has at least `byteLength` bytes available,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "getScratchBase",
+          "ensureScratch",
+          "encodeStlFacets",
+          "meshBoundsAndFinite",
+          "stretchGreyPixels"
+        ],
+        "functions": [
+          "getScratchBase",
+          "ensureScratch",
+          "encodeStlFacets",
+          "meshBoundsAndFinite",
+          "stretchGreyPixels"
+        ]
+      }
+    },
     "root": {
       "src/assets.ts": {
         "description": "assets module",
@@ -168,12 +191,6 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "./batch.ts",
-            "imports": [
-              "runBounded"
-            ]
-          },
-          {
             "file": "./config.ts",
             "imports": [
               "loadConfig",
@@ -188,12 +205,6 @@
               "isRenderError",
               "RenderError",
               "copyError"
-            ]
-          },
-          {
-            "file": "./limits.ts",
-            "imports": [
-              "LIMITS"
             ]
           },
           {
@@ -219,13 +230,10 @@
           {
             "file": "./registry.ts",
             "imports": [
-              "BASIC_MODULE_URL",
               "BackendEntry",
-              "CHECK_MODULE_URL",
-              "SOURCE_MODULE_URL",
-              "registryKey",
               "Registry"
-            ]
+            ],
+            "typeOnly": true
           },
           {
             "file": "./diagnostics.ts",
@@ -240,26 +248,6 @@
               "returnedText",
               "warningDiagnostic",
               "Diagnostic"
-            ]
-          },
-          {
-            "file": "./check/stages.ts",
-            "imports": [
-              "CHECKED_TYPES",
-              "noCheck"
-            ]
-          },
-          {
-            "file": "./worker/pool.ts",
-            "imports": [
-              "canPoolBackend",
-              "runInPooledWorker"
-            ]
-          },
-          {
-            "file": "./worker/run.ts",
-            "imports": [
-              "runInWorker"
             ]
           },
           {
@@ -286,6 +274,42 @@
               "RenderRequest",
               "RenderResult",
               "RenderSettled"
+            ]
+          },
+          {
+            "file": "./batch.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./check/stages.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./limits.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./registry.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./worker/pool.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./worker/run.ts",
+            "imports": [
+              "*"
             ]
           }
         ],
@@ -6790,6 +6814,12 @@
             "imports": [
               "RenderError"
             ]
+          },
+          {
+            "file": "../mesh/zip.ts",
+            "imports": [
+              "crc32"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -6976,7 +7006,7 @@
         ]
       },
       "src/fits/stretch.ts": {
-        "description": "The percentile of sorted values, from 0 to 100. The rank is the percentile times the count less 1, divided by 100.",
+        "description": "Builds a uniform lookup table over `[0, maxT]` with `bins` entries. Each entry stores the exact rounded grey level",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -6984,6 +7014,14 @@
             "file": "../option-limits.ts",
             "imports": [
               "STRETCHES"
+            ]
+          },
+          {
+            "file": "../wasm/index.ts",
+            "imports": [
+              "isWasmKernelsAvailable",
+              "STRETCH_WASM_MIN_PIXELS",
+              "stretchGreyPixels"
             ]
           },
           {
@@ -7503,6 +7541,7 @@
               "graticuleStep",
               "lineMiddle",
               "mapBounds",
+              "mercatorY",
               "ringCentroid",
               "scaleBar",
               "MapFit",
@@ -8452,7 +8491,7 @@
         ]
       },
       "src/graph/image.ts": {
-        "description": "The attribute keys of a font name. Graphviz writes a font name into the SVG with no escape, so the scanner removes",
+        "description": "Removes each image and stylesheet attribute of a DOT source, each font name with a character outside FONT_NAME and",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -8852,6 +8891,7 @@
           {
             "file": "../scan-work.ts",
             "imports": [
+              "countRead",
               "indexFrom"
             ]
           },
@@ -9079,20 +9119,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
-            "file": "./core.ts",
-            "imports": [
-              "capabilitiesWithRegistry",
-              "checkWithDeps",
-              "renderAllWithRegistry",
-              "renderWithRegistry"
-            ]
-          },
-          {
             "file": "./config.ts",
             "imports": [
-              "loadConfig",
-              "ConfigDeps"
-            ]
+              "ConfigDeps",
+              "SciengConfig"
+            ],
+            "typeOnly": true
           },
           {
             "file": "./diagnostics.ts",
@@ -9105,19 +9137,6 @@
             "imports": [
               "isRenderError"
             ]
-          },
-          {
-            "file": "./registry.ts",
-            "imports": [
-              "DEFAULT_REGISTRY"
-            ]
-          },
-          {
-            "file": "./config.ts",
-            "imports": [
-              "SciengConfig"
-            ],
-            "typeOnly": true
           },
           {
             "file": "./types.ts",
@@ -9298,6 +9317,24 @@
               "CapabilityRoute"
             ],
             "reExport": true
+          },
+          {
+            "file": "./core.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./registry.ts",
+            "imports": [
+              "*"
+            ]
+          },
+          {
+            "file": "./config.ts",
+            "imports": [
+              "*"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -11194,7 +11231,7 @@
     },
     "math": {
       "src/math/adaptor.ts": {
-        "description": "Shared MathJax liteAdaptor for this isolate.",
+        "description": "Shared MathJax liteAdaptor for this isolate and a fast iterative XML serializer for LiteElement trees.",
         "externalDependencies": [
           {
             "package": "@mathjax/src/js/adaptors/liteAdaptor.js",
@@ -11213,10 +11250,12 @@
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
-          "sharedAdaptor"
+          "sharedAdaptor",
+          "serializeLiteXml"
         ],
         "functions": [
-          "sharedAdaptor"
+          "sharedAdaptor",
+          "serializeLiteXml"
         ]
       },
       "src/math/backend-mathml-pdf.ts": {
@@ -11830,6 +11869,7 @@
           {
             "file": "./adaptor.ts",
             "imports": [
+              "serializeLiteXml",
               "sharedAdaptor"
             ]
           },
@@ -11904,6 +11944,7 @@
           {
             "file": "./adaptor.ts",
             "imports": [
+              "serializeLiteXml",
               "sharedAdaptor"
             ]
           },
@@ -12255,6 +12296,7 @@
           {
             "file": "./adaptor.ts",
             "imports": [
+              "serializeLiteXml",
               "sharedAdaptor"
             ]
           },
@@ -13686,6 +13728,21 @@
       }
     },
     "mesh": {
+      "src/mesh/ascii-number.ts": {
+        "description": "Fast exact decimal float parsers for ASCII mesh formats (OBJ, STL, PLY).",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "parseStringFloat",
+          "parseAsciiFloat"
+        ],
+        "functions": [
+          "parseStringFloat",
+          "parseAsciiFloat"
+        ]
+      },
       "src/mesh/backend-3mf.ts": {
         "description": "Renders a CAD document to a 3MF Core package. The worker calls this function. The package keeps the colours and",
         "externalDependencies": [],
@@ -15163,7 +15220,7 @@
         ]
       },
       "src/mesh/glb.ts": {
-        "description": "Splits the triangles of a mesh into groups with one colour and one name. The groups come in the order of the first",
+        "description": "Assigns each triangle a compact integer style ID from `mesh.faces`, or returns `null` when every triangle has the",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -15171,6 +15228,13 @@
             "file": "../errors.ts",
             "imports": [
               "RenderError"
+            ]
+          },
+          {
+            "file": "../wasm/index.ts",
+            "imports": [
+              "MESH_BOUNDS_WASM_MIN_VERTS",
+              "meshBoundsAndFinite"
             ]
           },
           {
@@ -15968,6 +16032,12 @@
             ]
           },
           {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
+            ]
+          },
+          {
             "file": "./grow.ts",
             "imports": [
               "withRoom"
@@ -16012,6 +16082,18 @@
             ]
           },
           {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseAsciiFloat"
+            ]
+          },
+          {
+            "file": "./grow.ts",
+            "imports": [
+              "withRoom"
+            ]
+          },
+          {
             "file": "./read.ts",
             "imports": [
               "CadMesh"
@@ -16042,6 +16124,12 @@
             "imports": [
               "RenderError",
               "inputError"
+            ]
+          },
+          {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseAsciiFloat"
             ]
           },
           {
@@ -16204,6 +16292,15 @@
             ]
           },
           {
+            "file": "../wasm/index.ts",
+            "imports": [
+              "encodeStlFacets",
+              "MESH_BOUNDS_WASM_MIN_VERTS",
+              "meshBoundsAndFinite",
+              "STL_WASM_MIN_FACETS"
+            ]
+          },
+          {
             "file": "./finite.ts",
             "imports": [
               "assertFinite"
@@ -16291,6 +16388,12 @@
               "xmlAttribute",
               "xmlPosition",
               "XmlElement"
+            ]
+          },
+          {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
             ]
           },
           {
@@ -16649,10 +16752,17 @@
             ]
           },
           {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
+            ]
+          },
+          {
             "file": "./usda-tokens.ts",
             "imports": [
               "decodeUsdaString",
               "nextToken",
+              "skipUsdaBlanks",
               "usdaScanner",
               "UsdaScanner",
               "UsdaToken"
@@ -16691,12 +16801,19 @@
               "RenderError",
               "inputError"
             ]
+          },
+          {
+            "file": "./ascii-number.ts",
+            "imports": [
+              "parseStringFloat"
+            ]
           }
         ],
         "workspaceDependencies": [],
         "exports": [
           "MAX_USDA_TOKENS",
           "usdaScanner",
+          "skipUsdaBlanks",
           "nextToken",
           "decodeUsdaString"
         ],
@@ -16706,6 +16823,7 @@
         ],
         "functions": [
           "usdaScanner",
+          "skipUsdaBlanks",
           "nextToken",
           "decodeUsdaString"
         ],
@@ -16919,12 +17037,6 @@
           {
             "file": "./edges.ts",
             "imports": [
-              "triangleNormal"
-            ]
-          },
-          {
-            "file": "./edges.ts",
-            "imports": [
               "EdgeMesh"
             ],
             "typeOnly": true
@@ -16949,7 +17061,14 @@
       "src/mesh/zip.ts": {
         "description": "The ZIP writer of the mesh stage (design sections \"CAD\" and \"USD output\"). The archive holds stored entries only:",
         "externalDependencies": [],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "zlib",
+            "imports": [
+              "*"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": [
@@ -18855,6 +18974,7 @@
               "cutText",
               "lineReader",
               "MAX_COORDINATE",
+              "parseDecimal",
               "unknownElementWarnings",
               "Molecule",
               "MoleculeAtom",
@@ -21468,6 +21588,7 @@
           "MAX_FIELD_CHARS",
           "MAX_BARS",
           "scanTable",
+          "parseCellSpan",
           "parseCell",
           "columnOf",
           "ySelectors",
@@ -21483,6 +21604,7 @@
         ],
         "functions": [
           "scanTable",
+          "parseCellSpan",
           "parseCell",
           "columnOf",
           "ySelectors",
@@ -21564,6 +21686,7 @@
             "file": "./table.ts",
             "imports": [
               "parseCell",
+              "parseCellSpan",
               "TableFigure"
             ]
           },
@@ -24313,6 +24436,177 @@
         ]
       }
     },
+    "wasm": {
+      "src/wasm/index.ts": {
+        "description": "AssemblyScript-compiled WebAssembly SIMD kernels with reusable linear-memory scratch buffers,",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./loader.ts",
+            "imports": [
+              "getWasmKernels",
+              "initWasmKernels",
+              "initWasmKernelsAsync",
+              "isWasmKernelsAvailable",
+              "KERNELS_WASM_FILE",
+              "MAX_WASM_SCRATCH_BYTES",
+              "resetWasmKernels",
+              "setWasmKernelsEnabled",
+              "WasmKernelExports",
+              "WasmKernelState",
+              "WasmMemoryLike",
+              "WasmModuleLike"
+            ],
+            "reExport": true
+          },
+          {
+            "file": "./kernels.ts",
+            "imports": [
+              "encodeStlFacets",
+              "encodeStlFacetsJs",
+              "MESH_BOUNDS_WASM_MIN_VERTS",
+              "meshBoundsAndFinite",
+              "meshBoundsAndFiniteJs",
+              "MeshBoundsResult",
+              "STL_WASM_MIN_FACETS",
+              "StlEncodeResult",
+              "STRETCH_WASM_MIN_PIXELS",
+              "stretchGreyPixels",
+              "stretchGreyPixelsJs",
+              "WasmStretchKind"
+            ],
+            "reExport": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "getWasmKernels",
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "isWasmKernelsAvailable",
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES",
+          "resetWasmKernels",
+          "setWasmKernelsEnabled",
+          "WasmKernelExports",
+          "WasmKernelState",
+          "WasmMemoryLike",
+          "WasmModuleLike",
+          "encodeStlFacets",
+          "encodeStlFacetsJs",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "meshBoundsAndFinite",
+          "meshBoundsAndFiniteJs",
+          "MeshBoundsResult",
+          "STL_WASM_MIN_FACETS",
+          "StlEncodeResult",
+          "STRETCH_WASM_MIN_PIXELS",
+          "stretchGreyPixels",
+          "stretchGreyPixelsJs",
+          "WasmStretchKind"
+        ],
+        "reExported": [
+          "getWasmKernels",
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "isWasmKernelsAvailable",
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES",
+          "resetWasmKernels",
+          "setWasmKernelsEnabled",
+          "WasmKernelExports",
+          "WasmKernelState",
+          "WasmMemoryLike",
+          "WasmModuleLike",
+          "encodeStlFacets",
+          "encodeStlFacetsJs",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "meshBoundsAndFinite",
+          "meshBoundsAndFiniteJs",
+          "MeshBoundsResult",
+          "STL_WASM_MIN_FACETS",
+          "StlEncodeResult",
+          "STRETCH_WASM_MIN_PIXELS",
+          "stretchGreyPixels",
+          "stretchGreyPixelsJs",
+          "WasmStretchKind"
+        ]
+      },
+      "src/wasm/kernels.ts": {
+        "description": "Pure-JS optimized binary STL facet encoder (50 bytes per facet, IEEE-754 f64 normal, bit-identical to `Math.hypot`).",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./loader.ts",
+            "imports": [
+              "getWasmKernels",
+              "MAX_WASM_SCRATCH_BYTES"
+            ]
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "STL_WASM_MIN_FACETS",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "STRETCH_WASM_MIN_PIXELS",
+          "encodeStlFacetsJs",
+          "encodeStlFacets",
+          "meshBoundsAndFiniteJs",
+          "meshBoundsAndFinite",
+          "stretchGreyPixelsJs",
+          "stretchGreyPixels"
+        ],
+        "functions": [
+          "encodeStlFacetsJs",
+          "encodeStlFacets",
+          "meshBoundsAndFiniteJs",
+          "meshBoundsAndFinite",
+          "stretchGreyPixelsJs",
+          "stretchGreyPixels"
+        ],
+        "constants": [
+          "STL_WASM_MIN_FACETS",
+          "MESH_BOUNDS_WASM_MIN_VERTS",
+          "STRETCH_WASM_MIN_PIXELS"
+        ]
+      },
+      "src/wasm/loader.ts": {
+        "description": "Synchronously compiles and instantiates the WebAssembly kernels from raw bytes or a pre-compiled `WebAssembly.Module`.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES",
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "getWasmKernels",
+          "isWasmKernelsAvailable",
+          "setWasmKernelsEnabled",
+          "resetWasmKernels"
+        ],
+        "interfaces": [
+          "WasmMemoryLike",
+          "WasmKernelExports",
+          "WasmKernelState"
+        ],
+        "functions": [
+          "initWasmKernels",
+          "initWasmKernelsAsync",
+          "getWasmKernels",
+          "isWasmKernelsAvailable",
+          "setWasmKernelsEnabled",
+          "resetWasmKernels"
+        ],
+        "constants": [
+          "KERNELS_WASM_FILE",
+          "MAX_WASM_SCRATCH_BYTES"
+        ]
+      }
+    },
     "wavedrom": {
       "src/wavedrom/annotations.ts": {
         "description": "The reader of the annotations of a WaveJSON source: the nodes of a signal, the edges between the nodes, the head, the",
@@ -24961,7 +25255,7 @@
             "typeOnly": true
           },
           {
-            "file": "./run.ts",
+            "file": "./spawn.ts",
             "imports": [
               "DEFAULT_TERMINATE_WAIT_MS",
               "spawnConfiguredWorker",
@@ -25060,16 +25354,9 @@
         "externalDependencies": [],
         "nodeDependencies": [
           {
-            "module": "v8",
-            "imports": [
-              "setFlagsFromString"
-            ]
-          },
-          {
             "module": "worker_threads",
             "imports": [
-              "Worker",
-              "WorkerOptions"
+              "Worker"
             ]
           },
           {
@@ -25088,14 +25375,7 @@
           {
             "module": "path",
             "imports": [
-              "extname",
               "join"
-            ]
-          },
-          {
-            "module": "url",
-            "imports": [
-              "fileURLToPath"
             ]
           },
           {
@@ -25106,13 +25386,6 @@
           }
         ],
         "internalDependencies": [
-          {
-            "file": "./heap-flags.ts",
-            "imports": [
-              "hostHeapFlags",
-              "startUnderOwnLimit"
-            ]
-          },
           {
             "file": "../errors.ts",
             "imports": [
@@ -25146,6 +25419,19 @@
               "WorkerMessage"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./spawn.ts",
+            "imports": [
+              "DEFAULT_REAP_WAIT_MS",
+              "DEFAULT_TERMINATE_WAIT_MS",
+              "constructWorker",
+              "createDefaultWorker",
+              "spawnConfiguredWorker",
+              "stopWorker",
+              "workerEntryUrl",
+              "workerExecArgv"
+            ]
           },
           {
             "file": "./thrown.ts",
@@ -25207,14 +25493,14 @@
         "exports": [
           "DEFAULT_REAP_WAIT_MS",
           "DEFAULT_TERMINATE_WAIT_MS",
+          "constructWorker",
+          "spawnConfiguredWorker",
+          "stopWorker",
+          "workerEntryUrl",
+          "workerExecArgv",
           "JOB_PREFIX",
           "reapJob",
           "ReapDeps",
-          "workerExecArgv",
-          "constructWorker",
-          "workerEntryUrl",
-          "spawnConfiguredWorker",
-          "stopWorker",
           "runInWorker"
         ],
         "reExported": [
@@ -25227,12 +25513,80 @@
           "WorkerLimits"
         ],
         "functions": [
+          "runInWorker"
+        ]
+      },
+      "src/worker/spawn.ts": {
+        "description": "Lightweight worker-spawning helpers shared by both the warm worker pool and one-shot worker runner.",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "v8",
+            "imports": [
+              "setFlagsFromString"
+            ]
+          },
+          {
+            "module": "worker_threads",
+            "imports": [
+              "Worker",
+              "WorkerOptions"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "extname"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
+        "internalDependencies": [
+          {
+            "file": "../timer.ts",
+            "imports": [
+              "startTimer"
+            ]
+          },
+          {
+            "file": "./heap-flags.ts",
+            "imports": [
+              "hostHeapFlags",
+              "startUnderOwnLimit"
+            ]
+          },
+          {
+            "file": "./protocol.ts",
+            "imports": [
+              "WorkerInputType",
+              "WorkerJob"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "DEFAULT_REAP_WAIT_MS",
+          "DEFAULT_TERMINATE_WAIT_MS",
           "workerExecArgv",
           "constructWorker",
           "workerEntryUrl",
           "spawnConfiguredWorker",
-          "stopWorker",
-          "runInWorker"
+          "createDefaultWorker",
+          "stopWorker"
+        ],
+        "functions": [
+          "workerExecArgv",
+          "constructWorker",
+          "workerEntryUrl",
+          "spawnConfiguredWorker",
+          "createDefaultWorker",
+          "stopWorker"
         ],
         "constants": [
           "DEFAULT_REAP_WAIT_MS",
@@ -26134,6 +26488,12 @@
   },
   "layers": [
     {
+      "name": "Assembly",
+      "files": [
+        "assembly/index.ts"
+      ]
+    },
+    {
       "name": "Root",
       "files": [
         "src/assets.ts",
@@ -26486,6 +26846,7 @@
     {
       "name": "Mesh",
       "files": [
+        "src/mesh/ascii-number.ts",
         "src/mesh/backend-3mf.ts",
         "src/mesh/backend-dfm.ts",
         "src/mesh/backend-dxf.ts",
@@ -26761,6 +27122,14 @@
       ]
     },
     {
+      "name": "Wasm",
+      "files": [
+        "src/wasm/index.ts",
+        "src/wasm/kernels.ts",
+        "src/wasm/loader.ts"
+      ]
+    },
+    {
       "name": "Wavedrom",
       "files": [
         "src/wavedrom/annotations.ts",
@@ -26782,6 +27151,7 @@
         "src/worker/pool.ts",
         "src/worker/protocol.ts",
         "src/worker/run.ts",
+        "src/worker/spawn.ts",
         "src/worker/thrown.ts",
         "src/worker/wasm-limit.ts"
       ]

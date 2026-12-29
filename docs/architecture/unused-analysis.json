@@ -7,13 +7,20 @@
     "`unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file."
   ],
   "summary": {
-    "unusedExportCount": 136,
-    "unreferencedAnywhereCount": 9,
-    "referencedInModuleCount": 127,
+    "unusedExportCount": 139,
+    "unreferencedAnywhereCount": 14,
+    "referencedInModuleCount": 125,
     "unclassifiedExportCount": 0,
-    "noImporterFileCount": 15
+    "noImporterFileCount": 16
   },
   "unreferencedAnywhere": {
+    "assembly/index.ts": [
+      "encodeStlFacets",
+      "ensureScratch",
+      "getScratchBase",
+      "meshBoundsAndFinite",
+      "stretchGreyPixels"
+    ],
     "src/check/backend.ts": [
       "check"
     ],
@@ -43,6 +50,13 @@
     ]
   },
   "unreferencedAnywhereNotes": {
+    "assembly/index.ts": {
+      "encodeStlFacets": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'encodeStlFacets' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
+      "ensureScratch": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ensureScratch' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
+      "getScratchBase": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getScratchBase' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
+      "meshBoundsAndFinite": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'meshBoundsAndFinite' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.",
+      "stretchGreyPixels": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'assembly/index.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'stretchGreyPixels' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
+    },
     "src/check/backend.ts": {
       "check": "Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/check/backend.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'check' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting."
     },
@@ -99,9 +113,6 @@
     ],
     "src/cdf/compression.ts": [
       "MAX_EXPANDED_BYTES"
-    ],
-    "src/check/stages.ts": [
-      "CheckLimits"
     ],
     "src/chem/draw.ts": [
       "ChemCanvas"
@@ -348,9 +359,6 @@
     "src/worker/heap-flags.ts": [
       "StartedWorker"
     ],
-    "src/worker/run.ts": [
-      "WorkerExit"
-    ],
     "src/worker/thrown.ts": [
       "MAX_THROWN_TEXT"
     ],
@@ -370,6 +378,7 @@
   },
   "unclassifiedExports": {},
   "noImporterFiles": [
+    "assembly/index.ts",
     "src/mesh/occt-import-js.d.ts",
     "trials/t1-graph/compare-layout.mjs",
     "trials/t1-graph/make-sources.mjs",

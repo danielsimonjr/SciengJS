@@ -17,11 +17,11 @@ A name is listed here when two or more distinct files across the monorepo define
 
 | Category | Count |
 | --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 11 |
+| **TRUE_DUPLICATE** (actionable) | 14 |
 | DISPATCH_VARIANT | 0 |
 | ALIAS_DELEGATION | 0 |
 | ALLOWLISTED | 0 |
-| _Total flagged names_ | 11 |
+| _Total flagged names_ | 14 |
 
 ## Summary — types (interface/type/enum)
 
@@ -46,9 +46,12 @@ A name is listed here when two or more distinct files across the monorepo define
 | `MAX_TEXT_CHARS` | constant | `src/molecule/model.ts` (unknown, public, PLAIN)<br>`src/wavedrom/reader.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `count` | function | `src/model/fields.ts` (unknown, public, PLAIN)<br>`src/scan-work.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `crc32` | function | `src/fits/png.ts` (unknown, public, PLAIN)<br>`src/mesh/zip.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `encodeStlFacets` | function | `assembly/index.ts` (unknown, internal, PLAIN)<br>`src/wasm/kernels.ts` (unknown, public, PLAIN) | `src/wasm/kernels.ts` |
 | `invalid` | function | `src/mesh/usdc-tables.ts` (unknown, public, PLAIN)<br>`src/model/fields.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 | `loadConfig` | function | `src/config.ts` (unknown, public, PLAIN)<br>`src/index.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `meshBoundsAndFinite` | function | `assembly/index.ts` (unknown, internal, PLAIN)<br>`src/wasm/kernels.ts` (unknown, public, PLAIN) | `src/wasm/kernels.ts` |
 | `nodeLabel` | function | `src/network/labels.ts` (unknown, public, PLAIN)<br>`src/wavedrom/overlay.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
+| `stretchGreyPixels` | function | `assembly/index.ts` (unknown, internal, PLAIN)<br>`src/wasm/kernels.ts` (unknown, public, PLAIN) | `src/wasm/kernels.ts` |
 | `tokenize` | function | `src/modelica/tokens.ts` (unknown, public, PLAIN)<br>`src/sysml/tokens.ts` (unknown, public, PLAIN) | **AMBIGUOUS** |
 
 ### DISPATCH_VARIANT — distinct public typed-dispatch surfaces

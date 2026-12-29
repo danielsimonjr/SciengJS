@@ -1,23 +1,24 @@
 {
   "metadata": {
-    "totalSourceFiles": 466,
-    "totalTestFiles": 500,
-    "testedCount": 349,
-    "untestedCount": 117,
-    "coveragePercent": "74.9",
+    "totalSourceFiles": 472,
+    "totalTestFiles": 501,
+    "testedCount": 352,
+    "untestedCount": 120,
+    "coveragePercent": "74.6",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 466,
-      "testedActive": 349,
-      "activeUntested": 117,
+      "activeFiles": 472,
+      "testedActive": 352,
+      "activeUntested": 120,
       "excludedTotal": 0,
-      "percent": "74.9",
+      "percent": "74.6",
       "breakdown": {
-        "active_untested": 117
+        "active_untested": 120
       }
     }
   },
   "untestedFiles": [
+    "assembly/index.ts",
     "src/bpmn/backend-pdf.ts",
     "src/bpmn/backend-png.ts",
     "src/bpmn/backend-svg.ts",
@@ -70,6 +71,7 @@
     "src/mermaid/backend-svg.ts",
     "src/mermaid/index.ts",
     "src/mermaid/line-reader.ts",
+    "src/mesh/ascii-number.ts",
     "src/mesh/backend-las.ts",
     "src/mesh/backend-pdf3d.ts",
     "src/mesh/backend-ply.ts",
@@ -113,6 +115,7 @@
     "src/wavedrom/index.ts",
     "src/wavedrom/overlay.ts",
     "src/worker/entry.ts",
+    "src/worker/spawn.ts",
     "src/worker/wasm-limit.ts",
     "src/xml/omissions.ts",
     "src/yaml/scalar.ts",
@@ -473,6 +476,9 @@
     "src/vcd/render.ts",
     "src/vcd/sample.ts",
     "src/version.ts",
+    "src/wasm/index.ts",
+    "src/wasm/kernels.ts",
+    "src/wasm/loader.ts",
     "src/wavedrom/annotations.ts",
     "src/wavedrom/backend-pdf.ts",
     "src/wavedrom/draw.ts",
@@ -488,6 +494,7 @@
     "src/yaml/reader.ts"
   ],
   "coverageMap": {
+    "assembly/index.ts": [],
     "src/assets.ts": [
       "test/unit/assets.test.ts"
     ],
@@ -1263,7 +1270,8 @@
       "test/unit/fits-backends.test.ts"
     ],
     "src/fits/stretch.ts": [
-      "test/unit/fits-stretch.test.ts"
+      "test/unit/fits-stretch.test.ts",
+      "test/unit/wasm-kernels.test.ts"
     ],
     "src/fits/structure.ts": [],
     "src/fits/table-figure.ts": [
@@ -1928,6 +1936,7 @@
     "src/mermaid/structure.ts": [
       "test/unit/structure-write.test.ts"
     ],
+    "src/mesh/ascii-number.ts": [],
     "src/mesh/backend-3mf.ts": [
       "test/unit/cad-names.test.ts",
       "test/unit/mesh-3mf.test.ts",
@@ -2104,7 +2113,8 @@
       "test/unit/mesh-read-glb.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
-      "test/unit/usd-source-render.test.ts"
+      "test/unit/usd-source-render.test.ts",
+      "test/unit/wasm-kernels.test.ts"
     ],
     "src/mesh/grow.ts": [],
     "src/mesh/holes.ts": [],
@@ -2225,7 +2235,8 @@
       "test/unit/mesh-finite.test.ts",
       "test/unit/mesh-usd.test.ts",
       "test/unit/obj-3mf-render.test.ts",
-      "test/unit/usd-source-render.test.ts"
+      "test/unit/usd-source-render.test.ts",
+      "test/unit/wasm-kernels.test.ts"
     ],
     "src/mesh/structure.ts": [
       "test/integration/mesh-viewer.test.ts",
@@ -2683,7 +2694,8 @@
       "test/unit/stage-bounds.test.ts",
       "test/unit/vcd-corpus.test.ts",
       "test/unit/vcd-reader.test.ts",
-      "test/unit/vcd-sample.test.ts"
+      "test/unit/vcd-sample.test.ts",
+      "test/unit/wasm-kernels.test.ts"
     ],
     "src/options.ts": [
       "test/fit/additional.test.ts",
@@ -3555,6 +3567,15 @@
       "test/unit/sarif.test.ts",
       "test/unit/version.test.ts"
     ],
+    "src/wasm/index.ts": [
+      "test/unit/wasm-kernels.test.ts"
+    ],
+    "src/wasm/kernels.ts": [
+      "test/unit/wasm-kernels.test.ts"
+    ],
+    "src/wasm/loader.ts": [
+      "test/unit/wasm-kernels.test.ts"
+    ],
     "src/wavedrom/annotations.ts": [
       "test/unit/wavedrom-annotations.test.ts"
     ],
@@ -3656,6 +3677,7 @@
       "test/unit/worker-run.test.ts",
       "test/unit/worker-wasm-limit.test.ts"
     ],
+    "src/worker/spawn.ts": [],
     "src/worker/thrown.ts": [
       "test/unit/worker-wasm-limit.test.ts"
     ],
@@ -6931,6 +6953,15 @@
       "src/diagnostics.ts",
       "src/registry.ts"
     ],
+    "test/unit/wasm-kernels.test.ts": [
+      "src/fits/stretch.ts",
+      "src/option-limits.ts",
+      "src/mesh/glb.ts",
+      "src/mesh/stl.ts",
+      "src/wasm/index.ts",
+      "src/wasm/loader.ts",
+      "src/wasm/kernels.ts"
+    ],
     "test/unit/wavedrom-annotations.test.ts": [
       "src/wavedrom/annotations.ts",
       "src/wavedrom/reader.ts"
@@ -7029,6 +7060,10 @@
     ]
   },
   "classifiedUntested": [
+    {
+      "file": "assembly/index.ts",
+      "category": null
+    },
     {
       "file": "src/bpmn/backend-pdf.ts",
       "category": null
@@ -7238,6 +7273,10 @@
       "category": null
     },
     {
+      "file": "src/mesh/ascii-number.ts",
+      "category": null
+    },
+    {
       "file": "src/mesh/backend-las.ts",
       "category": null
     },
@@ -7407,6 +7446,10 @@
     },
     {
       "file": "src/worker/entry.ts",
+      "category": null
+    },
+    {
+      "file": "src/worker/spawn.ts",
       "category": null
     },
     {
