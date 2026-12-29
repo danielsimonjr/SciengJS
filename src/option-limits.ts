@@ -1,6 +1,6 @@
 /**
  * Shared scalar and enum limits referenced by `src/options.ts` and re-exported by their owning stages.
- * Keeping these constants in a leaf module with zero dependencies prevents `import("@danielsimonjr/sciengjs")`
+ * Keeping these constants in a leaf module with zero dependencies prevents loading the package root
  * from eagerly loading stage parsers, readers, and plotters at startup.
  */
 

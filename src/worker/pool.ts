@@ -311,7 +311,9 @@ export function runInPooledWorker(
         };
         if (keep) {
           returnToPool(key, worker, nextJobs);
-          resolve(result);
+          // Let the worker message callback unwind before the caller can immediately
+          // reuse this worker. Bun 1.4.4 can otherwise stall delivery of the next reply.
+          setImmediate(() => resolve(result));
         } else {
           stopWorker(worker, DEFAULT_TERMINATE_WAIT_MS).then(
             () => resolve(result),

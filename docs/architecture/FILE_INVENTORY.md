@@ -496,7 +496,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/wavedrom/render.ts` | @danielsimonjr/sciengjs | src | build-entry | 32 |
 | `src/worker/entry.ts` | @danielsimonjr/sciengjs | src | build-entry | 96 |
 | `src/worker/heap-flags.ts` | @danielsimonjr/sciengjs | src | build-entry | 89 |
-| `src/worker/pool.ts` | @danielsimonjr/sciengjs | src | build-entry | 364 |
+| `src/worker/pool.ts` | @danielsimonjr/sciengjs | src | build-entry | 366 |
 | `src/worker/protocol.ts` | @danielsimonjr/sciengjs | src | build-entry | 113 |
 | `src/worker/run.ts` | @danielsimonjr/sciengjs | src | build-entry | 318 |
 | `src/worker/thrown.ts` | @danielsimonjr/sciengjs | src | build-entry | 47 |
