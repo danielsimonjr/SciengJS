@@ -84,6 +84,39 @@ function inlineHtml(inlines: readonly Inline[]): string {
 
 /** The `id` of a heading from its text: lower case, with letters, digits, hyphens and underscores only. */
 function slugOf(text: string): string {
+  const len = text.length;
+  let start = 0;
+  while (start < len) {
+    const c = text.charCodeAt(start);
+    if (c > 32 && c < 127) break;
+    if (c >= 127) return slugUnicode(text);
+    if (c !== 32 && c !== 9 && c !== 10 && c !== 13 && c !== 11 && c !== 12) break;
+    start += 1;
+  }
+  let end = len;
+  while (end > start) {
+    const c = text.charCodeAt(end - 1);
+    if (c > 32 && c < 127) break;
+    if (c >= 127) return slugUnicode(text);
+    if (c !== 32 && c !== 9 && c !== 10 && c !== 13 && c !== 11 && c !== 12) break;
+    end -= 1;
+  }
+  let out = "";
+  for (let i = start; i < end; i++) {
+    const c = text.charCodeAt(i);
+    if (c >= 128) return slugUnicode(text);
+    if ((c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === 45 || c === 95) {
+      out += text[i]!;
+    } else if (c >= 65 && c <= 90) {
+      out += String.fromCharCode(c + 32);
+    } else if (c === 32) {
+      out += "-";
+    }
+  }
+  return out === "" ? "section" : out;
+}
+
+function slugUnicode(text: string): string {
   const slug = text.toLowerCase().trim().replace(/[^\p{L}\p{N} _-]/gu, "").replace(/ /g, "-");
   return slug === "" ? "section" : slug;
 }
@@ -96,10 +129,22 @@ export function bodyHtml(blocks: readonly Block[], diagram: (block: CodeBlock) =
   const used = new Map<string, number>();
   let title: string | undefined;
   const listHtml = (list: ListBlock): string => {
-    const items = list.items.map((item) => `<li>${inlineHtml(item.inlines)}${item.list === undefined ? "" : `\n${listHtml(item.list)}\n`}</li>`);
     const tag = list.ordered ? "ol" : "ul";
-    const start = list.ordered && list.start !== 1 ? ` start="${list.start}"` : "";
-    return `<${tag}${start}>\n${items.join("\n")}\n</${tag}>`;
+    let out = list.ordered && list.start !== 1 ? `<${tag} start="${list.start}">\n` : `<${tag}>\n`;
+    const items = list.items;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i]!;
+      out += `<li>${inlineHtml(item.inlines)}${item.list === undefined ? "" : `\n${listHtml(item.list)}\n`}</li>\n`;
+    }
+    return `${out}</${tag}>`;
+  };
+  const tableRowHtml = (cells: readonly Inline[][], align: readonly string[], tag: string): string => {
+    let out = "<tr>";
+    for (let c = 0; c < cells.length; c++) {
+      const a = align[c]!;
+      out += a === "" ? `<${tag}>${inlineHtml(cells[c]!)}</${tag}>` : `<${tag} class="${a}">${inlineHtml(cells[c]!)}</${tag}>`;
+    }
+    return `${out}</tr>`;
   };
   const blockHtml = (block: Block): string => {
     switch (block.kind) {
@@ -119,21 +164,36 @@ export function bodyHtml(blocks: readonly Block[], diagram: (block: CodeBlock) =
         const language = block.language === "" ? "" : ` class="language-${escapeXml(block.language)}"`;
         return `<pre><code${language}>${escapeXml(block.text)}</code></pre>`;
       }
-      case "quote":
-        return `<blockquote>\n${block.blocks.map(blockHtml).join("\n")}\n</blockquote>`;
+      case "quote": {
+        let out = "<blockquote>\n";
+        for (let i = 0; i < block.blocks.length; i++) {
+          if (i > 0) out += "\n";
+          out += blockHtml(block.blocks[i]!);
+        }
+        return `${out}\n</blockquote>`;
+      }
       case "list":
         return listHtml(block);
       case "rule":
         return "<hr>";
       case "table": {
-        const row = (cells: readonly Inline[][], tag: string): string =>
-          `<tr>${cells.map((cell, column) => `<${tag}${block.align[column] === "" ? "" : ` class="${block.align[column]}"`}>${inlineHtml(cell)}</${tag}>`).join("")}</tr>`;
-        const body = block.rows.length === 0 ? "" : `<tbody>\n${block.rows.map((cells) => row(cells, "td")).join("\n")}\n</tbody>\n`;
-        return `<table>\n<thead>\n${row(block.head, "th")}\n</thead>\n${body}</table>`;
+        let out = `<table>\n<thead>\n${tableRowHtml(block.head, block.align, "th")}\n</thead>\n`;
+        if (block.rows.length > 0) {
+          out += "<tbody>\n";
+          for (let r = 0; r < block.rows.length; r++) {
+            out += `${tableRowHtml(block.rows[r]!, block.align, "td")}\n`;
+          }
+          out += "</tbody>\n";
+        }
+        return `${out}</table>`;
       }
     }
   };
-  const html = blocks.map(blockHtml).join("\n");
+  let html = "";
+  for (let i = 0; i < blocks.length; i++) {
+    if (i > 0) html += "\n";
+    html += blockHtml(blocks[i]!);
+  }
   return { html, title };
 }
 

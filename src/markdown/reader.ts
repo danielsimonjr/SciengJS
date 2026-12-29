@@ -198,32 +198,44 @@ function markerOf(text: string): Marker | undefined {
 /** Splits a table row at each pipe that has no backslash before it. The outer pipes are optional. */
 function cellsOf(text: string): string[] {
   let row = text.trim();
-  if (row.startsWith("|")) row = row.slice(1);
+  if (row.charCodeAt(0) === 124) row = row.slice(1);
   const cells: string[] = [];
-  let cell = "";
-  for (let i = 0; i < row.length; i++) {
-    if (row[i] === "\\" && row[i + 1] === "|") {
-      cell += "|";
-      i++;
-    } else if (row[i] === "|") {
-      cells.push(cell.trim());
-      cell = "";
-    } else {
-      cell += row[i];
-    }
+  let pipe = row.indexOf("|");
+  if (pipe === -1) {
+    const trimmed = row.trim();
+    if (trimmed !== "") cells.push(trimmed);
+    return cells;
   }
-  if (cell.trim() !== "") cells.push(cell.trim());
+  let start = 0;
+  let cell = "";
+  while (pipe !== -1) {
+    if (pipe > start && row.charCodeAt(pipe - 1) === 92) {
+      cell += row.slice(start, pipe - 1) + "|";
+      start = pipe + 1;
+    } else {
+      const part = cell === "" ? row.slice(start, pipe) : cell + row.slice(start, pipe);
+      cells.push(part.trim());
+      cell = "";
+      start = pipe + 1;
+    }
+    pipe = row.indexOf("|", start);
+  }
+  const tail = cell === "" ? row.slice(start) : cell + row.slice(start);
+  const trimmed = tail.trim();
+  if (trimmed !== "") cells.push(trimmed);
   return cells;
 }
 
 /** Reads a delimiter row: each cell is hyphens with an optional colon at each end. */
 function alignmentOf(text: string): Alignment[] | undefined {
+  if (!text.includes("-")) return undefined;
   const cells = cellsOf(text);
   const align: Alignment[] = [];
-  for (const cell of cells) {
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i]!;
     if (!/^:?-+:?$/.test(cell)) return undefined;
-    const left = cell.startsWith(":");
-    const right = cell.endsWith(":");
+    const left = cell.charCodeAt(0) === 58;
+    const right = cell.charCodeAt(cell.length - 1) === 58;
     align.push(left && right ? "center" : left ? "left" : right ? "right" : "");
   }
   return align.length === 0 ? undefined : align;
@@ -243,7 +255,10 @@ function tableAt(lines: readonly Line[], at: number): Alignment[] | undefined {
  * outside the subset stays text. A block quote that nests deeper than `MAX_NESTING` rejects with E_LIMIT.
  */
 export function readMarkdown(source: string, offline?: OfflineDocument): MarkdownDocument {
-  const lines = source.replace(/\r\n?/g, "\n").split("\n").map((text, index) => ({ text, line: index + 1 }));
+  const normalized = source.includes("\r") ? source.replace(/\r\n?/g, "\n") : source;
+  const rawLines = normalized.split("\n");
+  const lines: Line[] = new Array<Line>(rawLines.length);
+  for (let i = 0; i < rawLines.length; i++) lines[i] = { text: rawLines[i]!, line: i + 1 };
   const media = offline && source.includes("![") && source.includes("]:") ? { ...offline, references: imageReferences(lines) } : offline;
   const warnings: string[] = [];
   let hidden = 0;
@@ -253,8 +268,17 @@ export function readMarkdown(source: string, offline?: OfflineDocument): Markdow
   };
   const inline = (text: string, line: number): Inline[] => readInline(text, line, warn, media);
   const isDirective = (text: string): boolean => offline !== undefined && blockText(text)?.startsWith("::") === true;
-  const startsOtherBlock = (text: string): boolean =>
-    headingOf(text) !== undefined || fenceOf(text) !== undefined || isRule(text) || isQuote(text) || isDirective(text);
+  const startsOtherBlock = (text: string): boolean => {
+    const rest = blockText(text);
+    if (rest === undefined || rest.length === 0) return false;
+    const c0 = rest.charCodeAt(0);
+    if (c0 === 35) return headingOf(text) !== undefined;
+    if (c0 === 96 || c0 === 126) return fenceOf(text) !== undefined;
+    if (c0 === 42 || c0 === 45 || c0 === 95) return isRule(text);
+    if (c0 === 62) return true;
+    if (c0 === 58) return offline !== undefined && rest.charCodeAt(1) === 58;
+    return false;
+  };
 
   const readList = (lines: readonly Line[], from: number, first: Marker): { block: ListBlock; next: number } => {
     const block: ListBlock = { kind: "list", ordered: first.ordered, start: first.start, items: [] };
