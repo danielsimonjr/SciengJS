@@ -4,6 +4,13 @@ This file records all notable changes to this project. Format: [Keep a Changelog
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-29
+
+### Changed
+
+- Pure JavaScript parsers, writers, and renderers run faster across mesh, plot, document, graph, and scientific stages. Cold module startup loads fewer files. Large binary STL, GLB, and FITS stretch paths use optional WebAssembly SIMD kernels with pure JavaScript fallbacks.
+- Repeated renders of formulas, graphs, chemical structures, plots, waveforms and trees can reuse idle workers. MathJax loads extra font data only when a formula needs it.
+
 ## [1.5.0] - 2026-12-28
 
 ### Added
