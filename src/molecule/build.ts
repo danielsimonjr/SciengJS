@@ -89,32 +89,66 @@ export interface MoleculeMesh {
 
 type Vec = readonly [number, number, number];
 
-/** The writer of the output arrays: it copies a unit shape with a transform. */
-interface Writer {
-  positions: Float32Array;
-  indices: Uint32Array;
-  vertex: number;
-  index: number;
+/** Cached immutable unit shapes by detail level so buildMoleculeMesh avoids regenerating them per render. */
+const CACHED_SPHERES: Array<UnitShape | undefined> = [undefined, undefined, undefined, undefined];
+const CACHED_CYLINDERS: Array<UnitShape | undefined> = [undefined, undefined, undefined, undefined];
+
+function cachedSphere(detail: number): UnitShape {
+  return (CACHED_SPHERES[detail] ??= unitSphere(detail));
 }
 
-/** Copies the unit sphere to the centre with the radius. */
-function putSphere(out: Writer, shape: UnitShape, centre: Vec, radius: number): void {
-  const base = out.vertex;
-  for (let i = 0; i < shape.positions.length; i += 3) {
-    out.positions[3 * out.vertex] = centre[0] + radius * shape.positions[i]!;
-    out.positions[3 * out.vertex + 1] = centre[1] + radius * shape.positions[i + 1]!;
-    out.positions[3 * out.vertex + 2] = centre[2] + radius * shape.positions[i + 2]!;
-    out.vertex += 1;
+function cachedCylinder(detail: number): UnitShape {
+  return (CACHED_CYLINDERS[detail] ??= unitCylinder(detail));
+}
+
+/** Copies the unit sphere to the centre with the radius, returning the updated index offset. */
+function putSphere(
+  outPos: Float32Array,
+  outIdx: Uint32Array,
+  sPos: Float64Array,
+  sIdx: Uint32Array,
+  base: number,
+  io: number,
+  cx: number,
+  cy: number,
+  cz: number,
+  radius: number,
+): number {
+  const sPosLen = sPos.length;
+  const sIdxLen = sIdx.length;
+  let vp = base * 3;
+  for (let i = 0; i < sPosLen; i += 3) {
+    outPos[vp] = cx + radius * sPos[i]!;
+    outPos[vp + 1] = cy + radius * sPos[i + 1]!;
+    outPos[vp + 2] = cz + radius * sPos[i + 2]!;
+    vp += 3;
   }
-  for (let i = 0; i < shape.indices.length; i++) out.indices[out.index++] = base + shape.indices[i]!;
+  for (let i = 0; i < sIdxLen; i++) {
+    outIdx[io++] = base + sIdx[i]!;
+  }
+  return io;
 }
 
 /** Copies the unit cylinder so that its axis goes from `from` to `to`, with the radius. Two equal points give a ring. */
-function putCylinder(out: Writer, shape: UnitShape, from: Vec, to: Vec, radius: number): void {
-  let wx = to[0] - from[0];
-  let wy = to[1] - from[1];
-  let wz = to[2] - from[2];
-  const length = Math.hypot(wx, wy, wz);
+function putCylinder(
+  outPos: Float32Array,
+  outIdx: Uint32Array,
+  sPos: Float64Array,
+  sIdx: Uint32Array,
+  base: number,
+  io: number,
+  fx: number,
+  fy: number,
+  fz: number,
+  tx: number,
+  ty: number,
+  tz: number,
+  radius: number,
+): number {
+  let wx = tx - fx;
+  let wy = ty - fy;
+  let wz = tz - fz;
+  const length = Math.sqrt(wx * wx + wy * wy + wz * wz);
   if (length > 1e-9) {
     wx /= length;
     wy /= length;
@@ -125,11 +159,21 @@ function putCylinder(out: Writer, shape: UnitShape, from: Vec, to: Vec, radius: 
     wz = 1;
   }
   // The first side axis is at a right angle to the axis: the cross product of a helper axis and the axis.
-  const helper: Vec = Math.abs(wx) < 0.9 ? [1, 0, 0] : [0, 1, 0];
-  let ux = helper[1] * wz - helper[2] * wy;
-  let uy = helper[2] * wx - helper[0] * wz;
-  let uz = helper[0] * wy - helper[1] * wx;
-  const side = Math.hypot(ux, uy, uz);
+  let ux: number;
+  let uy: number;
+  let uz: number;
+  if (Math.abs(wx) < 0.9) {
+    // helper = [1, 0, 0]
+    ux = 0;
+    uy = -wz;
+    uz = wy;
+  } else {
+    // helper = [0, 1, 0]
+    ux = wz;
+    uy = 0;
+    uz = -wx;
+  }
+  const side = Math.sqrt(ux * ux + uy * uy + uz * uz);
   ux /= side;
   uy /= side;
   uz /= side;
@@ -137,17 +181,34 @@ function putCylinder(out: Writer, shape: UnitShape, from: Vec, to: Vec, radius: 
   const vx = wy * uz - wz * uy;
   const vy = wz * ux - wx * uz;
   const vz = wx * uy - wy * ux;
-  const base = out.vertex;
-  for (let i = 0; i < shape.positions.length; i += 3) {
-    const x = radius * shape.positions[i]!;
-    const y = radius * shape.positions[i + 1]!;
-    const z = length * shape.positions[i + 2]!;
-    out.positions[3 * out.vertex] = from[0] + x * ux + y * vx + z * wx;
-    out.positions[3 * out.vertex + 1] = from[1] + x * uy + y * vy + z * wy;
-    out.positions[3 * out.vertex + 2] = from[2] + x * uz + y * vz + z * wz;
-    out.vertex += 1;
+
+  // Unit cylinder has two rings of `halfLen` floats: z=0 for the first ring, z=1 for the second ring.
+  const halfPos = sPos.length >> 1;
+  const lwx = length * wx;
+  const lwy = length * wy;
+  const lwz = length * wz;
+  let vp0 = base * 3;
+  let vp1 = vp0 + halfPos;
+  for (let i = 0; i < halfPos; i += 3) {
+    const x = radius * sPos[i]!;
+    const y = radius * sPos[i + 1]!;
+    const px = fx + x * ux + y * vx;
+    const py = fy + x * uy + y * vy;
+    const pz = fz + x * uz + y * vz;
+    outPos[vp0] = px;
+    outPos[vp0 + 1] = py;
+    outPos[vp0 + 2] = pz;
+    outPos[vp1] = px + lwx;
+    outPos[vp1 + 1] = py + lwy;
+    outPos[vp1 + 2] = pz + lwz;
+    vp0 += 3;
+    vp1 += 3;
   }
-  for (let i = 0; i < shape.indices.length; i++) out.indices[out.index++] = base + shape.indices[i]!;
+  const sIdxLen = sIdx.length;
+  for (let i = 0; i < sIdxLen; i++) {
+    outIdx[io++] = base + sIdx[i]!;
+  }
+  return io;
 }
 
 /** The 12 edges of a unit cell, as pairs of corners. */
@@ -191,53 +252,100 @@ export function buildMoleculeMesh(molecule: Molecule, bonds: readonly (readonly 
     }
   }
 
-  /** The atoms and the half bonds of each element, in the order of the first shown atom of the element. */
-  const groups = new Map<string, { atoms: number[]; halves: [number, number][] }>();
+  /** The atoms and the half bonds (flat [a, b, ...]) of each element, in the order of the first shown atom of the element. */
+  const groupIndexBySymbol = new Map<string, number>();
+  const groupSymbols: string[] = [];
+  const groupAtoms: number[][] = [];
+  const groupHalves: number[][] = [];
+  const atomGroup = new Int32Array(atoms.length);
   for (let i = 0; i < atoms.length; i++) {
     if (shown[i] === 0) continue;
-    const group = groups.get(atoms[i]!.element);
-    if (group === undefined) groups.set(atoms[i]!.element, { atoms: [i], halves: [] });
-    else group.atoms.push(i);
+    const symbol = atoms[i]!.element;
+    let gi = groupIndexBySymbol.get(symbol);
+    if (gi === undefined) {
+      gi = groupSymbols.length;
+      groupIndexBySymbol.set(symbol, gi);
+      groupSymbols.push(symbol);
+      groupAtoms.push([i]);
+      groupHalves.push([]);
+    } else {
+      groupAtoms[gi]!.push(i);
+    }
+    atomGroup[i] = gi;
   }
   let halves = 0;
   if (style !== "spacefill") {
-    for (const [a, b] of bonds) {
+    for (let i = 0; i < bonds.length; i++) {
+      const bond = bonds[i]!;
+      const a = bond[0];
+      const b = bond[1];
       if (shown[a] === 0 || shown[b] === 0) continue;
-      groups.get(atoms[a]!.element)!.halves.push([a, b]);
-      groups.get(atoms[b]!.element)!.halves.push([b, a]);
+      groupHalves[atomGroup[a]!]!.push(a, b);
+      groupHalves[atomGroup[b]!]!.push(b, a);
       halves += 2;
     }
   }
   const edges = molecule.cell === undefined ? [] : cellEdges(molecule.cell.vectors);
   const cylinders = halves + edges.length;
   const detail = chooseDetail(spheres, cylinders, maxFacets);
-  const sphere = unitSphere(detail);
-  const cylinder = unitCylinder(detail);
-  const out: Writer = {
-    positions: new Float32Array(spheres * sphere.positions.length + cylinders * cylinder.positions.length),
-    indices: new Uint32Array(spheres * sphere.indices.length + cylinders * cylinder.indices.length),
-    vertex: 0,
-    index: 0,
-  };
+  const sphere = cachedSphere(detail);
+  const cylinder = cachedCylinder(detail);
+  const sPos = sphere.positions;
+  const sIdx = sphere.indices;
+  const sVerts = sPos.length / 3;
+  const cPos = cylinder.positions;
+  const cIdx = cylinder.indices;
+  const cVerts = cPos.length / 3;
+  const positions = new Float32Array(spheres * sPos.length + cylinders * cPos.length);
+  const indices = new Uint32Array(spheres * sIdx.length + cylinders * cIdx.length);
+  let vertex = 0;
+  let index = 0;
+
   const bondRadius = style === "stick" ? STICK_RADIUS : BALL_BOND_RADIUS;
   const faces: CadFace[] = [];
-  for (const [symbol, group] of groups) {
+  for (let gi = 0; gi < groupSymbols.length; gi++) {
+    const symbol = groupSymbols[gi]!;
     const data = elementData(symbol);
     const radius = style === "stick" ? STICK_RADIUS : style === "spacefill" ? data.display : BALL_FACTOR * data.display;
-    const first = out.index / 3;
-    for (const i of group.atoms) putSphere(out, sphere, [atoms[i]!.x, atoms[i]!.y, atoms[i]!.z], radius);
-    for (const [a, b] of group.halves) {
-      const from = atoms[a]!;
-      const to = atoms[b]!;
-      putCylinder(out, cylinder, [from.x, from.y, from.z], [(from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2], bondRadius);
+    const first = index / 3;
+    const gAtoms = groupAtoms[gi]!;
+    for (let k = 0; k < gAtoms.length; k++) {
+      const atom = atoms[gAtoms[k]!]!;
+      index = putSphere(positions, indices, sPos, sIdx, vertex, index, atom.x, atom.y, atom.z, radius);
+      vertex += sVerts;
     }
-    faces.push({ first, last: out.index / 3 - 1, color: data.color, name: symbol });
+    const gHalves = groupHalves[gi]!;
+    for (let k = 0; k < gHalves.length; k += 2) {
+      const from = atoms[gHalves[k]!]!;
+      const to = atoms[gHalves[k + 1]!]!;
+      index = putCylinder(
+        positions,
+        indices,
+        cPos,
+        cIdx,
+        vertex,
+        index,
+        from.x,
+        from.y,
+        from.z,
+        (from.x + to.x) * 0.5,
+        (from.y + to.y) * 0.5,
+        (from.z + to.z) * 0.5,
+        bondRadius,
+      );
+      vertex += cVerts;
+    }
+    faces.push({ first, last: index / 3 - 1, color: data.color, name: symbol });
   }
   if (edges.length > 0) {
-    const first = out.index / 3;
-    for (const [from, to] of edges) putCylinder(out, cylinder, from, to, CELL_EDGE_RADIUS);
-    faces.push({ first, last: out.index / 3 - 1, color: CELL_COLOR, name: "cell" });
+    const first = index / 3;
+    for (let k = 0; k < edges.length; k++) {
+      const [from, to] = edges[k]!;
+      index = putCylinder(positions, indices, cPos, cIdx, vertex, index, from[0], from[1], from[2], to[0], to[1], to[2], CELL_EDGE_RADIUS);
+      vertex += cVerts;
+    }
+    faces.push({ first, last: index / 3 - 1, color: CELL_COLOR, name: "cell" });
   }
-  const mesh: CadMesh = { name: molecule.title ?? `${molecule.type} molecule`, positions: out.positions, normals: undefined, indices: out.indices, faces };
+  const mesh: CadMesh = { name: molecule.title ?? `${molecule.type} molecule`, positions, normals: undefined, indices, faces };
   return { mesh, warnings, detail, style };
 }
