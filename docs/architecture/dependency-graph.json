@@ -42224,7 +42224,8 @@
             "file": "src/mesh/wall-clearance.ts",
             "imports": [
               "curvedNotchProfiles",
-              "intersectsWallIntervals"
+              "intersectsWallIntervals",
+              "possibleWallIntervals"
             ],
             "typeOnly": false
           },
@@ -42248,6 +42249,14 @@
               "WorkerJob"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "test/support/mesh-files.ts",
+            "imports": [
+              "BOX_INDICES",
+              "boxVertices"
+            ],
+            "typeOnly": false
           },
           {
             "file": "test/support/rejections.ts",
@@ -51690,7 +51699,7 @@
     "totalTypeScriptFiles": 1230,
     "totalSourceFiles": 1230,
     "totalModules": 3,
-    "totalLinesOfCode": 181113,
+    "totalLinesOfCode": 181123,
     "totalExports": 3589,
     "entryRoots": 452,
     "reachableFiles": 453,

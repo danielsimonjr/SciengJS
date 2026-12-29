@@ -1012,7 +1012,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/mesh-dfm-curved.test.ts` | (root) | tests | test | 89 |
 | `test/unit/mesh-dfm-orientation.test.ts` | (root) | tests | test | 235 |
 | `test/unit/mesh-dfm-reach.test.ts` | (root) | tests | test | 70 |
-| `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 681 |
+| `test/unit/mesh-dfm.test.ts` | (root) | tests | test | 691 |
 | `test/unit/mesh-drawing-limit.test.ts` | (root) | tests | test | 114 |
 | `test/unit/mesh-drawing-svg.test.ts` | (root) | tests | test | 160 |
 | `test/unit/mesh-drawing.test.ts` | (root) | tests | test | 408 |
