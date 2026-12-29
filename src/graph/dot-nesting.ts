@@ -40,58 +40,45 @@ const MODEL_LIMITS: Limits = {
   error: () => nestingError("drawing", undefined, undefined, MODEL_DOT_MAX_NESTING),
 };
 
-/** A position in a text. The position counts the lines that it passes. */
-class Position {
-  index = 0;
-  line = 1;
-  /** The index of the first character of the line. */
-  private lineStart = 0;
-  private readonly text: string;
-
-  constructor(text: string) {
-    this.text = text;
+/** Computes one-based line and UTF-16 column for an offset. Called only on the error path. */
+function positionAt(text: string, offset: number): { line: number; column: number } {
+  const end = Math.min(offset, text.length);
+  let line = 1;
+  let lineStart = 0;
+  let nl = text.indexOf("\n", 0);
+  while (nl !== -1 && nl < end) {
+    line++;
+    lineStart = nl + 1;
+    nl = text.indexOf("\n", lineStart);
   }
-
-  /** Moves forward to an index, and counts each line feed on the way. */
-  moveTo(index: number): void {
-    const end = Math.min(index, this.text.length);
-    for (; this.index < end; this.index++) {
-      if (this.text[this.index] === "\n") {
-        this.line++;
-        this.lineStart = this.index + 1;
-      }
-    }
-  }
-
-  /** The column of the position, one-based, in UTF-16 code units. */
-  column(): number {
-    return this.index - this.lineStart + 1;
-  }
+  return { line, column: end - lineStart + 1 };
 }
 
 /** The index after the first occurrence of a mark at or after `from` and before `end`, or `end` when the mark is not there. */
 function after(text: string, mark: string, from: number, end: number): number {
-  for (let i = from; i + mark.length <= end; i++) if (text.startsWith(mark, i)) return i + mark.length;
-  return end;
+  const idx = text.indexOf(mark, from);
+  return idx === -1 || idx + mark.length > end ? end : idx + mark.length;
 }
 
 /** The index after the `>` that closes the `<` at `start`, as the lexer of Graphviz counts the angle brackets, or the end of the text. */
 function htmlEnd(text: string, start: number): number {
+  const len = text.length;
   let depth = 0;
-  for (let i = start; i < text.length; i++) {
-    if (text[i] === "<") depth++;
-    else if (text[i] === ">" && --depth === 0) return i + 1;
+  for (let i = start; i < len; i++) {
+    const c = text.charCodeAt(i);
+    if (c === 60 /* < */) depth++;
+    else if (c === 62 /* > */ && --depth === 0) return i + 1;
   }
-  return text.length;
+  return len;
 }
 
 /** The index after the `>` that ends the tag at `from`, or `end`. A `>` in a quoted attribute value does not end the tag. */
 function tagEnd(text: string, from: number, end: number): number {
   for (let i = from; i < end; i++) {
-    const c = text[i];
-    if (c === ">") return i + 1;
-    if (c === '"' || c === "'") {
-      const quote = text.indexOf(c, i + 1);
+    const c = text.charCodeAt(i);
+    if (c === 62 /* > */) return i + 1;
+    if (c === 34 /* " */ || c === 39 /* ' */) {
+      const quote = text.indexOf(c === 34 ? '"' : "'", i + 1);
       if (quote === -1) return end;
       i = quote;
     }
@@ -103,18 +90,18 @@ function tagEnd(text: string, from: number, end: number): number {
  * Counts the record fields of the text from `from` to `end`, from the given level, and returns the open braces at the
  * end. Each `{` adds one level and each `}` gives one back. A backslash makes the next character text.
  */
-function recordLevels(text: string, at: Position, from: number, end: number, level: number, limits: Limits): number {
+function recordLevels(text: string, from: number, end: number, level: number, limits: Limits): number {
   let depth = level;
   for (let i = from; i < end; i++) {
-    const c = text[i];
-    if (c === "\\") {
+    const c = text.charCodeAt(i);
+    if (c === 92 /* \ */) {
       i++;
-    } else if (c === "{") {
+    } else if (c === 123 /* { */) {
       if (++depth > DOT_MAX_RECORD_NESTING) {
-        at.moveTo(i);
-        throw limits.error(true, at.line, at.column());
+        const pos = positionAt(text, i);
+        throw limits.error(true, pos.line, pos.column);
       }
-    } else if (c === "}" && depth > 0) {
+    } else if (c === 125 /* } */ && depth > 0) {
       depth--;
     }
   }
@@ -122,62 +109,54 @@ function recordLevels(text: string, at: Position, from: number, end: number, lev
 }
 
 /**
- * Moves past an HTML string and returns the open record braces at its end. Each open element adds one level to the
+ * Moves past an HTML string and returns its end index and open record braces. Each open element adds one level to the
  * levels of the subgraphs around the string, and an end tag gives one level back. A self-closing element, a comment, a
  * CDATA section and a processing instruction add no level. The text of a comment, a CDATA section or a processing
  * instruction closes no element. Graphviz reads the HTML string of a record shape as a record label, so each brace of
  * the string also counts as a record field, from the given level.
  */
-function scanHtml(text: string, at: Position, base: number, level: number, limits: Limits): number {
-  const end = htmlEnd(text, at.index);
-  const record = recordLevels(text, at, at.index + 1, end - 1, level, limits);
+function scanHtml(text: string, start: number, base: number, level: number, limits: Limits): { end: number; record: number } {
+  const end = htmlEnd(text, start);
+  const record = recordLevels(text, start + 1, end - 1, level, limits);
   let depth = 0;
-  let i = at.index + 1;
+  let i = start + 1;
   while (i < end) {
-    if (text[i] !== "<") {
-      i++;
-    } else if (text.startsWith("<!--", i)) {
-      i = after(text, "-->", i + 4, end);
-    } else if (text.startsWith("<![CDATA[", i)) {
-      i = after(text, "]]>", i + 9, end);
-    } else if (text.startsWith("<?", i)) {
+    const lt = text.indexOf("<", i);
+    if (lt === -1 || lt >= end) break;
+    i = lt;
+    const next = text.charCodeAt(i + 1);
+    if (next === 33 /* ! */) {
+      if (text.startsWith("<!--", i)) {
+        i = after(text, "-->", i + 4, end);
+      } else if (text.startsWith("<![CDATA[", i)) {
+        i = after(text, "]]>", i + 9, end);
+      } else {
+        i = after(text, ">", i + 2, end);
+      }
+    } else if (next === 63 /* ? */) {
       i = after(text, "?>", i + 2, end);
-    } else if (text[i + 1] === "!") {
-      i = after(text, ">", i + 2, end);
-    } else if (text[i + 1] === "/") {
+    } else if (next === 47 /* / */) {
       if (depth > 0) depth--;
       i = after(text, ">", i + 2, end);
     } else {
       const close = tagEnd(text, i + 1, end);
-      if (text[close - 2] !== "/") {
+      if (text.charCodeAt(close - 2) !== 47 /* / */) {
         depth++;
         if (base + depth > limits.bound) {
-          at.moveTo(i);
-          throw limits.error(false, at.line, at.column());
+          const pos = positionAt(text, i);
+          throw limits.error(false, pos.line, pos.column);
         }
       }
       i = close;
     }
   }
-  at.moveTo(end);
-  return record;
+  return { end, record };
 }
 
-/**
- * Moves past a quoted string and returns the open braces at its end. Each `{` adds one level of a record label, from
- * the given level, and each `}` gives one back. A backslash makes the next character a part of the string, so `\"`
- * does not end the string and `\{` adds no level.
- */
-function scanQuoted(text: string, at: Position, level: number, limits: Limits): number {
-  let i = at.index + 1;
-  while (i < text.length && text[i] !== '"') i += text[i] === "\\" ? 2 : 1;
-  const depth = recordLevels(text, at, at.index + 1, i, level, limits);
-  at.moveTo(i + 1);
-  return depth;
+/** Whether a UTF-16 code unit is a blank of the lexer of Graphviz. */
+function isBlankCode(c: number): boolean {
+  return c === 32 || (c >= 9 && c <= 13) || c === 0xfeff;
 }
-
-/** Whether a character is a blank of the lexer of Graphviz. */
-const isBlank = (c: string): boolean => c === " " || c === "\t" || c === "\n" || c === "\r" || c === "\f" || c === "\v" || c === "\uFEFF";
 
 /**
  * Rejects with E_LIMIT a DOT text that nests deeper than its bounds, and gives the line and the column of the `{` or
@@ -203,46 +182,83 @@ export function scanModelDotNesting(text: string): void {
 
 /** The scan of `scanDotNesting`, with the given limits. */
 function scan(text: string, limits: Limits): void {
-  const at = new Position(text);
+  const len = text.length;
+  let i = 0;
   let braces = 0;
   // The record levels at the end of the last quoted or HTML string, and whether a `+` after that string joins the next one.
   let carry = 0;
   let afterString = false;
   let joined = false;
-  while (at.index < text.length) {
-    const c = text[at.index]!;
-    const next = text[at.index + 1];
-    if (c === '"') {
-      carry = scanQuoted(text, at, joined ? carry : 0, limits);
+  while (i < len) {
+    const c = text.charCodeAt(i);
+    if (c === 34 /* " */) {
+      let depth = joined ? carry : 0;
+      i++;
+      while (i < len) {
+        const ch = text.charCodeAt(i);
+        if (ch === 34 /* " */) {
+          i++;
+          break;
+        }
+        if (ch === 92 /* \ */) {
+          i += 2;
+          continue;
+        }
+        if (ch === 123 /* { */) {
+          if (++depth > DOT_MAX_RECORD_NESTING) {
+            const pos = positionAt(text, i);
+            throw limits.error(true, pos.line, pos.column);
+          }
+        } else if (ch === 125 /* } */ && depth > 0) {
+          depth--;
+        }
+        i++;
+      }
+      carry = depth;
       afterString = true;
       joined = false;
-    } else if (c === "<") {
-      carry = scanHtml(text, at, Math.max(0, braces - 1), joined ? carry : 0, limits);
+    } else if (c === 60 /* < */) {
+      const html = scanHtml(text, i, braces > 1 ? braces - 1 : 0, joined ? carry : 0, limits);
+      i = html.end;
+      carry = html.record;
       afterString = true;
       joined = false;
-    } else if (c === "#" || (c === "/" && next === "/")) {
-      const feed = text.indexOf("\n", at.index);
-      at.moveTo(feed === -1 ? text.length : feed);
-    } else if (c === "/" && next === "*") {
-      const close = text.indexOf("*/", at.index + 2);
-      at.moveTo(close === -1 ? text.length : close + 2);
-    } else if (isBlank(c)) {
-      at.moveTo(at.index + 1);
-    } else if (c === "+" && afterString) {
+    } else if (c === 35 /* # */) {
+      const feed = text.indexOf("\n", i);
+      i = feed === -1 ? len : feed;
+    } else if (c === 47 /* / */) {
+      const next = text.charCodeAt(i + 1);
+      if (next === 47 /* / */) {
+        const feed = text.indexOf("\n", i);
+        i = feed === -1 ? len : feed;
+      } else if (next === 42 /* * */) {
+        const close = text.indexOf("*/", i + 2);
+        i = close === -1 ? len : close + 2;
+      } else {
+        afterString = false;
+        joined = false;
+        i++;
+      }
+    } else if (isBlankCode(c)) {
+      i++;
+    } else if (c === 43 /* + */ && afterString) {
       joined = true;
       afterString = false;
-      at.moveTo(at.index + 1);
+      i++;
     } else {
       afterString = false;
       joined = false;
-      if (c === "{") {
+      if (c === 123 /* { */) {
         braces++;
         // The body of the graph is level 0, so a brace at the depth braces adds the level braces - 1.
-        if (braces - 1 > limits.bound) throw limits.error(false, at.line, at.column());
-      } else if (c === "}" && braces > 0) {
+        if (braces - 1 > limits.bound) {
+          const pos = positionAt(text, i);
+          throw limits.error(false, pos.line, pos.column);
+        }
+      } else if (c === 125 /* } */ && braces > 0) {
         braces--;
       }
-      at.moveTo(at.index + 1);
+      i++;
     }
   }
 }
