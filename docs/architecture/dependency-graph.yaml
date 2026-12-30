@@ -2,7 +2,7 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1230
+  totalFiles: 1231
   totalModules: 3
   totalExports: 3589
 modules:
@@ -17574,6 +17574,30 @@ modules:
             - mermaidAssets
           typeOnly: false
       exports: []
+    test/integration/plot-html.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:fs
+        - node:module
+      internalDependencies:
+        - file: src/browser/pinned.ts
+          imports:
+            - PLOTLY_CDN_URL
+          typeOnly: false
+        - file: src/browser/render.ts
+          imports:
+            - renderHtmlPage
+          typeOnly: false
+        - file: src/index.ts
+          imports:
+            - render
+          typeOnly: false
+        - file: test/support/settings.ts
+          imports:
+            - TEST_PROFILE_REMOVE_MS
+          typeOnly: false
+      exports: []
     test/integration/plot-pdf.test.ts:
       externalDependencies:
         - bun:test
@@ -33960,10 +33984,10 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1230
-  totalSourceFiles: 1230
+  totalTypeScriptFiles: 1231
+  totalSourceFiles: 1231
   totalModules: 3
-  totalLinesOfCode: 181123
+  totalLinesOfCode: 181165
   totalExports: 3589
   entryRoots: 452
   reachableFiles: 453

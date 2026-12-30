@@ -19,14 +19,14 @@ export const PINNED_ASSETS: readonly PinnedAsset[] = [
   { url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: "application/javascript" },
 ];
 
-/** The pinned Plotly version. It equals the exact devDependency plotly.js-dist-min of the repository. */
+/** The pinned Plotly Basic version. It equals the exact devDependency plotly.js-basic-dist-min of the repository. */
 export const PLOTLY_VERSION = "4.3.1";
-/** The SHA-256 of the pinned Plotly build, in hex. */
-export const PLOTLY_SHA256 = "367a0bf2901fce0962aa5eb7b2313b80b09e07fb14a2b19703218717bb21db4f";
-/** The Subresource Integrity value of the pinned Plotly build. The browser refuses other bytes. */
-export const PLOTLY_SRI = "sha256-NnoL8pAfzgliql63sjE7gLCeB/sUorGXAyGHF7sh208=";
-/** The address that a plot page names for the pinned Plotly build. */
-export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${PLOTLY_VERSION}/plotly.min.js`;
+/** The SHA-256 of the pinned Plotly Basic build, in hex. */
+export const PLOTLY_SHA256 = "ca71d82704e1e7fbc7cd0b8813845b048bbb0f56e4dae66188d2be2dc3f1f9aa";
+/** The Subresource Integrity value of the pinned Plotly Basic build. The browser refuses other bytes. */
+export const PLOTLY_SRI = "sha256-ynHYJwTh5/vHzQuIE4RbBIu7D1bk2uZhiNK+LcPx+ao=";
+/** The address that a plot page names for the pinned Plotly Basic build. */
+export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@${PLOTLY_VERSION}/plotly-basic.min.js`;
 
 /** The pinned Three.js version. It equals the exact devDependency three of the repository. */
 export const THREE_VERSION = "0.187.0";

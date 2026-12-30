@@ -48,7 +48,7 @@ This release holds 56 input types, 23 output formats and 566 pairs. The section 
 | Modelica model (a subset of Modelica 3.6) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own tokenizer and parser, then Graphviz. The engine draws the structure and never simulates the model. See the section "Modelica". |
 | LaTeX math | SVG, PNG, MathML | MathJax 4 (`@mathjax/src`). Each glyph is a path, so the SVG needs no font. PNG through resvg; PDF through the browser stage. See the section "Math". |
 | Presentation MathML (`mathml`) | SVG, PNG, PDF | MathJax 4, the same path as LaTeX math. PDF through the browser stage. See the section "MathML". |
-| Plotly figure (`plot`), CSV, TSV, Touchstone, JCAMP-DX | SVG, PNG, PDF, HTML, JSON | The engine's own readers and its own plotter for the SVG, with no network request; PNG through resvg. The HTML page loads the pinned Plotly build with an integrity hash. PDF through the browser stage. See the section "Plots". |
+| Plotly figure (`plot`), CSV, TSV, Touchstone, JCAMP-DX | SVG, PNG, PDF, HTML, JSON | The engine's own readers and its own plotter for the SVG, with no network request; PNG through resvg. The HTML page loads the pinned Plotly Basic build with an integrity hash. PDF through the browser stage. See the section "Plots". |
 | SMILES, Molfile (V2000), SD file (`sdf`) | SVG, PNG, PDF, JSON (`sdf` only) | OpenChemLib (`openchemlib`) for the layout and the drawing; PNG through resvg; PDF through the browser stage. See the section "Chemical structures". |
 | XYZ, PDB, CIF | GLB, HTML, PNG, WEBP, JPEG, JSON | The engine's own readers; each atom is a sphere and each bond a cylinder in the mesh stage; a Three.js viewer page; PNG through the browser stage. See the section "Molecules and crystals in three dimensions". |
 | WaveDrom (WaveJSON) | SVG, PNG, PDF | The engine's own renderer of a subset; PNG through resvg; PDF through the browser stage. See the section "WaveDrom". |
@@ -1139,7 +1139,7 @@ const source = JSON.stringify({
 const { bytes } = await render({ type: "plot", source, format: "svg" }, {});
 ```
 
-The engine reads a subset of the Plotly figure format. The subset holds `scatter` traces, page and grid layout keys, `line` and `rect` shapes, and linear or log axes. A key outside the subset rejects with `E_INPUT` and the key path. Set `lenient` to `true` to skip such a key and get a warning. The `html` output is a page that draws the figure with Plotly 4.3.1, the pinned build. The page loads that build from a CDN, with a subresource integrity hash. The package does not ship Plotly. The full subset is in the [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md), section PLOT.
+The engine reads a subset of the Plotly figure format. The subset holds `scatter` traces, page and grid layout keys, `line` and `rect` shapes, and linear or log axes. A key outside the subset rejects with `E_INPUT` and the key path. Set `lenient` to `true` to skip such a key and get a warning. The `html` output is a page that draws the figure with Plotly Basic 4.3.1, the pinned build. This smaller build supports all the scatter plots that the reader accepts. The page loads that build from a CDN, with a subresource integrity hash. The package does not ship Plotly. The full subset is in the [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md), section PLOT.
 
 The reader applies these rules:
 

@@ -20,7 +20,7 @@
         "@types/node": "^26",
         "assemblyscript": "^0.28.21",
         "mermaid": "11.17.2",
-        "plotly.js-dist-min": "4.3.1",
+        "plotly.js-basic-dist-min": "4.3.1",
         "three": "0.187.0",
         "typescript": "^7.0.2",
       },
@@ -315,7 +315,7 @@
 
     "path-scurry": ["path-scurry@3.0.0", "", { "dependencies": { "lru-cache": "^11.0.0", "minipass": "^7.1.2" } }, "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg=="],
 
-    "plotly.js-dist-min": ["plotly.js-dist-min@4.3.1", "", {}, "sha512-l+I30mRR6RGc531WCrXHl2E8K17lVvsWBQFkYzz870FudpGLY3g3W/fgU97fP1Pt2fZXAV90miV56AvMufA9Eg=="],
+    "plotly.js-basic-dist-min": ["plotly.js-basic-dist-min@4.3.1", "", {}, "sha512-rx5OERWtxiA9ugbSOzzwU6owPdTVQvFx9weAMFaFhg1JuxIJ5xDR/Hm6w3SCTUbi4J/deiM1mCV7ReZUct5zkw=="],
 
     "points-on-curve": ["points-on-curve@0.2.0", "", {}, "sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A=="],
 

@@ -90,7 +90,7 @@ test("the pages of the engine name only the CDN builds of Mermaid, Plotly and Th
     const text = readFileSync(join(src, file), "utf8");
     for (const m of text.matchAll(/https?:\/\/(?:cdn\.jsdelivr\.net\/npm\/([^@/\s"'`]+)@|(?:unpkg\.com|cdnjs\.cloudflare\.com)\/)/g)) found.add(m[1] ?? m[0]);
   }
-  expect([...found].sort()).toEqual(["mermaid", "plotly.js-dist-min", "three"]);
+  expect([...found].sort()).toEqual(["mermaid", "plotly.js-basic-dist-min", "three"]);
   expect(PINNED_ASSETS.map((a) => a.url)).not.toContain(PLOTLY_CDN_URL);
   expect(THREE_MODULES.map((m) => m.url)).not.toContain(PLOTLY_CDN_URL);
   const spec = readFileSync(SPEC, "utf8");
