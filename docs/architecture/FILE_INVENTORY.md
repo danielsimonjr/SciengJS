@@ -1132,7 +1132,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/unit/remove-temp-folder.test.ts` | (root) | tests | test | 83 |
 | `test/unit/render-all.test.ts` | (root) | tests | test | 177 |
 | `test/unit/render-bom.test.ts` | (root) | tests | test | 143 |
-| `test/unit/render-cleanup.test.ts` | (root) | tests | test | 132 |
+| `test/unit/render-cleanup.test.ts` | (root) | tests | test | 145 |
 | `test/unit/render-page-config.test.ts` | (root) | tests | test | 29 |
 | `test/unit/render.test.ts` | (root) | tests | test | 174 |
 | `test/unit/returned-error.test.ts` | (root) | tests | test | 133 |

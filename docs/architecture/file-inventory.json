@@ -7642,7 +7642,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 132
+      "loc": 145
     },
     {
       "file": "test/unit/render-page-config.test.ts",

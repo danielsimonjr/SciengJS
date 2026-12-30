@@ -956,7 +956,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
         env: browserEnv(profile),
       });
     } catch (err) {
-      // Bun and Node on Windows throw at the spawn call for a file that cannot run.
+      // A launch can throw here or return a child with no process id and emit an error.
       throw new RenderError("E_STAGE_MISSING", `cannot start the browser at ${req.browser}: ${(err as Error).message}`);
     }
     if (child.pid !== undefined) {
@@ -1004,7 +1004,7 @@ export async function renderHtmlPage(req: HtmlPageRequest, deps: Partial<RenderD
       }
     }
   };
-  const started = child;
+  const started = child?.pid === undefined && state?.error !== undefined ? undefined : child;
   const mustStop = started !== undefined && state?.error === undefined;
   let stopped = !mustStop;
   if (mustStop) {

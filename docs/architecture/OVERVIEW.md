@@ -77,7 +77,7 @@ The [inventory](file-inventory.json) lists the tracked files in the census.
 | Claim | Value | Source |
 |---|---|---|
 | totalSourceFiles | 1233 | repo-tools map |
-| totalLinesOfCode | 181405 | repo-tools map |
+| totalLinesOfCode | 181418 | repo-tools map |
 | totalExports | 3590 | repo-tools map |
 | totalTypeOnlyImports | 486 | repo-tools map |
 | totalModules | 3 | repo-tools map |
