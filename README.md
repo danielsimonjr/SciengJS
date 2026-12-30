@@ -629,7 +629,7 @@ Each render takes an optional configuration as its second argument. An environme
 | `maxSourceBytes` | `SCIENG_MAX_SOURCE_BYTES` | 10485760 (10 MiB) |
 | `maxMemoryMb` | `SCIENG_MAX_MEMORY_MB` | 2048 |
 | `rasterFont` | `SCIENG_RASTER_FONT` | the bundled Liberation Serif |
-| `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, which holds the font and `index_bg.wasm`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
+| `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package. If you use a custom folder, copy all the files after each upgrade. The 3D viewer needs the `fourjs.*.js` files for local rendering. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
 | `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 (the time limit of one remote image download, over all its redirects) |
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 (the size limit of the body of one remote image, in bytes) |
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` (the DOT path makes no request) |

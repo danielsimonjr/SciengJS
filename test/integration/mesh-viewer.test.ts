@@ -145,6 +145,26 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
     expect(Math.abs(foregroundPixels(far.rgba) - pixels)).toBeLessThan(pixels * 0.01);
   }, 90000);
 
+  test("a surface without normals keeps its lighting at small and large scales", async () => {
+    async function brightness(s: number): Promise<number> {
+      const quad = writeGlb([{
+        name: "surface", positions: new Float32Array([0, 0, 0, s, 0, 0, s, s, 0, 0, s, 0]),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3]), normals: undefined, faces: [],
+      }]);
+      const { rgba } = await drawWith("", quad);
+      // The centre of the image is inside the quad, away from its outline.
+      let sum = 0;
+      for (let y = 130; y < 170; y++) {
+        for (let x = 180; x < 220; x++) sum += rgba[4 * (y * 400 + x)]!;
+      }
+      return sum / 1600;
+    }
+    const reference = await brightness(1);
+    expect(reference).toBeGreaterThan(30);
+    expect(reference).toBeLessThan(230);
+    for (const s of [1e-12, 1e12]) expect(Math.abs((await brightness(s)) - reference)).toBeLessThan(3);
+  }, 90000);
+
   test("orbit, pan and zoom change the camera and a released pointer stops turning it", async () => {
     const out = await drawWith(`
       // Synthetic events have no operating system pointer to capture.

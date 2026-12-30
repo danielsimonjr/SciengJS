@@ -20,11 +20,13 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 in vec3 worldPosition, surfaceNormal, vertexColour;
 uniform vec3 clippingPlanes, baseColour;
+uniform float modelSize;
 uniform bool points;
 out vec4 pixel;
 void main() {
-  // Derivatives give the visible face normal for meshes without a normal attribute.
-  vec3 face = cross(dFdx(worldPosition), dFdy(worldPosition));
+  // Scale before the cross product to avoid overflow and underflow on unnormalised meshes.
+  vec3 localPosition = worldPosition / modelSize;
+  vec3 face = cross(dFdx(localPosition), dFdy(localPosition));
   if (any(greaterThan(worldPosition, clippingPlanes))) discard;
   vec3 light = vec3(1.0);
   if (!points) {
@@ -207,6 +209,7 @@ try {
   const centre = scene.bounds.getCenter(new Vector3());
   const extent = scene.bounds.getSize(new Vector3());
   const size = Math.max(extent.x, extent.y, extent.z) || 1;
+  gl.uniform1f(uniform("modelSize"), size);
   // A GLB position is float32 but a midpoint between two positions may need one extra bit.
   // Send the rounding error separately so even a narrow, distant mesh stays centred.
   const origin = new Float32Array(centre.toArray());
