@@ -4842,7 +4842,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 125
+      "loc": 127
     },
     {
       "file": "test/scripts/release-workflow.test.mjs",

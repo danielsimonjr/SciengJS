@@ -150,6 +150,8 @@
   "files": [
     "dist",
     "assets",
+    "!assets/three.*.js",
+    "!dist/mesh/pinned-three.*",
     "THIRD_PARTY_NOTICES.md",
     "README.md",
     "LICENSE"
