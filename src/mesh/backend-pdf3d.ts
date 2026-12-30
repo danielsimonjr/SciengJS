@@ -6,7 +6,7 @@ import type { BackendOutput, WorkerJob } from "../worker/protocol.ts";
 import { checkGlbLimit, readMeshes } from "./backend-glb.ts";
 import { writeGlb } from "./glb.ts";
 import { writePdf3d } from "./pdf3d.ts";
-import { pinnedThree } from "./pinned-three.ts";
+import { pinnedFourJS } from "./pinned-fourjs.ts";
 import type { LinearUnit } from "./read.ts";
 import { writeU3d } from "./u3d.ts";
 import { USD_METERS_PER_UNIT } from "./usd.ts";
@@ -16,7 +16,7 @@ import { viewerPageHtml } from "./viewer.ts";
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput> {
   const { browser, assetsUrl, maxMemoryMb, timeoutMs, profileRemoveMs } = request.settings;
   const path = browserPathOf(browser);
-  const pinned = pinnedThree(assetsUrl);
+  const pinned = pinnedFourJS(assetsUrl);
   const { modelFormat = "u3d", ...options } = request.options;
   if (modelFormat !== "u3d" && modelFormat !== "prc") throw new RenderError("E_INPUT", "modelFormat must be u3d or prc");
   const input = { ...request, options };

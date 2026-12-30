@@ -333,7 +333,7 @@
     "src/mesh/las.ts",
     "src/mesh/part-frame.ts",
     "src/mesh/pdf3d.ts",
-    "src/mesh/pinned-three.ts",
+    "src/mesh/pinned-fourjs.ts",
     "src/mesh/prc-bits.ts",
     "src/mesh/prc.ts",
     "src/mesh/read-3mf.ts",
@@ -581,10 +581,10 @@
       "test/integration/plot-html.test.ts",
       "test/unit/browser-page.test.ts",
       "test/unit/browser-pinned.test.ts",
+      "test/unit/fourjs-pinned.test.ts",
       "test/unit/mesh-png-order.test.ts",
       "test/unit/mesh-viewer.test.ts",
-      "test/unit/plot-html.test.ts",
-      "test/unit/three-pinned.test.ts"
+      "test/unit/plot-html.test.ts"
     ],
     "src/browser/processes.ts": [
       "test/integration/browser-lifetime.test.ts",
@@ -2144,7 +2144,7 @@
       "test/unit/interchange-binary.test.ts",
       "test/unit/pdf3d.test.ts"
     ],
-    "src/mesh/pinned-three.ts": [
+    "src/mesh/pinned-fourjs.ts": [
       "test/integration/mesh-viewer.test.ts",
       "test/integration/molecule-viewer.test.ts",
       "test/unit/mesh-viewer.test.ts"
@@ -2337,6 +2337,7 @@
       "test/unit/usdz-read.test.ts"
     ],
     "src/mesh/viewer-script.ts": [
+      "test/unit/fourjs-pinned.test.ts",
       "test/unit/mesh-viewer-script.test.ts"
     ],
     "src/mesh/viewer.ts": [
@@ -4087,7 +4088,7 @@
       "src/types.ts",
       "src/browser/render.ts",
       "src/browser/pinned.ts",
-      "src/mesh/pinned-three.ts",
+      "src/mesh/pinned-fourjs.ts",
       "src/mesh/index.ts",
       "src/mesh/read.ts",
       "src/mesh/read-stl.ts",
@@ -4136,7 +4137,7 @@
       "src/structure/schemas.ts",
       "src/config.ts",
       "src/types.ts",
-      "src/mesh/pinned-three.ts"
+      "src/mesh/pinned-fourjs.ts"
     ],
     "test/integration/obj-3mf-browser.test.ts": [
       "src/index.ts",
@@ -5032,6 +5033,10 @@
       "src/registry.ts",
       "src/yaml/index.ts",
       "src/yaml/reader.ts"
+    ],
+    "test/unit/fourjs-pinned.test.ts": [
+      "src/browser/pinned.ts",
+      "src/mesh/viewer-script.ts"
     ],
     "test/unit/gallery-page.test.ts": [
       "src/index.ts",
@@ -5965,7 +5970,7 @@
       "src/registry.ts",
       "src/browser/pinned.ts",
       "src/mesh/viewer.ts",
-      "src/mesh/pinned-three.ts"
+      "src/mesh/pinned-fourjs.ts"
     ],
     "test/unit/mesh-zip.test.ts": [
       "src/mesh/threemf.ts",
@@ -6828,9 +6833,6 @@
       "src/tex/backend-svg.ts"
     ],
     "test/unit/third-party-notices.test.ts": [],
-    "test/unit/three-pinned.test.ts": [
-      "src/browser/pinned.ts"
-    ],
     "test/unit/u3d-render.test.ts": [
       "src/core.ts",
       "src/registry.ts"

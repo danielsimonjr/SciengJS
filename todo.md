@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Use fourJS Math and WebGL 2 for the 3D viewer (#363).
+- five-axis (viewer). The viewer loads 95% fewer module bytes and keeps the same controls. Tests check the camera and lighting at different scales. The browser checks the integrity of each module. The viewer uses the existing GLB writer.
+
 - [x] Load Plotly Basic for interactive HTML plots (#362).
 - five-axis (plots). The script is 75% smaller. The plot API stays the same. A browser test checks the markers, lines, text and shapes. The page pins the script hash. The pin check reads the version from the lockfile.
 

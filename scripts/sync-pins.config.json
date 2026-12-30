@@ -4,7 +4,7 @@
   "notices": [
     {
       "file": "THIRD_PARTY_NOTICES.md",
-      "packages": ["@viz-js/viz", "occt-import-js", "manifold-3d", "@resvg/resvg-wasm", "parse5", "entities", "three", "mermaid", "plotly.js-basic-dist-min"]
+      "packages": ["@viz-js/viz", "occt-import-js", "manifold-3d", "@resvg/resvg-wasm", "parse5", "entities", "@danielsimonjr/fourjs-math", "mermaid", "plotly.js-basic-dist-min"]
     }
   ],
   "texts": [
@@ -18,9 +18,9 @@
     { "file": "src/browser/pinned.ts", "name": "PLOTLY_VERSION", "package": "plotly.js-basic-dist-min", "kind": "version" },
     { "file": "src/browser/pinned.ts", "name": "PLOTLY_SHA256", "package": "plotly.js-basic-dist-min", "kind": "sha256", "asset": "plotly-basic.min.js" },
     { "file": "src/browser/pinned.ts", "name": "PLOTLY_SRI", "package": "plotly.js-basic-dist-min", "kind": "sri", "asset": "plotly-basic.min.js" },
-    { "file": "src/browser/pinned.ts", "name": "THREE_VERSION", "package": "three", "kind": "version" }
+    { "file": "src/browser/pinned.ts", "name": "FOURJS_VERSION", "package": "@danielsimonjr/fourjs-math", "kind": "version" }
   ],
   "lines": [
-    { "file": "src/browser/pinned.ts", "package": "three", "match": "\\bpath: \"([^\"]+)\"" }
+    { "file": "src/browser/pinned.ts", "package": "@danielsimonjr/fourjs-math", "match": "\\bpath: \"([^\"]+)\"" }
   ]
 }

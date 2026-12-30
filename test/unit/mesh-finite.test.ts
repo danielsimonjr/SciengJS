@@ -19,7 +19,7 @@ import type { CadMesh } from "../../src/mesh/read.ts";
 import { writeStl } from "../../src/mesh/stl.ts";
 import { write3mf } from "../../src/mesh/threemf.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
-import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
+import { makeScratch, makeFourJSAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { rejection, rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
 
@@ -128,7 +128,7 @@ describe("the backends of glb, stl, 3mf and html", () => {
   });
 
   test("png rejects it, after the asset check and before the browser starts", async () => {
-    const assetsUrl = makeThreeAssetsFolder(root);
+    const assetsUrl = makeFourJSAssetsFolder(root);
     const settings = testSettings({ assetsUrl, browser: process.execPath });
     const e = await rejectionOf(renderPng(request("png", settings), fake(nan)));
     expect(e.code).toBe("E_INPUT");

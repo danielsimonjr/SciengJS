@@ -281,7 +281,7 @@ The following 120 source files are not directly imported by any test file:
 | `browser/input.ts` | `plot-pdf.test.ts`, `browser-element.test.ts`, `browser-input.test.ts`, `image-formats.test.ts`, `newick-backends.test.ts`, `plot-pdf.test.ts`, `vcd-backends.test.ts`, `wavedrom-backends.test.ts` |
 | `browser/launcher.ts` | `browser-launcher.test.ts` |
 | `browser/page.ts` | `browser-svg-page-policy.test.ts`, `ipynb-pdf.test.ts`, `markdown-pdf.test.ts`, `mermaid-browser-capture.test.ts`, `browser-page.test.ts`, `ipynb-document.test.ts`, `markdown-document.test.ts` |
-| `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `browser-page.test.ts`, `browser-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `three-pinned.test.ts` |
+| `browser/pinned.ts` | `mermaid-browser-capture.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts`, `browser-page.test.ts`, `browser-pinned.test.ts`, `fourjs-pinned.test.ts`, `mesh-png-order.test.ts`, `mesh-viewer.test.ts`, `plot-html.test.ts` |
 | `browser/processes.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `process-group.test.ts`, `process-guard.test.ts` |
 | `browser/profile.ts` | `browser-lifetime.test.ts`, `browser-render.test.ts`, `mermaid-embedded-reach.test.ts`, `writers.test.ts`, `browser-profile.test.ts`, `model-limits.test.ts`, `nesting.test.ts`, `options-contract.test.ts`, `profile-singleton.test.ts`, `reap-job.test.ts`, `render-cleanup.test.ts`, `render-page-config.test.ts`, `warning-cap.test.ts`, `worker-exec-argv.test.ts`, `worker-reap.test.ts`, `worker-run.test.ts`, `worker-wasm-limit.test.ts` |
 | `browser/proxy.ts` | `browser-proxy.test.ts` |
@@ -458,7 +458,7 @@ The following 120 source files are not directly imported by any test file:
 | `mesh/las.ts` | `array-budgets.test.ts`, `las.test.ts` |
 | `mesh/part-frame.ts` | `mesh-dfm-orientation.test.ts` |
 | `mesh/pdf3d.ts` | `interchange-binary.test.ts`, `pdf3d.test.ts` |
-| `mesh/pinned-three.ts` | `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `mesh-viewer.test.ts` |
+| `mesh/pinned-fourjs.ts` | `mesh-viewer.test.ts`, `molecule-viewer.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/prc-bits.ts` | `mesh-prc.test.ts` |
 | `mesh/prc.ts` | `interchange-binary.test.ts`, `mesh-prc.test.ts` |
 | `mesh/read-3mf.ts` | `mesh-viewer.test.ts`, `format-pairs.test.ts`, `mesh-file-render.test.ts`, `mesh-read-3mf.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `outline-mesh.test.ts`, `usd-source-render.test.ts` |
@@ -482,7 +482,7 @@ The following 120 source files are not directly imported by any test file:
 | `mesh/usdc-tables.ts` | `geometry-size.test.ts`, `usdc.test.ts` |
 | `mesh/usdc.ts` | `mesh-viewer.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `usd-source-render.test.ts`, `usdc.test.ts` |
 | `mesh/usdz-read.ts` | `mesh-viewer.test.ts`, `geometry-size.test.ts`, `format-pairs.test.ts`, `mesh-file-render.test.ts`, `mesh-usd.test.ts`, `obj-3mf-render.test.ts`, `outline-mesh.test.ts`, `usd-source-render.test.ts`, `usdc.test.ts`, `usdz-read.test.ts` |
-| `mesh/viewer-script.ts` | `mesh-viewer-script.test.ts` |
+| `mesh/viewer-script.ts` | `fourjs-pinned.test.ts`, `mesh-viewer-script.test.ts` |
 | `mesh/viewer.ts` | `mesh-viewer.test.ts`, `mesh-viewer-script.test.ts`, `mesh-viewer.test.ts` |
 | `mesh/wall-clearance.ts` | `cad-names.test.ts`, `mesh-dfm.test.ts` |
 | `mesh/zip.ts` | `fits-png.test.ts`, `mdz.test.ts`, `mesh-unzip.test.ts`, `mesh-zip.test.ts`, `usdz-read.test.ts` |
@@ -837,6 +837,7 @@ The following 120 source files are not directly imported by any test file:
 | `unit/fits-table.test.ts` | 3 files |
 | `unit/fits-tiles.test.ts` | 6 files |
 | `unit/format-pairs.test.ts` | 25 files |
+| `unit/fourjs-pinned.test.ts` | 2 files |
 | `unit/gallery-page.test.ts` | 11 files |
 | `unit/geojson-backends.test.ts` | 11 files |
 | `unit/geojson-corpus.test.ts` | 4 files |
@@ -1094,7 +1095,6 @@ The following 120 source files are not directly imported by any test file:
 | `unit/tex-vfs.test.ts` | 1 files |
 | `unit/tex-wiring.test.ts` | 4 files |
 | `unit/third-party-notices.test.ts` | 0 files |
-| `unit/three-pinned.test.ts` | 1 files |
 | `unit/u3d-render.test.ts` | 2 files |
 | `unit/u3d.test.ts` | 2 files |
 | `unit/usd-corpus.test.ts` | 0 files |

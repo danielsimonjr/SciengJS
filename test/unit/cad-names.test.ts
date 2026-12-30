@@ -2,8 +2,6 @@
 // to a child of the root. The glb and 3mf outputs carry the face group name as the name of a material. The html page
 // embeds the glb. The stl, dxf, md and pdf outputs carry no face name.
 import { describe, expect, test } from "bun:test";
-// @ts-expect-error: three ships fflate as plain JavaScript with no types.
-import { unzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { render as renderDfm } from "../../src/mesh/backend-dfm.ts";
 import { render as renderGlb } from "../../src/mesh/backend-glb.ts";
 import { render as renderHtml } from "../../src/mesh/backend-html.ts";
@@ -19,6 +17,7 @@ import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { readGlb } from "../support/glb-reader.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
+import { storedZipFiles } from "../support/stored-zip.ts";
 
 const LIMITS = { maxNodes: 10000, maxFacets: 2_000_000 };
 const RED: [number, number, number] = [0.8, 0.2, 0.2];
@@ -181,7 +180,7 @@ describe("the outputs", () => {
         { type: "translate", offset: [5, 0, 0], child: { type: "cube", size: 2, color: BLUE } },
       ],
     });
-    const files = unzipSync((await render3mf(request(document, "3mf"))).bytes) as Record<string, Uint8Array>;
+    const files = storedZipFiles((await render3mf(request(document, "3mf"))).bytes);
     const model = new TextDecoder().decode(files["3D/3dmodel.model"]!);
     expect(model.match(/<object /g)).toHaveLength(1);
     expect(model).toContain('name="housing"');

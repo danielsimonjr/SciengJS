@@ -1,15 +1,15 @@
-// The png render checks the pinned Three.js assets before it builds the solid. A missing or changed asset is a
+// The png render checks the pinned fourJS Math assets before it builds the solid. A missing or changed asset is a
 // configuration error, and the check costs nothing, so the render finds it first.
 import { afterAll, describe, expect, test, setDefaultTimeout } from "bun:test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { THREE_MODULES } from "../../src/browser/pinned.ts";
+import { FOURJS_MODULES } from "../../src/browser/pinned.ts";
 import { RenderError } from "../../src/errors.ts";
 import { render } from "../../src/mesh/backend-png.ts";
 import type { CadBuildResult } from "../../src/mesh/cad-build.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
-import { makeAssetsFolder, makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
+import { makeAssetsFolder, makeScratch, makeFourJSAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
 import { LIMITS } from "../support/limits.ts";
@@ -53,14 +53,14 @@ describe("the order of the png render", () => {
     const spy = spyBuild();
     const err = await rejectionOf(render(request(empty), spy.deps));
     expect(err.code).toBe("E_STAGE_MISSING");
-    expect(err.message).toContain(THREE_MODULES[0]!.file);
+    expect(err.message).toContain(FOURJS_MODULES[0]!.file);
     expect(spy.calls()).toBe(0);
   });
 
   test("a changed asset rejects with E_INTEGRITY before the solid is built", async () => {
     const folder = join(root, "changed");
     mkdirSync(folder, { recursive: true });
-    for (const m of THREE_MODULES) writeFileSync(join(folder, m.file), new Uint8Array([1, 2, 3]));
+    for (const m of FOURJS_MODULES) writeFileSync(join(folder, m.file), new Uint8Array([1, 2, 3]));
     const spy = spyBuild();
     const err = await rejectionOf(render(request(pathToFileURL(folder).href + "/"), spy.deps));
     expect(err.code).toBe("E_INTEGRITY");
@@ -68,7 +68,7 @@ describe("the order of the png render", () => {
   });
 
   test("with the pinned assets in place the solid is built", async () => {
-    const assets = makeThreeAssetsFolder(root);
+    const assets = makeFourJSAssetsFolder(root);
     const spy = spyBuild();
     const err = await rejectionOf(render(request(assets), spy.deps));
     expect(err.message).toBe("build reached");
@@ -76,7 +76,7 @@ describe("the order of the png render", () => {
   });
 
   test("a missing browser path rejects before the solid is built", async () => {
-    const assets = makeThreeAssetsFolder(root, "three-assets-b");
+    const assets = makeFourJSAssetsFolder(root, "fourjs-assets-b");
     const spy = spyBuild();
     const noBrowser = request(assets);
     noBrowser.settings = testSettings({ assetsUrl: assets, browser: undefined });

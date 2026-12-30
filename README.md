@@ -28,8 +28,8 @@ This release holds 56 input types, 23 output formats and 566 pairs. The section 
 | Markdown document with diagram blocks | HTML, PDF, MDZ | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
 | MDZ archive | MD, HTML, PDF, SVG, PNG, WEBP, JPEG, JSON, SCNG, MODEL | The offline reader checks the archive and keeps its resources in memory |
 | Jupyter notebook (`ipynb`, format 4) | HTML, PDF, Markdown, MDZ | The engine's own notebook reader; no code runs; a Markdown cell goes through the Markdown reader; a stored PNG or JPEG becomes a `data:` image after its checks; PDF through the browser stage |
-| STEP, IGES, BREP | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF, SCNG, MODEL | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
-| STL (binary or ASCII) | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
+| STEP, IGES, BREP | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF, SCNG, MODEL | OpenCascade, compiled to WASM (`occt-import-js`); a WebGL viewer with fourJS Math; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STL (binary or ASCII) | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a WebGL viewer with fourJS Math; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
 | glTF binary (`glb`) | STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
 | Wavefront OBJ (text) | GLB, STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads no material file. |
 | PLY | GLB, STL, HTML, PNG, WEBP, JPEG, SVG, PDF, JSON | The engine reads ASCII and binary data. A point cloud gives GLB, HTML, PNG and JSON only. |
@@ -52,7 +52,7 @@ This release holds 56 input types, 23 output formats and 566 pairs. The section 
 | Presentation MathML (`mathml`) | SVG, PNG, PDF | MathJax 4, the same path as LaTeX math. PDF through the browser stage. See the section "MathML". |
 | Plotly figure (`plot`), CSV, TSV, Touchstone, JCAMP-DX | SVG, PNG, PDF, HTML, JSON | The engine's own readers and its own plotter for the SVG, with no network request; PNG through resvg. The HTML page loads the pinned Plotly Basic build with an integrity hash. PDF through the browser stage. See the section "Plots". |
 | SMILES, Molfile (V2000), SD file (`sdf`) | SVG, PNG, PDF, JSON (`sdf` only) | OpenChemLib (`openchemlib`) for the layout and the drawing; PNG through resvg; PDF through the browser stage. See the section "Chemical structures". |
-| XYZ, PDB, CIF | GLB, HTML, PNG, WEBP, JPEG, JSON | The engine's own readers; each atom is a sphere and each bond a cylinder in the mesh stage; a Three.js viewer page; PNG through the browser stage. See the section "Molecules and crystals in three dimensions". |
+| XYZ, PDB, CIF | GLB, HTML, PNG, WEBP, JPEG, JSON | The engine's own readers; each atom is a sphere and each bond a cylinder in the mesh stage; a WebGL viewer with fourJS Math; PNG through the browser stage. See the section "Molecules and crystals in three dimensions". |
 | WaveDrom (WaveJSON) | SVG, PNG, PDF | The engine's own renderer of a subset; PNG through resvg; PDF through the browser stage. See the section "WaveDrom". |
 | BPMN 2.0 process diagram | SVG, PNG, WEBP, JPEG, PDF | The engine's own mapper on its strict XML reader. A file with complete diagram positions keeps its layout through the engine's own SVG writer. For each other file, Graphviz sets the layout. See the section "BPMN". |
 | DMN decision model | SVG, PNG, WEBP, JPEG, PDF, JSON, MD, MDZ | The engine's own mapper on its strict XML reader. Graphviz draws the requirements diagram, and the engine's own writer draws a decision table. The engine never evaluates an expression. See the section "DMN". |
@@ -631,7 +631,7 @@ Each render takes an optional configuration as its second argument. An environme
 | `maxSourceBytes` | `SCIENG_MAX_SOURCE_BYTES` | 10485760 (10 MiB) |
 | `maxMemoryMb` | `SCIENG_MAX_MEMORY_MB` | 2048 |
 | `rasterFont` | `SCIENG_RASTER_FONT` | the bundled Liberation Serif |
-| `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, which holds the font and `index_bg.wasm`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
+| `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package. If you use a custom folder, copy all the files after each upgrade. The 3D viewer needs the `fourjs.*.js` files for local rendering. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
 | `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 (the time limit of one remote image download, over all its redirects) |
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 (the size limit of the body of one remote image, in bytes) |
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` (the DOT path makes no request) |

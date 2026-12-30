@@ -2,7 +2,7 @@
 import { afterAll, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { packSourceFile, render } from "../../src/index.ts";
-import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
+import { makeScratch, makeFourJSAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { isJpeg, isWebp } from "../support/image-size.ts";
 import { LIMITS } from "../support/limits.ts";
 import { inspectPdf } from "../support/pdf-inspect.ts";
@@ -15,7 +15,7 @@ if (!haveBrowser) console.log("PLY viewer tests skipped because SCIENG_BROWSER d
 
 const scratch = makeScratch("scieng-ply-view-");
 afterAll(() => removeScratch(scratch));
-const config = { browser, assetsUrl: makeThreeAssetsFolder(scratch), allowNetwork: "none" as const, timeoutMs: LIMITS.browserRenderMs };
+const config = { browser, assetsUrl: makeFourJSAssetsFolder(scratch), allowNetwork: "none" as const, timeoutMs: LIMITS.browserRenderMs };
 const load = (name: string) => readFileSync(new URL(`../corpus/ply/${name}.ply`, import.meta.url));
 const cloud = load("points");
 

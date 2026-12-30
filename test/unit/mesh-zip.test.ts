@@ -1,44 +1,15 @@
 /**
  * The ZIP module of the mesh stage (design sections "CAD" and "USD output"): stored entries, the CRC-32, the fixed date
- * and the alignment of the data. A second ZIP reader (fflate, which three ships) opens each archive.
+ * and the alignment of the data. A second ZIP reader opens each archive.
  */
 import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-// @ts-expect-error: three ships fflate as plain JavaScript with no types.
-import { gzipSync, unzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { write3mf } from "../../src/mesh/threemf.ts";
 import { crc32, writeStoredZip } from "../../src/mesh/zip.ts";
+import { entriesOf, storedZipFiles } from "../support/stored-zip.ts";
+import { zipCrc } from "../support/zip-files.ts";
 
 const bytesOf = (text: string): Uint8Array => new TextEncoder().encode(text);
-
-/** The local headers of an archive, read from the central directory. */
-function entriesOf(bytes: Uint8Array): { name: string; local: number; data: number; extra: number; size: number; crc: number }[] {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const eocd = bytes.byteLength - 22;
-  expect(view.getUint32(eocd, true)).toBe(0x06054b50);
-  let central = view.getUint32(eocd + 16, true);
-  const out = [];
-  for (let n = 0; n < view.getUint16(eocd + 10, true); n++) {
-    expect(view.getUint32(central, true)).toBe(0x02014b50);
-    const nameLength = view.getUint16(central + 28, true);
-    const local = view.getUint32(central + 42, true);
-    expect(view.getUint32(local, true)).toBe(0x04034b50);
-    expect(view.getUint16(local + 26, true)).toBe(nameLength);
-    expect(view.getUint32(local + 14, true)).toBe(view.getUint32(central + 16, true));
-    const extra = view.getUint16(local + 28, true);
-    out.push({
-      name: new TextDecoder().decode(bytes.subarray(central + 46, central + 46 + nameLength)),
-      local,
-      data: local + 30 + nameLength + extra,
-      extra,
-      size: view.getUint32(central + 20, true),
-      crc: view.getUint32(central + 16, true),
-    });
-    central += 46 + nameLength + view.getUint16(central + 30, true);
-  }
-  expect(central).toBe(eocd);
-  return out;
-}
 
 describe("the CRC-32", () => {
   test("the values of the known texts", () => {
@@ -49,8 +20,7 @@ describe("the CRC-32", () => {
 
   test("the value agrees with a second implementation for each byte value", () => {
     const data = Uint8Array.from({ length: 1024 }, (_, n) => (n * 7 + (n >> 3)) & 0xff);
-    const gz = gzipSync(data) as Uint8Array;
-    expect(crc32(data)).toBe(new DataView(gz.buffer, gz.byteOffset, gz.byteLength).getUint32(gz.byteLength - 8, true));
+    expect(crc32(data)).toBe(zipCrc(data));
   });
 });
 
@@ -63,7 +33,7 @@ describe("a stored archive with no alignment", () => {
   const bytes = writeStoredZip(entries);
 
   test("a second reader gives the entries, in order", () => {
-    const files = unzipSync(bytes) as Record<string, Uint8Array>;
+    const files = storedZipFiles(bytes);
     expect(Object.keys(files)).toEqual(["a.txt", "dir/b.bin", "empty"]);
     for (const entry of entries) expect([...files[entry.name]!]).toEqual([...entry.data]);
   });
@@ -122,7 +92,7 @@ describe("a stored archive with the data at a multiple of 64 bytes", () => {
       const bytes = writeStoredZip(entries, 64);
       const read = entriesOf(bytes);
       expect(read.map((e) => e.data % 64)).toEqual([0, 0, 0]);
-      const files = unzipSync(bytes) as Record<string, Uint8Array>;
+      const files = storedZipFiles(bytes);
       for (const entry of entries) expect([...files[entry.name]!]).toEqual([...entry.data]);
       for (const [n, e] of read.entries()) expect([...bytes.subarray(e.data, e.data + e.size)]).toEqual([...entries[n]!.data]);
     }

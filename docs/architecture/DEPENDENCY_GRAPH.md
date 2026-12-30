@@ -786,16 +786,15 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/browser/pinned.ts` - The modules that the viewer page loads. The GLTFLoader imports the two utility modules by relative path, and
+### `src/browser/pinned.ts` - pinned module
 
 **Exports:**
-- Interfaces: `PinnedAsset`, `ThreeModule`
+- Interfaces: `PinnedAsset`, `FourJSModule`
 - Constants:
 
   ```text
   MERMAID_VERSION, MERMAID_SHA256, MERMAID_FILE, MERMAID_CDN_URL, PINNED_ASSETS, PLOTLY_VERSION,
-  PLOTLY_SHA256, PLOTLY_SRI, PLOTLY_CDN_URL, THREE_VERSION, THREE_CDN_BASE, THREE_MODULES,
-  THREE_MAIN_URL
+  PLOTLY_SHA256, PLOTLY_SRI, PLOTLY_CDN_URL, FOURJS_VERSION, FOURJS_CDN_BASE, FOURJS_MODULES
   ```
 
 
@@ -4435,7 +4434,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/backend-html.ts` - Renders a CAD document, a CAD file or a mesh file to html: one page with a Three.js viewer that embeds the glb. The page
+### `src/mesh/backend-html.ts` - Embed the GLB of a CAD document or mesh in a WebGL viewer page. The page uses the pinned fourJS Math
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4517,7 +4516,7 @@ The codebase is organized into the following modules:
 | `./backend-glb.ts` | `checkGlbLimit, readMeshes` | Import |
 | `./glb.ts` | `writeGlb` | Import |
 | `./pdf3d.ts` | `writePdf3d` | Import |
-| `./pinned-three.ts` | `pinnedThree` | Import |
+| `./pinned-fourjs.ts` | `pinnedFourJS` | Import |
 | `./read.ts` | `LinearUnit` | Import (type-only) |
 | `./u3d.ts` | `writeU3d` | Import |
 | `./usd.ts` | `USD_METERS_PER_UNIT` | Import |
@@ -4551,7 +4550,7 @@ The codebase is organized into the following modules:
 | `../browser/render.ts` | `renderHtmlPage` | Import |
 | `../worker/protocol.ts` | `BackendOutput, WorkerJob` | Import (type-only) |
 | `./backend-glb.ts` | `render, GlbDeps` | Import |
-| `./pinned-three.ts` | `pinnedThree` | Import |
+| `./pinned-fourjs.ts` | `pinnedFourJS` | Import |
 | `./viewer.ts` | `viewerPageHtml` | Import |
 
 **Exports:**
@@ -4944,7 +4943,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/pinned-three.ts` - Reads the pinned Three.js files from the assets folder and checks the SHA-256 of each. A missing file rejects with
+### `src/mesh/pinned-fourjs.ts` - Reads the pinned fourJS Math files from the assets folder and checks the SHA-256 of each. A missing file rejects with
 
 **Node.js Built-in Dependencies:**
 | Module | Import |
@@ -4954,13 +4953,13 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/pinned.ts` | `THREE_MODULES` | Import |
+| `../browser/pinned.ts` | `FOURJS_MODULES` | Import |
 | `../browser/render.ts` | `PinnedBytes` | Import (type-only) |
 | `../assets.ts` | `readAsset` | Import |
 | `../errors.ts` | `RenderError` | Import |
 
 **Exports:**
-- Functions: `pinnedThree`
+- Functions: `pinnedFourJS`
 
 ---
 
@@ -5360,7 +5359,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/mesh/viewer-script.ts` - The module script of the viewer page. The page builder replaces three markers before it writes the page:
+### `src/mesh/viewer-script.ts` - The browser module for one embedded GLB. The page builder supplies its base64 bytes
 
 **Exports:**
 - Constants: `VIEWER_SCRIPT`
@@ -5372,7 +5371,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../browser/pinned.ts` | `THREE_MAIN_URL, THREE_MODULES` | Import |
+| `../browser/pinned.ts` | `FOURJS_MODULES` | Import |
 | `../svg/safe.ts` | `escapeHtmlText` | Import |
 | `./viewer-script.ts` | `VIEWER_SCRIPT` | Import |
 
@@ -9073,14 +9072,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 1234 |
+| Total Source Files | 1235 |
 | Subsystems | 51 |
-| Total Lines of Code | 181417 |
-| Total Exports | 3590 |
+| Total Lines of Code | 181581 |
+| Total Exports | 3591 |
 | Total Re-exports | 930 |
 | Total Classes | 22 |
 | Total Interfaces | 559 |
-| Total Functions | 1355 |
+| Total Functions | 1357 |
 | Total Type Guards | 34 |
 | Total Enums | 0 |
 | Type-only Imports | 486 |
