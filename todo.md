@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Reduce the browser code for the 3D viewer and interactive plots (#362, #363).
+- five-axis (browser files). The viewer loads 95% fewer module bytes. Plotly Basic cuts the plot script size by 75%. The viewer keeps the same controls. Tests check the camera and lighting at different scales. The browser checks the integrity of each module. The viewer uses the existing GLB writer.
+
 - [x] Release 1.5.1. The [npm package](https://www.npmjs.com/package/@danielsimonjr/sciengjs/v/1.5.1) had the `latest` tag and the same checksum as the [release tarball](https://github.com/danielsimonjr/SciengJS/actions/runs/52460153995). A clean install rendered DOT and TikZ to SVG. All three WebAssembly kernels gave the same results as the JavaScript code.
 
 - [x] Release 1.5.0. The [npm package](https://www.npmjs.com/package/@danielsimonjr/sciengjs/v/1.5.0) had the `latest` tag and the same checksum as the [release tarball](https://github.com/danielsimonjr/SciengJS/actions/runs/52246861839). A clean install rendered DOT and TikZ to SVG. Both model formats kept the MDZ workbook byte for byte.
