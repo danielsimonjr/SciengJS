@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 472 |
-| Total Test Files | 502 |
+| Total Test Files | 503 |
 | Source Files with Tests | 352 |
 | Source Files without Tests | 120 |
 | Coverage (raw, direct-import) | **74.6%** |
@@ -729,6 +729,7 @@ The following 120 source files are not directly imported by any test file:
 | `scripts/release-workflow.test.mjs` | 0 files |
 | `scripts/repo-tools-pin.test.mjs` | 0 files |
 | `scripts/runtime-closure.test.mjs` | 0 files |
+| `scripts/site.test.mjs` | 0 files |
 | `scripts/sync-pins.test.mjs` | 0 files |
 | `scripts/temp-leaks.test.mjs` | 0 files |
 | `scripts/tex-gate-bundle-url.test.mjs` | 0 files |

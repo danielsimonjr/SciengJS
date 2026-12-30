@@ -6,6 +6,8 @@
 [![CI](https://github.com/danielsimonjr/sciengjs/actions/workflows/ci.yml/badge.svg)](https://github.com/danielsimonjr/sciengjs/actions/workflows/ci.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
+[Website](https://danielsimonjr.com/SciengJS/) · [API reference](https://danielsimonjr.com/SciengJS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
 SciengJS turns diagram source into images on your own machine. It sends no source to a web service. Each render runs in a worker thread with a time limit and a memory limit, so a bad input cannot hang or crash the caller.
 
 ## What this release does

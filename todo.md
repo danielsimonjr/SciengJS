@@ -1,5 +1,11 @@
 # TODO
 
+- [x] Load Plotly Basic for interactive HTML plots (#362).
+- five-axis (plots). The script is 75% smaller. The plot API stays the same. A browser test checks the markers, lines, text and shapes. The page pins the script hash. The pin check reads the version from the lockfile.
+
+- [x] Generate the project website and API reference.
+- five-axis (website). Speed: read the source graph once. Stability: compare two builds. Reliability: check both live pages. Security: give the build job read access only. Maintainability: read the example from the README.
+
 - [x] Release 1.5.1. The [npm package](https://www.npmjs.com/package/@danielsimonjr/sciengjs/v/1.5.1) had the `latest` tag and the same checksum as the [release tarball](https://github.com/danielsimonjr/SciengJS/actions/runs/52460153995). A clean install rendered DOT and TikZ to SVG. All three WebAssembly kernels gave the same results as the JavaScript code.
 
 - [x] Release 1.5.0. The [npm package](https://www.npmjs.com/package/@danielsimonjr/sciengjs/v/1.5.0) had the `latest` tag and the same checksum as the [release tarball](https://github.com/danielsimonjr/SciengJS/actions/runs/52246861839). A clean install rendered DOT and TikZ to SVG. Both model formats kept the MDZ workbook byte for byte.
