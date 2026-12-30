@@ -47,10 +47,10 @@ The Eclipse Public License 2.0 applies to Graphviz. The MIT licence applies to t
 | `wicked-good-xpath` | 1.3.0 | MIT |
 | `commander` | 14.0.3 (installed under `speech-rule-engine`) | MIT |
 | `balanced-match` | 4.0.4 | MIT |
-| `brace-expansion` | 5.0.12 | MIT |
-| `@isaacs/nonrecursive-glob-match` | 1.1.0 | BlueOak-1.0.0 |
+| `brace-expansion` | 5.1.6 | MIT |
+| `@isaacs/nonrecursive-glob-match` | 1.1.14 | BlueOak-1.0.0 |
 | `glob` | 14.0.6 | BlueOak-1.0.0 |
-| `minimatch` | 11.0.10 | BlueOak-1.0.0 |
+| `minimatch` | 11.0.31 | BlueOak-1.0.0 |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 |
 | `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 |
 | `path-scurry` | 3.0.0 | BlueOak-1.0.0 |
