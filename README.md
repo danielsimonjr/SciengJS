@@ -6,6 +6,8 @@
 [![CI](https://github.com/danielsimonjr/sciengjs/actions/workflows/ci.yml/badge.svg)](https://github.com/danielsimonjr/sciengjs/actions/workflows/ci.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
+[Website](https://danielsimonjr.com/SciengJS/) · [API reference](https://danielsimonjr.com/SciengJS/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
 SciengJS turns diagram source into images on your own machine. It sends no source to a web service. Each render runs in a worker thread with a time limit and a memory limit, so a bad input cannot hang or crash the caller.
 
 ## What this release does
@@ -2657,6 +2659,7 @@ Install Bun 1.4.4 and Node 22 or later. Then run `bun install --frozen-lockfile`
 | `bun run typecheck` | typechecks `src/` and `test/` |
 | `bun run build` | writes the ESM package into `dist/` |
 | `bun run tools:deps` | refreshes the [architecture reports](docs/README.md) with the version of repo-tools in the lockfile |
+| `bun run docs:site` | builds the [website and API reference](docs/README.md#website) in `site/` |
 | `bun run smoke` | packs the build, installs it in a new folder and runs it under Node |
 | `bun test/corpus/gallery.ts --out <folder>` | renders every corpus fixture and writes `gallery.html` to the folder. Set `SCIENG_BROWSER` and `SCIENG_TEX_BUNDLE_DIR` for the browser and TeX fixtures. Do not commit the page |
 

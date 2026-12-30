@@ -3,6 +3,7 @@
 ## Entry point `.`
 
 Import the public operations from `@danielsimonjr/sciengjs`.
+Search the [API reference](https://danielsimonjr.com/SciengJS/api/) for a symbol and follow its link to the source.
 See [the entry point](../../src/index.ts) and the `entry` list in the [export report](package-export-surfaces.json).
 
 ### `render(req, config?)`
@@ -135,5 +136,5 @@ The [dependency graph](dependency-graph.json) covers the repository. Run `bun ru
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 3589 | dependency-graph.json |
+| totalExports | 3590 | dependency-graph.json |
 | totalReExports | 930 | dependency-graph.json |

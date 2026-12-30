@@ -13,6 +13,10 @@ The engine reads three external inputs:
 
 The render returns bytes to the caller. The TeX stage can cache bundles in `cacheDir`.
 
+The [project website](../README.md#website) consists of two static pages.
+The [site generator](COMPONENTS.md#website) reads the source at build time.
+The renderer can run without access to the website.
+
 ## Architecture principles
 
 1. **Local.** No render sends a source to a web service. A network request needs `allowNetwork` in the configuration.

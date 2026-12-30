@@ -57,6 +57,8 @@ See [components](COMPONENTS.md) for module responsibilities and [data flow](DATA
 | `assets/` | The files that ship in the package: the bundled raster font, the licence texts, and the build outputs `index_bg.wasm`, `mermaid.min.js` and six `three.*.js` files. |
 | `scripts/` | `prepare-build.mjs`, which the build runs. The script writes `src/version.ts` and copies `index_bg.wasm`, `mermaid.min.js` and the Three.js files into `assets/`. `mermaid-licenses.mjs` writes `assets/licenses/mermaid-bundle.txt`. |
 | `tools/tex/` | The tools that build the TeX programs, the format and the bundles from the pinned sources. |
+| `site/` | The [website and API reference](../README.md#website). Run `bun run docs:site` to generate both pages. Git ignores the output. |
+| `test/scripts/site.test.mjs` | The test checks the example, public exports and links. It compares the pages from two builds. |
 | `test/unit/` | Unit tests of each module. |
 | `test/corpus/` | The DOT, Mermaid, TikZ and mesh corpora: each source and its expected output. |
 | `test/integration/` | The tests that need a browser or a TeX build. |
@@ -74,9 +76,9 @@ The [inventory](file-inventory.json) lists the tracked files in the census.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1230 | repo-tools map |
-| totalLinesOfCode | 181153 | repo-tools map |
-| totalExports | 3589 | repo-tools map |
+| totalSourceFiles | 1233 | repo-tools map |
+| totalLinesOfCode | 181405 | repo-tools map |
+| totalExports | 3590 | repo-tools map |
 | totalTypeOnlyImports | 486 | repo-tools map |
 | totalModules | 3 | repo-tools map |
 | entryRoots | 452 | repo-tools map |

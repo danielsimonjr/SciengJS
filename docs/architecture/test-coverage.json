@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 472,
-    "totalTestFiles": 501,
+    "totalTestFiles": 502,
     "testedCount": 352,
     "untestedCount": 120,
     "coveragePercent": "74.6",
@@ -4413,6 +4413,7 @@
     "test/scripts/release-workflow.test.mjs": [],
     "test/scripts/repo-tools-pin.test.mjs": [],
     "test/scripts/runtime-closure.test.mjs": [],
+    "test/scripts/site.test.mjs": [],
     "test/scripts/sync-pins.test.mjs": [],
     "test/scripts/temp-leaks.test.mjs": [],
     "test/scripts/tex-gate-bundle-url.test.mjs": [],

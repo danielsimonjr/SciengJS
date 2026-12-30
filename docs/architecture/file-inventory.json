@@ -1,23 +1,23 @@
 {
-  "totalFiles": 1230,
+  "totalFiles": 1233,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 453,
     "test-only": 0,
     "orphan": 20,
-    "test": 705,
-    "tool": 52,
+    "test": 706,
+    "tool": 54,
     "config": 0,
     "bench": 0,
     "example": 0
   },
   "byArea": {
     "src": 473,
-    "tools": 52,
-    "tests": 705
+    "tools": 54,
+    "tests": 706
   },
   "byPackage": {
-    "(root)": 777,
+    "(root)": 780,
     "@danielsimonjr/sciengjs": 453
   },
   "files": [
@@ -92,6 +92,13 @@
       "loc": 24
     },
     {
+      "file": "scripts/generate-site.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 69
+    },
+    {
       "file": "scripts/mermaid-licenses.mjs",
       "package": "(root)",
       "area": "tools",
@@ -118,6 +125,13 @@
       "area": "tools",
       "disposition": "tool",
       "loc": 772
+    },
+    {
+      "file": "scripts/site.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 150
     },
     {
       "file": "scripts/sync-pins.mjs",
@@ -4857,6 +4871,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 81
+    },
+    {
+      "file": "test/scripts/site.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 33
     },
     {
       "file": "test/scripts/sync-pins.test.mjs",

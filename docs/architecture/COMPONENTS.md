@@ -781,12 +781,18 @@ Purpose: the backend of `cad` to `md`. The options are `overhang` (degrees, larg
 
 Purpose: the public types. It exports `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`, `RenderRequest`, `RenderResult`, `RenderAsset`, `Capability`, `CapabilityRoute` and `RenderOptions`.
 
+## Website
+
+[`scripts/generate-site.mjs`](../../scripts/generate-site.mjs) collects the README example, package metadata and public exports.
+[`writeSite`](../../scripts/site.mjs) writes the landing page and the searchable API reference.
+See [how the generator builds the reference](DATAFLOW.md#website-build) and [how to test the pages](../README.md#website).
+
 ## Verification
 
 The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1230 | dependency-graph.json |
-| totalFunctions | 1354 | dependency-graph.json |
+| totalSourceFiles | 1233 | dependency-graph.json |
+| totalFunctions | 1355 | dependency-graph.json |
 | totalInterfaces | 559 | dependency-graph.json |

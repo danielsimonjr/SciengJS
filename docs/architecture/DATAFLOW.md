@@ -87,6 +87,16 @@ A backend throws a `RenderError` to report a code. Any other error becomes `E_IN
 
 `capabilities(config?)` loads the configuration. It lists each pair of the table. A pair is ready when the registry has its backend. A browser pair is also ready only when `browser` is set. A pair whose inputs need different stages also lists its routes, each with its own stage and readiness. The Mermaid router and the answer read one table of header words (`src/mermaid/diagrams.ts`).
 
+## Website build
+
+1. The [generator](../../scripts/generate-site.mjs) reads the install command and quick start example from the README.
+2. It runs `repo-tools map` in the repository and writes the graph and API data to a temporary folder.
+3. It reads root signatures from the API data for `src/index.ts`.
+4. For each typed subpath in `package.json`, it finds the exports of the source entry in the graph.
+5. [`writeSite`](../../scripts/site.mjs) writes `site/index.html` and `site/api/index.html`.
+
+The site build leaves the [architecture reports](../README.md#generate-and-check-the-reports) unchanged.
+
 ## Verification
 
 The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
