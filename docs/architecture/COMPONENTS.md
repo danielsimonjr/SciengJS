@@ -528,7 +528,7 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
 
 ## `src/plot/backend-html.ts`
 
-Purpose: the plot to HTML backend. It writes one standalone page. The page loads the pinned Plotly build and draws the figure. The page title is the figure title, or `plot` when the figure has no title.
+Purpose: the plot to HTML backend. The output page contains the figure data. When you open the page, the browser loads Plotly Basic from jsDelivr and checks its integrity. The page title is the figure title, or `plot` when the figure has no title.
 
 ```ts
 export async function render(request: WorkerJob["request"]): Promise<BackendOutput>;
@@ -638,7 +638,9 @@ export function mermaidPageHtml(source: string, cdnUrl: string): string;
 
 ## `src/browser/pinned.ts`
 
-Purpose: the pinned assets of the browser stage. The module holds the versions, the URLs and the SHA-256 hashes of the Mermaid, Plotly and Three.js builds. The client refuses a local copy with other bytes. The module holds the types `PinnedAsset` and `ThreeModule`.
+The module pins the versions, URLs and SHA-256 hashes for Mermaid, Plotly Basic and fourJS Math.
+The browser checks the integrity of the Plotly Basic script and each viewer module.
+The `FourJSModule` interface extends `PinnedAsset` with the module path, hash and integrity value.
 
 ## `src/browser/profile.ts`
 
@@ -666,6 +668,9 @@ export function capturePage(cdp: CdpConnection, req: HtmlPageRequest, deadline: 
 export function renderHtmlPage(req: HtmlPageRequest, deps?: Partial<RenderDeps>): Promise<HtmlPageResult>;
 ```
 
+A failed launch can throw or emit an error without a process ID.
+In both cases, the renderer closes the proxy and removes the profile without a browser process sweep.
+
 The constant `PAGE_URL` holds the address of the loaded page. The client answers that address from memory.
 
 ## `src/browser/backend-png.ts`
@@ -687,6 +692,17 @@ export async function render(request: WorkerJob["request"]): Promise<BackendOutp
 ## `src/browser/index.ts`
 
 Purpose: the public entry of the `./browser` subpath. It re-exports the class `CdpConnection`, the function `forcedBrowserFlags`, the function `startRefusingProxy`, the function `renderHtmlPage` and their types.
+
+## `src/mesh/viewer.ts`
+
+`viewerPageHtml` embeds the GLB and the WebGL 2 viewer script in the HTML page.
+The import map and preload links pin the fourJS Math modules.
+The HTML backend enables the controls. Image and 3D PDF renders hide them.
+
+## `src/mesh/pinned-fourjs.ts`
+
+`pinnedFourJS` checks each local module against its SHA-256 hash.
+The browser interceptor serves the checked bytes for the matching URL.
 
 ## `src/mesh/cad-document.ts`
 
@@ -793,6 +809,6 @@ The [dependency graph](dependency-graph.json) covers the repository. Run `bun ru
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1233 | dependency-graph.json |
-| totalFunctions | 1355 | dependency-graph.json |
+| totalSourceFiles | 1235 | dependency-graph.json |
+| totalFunctions | 1357 | dependency-graph.json |
 | totalInterfaces | 559 | dependency-graph.json |

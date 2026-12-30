@@ -3,9 +3,9 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1233,
+    "totalFiles": 1235,
     "totalModules": 3,
-    "totalExports": 3590
+    "totalExports": 3591
   },
   "modules": {
     "src": {
@@ -997,11 +997,10 @@
           "PLOTLY_SHA256",
           "PLOTLY_SRI",
           "PLOTLY_CDN_URL",
-          "THREE_VERSION",
-          "THREE_CDN_BASE",
-          "ThreeModule",
-          "THREE_MODULES",
-          "THREE_MAIN_URL"
+          "FOURJS_VERSION",
+          "FOURJS_CDN_BASE",
+          "FourJSModule",
+          "FOURJS_MODULES"
         ]
       },
       "src/browser/processes.ts": {
@@ -11736,9 +11735,9 @@
             "typeOnly": false
           },
           {
-            "file": "src/mesh/pinned-three.ts",
+            "file": "src/mesh/pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ],
             "typeOnly": false
           },
@@ -11846,9 +11845,9 @@
             "typeOnly": false
           },
           {
-            "file": "src/mesh/pinned-three.ts",
+            "file": "src/mesh/pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ],
             "typeOnly": false
           },
@@ -12986,7 +12985,7 @@
           "writePdf3d"
         ]
       },
-      "src/mesh/pinned-three.ts": {
+      "src/mesh/pinned-fourjs.ts": {
         "externalDependencies": [],
         "nodeDependencies": [
           "node:crypto"
@@ -12995,7 +12994,7 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ],
             "typeOnly": false
           },
@@ -13022,7 +13021,7 @@
           }
         ],
         "exports": [
-          "pinnedThree"
+          "pinnedFourJS"
         ]
       },
       "src/mesh/prc-bits.ts": {
@@ -14023,8 +14022,7 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "THREE_MAIN_URL",
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ],
             "typeOnly": false
           },
@@ -25149,7 +25147,7 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -25229,7 +25227,7 @@
             "imports": [
               "makeAssetsFolder",
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "realFiles",
               "removeScratch"
             ],
@@ -25352,7 +25350,7 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -25469,7 +25467,7 @@
           {
             "file": "test/support/assets-fixture.ts",
             "imports": [
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "makeScratch",
               "removeScratch"
             ],
@@ -25754,14 +25752,14 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ],
             "typeOnly": false
           },
           {
-            "file": "src/mesh/pinned-three.ts",
+            "file": "src/mesh/pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ],
             "typeOnly": false
           },
@@ -25798,7 +25796,7 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -25846,9 +25844,9 @@
             "typeOnly": false
           },
           {
-            "file": "src/mesh/pinned-three.ts",
+            "file": "src/mesh/pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ],
             "typeOnly": false
           },
@@ -25863,7 +25861,7 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -25929,7 +25927,7 @@
             "imports": [
               "makeAssetsFolder",
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "realFiles",
               "removeScratch"
             ],
@@ -26039,6 +26037,46 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "mermaidAssets"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/integration/plot-html.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:module"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/pinned.ts",
+            "imports": [
+              "PLOTLY_CDN_URL"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
             ],
             "typeOnly": false
           }
@@ -26444,7 +26482,7 @@
             "imports": [
               "makeAssetsFolder",
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "realFiles",
               "removeScratch"
             ],
@@ -31631,7 +31669,7 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ],
             "typeOnly": false
           }
@@ -31647,7 +31685,7 @@
           "MermaidAssets",
           "mermaidAssets",
           "makeAssetsFolder",
-          "makeThreeAssetsFolder",
+          "makeFourJSAssetsFolder",
           "wasmImportingMissingFunction",
           "wasmWhoseStartTraps"
         ]
@@ -32946,6 +32984,25 @@
         "exports": [
           "TEST_PROFILE_REMOVE_MS",
           "testSettings"
+        ]
+      },
+      "test/support/stored-zip.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "test/support/zip-files.ts",
+            "imports": [
+              "zipCrc"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": [
+          "entriesOf",
+          "storedZipFiles"
         ]
       },
       "test/support/stubs/stub-browser-crash.ts": {
@@ -34327,7 +34384,7 @@
               "MERMAID_VERSION",
               "PINNED_ASSETS",
               "PLOTLY_CDN_URL",
-              "THREE_MODULES",
+              "FOURJS_MODULES",
               "*"
             ],
             "typeOnly": false
@@ -34641,8 +34698,7 @@
       },
       "test/unit/cad-names.test.ts": {
         "externalDependencies": [
-          "bun:test",
-          "three/examples/jsm/libs/fflate.module.js"
+          "bun:test"
         ],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -34751,6 +34807,13 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/stored-zip.ts",
+            "imports": [
+              "storedZipFiles"
             ],
             "typeOnly": false
           }
@@ -38281,6 +38344,35 @@
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
+      "test/unit/fourjs-pinned.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:crypto",
+          "node:fs",
+          "node:path"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/pinned.ts",
+            "imports": [
+              "FOURJS_CDN_BASE",
+              "FOURJS_MODULES",
+              "FOURJS_VERSION"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/mesh/viewer-script.ts",
+            "imports": [
+              "VIEWER_SCRIPT"
             ],
             "typeOnly": false
           }
@@ -41994,8 +42086,7 @@
       },
       "test/unit/mesh-3mf.test.ts": {
         "externalDependencies": [
-          "bun:test",
-          "three/examples/jsm/libs/fflate.module.js"
+          "bun:test"
         ],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -42053,6 +42144,20 @@
             "file": "test/support/settings.ts",
             "imports": [
               "testSettings"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/stored-zip.ts",
+            "imports": [
+              "storedZipFiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/zip-files.ts",
+            "imports": [
+              "zipCrc"
             ],
             "typeOnly": false
           },
@@ -43180,7 +43285,7 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -43419,7 +43524,7 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ],
             "typeOnly": false
           },
@@ -43456,7 +43561,7 @@
             "imports": [
               "makeAssetsFolder",
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -43968,8 +44073,7 @@
       },
       "test/unit/mesh-usd.test.ts": {
         "externalDependencies": [
-          "bun:test",
-          "three/examples/jsm/libs/fflate.module.js"
+          "bun:test"
         ],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -44084,9 +44188,23 @@
             "typeOnly": false
           },
           {
+            "file": "test/support/stored-zip.ts",
+            "imports": [
+              "storedZipFiles"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "test/support/test-registry.ts",
             "imports": [
               "ISOLATED_CONFIG_DEPS"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/zip-files.ts",
+            "imports": [
+              "zipCrc"
             ],
             "typeOnly": false
           }
@@ -44144,8 +44262,7 @@
           {
             "file": "src/browser/pinned.ts",
             "imports": [
-              "THREE_MAIN_URL",
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ],
             "typeOnly": false
           },
@@ -44158,9 +44275,9 @@
             "typeOnly": false
           },
           {
-            "file": "src/mesh/pinned-three.ts",
+            "file": "src/mesh/pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ],
             "typeOnly": false
           },
@@ -44175,7 +44292,7 @@
             "file": "test/support/assets-fixture.ts",
             "imports": [
               "makeScratch",
-              "makeThreeAssetsFolder",
+              "makeFourJSAssetsFolder",
               "removeScratch"
             ],
             "typeOnly": false
@@ -44199,8 +44316,7 @@
       },
       "test/unit/mesh-zip.test.ts": {
         "externalDependencies": [
-          "bun:test",
-          "three/examples/jsm/libs/fflate.module.js"
+          "bun:test"
         ],
         "nodeDependencies": [
           "node:crypto"
@@ -44218,6 +44334,21 @@
             "imports": [
               "crc32",
               "writeStoredZip"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/stored-zip.ts",
+            "imports": [
+              "entriesOf",
+              "storedZipFiles"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/zip-files.ts",
+            "imports": [
+              "zipCrc"
             ],
             "typeOnly": false
           }
@@ -50236,35 +50367,6 @@
         "internalDependencies": [],
         "exports": []
       },
-      "test/unit/three-pinned.test.ts": {
-        "externalDependencies": [
-          "bun:test"
-        ],
-        "nodeDependencies": [
-          "node:crypto",
-          "node:fs",
-          "node:path"
-        ],
-        "internalDependencies": [
-          {
-            "file": "src/browser/pinned.ts",
-            "imports": [
-              "THREE_CDN_BASE",
-              "THREE_MODULES",
-              "THREE_VERSION"
-            ],
-            "typeOnly": false
-          },
-          {
-            "file": "test/support/limits.ts",
-            "imports": [
-              "LIMITS"
-            ],
-            "typeOnly": false
-          }
-        ],
-        "exports": []
-      },
       "test/unit/u3d-render.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -51740,11 +51842,11 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1233,
-    "totalSourceFiles": 1233,
+    "totalTypeScriptFiles": 1235,
+    "totalSourceFiles": 1235,
     "totalModules": 3,
-    "totalLinesOfCode": 181418,
-    "totalExports": 3590,
+    "totalLinesOfCode": 181624,
+    "totalExports": 3591,
     "entryRoots": 452,
     "reachableFiles": 453,
     "dormantFiles": 20,
@@ -51762,10 +51864,10 @@
     "typeOnlyFilesInCycles": 19,
     "totalClasses": 22,
     "totalInterfaces": 559,
-    "totalFunctions": 1355,
+    "totalFunctions": 1357,
     "totalTypeGuards": 34,
     "totalEnums": 0,
-    "totalConstants": 565,
+    "totalConstants": 564,
     "totalReExports": 930
   },
   "reachability": {
@@ -52035,7 +52137,7 @@
       "src/mesh/las.ts",
       "src/mesh/part-frame.ts",
       "src/mesh/pdf3d.ts",
-      "src/mesh/pinned-three.ts",
+      "src/mesh/pinned-fourjs.ts",
       "src/mesh/prc-bits.ts",
       "src/mesh/prc.ts",
       "src/mesh/read-3mf.ts",

@@ -39,7 +39,7 @@ describe("plot to html", () => {
   test("the page names the pinned Plotly URL with its SRI value", async () => {
     const html = await renderHtml(figureWith("a"));
     expect(html).toContain(`src="${PLOTLY_CDN_URL}"`);
-    expect(PLOTLY_CDN_URL).toContain(`plotly.js-dist-min@${PLOTLY_VERSION}/`);
+    expect(PLOTLY_CDN_URL).toBe(`https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@${PLOTLY_VERSION}/plotly-basic.min.js`);
     expect(html).toContain(`integrity="${PLOTLY_SRI}"`);
     expect(html).toContain('crossorigin="anonymous"');
     expect(html).toContain("Plotly.newPlot");
@@ -47,9 +47,9 @@ describe("plot to html", () => {
 
   test("the pinned Plotly version is the exact devDependency and the SRI matches the hash", () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { devDependencies: Record<string, string> };
-    expect(pkg.devDependencies["plotly.js-dist-min"]).toBe(PLOTLY_VERSION);
+    expect(pkg.devDependencies["plotly.js-basic-dist-min"]).toBe(PLOTLY_VERSION);
     expect(PLOTLY_SRI).toBe(`sha256-${Buffer.from(PLOTLY_SHA256, "hex").toString("base64")}`);
-    const file = join(ROOT, "node_modules", "plotly.js-dist-min", "plotly.min.js");
+    const file = join(ROOT, "node_modules", "plotly.js-basic-dist-min", "plotly-basic.min.js");
     expect(createHash("sha256").update(readFileSync(file)).digest("hex")).toBe(PLOTLY_SHA256);
   });
 

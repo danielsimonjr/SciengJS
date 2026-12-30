@@ -136,5 +136,5 @@ The [dependency graph](dependency-graph.json) covers the repository. Run `bun ru
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 3590 | dependency-graph.json |
+| totalExports | 3591 | dependency-graph.json |
 | totalReExports | 930 | dependency-graph.json |

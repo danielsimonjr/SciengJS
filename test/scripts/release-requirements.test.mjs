@@ -13,7 +13,9 @@ const pkg = JSON.parse(read("package.json"));
 const required = new Set(requirements.requiredFiles);
 
 const trackedAssets = execFileSync("git", ["ls-files", "assets"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
-const ignoredAssets = read(".gitignore").split("\n").map((line) => line.trim()).filter((line) => line.startsWith("assets/"));
+// Old build products can stay ignored on upgrade. Only an explicit npm exclusion retires one from the inventory.
+const ignoredAssets = read(".gitignore").split("\n").map((line) => line.trim())
+  .filter((line) => line.startsWith("assets/") && !pkg.files.includes("!" + line));
 
 function walk(folder) {
   const found = [];

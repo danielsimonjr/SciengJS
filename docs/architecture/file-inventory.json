@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1233,
+  "totalFiles": 1235,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 453,
     "test-only": 0,
     "orphan": 20,
-    "test": 706,
+    "test": 708,
     "tool": 54,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "src": 473,
     "tools": 54,
-    "tests": 706
+    "tests": 708
   },
   "byPackage": {
-    "(root)": 780,
+    "(root)": 782,
     "@danielsimonjr/sciengjs": 453
   },
   "files": [
@@ -117,7 +117,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 178
+      "loc": 170
     },
     {
       "file": "scripts/release-guard.mjs",
@@ -292,7 +292,7 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 63
+      "loc": 58
     },
     {
       "file": "src/browser/processes.ts",
@@ -1919,7 +1919,7 @@
       "loc": 90
     },
     {
-      "file": "src/mesh/pinned-three.ts",
+      "file": "src/mesh/pinned-fourjs.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
@@ -2098,14 +2098,14 @@
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 211
+      "loc": 341
     },
     {
       "file": "src/mesh/viewer.ts",
       "package": "@danielsimonjr/sciengjs",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 56
+      "loc": 47
     },
     {
       "file": "src/mesh/wall-clearance.ts",
@@ -3785,7 +3785,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 169
+      "loc": 229
     },
     {
       "file": "test/integration/molecule-viewer.test.ts",
@@ -3814,6 +3814,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 99
+    },
+    {
+      "file": "test/integration/plot-html.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
@@ -4849,7 +4856,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 125
+      "loc": 127
     },
     {
       "file": "test/scripts/release-workflow.test.mjs",
@@ -4919,7 +4926,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 826
+      "loc": 820
     },
     {
       "file": "test/support/assets-fixture.ts",
@@ -5298,6 +5305,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 31
+    },
+    {
+      "file": "test/support/stored-zip.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 44
     },
     {
       "file": "test/support/stubs/stub-browser-crash.ts",
@@ -5752,7 +5766,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 250
+      "loc": 249
     },
     {
       "file": "test/unit/cad-numeric-contract.test.ts",
@@ -6222,6 +6236,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 178
+    },
+    {
+      "file": "test/unit/fourjs-pinned.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 54
     },
     {
       "file": "test/unit/gallery-page.test.ts",
@@ -6781,7 +6802,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 200
+      "loc": 198
     },
     {
       "file": "test/unit/mesh-corpus.test.ts",
@@ -7026,14 +7047,14 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 684
+      "loc": 682
     },
     {
       "file": "test/unit/mesh-viewer-script.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 42
+      "loc": 43
     },
     {
       "file": "test/unit/mesh-viewer.test.ts",
@@ -7047,7 +7068,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 166
+      "loc": 136
     },
     {
       "file": "test/unit/model-basic.test.ts",
@@ -8021,13 +8042,6 @@
       "area": "tests",
       "disposition": "test",
       "loc": 21
-    },
-    {
-      "file": "test/unit/three-pinned.test.ts",
-      "package": "(root)",
-      "area": "tests",
-      "disposition": "test",
-      "loc": 64
     },
     {
       "file": "test/unit/u3d-render.test.ts",

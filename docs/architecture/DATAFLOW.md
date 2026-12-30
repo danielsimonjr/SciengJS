@@ -68,16 +68,17 @@ The math stage and the mesh drawing do not call `sanitizeSvg`.
 2. `renderHtmlPage` in `src/browser/render.ts` starts a refusing proxy on a loopback port. The proxy answers 403 to each request and records the host.
 3. `renderHtmlPage` makes a new profile folder with the prefix `sciengjs-browser-` and starts the browser with the flags of `src/browser/flags.ts`. The flags send all traffic to the proxy and turn off sync, updates and pings. The flags never include `--no-sandbox`.
 4. It waits for the `DevToolsActivePort` file, then connects the client of `src/browser/cdp.ts`. The page work gets 0.8 of the time limit. The cleanup gets the rest.
-5. The interceptor answers the request for the page itself and the requests for the pinned assets. The page is `http://sciengjs-page.invalid/`. A pinned asset is the Mermaid build or a Three.js module file. The engine reads each pinned asset from the assets folder and checks its sha256 before the interceptor serves it. The interceptor fails every other request and records its URL as a warning.
+5. The interceptor answers the request for the page itself and the requests for the pinned assets. The page is `http://sciengjs-page.invalid/`. A pinned asset is the Mermaid build or a fourJS Math module. The engine reads each pinned asset from the assets folder and checks its sha256 before the interceptor serves it. The interceptor fails every other request and records its URL as a warning.
 6. The capture depends on the format. A png is a screenshot of the page, or of the first element that matches the option `selector`. A pdf is the printed page. The page size is fitted to the drawing.
-7. A `finally` block closes the browser over DevTools, ends its process tree, closes the proxy and removes the profile folder.
+7. After success or failure, the renderer closes the DevTools connection and stops the browser process tree if the browser started. The renderer then closes the proxy and removes the profile. A launch error without a process ID needs no process sweep.
 
 ## A mesh render
 
 1. A `step`, `iges` or `brep` source is bytes. `src/mesh/read.ts` reads it through occt-import-js into triangles. A reader failure or a file with no triangles rejects with `E_INPUT`.
 2. A `cad` source is a JSON document. `parseCadDocument` checks it. A document over `maxCadNodes` nodes or over `maxCadFacets` estimated facets rejects with `E_LIMIT`. `src/mesh/cad-build.ts` builds the solid through manifold-3d.
 3. The backend checks that the size of the output stays within `maxMemoryMb` before the writer starts.
-4. The writers make glTF binary, STL, 3MF and DXF. The html backend embeds the glb in a Three.js viewer page. The png and pdf backends print that page, or the drawing of a CAD document, through the browser stage.
+4. The writers produce formats such as GLB, STL, 3MF and DXF. The HTML backend embeds the GLB in a WebGL 2 viewer. The viewer uses fourJS Math for the camera and model transforms.
+5. The browser captures the viewer without controls for PNG, WebP and JPEG output. The 3D PDF backend embeds a poster from the same viewer and a U3D or PRC model.
 
 ## Errors
 

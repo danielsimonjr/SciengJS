@@ -3,7 +3,8 @@ import { describe, expect, test } from "bun:test";
 import { VIEWER_SCRIPT } from "../../src/mesh/viewer-script.ts";
 import { viewerPageHtml } from "../../src/mesh/viewer.ts";
 
-const MARKERS = ["@@ORBIT@@", "@@GLTF@@", "@@GLB@@", "@@CONTROLS@@"];
+const MODULES = ["fourjs/box3.js", "fourjs/matrix4.js", "fourjs/spherical.js", "fourjs/vector3.js"];
+const MARKERS = ["@@GLB@@", "@@CONTROLS@@"];
 
 describe("VIEWER_SCRIPT", () => {
   test("each marker is in the script one time", () => {
@@ -13,9 +14,9 @@ describe("VIEWER_SCRIPT", () => {
     expect([...(VIEWER_SCRIPT.match(/@@[A-Z]+@@/g) ?? [])].sort()).toEqual([...MARKERS].sort());
   });
 
-  test("the script names no address: each import is the name three or a marker", () => {
+  test("the script names no address: each import is a pinned fourJS module", () => {
     const imports = [...VIEWER_SCRIPT.matchAll(/\bfrom\s+"([^"]+)"/g)].map((m) => m[1]);
-    expect(imports.sort()).toEqual(["@@GLTF@@", "@@ORBIT@@", "three"]);
+    expect(imports.sort()).toEqual(MODULES);
     expect(VIEWER_SCRIPT).not.toMatch(/https?:|\/\/[a-z]/i);
     expect(VIEWER_SCRIPT).not.toMatch(/\bfetch\(|XMLHttpRequest|WebSocket|\bimport\(/);
   });
@@ -26,9 +27,9 @@ describe("VIEWER_SCRIPT", () => {
   });
 
   test("the script is a module that parses, after the page builder fills the markers", () => {
-    const filled = VIEWER_SCRIPT.replace("@@ORBIT@@", "./o.js").replace("@@GLTF@@", "./g.js").replace("@@GLB@@", "AAAA").replace("@@CONTROLS@@", "true");
+    const filled = VIEWER_SCRIPT.replace("@@GLB@@", "AAAA").replace("@@CONTROLS@@", "true");
     const out = new Bun.Transpiler({ loader: "js" }).scan(filled);
-    expect(out.imports.map((i) => i.path).sort()).toEqual(["./g.js", "./o.js", "three"]);
+    expect(out.imports.map((i) => i.path).sort()).toEqual(MODULES);
   });
 
   test("the page builder leaves no marker in the page", () => {

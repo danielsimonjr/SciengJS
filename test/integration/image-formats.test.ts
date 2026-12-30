@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { render, renderAll } from "../../src/index.ts";
 import type { InputType, RenderRequest } from "../../src/types.ts";
-import { makeAssetsFolder, makeScratch, makeThreeAssetsFolder, realFiles, removeScratch } from "../support/assets-fixture.ts";
+import { makeAssetsFolder, makeScratch, makeFourJSAssetsFolder, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { isJpeg, isWebp, jpegSize, pngSize, webpSize, type PixelSize } from "../support/image-size.ts";
 import { LIMITS } from "../support/limits.ts";
 import { binaryStl, boxGlb, boxTriangles } from "../support/mesh-files.ts";
@@ -23,10 +23,10 @@ if (!haveBrowser) {
 }
 
 // The build fills assets/, and the tests can run before the build. So the tests make one assets folder from the
-// installed packages: the font and the WASM of the raster stage, the pinned Three.js files and the Mermaid file.
+// installed packages: the font and the WASM of the raster stage, the pinned fourJS Math files and the Mermaid file.
 const SCRATCH = makeScratch("sciengjs-image-formats-");
 const ASSETS = makeAssetsFolder(SCRATCH, "assets", realFiles());
-makeThreeAssetsFolder(SCRATCH, "assets");
+makeFourJSAssetsFolder(SCRATCH, "assets");
 copyFileSync(createRequire(import.meta.url).resolve("mermaid/dist/mermaid.min.js"), join(fileURLToPath(ASSETS), "mermaid.min.js"));
 afterAll(() => removeScratch(SCRATCH));
 

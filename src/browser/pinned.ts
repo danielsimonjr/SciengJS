@@ -19,45 +19,40 @@ export const PINNED_ASSETS: readonly PinnedAsset[] = [
   { url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: "application/javascript" },
 ];
 
-/** The pinned Plotly version. It equals the exact devDependency plotly.js-dist-min of the repository. */
+/** The pinned Plotly Basic version. It equals the exact devDependency plotly.js-basic-dist-min of the repository. */
 export const PLOTLY_VERSION = "4.3.1";
-/** The SHA-256 of the pinned Plotly build, in hex. */
-export const PLOTLY_SHA256 = "367a0bf2901fce0962aa5eb7b2313b80b09e07fb14a2b19703218717bb21db4f";
-/** The Subresource Integrity value of the pinned Plotly build. The browser refuses other bytes. */
-export const PLOTLY_SRI = "sha256-NnoL8pAfzgliql63sjE7gLCeB/sUorGXAyGHF7sh208=";
-/** The address that a plot page names for the pinned Plotly build. */
-export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${PLOTLY_VERSION}/plotly.min.js`;
+/** The SHA-256 of the pinned Plotly Basic build, in hex. */
+export const PLOTLY_SHA256 = "ca71d82704e1e7fbc7cd0b8813845b048bbb0f56e4dae66188d2be2dc3f1f9aa";
+/** The Subresource Integrity value of the pinned Plotly Basic build. The browser refuses other bytes. */
+export const PLOTLY_SRI = "sha256-ynHYJwTh5/vHzQuIE4RbBIu7D1bk2uZhiNK+LcPx+ao=";
+/** The address that a plot page names for the pinned Plotly Basic build. */
+export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@${PLOTLY_VERSION}/plotly-basic.min.js`;
 
-/** The pinned Three.js version. It equals the exact devDependency three of the repository. */
-export const THREE_VERSION = "0.187.0";
-/** The CDN folder of the pinned Three.js package. Every module URL starts with it. */
-export const THREE_CDN_BASE = `https://cdn.jsdelivr.net/npm/three@${THREE_VERSION}/`;
+/** The version of the standalone fourJS Math package in the lockfile. */
+export const FOURJS_VERSION = "0.3.1";
+/** Each module URL starts with the exact package version. */
+export const FOURJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/@danielsimonjr/fourjs-math@${FOURJS_VERSION}/`;
 
-/** One pinned Three.js module: its URL, its file in the assets folder, its MIME type and its hashes. */
-export interface ThreeModule {
-  /** The path inside the package, for example build/three.module.js. */
+/** The local and browser integrity checks of one viewer module. */
+export interface FourJSModule extends PinnedAsset {
   path: string;
-  url: string;
-  file: string;
-  mime: string;
-  /** The SHA-256 in hex. The client refuses a local copy with other bytes. */
   sha256: string;
-  /** The Subresource Integrity value. The browser refuses other bytes. */
   sri: string;
 }
 
-/**
- * The modules that the viewer page loads. The GLTFLoader imports the two utility modules by relative path, and
- * three.module.js imports three.core.js by relative path, so six files are pinned.
- */
-export const THREE_MODULES: readonly ThreeModule[] = [
-  { path: "build/three.module.js", url: `${THREE_CDN_BASE}build/three.module.js`, file: "three.module.js", mime: "text/javascript", sha256: "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341", sri: "sha256-EE9WFFiZciCUVWSQ14eq4GF8wvwzgvMd8C1yTqGu40E=" },
-  { path: "build/three.core.js", url: `${THREE_CDN_BASE}build/three.core.js`, file: "three.core.js", mime: "text/javascript", sha256: "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578", sri: "sha256-YT43D3Zjj974OSZkK/JW3JYVaEki3hzh9jqFg+XXhXg=" },
-  { path: "examples/jsm/controls/OrbitControls.js", url: `${THREE_CDN_BASE}examples/jsm/controls/OrbitControls.js`, file: "three.OrbitControls.js", mime: "text/javascript", sha256: "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c", sri: "sha256-5/yi/p52cKgor5soCEZppZCURbfzbx8mzum/jylhwyw=" },
-  { path: "examples/jsm/loaders/GLTFLoader.js", url: `${THREE_CDN_BASE}examples/jsm/loaders/GLTFLoader.js`, file: "three.GLTFLoader.js", mime: "text/javascript", sha256: "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1", sri: "sha256-UyrHJuEgA5rLzWz1QyjFesv3tDgXavqmlRJXEm0Rv/E=" },
-  { path: "examples/jsm/utils/BufferGeometryUtils.js", url: `${THREE_CDN_BASE}examples/jsm/utils/BufferGeometryUtils.js`, file: "three.BufferGeometryUtils.js", mime: "text/javascript", sha256: "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7", sri: "sha256-e9oqi6g2srz2fLk41Lnhu10bG8YWgXED7YWMC1gpbOc=" },
-  { path: "examples/jsm/utils/SkeletonUtils.js", url: `${THREE_CDN_BASE}examples/jsm/utils/SkeletonUtils.js`, file: "three.SkeletonUtils.js", mime: "text/javascript", sha256: "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f", sri: "sha256-sWMqcDIGw9gw3p/L5RVpZ3DQS3GhXua1CvptLDKYyG8=" },
-];
-
-/** The URL of the three module. The import map of the viewer page maps the bare name three to it. */
-export const THREE_MAIN_URL = THREE_MODULES[0]!.url;
+/** The four viewer imports and all their relative imports. Run pins:sync after a version change. */
+export const FOURJS_MODULES: readonly FourJSModule[] = [
+  { path: "dist/box3.js", sha256: "83ec8160cdbca4ae1a1c35910e43cec809ac98975b49a43da99d49464f6c32c5", sri: "sha256-g+yBYM28pK4aHDWRDkPOyAmsmJdbSaQ9qZ1JRk9sMsU=" },
+  { path: "dist/matrix4.js", sha256: "9c109f4cd602a6c465be7e0947726f8f8f0e4bd7f657157193cc4f467b5c628c", sri: "sha256-nBCfTNYCpsRlvn4JR3Jvj48OS9f2VxVxk8xPRntcYow=" },
+  { path: "dist/spherical.js", sha256: "3bd63980d197ed6756cb20ca70d6498803d57e9645d868a233f828cdfccd4c02", sri: "sha256-O9Y5gNGX7WdWyyDKcNZJiAPVfpZF2GiiM/gozfzNTAI=" },
+  { path: "dist/vector3.js", sha256: "99986c71379ffb5b46d80652bbc88d0c532ba5e08823ec25d9d9e895fc2f45a1", sri: "sha256-mZhscTef+1tG2AZSu8iNDFMrpeCII+wl2dnolfwvRaE=" },
+  { path: "dist/vector-angle.js", sha256: "d5ac9958d31398b4e732fffe380edb30eef26d75bc19700fcb72ff4989dc8279", sri: "sha256-1ayZWNMTmLTnMv/+OA7bMO7ybXW8GXAPy3L/SYncgnk=" },
+  { path: "dist/alloc-counter.js", sha256: "77a0b1da2d634eedc65f8118e0875a9f45cda3dd52ee3570af871760b3351574", sri: "sha256-d6Cx2i1jTu3GX4EY4Idan0XNo91S7jVwr4cXYLM1FXQ=" },
+  { path: "dist/project-point.js", sha256: "6fa7ef221dc6bfb4030b0a633711c7b45fba7d9ed737dd4aed0fb0f8df828ce1", sri: "sha256-b6fvIh3Gv7QDCwpjNxHHtF+6fZ7XN91K7Q+w+N+CjOE=" },
+  { path: "dist/quaternion.js", sha256: "04ed64273aa083f35a4d4e99658db50ee2bba7dc3374a9a1d886cbfba9d3c665", sri: "sha256-BO1kJzqgg/NaTU6ZZY21DuK7p9wzdKmh2IbL+6nTxmU=" },
+].map((pin) => ({
+  ...pin,
+  url: FOURJS_CDN_BASE + pin.path,
+  file: pin.path.replace("dist/", "fourjs."),
+  mime: "text/javascript",
+}));

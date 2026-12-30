@@ -60,8 +60,8 @@
       "id": "t4-8",
       "file": "src/mesh/viewer-script.ts",
       "test": "test/unit/mesh-viewer-script.test.ts",
-      "original": "@@ORBIT@@",
-      "replacement": "@@ORBIT@@/extra",
+      "original": "fourjs/spherical.js",
+      "replacement": "fourjs/spherical.js/extra",
       "equivalent": null
     },
     {

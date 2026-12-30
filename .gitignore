@@ -9,12 +9,16 @@ coverage/
 assets/index_bg.wasm
 assets/scieng-kernels.wasm
 assets/mermaid.min.js
-assets/three.module.js
-assets/three.core.js
-assets/three.OrbitControls.js
-assets/three.GLTFLoader.js
-assets/three.BufferGeometryUtils.js
-assets/three.SkeletonUtils.js
+assets/fourjs.alloc-counter.js
+assets/fourjs.box3.js
+assets/fourjs.matrix4.js
+assets/fourjs.project-point.js
+assets/fourjs.quaternion.js
+assets/fourjs.spherical.js
+assets/fourjs.vector-angle.js
+assets/fourjs.vector3.js
+# Ignore generated modules from older builds.
+assets/three.*.js
 
 # The large STEP sample. CI downloads it; see test/corpus/mesh/large.json.
 test/corpus-large/

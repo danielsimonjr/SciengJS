@@ -15,13 +15,13 @@
         "parse5": "8.1.1",
       },
       "devDependencies": {
+        "@danielsimonjr/fourjs-math": "0.3.1",
         "@danielsimonjr/repo-tools": "2.15.0",
         "@types/bun": "^1.4.4",
         "@types/node": "^26",
         "assemblyscript": "^0.28.21",
         "mermaid": "11.17.2",
-        "plotly.js-dist-min": "4.3.1",
-        "three": "0.187.0",
+        "plotly.js-basic-dist-min": "4.3.1",
         "typescript": "^7.0.2",
       },
     },
@@ -32,6 +32,8 @@
     "@braintree/sanitize-url": ["@braintree/sanitize-url@7.1.2", "", {}, "sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA=="],
 
     "@chevrotain/types": ["@chevrotain/types@11.1.2", "", {}, "sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw=="],
+
+    "@danielsimonjr/fourjs-math": ["@danielsimonjr/fourjs-math@0.3.1", "", {}, "sha512-ZWqwkK8Je91x2LRUP6JLTjpEyuP/xbevBV92ezAlGRspCqILsqPMpuPpEOaEeu6Gr246k2X6ctxHk3QsZUA7og=="],
 
     "@danielsimonjr/repo-tools": ["@danielsimonjr/repo-tools@2.15.0", "", { "bin": { "repo-tools": "dist/cli.js" } }, "sha512-JhIg4DcIxEyets8Irt1/r1/+GfFXOXh5kuVkTh4t3ii5rPDzE+TAVWJLhq02sAPk0nyrNvDvGlu/Zyu2b/OtAQ=="],
 
@@ -315,7 +317,7 @@
 
     "path-scurry": ["path-scurry@3.0.0", "", { "dependencies": { "lru-cache": "^11.0.0", "minipass": "^7.1.2" } }, "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg=="],
 
-    "plotly.js-dist-min": ["plotly.js-dist-min@4.3.1", "", {}, "sha512-l+I30mRR6RGc531WCrXHl2E8K17lVvsWBQFkYzz870FudpGLY3g3W/fgU97fP1Pt2fZXAV90miV56AvMufA9Eg=="],
+    "plotly.js-basic-dist-min": ["plotly.js-basic-dist-min@4.3.1", "", {}, "sha512-rx5OERWtxiA9ugbSOzzwU6owPdTVQvFx9weAMFaFhg1JuxIJ5xDR/Hm6w3SCTUbi4J/deiM1mCV7ReZUct5zkw=="],
 
     "points-on-curve": ["points-on-curve@0.2.0", "", {}, "sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A=="],
 
@@ -336,8 +338,6 @@
     "strictdom": ["strictdom@1.0.1", "", {}, "sha512-cEmp9QeXXRmjj/rVp9oyiqcvyocWab/HaoN4+bwFeZ7QzykJD6L3yD4v12K1x0tHpqRqVpJevN3gW7kyM39Bqg=="],
 
     "stylis": ["stylis@4.4.0", "", {}, "sha512-5Z9ZpRzfuH6l/UAvCPAPUo3665Nk2wLaZU3x+TLHKVzIz33+sbJqbtrYoC3KD4/uVOr2Zp+L0LySezP9OHV9yA=="],
-
-    "three": ["three@0.187.0", "", {}, "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA=="],
 
     "tinyexec": ["tinyexec@1.3.1", "", {}, "sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA=="],
 

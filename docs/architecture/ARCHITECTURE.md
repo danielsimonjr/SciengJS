@@ -19,7 +19,7 @@ The renderer can run without access to the website.
 
 ## Architecture principles
 
-1. **Local.** No render sends a source to a web service. A network request needs `allowNetwork` in the configuration.
+1. **Local.** No render sends a source to a web service. The renderer needs `allowNetwork` for network requests. When you open saved HTML, the browser can request Plotly Basic or fourJS Math from jsDelivr.
 2. **Few dependencies.** The engine writes its own parsers, layouts and clients. It borrows an engine only when that engine is a large body of work.
 3. **One input, one output.** A backend is a pure function of its source and options.
 4. **Configurable.** A path, a URL, a limit and a timeout come from the configuration. Each default is set in one place: `src/config.ts`.
@@ -32,8 +32,9 @@ The renderer can run without access to the website.
 
 The [dispatcher](../../src/core.ts) subtracts the time spent on preparation from the request timeout.
 A backend with a preload or bundle service uses a separate worker.
-Model inputs and outputs also bypass the pool.
-The [pool](../../src/worker/pool.ts) checks the backend group, module URL and browser option before reuse.
+Model inputs and the `scng` and `model` output formats also bypass the pool.
+The [pool](../../src/worker/pool.ts) accepts only listed backends with module URLs under the package root.
+The option `browser: true` prevents reuse.
 It matches idle workers by group, heap limit and asset URL.
 A timeout or backend error discards the worker.
 
@@ -56,9 +57,15 @@ The [diagram tables](../../src/mermaid/diagrams.ts) separate native and browser 
 For example, `stateDiagram-v2` uses the native layout, while `stateDiagram` uses the browser.
 The capability response reports readiness by route.
 
-### Browser closing is by protocol
+### Browser cleanup
 
-Chrome can relaunch itself when the session is elevated. The process that the checker starts is not the browser. The page checker therefore asks the browser to close over the DevTools protocol. It then waits until the DevTools port stops answering. A hard kill is not used. A hard kill orphans the browser helper processes and holds the profile folder.
+The [renderer](../../src/browser/render.ts) closes the DevTools connection and stops the browser process tree.
+On Windows, the tree operation needs the parent process ID before the browser exits.
+A failed launch without a process ID needs no process sweep.
+The renderer still closes the proxy and removes the profile.
+
+The [test page checker](../../test/support/page-checker.ts) uses the DevTools `Browser.close` command.
+The command reaches the browser even when Chrome starts a second process.
 
 ## Quality attributes
 

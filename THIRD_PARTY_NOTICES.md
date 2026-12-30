@@ -16,14 +16,14 @@ Version: each row gives the version that the engine pins.
 | tex | TeX packages (bundles) | LPPL, public domain, OFL or GFL. Each package keeps its own licence (see "TeX toolchain and packages") | downloaded in the bundles |
 | mesh | `occt-import-js` 0.0.23 (OpenCascade compiled to WASM) | LGPL-2.1 | a dependency |
 | mesh | `manifold-3d` 4.0.0 (Manifold compiled to WASM) | Apache-2.0 | a dependency |
-| mesh (viewer page) | `three` 0.187.0 (six pinned module files, copied into the assets folder at build) | MIT | a devDependency. The browser stage serves the copies to pages |
+| mesh (viewer page) | `@danielsimonjr/fourjs-math` 0.3.1 (eight pinned module files, copied into the assets folder at build) | MIT | a devDependency. The browser stage serves the copies to pages |
 | browser | `mermaid` 11.17.2 (the pinned build `dist/mermaid.min.js`, copied into the assets folder at build) | MIT | a devDependency. The browser stage serves the copy to pages |
 | raster | `@resvg/resvg-wasm` 2.6.2 | MPL-2.0 | a dependency |
 | raster | Liberation Serif Regular 2.1.5 (font, in `assets/fonts/`) | SIL Open Font License 1.1 | bundled |
 | html | `parse5` 8.1.1 (HTML parser of the html stage) | MIT | a dependency |
 | html | `entities` 9.0.0 (a dependency of `parse5`) | BSD-2-Clause | a dependency |
 | chem | `openchemlib` 9.26.0 (OpenChemLib compiled to JavaScript) | BSD-3-Clause | a dependency |
-| plot (html output) | `plotly.js-dist-min` 4.3.1 (the pinned Plotly build, loaded by the html page from a CDN with a subresource integrity hash) | MIT | a devDependency. The package does not ship the build. The html page loads it from the CDN |
+| plot (html output) | `plotly.js-basic-dist-min` 4.3.1 (the pinned Plotly Basic build, loaded by the html page from a CDN with a subresource integrity hash) | MIT | a devDependency. The package does not ship the build. The html page loads it from the CDN |
 | browser | Chromium or Google Chrome | Installed by the user. The engine does not ship it | not a package dependency |
 
 ## Notices
@@ -61,7 +61,7 @@ The Apache License 2.0 applies to the MathJax packages. The BlueOak Model Licens
 
 ### Plotly (MIT)
 
-The MIT licence applies to `plotly.js-dist-min` 4.3.1. The package is a devDependency. The engine does not bundle the build into the package and does not copy it into the assets folder. The html output of the `plot` stage is a page. The page loads the pinned build from the CDN URL in the engine, with a subresource integrity hash. The page makes that request when a reader opens it. The licence text is in the installed package at `node_modules/plotly.js-dist-min/LICENSE`.
+The MIT licence applies to `plotly.js-basic-dist-min` 4.3.1. The package is a devDependency. The engine does not bundle the build into the package and does not copy it into the assets folder. The html output of the `plot` stage is a page. The page loads the pinned build from the CDN URL in the engine, with a subresource integrity hash. The page makes that request when a reader opens it. The licence text is in the installed package at `node_modules/plotly.js-basic-dist-min/LICENSE`.
 
 ### Mermaid (MIT)
 
@@ -82,9 +82,9 @@ The file mermaid.min.js also holds the code of the runtime dependencies of `merm
 
 The file `assets/licenses/mermaid-bundle.txt` holds the licence text of each of the 79 packages, with its name and version. The script `scripts/mermaid-licenses.mjs` writes that file from the installed `mermaid` package. Run the script again after a change of the pinned Mermaid version. The versions in that file are the versions of the installed packages. They can differ from the versions that the build embeds.
 
-### Three.js (MIT)
+### fourJS Math (MIT)
 
-The MIT licence applies to `three` 0.187.0. The package is a devDependency. The build copies six files of the package into the assets folder: three.module.js, three.core.js, three.OrbitControls.js, three.GLTFLoader.js, three.BufferGeometryUtils.js and three.SkeletonUtils.js. Those copies are generated at build time and are not committed. The html output of the mesh stage is a page. The page loads the six pinned files from the CDN URLs in the engine, with a subresource integrity hash for each file. The browser stage fulfils the same URLs from the copies in the assets folder, so a png render makes no network request. The licence text is in `assets/licenses/MIT-three.txt`.
+The mesh viewer uses `@danielsimonjr/fourjs-math` 0.3.1 for its camera, bounds and controls. The build copies the eight required modules into the assets folder. The HTML page pins each module URL and its integrity hash. For image output and PDF posters, the browser stage serves those URLs from the local copies. The licence text is in `assets/licenses/MIT-fourjs.txt`.
 
 ### OpenCascade (LGPL-2.1)
 

@@ -3,8 +3,8 @@ import { render as renderGlb, type GlbDeps } from "./backend-glb.ts";
 import { viewerPageHtml } from "./viewer.ts";
 
 /**
- * Renders a CAD document, a CAD file or a mesh file to html: one page with a Three.js viewer that embeds the glb. The page names the
- * pinned Three.js URLs. The options are the options of the glb render. The worker calls this function.
+ * Embed the GLB of a CAD document or mesh in a WebGL viewer page. The page uses the pinned fourJS Math
+ * modules. The worker passes the same options as for GLB output.
  */
 export async function render(request: WorkerJob["request"], deps: Partial<GlbDeps> = {}): Promise<BackendOutput> {
   const glb = await renderGlb(request, deps);

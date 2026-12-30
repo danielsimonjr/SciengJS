@@ -2038,7 +2038,7 @@
         ]
       },
       "src/browser/pinned.ts": {
-        "description": "The modules that the viewer page loads. The GLTFLoader imports the two utility modules by relative path, and",
+        "description": "pinned module",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -2053,14 +2053,13 @@
           "PLOTLY_SHA256",
           "PLOTLY_SRI",
           "PLOTLY_CDN_URL",
-          "THREE_VERSION",
-          "THREE_CDN_BASE",
-          "THREE_MODULES",
-          "THREE_MAIN_URL"
+          "FOURJS_VERSION",
+          "FOURJS_CDN_BASE",
+          "FOURJS_MODULES"
         ],
         "interfaces": [
           "PinnedAsset",
-          "ThreeModule"
+          "FourJSModule"
         ],
         "constants": [
           "MERMAID_VERSION",
@@ -2072,10 +2071,9 @@
           "PLOTLY_SHA256",
           "PLOTLY_SRI",
           "PLOTLY_CDN_URL",
-          "THREE_VERSION",
-          "THREE_CDN_BASE",
-          "THREE_MODULES",
-          "THREE_MAIN_URL"
+          "FOURJS_VERSION",
+          "FOURJS_CDN_BASE",
+          "FOURJS_MODULES"
         ]
       },
       "src/browser/processes.ts": {
@@ -14023,7 +14021,7 @@
         ]
       },
       "src/mesh/backend-html.ts": {
-        "description": "Renders a CAD document, a CAD file or a mesh file to html: one page with a Three.js viewer that embeds the glb. The page",
+        "description": "Embed the GLB of a CAD document or mesh in a WebGL viewer page. The page uses the pinned fourJS Math",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
@@ -14306,9 +14304,9 @@
             ]
           },
           {
-            "file": "./pinned-three.ts",
+            "file": "./pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ]
           },
           {
@@ -14418,9 +14416,9 @@
             ]
           },
           {
-            "file": "./pinned-three.ts",
+            "file": "./pinned-fourjs.ts",
             "imports": [
-              "pinnedThree"
+              "pinnedFourJS"
             ]
           },
           {
@@ -15784,8 +15782,8 @@
           "writePdf3d"
         ]
       },
-      "src/mesh/pinned-three.ts": {
-        "description": "Reads the pinned Three.js files from the assets folder and checks the SHA-256 of each. A missing file rejects with",
+      "src/mesh/pinned-fourjs.ts": {
+        "description": "Reads the pinned fourJS Math files from the assets folder and checks the SHA-256 of each. A missing file rejects with",
         "externalDependencies": [],
         "nodeDependencies": [
           {
@@ -15799,7 +15797,7 @@
           {
             "file": "../browser/pinned.ts",
             "imports": [
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ]
           },
           {
@@ -15824,10 +15822,10 @@
         ],
         "workspaceDependencies": [],
         "exports": [
-          "pinnedThree"
+          "pinnedFourJS"
         ],
         "functions": [
-          "pinnedThree"
+          "pinnedFourJS"
         ]
       },
       "src/mesh/prc-bits.ts": {
@@ -16964,7 +16962,7 @@
         ]
       },
       "src/mesh/viewer-script.ts": {
-        "description": "The module script of the viewer page. The page builder replaces three markers before it writes the page:",
+        "description": "The browser module for one embedded GLB. The page builder supplies its base64 bytes",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],
@@ -16984,8 +16982,7 @@
           {
             "file": "../browser/pinned.ts",
             "imports": [
-              "THREE_MAIN_URL",
-              "THREE_MODULES"
+              "FOURJS_MODULES"
             ]
           },
           {
@@ -26876,7 +26873,7 @@
         "src/mesh/occt-import-js.d.ts",
         "src/mesh/part-frame.ts",
         "src/mesh/pdf3d.ts",
-        "src/mesh/pinned-three.ts",
+        "src/mesh/pinned-fourjs.ts",
         "src/mesh/prc-bits.ts",
         "src/mesh/prc.ts",
         "src/mesh/read-3mf.ts",
