@@ -5,13 +5,13 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "../../src/index.ts";
 import { renderHtmlPage } from "../../src/browser/render.ts";
-import { THREE_MODULES } from "../../src/browser/pinned.ts";
-import { pinnedThree } from "../../src/mesh/pinned-three.ts";
+import { FOURJS_MODULES } from "../../src/browser/pinned.ts";
+import { pinnedFourJS } from "../../src/mesh/pinned-fourjs.ts";
 import { readCad, writeGlb } from "../../src/mesh/index.ts";
 import { viewerPageHtml } from "../../src/mesh/viewer.ts";
 import { checkPage } from "../support/page-checker.ts";
 import { decodePng } from "../support/png-decode.ts";
-import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
+import { makeScratch, makeFourJSAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { readGlb } from "../support/glb-reader.ts";
 import { TEST_PROFILE_REMOVE_MS } from "../support/settings.ts";
 import { LIMITS } from "../support/limits.ts";
@@ -20,7 +20,7 @@ const browserPath = process.env.SCIENG_BROWSER ?? "";
 const haveBrowser = browserPath !== "" && existsSync(browserPath);
 // The build fills assets/, and the tests can run before the build. So the tests copy the pinned files from the installed package.
 const SCRATCH = makeScratch("sciengjs-viewer-");
-const ASSETS = makeThreeAssetsFolder(SCRATCH);
+const ASSETS = makeFourJSAssetsFolder(SCRATCH);
 afterAll(() => removeScratch(SCRATCH));
 const CORPUS = fileURLToPath(new URL("../corpus/mesh/", import.meta.url));
 const STEP = new Uint8Array(readFileSync(CORPUS + "red_cube_blue_cylinder.step"));
@@ -54,9 +54,9 @@ function distinctColours(rgba: Uint8Array): number {
   return seen.size;
 }
 
-/** Draws the viewer page of the STEP sample after a script ran inside the module, where render and the viewer API are in scope. */
-async function drawWith(action: string): Promise<{ rgba: Uint8Array; blocked: string[] }> {
-  const glb = writeGlb(await readCad("step", STEP, "millimeter"));
+/** Draw the supplied GLB or the STEP sample after a script runs in the viewer module. */
+async function drawWith(action: string, model?: Uint8Array): Promise<{ rgba: Uint8Array; blocked: string[] }> {
+  const glb = model ?? writeGlb(await readCad("step", STEP, "millimeter"));
   const html = viewerPageHtml(glb, { controls: false }).replace(
     'window.__sciengDone = { ok: true, svg: "" };',
     `${action}; render(); window.__sciengDone = { ok: true, svg: "" };`,
@@ -69,7 +69,7 @@ async function drawWith(action: string): Promise<{ rgba: Uint8Array; blocked: st
     scale: 1,
     browser: browserPath,
     timeoutMs: 60000, profileRemoveMs: TEST_PROFILE_REMOVE_MS,
-    pinned: pinnedThree(ASSETS),
+    pinned: pinnedFourJS(ASSETS),
     awaitReady: true,
   });
   return { rgba: decodePng(out.bytes).rgba, blocked: out.blocked };
@@ -133,6 +133,46 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
     expect(out.blocked).toEqual([]);
   }, 90000);
 
+  test("a distant mesh keeps the same framing when the centre falls between two float32 values", async () => {
+    const triangle = (x: number) => writeGlb([{
+      name: "triangle", positions: new Float32Array([x, 0, 0, x + 8, 0, 0, x, 8, 0]),
+      indices: new Uint32Array([0, 1, 2]), normals: undefined, faces: [],
+    }]);
+    const near = await drawWith("", triangle(0));
+    const far = await drawWith("", triangle(1e8));
+    const pixels = foregroundPixels(near.rgba);
+    expect(pixels).toBeGreaterThan(500);
+    expect(Math.abs(foregroundPixels(far.rgba) - pixels)).toBeLessThan(pixels * 0.01);
+  }, 90000);
+
+  test("orbit, pan and zoom change the camera and a released pointer stops turning it", async () => {
+    const out = await drawWith(`
+      // Synthetic events have no operating system pointer to capture.
+      canvas.setPointerCapture = () => {};
+      const gesture = (type, x, buttons) => canvas.dispatchEvent(new PointerEvent(type, {
+        pointerId: 1, clientX: x, clientY: 50, buttons,
+      }));
+      const initial = camera.position.clone();
+      gesture("pointerdown", 120, 1);
+      gesture("pointermove", 150, 1);
+      if (camera.position.equals(initial)) throw new Error("orbit did not turn");
+      gesture("pointerup", 150, 0);
+      const released = camera.position.clone();
+      gesture("pointermove", 180, 0);
+      if (!camera.position.equals(released)) throw new Error("orbit continued after release");
+      const target = camera.target.clone();
+      gesture("pointerdown", 150, 2);
+      gesture("pointermove", 160, 2);
+      gesture("pointerup", 160, 0);
+      if (camera.target.equals(target)) throw new Error("pan did not move the target");
+      const radius = camera.position.distanceTo(camera.target);
+      canvas.dispatchEvent(new WheelEvent("wheel", { deltaY: -50 }));
+      if (camera.position.distanceTo(camera.target) >= radius) throw new Error("zoom did not move closer");
+    `);
+    expect(out.blocked).toEqual([]);
+    expect(foregroundPixels(out.rgba)).toBeGreaterThan(500);
+  }, 90000);
+
   test("a section plane removes part of the model", async () => {
     const whole = await drawWith("");
     const cut = await drawWith("window.__sciengViewer.setSection(0, true, 0.3)");
@@ -156,9 +196,9 @@ describe.skipIf(!haveBrowser)("mesh viewer in the browser", () => {
       const result = await render({ type: "step", source: STEP, format: "html", options: {} }, {});
       const htmlPath = join(dir, "viewer.html");
       writeFileSync(htmlPath, result.bytes);
-      const check = await checkPage({ browserPath, htmlPath, pinned: pinnedThree(ASSETS), drawingSelectors: ["#sciengjs-controls"], settleMs: 1500, softwareGl: true });
+      const check = await checkPage({ browserPath, htmlPath, pinned: pinnedFourJS(ASSETS), drawingSelectors: ["#sciengjs-controls"], settleMs: 1500, softwareGl: true });
       expect(check.problems).toEqual([]);
-      expect(THREE_MODULES.length).toBe(pinnedThree(ASSETS).size);
+      expect(FOURJS_MODULES.length).toBe(pinnedFourJS(ASSETS).size);
       const text = new TextDecoder().decode(result.bytes);
       const glb = new Uint8Array(Buffer.from(/const GLB_BASE64 = "([^"]+)"/.exec(text)![1]!, "base64"));
       expect(readGlb(glb).primitives.length).toBeGreaterThan(0);

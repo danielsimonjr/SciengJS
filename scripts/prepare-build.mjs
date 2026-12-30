@@ -31,15 +31,8 @@ const WASM_PACKAGE_FILE = "index_bg.wasm";
 const MERMAID_PACKAGE_FILE = "mermaid/dist/mermaid.min.js";
 const MERMAID_TARGET_PATH = path.join(ASSETS_DIR, "mermaid.min.js");
 
-// The pinned Three.js files inside their package, and the copies in assets/. The list equals THREE_MODULES in src/browser/pinned.ts.
-const THREE_FILES = [
-  ["build/three.module.js", "three.module.js"],
-  ["build/three.core.js", "three.core.js"],
-  ["examples/jsm/controls/OrbitControls.js", "three.OrbitControls.js"],
-  ["examples/jsm/loaders/GLTFLoader.js", "three.GLTFLoader.js"],
-  ["examples/jsm/utils/BufferGeometryUtils.js", "three.BufferGeometryUtils.js"],
-  ["examples/jsm/utils/SkeletonUtils.js", "three.SkeletonUtils.js"],
-];
+// Direct and relative imports of the fourJS Math viewer. The smoke test checks the shipped copies against FOURJS_MODULES.
+const FOURJS_FILES = ["box3", "matrix4", "spherical", "vector3", "vector-angle", "alloc-counter", "project-point", "quaternion"];
 
 // The repository root is the parent folder of the folder holding this script.
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -99,10 +92,9 @@ async function main() {
   const mermaidSourcePath = createRequire(path.join(root, "package.json")).resolve(MERMAID_PACKAGE_FILE);
   await writeFile(path.join(root, MERMAID_TARGET_PATH), await readFile(mermaidSourcePath));
 
-  // The pinned Three.js files, a devDependency, are copied the same way. The browser stage serves them to the viewer page.
-  const packageDir = path.join(root, "node_modules", "three");
-  for (const [packagePath, target] of THREE_FILES) {
-    await writeFile(path.join(root, ASSETS_DIR, target), await readFile(path.join(packageDir, packagePath)));
+  const mathDir = path.join(root, "node_modules", "@danielsimonjr", "fourjs-math", "dist");
+  for (const name of FOURJS_FILES) {
+    await writeFile(path.join(root, ASSETS_DIR, `fourjs.${name}.js`), await readFile(path.join(mathDir, `${name}.js`)));
   }
 
   // Copy the structure JSON Schema files into dist/structure/schemas/ so lazy STRUCTURE_SCHEMAS reads and subpath exports find them.

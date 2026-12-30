@@ -60,8 +60,8 @@
       "id": "spec-8",
       "file": "docs/superpowers/specs/2026-11-01-scieng-engine-design.md",
       "test": "test/unit/browser-pinned.test.ts",
-      "original": "The list holds the Mermaid and Three.js builds.",
-      "replacement": "The list holds the Mermaid, Plotly and Three.js builds.",
+      "original": "The list holds the Mermaid and fourJS Math builds.",
+      "replacement": "The list holds the Mermaid, Plotly and fourJS Math builds.",
       "equivalent": null
     },
     {

@@ -227,7 +227,7 @@ Each trial build is a short branch that answers one question with numbers. Its r
   - `./mesh`.
   - The readers.
   - The glTF writer.
-  - The Three.js viewer page with orbit, section planes and an exploded view.
+  - The fourJS Math viewer page with orbit, section planes and an exploded view.
   - Png through the browser stage.
 - **Gate:**
   - The samples of T2 give a valid `glb` (checked by a second reader).

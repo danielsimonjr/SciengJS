@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { render } from "../../src/index.ts";
-import { makeThreeAssetsFolder, makeScratch, removeScratch } from "../support/assets-fixture.ts";
+import { makeFourJSAssetsFolder, makeScratch, removeScratch } from "../support/assets-fixture.ts";
 import { jpegSize, pngSize, webpSize } from "../support/image-size.ts";
 import { tile } from "../support/las.ts";
 import { LIMITS } from "../support/limits.ts";
@@ -12,7 +12,7 @@ if (!existsSync(browser)) {
   console.log("LAS image tests skipped because SCIENG_BROWSER does not name a browser");
 }
 const scratch = makeScratch("sciengjs-las-images-");
-const assetsUrl = makeThreeAssetsFolder(scratch);
+const assetsUrl = makeFourJSAssetsFolder(scratch);
 afterAll(() => removeScratch(scratch));
 
 describe.skipIf(!existsSync(browser))("LAS viewer images", () => {

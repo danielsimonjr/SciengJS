@@ -68,8 +68,8 @@
    "id": "v-3",
    "file": "src/mesh/viewer.ts",
    "test": "test/unit/mesh-viewer.test.ts",
-   "original": "const importMap = jsonForScript({ imports: { three: THREE_MAIN_URL }, integrity });",
-   "replacement": "const importMap = JSON.stringify({ imports: { three: THREE_MAIN_URL }, integrity });",
+   "original": "const importMap = jsonForScript({ imports, integrity });",
+   "replacement": "const importMap = JSON.stringify({ imports, integrity });",
    "equivalent": "the pinned import map holds no <, so the two texts are equal; the page test compares the text with the escaped text and the escape is tested on a value with <"
   },
   {

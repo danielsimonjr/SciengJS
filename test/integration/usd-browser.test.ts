@@ -7,7 +7,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { render } from "../../src/index.ts";
 import type { RenderRequest } from "../../src/types.ts";
-import { makeAssetsFolder, makeScratch, makeThreeAssetsFolder, realFiles, removeScratch } from "../support/assets-fixture.ts";
+import { makeAssetsFolder, makeScratch, makeFourJSAssetsFolder, realFiles, removeScratch } from "../support/assets-fixture.ts";
 import { isJpeg, isWebp, jpegSize, webpSize } from "../support/image-size.ts";
 import { LIMITS } from "../support/limits.ts";
 import { decodePng } from "../support/png-decode.ts";
@@ -27,7 +27,7 @@ if (!haveBrowser) {
 
 const SCRATCH = makeScratch("sciengjs-usd-browser-");
 const ASSETS = makeAssetsFolder(SCRATCH, "assets", realFiles());
-makeThreeAssetsFolder(SCRATCH, "assets");
+makeFourJSAssetsFolder(SCRATCH, "assets");
 afterAll(() => removeScratch(SCRATCH));
 
 const CONFIG = { browser: browserPath, timeoutMs: LIMITS.browserRenderMs, assetsUrl: ASSETS };
