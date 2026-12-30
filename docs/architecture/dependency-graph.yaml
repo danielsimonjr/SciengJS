@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1232
+  totalFiles: 1235
   totalModules: 3
-  totalExports: 3590
+  totalExports: 3591
 modules:
   src:
     assembly/index.ts:
@@ -15130,6 +15130,20 @@ modules:
       exports:
         - versionStrings
         - embeddedVersions
+    scripts/generate-site.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: scripts/site.mjs
+          imports:
+            - writeSite
+          typeOnly: false
+      exports: []
     scripts/mermaid-licenses.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -15187,6 +15201,14 @@ modules:
         - checkTarball
         - runGuard
         - readBundleUrl
+    scripts/site.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports:
+        - writeSite
     scripts/sync-pins.mjs:
       externalDependencies: []
       nodeDependencies:
@@ -21118,6 +21140,16 @@ modules:
           imports:
             - runtimeClosure
           typeOnly: false
+      exports: []
+    test/scripts/site.test.mjs:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies: []
       exports: []
     test/scripts/sync-pins.test.mjs:
       externalDependencies:
@@ -34018,11 +34050,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1232
-  totalSourceFiles: 1232
+  totalTypeScriptFiles: 1235
+  totalSourceFiles: 1235
   totalModules: 3
-  totalLinesOfCode: 181329
-  totalExports: 3590
+  totalLinesOfCode: 181581
+  totalExports: 3591
   entryRoots: 452
   reachableFiles: 453
   dormantFiles: 20
@@ -34040,7 +34072,7 @@ statistics:
   typeOnlyFilesInCycles: 19
   totalClasses: 22
   totalInterfaces: 559
-  totalFunctions: 1356
+  totalFunctions: 1357
   totalTypeGuards: 34
   totalEnums: 0
   totalConstants: 564

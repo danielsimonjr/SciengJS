@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1232
+**Total files**: 1235
 
 ## Disposition counts
 
@@ -18,26 +18,26 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 453 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 0 | A `src`-area file that only a test reaches. |
 | `orphan` | 20 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 707 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 52 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `test` | 708 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 54 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 0 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1232** | |
+| **Total** | **1235** | |
 
 ## Per-area counts
 
 | Area | Files |
 | --- | --: |
 | `src` | 473 |
-| `tests` | 707 |
-| `tools` | 52 |
+| `tests` | 708 |
+| `tools` | 54 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 779 |
+| `(root)` | 782 |
 | `@danielsimonjr/sciengjs` | 453 |
 
 ## All files
@@ -54,10 +54,12 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/check-installed.mjs` | (root) | tools | tool | 158 |
 | `scripts/check-temp-leaks.mjs` | (root) | tools | tool | 117 |
 | `scripts/embedded-versions.mjs` | (root) | tools | tool | 24 |
+| `scripts/generate-site.mjs` | (root) | tools | tool | 69 |
 | `scripts/mermaid-licenses.mjs` | (root) | tools | tool | 73 |
 | `scripts/mutation-plan.mjs` | (root) | tools | tool | 81 |
 | `scripts/prepare-build.mjs` | (root) | tools | tool | 170 |
 | `scripts/release-guard.mjs` | (root) | tools | tool | 773 |
+| `scripts/site.mjs` | (root) | tools | tool | 150 |
 | `scripts/sync-pins.mjs` | (root) | tools | tool | 248 |
 | `src/assets.ts` | @danielsimonjr/sciengjs | src | build-entry | 88 |
 | `src/batch.ts` | @danielsimonjr/sciengjs | src | build-entry | 19 |
@@ -736,6 +738,7 @@ This report lists each source file that the map census finds, with a disposition
 | `test/scripts/release-workflow.test.mjs` | (root) | tests | test | 349 |
 | `test/scripts/repo-tools-pin.test.mjs` | (root) | tests | test | 53 |
 | `test/scripts/runtime-closure.test.mjs` | (root) | tests | test | 81 |
+| `test/scripts/site.test.mjs` | (root) | tests | test | 33 |
 | `test/scripts/sync-pins.test.mjs` | (root) | tests | test | 263 |
 | `test/scripts/temp-leaks.test.mjs` | (root) | tests | test | 131 |
 | `test/scripts/tex-gate-bundle-url.test.mjs` | (root) | tests | test | 39 |

@@ -1,7 +1,13 @@
 # TODO
 
-- [x] Reduce the browser code for the 3D viewer and interactive plots (#362, #363).
-- five-axis (browser files). The viewer loads 95% fewer module bytes. Plotly Basic cuts the plot script size by 75%. The viewer keeps the same controls. Tests check the camera and lighting at different scales. The browser checks the integrity of each module. The viewer uses the existing GLB writer.
+- [x] Use fourJS Math and WebGL 2 for the 3D viewer (#363).
+- five-axis (viewer). The viewer loads 95% fewer module bytes and keeps the same controls. Tests check the camera and lighting at different scales. The browser checks the integrity of each module. The viewer uses the existing GLB writer.
+
+- [x] Load Plotly Basic for interactive HTML plots (#362).
+- five-axis (plots). The script is 75% smaller. The plot API stays the same. A browser test checks the markers, lines, text and shapes. The page pins the script hash. The pin check reads the version from the lockfile.
+
+- [x] Generate the project website and API reference.
+- five-axis (website). Speed: read the source graph once. Stability: compare two builds. Reliability: check both live pages. Security: give the build job read access only. Maintainability: read the example from the README.
 
 - [x] Release 1.5.1. The [npm package](https://www.npmjs.com/package/@danielsimonjr/sciengjs/v/1.5.1) had the `latest` tag and the same checksum as the [release tarball](https://github.com/danielsimonjr/SciengJS/actions/runs/52460153995). A clean install rendered DOT and TikZ to SVG. All three WebAssembly kernels gave the same results as the JavaScript code.
 
