@@ -1,18 +1,29 @@
-<!-- repo-map:no-verification -->
 # sciengjs components
 
-Each entry gives the path, the purpose and the exported signatures. The signatures copy the source.
+The sections below describe selected modules. See the [inventory](FILE_INVENTORY.md) for all tracked source paths.
 
 ## `src/index.ts`
 
 Purpose: the public entry point of the package.
 
 ```ts
-export function render(req: RenderRequest, config?: Partial<SciengConfig>): Promise<RenderResult>;
+export function render<T extends RenderInputType, F extends OutputFormat>(req: TypedRenderRequest<T, F>, config?: Partial<SciengConfig>): Promise<RenderResult>;
+export function check(req: CheckRequest, config?: Partial<SciengConfig>): Promise<CheckResult>;
+export function renderAll(requests: readonly RenderRequest[], config?: Partial<SciengConfig>): Promise<RenderSettled[]>;
 export function capabilities(config?: Partial<SciengConfig>): Promise<Capability[]>;
 ```
 
-It re-exports `RenderError`, `RENDER_ERROR_CODES`, `loadConfig`, `INPUT_TYPES`, `OUTPUT_FORMATS` and the types.
+The [entry module](../../src/index.ts) also exports `loadConfig`, `RenderError` and `toSarif`.
+The [export report](package-export-surfaces.json) lists the declarations under `entry`.
+
+## Execution modules
+
+| Module | Responsibility |
+|---|---|
+| [Core](../../src/core.ts) | `renderAllWithRegistry` schedules a bounded batch. `checkWithDeps` converts source findings to diagnostics. |
+| [Worker pool](../../src/worker/pool.ts) | `canPoolBackend` decides eligibility. `runInPooledWorker` handles a reusable worker. |
+| [Worker lifecycle](../../src/worker/spawn.ts) | `spawnConfiguredWorker` creates the worker. `stopWorker` handles termination. |
+| [Model files](../../src/model/index.ts) | `readModelFile` and `convertModelFile` read and convert model files. |
 
 ## `src/core.ts`
 
@@ -751,3 +762,13 @@ Purpose: the backend of `cad` to `md`. The options are `overhang` (degrees, larg
 ## `src/types.ts`
 
 Purpose: the public types. It exports `INPUT_TYPES`, `OUTPUT_FORMATS`, `BINARY_INPUT_TYPES`, `RenderRequest`, `RenderResult`, `RenderAsset`, `Capability`, `CapabilityRoute` and `RenderOptions`.
+
+## Verification
+
+The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+
+| Claim | Value | Source |
+|---|---|---|
+| totalSourceFiles | 1230 | dependency-graph.json |
+| totalFunctions | 1354 | dependency-graph.json |
+| totalInterfaces | 559 | dependency-graph.json |

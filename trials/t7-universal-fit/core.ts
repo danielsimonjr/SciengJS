@@ -3,8 +3,11 @@
 // NOT FOR REUSE: the validator is not safe with a hostile document. Prototype names and deep nesting crash it
 // (phase R1, themes R1-02 and R1-03 of docs/analysis/universal-model/challenge-register.md). Phase P1 writes a new one.
 
+/** A single value in the trial vocabulary. */
 export type Scalar = string | number | boolean;
+/** A number with its unit of measure. */
 export interface Quantity { value: number; unit: string }
+/** Element type of a typed array in the trial. */
 export type DType = "int8" | "int16" | "int32" | "int64" | "uint8" | "uint16" | "uint32" | "uint64" | "float32" | "float64" | "bool" | "string";
 export const DTYPES: readonly DType[] = ["int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64", "float32", "float64", "bool", "string"];
 /**
@@ -17,12 +20,16 @@ export interface InlineArray { dtype: DType; shape: number[]; dims: string[]; fi
 // BEND: `mask` is not in the decision record. A false item marks a missing cell (a ragged DMN rule); its value is the empty text.
 /** An opaque field: a short expression that the engine does not evaluate (decision record section 7). */
 export interface OpaqueField { language: string; text: string }
+/** A relation endpoint with a target reference, a role and an optional port. */
 export interface End { ref: string; role: string; port?: string }
+/** A value that a property or data field can hold. */
 export type Value = Scalar | Quantity | InlineArray | OpaqueField;
 /** BEND: the record has start and end each with line, column and offset. The schemas give a line only. */
 export interface Point { line: number; column?: number; offset?: number }
+/** Source location with a start point and an optional end point. */
 export interface Position { start: Point; end?: Point }
 
+/** One typed node in the trial document tree. */
 export interface CoreNode {
   type: string;
   id?: string;
@@ -36,7 +43,9 @@ export interface CoreNode {
   derived?: string[];
 }
 
+/** Record of information lost in a conversion. */
 export interface Loss { code: string; detail: string; path: string; count: number }
+/** Document root, vocabulary requirements, input metadata and conversion losses. */
 export interface CoreDoc {
   scieng: { version: string; minVersion: string };
   vocabularies: { used: string[]; required: string[] };
@@ -50,7 +59,9 @@ export interface CoreDoc {
 // ---------- vocabularies as data ----------
 /** A value type of a prop: one form, or a union with "|". `array:<dtype>` restricts the dtype; `quantity:<unit>` the unit. */
 export type VType = string;
+/** Property, relation and child rules for a node kind. */
 export interface KindDef { props: Record<string, VType>; relation?: { roles: string[] }; children?: string[] }
+/** The kinds and field types of one version of a vocabulary. */
 export interface VocabDef { name: string; version: number; base: boolean; kinds: Record<string, KindDef>; data?: Record<string, VType>; request?: Record<string, VType>; open?: VType }
 
 export const NODE_FIELDS = new Set(["type", "id", "children", "props", "data", "levels", "position", "derived"]);
@@ -58,12 +69,15 @@ export const DOC_FIELDS = new Set(["scieng", "vocabularies", "source", "root", "
 const NAMESPACED = /^[a-z][a-z0-9]*:[A-Za-z][A-Za-z0-9_-]*$/;
 const DATA_KEY = /^[a-z][a-z0-9]*:.+$/s;
 
+/** Test for an object with a numeric value and a unit string. */
 export function isQuantity(v: unknown): v is Quantity {
   return typeof v === "object" && v !== null && !Array.isArray(v) && Object.keys(v).sort().join() === "unit,value" && typeof (v as Quantity).value === "number" && typeof (v as Quantity).unit === "string";
 }
+/** Test for an object that declares an array element type. */
 export function isArray(v: unknown): v is InlineArray {
   return typeof v === "object" && v !== null && !Array.isArray(v) && "dtype" in v;
 }
+/** Test for an object with only the language and text fields. */
 export function isOpaque(v: unknown): v is OpaqueField {
   return typeof v === "object" && v !== null && !Array.isArray(v) && Object.keys(v).sort().join() === "language,text";
 }
@@ -119,6 +133,7 @@ function checkTyped(v: unknown, t: VType, path: string, err: (m: string) => void
   if (isArray(v)) checkArrayValue(v, path, err);
 }
 
+/** Outcome of the trial document checks. */
 export interface CheckResult { errors: string[]; localDims: number; axisDims: number }
 
 /** The strict check of the core, with the vocabularies that the document lists. */

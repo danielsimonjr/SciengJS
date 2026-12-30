@@ -1,7 +1,9 @@
-<!-- repo-map:no-verification -->
 # sciengjs public API
 
 ## Entry point `.`
+
+Import the public operations from `@danielsimonjr/sciengjs`.
+See [the entry point](../../src/index.ts) and the `entry` list in the [export report](package-export-surfaces.json).
 
 ### `render(req, config?)`
 
@@ -9,12 +11,25 @@ Renders one source to one format.
 
 | Parameter | Type | Meaning |
 |---|---|---|
-| `req` | `RenderRequest` | The input type, the source, the output format and the options. |
+| `req` | `TypedRenderRequest<T, F>` | The input type, the source, the output format and the options. |
 | `config` | `Partial<SciengConfig>`, optional | Call options. They override the environment, the file and the defaults. |
 
 Returns `Promise<RenderResult>`. The result holds `bytes`, `mime`, `backend`, `warnings` and, when present, `assets`.
 
 Rejects with `RenderError`. The codes are: `E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY` and `E_INTERNAL`. The render never falls back to another format. `E_LIMIT` covers the source size, the heap limit of the render worker and the pixel buffer of a PNG render. A worker crash for any other reason is `E_INTERNAL`.
+
+### `check(req, config?)`
+
+Supply the input `type` and `source`. The stage reader returns a list of diagnostics without rendering an output file.
+The list is empty when the reader finds no problem. A malformed request or invalid configuration rejects with a `RenderError`.
+Use `toSarif` from [the SARIF module](../../src/sarif.ts) to convert diagnostics for a reporting tool.
+
+### `renderAll(requests, config?)`
+
+Pass an array of render requests. The promise returns a `RenderSettled` entry per request in input order.
+Read `result` when `ok` is true. Read `error` when `ok` is false.
+A failed render leaves other requests in the batch active.
+The whole batch rejects for an unreadable list, invalid configuration or a list longer than `maxBatchRequests`.
 
 ### Options of the graph stage
 
@@ -75,17 +90,20 @@ Resolves the configuration. Returns `Promise<SciengConfig>`. It rejects with `E_
 
 | Type | Values |
 |---|---|
-| `InputType` | `dot`, `mermaid`, `math`, `tikz`, `plot`, `sysml`, `step`, `iges`, `brep`, `cad`, `html` |
-| `OutputFormat` | `svg`, `png`, `pdf`, `html`, `md`, `glb`, `stl`, `3mf`, `dxf` |
-| `RenderRequest` | `{ type, source, format, options? }`. The `source` is text, or bytes for `step`, `iges` and `brep`. |
-| `RenderResult` | `{ bytes, mime, backend, warnings, assets? }` |
+| `InputType` | See `INPUT_TYPES` in [the type definitions](../../src/types.ts). |
+| `OutputFormat` | See `OUTPUT_FORMATS` in [the type definitions](../../src/types.ts). Query `capabilities` for supported pairs. |
+| `RenderRequest` | `{ type, source, format, options? }`. See `BINARY_INPUT_TYPES` for formats that need bytes. |
+| `RenderResult` | `{ bytes, mime, backend, warnings, diagnostics?, assets? }` |
 | `RenderAsset` | `{ name, bytes, mime }` |
 | `Capability` | `{ type, format, stage, ready, reason?, note?, routes? }` |
 | `CapabilityRoute` | `{ route, stage, ready, reason?, diagrams?, option? }` |
-| `SciengConfig` | The eight configuration keys. `browser` and `rasterFont` are optional. |
+| `SciengConfig` | See [the configuration fields](../../src/config.ts). `browser` and `rasterFont` are optional. |
 | `NetworkPolicy` | `none`, `tex-bundles`, `tex-bundles,images` |
 
 ## Subpaths
+
+The table gives examples. The [manifest](../../package.json) lists the public module and schema paths.
+For example, `./model` exports `readModelFile` and `convertModelFile`.
 
 | Subpath | Content |
 |---|---|
@@ -101,3 +119,12 @@ Resolves the configuration. Returns `Promise<SciengConfig>`. It rejects with `E_
 | `./browser` | The browser stage. It exports `CdpConnection`, `forcedBrowserFlags`, `startRefusingProxy`, `renderHtmlPage` and their types. |
 
 The package exports only the subpaths that have content. A caller that imports a subpath loads no WASM file.
+
+## Verification
+
+The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+
+| Claim | Value | Source |
+|---|---|---|
+| totalExports | 3589 | dependency-graph.json |
+| totalReExports | 930 | dependency-graph.json |

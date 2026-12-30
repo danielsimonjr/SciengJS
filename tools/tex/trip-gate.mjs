@@ -21,6 +21,7 @@ export function buildBanner(pascalText) {
 }
 
 /**
+ * Check the TRIP files against the reference, with the build banner.
  * @param {{refDir:string, outDir:string, banner:string, tmpPlDiffers:number|undefined}} o
  * @returns {{pass:boolean, problems:string[]}}
  */

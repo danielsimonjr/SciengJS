@@ -20,15 +20,18 @@ VIEWS = {
 
 
 def cross(a, b):
+    """Return the cross product of two three-dimensional vectors."""
     return [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]]
 
 
 def unit(v):
+    """Scale the vector to unit length."""
     length = math.hypot(*v)
     return [x / length for x in v]
 
 
 def check_camera(view, name, bounds):
+    """Check the view name, camera basis, clipping planes and fit around the model."""
     assert view["/Type"] == "/3DView" and view["/MS"] == "/M"
     assert view["/XN"] == view["/IN"] == "u:" + name
     assert view["/LS"]["/Subtype"] == "/CAD" and view["/RM"]["/Subtype"] == "/Solid"
@@ -50,6 +53,7 @@ def check_camera(view, name, bounds):
 
 
 def check_passive(value):
+    """Reject active content and automatic actions in the PDF object tree."""
     # Inspect parsed objects. Byte searches can confuse text in binary streams with PDF keys.
     if isinstance(value, dict):
         assert not value.keys() & {"/OpenAction", "/AA", "/JS", "/JavaScript", "/OnInstantiate", "/EmbeddedFiles"}
@@ -62,6 +66,7 @@ def check_passive(value):
 
 
 def check_file(folder, case, kind, bounds):
+    """Check one PDF, its embedded model, camera views and poster pixels."""
     model = folder / f"{case}.{kind}"
     pdf = folder / f"{case}.{kind}.pdf"
     print(f"Checking {pdf.name}", flush=True)
@@ -73,9 +78,11 @@ def check_file(folder, case, kind, bounds):
     check_passive(objects)
 
     def value(ref):
+        """Read the PDF value of an indirect object."""
         return objects["obj:" + ref]["value"]
 
     def stream(ref):
+        """Read the stream of an indirect object."""
         return objects["obj:" + ref]["stream"]
 
     trailer = objects["trailer"]["value"]
@@ -126,6 +133,7 @@ def check_file(folder, case, kind, bounds):
 
 
 def main(folder):
+    """Check the U3D and PRC files and compare the posters for each case."""
     if not __debug__:
         raise RuntimeError("Enable Python assertions for this check")
     subprocess.run(["qpdf", "--version"], check=True)

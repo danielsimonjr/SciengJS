@@ -1,9 +1,9 @@
-<!-- repo-map:no-verification -->
 # sciengjs architecture
 
 ## System context
 
-The engine is a library. A host process imports it and calls `render` or `capabilities`. The adapter `scieng-mcp` is a separate repository. It wraps the engine as tools for an agent harness. The engine knows nothing about that adapter.
+A host imports the [library](../../src/index.ts). The `scieng-mcp` adapter lives in a separate repository.
+The host selects a request through the [public API](API.md).
 
 The engine reads three external inputs:
 
@@ -11,7 +11,7 @@ The engine reads three external inputs:
 - the environment variables with the `SCIENG_` prefix;
 - the call options of each request.
 
-The engine writes no file on its own. A later stage writes a cache, for example the TeX bundles, to `cacheDir`.
+The render returns bytes to the caller. The TeX stage can cache bundles in `cacheDir`.
 
 ## Architecture principles
 
@@ -24,11 +24,17 @@ The engine writes no file on its own. A later stage writes a cache, for example 
 
 ## Key decisions
 
-### A render runs in a worker
+### Worker isolation and reuse
 
-Each render starts a `worker_threads` worker with one job. The main thread holds the timer. A render that passes its time limit ends its worker and rejects with `E_TIMEOUT`. A worker that exits before it returns rejects with `E_INTERNAL`. The next render starts a new worker, so a crash does not affect the next render.
+The [dispatcher](../../src/core.ts) subtracts the time spent on preparation from the request timeout.
+A backend with a preload or bundle service uses a separate worker.
+Model inputs and outputs also bypass the pool.
+The [pool](../../src/worker/pool.ts) checks the backend group, module URL and browser option before reuse.
+It matches idle workers by group, heap limit and asset URL.
+A timeout or backend error discards the worker.
 
-The heap limit comes from `maxMemoryMb`. Node enforces it, and Node is the release runtime. Bun 1.4.4 accepts the option and does not enforce it. The heap limit therefore holds only under Node. The Bun suite checks the time limit and the crash only. The Node test `test/node/worker.node.mjs` checks the heap limit against the built package.
+The [worker runner](../../src/worker/run.ts) handles individual jobs outside the pool.
+The [Node tests](../../test/node/worker.node.mjs) exercise runtime limits.
 
 ### The registry is data
 
@@ -40,9 +46,11 @@ The built-in registry names the backend of each pair that this release draws. A 
 
 An unreadable file, an invalid file, an unknown key and an invalid value reject with `E_CONFIG`. The loader does not fall back to the defaults for a source that the loader could not read. A missing file is an error only when `SCIENG_CONFIG` names it. At the default path, a missing file is not an error.
 
-### The engine draws Mermaid diagrams without a browser
+### Mermaid routing
 
-The engine draws three Mermaid diagram types with its own parser. A class diagram or a state diagram becomes DOT, and the graph stage draws it. A sequence diagram has its own layout. The other Mermaid types need a browser, and the browser stage does not exist yet. The engine rejects them with `E_UNSUPPORTED`.
+The [diagram tables](../../src/mermaid/diagrams.ts) separate native and browser headers.
+For example, `stateDiagram-v2` uses the native layout, while `stateDiagram` uses the browser.
+The capability response reports readiness by route.
 
 ### Browser closing is by protocol
 
@@ -52,12 +60,22 @@ Chrome can relaunch itself when the session is elevated. The process that the ch
 
 | Attribute | Measure |
 |---|---|
-| Speed | A worker render with a 500 ms limit ends at 739 ms under Node 26. |
+| Speed | Eligible backends can reuse idle workers. |
 | Stability | The unit tests read no configuration file of the host. The page checker tests skip only when no browser is named. CI never skips them. |
 | Reliability | The CI smoke test packs the package. The CI smoke test installs the tarball in a fresh folder. The CI smoke test imports the tarball under Node 22. |
-| Security | Pinned action SHAs. A read-only token. No job publishes a package. |
+| Security | The [browser stage](DATAFLOW.md#the-browser-stage) limits access to resources. |
 | Maintainability | One default per configuration key. One table of supported pairs. |
 
-## Open decisions
+## Implementation references
 
-- The browser stage, the mesh stage and the TeX stage need their trial results before their designs are final.
+See the [component guide](COMPONENTS.md), [request flows](DATAFLOW.md) and [source inventory](FILE_INVENTORY.md).
+
+## Verification
+
+The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+
+| Claim | Value | Source |
+|---|---|---|
+| entryRoots | 452 | dependency-graph.json |
+| runtimeCircularDeps | 0 | dependency-graph.json |
+| typeOnlyCircularDeps | 11 | dependency-graph.json |

@@ -160,6 +160,8 @@
     "test": "bun test",
     "smoke": "node test/smoke/smoke.mjs",
     "docs:map": "repo-tools map .",
+    "tools:deps": "bun run docs:map",
+    "tools:deps:full": "bun run docs:map",
     "docs:check": "repo-tools check . --docs=docs/architecture",
     "docs:comments": "repo-tools docs check src",
     "docs:ste": "repo-tools ste README.md AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md docs/ROADMAP.md docs/analysis docs/superpowers changes memory",

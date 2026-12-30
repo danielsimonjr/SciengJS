@@ -35,6 +35,7 @@ const COUNT_STAT = /^\s*(\d+) (multiletter control sequences|hyphenation excepti
 
 // \def\extramw{...}, \def\extracs{...}, \def\extrabf{...}, \def\extrasv{...}
 // of etripman.tex.
+/** Read the extra memory constants from the e-TRIP input. */
 export function etripConstants(text) {
   const value = (name) => {
     const m = String(text).match(new RegExp('\\\\def\\\\' + name + '\\{(\\d+)\\}'));
@@ -52,6 +53,7 @@ export function etripConstants(text) {
 // a line 'diff ...' or '$DIFF ...' (never at '+ diff ...'); its key is the
 // basename of the last word. '< ' / '> ' lines are collected; hunk headers and
 // '---' are skipped; any other line ends the section.
+/** Collect reference differences and their hunks from the shell trace. */
 export function parseReferenceDiffs(text) {
   const lines = {};
   const hunks = {};
@@ -258,6 +260,7 @@ function pairOk(r, a, part, ctx) {
 
 // The judgement of one comparison: problems of the reference file of the
 // reference build against the same file of the new build.
+/** Compare one output file with its reference under the e-TRIP rules. */
 export function judgeFile({ part, file, refText, outText, ctx }) {
   const problems = [];
   const fot = String(file).endsWith('.fot');
@@ -344,6 +347,7 @@ export function judgeFile({ part, file, refText, outText, ctx }) {
 
 // The gate itself: pascal is the source of the engine, plDiffers counts the
 // differences of the .pl files against the reference build (each must be 0).
+/** Check the comparison set for the e-TRIP build and report differences. */
 export function etripGate({ tripDir, etripDir, outDir, pascal, plDiffers, extraPrimitives }) {
   const problems = [];
   const files = {};
