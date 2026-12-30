@@ -219,6 +219,8 @@ for (const [format, file] of [["scng", "settings.scng"], ["model", "settings.scn
 
 ```sh
 npm install @danielsimonjr/sciengjs
+# or
+bun add @danielsimonjr/sciengjs
 ```
 
 The package needs Node 22 or later. The package is an ES module.
