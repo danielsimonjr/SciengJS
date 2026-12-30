@@ -2,9 +2,9 @@ metadata:
   name: '@danielsimonjr/sciengjs'
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1231
+  totalFiles: 1232
   totalModules: 3
-  totalExports: 3589
+  totalExports: 3590
 modules:
   src:
     assembly/index.ts:
@@ -684,11 +684,10 @@ modules:
         - PLOTLY_SHA256
         - PLOTLY_SRI
         - PLOTLY_CDN_URL
-        - THREE_VERSION
-        - THREE_CDN_BASE
-        - ThreeModule
-        - THREE_MODULES
-        - THREE_MAIN_URL
+        - FOURJS_VERSION
+        - FOURJS_CDN_BASE
+        - FourJSModule
+        - FOURJS_MODULES
     src/browser/processes.ts:
       externalDependencies: []
       nodeDependencies:
@@ -7924,9 +7923,9 @@ modules:
           imports:
             - writePdf3d
           typeOnly: false
-        - file: src/mesh/pinned-three.ts
+        - file: src/mesh/pinned-fourjs.ts
           imports:
-            - pinnedThree
+            - pinnedFourJS
           typeOnly: false
         - file: src/mesh/read.ts
           imports:
@@ -7992,9 +7991,9 @@ modules:
             - render
             - GlbDeps
           typeOnly: false
-        - file: src/mesh/pinned-three.ts
+        - file: src/mesh/pinned-fourjs.ts
           imports:
-            - pinnedThree
+            - pinnedFourJS
           typeOnly: false
         - file: src/mesh/viewer.ts
           imports:
@@ -8769,14 +8768,14 @@ modules:
       exports:
         - SceneBounds
         - writePdf3d
-    src/mesh/pinned-three.ts:
+    src/mesh/pinned-fourjs.ts:
       externalDependencies: []
       nodeDependencies:
         - node:crypto
       internalDependencies:
         - file: src/browser/pinned.ts
           imports:
-            - THREE_MODULES
+            - FOURJS_MODULES
           typeOnly: false
         - file: src/browser/render.ts
           imports:
@@ -8791,7 +8790,7 @@ modules:
             - RenderError
           typeOnly: false
       exports:
-        - pinnedThree
+        - pinnedFourJS
     src/mesh/prc-bits.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -9449,8 +9448,7 @@ modules:
       internalDependencies:
         - file: src/browser/pinned.ts
           imports:
-            - THREE_MAIN_URL
-            - THREE_MODULES
+            - FOURJS_MODULES
           typeOnly: false
         - file: src/svg/safe.ts
           imports:
@@ -17019,7 +17017,7 @@ modules:
         - file: test/support/assets-fixture.ts
           imports:
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/image-size.ts
@@ -17073,7 +17071,7 @@ modules:
           imports:
             - makeAssetsFolder
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - realFiles
             - removeScratch
           typeOnly: false
@@ -17152,7 +17150,7 @@ modules:
         - file: test/support/assets-fixture.ts
           imports:
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/image-size.ts
@@ -17222,7 +17220,7 @@ modules:
           typeOnly: false
         - file: test/support/assets-fixture.ts
           imports:
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - makeScratch
             - removeScratch
           typeOnly: false
@@ -17396,11 +17394,11 @@ modules:
           typeOnly: false
         - file: src/browser/pinned.ts
           imports:
-            - THREE_MODULES
+            - FOURJS_MODULES
           typeOnly: false
-        - file: src/mesh/pinned-three.ts
+        - file: src/mesh/pinned-fourjs.ts
           imports:
-            - pinnedThree
+            - pinnedFourJS
           typeOnly: false
         - file: src/mesh/index.ts
           imports:
@@ -17422,7 +17420,7 @@ modules:
         - file: test/support/assets-fixture.ts
           imports:
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/glb-reader.ts
@@ -17451,9 +17449,9 @@ modules:
           imports:
             - render
           typeOnly: false
-        - file: src/mesh/pinned-three.ts
+        - file: src/mesh/pinned-fourjs.ts
           imports:
-            - pinnedThree
+            - pinnedFourJS
           typeOnly: false
         - file: src/types.ts
           imports:
@@ -17462,7 +17460,7 @@ modules:
         - file: test/support/assets-fixture.ts
           imports:
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/glb-reader.ts
@@ -17503,7 +17501,7 @@ modules:
           imports:
             - makeAssetsFolder
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - realFiles
             - removeScratch
           typeOnly: false
@@ -17852,7 +17850,7 @@ modules:
           imports:
             - makeAssetsFolder
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - realFiles
             - removeScratch
           typeOnly: false
@@ -21208,7 +21206,7 @@ modules:
       internalDependencies:
         - file: src/browser/pinned.ts
           imports:
-            - THREE_MODULES
+            - FOURJS_MODULES
           typeOnly: false
       exports:
         - REAL_FONT_PATH
@@ -21221,7 +21219,7 @@ modules:
         - MermaidAssets
         - mermaidAssets
         - makeAssetsFolder
-        - makeThreeAssetsFolder
+        - makeFourJSAssetsFolder
         - wasmImportingMissingFunction
         - wasmWhoseStartTraps
     test/support/bun-scan.ts:
@@ -22162,6 +22160,18 @@ modules:
       exports:
         - TEST_PROFILE_REMOVE_MS
         - testSettings
+    test/support/stored-zip.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies: []
+      internalDependencies:
+        - file: test/support/zip-files.ts
+          imports:
+            - zipCrc
+          typeOnly: false
+      exports:
+        - entriesOf
+        - storedZipFiles
     test/support/stubs/stub-browser-crash.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -23086,7 +23096,7 @@ modules:
             - MERMAID_VERSION
             - PINNED_ASSETS
             - PLOTLY_CDN_URL
-            - THREE_MODULES
+            - FOURJS_MODULES
             - '*'
           typeOnly: false
         - file: src/mermaid/browser.ts
@@ -23282,7 +23292,6 @@ modules:
     test/unit/cad-names.test.ts:
       externalDependencies:
         - bun:test
-        - three/examples/jsm/libs/fflate.module.js
       nodeDependencies: []
       internalDependencies:
         - file: src/mesh/backend-dfm.ts
@@ -23347,6 +23356,10 @@ modules:
         - file: test/support/settings.ts
           imports:
             - testSettings
+          typeOnly: false
+        - file: test/support/stored-zip.ts
+          imports:
+            - storedZipFiles
           typeOnly: false
       exports: []
     test/unit/cad-numeric-contract.test.ts:
@@ -25590,6 +25603,25 @@ modules:
         - file: test/support/test-registry.ts
           imports:
             - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+      exports: []
+    test/unit/fourjs-pinned.test.ts:
+      externalDependencies:
+        - bun:test
+      nodeDependencies:
+        - node:crypto
+        - node:fs
+        - node:path
+      internalDependencies:
+        - file: src/browser/pinned.ts
+          imports:
+            - FOURJS_CDN_BASE
+            - FOURJS_MODULES
+            - FOURJS_VERSION
+          typeOnly: false
+        - file: src/mesh/viewer-script.ts
+          imports:
+            - VIEWER_SCRIPT
           typeOnly: false
       exports: []
     test/unit/gallery-page.test.ts:
@@ -27906,7 +27938,6 @@ modules:
     test/unit/mesh-3mf.test.ts:
       externalDependencies:
         - bun:test
-        - three/examples/jsm/libs/fflate.module.js
       nodeDependencies: []
       internalDependencies:
         - file: src/mesh/backend-3mf.ts
@@ -27941,6 +27972,14 @@ modules:
         - file: test/support/settings.ts
           imports:
             - testSettings
+          typeOnly: false
+        - file: test/support/stored-zip.ts
+          imports:
+            - storedZipFiles
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - zipCrc
           typeOnly: false
         - file: src/mesh/backend-glb.ts
           imports:
@@ -28618,7 +28657,7 @@ modules:
         - file: test/support/assets-fixture.ts
           imports:
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/rejections.ts
@@ -28765,7 +28804,7 @@ modules:
       internalDependencies:
         - file: src/browser/pinned.ts
           imports:
-            - THREE_MODULES
+            - FOURJS_MODULES
           typeOnly: false
         - file: src/errors.ts
           imports:
@@ -28787,7 +28826,7 @@ modules:
           imports:
             - makeAssetsFolder
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/rejections.ts
@@ -29116,7 +29155,6 @@ modules:
     test/unit/mesh-usd.test.ts:
       externalDependencies:
         - bun:test
-        - three/examples/jsm/libs/fflate.module.js
       nodeDependencies: []
       internalDependencies:
         - file: src/core.ts
@@ -29187,9 +29225,17 @@ modules:
           imports:
             - testSettings
           typeOnly: false
+        - file: test/support/stored-zip.ts
+          imports:
+            - storedZipFiles
+          typeOnly: false
         - file: test/support/test-registry.ts
           imports:
             - ISOLATED_CONFIG_DEPS
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - zipCrc
           typeOnly: false
       exports: []
     test/unit/mesh-viewer-script.test.ts:
@@ -29225,17 +29271,16 @@ modules:
           typeOnly: false
         - file: src/browser/pinned.ts
           imports:
-            - THREE_MAIN_URL
-            - THREE_MODULES
+            - FOURJS_MODULES
           typeOnly: false
         - file: src/mesh/viewer.ts
           imports:
             - jsonForScript
             - viewerPageHtml
           typeOnly: false
-        - file: src/mesh/pinned-three.ts
+        - file: src/mesh/pinned-fourjs.ts
           imports:
-            - pinnedThree
+            - pinnedFourJS
           typeOnly: false
         - file: test/support/test-registry.ts
           imports:
@@ -29244,7 +29289,7 @@ modules:
         - file: test/support/assets-fixture.ts
           imports:
             - makeScratch
-            - makeThreeAssetsFolder
+            - makeFourJSAssetsFolder
             - removeScratch
           typeOnly: false
         - file: test/support/glb-reader.ts
@@ -29259,7 +29304,6 @@ modules:
     test/unit/mesh-zip.test.ts:
       externalDependencies:
         - bun:test
-        - three/examples/jsm/libs/fflate.module.js
       nodeDependencies:
         - node:crypto
       internalDependencies:
@@ -29271,6 +29315,15 @@ modules:
           imports:
             - crc32
             - writeStoredZip
+          typeOnly: false
+        - file: test/support/stored-zip.ts
+          imports:
+            - entriesOf
+            - storedZipFiles
+          typeOnly: false
+        - file: test/support/zip-files.ts
+          imports:
+            - zipCrc
           typeOnly: false
       exports: []
     test/unit/model-basic.test.ts:
@@ -33039,25 +33092,6 @@ modules:
         - node:path
       internalDependencies: []
       exports: []
-    test/unit/three-pinned.test.ts:
-      externalDependencies:
-        - bun:test
-      nodeDependencies:
-        - node:crypto
-        - node:fs
-        - node:path
-      internalDependencies:
-        - file: src/browser/pinned.ts
-          imports:
-            - THREE_CDN_BASE
-            - THREE_MODULES
-            - THREE_VERSION
-          typeOnly: false
-        - file: test/support/limits.ts
-          imports:
-            - LIMITS
-          typeOnly: false
-      exports: []
     test/unit/u3d-render.test.ts:
       externalDependencies:
         - bun:test
@@ -33984,11 +34018,11 @@ modules:
           typeOnly: false
       exports: []
 statistics:
-  totalTypeScriptFiles: 1231
-  totalSourceFiles: 1231
+  totalTypeScriptFiles: 1232
+  totalSourceFiles: 1232
   totalModules: 3
-  totalLinesOfCode: 181165
-  totalExports: 3589
+  totalLinesOfCode: 181327
+  totalExports: 3590
   entryRoots: 452
   reachableFiles: 453
   dormantFiles: 20
@@ -34006,10 +34040,10 @@ statistics:
   typeOnlyFilesInCycles: 19
   totalClasses: 22
   totalInterfaces: 559
-  totalFunctions: 1354
+  totalFunctions: 1356
   totalTypeGuards: 34
   totalEnums: 0
-  totalConstants: 565
+  totalConstants: 564
   totalReExports: 930
 reachability:
   roots:
@@ -34278,7 +34312,7 @@ reachability:
     - src/mesh/las.ts
     - src/mesh/part-frame.ts
     - src/mesh/pdf3d.ts
-    - src/mesh/pinned-three.ts
+    - src/mesh/pinned-fourjs.ts
     - src/mesh/prc-bits.ts
     - src/mesh/prc.ts
     - src/mesh/read-3mf.ts
