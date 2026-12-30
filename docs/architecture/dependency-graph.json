@@ -3,7 +3,7 @@
     "name": "@danielsimonjr/sciengjs",
     "schemaVersion": "2.0.0",
     "language": "typescript",
-    "totalFiles": 1233,
+    "totalFiles": 1234,
     "totalModules": 3,
     "totalExports": 3590
   },
@@ -26045,6 +26045,46 @@
         ],
         "exports": []
       },
+      "test/integration/plot-html.test.ts": {
+        "externalDependencies": [
+          "bun:test"
+        ],
+        "nodeDependencies": [
+          "node:fs",
+          "node:module"
+        ],
+        "internalDependencies": [
+          {
+            "file": "src/browser/pinned.ts",
+            "imports": [
+              "PLOTLY_CDN_URL"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/browser/render.ts",
+            "imports": [
+              "renderHtmlPage"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/index.ts",
+            "imports": [
+              "render"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "test/support/settings.ts",
+            "imports": [
+              "TEST_PROFILE_REMOVE_MS"
+            ],
+            "typeOnly": false
+          }
+        ],
+        "exports": []
+      },
       "test/integration/plot-pdf.test.ts": {
         "externalDependencies": [
           "bun:test"
@@ -51740,10 +51780,10 @@
     }
   },
   "statistics": {
-    "totalTypeScriptFiles": 1233,
-    "totalSourceFiles": 1233,
+    "totalTypeScriptFiles": 1234,
+    "totalSourceFiles": 1234,
     "totalModules": 3,
-    "totalLinesOfCode": 181375,
+    "totalLinesOfCode": 181417,
     "totalExports": 3590,
     "entryRoots": 452,
     "reachableFiles": 453,

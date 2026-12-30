@@ -23,7 +23,7 @@ Version: each row gives the version that the engine pins.
 | html | `parse5` 8.1.1 (HTML parser of the html stage) | MIT | a dependency |
 | html | `entities` 9.0.0 (a dependency of `parse5`) | BSD-2-Clause | a dependency |
 | chem | `openchemlib` 9.26.0 (OpenChemLib compiled to JavaScript) | BSD-3-Clause | a dependency |
-| plot (html output) | `plotly.js-dist-min` 4.3.1 (the pinned Plotly build, loaded by the html page from a CDN with a subresource integrity hash) | MIT | a devDependency. The package does not ship the build. The html page loads it from the CDN |
+| plot (html output) | `plotly.js-basic-dist-min` 4.3.1 (the pinned Plotly Basic build, loaded by the html page from a CDN with a subresource integrity hash) | MIT | a devDependency. The package does not ship the build. The html page loads it from the CDN |
 | browser | Chromium or Google Chrome | Installed by the user. The engine does not ship it | not a package dependency |
 
 ## Notices
@@ -47,10 +47,10 @@ The Eclipse Public License 2.0 applies to Graphviz. The MIT licence applies to t
 | `wicked-good-xpath` | 1.3.0 | MIT |
 | `commander` | 14.0.3 (installed under `speech-rule-engine`) | MIT |
 | `balanced-match` | 4.0.4 | MIT |
-| `brace-expansion` | 5.0.12 | MIT |
-| `@isaacs/nonrecursive-glob-match` | 1.1.0 | BlueOak-1.0.0 |
+| `brace-expansion` | 5.1.6 | MIT |
+| `@isaacs/nonrecursive-glob-match` | 1.1.14 | BlueOak-1.0.0 |
 | `glob` | 14.0.6 | BlueOak-1.0.0 |
-| `minimatch` | 11.0.10 | BlueOak-1.0.0 |
+| `minimatch` | 11.0.31 | BlueOak-1.0.0 |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 |
 | `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 |
 | `path-scurry` | 3.0.0 | BlueOak-1.0.0 |
@@ -61,7 +61,7 @@ The Apache License 2.0 applies to the MathJax packages. The BlueOak Model Licens
 
 ### Plotly (MIT)
 
-The MIT licence applies to `plotly.js-dist-min` 4.3.1. The package is a devDependency. The engine does not bundle the build into the package and does not copy it into the assets folder. The html output of the `plot` stage is a page. The page loads the pinned build from the CDN URL in the engine, with a subresource integrity hash. The page makes that request when a reader opens it. The licence text is in the installed package at `node_modules/plotly.js-dist-min/LICENSE`.
+The MIT licence applies to `plotly.js-basic-dist-min` 4.3.1. The package is a devDependency. The engine does not bundle the build into the package and does not copy it into the assets folder. The html output of the `plot` stage is a page. The page loads the pinned build from the CDN URL in the engine, with a subresource integrity hash. The page makes that request when a reader opens it. The licence text is in the installed package at `node_modules/plotly.js-basic-dist-min/LICENSE`.
 
 ### Mermaid (MIT)
 

@@ -160,7 +160,7 @@ describe("THIRD_PARTY_NOTICES.md", () => {
 
   test("a line names each devDependency that the build copies or serves, with its version", () => {
     const lines = notices.split("\n");
-    const names = ["mermaid", "three", "plotly.js-dist-min"];
+    const names = ["mermaid", "three", "plotly.js-basic-dist-min"];
     const missing = names.filter((n) => !lines.some((l) => l.includes(`\`${n}\``) && l.includes(packageJson.devDependencies[n])));
     expect(missing).toEqual([]);
   });

@@ -76,8 +76,8 @@
       "id": "spec-10",
       "file": "src/browser/pinned.ts",
       "test": "test/unit/browser-pinned.test.ts",
-      "original": "export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${PLOTLY_VERSION}/plotly.min.js`;",
-      "replacement": "export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${PLOTLY_VERSION}/plotly.min.js`;\nconst KATEX_CDN_URL = \"https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js\";",
+      "original": "export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@${PLOTLY_VERSION}/plotly-basic.min.js`;",
+      "replacement": "export const PLOTLY_CDN_URL = `https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@${PLOTLY_VERSION}/plotly-basic.min.js`;\nconst KATEX_CDN_URL = \"https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js\";",
       "equivalent": null
     },
     {
@@ -85,7 +85,7 @@
       "file": "src/browser/pinned.ts",
       "test": "test/unit/browser-pinned.test.ts",
       "original": "{ url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: \"application/javascript\" },\n];",
-      "replacement": "{ url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: \"application/javascript\" },\n  { url: `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@${\"4.2.0\"}/plotly.min.js`, file: \"plotly.min.js\", mime: \"application/javascript\" },\n];",
+      "replacement": "{ url: MERMAID_CDN_URL, file: MERMAID_FILE, mime: \"application/javascript\" },\n  { url: `https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@${\"4.2.0\"}/plotly-basic.min.js`, file: \"plotly-basic.min.js\", mime: \"application/javascript\" },\n];",
       "equivalent": null
     }
   ]

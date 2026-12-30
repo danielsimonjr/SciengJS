@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Load Plotly Basic for interactive HTML plots (#362).
+- five-axis (plots). The script is 75% smaller. The plot API stays the same. A browser test checks the markers, lines, text and shapes. The page pins the script hash. The pin check reads the version from the lockfile.
+
 - [x] Generate the project website and API reference.
 - five-axis (website). Speed: read the source graph once. Stability: compare two builds. Reliability: check both live pages. Security: give the build job read access only. Maintainability: read the example from the README.
 

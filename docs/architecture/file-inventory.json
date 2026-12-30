@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1233,
+  "totalFiles": 1234,
   "byDisposition": {
     "reachable": 0,
     "build-entry": 453,
     "test-only": 0,
     "orphan": 20,
-    "test": 706,
+    "test": 707,
     "tool": 54,
     "config": 0,
     "bench": 0,
@@ -14,10 +14,10 @@
   "byArea": {
     "src": 473,
     "tools": 54,
-    "tests": 706
+    "tests": 707
   },
   "byPackage": {
-    "(root)": 780,
+    "(root)": 781,
     "@danielsimonjr/sciengjs": 453
   },
   "files": [
@@ -3814,6 +3814,13 @@
       "area": "tests",
       "disposition": "test",
       "loc": 99
+    },
+    {
+      "file": "test/integration/plot-html.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 42
     },
     {
       "file": "test/integration/plot-pdf.test.ts",
