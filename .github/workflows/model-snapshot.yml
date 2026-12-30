@@ -115,7 +115,7 @@ jobs:
 
   review:
     needs: checks
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: model-snapshot
     steps:
