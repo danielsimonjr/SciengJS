@@ -1,10 +1,8 @@
 /**
- * `cad` to `3mf`: a 3MF Core package (design section "CAD"). A second ZIP reader (fflate, which three ships)
+ * `cad` to `3mf`: a 3MF Core package (design section "CAD"). A second ZIP reader
  * opens the package, so the test does not trust the writer's own reader.
  */
 import { describe, expect, test } from "bun:test";
-// @ts-expect-error: three ships fflate as plain JavaScript with no types.
-import { gzipSync, unzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { render as render3mf } from "../../src/mesh/backend-3mf.ts";
 import { threemfByteLength, write3mf } from "../../src/mesh/threemf.ts";
 import { render as renderStl } from "../../src/mesh/backend-stl.ts";
@@ -13,6 +11,8 @@ import { OUTPUT_FORMATS } from "../../src/types.ts";
 import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
+import { storedZipFiles } from "../support/stored-zip.ts";
+import { zipCrc } from "../support/zip-files.ts";
 
 const request = (doc: unknown, settings = testSettings()): WorkerJob["request"] =>
   ({ type: "cad", format: "3mf", source: JSON.stringify(doc), options: {}, settings }) as WorkerJob["request"];
@@ -30,7 +30,7 @@ const COLOURED = {
 };
 
 const parts = (bytes: Uint8Array): Record<string, string> => {
-  const files = unzipSync(bytes) as Record<string, Uint8Array>;
+  const files = storedZipFiles(bytes);
   return Object.fromEntries(Object.entries(files).map(([name, data]) => [name, new TextDecoder().decode(data)]));
 };
 
@@ -144,7 +144,7 @@ describe("cad to 3mf", () => {
   test("each entry has the CRC-32 of its data and the fixed date, in the local and the central header", async () => {
     const bytes = (await render3mf(request(COLOURED))).bytes;
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const files = unzipSync(bytes) as Record<string, Uint8Array>;
+    const files = storedZipFiles(bytes);
     const eocd = bytes.byteLength - 22;
     expect(view.getUint32(eocd, true)).toBe(0x06054b50);
     let central = view.getUint32(eocd + 16, true);
@@ -153,9 +153,7 @@ describe("cad to 3mf", () => {
       const nameLength = view.getUint16(central + 28, true);
       const name = new TextDecoder().decode(bytes.subarray(central + 46, central + 46 + nameLength));
       const local = view.getUint32(central + 42, true);
-      // An independent CRC-32: the trailer of a gzip member holds the CRC-32 of the data.
-      const gz = gzipSync(files[name]!) as Uint8Array;
-      const expected = new DataView(gz.buffer, gz.byteOffset, gz.byteLength).getUint32(gz.byteLength - 8, true);
+      const expected = zipCrc(files[name]!);
       expect(view.getUint32(central + 16, true)).toBe(expected);
       expect(view.getUint32(local + 14, true)).toBe(expected);
       expect([view.getUint16(central + 12, true), view.getUint16(central + 14, true)]).toEqual([0, 0x21]);
