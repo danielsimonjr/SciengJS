@@ -30,12 +30,7 @@ The [export report](package-export-surfaces.json) lists the declarations under `
 Purpose: the render and capability logic. The registry and the configuration dependencies are parameters, so that tests inject them.
 
 ```ts
-export function renderWithRegistry(
-  req: RenderRequest,
-  options: Partial<SciengConfig>,
-  registry: Registry,
-  configDeps?: Partial<ConfigDeps>,
-): Promise<RenderResult>;
+export function renderWithRegistry(request: RenderRequest, options: Partial<SciengConfig>, registry: Registry, configDeps?: Partial<ConfigDeps>): Promise<RenderResult>;
 
 export function capabilitiesWithRegistry(
   options: Partial<SciengConfig>,
@@ -59,6 +54,18 @@ export interface SciengConfig {
   maxSourceBytes: number;
   maxMemoryMb: number;
   allowNetwork: NetworkPolicy;
+  assetsUrl: string;
+  rasterFont?: string;
+  imageTimeoutMs: number;
+  profileRemoveMs: number;
+  maxImageBytes: number;
+  maxCadNodes: number;
+  maxCadFacets: number;
+  maxChemChars: number;
+  maxMathChars: number;
+  maxDrawingFacets: number;
+  maxBatchRequests: number;
+  batchConcurrency: number;
 }
 
 export function loadConfig(
@@ -76,17 +83,21 @@ Purpose: the error type of the engine.
 ```ts
 export const RENDER_ERROR_CODES: readonly [
   "E_INPUT", "E_UNSUPPORTED", "E_LIMIT", "E_TIMEOUT",
-  "E_STAGE_MISSING", "E_CONFIG", "E_INTEGRITY", "E_INTERNAL",
+  "E_STAGE_MISSING", "E_CONFIG", "E_INTEGRITY", "E_INTERNAL"
 ];
 
 export class RenderError extends Error {
   readonly code: RenderErrorCode;
   readonly line: number | undefined;
   readonly column: number | undefined;
-  constructor(code: RenderErrorCode, message: string, position?: RenderErrorPosition);
+  readonly limit?: ErrorLimit;
+  constructor(code: Exclude<RenderErrorCode, "E_LIMIT">, message: string, position?: RenderErrorPosition);
+  constructor(code: RenderErrorCode, message: string, position: RenderErrorPosition & {
+    limit: ErrorLimit;
+  });
 }
 
-export function inputError(line: number, message: string): RenderError;
+export function inputError(line: number, message: string, column?: number): RenderError;
 ```
 
 `inputError` gives an `E_INPUT` error whose message starts with `line N:` and whose `line` is N.
@@ -96,13 +107,18 @@ export function inputError(line: number, message: string): RenderError;
 Purpose: maps `type:format` to a backend module. An entry can have a `preload` that runs in the parent process before the worker starts. The tikz entries run the package detection, then `texCoreFiles`. A source that the detection rejects loads no bundle.
 
 ```ts
-export interface BackendEntry { backend: string; moduleUrl: string; preload?: (settings: BundleSettings, source: string | Uint8Array) => Promise<ReadonlyMap<string, Uint8Array> | undefined>; }
+export interface BackendEntry {
+  backend: string;
+  moduleUrl: string;
+  preload?: (settings: BundleSettings, source: string | Uint8Array) => Promise<ReadonlyMap<string, Uint8Array> | undefined>;
+  serve?: (settings: BundleSettings) => BundleService | Promise<BundleService>;
+}
 export type Registry = Record<string, BackendEntry>;
 export const DEFAULT_REGISTRY: Registry;
 export function registryKey(type: string, format: string): string;
 ```
 
-`DEFAULT_REGISTRY` names the backends of `dot` to `svg`, `dot` to `png`, `mermaid` to `svg` and `mermaid` to `png`.
+For example, `DEFAULT_REGISTRY` names the backends of `dot` to `svg`, `dot` to `png`, `mermaid` to `svg` and `mermaid` to `png`.
 
 ## `src/pairs.ts`
 
@@ -117,16 +133,17 @@ export function findPair(type: InputType, format: OutputFormat): PairSpec | unde
 
 ## `src/worker/run.ts`
 
-Purpose: the main-thread side of a render.
+The [runner](../../src/worker/run.ts) handles a render in a dedicated worker.
+`WorkerLimits` includes the timeout, the memory limit and optional cleanup controls.
 
 ```ts
-export interface WorkerLimits { timeoutMs: number; maxMemoryMb: number; }
-export function runInWorker(job: WorkerJob, limits: WorkerLimits): Promise<BackendOutput>;
+export function runInWorker(job: WorkerJob<WorkerInputType>, limits: WorkerLimits): Promise<BackendOutput>;
 ```
 
 ## `src/worker/entry.ts`
 
-Purpose: the worker side. The module has no export. The module reads `workerData`. The module imports the backend module. The module runs the backend module. The module posts one `WorkerMessage`.
+A pooled worker listens for jobs on `parentPort`. A dedicated worker takes its job from `workerData`.
+The [worker entry](../../src/worker/entry.ts) runs the backend and posts one reply per job.
 
 ## `src/worker/protocol.ts`
 
@@ -152,20 +169,19 @@ Purpose: the text helpers of the adapters that write DOT. The Mermaid and SysML 
 
 ```ts
 export function sourceText(source: string | Uint8Array): string;
-export function xmlSafe(text: string): string;
 export function escapeDot(text: string): string;
 export function escapeRecord(text: string): string;
 ```
 
-`sourceText` reads a byte source as UTF-8. `xmlSafe` replaces each code point that XML 1.0 forbids with U+FFFD. `escapeDot` escapes text for a quoted DOT string. `escapeRecord` also escapes the record symbols `{ } | < >`.
+`sourceText` reads a byte source as UTF-8. [`xmlSafe`](../../src/svg/safe.ts) replaces each code point that XML 1.0 forbids with U+FFFD. `escapeDot` escapes text for a quoted DOT string. `escapeRecord` also escapes the record symbols `{ } | < >`.
 
 ## `src/graph/image.ts`
 
-Purpose: scans the tokens of a DOT source. The scanner removes each assignment of the key `image` and reports its line and file name. It also removes each SVG image element from the output of the library.
+The scanner removes image and stylesheet attributes from DOT input.
+The [SVG sanitiser](../../src/svg/safe.ts) checks the output.
 
 ```ts
-export function stripImageAttributes(source: string): StripResult;
-export function dropImageElements(svg: string): { svg: string; dropped: number };
+export function stripImageAttributes(source: string, report?: (item: ImageRemoval) => void, omitted?: (name: string, line: number) => void): StripResult;
 ```
 
 ## `src/graph/backend-svg.ts`
@@ -177,7 +193,7 @@ Purpose: the backend of `dot` to `svg`. It takes no options. Any option rejects 
 Purpose: the backend of `dot` to `png`. It takes the option `scale`. It reads the raster font, which is the file of `rasterFont` or the bundled font. It renders the SVG with `dotToSvg`, and then it renders the PNG with `svgToPng`.
 
 ```ts
-export function svgDocumentToPng(svg: string, request: WorkerJob["request"]): Promise<BackendOutput>;
+export function svgDocumentToPng(svg: string, request: Pick<WorkerJob["request"], "settings">, scale?: number): Promise<BackendOutput>;
 ```
 
 `svgDocumentToPng` renders an SVG document to PNG with the font rule of the DOT backend. The Mermaid PNG backend uses it.
@@ -191,6 +207,7 @@ export interface SvgToPngOptions {
   scale: number;
   maxMemoryMb: number;
   font?: Uint8Array;
+  assetsUrl?: string;
   readWasm?: () => Uint8Array;
 }
 export function svgToPng(svg: string, options: SvgToPngOptions): Promise<Uint8Array>;
@@ -213,11 +230,14 @@ export const BROWSER_HEADERS: readonly string[];
 
 ## `src/mermaid/common.ts`
 
-Purpose: the header and option reader of each Mermaid source. It reads the front matter, the directives, the comment lines and the header line. It rejects a Mermaid type that the native layouts do not draw with `E_UNSUPPORTED`. It reads the option `lenient`. Any other option rejects with `E_INPUT`.
+The router checks the first content line against `BROWSER_HEADERS`.
+The native parser reads front matter, directives and comments.
+`readLenient` accepts the `lenient` flag and any extra keys that the backend permits.
 
 ```ts
 export type { DiagramKind } from "./diagrams.ts";
-export function prepare(source: string, options: Record<string, unknown>, extra?: readonly string[]): Source;
+export function prepare(source: string, options: Record<string, unknown>, extra?: readonly string[], faults?: RenderError[]): Source;
+export function routesToBrowser(source: string): boolean;
 ```
 
 `Source` holds the diagram kind, the header line, the content lines, the lenient flag and the warnings.
@@ -275,7 +295,7 @@ export function renderMermaidSvg(source: string, options: Record<string, unknown
 
 ## `src/mermaid/backend-svg.ts`
 
-Purpose: the backend of `mermaid` to `svg`. The backend returns the SVG from `renderMermaidSvg`.
+The SVG backend calls `renderMermaidSvg` for native diagrams. It sanitises the SVG from `drawMermaidInBrowser` for browser diagrams.
 
 ```ts
 export function render(request: WorkerJob["request"]): Promise<BackendOutput>;
@@ -283,7 +303,7 @@ export function render(request: WorkerJob["request"]): Promise<BackendOutput>;
 
 ## `src/mermaid/backend-png.ts`
 
-Purpose: the backend of `mermaid` to `png`. It renders the SVG with `renderMermaidSvg`. It then renders the PNG with `svgDocumentToPng`.
+The PNG backend calls `renderSvgStageToPng` for native diagrams. Other supported headers select a browser screenshot. Both routes accept `scale`.
 
 ```ts
 export function render(request: WorkerJob["request"]): Promise<BackendOutput>;
@@ -312,7 +332,12 @@ export interface SysmlModel {
   partDefs: PartDef[]; portDefs: PlainDef[]; interfaceDefs: PlainDef[];
   requirementDefs: RequirementDef[]; requirements: Requirement[]; satisfies: Satisfy[]; warnings: string[];
 }
-export interface Specializable { name: string; base: string | undefined; line: number }
+export interface Specializable {
+  name: string;
+  base: string | undefined;
+  line: number;
+  column: number;
+}
 export function parseSysml(source: string, lenient: boolean): SysmlModel;
 export function baseChain<T extends Specializable>(defs: readonly T[], def: T): T[];
 ```
@@ -324,7 +349,7 @@ export function baseChain<T extends Specializable>(defs: readonly T[], def: T): 
 Purpose: reads the options and builds the DOT source of one view.
 
 ```ts
-export type SysmlView = "bdd" | "ibd" | "requirements";
+export type SysmlView = (typeof SYSML_VIEWS)[number];
 export interface SysmlOptions { view: SysmlView; root: string | undefined; lenient: boolean }
 export function readSysmlOptions(options: Record<string, unknown>): SysmlOptions;
 export function sysmlToDot(model: SysmlModel, options: SysmlOptions): string;
@@ -360,7 +385,7 @@ export const BUNDLES: readonly BundleEntry[];
 export function loadBundleBytes(entry: BundleEntry, settings: BundleSettings): Promise<Uint8Array>;
 export function loadBundles(names: readonly BundleName[], settings: BundleSettings, bundles?: readonly BundleEntry[]): Promise<Map<BundleName, Map<string, Uint8Array>>>;
 export function unpackBundle(bytes: Uint8Array): Map<string, Uint8Array>;
-export function texCoreFiles(settings: BundleSettings, load?: (settings: BundleSettings) => Promise<ReadonlyMap<string, Uint8Array>>): Promise<ReadonlyMap<string, Uint8Array>>;
+export function texCoreFiles(settings: BundleSettings, load?: BundleLoader): Promise<ReadonlyMap<string, Uint8Array>>;
 ```
 
 ## `src/tex/bundles.json`
@@ -381,9 +406,7 @@ Purpose: the MathJax stage of the math subpath. It converts LaTeX math to a stan
 
 ```ts
 export function stripRequires(source: string): string;
-export function rejectFontFallback(svg: string): void;
-export function exToPx(value: string): string;
-export function standaloneSvg(container: string): string;
+export { exToPx, rejectFontFallback, standaloneSvg } from "./svg-post.ts";
 export async function mathToSvg(source: string, options: MathOptions): Promise<string>;
 ```
 
@@ -394,8 +417,7 @@ The function `stripRequires` removes each `\require` command of a held package. 
 Purpose: the font ranges of the math stage. It registers the dynamic font ranges of MathJax-Newcm, so that no range loads at run time. The module holds the table `MHCHEM_ALIASES`.
 
 ```ts
-export function loadFontRanges(font: object): void;
-export function defineMhchemVariant(font: object): void;
+export { MHCHEM_ALIASES, defineMhchemVariant, loadFontRanges } from "./font-lazy.ts";
 ```
 
 ## `src/math/backend-svg.ts`
@@ -431,10 +453,10 @@ Purpose: the public entry of the `./math` subpath. It re-exports the function `m
 Purpose: the reader of the Plotly JSON subset. Each allowed key maps to a type rule. A key outside the tables rejects with its full path. In lenient mode, the reader drops that key and adds a warning.
 
 ```ts
-export function readPlotFigure(
-  input: unknown,
-  options?: { lenient?: boolean },
-): {
+export function readPlotFigure(input: unknown, options?: {
+  lenient?: boolean;
+  faults?: string[];
+}): {
   figure: { data: Array<Record<string, unknown>>; layout: Record<string, unknown> };
   warnings: string[];
 };
@@ -466,17 +488,17 @@ export function logTicks(min: number, max: number): LogTick[];
 
 ## `src/plot/control.ts`
 
-Purpose: the control-system helpers. The helpers draw Bode, step, impulse, pole-zero, Nyquist and root locus figures. Each helper returns a figure in the Plotly subset that `readPlotFigure` accepts. Each helper also returns the numbers of its analysis. The module has no dependencies.
+Purpose: the control-system helpers. The helpers draw Bode, step, impulse, pole-zero, Nyquist and root locus figures. Each helper returns a figure in the Plotly subset that `readPlotFigure` accepts. Each helper also returns the numbers of its analysis. The helpers use `RenderError` from the engine.
 
 ```ts
 export function checkTransferFunction(input: unknown): TransferFunction;
 export function polynomialRoots(coeffs: number[]): Complex[];
-export function bode(input: unknown, options: FrequencyOptions = {}): ControlResult<BodeNumbers>;
-export function step(input: unknown, options: TimeOptions = {}): ControlResult<StepNumbers>;
-export function impulse(input: unknown, options: TimeOptions = {}): ControlResult<ImpulseNumbers>;
+export function bode(input: unknown, options?: FrequencyOptions): ControlResult<BodeNumbers>;
+export function step(input: unknown, options?: TimeOptions): ControlResult<StepNumbers>;
+export function impulse(input: unknown, options?: TimeOptions): ControlResult<ImpulseNumbers>;
 export function poleZero(input: unknown): ControlResult<PoleZeroNumbers>;
-export function nyquist(input: unknown, options: FrequencyOptions = {}): ControlResult<NyquistNumbers>;
-export function rootLocus(input: unknown, options: RootLocusOptions = {}): ControlResult<RootLocusNumbers>;
+export function nyquist(input: unknown, options?: FrequencyOptions): ControlResult<NyquistNumbers>;
+export function rootLocus(input: unknown, options?: RootLocusOptions): ControlResult<RootLocusNumbers>;
 ```
 
 ## `src/plot/backend-svg.ts`
@@ -522,8 +544,8 @@ Purpose: the HTML to Markdown converter. The parse5 library parses the document.
 
 ```ts
 export function isDropped(el: Element): boolean;
-export function convertHtml(html: string, options: ConvertOptions = {}): ConvertResult;
-export function htmlToMarkdown(html: string, options: ConvertOptions = {}): string;
+export function convertHtml(html: string, options?: ConvertOptions): ConvertResult;
+export function htmlToMarkdown(html: string, options?: ConvertOptions): string;
 ```
 
 ## `src/html/md.ts`
@@ -548,11 +570,10 @@ export function extensionForMime(mime: string): string;
 Purpose: the remote image download of the html stage. The function follows redirects by hand. It checks the address of each hop. The function sets a time limit and a size limit on each download.
 
 ```ts
-export function isPrivateAddress(address: string): boolean;
 export function createImageFetcher(opts: ImageFetcherOptions): FetchImage;
 ```
 
-The function `isPrivateAddress` returns `true` for a private, loopback or link-local address. A text that is not an IP address also returns `true`.
+The fetcher calls [`isBlockedAddress`](../../src/html/address.ts) to check IP addresses.
 
 ## `src/html/backend-md.ts`
 
@@ -571,12 +592,7 @@ Purpose: the public entry of the `./html` subpath. It re-exports the function `h
 Purpose: the Chrome DevTools Protocol client. The client has no npm dependency. The class `CdpConnection` sends protocol commands over one socket. The function `connectCdp` opens that connection before the deadline.
 
 ```ts
-export class CdpConnection {
-export function connectCdp(
-  address: string,
-  deadline: number,
-  makeSocket: (address: string) => CdpSocket = runtimeSocket,
-): Promise<CdpConnection>;
+export function connectCdp(address: string, deadline: number, makeSocket?: (address: string) => CdpSocket, context?: () => string, now?: () => number): Promise<CdpConnection>;
 ```
 
 ## `src/browser/flags.ts`
@@ -596,7 +612,7 @@ export function parsePngOptions(options: Record<string, unknown>): PngOptions;
 export function parsePdfOptions(options: Record<string, unknown>): void;
 export function htmlSource(source: string | Uint8Array): string;
 export function browserPathOf(browser: string | undefined): string;
-export function blockedWarnings(blocked: readonly string[]): string[];
+export function blockedWarnings(blocked: readonly string[], total?: number): string[];
 ```
 
 ## `src/browser/element.ts`
@@ -615,7 +631,7 @@ Purpose: the HTML page builders of the browser stage. Each function returns the 
 ```ts
 export function scriptJson(text: string): string;
 export function scriptData(value: unknown): string;
-export function plotlyPageHtml(figure: unknown, cdnUrl: string, sri: string, title = "plot"): string;
+export function plotlyPageHtml(figure: unknown, cdnUrl: string, sri: string, title?: string): string;
 export function svgPageHtml(svg: string): string;
 export function mermaidPageHtml(source: string, cdnUrl: string): string;
 ```
@@ -629,8 +645,8 @@ Purpose: the pinned assets of the browser stage. The module holds the versions, 
 Purpose: the profile folders of the headless browser. The function `makeProfile` creates a new profile folder. Each folder name starts with the constant `PROFILE_PREFIX`. The function `removeProfile` removes a profile folder within a deadline.
 
 ```ts
-export function makeProfile(): string;
-export async function removeProfile(profile: string, deadline: number): Promise<void>;
+export function makeProfile(root?: string | undefined): string;
+export function removeProfile(profile: string, windowMs: number, remove?: (path: string) => void): Promise<void>;
 ```
 
 ## `src/browser/proxy.ts`
@@ -646,8 +662,8 @@ export async function startRefusingProxy(): Promise<RefusingProxy>;
 Purpose: the page renderer of the headless browser. The function `renderHtmlPage` draws one HTML page in a new headless browser. The function returns the bytes of the requested format. The browser runs with a new profile, the forced flags and the refusing proxy. The sandbox of the browser stays on.
 
 ```ts
-export async function capturePage(cdp: CdpConnection, req: HtmlPageRequest, deadline: number): Promise<HtmlPageResult>;
-export async function renderHtmlPage(req: HtmlPageRequest): Promise<HtmlPageResult>;
+export function capturePage(cdp: CdpConnection, req: HtmlPageRequest, deadline: number, context?: () => string): Promise<HtmlPageResult>;
+export function renderHtmlPage(req: HtmlPageRequest, deps?: Partial<RenderDeps>): Promise<HtmlPageResult>;
 ```
 
 The constant `PAGE_URL` holds the address of the loaded page. The client answers that address from memory.
@@ -687,7 +703,9 @@ export function sphereFacets(segments: number): number;
 Purpose: the solid operations of a checked document through manifold-3d. The WASM module loads once for each process. Each primitive becomes an original solid with its colour. Each run of output triangles keeps the colour of the primitive that made the run. The build frees every WASM object in a `finally` block. A result over the facet limit rejects with `E_LIMIT`. `drawCad` gives the closed contours of the outline of the solid, or of the section at a height. `measureCad` gives the measures of the solid and the thin and narrow sections of the wall check and the gap check.
 
 ```ts
-export function loadManifold(): Promise<ManifoldModule>;
+export function loadManifold(): Promise<ManifoldModule & {
+  Mesh: MeshCtor;
+}>;
 export function buildCad(document: CadDocument, maxFacets: number): Promise<CadBuildResult>;
 export function drawCad(document: CadDocument, maxFacets: number, z?: number): Promise<CadDrawing>;
 export function measureCad(document: CadDocument, maxFacets: number, minWall: number, minGap: number): Promise<CadMeasures>;
@@ -730,7 +748,7 @@ Purpose: the backend of `step`, `iges`, `brep` and `cad` to `glb`. `readCadReque
 
 ```ts
 export function readCadRequest(request: WorkerJob["request"]): CadDocument;
-export function readMeshes(request: WorkerJob["request"], deps?: Partial<GlbDeps>): Promise<CadMesh[]>;
+export function readMeshes(request: WorkerJob["request"], deps?: Partial<GlbDeps>, warnings?: string[]): Promise<CadMesh[]>;
 export function render(request: WorkerJob["request"], deps?: Partial<GlbDeps>): Promise<BackendOutput>;
 ```
 

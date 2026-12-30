@@ -35,9 +35,9 @@ The caller receives no rendered bytes. See [the public operations](API.md).
 2. The [header tables](../../src/mermaid/diagrams.ts) distinguish native layouts from browser routes. For example, `flowchart` needs the browser.
 3. A class diagram goes to `parseClassDiagram` and `classToDot`. A state diagram goes to `parseStateDiagram` and `stateToDot`. Each DOT source goes to `modelDotToSvg` in `src/graph/dot.ts`.
 4. A sequence diagram goes to `parseSequenceDiagram`. `layoutSequence` in `src/mermaid/sequence-layout.ts` writes the SVG. The viz library does not run for a sequence diagram.
-5. A line outside the grammar rejects the render with `E_INPUT` in strict mode. In lenient mode, the parser skips the line and adds one warning.
-6. The PNG backend renders the SVG with `svgDocumentToPng` in `src/graph/backend-png.ts`. The PNG backend uses the same font rule as the DOT render.
-7. The result holds the bytes and the warnings. The warnings are the parser warnings, then the DOT warnings.
+5. A native parser rejects an unsupported line with `E_INPUT` in strict mode. In lenient mode, the parser skips the line and adds a warning.
+6. The [PNG backend](../../src/mermaid/backend-png.ts) rasterises the native SVG or takes a browser screenshot.
+7. The result holds the output bytes and the warnings for the selected route.
 
 ## The SVG sanitiser
 
