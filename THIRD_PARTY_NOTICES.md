@@ -49,13 +49,11 @@ The Eclipse Public License 2.0 applies to Graphviz. The MIT licence applies to t
 | `balanced-match` | 4.0.4 | MIT |
 | `brace-expansion` | 5.1.6 | MIT |
 | `@isaacs/nonrecursive-glob-match` | 1.1.14 | BlueOak-1.0.0 |
-| `glob` | 14.0.6 | BlueOak-1.0.0 |
+| `glob` | 15.0.20 | BlueOak-1.0.0 |
 | `minimatch` | 11.0.31 | BlueOak-1.0.0 |
-| `minipass` | 7.1.3 | BlueOak-1.0.0 |
 | `package-json-from-dist` | 1.0.1 | BlueOak-1.0.0 |
-| `path-scurry` | 3.0.0 | BlueOak-1.0.0 |
-| `lru-cache` | 11.5.3 | BlueOak-1.0.0 |
-| `rimraf` | 6.1.4 | BlueOak-1.0.0 |
+| `path-scurry` | 4.1.8 | BlueOak-1.0.0 |
+| `rimraf` | 6.1.7 | BlueOak-1.0.0 |
 
 The Apache License 2.0 applies to the MathJax packages. The BlueOak Model License 1.0.0 applies to the glob packages. The MIT licence applies to the other packages. Each package keeps its own licence text in its installed folder. The `dist/` folder holds the compiled code of this package only. It holds no code of the packages in the table: npm installs them as dependencies.
 
