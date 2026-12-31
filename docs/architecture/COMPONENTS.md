@@ -14,7 +14,7 @@ export function capabilities(config?: Partial<SciengConfig>): Promise<Capability
 ```
 
 The [entry module](../../src/index.ts) also exports `loadConfig`, `RenderError` and `toSarif`.
-The [export report](package-export-surfaces.json) lists the declarations under `entry`.
+Run `bun run docs:map` to generate `docs/architecture/package-export-surfaces.json`. That report lists the declarations under `entry`.
 
 ## Execution modules
 
@@ -805,10 +805,10 @@ See [how the generator builds the reference](DATAFLOW.md#website-build) and [how
 
 ## Verification
 
-The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+Run `bun run docs:map` to generate the dependency graph in `docs/architecture/dependency-graph.json`. Run `bun run docs:check` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1235 | dependency-graph.json |
-| totalFunctions | 1357 | dependency-graph.json |
-| totalInterfaces | 559 | dependency-graph.json |
+| totalSourceFiles | generated | dependency-graph.json |
+| totalFunctions | generated | dependency-graph.json |
+| totalInterfaces | generated | dependency-graph.json |

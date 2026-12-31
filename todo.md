@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Generate the architecture reports in CI instead of storing them in Git.
+- five-axis (generated reports). Speed: contributors do not regenerate reports before a commit. Stability: written guides keep their text. Reliability: CI checks the invariant claims and line references. Security: the build job keeps read access. Maintainability: CI saves the reports as an artifact.
+
 - [x] Refresh the architecture guides and connect the reports to the documentation index.
 - five-axis (architecture guides). Speed uses the existing map command. Stability uses the locked tool version. Reliability checks claims against source. Security keeps rendering local. Maintainability links the source and generated reports.
 

@@ -28,3 +28,19 @@ test/corpus-large/
 
 # Worktrees and settings of the agent harness
 .claude/
+
+# Architecture reports. CI and bun run docs:map generate them.
+/docs/architecture/DEPENDENCY_GRAPH.md
+/docs/architecture/FILE_INVENTORY.md
+/docs/architecture/TEST_COVERAGE.md
+/docs/architecture/dependency-graph.json
+/docs/architecture/dependency-graph.yaml
+/docs/architecture/dependency-layers.json
+/docs/architecture/dependency-summary.compact.json
+/docs/architecture/duplicate-symbols.json
+/docs/architecture/duplicate-symbols.md
+/docs/architecture/file-inventory.json
+/docs/architecture/package-export-surfaces.json
+/docs/architecture/test-coverage.json
+/docs/architecture/unused-analysis.json
+/docs/architecture/unused-analysis.md
