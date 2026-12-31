@@ -72,13 +72,13 @@ See [components](COMPONENTS.md) for module responsibilities and [data flow](DATA
 
 Run `bun run tools:deps` to regenerate the [reports](../README.md).
 Run `bun run docs:check` to compare the claims with a fresh graph.
-The [inventory](file-inventory.json) lists the tracked files in the census.
+The generated report `docs/architecture/file-inventory.json` lists the tracked files in the census.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1235 | repo-tools map |
-| totalLinesOfCode | 181624 | repo-tools map |
-| totalExports | 3591 | repo-tools map |
-| totalTypeOnlyImports | 486 | repo-tools map |
-| totalModules | 3 | repo-tools map |
-| entryRoots | 452 | repo-tools map |
+| totalSourceFiles | generated | repo-tools map |
+| totalLinesOfCode | generated | repo-tools map |
+| totalExports | generated | repo-tools map |
+| totalTypeOnlyImports | generated | repo-tools map |
+| totalModules | generated | repo-tools map |
+| entryRoots | generated | repo-tools map |

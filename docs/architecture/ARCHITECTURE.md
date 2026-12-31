@@ -83,10 +83,10 @@ See the [component guide](COMPONENTS.md), [request flows](DATAFLOW.md) and [sour
 
 ## Verification
 
-The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+Run `bun run docs:map` to generate the dependency graph in `docs/architecture/dependency-graph.json`. Run `bun run docs:check` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| entryRoots | 452 | dependency-graph.json |
+| entryRoots | generated | dependency-graph.json |
 | runtimeCircularDeps | 0 | dependency-graph.json |
-| typeOnlyCircularDeps | 11 | dependency-graph.json |
+| typeOnlyCircularDeps | generated | dependency-graph.json |

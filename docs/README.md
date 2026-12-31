@@ -20,22 +20,25 @@ The [architecture folder](architecture/) holds the guides and reports.
 
 ## Generate and check the reports
 
+Git stores the written guides in `docs/architecture/`. Git ignores the generated reports in that folder.
+The [CI workflow](../.github/workflows/ci.yml) generates the reports and saves them as the artifact `architecture-reports` for seven days.
+
 Run these commands from the repository root.
 
 1. Install the dependencies with `bun install --frozen-lockfile`.
-2. Run `bun run tools:deps` to refresh the reports and the measured claims.
-3. Run `bun run docs:check` to compare the claims with a fresh graph.
+2. Run `bun run tools:deps` to write the local reports. Open the files in `docs/architecture/`.
+3. Run `bun run docs:check` to write the reports and check the written guides against a fresh graph.
 4. Run `bun run docs:comments` to check the exported declarations in `src/`.
 
 Both `tools:deps` and `tools:deps:full` call [`docs:map`](../package.json).
 The map includes tracked tests.
-The [test report](architecture/TEST_COVERAGE.md) lists direct imports.
+`TEST_COVERAGE.md` lists direct imports.
 Run `bun test` to exercise the code.
 
-Use the [dependency graph](architecture/DEPENDENCY_GRAPH.md) to trace imports.
-The [inventory](architecture/FILE_INVENTORY.md) gives the role of each file.
-Compare the [export report](architecture/package-export-surfaces.json) with the package manifest before you import a subpath.
-See the [duplicates](architecture/duplicate-symbols.md) and [unused names](architecture/unused-analysis.md) for review candidates.
+Use `DEPENDENCY_GRAPH.md` to trace imports.
+`FILE_INVENTORY.md` gives the role of each file.
+Compare `package-export-surfaces.json` with the package manifest before you import a subpath.
+See `duplicate-symbols.md` and `unused-analysis.md` for review candidates.
 
 ## Website
 

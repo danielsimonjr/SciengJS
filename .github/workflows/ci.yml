@@ -282,10 +282,9 @@ jobs:
       - name: Check the fragment
         run: node scripts/build-changelog.mjs --check-change --base="origin/$BASE_REF" --author="$PR_AUTHOR"
 
-  # The two documentation gates of repo-tools. Both read the source: a count in docs/architecture that no
-  # longer matches the graph, or an exported symbol with no doc comment, fails here. The tool is a
-  # development dependency with one exact version in package.json, and bun.lock holds its hash. Change the
-  # version by hand, in a pull request, after you read the release notes. A stale count: run `bun run docs:map`.
+  # The two documentation gates of repo-tools. Both read the source. The check generates the reports.
+  # The tool is a development dependency with one exact version in package.json, and bun.lock holds its hash.
+  # Change the version by hand, in a pull request, after you read the release notes.
   architecture-docs:
     # This name is the branch protection context when the check is made required. Do not rename it.
     name: Architecture docs
@@ -311,9 +310,31 @@ jobs:
       - name: Architecture documents match the source graph
         run: |
           if ! bun run docs:check; then
-            echo "::error title=The architecture documents are stale::Run 'bun run docs:map', then commit the changes in docs/architecture."
+            echo "::error title=The architecture documents failed the check::Run 'bun run docs:map' and correct the documents in docs/architecture."
             exit 1
           fi
+
+      - name: Save the generated architecture reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: architecture-reports
+          path: |
+            docs/architecture/DEPENDENCY_GRAPH.md
+            docs/architecture/FILE_INVENTORY.md
+            docs/architecture/TEST_COVERAGE.md
+            docs/architecture/dependency-graph.json
+            docs/architecture/dependency-graph.yaml
+            docs/architecture/dependency-layers.json
+            docs/architecture/dependency-summary.compact.json
+            docs/architecture/duplicate-symbols.json
+            docs/architecture/duplicate-symbols.md
+            docs/architecture/file-inventory.json
+            docs/architecture/package-export-surfaces.json
+            docs/architecture/test-coverage.json
+            docs/architecture/unused-analysis.json
+            docs/architecture/unused-analysis.md
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Exported symbols have doc comments
         run: bun run docs:comments

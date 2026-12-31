@@ -34,8 +34,9 @@ describe("the typecheck", () => {
 
 describe("the documentation scripts", () => {
   test("each one runs the repo-tools of the lockfile", () => {
-    expect(scripts["docs:map"]).toBe("repo-tools map .");
-    expect(scripts["docs:check"]).toBe("repo-tools check . --docs=docs/architecture");
+    expect(scripts["docs:map"]).toBe("node scripts/architecture-docs.mjs map");
+    expect(scripts["docs:check"]).toBe("node scripts/architecture-docs.mjs check");
+    expect(read("scripts/architecture-docs.mjs")).toContain("@danielsimonjr/repo-tools/dist/cli.js");
     expect(scripts["docs:comments"]).toBe("repo-tools docs check src");
   });
 

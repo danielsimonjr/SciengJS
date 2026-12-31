@@ -4,7 +4,7 @@
 
 Import the public operations from `@danielsimonjr/sciengjs`.
 Search the [API reference](https://danielsimonjr.com/SciengJS/api/) for a symbol and follow its link to the source.
-See [the entry point](../../src/index.ts) and the `entry` list in the [export report](package-export-surfaces.json).
+See [the entry point](../../src/index.ts) and the `entry` list in the generated export report `docs/architecture/package-export-surfaces.json`.
 
 ### `render(req, config?)`
 
@@ -132,9 +132,9 @@ The package exports only the subpaths that have content. A caller that imports a
 
 ## Verification
 
-The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+Run `bun run docs:map` to generate the dependency graph in `docs/architecture/dependency-graph.json`. Run `bun run docs:check` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 3591 | dependency-graph.json |
-| totalReExports | 930 | dependency-graph.json |
+| totalExports | generated | dependency-graph.json |
+| totalReExports | generated | dependency-graph.json |
