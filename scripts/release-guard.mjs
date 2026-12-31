@@ -122,11 +122,11 @@ export function entryFilesOf(pkg) {
 /**
  * Compares the list of `npm pack --dry-run --json` with the requirements.
  *
- * @param {object} options
- * @param {string[]} options.packed Packed paths.
- * @param {object} options.pkg The manifest.
- * @param {object} options.requirements
- * @param {(relativePath: string) => boolean} options.sourceExists True when the file exists in the package folder.
+ * The caller supplies these fields in one object.
+ * @param {string[]} packed Packed paths.
+ * @param {object} pkg The manifest.
+ * @param {object} requirements
+ * @param {(relativePath: string) => boolean} sourceExists True when the file exists in the package folder.
  */
 export function checkPackList({ packed, pkg, requirements, sourceExists }) {
   const problems = [];
@@ -155,10 +155,10 @@ export function checkPackList({ packed, pkg, requirements, sourceExists }) {
 /**
  * Checks that the build output exists and is not older than the sources.
  *
- * @param {object} options
- * @param {{ path: string, mtimeMs: number }[]} options.sources The files of the source folder and the build inputs.
- * @param {Map<string, number>} options.outputs Output path to modification time.
- * @param {object} options.requirements
+ * The caller supplies these fields in one object.
+ * @param {{ path: string, mtimeMs: number }[]} sources The files of the source folder and the build inputs.
+ * @param {Map<string, number>} outputs Output path to modification time.
+ * @param {object} requirements
  */
 export function checkBuild({ sources, outputs, requirements }) {
   const problems = [];
@@ -242,10 +242,10 @@ export function registryViewArgs(spec, field, json) {
 /**
  * Checks that the registry does not hold the version. A failed lookup is a failed check.
  *
- * @param {object} options
- * @param {string} options.name
- * @param {string} options.version
- * @param {() => { status: number, stdout: string, stderr: string }} options.lookup `npm view <name> versions --json`
+ * The caller supplies these fields in one object.
+ * @param {string} name
+ * @param {string} version
+ * @param {() => { status: number, stdout: string, stderr: string }} lookup `npm view <name> versions --json`
  */
 export function checkVersionNotPublished({ name, version, lookup }) {
   if (!PACKAGE_NAME.test(String(name)) || !VERSION.test(String(version))) {
@@ -312,13 +312,13 @@ const ASSET_KINDS = {
  * Checks that each TeX bundle of the pin list is at the release URL, with the pinned size and sha256.
  * The same check serves the release sources: a source is a file that the release carries beside the bundles.
  *
- * @param {object} options
- * @param {unknown} options.pins The parsed list: { file, sha256, bytes } entries.
- * @param {"bundle" | "source"} [options.kind] The kind of the pin list. It sets the problem codes and the words of the messages.
- * @param {string} options.baseUrl The release URL. `{version}` stands for the version.
- * @param {string} [options.version]
- * @param {(url: string, options: { maxBytes: number, timeoutMs: number }) => Promise<{ status: number, bytes: number, sha256: string }>} options.fetchAsset
- * @param {number} [options.timeoutMs]
+ * The caller supplies these fields in one object.
+ * @param {unknown} pins The parsed list: { file, sha256, bytes } entries.
+ * @param {"bundle" | "source"} [kind] The kind of the pin list. It sets the problem codes and the words of the messages.
+ * @param {string} baseUrl The release URL. `{version}` stands for the version.
+ * @param {string} [version]
+ * @param {(url: string, options: { maxBytes: number, timeoutMs: number }) => Promise<{ status: number, bytes: number, sha256: string }>} fetchAsset
+ * @param {number} [timeoutMs]
  */
 export async function checkBundles({ pins, baseUrl, version, fetchAsset, timeoutMs = 180000, kind = "bundle" }) {
   const words = ASSET_KINDS[kind];
@@ -403,12 +403,12 @@ export function readTarEntries(buffer) {
 /**
  * Compares a tarball with the dry run of the package folder, the manifest and the list of TeX bundles.
  *
- * @param {object} options
- * @param {{ path: string, size: number, data: Buffer }[]} options.tarEntries
- * @param {string[]} options.packed The list of `npm pack --dry-run --json`.
- * @param {object} options.pkg The manifest of the package folder.
- * @param {string | Buffer} options.sourcePins The text of the pin list of the source.
- * @param {string} options.shippedPinsPath The path of the pin list inside the package.
+ * The caller supplies these fields in one object.
+ * @param {{ path: string, size: number, data: Buffer }[]} tarEntries
+ * @param {string[]} packed The list of `npm pack --dry-run --json`.
+ * @param {object} pkg The manifest of the package folder.
+ * @param {string | Buffer} sourcePins The text of the pin list of the source.
+ * @param {string} shippedPinsPath The path of the pin list inside the package.
  */
 export function checkTarball({ tarEntries, packed, pkg, sourcePins, shippedPinsPath }) {
   const problems = [];
@@ -503,11 +503,10 @@ function checkPublished({ tarball, pkg, io }) {
 /**
  * Runs the checks. Does no I/O of its own: `io` supplies the files, the commands and the network.
  *
- * @param {object} options
- * @param {string} options.root The package folder, for messages.
- * @param {string[]} options.argv
- * @param {object} options.requirements
- * @param {object} options.io readText, readBinary, listFiles, mtime, sourceExists, packDryRun, git, npmView, npmViewDist, fetchAsset, bundleUrl
+ * The caller supplies these fields in one object.
+ * @param {string[]} argv
+ * @param {object} requirements
+ * @param {object} io readText, readBinary, listFiles, mtime, sourceExists, packDryRun, git, npmView, npmViewDist, fetchAsset, bundleUrl
  * @returns {Promise<{ ok: boolean, lines: string[] }>}
  */
 export async function runGuard({ argv, requirements, io }) {
@@ -679,10 +678,10 @@ function walk(root, folder) {
  * Reads the release URL of the TeX bundles of one version from the built engine. The engine uses the same function
  * for the default of `texBundleUrl`, so the URL is written once, in `src/config.ts`.
  *
- * @param {object} options
- * @param {string} options.root The package folder.
- * @param {{ bundleUrlModule: string, bundleUrlExport: string }} options.requirements
- * @param {string} options.version
+ * The caller supplies these fields in one object.
+ * @param {string} root The package folder.
+ * @param {{ bundleUrlModule: string, bundleUrlExport: string }} requirements
+ * @param {string} version
  * @returns {Promise<string>}
  */
 export async function readBundleUrl({ root, requirements, version }) {

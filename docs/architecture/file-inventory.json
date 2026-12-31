@@ -33,7 +33,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 13
+      "loc": 14
     },
     {
       "file": "scripts/3d/check-prc.mjs",
@@ -124,7 +124,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 773
+      "loc": 772
     },
     {
       "file": "scripts/site.mjs",
@@ -7663,7 +7663,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 132
+      "loc": 145
     },
     {
       "file": "test/unit/render-page-config.test.ts",
@@ -8342,7 +8342,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 409
+      "loc": 413
     },
     {
       "file": "tools/tex/etrip.mjs",
@@ -8363,14 +8363,14 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 53
+      "loc": 54
     },
     {
       "file": "tools/tex/pascal.mjs",
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 1402
+      "loc": 1403
     },
     {
       "file": "tools/tex/primitives.mjs",
@@ -8461,7 +8461,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 65
+      "loc": 66
     },
     {
       "file": "tools/tex/trip-steps.mjs",
@@ -8482,7 +8482,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 177
+      "loc": 180
     },
     {
       "file": "tools/viewer/watch.ts",
@@ -8566,7 +8566,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 62
+      "loc": 66
     },
     {
       "file": "trials/t4-browser/assets/pinned.js",
@@ -8587,7 +8587,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 162
+      "loc": 163
     },
     {
       "file": "trials/t7-universal-fit/controls.ts",
@@ -8601,7 +8601,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "orphan",
-      "loc": 266
+      "loc": 281
     },
     {
       "file": "trials/t7-universal-fit/gen-cad.ts",

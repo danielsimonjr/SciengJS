@@ -1,5 +1,8 @@
 # TODO
 
+- [x] Refresh the architecture guides and connect the reports to the documentation index.
+- five-axis (architecture guides). Speed uses the existing map command. Stability uses the locked tool version. Reliability checks claims against source. Security keeps rendering local. Maintainability links the source and generated reports.
+
 - [x] Use fourJS Math and WebGL 2 for the 3D viewer (#363).
 - five-axis (viewer). The viewer loads 95% fewer module bytes and keeps the same controls. Tests check the camera and lighting at different scales. The browser checks the integrity of each module. The viewer uses the existing GLB writer.
 

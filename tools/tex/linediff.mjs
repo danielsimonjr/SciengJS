@@ -1,6 +1,7 @@
 // Line difference of two texts (longest common subsequence), in a unified-like form.
 // Returns the changed hunks; each line has a prefix: ' ' same, '-' only in a, '+' only in b.
 
+/** Compare two texts by line and collect the added and removed lines. */
 export function lineDiff(aText, bText, context = 2) {
   const a = aText.replace(/\r\n/g, '\n').split('\n');
   const b = bText.replace(/\r\n/g, '\n').split('\n');

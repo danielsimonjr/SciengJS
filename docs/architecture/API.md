@@ -1,7 +1,10 @@
-<!-- repo-map:no-verification -->
 # sciengjs public API
 
 ## Entry point `.`
+
+Import the public operations from `@danielsimonjr/sciengjs`.
+Search the [API reference](https://danielsimonjr.com/SciengJS/api/) for a symbol and follow its link to the source.
+See [the entry point](../../src/index.ts) and the `entry` list in the [export report](package-export-surfaces.json).
 
 ### `render(req, config?)`
 
@@ -9,12 +12,25 @@ Renders one source to one format.
 
 | Parameter | Type | Meaning |
 |---|---|---|
-| `req` | `RenderRequest` | The input type, the source, the output format and the options. |
+| `req` | `TypedRenderRequest<T, F>` | The input type, the source, the output format and the options. |
 | `config` | `Partial<SciengConfig>`, optional | Call options. They override the environment, the file and the defaults. |
 
-Returns `Promise<RenderResult>`. The result holds `bytes`, `mime`, `backend`, `warnings` and, when present, `assets`.
+Returns `Promise<RenderResult>`. The result holds `bytes`, `mime`, `backend`, `warnings` and optional `diagnostics` and `assets`.
 
 Rejects with `RenderError`. The codes are: `E_INPUT`, `E_UNSUPPORTED`, `E_LIMIT`, `E_TIMEOUT`, `E_STAGE_MISSING`, `E_CONFIG`, `E_INTEGRITY` and `E_INTERNAL`. The render never falls back to another format. `E_LIMIT` covers the source size, the heap limit of the render worker and the pixel buffer of a PNG render. A worker crash for any other reason is `E_INTERNAL`.
+
+### `check(req, config?)`
+
+Supply the input `type` and `source`. The stage reader returns a list of diagnostics without rendering an output file.
+The list is empty when the reader finds no problem. A malformed request or invalid configuration rejects with a `RenderError`.
+Use `toSarif` from [the SARIF module](../../src/sarif.ts) to convert diagnostics for a reporting tool.
+
+### `renderAll(requests, config?)`
+
+Pass an array of render requests. The promise returns a `RenderSettled` entry per request in input order.
+Read `result` when `ok` is true. Read `error` when `ok` is false.
+A failed render leaves other requests in the batch active.
+The whole batch rejects for an unreadable list, invalid configuration or a list longer than `maxBatchRequests`.
 
 ### Options of the graph stage
 
@@ -29,18 +45,23 @@ The PNG render draws text with the bundled font, Liberation Serif Regular 2.1.5.
 
 ### Graph size and `timeoutMs`
 
-The default `timeoutMs` is 60000. On one development host, the graph stage renders a 100-node seeded random graph in 0.79 s to 1.21 s warm. It renders a 200-node seeded random graph in 3.3 s to 6.6 s warm. The random graphs have two edges per node, drawn from a fixed seed. The times come from five runs. The trial graph `large200.dot` has 200 nodes and 399 edges. It takes 40 s to 44 s per warm render on the same host. The trial report T1 measured it at 12 s to 51 s per warm render, and at 153 s in one local run. Layout time depends on the graph, not only on the node count. A large graph can therefore pass `timeoutMs`. Such a render rejects with `E_TIMEOUT`. The caller raises `timeoutMs` for that graph.
+The [configuration loader](../../src/config.ts) sets the default `timeoutMs` to 60000.
+A render that exceeds the time limit rejects with `E_TIMEOUT`.
+Adjust the limit for graphs that need more layout time.
 
 ### Options of the Mermaid stage
 
 | Pair | Option | Type | Default | Meaning |
 |---|---|---|---|---|
 | `mermaid` to `svg` | `lenient` | `true` or `false` | `false` | Strict mode rejects a line outside the grammar with `E_INPUT`. The message gives the line number and the line text. Lenient mode skips the line and adds one warning that names the line. Any other option rejects with `E_INPUT`. |
-| `mermaid` to `png` | `lenient` | `true` or `false` | `false` | The same as `mermaid` to `svg`. |
+| `mermaid` to `png` | `lenient` | `true` or `false` | `false` | Native diagrams use the same parser as SVG. |
+| `mermaid` to `png` | `scale` | finite number above zero through `MAX_SCALE` | `1` | The option multiplies the pixel size on either route. |
 
-The stage reads the header line of the source after the front matter, the directives and the comment lines. The header names the diagram type: `classDiagram`, `stateDiagram-v2` or `sequenceDiagram`. Any other Mermaid type rejects with `E_UNSUPPORTED`, and the message names the browser stage. A class diagram and a state diagram go through the graph stage. A sequence diagram uses the layout of the Mermaid stage.
+The [router](../../src/mermaid/common.ts) skips front matter, directives, comments and blank lines.
+A word in `BROWSER_HEADERS` selects the browser stage. An unknown header rejects with `E_INPUT`.
+The native route uses the graph stage for class and state diagrams. Sequence diagrams use a separate layout.
 
-The sequence layout measures each text run as 8 px for each character. A label with wide characters can run past its box. The PNG render of a Mermaid source uses the same font rule as the DOT render. The key `rasterFont` changes the font of the Mermaid render and the DOT render.
+The sequence layout measures each text run as 8 px for each character. A label with wide characters can run past its box. The native PNG render of a Mermaid source uses the same font rule as the DOT render. The key `rasterFont` changes the font of the Mermaid render and the DOT render.
 
 ### `capabilities(config?)`
 
@@ -52,10 +73,13 @@ A pair can have inputs that need different stages. The entry of such a pair hold
 
 | Pair | The routes |
 |---|---|
-| `mermaid` to `svg`, `png` and `pdf` | The native route holds `classDiagram`, `classDiagram-v2`, `stateDiagram-v2` and `sequenceDiagram` in `diagrams`. The browser route holds every other Mermaid header word, for example `flowchart` and `stateDiagram`. For `pdf`, both routes need the browser stage. |
+| `mermaid` to `svg`, `png` and `pdf` | The native route holds `classDiagram`, `classDiagram-v2`, `stateDiagram-v2` and `sequenceDiagram` in `diagrams`. The browser route lists the headers in [`BROWSER_HEADERS`](../../src/mermaid/diagrams.ts), for example `flowchart` and `stateDiagram`. For `pdf`, both routes need the browser stage. |
 | `html` to `md` | The native route has no option. The browser route has `option` `{ name: "browser", value: true }`, and it needs the browser stage. |
 
-The router of the render reads the same table of header words, so the answer and the render cannot differ. A TikZ pair has a `note`: the TeX bundles load on first use from `texBundleUrl` or `cacheDir`, and a download needs `allowNetwork` set to `tex-bundles`.
+The router and `capabilities` read the same table of header words.
+A TikZ pair includes a `note` about the TeX bundles.
+The stage loads the bundles from `texBundleUrl` or `cacheDir` on first use.
+A download needs a network policy that permits TeX bundles.
 
 ### `loadConfig(options?, deps?)`
 
@@ -69,23 +93,27 @@ Resolves the configuration. Returns `Promise<SciengConfig>`. It rejects with `E_
 | `code` | `RenderErrorCode` | One of the eight codes. |
 | `message` | `string` | The message. |
 | `line` | `number \| undefined` | The one-based source line, when the failure has one. |
-| `column` | `number \| undefined` | The one-based source column, when the failure has one. |
+| `column` | `number \| undefined` | The one-based source column in UTF-16 code units, when available. |
+| `limit` | `ErrorLimit \| undefined` | The failed bound for `E_LIMIT`. |
 
 ### Types
 
 | Type | Values |
 |---|---|
-| `InputType` | `dot`, `mermaid`, `math`, `tikz`, `plot`, `sysml`, `step`, `iges`, `brep`, `cad`, `html` |
-| `OutputFormat` | `svg`, `png`, `pdf`, `html`, `md`, `glb`, `stl`, `3mf`, `dxf` |
-| `RenderRequest` | `{ type, source, format, options? }`. The `source` is text, or bytes for `step`, `iges` and `brep`. |
-| `RenderResult` | `{ bytes, mime, backend, warnings, assets? }` |
+| `InputType` | See `INPUT_TYPES` in [the type definitions](../../src/types.ts). |
+| `OutputFormat` | See `OUTPUT_FORMATS` in [the type definitions](../../src/types.ts). Query `capabilities` for supported pairs. |
+| `RenderRequest` | `{ type, source, format, options? }`. See `BINARY_INPUT_TYPES` for formats that need bytes. |
+| `RenderResult` | `{ bytes, mime, backend, warnings, diagnostics?, assets? }` |
 | `RenderAsset` | `{ name, bytes, mime }` |
 | `Capability` | `{ type, format, stage, ready, reason?, note?, routes? }` |
 | `CapabilityRoute` | `{ route, stage, ready, reason?, diagrams?, option? }` |
-| `SciengConfig` | The eight configuration keys. `browser` and `rasterFont` are optional. |
+| `SciengConfig` | See [the configuration fields](../../src/config.ts). `browser` and `rasterFont` are optional. |
 | `NetworkPolicy` | `none`, `tex-bundles`, `tex-bundles,images` |
 
 ## Subpaths
+
+The table gives examples. The [manifest](../../package.json) lists the public module and schema paths.
+For example, `./model` exports `readModelFile` and `convertModelFile`.
 
 | Subpath | Content |
 |---|---|
@@ -101,3 +129,12 @@ Resolves the configuration. Returns `Promise<SciengConfig>`. It rejects with `E_
 | `./browser` | The browser stage. It exports `CdpConnection`, `forcedBrowserFlags`, `startRefusingProxy`, `renderHtmlPage` and their types. |
 
 The package exports only the subpaths that have content. A caller that imports a subpath loads no WASM file.
+
+## Verification
+
+The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+
+| Claim | Value | Source |
+|---|---|---|
+| totalExports | 3591 | dependency-graph.json |
+| totalReExports | 930 | dependency-graph.json |

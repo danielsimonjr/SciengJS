@@ -1,23 +1,26 @@
 # sciengjs overview
 
-`@danielsimonjr/sciengjs` is a TypeScript library. The library renders science and engineering sources to SVG, PNG, PDF, HTML, Markdown, GLB, STL, 3MF and DXF. The library runs on the local machine. The library sends no source to a web service.
+`@danielsimonjr/sciengjs` renders science and engineering sources on the local machine.
+Use the [public API](API.md) to check sources, render documents and query available conversions.
 
-Status: each stage of the design exists. The stages are graph, raster, mermaid, math, plot, sysml, bpmn, dmn, network, wavedrom, newick, geojson, dxf, tex, browser, html and mesh. The registry `src/pairs.ts` lists each pair of an input type and an output format. A pair with no backend rejects with `E_UNSUPPORTED`. A pair that needs the browser stage rejects with `E_STAGE_MISSING` when no browser is set. `capabilities` tells which pairs are ready on the host.
+The [pair table](../../src/pairs.ts) lists conversions. The [registry](../../src/registry.ts) selects an implementation.
+The [architecture guide](ARCHITECTURE.md) explains the worker boundary.
+See [components](COMPONENTS.md) for module responsibilities and [data flow](DATAFLOW.md) for request paths.
 
 ## What the engine does
 
 - It accepts a source and an output format. The render returns the bytes, the MIME type, the backend name and the warnings.
 - It rejects an unsupported pair with `E_UNSUPPORTED`. It never falls back to another format.
 - The engine draws Mermaid class, state and sequence diagrams itself. The graph stage draws a class diagram and a state diagram. The engine draws a sequence diagram with its own layout. Other Mermaid diagram types go to the browser stage, which runs the pinned Mermaid build.
-- It treats each source as untrusted. The graph, mermaid, plot, wavedrom, newick, geojson, dxf and tex stages pass each SVG that they make through `sanitizeSvg` in `src/svg/safe.ts`. The sysml, bpmn, scxml, cmmn, modelica and network stages reach it through the graph stage. The dmn stage reaches it through the graph stage for a requirements diagram, and it passes the SVG of a decision table through `sanitizeSvg`. The browser stage blocks every network request except the page and the pinned assets.
-- It runs each render in a worker thread. A render that passes its time limit ends with `E_TIMEOUT`. A render that passes its heap limit ends with `E_LIMIT`.
-- It reads its settings from a configuration file, from environment variables and from the call options. The precedence is: call option, environment, file, default.
+- The engine treats input as untrusted. See [SVG sanitisation](DATAFLOW.md#the-svg-sanitiser) and [browser isolation](DATAFLOW.md#the-browser-stage).
+- A worker executes the backend. Eligible backends can reuse a worker.
+- Call options override environment variables, file settings and defaults, in that order.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `src/index.ts` | The public API: `render`, `capabilities` and the types. |
+| `src/index.ts` | The public entry point for `render`, `renderAll`, `check`, `capabilities`, `loadConfig` and the shared types. |
 | `src/core.ts` | The render and capability logic, with an injectable registry. |
 | `src/config.ts` | The configuration loader. |
 | `src/assets.ts` | The asset folder: the check of `assetsUrl`, the bundled font path, and the reads of the font and the WASM file. |
@@ -27,7 +30,7 @@ Status: each stage of the design exists. The stages are graph, raster, mermaid, 
 | `src/registry.ts` | The stage registry: a map from `type:format` to a backend module. |
 | `src/pairs.ts` | The table of supported pairs and their stages. |
 | `src/svg/` | `safe.ts`: the SVG text escape and the SVG sanitiser that the stages share. |
-| `src/worker/` | The worker runner and the worker entry. |
+| `src/worker/` | The worker pool, worker entry, protocol and lifecycle controls. |
 | `src/graph/` | The graph stage: the DOT to SVG wrapper, the image attribute scanner, the text helpers of the DOT adapters and the backends (SVG, PNG and PDF). |
 | `src/raster/` | The raster stage: SVG to PNG through resvg, and the font check. |
 | `src/mermaid/` | The Mermaid stage: the header and option reader, the parsers of the class, state and sequence diagrams, the DOT builders, the sequence layout, the SVG render, and the route of the other diagram types to the browser stage. |
@@ -47,13 +50,15 @@ Status: each stage of the design exists. The stages are graph, raster, mermaid, 
 | `src/wavedrom/` | The WaveDrom stage: the reader of the WaveJSON subset, the layout and the SVG writer of a timing diagram, and the SVG, PNG and PDF backends. |
 | `src/vcd/` | The VCD reader of the WaveDrom stage: the reader of a four-state value change dump, the sampling of a window to the rows of a timing diagram, the waveform structure, and the SVG, PNG, PDF and JSON backends. |
 | `src/tex/` | The tex stage: the own WASM build of `tex.web` with `etex.ch`, the bundle download and check, the package detection, the preamble reader, the file tree and host of the engine, the DVI to SVG converter, and the SVG, PNG and PDF backends. `bundles.json` pins the bundles. `libraries.json` lists the TikZ and pgf libraries. |
-| `src/browser/` | The browser stage: the Chrome DevTools Protocol client, the browser flags and profile, the refusing proxy, the pinned Mermaid and Three.js assets, the page render, and the PNG and PDF backends. |
+| `src/browser/` | The browser stage: the Chrome DevTools Protocol client, the browser flags and profile, the refusing proxy, the pins for Mermaid, Plotly Basic and fourJS Math, the page render, and the PNG and PDF backends. |
 | `src/html/` | The html stage: HTML to Markdown through parse5, the image download, and the md backend. |
 | `src/molecule/` | The molecule code of the mesh stage: the XYZ, PDB and CIF readers, the cell matrix, the element table, the bond search on a grid of cells, the builder of the mesh of spheres and cylinders, and the JSON backend. |
-| `src/mesh/` | The mesh stage. It holds the STEP, IGES and BREP reader through occt-import-js, the CAD document reader, the builder functions and the solid operations through manifold-3d. It also holds the writers for glTF binary, STL, 3MF and DXF, the viewer page, the design-for-manufacture report, the drawing, and the backends with their output limits. |
-| `assets/` | The files that ship in the package: the bundled raster font, the licence texts, and the build outputs `index_bg.wasm`, `mermaid.min.js` and six `three.*.js` files. |
-| `scripts/` | `prepare-build.mjs`, which the build runs. The script writes `src/version.ts` and copies `index_bg.wasm`, `mermaid.min.js` and the Three.js files into `assets/`. `mermaid-licenses.mjs` writes `assets/licenses/mermaid-bundle.txt`. |
+| `src/mesh/` | The mesh stage. It holds the STEP, IGES and BREP reader through occt-import-js, the CAD document reader, the builder functions and the solid operations through manifold-3d. It also holds the writers for glTF binary, STL, 3MF and DXF, the WebGL 2 viewer page, the design-for-manufacture report, the drawing, and the backends with their output limits. |
+| `assets/` | The package includes the raster font, licence texts, resvg and kernel WASM files, Mermaid and eight fourJS Math modules. |
+| `scripts/` | `prepare-build.mjs` writes `src/version.ts` and compiles the kernels. It copies resvg, Mermaid, the viewer modules and the structure schemas. `mermaid-licenses.mjs` writes `assets/licenses/mermaid-bundle.txt`. |
 | `tools/tex/` | The tools that build the TeX programs, the format and the bundles from the pinned sources. |
+| `site/` | The [website and API reference](../README.md#website). Run `bun run docs:site` to generate both pages. Git ignores the output. |
+| `test/scripts/site.test.mjs` | The test checks the example, public exports and links. It compares the pages from two builds. |
 | `test/unit/` | Unit tests of each module. |
 | `test/corpus/` | The DOT, Mermaid, TikZ and mesh corpora: each source and its expected output. |
 | `test/integration/` | The tests that need a browser or a TeX build. |
@@ -63,22 +68,16 @@ Status: each stage of the design exists. The stages are graph, raster, mermaid, 
 | `test/support/` | Test-only helpers: the SVG comparison, the Bun global scan, the network guard, the page checker, the TeX engine loader and the stub backends. |
 | `test/smoke/smoke.mjs` | The Node smoke test of the built package. |
 
-## Numbers
-
-`repo-tools map` measures the values in the table below. The gate checks each value against a new parse.
-
-Regenerate: `repo-tools map . --out=docs/architecture` · Check: `repo-tools check . --docs=docs/architecture`
-
 ## Verification
 
-Two tools measure the repository. The tools use different scopes.
-
-The table lists `repo-tools map` metrics. `repo-tools map` parses each source file that git tracks, in `src/`, `test/` and `trials/`. The gate compares each row with a new parse.
+Run `bun run tools:deps` to regenerate the [reports](../README.md).
+Run `bun run docs:check` to compare the claims with a fresh graph.
+The [inventory](file-inventory.json) lists the tracked files in the census.
 
 | Claim | Value | Source |
 |---|---|---|
 | totalSourceFiles | 1235 | repo-tools map |
-| totalLinesOfCode | 181581 | repo-tools map |
+| totalLinesOfCode | 181624 | repo-tools map |
 | totalExports | 3591 | repo-tools map |
 | totalTypeOnlyImports | 486 | repo-tools map |
 | totalModules | 3 | repo-tools map |

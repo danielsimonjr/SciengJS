@@ -76,6 +76,7 @@ function leaves(x: any, path: string, out: Array<[string, unknown]>) {
   out.push([path, x]);
 }
 
+/** Account for each source leaf in the typed representation or the conversion rules. */
 export function noCheating(schema: string, original: any, d: CoreDoc) {
   const { bag, problems, opaque } = typedPlaces(d);
   const all: Array<[string, unknown]> = [];

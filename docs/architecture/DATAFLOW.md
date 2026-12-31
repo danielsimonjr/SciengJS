@@ -1,24 +1,25 @@
-<!-- repo-map:no-verification -->
 # sciengjs data flow
 
 ## A render
 
-1. The caller calls `render(req, config?)` from `src/index.ts`.
-2. `render` calls `renderWithRegistry` in `src/core.ts` with the built-in registry.
-3. `loadConfig` in `src/config.ts` resolves the configuration. The order is: call option, environment, file, default.
-4. The request checks run in this order:
-   1. The input type is known. Otherwise the render rejects with `E_INPUT`.
-   2. The output format is known. Otherwise the render rejects with `E_INPUT`.
-   3. The pair is in the table. Otherwise the render rejects with `E_UNSUPPORTED`.
-   4. The source kind matches the input type. Otherwise the render rejects with `E_INPUT`.
-   5. The source size is within `maxSourceBytes`. Otherwise the render rejects with `E_LIMIT`. Heap exhaustion of the render worker also rejects with `E_LIMIT`.
-   6. The registry has a backend for the pair. Otherwise the render rejects with `E_UNSUPPORTED`.
-   7. The browser path exists when the stage needs a browser. Otherwise the render rejects with `E_STAGE_MISSING`.
-5. When the registry entry has a `preload`, the main thread runs it and puts the result in `settings.texCore`. Only the tikz entries have a preload. A `RenderError` of the preload goes to the worker in `settings.texCoreError`. Any other failure gives no value, and the worker loads the data itself. The time of the preload counts against the time limit. The worker gets the time that is left. No time left gives `E_TIMEOUT`.
-6. `runInWorker` in `src/worker/run.ts` starts a worker. The worker runs `src/worker/entry.ts`.
-7. The entry imports the backend module that the registry names. It calls `render` on that module and posts one message.
-8. The main thread settles on the first of: the message, a worker error, a worker exit, or the time limit. It then terminates the worker.
-9. `renderWithRegistry` returns the bytes, the MIME type, the backend name and the warnings.
+1. The [public entry](../../src/index.ts) loads the core and registry for `render`.
+2. [The core](../../src/core.ts) reads the request and resolves the configuration.
+3. `renderCheckedWithConfig` checks the output format. For model input, `openModel` runs before native pair selection.
+4. For a native source, the core checks the input type, pair and options.
+5. The core checks the source size against `maxSourceBytes`. It obtains the backend from the [registry](../../src/registry.ts).
+6. The dispatcher accounts for preload time. The remaining time and heap limit apply to the worker job.
+7. The [pool](../../src/worker/pool.ts) can reuse a worker for an eligible backend. Other jobs use [the individual runner](../../src/worker/run.ts).
+8. The dispatcher closes the optional bundle service in a `finally` block.
+9. `renderResult` prepares the bytes, MIME type, backend name and warnings for the caller.
+
+## Batch rendering and source checks
+
+`renderAllWithRegistry` validates the request list and checks `maxBatchRequests`.
+`runBounded` limits the number of active renders to `batchConcurrency`.
+The result array preserves request order and stores failures beside successful results.
+
+`checkWithDeps` reads a check request, runs the reader and returns diagnostics.
+The caller receives no rendered bytes. See [the public operations](API.md).
 
 ## A DOT render to PNG
 
@@ -31,17 +32,17 @@
 ## A Mermaid render
 
 1. The registry names the backend `mermaid/native` for `mermaid` to `svg`. The module is `src/mermaid/backend-svg.ts`. For `mermaid` to `png`, the registry names `mermaid/native+raster/resvg`. The module is `src/mermaid/backend-png.ts`.
-2. `prepare` in `src/mermaid/common.ts` reads the front matter, the directives and the comment lines. It reads the header line. A type that the native layouts do not draw rejects with `E_UNSUPPORTED`. It reads the option `lenient`. Any other option rejects with `E_INPUT`.
+2. The [header tables](../../src/mermaid/diagrams.ts) distinguish native layouts from browser routes. For example, `flowchart` needs the browser.
 3. A class diagram goes to `parseClassDiagram` and `classToDot`. A state diagram goes to `parseStateDiagram` and `stateToDot`. Each DOT source goes to `modelDotToSvg` in `src/graph/dot.ts`.
 4. A sequence diagram goes to `parseSequenceDiagram`. `layoutSequence` in `src/mermaid/sequence-layout.ts` writes the SVG. The viz library does not run for a sequence diagram.
-5. A line outside the grammar rejects the render with `E_INPUT` in strict mode. In lenient mode, the parser skips the line and adds one warning.
-6. The PNG backend renders the SVG with `svgDocumentToPng` in `src/graph/backend-png.ts`. The PNG backend uses the same font rule as the DOT render.
-7. The result holds the bytes and the warnings. The warnings are the parser warnings, then the DOT warnings.
+5. A native parser rejects an unsupported line with `E_INPUT` in strict mode. In lenient mode, the parser skips the line and adds a warning.
+6. The [PNG backend](../../src/mermaid/backend-png.ts) rasterises the native SVG or takes a browser screenshot.
+7. The result holds the output bytes and the warnings for the selected route.
 
 ## The SVG sanitiser
 
 1. A stage builds SVG text. It escapes each text that comes from the source with `escapeXml` or `xmlSafe` of `src/svg/safe.ts`. A character that XML 1.0 forbids becomes U+FFFD.
-2. Five render paths pass the SVG text through `sanitizeSvg`. The paths are `drawDot` of `src/graph/dot.ts`, under `dotToSvg` and `modelDotToSvg`, and the sequence render of `src/mermaid/render.ts`. The other paths are the browser route of `src/mermaid/backend-svg.ts`, the plotter of `src/plot/plotter.ts` and `renderTex` of `src/tex/render.ts`. The sysml stage reaches `sanitizeSvg` through `modelDotToSvg`.
+2. Several stages use `sanitizeSvg`. For example, the graph stage checks the SVG that the DOT renderer returns.
 3. `sanitizeSvg` reads the text as strict XML 1.0. A text that is not well-formed rejects with `E_INPUT`. A root other than `svg` and a DOCTYPE with an internal subset also reject.
 4. It keeps the elements, attributes, links, resource references and CSS of its allow-lists. A link is http, https, mailto, a fragment or a relative path. A resource reference is a fragment, or a png, jpeg, gif or webp data URL on an `image` element. A CSS `url()` names a fragment.
 5. `sanitizeSvg` removes anything else and adds one warning for each removal. The removed parts include an element outside the list, with its content, and an `on*` attribute. The sanitiser also removes an unsafe `style` and a processing instruction other than the XML declaration.
@@ -67,16 +68,17 @@ The math stage and the mesh drawing do not call `sanitizeSvg`.
 2. `renderHtmlPage` in `src/browser/render.ts` starts a refusing proxy on a loopback port. The proxy answers 403 to each request and records the host.
 3. `renderHtmlPage` makes a new profile folder with the prefix `sciengjs-browser-` and starts the browser with the flags of `src/browser/flags.ts`. The flags send all traffic to the proxy and turn off sync, updates and pings. The flags never include `--no-sandbox`.
 4. It waits for the `DevToolsActivePort` file, then connects the client of `src/browser/cdp.ts`. The page work gets 0.8 of the time limit. The cleanup gets the rest.
-5. The interceptor answers the request for the page itself and the requests for the pinned assets. The page is `http://sciengjs-page.invalid/`. A pinned asset is the Mermaid build or a Three.js module file. The engine reads each pinned asset from the assets folder and checks its sha256 before the interceptor serves it. The interceptor fails every other request and records its URL as a warning.
+5. The interceptor answers the request for the page itself and the requests for the pinned assets. The page is `http://sciengjs-page.invalid/`. A pinned asset is the Mermaid build or a fourJS Math module. The engine reads each pinned asset from the assets folder and checks its sha256 before the interceptor serves it. The interceptor fails every other request and records its URL as a warning.
 6. The capture depends on the format. A png is a screenshot of the page, or of the first element that matches the option `selector`. A pdf is the printed page. The page size is fitted to the drawing.
-7. A `finally` block closes the browser over DevTools, ends its process tree, closes the proxy and removes the profile folder.
+7. After success or failure, the renderer closes the DevTools connection and stops the browser process tree if the browser started. The renderer then closes the proxy and removes the profile. A launch error without a process ID needs no process sweep.
 
 ## A mesh render
 
 1. A `step`, `iges` or `brep` source is bytes. `src/mesh/read.ts` reads it through occt-import-js into triangles. A reader failure or a file with no triangles rejects with `E_INPUT`.
 2. A `cad` source is a JSON document. `parseCadDocument` checks it. A document over `maxCadNodes` nodes or over `maxCadFacets` estimated facets rejects with `E_LIMIT`. `src/mesh/cad-build.ts` builds the solid through manifold-3d.
 3. The backend checks that the size of the output stays within `maxMemoryMb` before the writer starts.
-4. The writers make glTF binary, STL, 3MF and DXF. The html backend embeds the glb in a Three.js viewer page. The png and pdf backends print that page, or the drawing of a CAD document, through the browser stage.
+4. The writers produce formats such as GLB, STL, 3MF and DXF. The HTML backend embeds the GLB in a WebGL 2 viewer. The viewer uses fourJS Math for the camera and model transforms.
+5. The browser captures the viewer without controls for PNG, WebP and JPEG output. The 3D PDF backend embeds a poster from the same viewer and a U3D or PRC model.
 
 ## Errors
 
@@ -85,3 +87,22 @@ A backend throws a `RenderError` to report a code. Any other error becomes `E_IN
 ## Capabilities
 
 `capabilities(config?)` loads the configuration. It lists each pair of the table. A pair is ready when the registry has its backend. A browser pair is also ready only when `browser` is set. A pair whose inputs need different stages also lists its routes, each with its own stage and readiness. The Mermaid router and the answer read one table of header words (`src/mermaid/diagrams.ts`).
+
+## Website build
+
+1. The [generator](../../scripts/generate-site.mjs) reads the install command and quick start example from the README.
+2. It runs `repo-tools map` in the repository and writes the graph and API data to a temporary folder.
+3. It reads root signatures from the API data for `src/index.ts`.
+4. For each typed subpath in `package.json`, it finds the exports of the source entry in the graph.
+5. [`writeSite`](../../scripts/site.mjs) writes `site/index.html` and `site/api/index.html`.
+
+The site build leaves the [architecture reports](../README.md#generate-and-check-the-reports) unchanged.
+
+## Verification
+
+The [dependency graph](dependency-graph.json) covers the repository. Run `bun run docs:check` to verify the claims.
+
+| Claim | Value | Source |
+|---|---|---|
+| runtimeCircularDeps | 0 | dependency-graph.json |
+| entryRoots | 452 | dependency-graph.json |

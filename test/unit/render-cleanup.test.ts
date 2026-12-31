@@ -97,6 +97,19 @@ describe("a failure of the cleanup of renderHtmlPage never replaces the error of
     expect((err.cause as Error).message).toBe(`cleanup of the job folder ${dirname(profile())} failed: the folder is held`);
   }, 30000);
 
+  test("a missing executable leaves a job folder to reap but no process to sweep", async () => {
+    const { request, profile } = requestWithNoBrowser();
+    const sweeps: Array<boolean | undefined> = [];
+    const err = await rejectionOf(
+      renderHtmlPage({ ...request, browser: request.browser + ".missing" }, {
+        reapJob: async (_folder, _waitMs, deps) => (sweeps.push(deps?.mustSweep), []),
+      }),
+    );
+    cleanups.push(() => removeOwnJob(profile()));
+    expect(err.code).toBe("E_STAGE_MISSING");
+    expect(sweeps).toEqual([false]);
+  }, 30000);
+
   test("a direct caller whose browser process started asks its reap for the sweep, on each system", async () => {
     // The node program exits at once on the flags of a browser, but its process started, so a helper can name the job folder.
     const { request, profile } = requestWithNoBrowser();

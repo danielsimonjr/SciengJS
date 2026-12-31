@@ -6,12 +6,14 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { performance } from 'node:perf_hooks';
 
+/** Read a required environment variable or report its missing name. */
 export function requiredEnv(name) {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is not set`);
   return value;
 }
 
+/** Load the TeX runtime and the format for the trial. */
 export function loadEngine(formatDir) {
   const web2jsDir = requiredEnv('SCIENG_WEB2JS_DIR');
   const requireFromWeb2js = createRequire(path.join(web2jsDir, 'package.json'));
@@ -26,6 +28,7 @@ export function loadEngine(formatDir) {
   return { library, kpathsea, pages, module, wasmCompileMs, coreDump: null };
 }
 
+/** Set the memory image for the TeX trial. */
 export function setCoreDump(engine, bytes) {
   if (bytes.length !== engine.pages * 65536) {
     throw new Error(`core dump has ${bytes.length} bytes, expected ${engine.pages * 65536}`);
@@ -34,6 +37,7 @@ export function setCoreDump(engine, bytes) {
 }
 
 // Renders one input. The caller sets the working directory first: TeX writes its DVI there.
+/** Run TeX on one input and return the output of the trial. */
 export function renderTex(engine, workdir, inputName, sourceText) {
   const sourcePath = path.join(workdir, inputName);
   fs.writeFileSync(sourcePath, sourceText);
