@@ -10,6 +10,7 @@ from pxr import Usd, UsdGeom, UsdShade, UsdUtils
 
 
 def check_mesh(mesh, part):
+    """Compare the mesh connectivity, colours and material assignments with the expected part."""
     points = mesh.GetPointsAttr().Get()
     assert len(points) == part["vertices"]
     assert list(mesh.GetFaceVertexCountsAttr().Get()) == [3] * part["triangles"]
@@ -33,6 +34,7 @@ def check_mesh(mesh, part):
 
 
 def check(path, expected):
+    """Verify the archive layout and compare the USD stage with the expected model."""
     with ZipFile(path) as archive:
         assert archive.testzip() is None
         layer, = archive.infolist()

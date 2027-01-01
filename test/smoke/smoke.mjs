@@ -65,20 +65,14 @@ try {
   if (!readFileSync(shippedMermaid).equals(readFileSync(lockedMermaid))) {
     throw new Error("the shipped assets/mermaid.min.js differs from the locked mermaid dist file");
   }
-  // The tarball must ship the six pinned Three.js files that the viewer page and the png render need.
-  const threeFiles = {
-    "three.module.js": "build/three.module.js",
-    "three.core.js": "build/three.core.js",
-    "three.OrbitControls.js": "examples/jsm/controls/OrbitControls.js",
-    "three.GLTFLoader.js": "examples/jsm/loaders/GLTFLoader.js",
-    "three.BufferGeometryUtils.js": "examples/jsm/utils/BufferGeometryUtils.js",
-    "three.SkeletonUtils.js": "examples/jsm/utils/SkeletonUtils.js",
-  };
-  for (const [shipped, inPackage] of Object.entries(threeFiles)) {
+  // Check every viewer module against the lockfile installation, including transitive imports.
+  if (readdirSync(installedAssets).some((file) => file.startsWith("three."))) throw new Error("obsolete Three.js viewer files shipped");
+  const { FOURJS_MODULES } = await import(pathToFileURL(join(repo, "dist", "browser", "pinned.js")).href);
+  for (const { file: shipped, path: inPackage } of FOURJS_MODULES) {
     const shippedFile = join(installedAssets, shipped);
     if (!existsSync(shippedFile)) throw new Error("the installed package has no assets/" + shipped);
-    if (!readFileSync(shippedFile).equals(readFileSync(join(repo, "node_modules", "three", inPackage)))) {
-      throw new Error("the shipped assets/" + shipped + " differs from the locked three file");
+    if (!readFileSync(shippedFile).equals(readFileSync(join(repo, "node_modules", "@danielsimonjr", "fourjs-math", inPackage)))) {
+      throw new Error("the shipped assets/" + shipped + " differs from the locked fourJS Math file");
     }
   }
   // A folder with the bundled font and no WASM file: a render through the folder must reject with E_STAGE_MISSING.
@@ -168,7 +162,7 @@ const glbView = new DataView(glb.bytes.buffer, glb.bytes.byteOffset, glb.bytes.b
 if (glb.mime !== "model/gltf-binary" || glbView.getUint32(0, true) !== 0x46546c67 || glbView.getUint32(8, true) !== glb.bytes.byteLength) throw new Error("brep to glb returned no glTF binary");
 const viewer = await render({ type: "brep", source: brep, format: "html" }, {});
 const viewerText = new TextDecoder().decode(viewer.bytes);
-if (!viewerText.includes('<script type="importmap">') || !viewerText.includes("https://cdn.jsdelivr.net/npm/three@") || !viewerText.includes("GLB_BASE64")) throw new Error("brep to html returned no viewer page");
+if (!viewerText.includes('<script type="importmap">') || !viewerText.includes("https://cdn.jsdelivr.net/npm/@danielsimonjr/fourjs-math@") || !viewerText.includes("GLB_BASE64")) throw new Error("brep to html returned no viewer page");
 const cadSource = JSON.stringify({ version: 1, model: { type: "difference", children: [{ type: "cube", size: 2, center: true }, { type: "sphere", radius: 1.2 }] } });
 const stl = await render({ type: "cad", source: cadSource, format: "stl" }, {});
 const stlFacets = new DataView(stl.bytes.buffer, stl.bytes.byteOffset, stl.bytes.byteLength).getUint32(80, true);

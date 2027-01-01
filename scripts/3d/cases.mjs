@@ -7,6 +7,7 @@ export const cases = {
   usdc: "usdc/box-quads.usdc", usdz: "usdz/box.usdz", "binary-package": "usdc/binary.usdz",
 };
 
+/** Read a corpus file as text or bytes for the selected render input. */
 export function input(type, path) {
   const source = readFileSync("test/corpus/" + path, ["cad", "obj", "usda"].includes(type) ? "utf8" : null);
   return { type, source, options: {} };

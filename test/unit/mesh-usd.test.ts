@@ -1,7 +1,5 @@
 /** Check USD text, the ZIP structure and the orientation of the meshes after a round trip. */
 import { describe, expect, test } from "bun:test";
-// @ts-expect-error: three ships fflate as plain JavaScript with no types.
-import { gzipSync, unzipSync } from "three/examples/jsm/libs/fflate.module.js";
 import { renderWithRegistry } from "../../src/core.ts";
 import { render as renderUsda } from "../../src/mesh/backend-usda.ts";
 import { render as renderUsdz } from "../../src/mesh/backend-usdz.ts";
@@ -16,7 +14,9 @@ import type { WorkerJob } from "../../src/worker/protocol.ts";
 import { binaryStl, boxGlb, boxTriangles } from "../support/mesh-files.ts";
 import { rejection, rejectionOf } from "../support/rejections.ts";
 import { testSettings } from "../support/settings.ts";
+import { storedZipFiles } from "../support/stored-zip.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
+import { zipCrc } from "../support/zip-files.ts";
 
 const text = (bytes: Uint8Array): string => new TextDecoder().decode(bytes);
 
@@ -515,7 +515,7 @@ describe("the usda backend", () => {
       }
       expect(text((await renderUsda(fileRequest(type, "usda"), fake(triangle("t")))).bytes)).toContain("    metersPerUnit = 0.001\n");
     }
-    const zipped = unzipSync((await renderUsdz(fileRequest("step", "usdz", { linearUnit: "inch" }), fake(triangle("t")))).bytes) as Record<string, Uint8Array>;
+    const zipped = storedZipFiles((await renderUsdz(fileRequest("step", "usdz", { linearUnit: "inch" }), fake(triangle("t")))).bytes);
     expect(text(zipped["model.usda"]!)).toBe(TRIANGLE_USDA);
   });
 
@@ -530,7 +530,7 @@ describe("the usda backend", () => {
     const pack = async (options: Record<string, unknown>) =>
       (await renderUsdz(fileRequest("step", "usdz", options), fake(mesh))).bytes;
     const bytes = await pack({ upAxis: "Y" });
-    const layer = text(unzipSync(bytes)["model.usda"]);
+    const layer = text(storedZipFiles(bytes)["model.usda"]);
     expect(layer).toContain('upAxis = "Y"');
     expect(layer).toContain('float xformOp:rotateX = -90');
     expect(layer).toContain('uniform token[] xformOpOrder = ["xformOp:rotateX"]');
@@ -539,7 +539,7 @@ describe("the usda backend", () => {
     expect(back.indices).toEqual(mesh.indices);
     expect(await pack({ upAxis: "Z" })).toEqual(await pack({}));
     const inch = await pack({ upAxis: "Y", linearUnit: "inch" });
-    expect(text(unzipSync(inch)["model.usda"])).toContain("metersPerUnit = 0.0254");
+    expect(text(storedZipFiles(inch)["model.usda"])).toContain("metersPerUnit = 0.0254");
     expect(await rejectionOf(pack({ upAxis: "X" }))).toMatchObject({ code: "E_INPUT" });
     const invalid = renderUsda(fileRequest("step", "usda", { upAxis: "Y" }), fake(mesh));
     expect(await rejectionOf(invalid)).toMatchObject({ code: "E_INPUT" });
@@ -581,7 +581,7 @@ describe("the usdz package", () => {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
   test("a second ZIP reader finds one entry, the usda text", () => {
-    const files = unzipSync(bytes) as Record<string, Uint8Array>;
+    const files = storedZipFiles(bytes);
     expect(Object.keys(files)).toEqual(["model.usda"]);
     expect(text(files["model.usda"]!)).toBe(PLATE_USDA);
   });
@@ -617,15 +617,13 @@ describe("the usdz package", () => {
     expect([view.getUint32(central + 20, true), view.getUint32(central + 24, true)]).toEqual([size, size]);
     expect([view.getUint16(central + 28, true), view.getUint16(central + 30, true), view.getUint16(central + 32, true)]).toEqual([10, 0, 0]);
     expect(view.getUint32(central + 42, true)).toBe(0);
-    // An independent CRC-32: the trailer of a gzip member holds the CRC-32 of the data.
-    const gz = gzipSync(new TextEncoder().encode(PLATE_USDA)) as Uint8Array;
-    const expected = new DataView(gz.buffer, gz.byteOffset, gz.byteLength).getUint32(gz.byteLength - 8, true);
+    const expected = zipCrc(new TextEncoder().encode(PLATE_USDA));
     expect(view.getUint32(central + 16, true)).toBe(expected);
     expect(view.getUint32(14, true)).toBe(expected);
   });
 
   test("the options of the usda writer go into the package", () => {
-    const files = unzipSync(writeUsdz([triangle("t")], { metersPerUnit: 0.0254 })) as Record<string, Uint8Array>;
+    const files = storedZipFiles(writeUsdz([triangle("t")], { metersPerUnit: 0.0254 }));
     expect(text(files["model.usda"]!)).toBe(TRIANGLE_USDA);
   });
 });
@@ -673,7 +671,7 @@ describe("the pairs of the USD outputs", () => {
       expect(text(usda.bytes).startsWith("#usda 1.0\n")).toBe(true);
       const usdz = await render(type, source, "usdz");
       expect(usdz.mime).toBe("model/vnd.usdz+zip");
-      const files = unzipSync(usdz.bytes) as Record<string, Uint8Array>;
+      const files = storedZipFiles(usdz.bytes);
       expect(Buffer.from(files["model.usda"]!).equals(Buffer.from(usda.bytes))).toBe(true);
     }
     const stl = text((await render("stl", binaryStl(boxTriangles([10, 20, 30])), "usda")).bytes);

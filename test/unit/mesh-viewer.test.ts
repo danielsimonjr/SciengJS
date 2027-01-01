@@ -5,11 +5,11 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderWithRegistry } from "../../src/core.ts";
 import { DEFAULT_REGISTRY } from "../../src/registry.ts";
-import { THREE_MAIN_URL, THREE_MODULES } from "../../src/browser/pinned.ts";
+import { FOURJS_MODULES } from "../../src/browser/pinned.ts";
 import { jsonForScript, viewerPageHtml } from "../../src/mesh/viewer.ts";
-import { pinnedThree } from "../../src/mesh/pinned-three.ts";
+import { pinnedFourJS } from "../../src/mesh/pinned-fourjs.ts";
 import { ISOLATED_CONFIG_DEPS } from "../support/test-registry.ts";
-import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
+import { makeScratch, makeFourJSAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { readGlb } from "../support/glb-reader.ts";
 import { LIMITS } from "../support/limits.ts";
 
@@ -19,7 +19,7 @@ setDefaultTimeout(LIMITS.heavyFileDefaultMs);
 const CORPUS = fileURLToPath(new URL("../corpus/mesh/", import.meta.url));
 // The build fills assets/, and the tests can run before the build. So the tests copy the pinned files from the installed package.
 const SCRATCH = makeScratch("sciengjs-viewer-");
-const ASSETS = makeThreeAssetsFolder(SCRATCH);
+const ASSETS = makeFourJSAssetsFolder(SCRATCH);
 afterAll(() => removeScratch(SCRATCH));
 const STEP = new Uint8Array(readFileSync(CORPUS + "red_cube_blue_cylinder.step"));
 const IGES = new Uint8Array(readFileSync(CORPUS + "cube-10x10mm.igs"));
@@ -40,7 +40,7 @@ function embeddedGlb(html: string): Uint8Array {
 
 describe("the JSON of a script element", () => {
   test("escapes each < as the six characters backslash, u, 0, 0, 3, c, and the JSON still reads back as the value", () => {
-    const value = { imports: { three: "https://x.test/a</script><script>alert(1)</script>.js" }, "<": ["<!--", "<"] };
+    const value = { imports: { fourjs: "https://x.test/a</script><script>alert(1)</script>.js" }, "<": ["<!--", "<"] };
     const text = jsonForScript(value);
     expect(text).not.toContain("<");
     expect(text).toContain(String.fromCharCode(92) + "u003c/script>");
@@ -52,7 +52,7 @@ describe("the JSON of a script element", () => {
     const html = viewerPageHtml(new Uint8Array([1, 2, 3]));
     const map = /<script type="importmap">([\s\S]*?)<\/script>/.exec(html)![1]!;
     expect(map).toBe(jsonForScript(JSON.parse(map)));
-    expect(JSON.parse(map).imports.three).toBe(THREE_MAIN_URL);
+    expect(JSON.parse(map).imports["fourjs/matrix4.js"]).toContain("/dist/matrix4.js");
   });
 });
 
@@ -73,27 +73,27 @@ describe("mesh to html", () => {
       expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
       const doc = readGlb(embeddedGlb(html));
       expect(doc.primitives.length).toBeGreaterThan(0);
-      for (const m of THREE_MODULES) {
+      for (const m of FOURJS_MODULES) {
         expect(html).toContain(`<link rel="modulepreload" href="${m.url}" integrity="${m.sri}" crossorigin="anonymous">`);
       }
     }, 60000);
   }
 
-  test("the import map names the pinned three module and holds one integrity value per pinned module", async () => {
+  test("the import map names the pinned fourJS modules and holds one integrity value per pinned module", async () => {
     const html = await renderHtml("brep", BREP);
     const map = JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(html)![1]!) as {
       imports: Record<string, string>;
       integrity: Record<string, string>;
     };
-    expect(map.imports).toEqual({ three: THREE_MAIN_URL });
-    expect(Object.keys(map.integrity).sort()).toEqual(THREE_MODULES.map((m) => m.url).sort());
-    for (const m of THREE_MODULES) expect(map.integrity[m.url]).toBe(m.sri);
+    expect(map.imports).toEqual(Object.fromEntries(FOURJS_MODULES.map((m) => [m.path.replace("dist/", "fourjs/"), m.url])));
+    expect(Object.keys(map.integrity).sort()).toEqual(FOURJS_MODULES.map((m) => m.url).sort());
+    for (const m of FOURJS_MODULES) expect(map.integrity[m.url]).toBe(m.sri);
   }, 60000);
 
   test("the only URLs in the page are the pinned modules", async () => {
     const html = await renderHtml("step", STEP);
     const urls = new Set(html.match(/https?:\/\/[^"'\s<>)]+/g) ?? []);
-    const allowed = new Set(THREE_MODULES.map((m) => m.url));
+    const allowed = new Set(FOURJS_MODULES.map((m) => m.url));
     expect([...urls].filter((u) => !allowed.has(u))).toEqual([]);
   }, 60000);
 
@@ -125,27 +125,27 @@ describe("mesh to html", () => {
   }, 60000);
 });
 
-describe("the pinned Three.js files in the assets folder", () => {
-  test("pinnedThree returns every pinned URL with the bytes of its file", () => {
-    const map = pinnedThree(ASSETS);
-    expect([...map.keys()]).toEqual(THREE_MODULES.map((m) => m.url));
+describe("the pinned fourJS Math files in the assets folder", () => {
+  test("pinnedFourJS returns every pinned URL with the bytes of its file", () => {
+    const map = pinnedFourJS(ASSETS);
+    expect([...map.keys()]).toEqual(FOURJS_MODULES.map((m) => m.url));
   }, 60000);
 
   test("a missing file rejects with E_STAGE_MISSING", () => {
-    const dir = mkdtempSync(join(tmpdir(), "sciengjs-three-"));
+    const dir = mkdtempSync(join(tmpdir(), "sciengjs-fourjs-"));
     try {
-      expect(() => pinnedThree(pathToFileURL(dir).href)).toThrow(expect.objectContaining({ code: "E_STAGE_MISSING" }));
+      expect(() => pinnedFourJS(pathToFileURL(dir).href)).toThrow(expect.objectContaining({ code: "E_STAGE_MISSING" }));
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   }, 60000);
 
   test("a file with other bytes rejects with E_INTEGRITY", () => {
-    const dir = mkdtempSync(join(tmpdir(), "sciengjs-three-"));
+    const dir = mkdtempSync(join(tmpdir(), "sciengjs-fourjs-"));
     try {
-      for (const m of THREE_MODULES) copyFileSync(fileURLToPath(new URL(m.file, ASSETS)), join(dir, m.file));
-      writeFileSync(join(dir, THREE_MODULES[1]!.file), "export {};");
-      expect(() => pinnedThree(pathToFileURL(dir).href)).toThrow(expect.objectContaining({ code: "E_INTEGRITY" }));
+      for (const m of FOURJS_MODULES) copyFileSync(fileURLToPath(new URL(m.file, ASSETS)), join(dir, m.file));
+      writeFileSync(join(dir, FOURJS_MODULES[1]!.file), "export {};");
+      expect(() => pinnedFourJS(pathToFileURL(dir).href)).toThrow(expect.objectContaining({ code: "E_INTEGRITY" }));
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

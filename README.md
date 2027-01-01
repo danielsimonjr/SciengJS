@@ -28,8 +28,8 @@ This release holds 56 input types, 23 output formats and 566 pairs. The section 
 | Markdown document with diagram blocks | HTML, PDF, MDZ | The engine's own Markdown reader; each diagram block goes to its stage and becomes an inline SVG; PDF through the browser stage |
 | MDZ archive | MD, HTML, PDF, SVG, PNG, WEBP, JPEG, JSON, SCNG, MODEL | The offline reader checks the archive and keeps its resources in memory |
 | Jupyter notebook (`ipynb`, format 4) | HTML, PDF, Markdown, MDZ | The engine's own notebook reader; no code runs; a Markdown cell goes through the Markdown reader; a stored PNG or JPEG becomes a `data:` image after its checks; PDF through the browser stage |
-| STEP, IGES, BREP | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF, SCNG, MODEL | OpenCascade, compiled to WASM (`occt-import-js`); a Three.js viewer page; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
-| STL (binary or ASCII) | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a Three.js viewer page; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
+| STEP, IGES, BREP | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF, SCNG, MODEL | OpenCascade, compiled to WASM (`occt-import-js`); a WebGL viewer with fourJS Math; the engine's own USD writer; the DXF outline through `manifold-3d`; the SVG is a third-angle drawing with no browser; the PDF is the same drawing through the browser stage |
+| STL (binary or ASCII) | GLB, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package; a WebGL viewer with fourJS Math; the engine's own USD writer; the DXF outline and the third-angle drawing through `manifold-3d` |
 | glTF binary (`glb`) | STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads the buffer in the file only and makes no request. |
 | Wavefront OBJ (text) | GLB, STL, USDA, USDZ, U3D, PDF3D, PRC, HTML, PNG, WEBP, JPEG, DXF, SVG, PDF | The engine's own reader, with no other package. The reader reads no material file. |
 | PLY | GLB, STL, HTML, PNG, WEBP, JPEG, SVG, PDF, JSON | The engine reads ASCII and binary data. A point cloud gives GLB, HTML, PNG and JSON only. |
@@ -50,9 +50,9 @@ This release holds 56 input types, 23 output formats and 566 pairs. The section 
 | Modelica model (a subset of Modelica 3.6) | SVG, PNG, WEBP, JPEG, PDF, JSON | The engine's own tokenizer and parser, then Graphviz. The engine draws the structure and never simulates the model. See the section "Modelica". |
 | LaTeX math | SVG, PNG, MathML | MathJax 4 (`@mathjax/src`). Each glyph is a path, so the SVG needs no font. PNG through resvg; PDF through the browser stage. See the section "Math". |
 | Presentation MathML (`mathml`) | SVG, PNG, PDF | MathJax 4, the same path as LaTeX math. PDF through the browser stage. See the section "MathML". |
-| Plotly figure (`plot`), CSV, TSV, Touchstone, JCAMP-DX | SVG, PNG, PDF, HTML, JSON | The engine's own readers and its own plotter for the SVG, with no network request; PNG through resvg. The HTML page loads the pinned Plotly build with an integrity hash. PDF through the browser stage. See the section "Plots". |
+| Plotly figure (`plot`), CSV, TSV, Touchstone, JCAMP-DX | SVG, PNG, PDF, HTML, JSON | The engine's own readers and its own plotter for the SVG, with no network request; PNG through resvg. The HTML page loads the pinned Plotly Basic build with an integrity hash. PDF through the browser stage. See the section "Plots". |
 | SMILES, Molfile (V2000), SD file (`sdf`) | SVG, PNG, PDF, JSON (`sdf` only) | OpenChemLib (`openchemlib`) for the layout and the drawing; PNG through resvg; PDF through the browser stage. See the section "Chemical structures". |
-| XYZ, PDB, CIF | GLB, HTML, PNG, WEBP, JPEG, JSON | The engine's own readers; each atom is a sphere and each bond a cylinder in the mesh stage; a Three.js viewer page; PNG through the browser stage. See the section "Molecules and crystals in three dimensions". |
+| XYZ, PDB, CIF | GLB, HTML, PNG, WEBP, JPEG, JSON | The engine's own readers; each atom is a sphere and each bond a cylinder in the mesh stage; a WebGL viewer with fourJS Math; PNG through the browser stage. See the section "Molecules and crystals in three dimensions". |
 | WaveDrom (WaveJSON) | SVG, PNG, PDF | The engine's own renderer of a subset; PNG through resvg; PDF through the browser stage. See the section "WaveDrom". |
 | BPMN 2.0 process diagram | SVG, PNG, WEBP, JPEG, PDF | The engine's own mapper on its strict XML reader. A file with complete diagram positions keeps its layout through the engine's own SVG writer. For each other file, Graphviz sets the layout. See the section "BPMN". |
 | DMN decision model | SVG, PNG, WEBP, JPEG, PDF, JSON, MD, MDZ | The engine's own mapper on its strict XML reader. Graphviz draws the requirements diagram, and the engine's own writer draws a decision table. The engine never evaluates an expression. See the section "DMN". |
@@ -219,6 +219,8 @@ for (const [format, file] of [["scng", "settings.scng"], ["model", "settings.scn
 
 ```sh
 npm install @danielsimonjr/sciengjs
+# or
+bun add @danielsimonjr/sciengjs
 ```
 
 The package needs Node 22 or later. The package is an ES module.
@@ -631,7 +633,7 @@ Each render takes an optional configuration as its second argument. An environme
 | `maxSourceBytes` | `SCIENG_MAX_SOURCE_BYTES` | 10485760 (10 MiB) |
 | `maxMemoryMb` | `SCIENG_MAX_MEMORY_MB` | 2048 |
 | `rasterFont` | `SCIENG_RASTER_FONT` | the bundled Liberation Serif |
-| `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package, which holds the font and `index_bg.wasm`. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
+| `assetsUrl` | `SCIENG_ASSETS_URL` | the `assets/` folder of the package. If you use a custom folder, copy all the files after each upgrade. The 3D viewer needs the `fourjs.*.js` files for local rendering. A `file:` URL with a host other than `localhost` rejects with `E_CONFIG`. |
 | `imageTimeoutMs` | `SCIENG_IMAGE_TIMEOUT_MS` | 15000 (the time limit of one remote image download, over all its redirects) |
 | `maxImageBytes` | `SCIENG_MAX_IMAGE_BYTES` | 10485760 (the size limit of the body of one remote image, in bytes) |
 | `allowNetwork` | `SCIENG_ALLOW_NETWORK` | `tex-bundles` (the DOT path makes no request) |
@@ -1141,7 +1143,7 @@ const source = JSON.stringify({
 const { bytes } = await render({ type: "plot", source, format: "svg" }, {});
 ```
 
-The engine reads a subset of the Plotly figure format. The subset holds `scatter` traces, page and grid layout keys, `line` and `rect` shapes, and linear or log axes. A key outside the subset rejects with `E_INPUT` and the key path. Set `lenient` to `true` to skip such a key and get a warning. The `html` output is a page that draws the figure with Plotly 4.3.1, the pinned build. The page loads that build from a CDN, with a subresource integrity hash. The package does not ship Plotly. The full subset is in the [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md), section PLOT.
+The engine reads a subset of the Plotly figure format. The subset holds `scatter` traces, page and grid layout keys, `line` and `rect` shapes, and linear or log axes. A key outside the subset rejects with `E_INPUT` and the key path. Set `lenient` to `true` to skip such a key and get a warning. The `html` output is a page that draws the figure with Plotly Basic 4.3.1, the pinned build. This smaller build supports all the scatter plots that the reader accepts. The page loads that build from a CDN, with a subresource integrity hash. The package does not ship Plotly. The full subset is in the [design](docs/superpowers/specs/2026-11-01-scieng-engine-design.md), section PLOT.
 
 The reader applies these rules:
 
@@ -2658,6 +2660,8 @@ Install Bun 1.4.4 and Node 22 or later. Then run `bun install --frozen-lockfile`
 | `bun test` | runs the full test suite |
 | `bun run typecheck` | typechecks `src/` and `test/` |
 | `bun run build` | writes the ESM package into `dist/` |
+| `bun run tools:deps` | refreshes the [architecture reports](docs/README.md) with the version of repo-tools in the lockfile |
+| `bun run docs:site` | builds the [website and API reference](docs/README.md#website) in `site/` |
 | `bun run smoke` | packs the build, installs it in a new folder and runs it under Node |
 | `bun test/corpus/gallery.ts --out <folder>` | renders every corpus fixture and writes `gallery.html` to the folder. Set `SCIENG_BROWSER` and `SCIENG_TEX_BUNDLE_DIR` for the browser and TeX fixtures. Do not commit the page |
 
@@ -2666,7 +2670,7 @@ Install Bun 1.4.4 and Node 22 or later. Then run `bun install --frozen-lockfile`
 | `src/` | the engine: the API, the configuration, the worker, the registry and the stages |
 | `test/` | the unit tests, the corpus tests, the Node tests and the smoke test |
 | `docs/superpowers/` | the design and the build plan |
-| `docs/architecture/` | the architecture documents, gated by `repo-tools check` |
+| [`docs/architecture/`](docs/architecture/) | [Engine overview](docs/architecture/OVERVIEW.md), guides and generated reports |
 | `docs/analysis/` | the reports of the trial builds and the reviews |
 | `test/corpus/` | the corpus fixtures, their regenerators and the fixture gallery command |
 | `trials/` | the trial builds of later stages. The package does not ship them |

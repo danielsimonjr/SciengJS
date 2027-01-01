@@ -63,7 +63,7 @@ The release machine runs the steps below, in order. Replace `X.Y.Z` with the new
 2. Run the gates: `bun run typecheck`, `bun run build`, `bun test`, `bun run smoke`, `bun run test:node` and `bun run check:audit`. Run `bun run pins:sync --check`. The command fails when a pinned version differs from the lockfile.
 3. Run `bun run docs:check` and `bun run docs:comments`. They run `repo-tools check` and `repo-tools docs check` from the lockfile. Run `bun run docs:site` to build the website and API reference. Run `bun run docs:ste`. In a pull request, CI also runs `bun run docs:ste:todo` on the changed lines of `todo.md`.
 4. Set `version` in `package.json`. Run `bun run changelog:build`: the command moves the fragments of `changes/` into `## [Unreleased]` and removes them. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`. Put an empty `## [Unreleased]` above it.
-5. Run `bun run build`. Run `bun run docs:map` to write the reports again. Commit the changes in a release pull request.
+5. Run `bun run build`. Run `bun run docs:map` to write the reports again. The scripts `tools:deps` and `tools:deps:full` both run `docs:map`. Commit the changes in a release pull request.
 6. Wait for every CI job of the pull request to pass. Merge the pull request.
 7. Make the annotated tag `vX.Y.Z` on the merge commit with `git tag -a`. The release guard refuses a lightweight tag. Push the tag.
 8. Wait for the `tex` workflow run on the tag commit. Download its `tex-build` artifact with `gh run download`. The artifact stays for 14 days. When the artifact has expired, run `gh workflow run tex.yml --ref vX.Y.Z`. Download the artifact of that run.
@@ -227,7 +227,7 @@ Each trial build is a short branch that answers one question with numbers. Its r
   - `./mesh`.
   - The readers.
   - The glTF writer.
-  - The Three.js viewer page with orbit, section planes and an exploded view.
+  - The fourJS Math viewer page with orbit, section planes and an exploded view.
   - Png through the browser stage.
 - **Gate:**
   - The samples of T2 give a valid `glb` (checked by a second reader).

@@ -1,5 +1,17 @@
 # TODO
 
+- [x] Generate the architecture reports in CI instead of storing them in Git.
+- five-axis (generated reports). Speed: contributors do not regenerate reports before a commit. Stability: written guides keep their text. Reliability: CI checks the invariant claims and line references. Security: the build job keeps read access. Maintainability: CI saves the reports as an artifact.
+
+- [x] Refresh the architecture guides and connect the reports to the documentation index.
+- five-axis (architecture guides). Speed uses the existing map command. Stability uses the locked tool version. Reliability checks claims against source. Security keeps rendering local. Maintainability links the source and generated reports.
+
+- [x] Use fourJS Math and WebGL 2 for the 3D viewer (#363).
+- five-axis (viewer). The viewer loads 95% fewer module bytes and keeps the same controls. Tests check the camera and lighting at different scales. The browser checks the integrity of each module. The viewer uses the existing GLB writer.
+
+- [x] Load Plotly Basic for interactive HTML plots (#362).
+- five-axis (plots). The script is 75% smaller. The plot API stays the same. A browser test checks the markers, lines, text and shapes. The page pins the script hash. The pin check reads the version from the lockfile.
+
 - [x] Generate the project website and API reference.
 - five-axis (website). Speed: read the source graph once. Stability: compare two builds. Reliability: check both live pages. Security: give the build job read access only. Maintainability: read the example from the README.
 

@@ -19,6 +19,7 @@ export const OP = {
   f64_convert_i32_s: 0xb7,
 };
 
+/** Encode an unsigned integer in LEB128 format. */
 export function uleb(n, out) {
   n >>>= 0;
   do {
@@ -29,6 +30,7 @@ export function uleb(n, out) {
   } while (n !== 0);
 }
 
+/** Encode a signed integer in LEB128 format. */
 export function sleb(n, out) {
   n |= 0;
   for (;;) {
@@ -40,6 +42,7 @@ export function sleb(n, out) {
 }
 
 const f64buf = new DataView(new ArrayBuffer(8));
+/** Encode a double in the byte order of WebAssembly. */
 export function f64bytes(x, out) {
   f64buf.setFloat64(0, x, true);
   for (let i = 0; i < 8; i++) out.push(f64buf.getUint8(i));

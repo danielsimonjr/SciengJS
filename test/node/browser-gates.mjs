@@ -12,6 +12,7 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createSampler, externalSockets, noSandboxAmong, rendererCount } from "./browser-probe.mjs";
+import { checkCrashpadSamples, recordCrashpadSettings } from "../support/crashpad-settings.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const runtime = typeof globalThis.Bun !== "undefined" ? `bun ${globalThis.Bun.version}` : `node ${process.version}`;
@@ -214,6 +215,7 @@ function crashpadHandlers() {
   let rendering = true;
   const handlers = new Map();
   const settings = new Map();
+  const partialSettings = new Map();
   let loop = Promise.resolve();
   await renderHtmlPage({
     html: "<!DOCTYPE html><p id=drawing>x</p><script>const t = Date.now(); while (Date.now() - t < 2500) {}</script>",
@@ -229,8 +231,7 @@ function crashpadHandlers() {
             const file = join(database, "settings.dat");
             if (database !== "" && existsSync(file)) {
               const bytes = readFileSync(file);
-              // Crashpad settings: magic, version, options (bit 0 = uploads on), padding, time of the last upload attempt.
-              settings.set(file, { uploadsEnabled: (bytes.readUInt32LE(8) & 1) === 1, lastUpload: Number(bytes.readBigInt64LE(16)) });
+              recordCrashpadSettings(file, bytes, settings, partialSettings);
             }
           }
           await sleep(250);
@@ -241,6 +242,11 @@ function crashpadHandlers() {
     rendering = false;
   });
   await loop;
+  try {
+    checkCrashpadSamples(settings, partialSettings);
+  } catch (err) {
+    gate("crashpad-settings-complete", false, { message: err.message });
+  }
   const list = [...handlers.values()];
   // A handler of an earlier render can still be on its way out: its database is in the profile of that render.
   const outside = list.filter((entry) => !entry.database.startsWith(profileDir) && !entry.database.includes("sciengjs-browser-"));

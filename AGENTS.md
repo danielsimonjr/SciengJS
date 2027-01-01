@@ -41,9 +41,9 @@ The page checker tests need a Chrome or Chromium executable. Set `SCIENG_BROWSER
 | `bun run typecheck` | Typecheck `src/` and `test/`, then `src/` again with the build project. |
 | `bun run build` | Emit the ESM package into `dist/`. |
 | `bun run smoke` | Pack the build, install the tarball in a fresh folder and run the Node smoke test. |
-| `bun run docs:map` | Write the architecture reports again, with the repo-tools of the lockfile. Run it after a change of `src/`. |
+| `bun run docs:map` | Write the local architecture reports with the repo-tools of the lockfile. Git ignores these reports. |
 | `bun run check:audit` | Fail on a dependency advisory that `test/support/audit-accepted.json` does not name. |
-| `repo-tools check . --docs=docs/architecture` | Check the drift gate of the architecture documents. |
+| `bun run docs:check` | Check the drift gate of the architecture documents. |
 | `repo-tools docs check src` | Check the doc comments of `src/`. |
 | `bun run docs:ste` | Check the documents of the project in Simplified Technical English. CI runs it. |
 | `repo-tools ste <file>` | Check one document in Simplified Technical English. |
@@ -66,7 +66,7 @@ Each increment runs the gates in the "Gates common to every increment" section.
 
 ## File Boundaries
 
-- GENERATED (do not edit): the reports that `repo-tools map` writes into `docs/architecture/`. Edit the generator, then run it again.
+- GENERATED (do not edit or commit): the reports that `bun run docs:map` writes into `docs/architecture/`. Edit the generator, then run it again. In the written guides, keep `generated` as the value of each changing count.
 - READ ONLY: `LICENSE`.
 - No personal names and no machine names in prose. Use roles: "the user", "the model host", "the release machine".
 - This repository is public. A commit message or a PR body holds no session URL and no session trailer.

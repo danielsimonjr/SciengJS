@@ -150,6 +150,8 @@
   "files": [
     "dist",
     "assets",
+    "!assets/three.*.js",
+    "!dist/mesh/pinned-three.*",
     "THIRD_PARTY_NOTICES.md",
     "README.md",
     "LICENSE"
@@ -159,9 +161,11 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.build.json",
     "test": "bun test",
     "smoke": "node test/smoke/smoke.mjs",
-    "docs:map": "repo-tools map .",
+    "docs:map": "node scripts/architecture-docs.mjs map",
+    "tools:deps": "bun run docs:map",
+    "tools:deps:full": "bun run docs:map",
     "docs:site": "node scripts/generate-site.mjs",
-    "docs:check": "repo-tools check . --docs=docs/architecture",
+    "docs:check": "node scripts/architecture-docs.mjs check",
     "docs:comments": "repo-tools docs check src",
     "docs:ste": "repo-tools ste README.md AGENTS.md CLAUDE.md CONTRIBUTING.md SECURITY.md docs/ROADMAP.md docs/analysis docs/superpowers changes memory",
     "docs:ste:todo": "repo-tools ste todo.md",
@@ -197,13 +201,13 @@
   },
   "packageManager": "bun@1.4.4",
   "devDependencies": {
+    "@danielsimonjr/fourjs-math": "0.3.1",
     "@danielsimonjr/repo-tools": "2.15.0",
     "@types/bun": "^1.4.4",
     "@types/node": "^26",
     "assemblyscript": "^0.28.21",
     "mermaid": "11.17.2",
-    "plotly.js-dist-min": "4.3.1",
-    "three": "0.187.0",
+    "plotly.js-basic-dist-min": "4.3.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {

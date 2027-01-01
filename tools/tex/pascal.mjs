@@ -428,6 +428,7 @@ const isCharArray = (t) => t.k === 'array' && isOrd(t.elem) && t.elem.base === '
 
 const FILE_SLOT = 8; // the element buffer of a file variable starts here
 
+/** Compile the Pascal input for the TeX build. */
 export function compile(source, options = {}) {
   const ast = new Parser(lex(source)).program();
   const c = new Compiler(ast, options);

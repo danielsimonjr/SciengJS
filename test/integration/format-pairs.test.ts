@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { render } from "../../src/index.ts";
-import { makeScratch, makeThreeAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
+import { makeScratch, makeFourJSAssetsFolder, removeScratch } from "../support/assets-fixture.ts";
 import { jpegSize, webpSize } from "../support/image-size.ts";
 import { LIMITS } from "../support/limits.ts";
 
@@ -11,7 +11,7 @@ if (process.env.CI && !haveBrowser) throw new Error(`SCIENG_BROWSER must name an
 if (!haveBrowser) console.log("Lean and YAML browser tests skipped because SCIENG_BROWSER does not name a browser");
 
 const scratch = makeScratch("scieng-outline-browser-");
-const assetsUrl = makeThreeAssetsFolder(scratch);
+const assetsUrl = makeFourJSAssetsFolder(scratch);
 afterAll(() => removeScratch(scratch));
 const config = { browser, assetsUrl, timeoutMs: LIMITS.browserRenderMs };
 
