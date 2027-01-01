@@ -605,7 +605,7 @@ const texDetected = tex.detectBundles("\\\\usepackage[svgnames]{xcolor}\\n\\\\us
 if (texDetected.bundles.join() !== "core,color,tikzlibs,tikzlibs-extra") throw new Error("the tex detection found the wrong bundles: " + texDetected.bundles.join());
 let texRejected;
 try {
-  await render({ type: "tikz", source: "\\\\usetikzlibrary{graphdrawing}\\n\\\\begin{tikzpicture}\\\\end{tikzpicture}", format: "svg" }, {});
+  await render({ type: "tikz", source: "\\\\usetikzlibrary{graphdrawing}\\n\\\\begin{tikzpicture}\\\\end{tikzpicture}", format: "svg" }, { allowNetwork: "none", cacheDir: fileURLToPath(new URL("./empty-tex-cache/", import.meta.url)) });
 } catch (e) {
   texRejected = e;
 }
